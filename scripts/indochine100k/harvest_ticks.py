@@ -19,7 +19,10 @@ G.extract_labels = lambda *a, **k: {"value": ""}  # never call Gemini
 
 OUT = Path("work/indochine-100k/tick-harvest")
 CROPS = OUT / "crops"; CROPS.mkdir(parents=True, exist_ok=True)
-CSV = OUT / "attempts.csv"
+import os
+REV = os.environ.get("HARVEST_REVERSE")  # second worker: walk from the end into attempts-b.csv
+CSV = OUT / ("attempts-b.csv" if REV else "attempts.csv")
+ALL = [OUT / "attempts.csv", OUT / "attempts-b.csv"]
 FIELDS = ["map_id", "name", "side", "axis", "target", "crop", "local_value", "accepted", "stage"]
 ig.AUDIT_FILE = OUT / "discard-audit.json"
 if ig.AUDIT_FILE.exists():
@@ -77,21 +80,21 @@ def label(d, along, rim, axis, side):
 ig.locate_tick, ig.tick_label, ig.read_grade = locate, label, read
 
 def done_ids():
-    if not CSV.exists():
-        return set()
-    return {r["map_id"] for r in csv.DictReader(CSV.open())}
+    return {r["map_id"] for f in ALL if f.exists() for r in csv.DictReader(f.open())}
 
 def main():
     ids = sys.argv[1:] or sorted(f.stem for f in ig.WORK.glob("*.json")
                                  if re.fullmatch(r"[0-9a-f-]{36}", f.stem))
     done = done_ids()
-    todo = [i for i in ids if i not in done]
+    todo = [i for i in (ids[::-1] if REV else ids) if i not in done]
     new = not CSV.exists()
     with CSV.open("a", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS)
         if new:
             w.writeheader()
         for n, mid in enumerate(todo, 1):
+            if REV and mid in done_ids():
+                break  # the other worker got here
             ctx.update(id=mid, name=None, log=[])
             try:
                 ctx["name"] = ig.json.loads((ig.WORK / f"{mid}.json").read_text()).get("name")
