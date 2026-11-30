@@ -81,7 +81,7 @@ def main():
     for o in lab:
         r = reads[o["crop"]]
         rs = [r] + [x[o["crop"]] for x in others]
-        any_read = r["full"] is not None or r["whole"] is not None
+        any_read = bool(r["chains"]) if "chains" in r else (r["full"] is not None or r["whole"] is not None)
         if o["label"] is None:
             nolabel += 1
             nolabel_acc += any(accepts(rs, v) for v in pool[o["axis"]])
