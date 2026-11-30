@@ -1745,7 +1745,7 @@ def tick_label(d, along, rim, axis, side):
         return None
     image = Image.fromarray(np.clip(255 - patch, 0, 255).astype(np.uint8)).convert("RGB")
     image = image.resize((image.width * 2, image.height * 2))
-    local = read_grade(image)
+    local = read_grade(image, axis)
     if local is not None:
         TICK_READERS.add("local")
         print(f"    {side} {axis} tick local read: {local}", flush=True)

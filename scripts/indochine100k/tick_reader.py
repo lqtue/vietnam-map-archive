@@ -16,13 +16,21 @@ from PIL import Image, ImageOps
 CONFIG = "-c tessedit_char_whitelist=0123456789gG.,"
 
 
-def parse(text):
-    """3 whole digits, a g mark the OCR may read as a digit, 2 decimals."""
+def parse(text, axis=None):
+    """Whole digits, a g mark the OCR may read as a digit, 2 decimals in tenths.
+
+    Longitude: 3 whole digits (100-130). Latitude: 2 whole digits (10-27), printed
+    like 20g,40. axis=None tries both."""
     d = re.sub(r"\D", "", text)
-    if len(d) < 5:
+    if len(d) < 4:
         return None
-    whole, dec = int(d[:3]), int(d[-2:])
-    return whole + dec / 100 if 100 <= whole <= 130 and dec % 10 == 0 else None
+    dec = int(d[-2:])
+    if dec % 10:
+        return None
+    for ax, n, lo, hi in (("longitude", 3, 100, 130), ("latitude", 2, 10, 27)):
+        if axis in (None, ax) and len(d) >= n + 2 and lo <= int(d[:n]) <= hi:
+            return int(d[:n]) + dec / 100
+    return None
 
 
 def variants(im):
@@ -34,16 +42,16 @@ def variants(im):
     yield big(3).point(lambda p: 255 if p > 128 else 0)
 
 
-def read_grade(im):
+def read_grade(im, axis=None):
     for v in variants(im):
         for psm in (7, 6):
             t = pytesseract.image_to_string(v, config=f"--psm {psm} {CONFIG}")
             lines = t.strip().split("\n")
-            line = lines[0] if psm == 7 else max(
-                t.split("\n"), key=lambda s: len(re.sub(r"\D", "", s)), default="")
-            val = parse(line)
-            if val is not None:
-                return val
+            # a label may be stacked on two lines (14g / 40'): try each line, then all joined
+            for line in [lines[0], max(lines, key=lambda s: len(re.sub(r"\D", "", s))), "".join(lines)]:
+                val = parse(line, axis)
+                if val is not None:
+                    return val
     return None
 
 
