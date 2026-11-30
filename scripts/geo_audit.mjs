@@ -181,7 +181,13 @@ function drawnExtent(doc) {
           })
       )
     : hull;
-  return { gcps: pts.length, hull, drawn, hasMask: Boolean(mask) };
+  return {
+    gcps: pts.length,
+    hull,
+    drawn,
+    hasMask: Boolean(mask),
+    source: anno.target?.source?.id ?? anno.target?.source ?? null,
+  };
 }
 
 // ── A. every published map's annotation resolves and lands in Vietnam ───────
@@ -223,6 +229,29 @@ async function checkAnnotations(maps) {
         if (!ext.hull)
           return say(level, 'annotation', where, `${ext.gcps} control points, needs 3`);
         extents.set(m.id, ext);
+
+        // Three points fit exactly: the residual is 0 and says nothing. Four corner
+        // points leave the interior unmeasured but at least give the fit one check.
+        if (ext.gcps < 4)
+          say(
+            'WARN',
+            'gcps',
+            where,
+            `${ext.gcps} control points fit exactly; the fit proves nothing`
+          );
+
+        // The annotation must sit on the image the row serves, not on a source copy.
+        const base = (u) =>
+          String(u ?? '')
+            .replace(/\/+$/, '')
+            .replace(/\/info\.json$/, '');
+        if (m.iiif_image && ext.source && base(ext.source) !== base(m.iiif_image))
+          say(
+            'WARN',
+            'image',
+            where,
+            `annotation image ${ext.source} is not the row's ${m.iiif_image}`
+          );
 
         // The third party: a box round the country. Cheap, and the only thing here
         // that catches a transform that went somewhere else entirely.
@@ -433,7 +462,7 @@ const maps = [];
 for (let from = 0; ; from += 1000) {
   const { data, error } = await db()
     .from('maps')
-    .select('id,name,status,collection,bbox,allmaps_id,annotation_url,sheet_number')
+    .select('id,name,status,collection,bbox,allmaps_id,annotation_url,sheet_number,iiif_image')
     .order('id')
     .range(from, from + 999);
   if (error) {

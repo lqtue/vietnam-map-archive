@@ -2,7 +2,7 @@
 /**
  * georef_write.mjs — the one way a script stores a georeference.
  *
- *   node --env-file=.env scripts/georef_write.mjs [--apply] [--replace-public]
+ *   node --env-file=.env scripts/georef_write.mjs [--apply] [--replace-public] [--go-live] [--allow-few-points]
  *        [--origin script|pipeline] --method <m> [--datum <d>] [--derived-from <url>]
  *        [--method-ref <script@sha>] [--allmaps] <map-uuid>.json ...
  *
@@ -37,7 +37,8 @@
  *
  * Never touches `status`: publishing is a person's call, after a look in /explore.
  * A non-draft row that already has a georeference (`annotation_url`) is refused
- * unless `--replace-public`; a public row with none has nothing to overwrite. The
+ * unless `--replace-public`. A public row with none is refused unless `--go-live` (it
+ * would go live unseen); under 4 GCPs is refused unless `--allow-few-points`. The
  * history file keeps what a replacement overwrites either way.
  */
 import { readFile } from 'node:fs/promises';
@@ -55,6 +56,8 @@ import { parseAnnotation } from '@allmaps/annotation';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const apply = willApply();
 const replacePublic = flag('--replace-public');
+const goLive = flag('--go-live');
+const fewPoints = flag('--allow-few-points');
 const origin = opt('--origin') ?? 'script';
 if (!['script', 'pipeline'].includes(origin)) {
   console.error(`--origin is script or pipeline, not ${origin}`);
@@ -101,6 +104,9 @@ async function refusal(mapId, ann, row) {
   if (!row) return 'no maps row with this id';
   if (row.status !== 'draft' && row.annotation_url && !replacePublic)
     return `row is ${row.status} and already georeferenced (pass --replace-public)`;
+  // Storing on a public row with no georef makes it live at once (series 325 went live unseen).
+  if (row.status !== 'draft' && !row.annotation_url && !goLive)
+    return `row is ${row.status}: storing makes it live unseen (pass --go-live, or make it draft first)`;
   let map;
   try {
     [map] = parseAnnotation(ann);
@@ -109,6 +115,9 @@ async function refusal(mapId, ann, row) {
   }
   if (!map) return 'holds no georeferenced map';
   if ((map.gcps ?? []).length < 3) return `${map.gcps?.length ?? 0} GCPs, need at least 3`;
+  // Three points fit exactly (residual 0): the fit says nothing about the sheet.
+  if ((map.gcps ?? []).length < 4 && !fewPoints)
+    return `${map.gcps.length} GCPs fit exactly and prove nothing (pass --allow-few-points)`;
   if (!Array.isArray(map.resourceMask) || map.resourceMask.length < 3) return 'no resource mask';
   const source = stripSlash(map.resource.id);
   if (source !== stripSlash(row.iiif_image))
