@@ -1,4 +1,5 @@
 # supabase — schema, migrations, the local test stack
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `supabase/`
 
 Root context: `/CLAUDE.md`. Table-by-table reference and the rule behind each constraint:
 `docs/guides/db-guidelines.md` §11.
@@ -46,12 +47,12 @@ npm run check
 
 Rules these migrations paid for:
 
-- **Unpushed: 122 `review_events`** (PR 1 of `docs/plans/review-page-plan.md`) — `review_tasks`,
-  `review_items`, and the insert-only `review_events` (no UPDATE/DELETE/TRUNCATE grant for anyone,
-  `service_role` included; an item or task with events cannot be deleted, so write tests leave their
-  events behind). anon/authenticated have no grant on tasks or items (the blind arm's proposal must
-  not reach a client); a reviewer reads only their own events. Additive: push it before the app that
-  has the two `/api/pipeline/review-*` endpoints. 120–121 belong to another unpushed branch.
+- **122 `review_events`** (live) — `review_tasks`, `review_items`, and the insert-only
+  `review_events` (no UPDATE/DELETE/TRUNCATE grant for anyone, `service_role` included; an item or
+  task with events cannot be deleted, so write tests leave their events behind). anon/authenticated
+  have no grant on tasks or items (the blind arm's proposal must not reach a client); a reviewer reads
+  only their own events. 120–121 are on the unmerged branch `1882-extraction`; renumber past 126
+  before it merges.
 - **Deploy order is part of the migration.** App code that reads a new column or table needs the
   push first (104: an app ahead of it answered 500 on every series page). A migration that removes a
   grant, column or name old code uses needs the app first, or both in one deploy (101, 095). Say
