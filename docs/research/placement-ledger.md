@@ -29,6 +29,10 @@ in a session scratchpad and is not yet reproducible from the repo: do not cite i
 - Any error rate with an interval for human marks, and seconds per item for placement.
 - Whether L7014 is in Allmaps under another image URL; corner-level visuals for 561 and Tonkin 1:25k; drafts and unplaced sheets.
 
+## Gates fixed before the run
+
+**Trained tick reader (written 2026-11-30, before any training).** Test set: the 207 labelled crops on the 179 sheets with hand labels (`tick-labels-sample60{,b,c,d}.json`); train only on crops from the other 181 sheets. Baseline to beat, Tesseract reader `108c948b`: 162 correct, 20 read but wrong, 25 empty; other-value false-accept crops 11, neighbour 2; no-label crops accepted 0 of 22. **Kill:** correct accepts do not rise above 162, or other-value false accepts rise above 11, or neighbour false accepts rise above 2, or any no-label crop is accepted. Also reported: accuracy on test values never seen in training; the trained reader alone, with Tesseract as a veto, and Tesseract alone (a combination of two readers counts as one reader). Weights path and commit go in the ledger row when it runs.
+
 ## Blocked or unfinished
 
 - `work/tonkin-1950/score.py` reads the hand-edit corners in file order and reports 12,886 px for Hải Phòng; the order must be sorted first (`pair_score.py` does).
