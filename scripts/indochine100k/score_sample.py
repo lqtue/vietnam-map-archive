@@ -1,4 +1,4 @@
-"""Score the local reader on the hand-labelled crops (three samples, 30 per axis each).
+"""Score the local reader on the hand-labelled crops (four samples, 30 per axis each).
 
 python3 score_sample.py <tick-harvest dir>   (crops in <dir>/crops)
 Labels were read by eye before looking at any reader output; label null = no grade label in the
@@ -13,7 +13,7 @@ from tick_reader import read_grade
 
 d = Path(sys.argv[1])
 root = Path(__file__).resolve().parents[2] / "work/indochine-100k"
-lab = [o for f in ("tick-labels-sample60.json", "tick-labels-sample60b.json", "tick-labels-sample60c.json")
+lab = [o for f in ("tick-labels-sample60.json", "tick-labels-sample60b.json", "tick-labels-sample60c.json", "tick-labels-sample60d.json")
        for o in json.loads((root / f).read_text())]
 ok = wrong = empty = none_ok = none_false = skipped = 0
 for o in lab:
