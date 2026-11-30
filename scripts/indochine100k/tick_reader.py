@@ -52,7 +52,7 @@ def variants(im):
     yield big(3).point(lambda p: 255 if p > 128 else 0)
 
 
-def read_grade(im, axis=None):
+def read_grade(im, axis=None, whole_ok=False):
     whole = None
     for v in variants(im):
         for psm in (7, 6):
@@ -63,7 +63,7 @@ def read_grade(im, axis=None):
                 val = parse(line, axis)
                 if val is not None:
                     return val
-                if whole is None:
+                if whole is None and whole_ok:
                     whole = parse_whole(line, axis)
     return whole
 
