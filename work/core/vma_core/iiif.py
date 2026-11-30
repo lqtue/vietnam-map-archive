@@ -888,7 +888,7 @@ def get_image_info(iiif_base: str, retries: int = 3) -> dict:
     dimensions avoids server-side scaling and is cheaper/faster.
     scale_factors describe the tile pyramid: factor N means full_w // N pixels wide.
     """
-    url = f"{iiif_base}/info.json"
+    url = _r2_tile_url(f"{iiif_base}/info.json")  # R2 route when VMA_TILES_R2=1: no Worker quota
     for attempt in range(retries):
         try:
             resp = _vma_get(url, timeout=45)
