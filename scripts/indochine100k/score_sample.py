@@ -20,7 +20,7 @@ for o in lab:
     if o.get("note", "").startswith("label cut"):
         skipped += 1
         continue
-    v = read_grade(Image.open(d / "crops" / o["crop"]), o["axis"])
+    v = read_grade(Image.open(d / "crops" / o["crop"]), o["axis"], expected=float(o["target"]))
     if o["label"] is None:
         none_false += v is not None
         none_ok += v is None

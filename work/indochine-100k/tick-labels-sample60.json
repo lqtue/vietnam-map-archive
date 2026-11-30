@@ -222,7 +222,8 @@
   "target": "114.0",
   "stage": "local read empty",
   "reader": null,
-  "label": null
+  "label": 114.0,
+  "note": "whole grade only, no minutes printed; relabelled 2026-11-30 after review (was null, a mislabel: the crop shows 114ᵍ)"
  },
  {
   "i": 25,
