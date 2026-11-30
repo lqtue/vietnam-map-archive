@@ -68,6 +68,7 @@ def link(target, label, files):
 def render_atlas(model, files):
     out = [
         "# Atlas — where things live",
+        "Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `docs/`, `work/`, `scripts/`",
         "",
         HEADER,
         "",

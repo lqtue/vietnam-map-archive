@@ -1,4 +1,5 @@
 # work/ — the pipelines
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `work/`
 
 Root context: `/CLAUDE.md`. What every folder here is: `work/README.md`; which layer owns it: `docs/ATLAS.md`.
 The shared Python environment is `work/ocr/.venv`. The code
