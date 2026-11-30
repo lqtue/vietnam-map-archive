@@ -55,7 +55,7 @@ def annotation(iiif, w, h, gcps, mask, transformation=None, ndigits=0):
 
 
 def store(files, method, apply=False, replace_public=False, origin="script", datum=None,
-          derived_from=None, allmaps=False):
+          derived_from=None, allmaps=False, go_live=False, allow_few_points=False):
     """Hand annotation files (each `<map-uuid>.json`) to georef_write.mjs. Dry unless `apply`.
 
     `method` is required (what anchored the placement; the writer lists the choices).
@@ -82,6 +82,8 @@ def store(files, method, apply=False, replace_public=False, origin="script", dat
         cmd += ["--derived-from", derived_from]
     cmd += (["--apply"] if apply else []) + (["--replace-public"] if replace_public else [])
     cmd += ["--allmaps"] if allmaps else []
+    cmd += ["--go-live"] if go_live else []
+    cmd += ["--allow-few-points"] if allow_few_points else []
     code = subprocess.run(cmd + [str(f) for f in files]).returncode
     if code not in (0, 3):
         raise SystemExit(f"georef_write.mjs failed (exit {code})")
