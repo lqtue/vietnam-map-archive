@@ -139,3 +139,59 @@ def read_all_nn(im, axis, net):
             best = {"full": v[1] if v[0] == "full" else None,
                     "whole": v[1] if v[0] == "whole" else None, "conf": conf}
     return best
+
+
+# ---- Constrained scoring: P(expected label | crop) among every legal label on the axis -------------
+# (Strauss et al. 2016 style: score the candidate with the CTC forward pass instead of trusting a free
+# read.) The lexicon is every tick label the axis can print: whole.minutes for each tenth, plus the
+# whole-grade form of each whole grade. The threshold tau and the floor on log p(expected) are set on
+# validation sheets (calibrate_nn.py), never on the test crops.
+_LEX = {}
+
+
+def lexicon(axis):
+    """[(value, form, text)] for every legal label: form 'full' (114g70) or 'whole' (114g)."""
+    if axis not in _LEX:
+        n, lo, hi = WHOLE[axis]
+        out = []
+        for t in range(lo * 10, hi * 10 + 10):
+            v = t / 10
+            out.append((v, "full", text_for(v)))
+            if t % 10 == 0:
+                out.append((v, "whole", text_for(v, True)))
+        _LEX[axis] = out
+    return _LEX[axis]
+
+
+@torch.no_grad()
+def read_lex(im, axis, net):
+    """{'axis', 'chains': [{'lp': log p(text | chain) for every lexicon entry, 'free': greedy text}]}."""
+    g = np.array(im.convert("L"))
+    lex = lexicon(axis)
+    flat = torch.tensor([VOCAB.index(c) + 1 for _, _, t in lex for c in t], dtype=torch.long)
+    lens = torch.tensor([len(t) for _, _, t in lex], dtype=torch.long)
+    chains = []
+    for ch in candidates(g, axis):
+        lp = net(tensor(label_region(g, ch))[None])[:, 0]  # (T, C)
+        T = lp.shape[0]
+        loss = torch.nn.functional.ctc_loss(lp[:, None, :].expand(T, len(lex), lp.shape[1]), flat,
+                                            torch.full((len(lex),), T, dtype=torch.long), lens,
+                                            blank=0, reduction="none", zero_infinity=False)
+        chains.append({"lp": [round(-x, 3) for x in loss.tolist()], "free": decode(lp)[0]})
+    return {"axis": axis, "chains": chains}
+
+
+def posterior(entry, expected):
+    """(P(expected | crop) among the lexicon, log p(expected text)), best chain; (0, -inf) if no chain."""
+    lex = lexicon(entry["axis"])
+    idx = [i for i, (v, f, _) in enumerate(lex) if abs(v - expected) < 1e-6]
+    best = (0.0, float("-inf"))
+    if not idx:
+        return best
+    for ch in entry["chains"]:
+        lp = torch.tensor(ch["lp"])
+        le = torch.logsumexp(lp[idx], 0).item()
+        post = float(np.exp(le - torch.logsumexp(lp, 0).item()))
+        if le > best[1]:
+            best = (post, le)
+    return best

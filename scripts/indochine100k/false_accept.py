@@ -2,6 +2,9 @@
 
 python3 false_accept.py <tick-harvest dir> <reads.json> [<more reads.json> ...]
 
+READER=nnlex scores every legal label with the CTC forward pass (tick_nn.read_lex) and accepts the
+expected tick when P(expected | crop) >= NN_TAU and log p(expected) >= NN_FLOOR (both set on
+validation sheets by calibrate_nn.py, never here).
 With READER=nn and NN_WEIGHTS=<weights.pt> (work/ocr/.venv-train interpreter) the crops are read by
 tick_nn instead of Tesseract. Give several caches to score them together: a crop is accepted only
 when every reader passes (the second reader is a veto; the pair counts as one reader).
@@ -33,6 +36,10 @@ def one(args):
 
 
 def compute(todo, crops):
+    if os.environ.get("READER") == "nnlex":
+        from tick_nn import load, read_lex
+        net = load(os.environ["NN_WEIGHTS"])
+        return [read_lex(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
     if os.environ.get("READER") == "nn":
         from tick_nn import load, read_all_nn
         net = load(os.environ["NN_WEIGHTS"])
@@ -46,6 +53,10 @@ def accepts(rs, expected):
 
 
 def gate(r, expected):
+    if "chains" in r:  # tick_nn.read_lex entry: P(expected | crop) among all legal labels, plus a floor
+        from tick_nn import posterior
+        post, logp = posterior(r, expected)
+        return post >= float(os.environ["NN_TAU"]) and logp >= float(os.environ["NN_FLOOR"])
     if r["full"] is not None and abs(r["full"] - expected) < TOL:
         return True
     return r["whole"] is not None and abs(expected - round(expected)) < 1e-6 and abs(r["whole"] - expected) < TOL
