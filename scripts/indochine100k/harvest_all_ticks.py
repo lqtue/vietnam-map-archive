@@ -20,6 +20,10 @@ sys.path.insert(0, str(HERE))
 spec = importlib.util.spec_from_file_location("ig", HERE / "indochine100k_georef.py")
 ig = importlib.util.module_from_spec(spec); sys.modules["ig"] = ig
 spec.loader.exec_module(ig)
+from dotenv import load_dotenv
+load_dotenv(".env")  # VMA_IIIF_KEY may live in the main checkout's gitignored .env
+if not os.environ.get("VMA_IIIF_KEY"):
+    print("warning: VMA_IIIF_KEY is not set; iiif.maparchive.vn will probably answer 429", flush=True)
 import gemini_client as G
 G.extract_labels = lambda *a, **k: {"value": ""}  # never call Gemini
 
