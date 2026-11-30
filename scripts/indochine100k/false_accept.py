@@ -1,6 +1,10 @@
 """Score the local tick reader on the hand labels, and run the false-accept test (negative set).
 
-python3 false_accept.py <tick-harvest dir> [reads.json]
+python3 false_accept.py <tick-harvest dir> <reads.json> [<more reads.json> ...]
+
+With READER=nn and NN_WEIGHTS=<weights.pt> (work/ocr/.venv-train interpreter) the crops are read by
+tick_nn instead of Tesseract. Give several caches to score them together: a crop is accepted only
+when every reader passes (the second reader is a veto; the pair counts as one reader).
 
 Every hand-labelled crop (four label files) is read once with tick_reader.read_all, cached in
 reads.json. The audit gate accepts a crop when the full read is within 0.015 of the expected tick
@@ -10,13 +14,12 @@ value, or when the read is a whole grade equal to an expected whole-grade tick. 
     tick, label +-0.1 or +-0.2, or (b) any other label value on the same axis.
 No-label crops must give no accept at all. Run with the work/ocr/.venv interpreter."""
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from PIL import Image
-
-from tick_reader import read_all
 
 TOL = 0.015
 ROOT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
@@ -24,8 +27,22 @@ FILES = [f"tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")]
 
 
 def one(args):
+    from tick_reader import read_all  # Tesseract; the training venv has no pytesseract
     path, axis = args
     return read_all(Image.open(path), axis)
+
+
+def compute(todo, crops):
+    if os.environ.get("READER") == "nn":
+        from tick_nn import load, read_all_nn
+        net = load(os.environ["NN_WEIGHTS"])
+        return [read_all_nn(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
+    with ProcessPoolExecutor(6) as ex:
+        return list(ex.map(one, [(crops / o["crop"], o["axis"]) for o in todo]))
+
+
+def accepts(rs, expected):
+    return all(gate(r, expected) for r in rs)
 
 
 def gate(r, expected):
@@ -36,28 +53,30 @@ def gate(r, expected):
 
 def main():
     crops = Path(sys.argv[1]) / "crops"
-    cache = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("reads.json")
+    caches = [Path(a) for a in sys.argv[2:]] or [Path("reads.json")]
+    cache = caches[0]
     lab = [o for f in FILES for o in json.loads((ROOT / f).read_text())
            if not o.get("note", "").startswith("label cut")]
     reads = json.loads(cache.read_text()) if cache.exists() else {}
     todo = [o for o in lab if o["crop"] not in reads]
     if todo:
-        with ProcessPoolExecutor(6) as ex:
-            for o, r in zip(todo, ex.map(one, [(crops / o["crop"], o["axis"]) for o in todo])):
-                reads[o["crop"]] = r
+        for o, r in zip(todo, compute(todo, crops)):
+            reads[o["crop"]] = r
         cache.write_text(json.dumps(reads))
+    others = [json.loads(c.read_text()) for c in caches[1:]]
     pool = {ax: sorted({round(o["label"], 1) for o in lab if o["axis"] == ax and o["label"] is not None})
             for ax in ("longitude", "latitude")}
     n = ok = wrong_read = empty = nb_crops = ot_crops = nolabel = nolabel_acc = 0
     for o in lab:
         r = reads[o["crop"]]
+        rs = [r] + [x[o["crop"]] for x in others]
         any_read = r["full"] is not None or r["whole"] is not None
         if o["label"] is None:
             nolabel += 1
-            nolabel_acc += any(gate(r, v) for v in pool[o["axis"]])
+            nolabel_acc += any(accepts(rs, v) for v in pool[o["axis"]])
             continue
         n += 1
-        if gate(r, o["label"]):
+        if accepts(rs, o["label"]):
             ok += 1
             continue
         if not any_read:
@@ -65,8 +84,8 @@ def main():
         else:
             wrong_read += 1
         nb = [round(o["label"] + d, 1) for d in (-0.2, -0.1, 0.1, 0.2)]
-        nb_crops += any(gate(r, v) for v in nb)
-        ot_crops += any(gate(r, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
+        nb_crops += any(accepts(rs, v) for v in nb)
+        ot_crops += any(accepts(rs, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
     print(f"labelled crops {n}: accepted-correct {ok}, read-but-not-accepted {wrong_read}, empty {empty}")
     print(f"false-accept crops: neighbour tick {nb_crops}, any other axis value {ot_crops}")
     print(f"no-label crops {nolabel}: accepted against some value {nolabel_acc}")

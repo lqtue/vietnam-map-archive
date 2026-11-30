@@ -45,14 +45,23 @@ def box(chain):
             max(b[0] + b[2] for b in chain), max(b[1] + b[3] for b in chain))
 
 
-def has_second_line(chain, g):
-    """True when glyph ink sits just under the label (stacked label). Fused digits (40) make blobs
-    wider than a glyph, so this looks at blobs up to 120 px wide: two blobs, or one of digit height."""
+def second_line_box(chain, g):
+    """Box (x0, y0, x1, y1) of the glyph ink just under the label, or None. Fused digits (40) make
+    blobs wider than a glyph, so this looks at blobs up to 120 px wide: two blobs, or one of digit
+    height."""
     bl = blobs(g, 120)
     x0, y0, x1, y1 = box(chain)
     h = y1 - y0
     under = [b for b in bl if y1 - h * 0.2 < b[1] < y1 + 2.0 * h and b[0] < x1 + h and b[0] + b[2] > x0 - h]
-    return len(under) >= 2 or any(b[3] >= 0.6 * h for b in under)
+    if len(under) >= 2 or any(b[3] >= 0.6 * h for b in under):
+        return (min(b[0] for b in under), min(b[1] for b in under),
+                max(b[0] + b[2] for b in under), max(b[1] + b[3] for b in under))
+    return None
+
+
+def has_second_line(chain, g):
+    """True when glyph ink sits just under the label (stacked label)."""
+    return second_line_box(chain, g) is not None
 
 
 def looks_whole_only(chain, g, axis):
