@@ -33,6 +33,16 @@ def parse(text, axis=None):
     return None
 
 
+def parse_whole(text, axis=None):
+    """Whole grade only (114g, no minutes): n digits, or n+1 when the g is read as a digit.
+    Weaker than parse(); read_grade uses it only when no full value was read."""
+    d = re.sub(r"\D", "", text)
+    for ax, n, lo, hi in (("longitude", 3, 100, 130), ("latitude", 2, 10, 27)):
+        if axis in (None, ax) and len(d) in (n, n + 1) and lo <= int(d[:n]) <= hi:
+            return float(int(d[:n]))
+    return None
+
+
 def variants(im):
     g = im.convert("L")
     big = lambda s: g.resize((g.width * s, g.height * s))
@@ -43,6 +53,7 @@ def variants(im):
 
 
 def read_grade(im, axis=None):
+    whole = None
     for v in variants(im):
         for psm in (7, 6):
             t = pytesseract.image_to_string(v, config=f"--psm {psm} {CONFIG}")
@@ -52,7 +63,9 @@ def read_grade(im, axis=None):
                 val = parse(line, axis)
                 if val is not None:
                     return val
-    return None
+                if whole is None:
+                    whole = parse_whole(line, axis)
+    return whole
 
 
 if __name__ == "__main__":

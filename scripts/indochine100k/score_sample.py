@@ -1,7 +1,8 @@
-"""Score the local reader on the 60 hand-labelled crops (seed 20261201, 30 per axis).
+"""Score the local reader on the hand-labelled crops (two samples, 30 per axis each).
 
 python3 score_sample.py <tick-harvest dir>   (crops in <dir>/crops)
-Labels were read by eye before looking at any reader output; null = no grade label in the crop."""
+Labels were read by eye before looking at any reader output; label null = no grade label in the
+crop; a `note` starting "label cut" means the crop cut the label off, so it is skipped."""
 import json
 import sys
 from pathlib import Path
@@ -11,9 +12,14 @@ from PIL import Image
 from tick_reader import read_grade
 
 d = Path(sys.argv[1])
-lab = json.loads((Path(__file__).resolve().parents[2] / "work/indochine-100k/tick-labels-sample60.json").read_text())
-ok = wrong = empty = none_ok = none_false = 0
+root = Path(__file__).resolve().parents[2] / "work/indochine-100k"
+lab = [o for f in ("tick-labels-sample60.json", "tick-labels-sample60b.json")
+       for o in json.loads((root / f).read_text())]
+ok = wrong = empty = none_ok = none_false = skipped = 0
 for o in lab:
+    if o.get("note", "").startswith("label cut"):
+        skipped += 1
+        continue
     v = read_grade(Image.open(d / "crops" / o["crop"]), o["axis"])
     if o["label"] is None:
         none_false += v is not None
@@ -26,4 +32,4 @@ for o in lab:
         wrong += 1
         print(f"wrong #{o['i']}: label {o['label']} read {v} expected {o['target']}")
 print(f"labelled {ok + wrong + empty}: correct {ok}, wrong {wrong}, empty {empty}; "
-      f"no-label crops {none_ok + none_false}: false reads {none_false}")
+      f"no-label crops {none_ok + none_false}: false reads {none_false}; cut-off skipped {skipped}")

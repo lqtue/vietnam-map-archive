@@ -1734,11 +1734,11 @@ TICK_READERS = set()  # which readers tick_label used since the audit cleared it
 def tick_label(d, along, rim, axis, side):
     """Read the grade figure beside a detected tick from the cached edge strip."""
     if axis == "longitude":
-        patch = d[max(0, along - 135):along + 135, max(0, round(rim) - 170):round(rim) + 30].T
+        patch = d[max(0, along - 200):along + 200, max(0, round(rim) - 170):round(rim) + 30].T
         if side == "B":
             patch = patch[::-1]
     else:
-        patch = d[max(0, along - 125):along + 125, max(0, round(rim) - 210):round(rim) + 30]
+        patch = d[max(0, along - 125):along + 125, max(0, round(rim) - 280):round(rim) + 30]
         if side == "R":
             patch = patch[:, ::-1]
     if min(patch.shape) < 40:
