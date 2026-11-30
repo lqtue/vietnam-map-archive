@@ -17,6 +17,8 @@ in a session scratchpad and is not yet reproducible from the repo: do not cite i
 | Production audit | `node --env-file=.env scripts/geo_audit.mjs` | 2026-11-30: 1,594 maps, 97 fail, 130 warn (not broken down); 10 sheets under 4 control points, 2 image mismatches (PR #134) |
 | Printed-tick census, 11 sheets, 150 m | `work/indochine-100k/printed-audit.json` (local output, untracked) via `indochine100k_georef.py audit` on branch `indochine-printed-audit` / `audit-main` | 9 fail, 2 pass, worst about 970 m. Small; 4 of 11 were calibration sheets; one calibration sheet failed against its written prediction |
 | Local tick reader on hand-labelled crops | `scripts/indochine100k/tick_reader.py`, `work/indochine-100k/tick-labels.json` (branch `audit-main`, crops are not committed) | 24 of 27 right, 1 wrong, 2 empty; 3 false reads on 21 non-label crops. Tuned on the same crops: optimistic |
+| Tick reader, four blind hand-labelled samples (Indochine 1:100k only) | branch `audit-main` (local, `108c948b`): `scripts/indochine100k/false_accept.py <tick-harvest dir> reads.json` (score, false-accept test), `score_sample.py`; labels `work/indochine-100k/tick-labels-sample60{,b,c,d}.json`; crops not committed, from `work/indochine-100k/tick-harvest/` | 2026-11-30, 207 labelled crops (11 cut-off skipped): 162 correct, 20 read but wrong, 25 empty; old reader 119 / 14 / 73. False accepts (a wrong read that passes against a neighbour tick ±0.2 / any other label value on the axis): 2 / 11 crops, old reader 2 / 6. 22 no-label crops, 0 accepted. Crops are random, not whole held-out sheets; one series, one typeface. Label #24 was corrected after review (was "no label"; the crop shows 114ᵍ) |
+| Sheet-level tick coverage, replay of the harvest (lower bound) | `scripts/indochine100k/sheet_coverage.py <tick-harvest dir> reads.json` (`audit-main`, `5c565c21`) | 2026-11-30, 360 sheets, new reader on the old harvest crops: longitude pair on one side 239, latitude 87, both axes 87. Lower bound only: the harvest stopped at the first failed tick per pair and never tried latitude on 131 sheets where longitude failed, so ticks the new reader might read were never cropped. A fresh harvest needs tile fetches |
 
 ## Not measured
 
@@ -30,6 +32,7 @@ in a session scratchpad and is not yet reproducible from the repo: do not cite i
 ## Blocked or unfinished
 
 - `work/tonkin-1950/score.py` reads the hand-edit corners in file order and reports 12,886 px for Hải Phòng; the order must be sorted first (`pair_score.py` does).
+- A harvest that tries every interior tick on both axes (fetches tiles; do after 07:00 local with `VMA_TILES_R2=1`, ask first). Needed for a real sheet-level coverage number and for training crops.
 - Gemini keys were exhausted on 2026-11-30; the printed-tick audit cannot finish a sample until they reset or the local reader is proven.
 - PR #134 (guards) and PR #135 (seam tool) await review.
 - The 11 re-recorded Tonkin 1950 version rows carry a `method_ref` at an unmerged commit and a local `derived_from`; rows are append-only.
