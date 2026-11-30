@@ -1,4 +1,5 @@
 # CLAUDE.md — the paper
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `docs/paper/`
 
 *Blind by construction: verifying a georeferenced map series when the check shares the error.*
 Loads when you open a file in `docs/paper/`. Repo-wide rules are in the root `CLAUDE.md`.

@@ -1,4 +1,5 @@
 # CLAUDE.md
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `docs/README.md`, the five instruction files below
 
 Vietnam Map Archive (VMA): Vietnam's places, kept through time. It ties maps, documents, photos and
 writings to the place and time they describe (link, the core), saves what could be lost (keep) and

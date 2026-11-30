@@ -1,4 +1,5 @@
 # src/lib — the rules for this tree
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `src/lib/`
 
 Root context: `/CLAUDE.md`. Full map-runtime reference: `docs/guides/architecture.md` — read it
 before touching the OpenLayers layer; what follows is only the shape.

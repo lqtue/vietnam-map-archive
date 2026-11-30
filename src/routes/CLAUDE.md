@@ -1,4 +1,5 @@
 # src/routes — surfaces and the API contract
+Updated: 2026-11-30 · Review by: 2026-12-31 · Indexes: `src/routes/`
 
 Root context: `/CLAUDE.md`. Library-side rules (layering, the map runtime, the component
 vocabulary): `src/lib/CLAUDE.md`. Per-route API reference: `docs/guides/api.md`.
