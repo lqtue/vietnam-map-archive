@@ -24,6 +24,25 @@ from dotenv import load_dotenv
 load_dotenv(".env")  # VMA_IIIF_KEY may live in the main checkout's gitignored .env
 if not os.environ.get("VMA_IIIF_KEY"):
     print("warning: VMA_IIIF_KEY is not set; iiif.maparchive.vn will probably answer 429", flush=True)
+# Fail closed: a bulk job must not spend the Worker's free daily quota, which the public site shares.
+import collections
+from urllib.parse import urlparse
+import requests
+_real_get = requests.get
+HOSTS = collections.Counter()
+
+
+def _guarded_get(url, *a, **k):
+    host = urlparse(url).netloc
+    HOSTS[host] += 1
+    if host == "iiif.maparchive.vn":
+        raise RuntimeError("blocked: bulk jobs use tiles.maparchive.vn (set VMA_TILES_R2=1), never the Worker host")
+    return _real_get(url, *a, **k)
+
+
+requests.get = _guarded_get
+if not os.environ.get("VMA_TILES_R2"):
+    sys.exit("set VMA_TILES_R2=1: this job must read tiles from R2, not the Worker")
 import gemini_client as G
 G.extract_labels = lambda *a, **k: {"value": ""}  # never call Gemini
 
@@ -137,8 +156,8 @@ def main():
                 print(f"stopped: {MAX_ERRORS} sheets in a row failed; quota or network?", flush=True)
                 sys.exit(1)
             if n % 10 == 0:
-                print(f"harvest: {n}/{len(todo)} sheets", flush=True)
-    print("harvest done", flush=True)
+                print(f"harvest: {n}/{len(todo)} sheets; requests by host {dict(HOSTS)}", flush=True)
+    print(f"harvest done; requests by host {dict(HOSTS)}", flush=True)
 
 
 main()
