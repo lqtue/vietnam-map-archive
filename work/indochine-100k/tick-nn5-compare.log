@@ -1,0 +1,11 @@
+== g1 tick-nn3: false-accept crops 0 of 300; correct 241 of 264
+== g2 tick-nn3: false-accept crops 0 of 298; correct 237 of 265
+== g3 tick-nn3: false-accept crops 0 of 299; correct 243 of 261
+== s325 testhalf tick-nn3: false-accept crops 0 of 94; correct 23 of 49
+== lon325 testhalf tick-nn3: false-accept crops 0 of 59; correct 45 of 55
+== g1 tick-nn5: false-accept crops 0 of 300; correct 244 of 264
+== g2 tick-nn5: false-accept crops 0 of 298; correct 235 of 265
+== g3 tick-nn5: false-accept crops 0 of 299; correct 242 of 261
+== s325 testhalf tick-nn5: false-accept crops 0 of 94; correct 24 of 49
+== lon325 testhalf tick-nn5: false-accept crops 0 of 59; correct 43 of 55
+(false_accept.py, NN_WIN=1.0 LABELS=<set> NN_WEIGHTS=<w>/weights.pt READER=nnlex3 NN_NOWHOLE=1 NN_TAU=3 NN_G=-1; per-crop outcomes in tick-nn5/eval/)
