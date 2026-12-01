@@ -152,6 +152,14 @@ export const DESTINATIONS: Destination[] = [
     keywords: 'project mission team who',
   },
   {
+    href: '/research',
+    label: 'Research',
+    hint: 'Topics, studies and their results',
+    group: 'Read',
+    role: 'anyone',
+    keywords: 'studies projects georeferencing ocr gazetteer sources method',
+  },
+  {
     href: '/blog',
     label: 'Blog',
     hint: 'Research and build notes',

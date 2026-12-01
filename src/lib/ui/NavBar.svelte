@@ -93,6 +93,7 @@
   // One page lights one nav item. The old rules overlapped on /explore, so
   // Catalog and Tools both looked active there.
   $: activeCatalog = path.startsWith('/catalog');
+  $: activeResearch = path.startsWith('/research');
   $: activeAbout = path.startsWith('/about');
   $: activeBlog = path.startsWith('/blog');
   $: activeTools = ['/explore', '/scan', '/contribute', '/admin', '/screens', '/directory'].some(
@@ -126,6 +127,7 @@
         >{$t('Institutions')}</a
       >
     </NavDropdown>
+    <a href="/research" class="nav-link" class:active={activeResearch}>{$t('Research')}</a>
     <a href="/about" class="nav-link" class:active={activeAbout}>{$t('About')}</a>
     <a href="/blog" class="nav-link" class:active={activeBlog}>{$t('Blog')}</a>
 
@@ -305,6 +307,7 @@
       <a href="/catalog/institutions" class="drawer-link drawer-sublink" on:click={closeDrawer}
         >{$t('Institutions')}</a
       >
+      <a href="/research" class="drawer-link" on:click={closeDrawer}>{$t('Research')}</a>
       <a href="/about" class="drawer-link" on:click={closeDrawer}>{$t('About')}</a>
       <a href="/blog" class="drawer-link" on:click={closeDrawer}>{$t('Blog')}</a>
 

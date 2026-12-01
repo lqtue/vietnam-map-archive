@@ -68,6 +68,7 @@ The group in parentheses is the SvelteKit layout group, not part of the URL. Bot
 | `/catalog/institutions/[slug]` | One holding institution: its series, published maps and external source records | `src/routes/(editorial)/catalog/institutions/[slug]/` |
 | `/catalog/cartomundi/[id]` | One CartoMundi series: its sheets and item-level rights evidence | `src/routes/(editorial)/catalog/cartomundi/[id]/` |
 | `/changelog` | Every release, from `releases.ts` | `src/routes/(editorial)/changelog/` |
+| `/research` | Research topics, cards and projects, from `cards.ts`; `tests/research.spec.ts` checks every cited path | `src/routes/(editorial)/research/` |
 | `/directory` | All pages, one list (the palette destinations) | `src/routes/(editorial)/directory/` |
 | `/screens` | Every design-system component on one page; for whoever builds the UI | `src/routes/(editorial)/screens/` |
 | `/login`, `/profile` | Sign in; the signed-in reader's own page (303 to `/login` without a session) | `src/routes/(editorial)/{login,profile}/` |
@@ -161,7 +162,7 @@ Google retired the sitelinks searchbox.
 say so itself.
 
 - `(editorial)` — public pages with nav/footer: `/`, `/catalog`, `/catalog/[id]`,
-  `/catalog/place/[name]`, `/about`, `/blog`, `/blog/[slug]`, `/directory`, `/screens`, `/profile`,
+  `/catalog/place/[name]`, `/about`, `/research`, `/blog`, `/blog/[slug]`, `/directory`, `/screens`, `/profile`,
   `/login`, `/contribute`, `/contribute/georef`, `/admin`. There is no `/signup`.
 
 **/catalog is one column, top down** (Sept 2026). It was a 260px `FacetRail` of counted chips beside
@@ -241,7 +242,7 @@ Four registers. The register decides the shell and the CSS.
 
 #### Editorial
 
-`/`, `/about`, `/blog`, `/blog/[slug]`, `/catalog`, `/contribute`, `/contribute/georef`, `/login`,
+`/`, `/about`, `/research`, `/blog`, `/blog/[slug]`, `/catalog`, `/contribute`, `/contribute/georef`, `/login`,
 `/profile`, `/admin?tab=bulk`, `/admin?tab=scout`.
 
 Nav and footer come from the group layout, so a page renders only its own body:
