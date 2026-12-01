@@ -130,8 +130,8 @@ export const cards: Card[] = [
       {
         key: 'indochine-tick-audit',
         label: 'Printed-edge reader, Indochine 1:100,000',
-        where: 'branch',
-        source: 'placement-ledger',
+        where: 'private',
+        source: '',
       },
       {
         key: 'georef-blind',

@@ -12,6 +12,10 @@ import { execFileSync } from 'node:child_process';
 import { cards, topics, projects } from '../src/routes/(editorial)/research/cards';
 import { posts } from '../src/routes/(editorial)/blog/posts';
 
+/** CI clones one commit deep: no other branch, no old commit. Those two checks run on a full clone. */
+const shallow =
+  execFileSync('git', ['rev-parse', '--is-shallow-repository']).toString().trim() === 'true';
+
 const studies = cards.flatMap((c) => c.studies.map((s) => [c.key, s] as const));
 
 test('every repo path a card cites exists', () => {
@@ -22,6 +26,7 @@ test('every repo path a card cites exists', () => {
 });
 
 test('every commit a card cites is known to git', () => {
+  test.skip(shallow, 'shallow clone');
   const unknown = studies
     .filter(([, s]) => s.where === 'commit')
     .filter(([, s]) => {
@@ -34,6 +39,24 @@ test('every commit a card cites is known to git', () => {
     })
     .map(([c, s]) => `${c}: ${s.source}`);
   expect(unknown).toEqual([]);
+});
+
+test('every branch a card cites is on origin, so its link opens', () => {
+  test.skip(shallow, 'shallow clone');
+  const missing = studies
+    .filter(([, s]) => s.where === 'branch')
+    .filter(([, s]) => {
+      try {
+        execFileSync('git', ['rev-parse', '--verify', `refs/remotes/origin/${s.source}`], {
+          stdio: 'ignore',
+        });
+        return false;
+      } catch {
+        return true;
+      }
+    })
+    .map(([c, s]) => `${c}: ${s.source}`);
+  expect(missing).toEqual([]);
 });
 
 test('a private study carries no path, and a public one does', () => {
