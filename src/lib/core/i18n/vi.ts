@@ -325,6 +325,7 @@ export const vi: Record<string, string> = {
   'Each result names the files it comes from. Studies that stopped are listed too.':
     'Mỗi kết quả ghi rõ tệp gốc. Các nghiên cứu đã dừng cũng được liệt kê.',
   Studies: 'Các nghiên cứu',
+  Projects: 'Dự án',
   'files kept private': 'tệp không công khai',
   'Running now': 'Đang hoạt động',
   'Only two versions here carry a screenshot. The ones between them were never deployed anywhere they could be photographed, and their code no longer runs against the archive as it is now — a reconstruction would be a picture of something that never shipped.':

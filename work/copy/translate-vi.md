@@ -389,6 +389,7 @@ the catalogue.
 | The research built on the archive | Nghiên cứu dựa trên kho bản đồ |
 | Each result names the files it comes from. Studies that stopped are listed too. | Mỗi kết quả ghi rõ tệp gốc. Các nghiên cứu đã dừng cũng được liệt kê. |
 | Studies | Các nghiên cứu |
+| Projects | Dự án |
 | files kept private | tệp không công khai |
 
 ## 16 · Changelog
