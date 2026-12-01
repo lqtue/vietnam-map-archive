@@ -90,3 +90,31 @@ If v2w fails, report which part failed. Do not tune on these crops. The next ste
 the errors and claimed only on a new set.
 
 A ledger row goes on `placement-ledger` whether v2w passes or fails.
+
+## Addendum, 2026-12-01: Gemini readers (committed with 0 of 300 crops answered and no reader run)
+
+Two Gemini readers are added to gate 2, scored once after the label check under the same rule.
+Each passes or fails on its own.
+
+- **Models:** `gemini-3.1-flash-lite` (no thinking) and `gemini-3.5-flash-lite` (thinking level
+  "low"). These are the two cheapest models open to this key. `gemini-3.8-flash`, the audit's
+  default, is not tested.
+- **Prompt:** the audit's production prompt, **unchanged** (`gemini_read_blind.py`: `SYSTEM`,
+  `USER`). On gate 1, 3.1 Flash-Lite copied the prompt's example value `112g00` on three no-label
+  crops. The prompt is kept as it is, so gate 2 measures that behaviour again on new crops rather
+  than a fix made after seeing it.
+- **Input:** the crop alone, as it is, with no upscaling (production upscaled ×2).
+- **Parser:** strict (`GEMINI_STRICT=1`). A reply with more than two minute digits, such as
+  `17g690`, counts as no read. This fixes a fault in our own parser found on gate 1. There, the
+  loose parser turned `17g690` into 17.69 and counted it as 17.7, a false accept. With the strict
+  parser, gate 1's 3.1 Flash-Lite count is 15, not 16. The official gate-1 number stays 16.
+- **Commands:**
+
+  ```
+  GEMINI_STRICT=1 GEMINI_MODEL=gemini-3.1-flash-lite work/ocr/.venv/bin/python $S/gemini_read_blind.py tick-labels-blind300-2-checked.json work/indochine-100k/tick-harvest-all work/indochine-100k/tick-blind-2/reads-gemini31.json
+  GEMINI_STRICT=1 GEMINI_MODEL=gemini-3.5-flash-lite work/ocr/.venv/bin/python $S/gemini_read_blind.py tick-labels-blind300-2-checked.json work/indochine-100k/tick-harvest-all work/indochine-100k/tick-blind-2/reads-gemini35.json
+  ```
+
+  Then run `false_accept.py` with `LABELS=tick-labels-blind300-2-checked.json` on each cache.
+- **Cost:** about US$0.10 + $0.12, judging by gate 1. It is paid only with Tuệ's yes at scoring
+  time.

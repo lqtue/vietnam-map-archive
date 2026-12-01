@@ -6,8 +6,8 @@ work/ocr/.venv/bin/python gemini_read_blind.py <label json name> <tick-harvest-a
 GEMINI_MODEL=gemini-3.5-flash-lite or gemini-3.8-flash picks another model (thinking level "low", the lowest
 3.8 Flash accepts). Default gemini-3.1-flash-lite: the cheapest open to this key on 2026-12-01 at $0.25 per 1M input, $1.50 output
 (2.5-flash-lite, $0.10/$0.40, answers 404 "no longer available to new users").
-The prompt is the one the 100k audit used in production (indochine100k_georef.read_tick), unchanged, so this
-measures the reader the pipeline had. Only the crop image is sent: no label, target, sheet or reader output.
+The prompt is the one the 100k audit used in production (indochine100k_georef.read_tick), unchanged. The crop
+is sent without the production x2 upscale, so this is close to, not exactly, the reader the pipeline had. Only the crop image is sent: no label, target, sheet or reader output.
 The crop is sent as it is, with no upscaling. Writes a Tesseract-shaped cache, {"full": v|None, "whole": v|None,
 "raw": text}, which false_accept.py scores with its default gate. Responses are also cached by image hash
 in <reads dir>/gemini_cache; token use is logged in <reads dir>/gemini-calls.jsonl.
@@ -33,9 +33,13 @@ USER = ("Read the {axis} grade value printed next to the short black tick. "
 SCHEMA = {"type": "object", "properties": {"value": {"type": "string"}}, "required": ["value"]}
 
 
-def parse(text):
-    """{'full': v, 'whole': v} from a reply such as 24G10', 113g90, 21G or ''."""
+def parse(text, strict=False):
+    """{'full': v, 'whole': v} from a reply such as 24G10', 113g90, 21G or ''.
+    strict (gate 2, GEMINI_STRICT=1): a reply with more than two minute digits (17g690) is no read. Gate 1 was
+    scored without it, so its 17g690 counted as 17.69, within tolerance of 17.7."""
     t = (text or "").strip()
+    if strict and re.search(r"(?:[gGᵍ°º]|\^g)\s*[,.;]?\s*\d{3,}", t):
+        return {"full": None, "whole": None}
     m = re.search(r"(\d{1,3})\s*(?:[gGᵍ°º]|\^g)\s*[,.;]?\s*(\d{1,2})", t)
     if m:
         mm = m[2] if len(m[2]) == 2 else m[2] + "0"
@@ -62,7 +66,8 @@ def main():
         reply = G.extract_labels(Image.open(crops / o["crop"]).convert("RGB"), system_prompt=SYSTEM,
                                  user_prompt=USER.format(axis=o["axis"]), schema=SCHEMA, model=MODEL, thinking=THINK,
                                  log_path=log, cache_dir=out.parent / "gemini_cache")
-        reads[o["crop"]] = {**parse(reply.get("value")), "raw": reply.get("value")}
+        reads[o["crop"]] = {**parse(reply.get("value"), strict=bool(os.environ.get("GEMINI_STRICT"))),
+                            "raw": reply.get("value")}
         out.write_text(json.dumps(reads))
     calls = [json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
     ti = sum(c["input_tokens"] or 0 for c in calls)
