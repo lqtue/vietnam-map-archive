@@ -24,9 +24,7 @@
   <PageHero
     eyebrow={$t('Research')}
     title={$t('The research built on the archive')}
-    sub={$t(
-      'Four lines of work. Each card gives a question, where it stands, and one result with its numbers; each result names the files it comes from. Studies that stopped stay on the page with the reason.'
-    )}
+    sub={$t('Four lines of work, each result with the files it comes from. Stopped studies stay.')}
   />
 
   <main class="editorial-main">
@@ -45,13 +43,17 @@
           <div>
             <h2 class="topic-title">{tp.title}</h2>
             <p class="topic-line">{tp.line}</p>
-            <p class="topic-about">{tp.about}</p>
+            <details class="topic-more">
+              <summary>{$t('About this topic')}</summary>
+              <p class="topic-about">{tp.about}</p>
+            </details>
           </div>
         </header>
         <div class="topic-cards">
           {#each byTopic.get(tp.key) ?? [] as c (c.key)}
             <ResearchCard
               title={c.title}
+              headline={c.headline}
               question={c.question}
               status={c.status}
               result={c.result}
@@ -129,6 +131,13 @@
     margin: 0.6rem 0 0;
     line-height: 1.6;
     color: var(--color-gray-500);
+  }
+
+  .topic-more summary {
+    margin-top: 0.5rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
   }
 
   .topic-cards {

@@ -40,6 +40,8 @@ export interface Card {
   title: string;
   question: string;
   status: Status;
+  /** One line with one number: what a reader sees before opening the card. */
+  headline: string;
   result: string;
   studies: Study[];
   /** Blog slugs that tell the story behind the card. */
@@ -109,6 +111,7 @@ export const cards: Card[] = [
     title: 'Checks that could fail',
     question: 'What does a check cost, and does it catch the errors it is meant to catch?',
     status: 'partial',
+    headline: 'A person spent at least 216 minutes on 1,224 OCR checks; 70% still wait.',
     result:
       'One person reviewing OCR labels spent at least 216 minutes on 1,224 decisions, and 70% of the 15,206 labels still wait for review. A trained reader of the printed map edges got 188 of 207 test crops right with no false accepts, but on a test set already seen, so it is not yet a pass.',
     studies: [
@@ -146,6 +149,7 @@ export const cards: Card[] = [
     title: 'Copies and independent witnesses',
     question: 'When two maps agree, is that a second witness or a copy?',
     status: 'done',
+    headline: 'The 1947 plans copy the 1942 sheet: not a second witness.',
     result:
       'The 1947 plans of Saigon repeat the 1942 sheet: 81% and 88% of their lines lie within 2 pixels of it, and of 5,585 readings one was kept as new, then withdrawn. They are not a second witness. For the US Army 1:50,000 survey, image features inside the neatline told the same sheet apart across two institutions on 11 of 11 sheets.',
     studies: [
@@ -171,6 +175,7 @@ export const cards: Card[] = [
     title: "Every source on Vietnam's places, and who holds it",
     question: 'What exists, who holds it, and what has the archive taken in?',
     status: 'partial',
+    headline: '1,594 maps held, 1,479 queued, and where the rest are.',
     result:
       'Held: 1,594 maps in the catalogue, 1,350 of them public. Queued: 1,479 more found at seven holders, of which 7 have been decided. Known but not yet in: 470 ANOM records, 532 Virtual Saigon titles, 142,036 French air photos of 1947–56, and 20,980 stele rubbings in the north.',
     studies: [
@@ -211,6 +216,7 @@ export const cards: Card[] = [
     question:
       'Can a survey of hundreds of sheets be placed from what it prints, with a check that holds bad sheets back?',
     status: 'partial',
+    headline: '269 of 437 US Army sheets sat 455 m off and passed their check.',
     result:
       "In the US Army's 1:50,000 survey, 269 of 437 sheets sat 395–528 m from where they belong (median 455 m), and each passed its own check. In the Indochine 1:100,000, 328 sheets pass and 23 are held back. The Tonkin atlas of 1950 was placed from its printed grid alone: 11 sheets, no point clicked by hand.",
     studies: [
@@ -253,6 +259,7 @@ export const cards: Card[] = [
     question:
       'What does it take to place one important sheet well, and to state its error honestly?',
     status: 'partial',
+    headline: "Rejoining the 1923 plan's four pieces halved its error.",
     result:
       'The 1923 plan of Saigon–Chợ Lớn is four pieces of linen with gaps of 15–40 m between them; rejoining the pieces cut the error on hand-traced blocks from 17.2 to 9.2 m (p90). The 1942 Chợ Lớn sheet sat 25 m to the north-west; a refit cut its p90 from 39.3 to 19.9 m.',
     studies: [
@@ -298,6 +305,7 @@ export const cards: Card[] = [
     question:
       'How many of the names a sheet prints does the OCR find, scored against the sheet itself?',
     status: 'done',
+    headline: 'The OCR found 298 of 375 names on the 1959 plan.',
     result:
       "On the 1959 plan of Saigon, the OCR found 298 of the 375 names in the sheet's own street index, and 94% of those sit in the grid square the index gives. On the 1950 Tonkin atlas, 23 of 50 commune names near Hà Nội are fully readable; the misses are tone marks.",
     studies: [
@@ -323,6 +331,7 @@ export const cards: Card[] = [
     title: 'Tracing streets and buildings',
     question: 'Can a model trace blocks, plots and buildings off an old sheet, and how do we know?',
     status: 'partial',
+    headline: 'A model with no training found 62% of 1882 blocks.',
     result:
       'A segmentation model used with no training found 62% of District 1 street blocks on the 1882 plan and 84% on the 1942 one; most misses are blocks merged together. On the 1882 plots and buildings, a colour pass scores 0.33 and 0.12, and those scores do not reproduce: fetching the scan again moves them by up to 0.13.',
     studies: [
@@ -362,6 +371,7 @@ export const cards: Card[] = [
     title: "Old places, today's city",
     question: 'What stands today where the 1882 plan prints a name?',
     status: 'waiting',
+    headline: '81% of 1882 street names fall within 15 m of a street today.',
     result:
       "81% of the street names printed on the 1882 plan fall within 15 m of a street of today. Links from each 1882 place to what stands there now are proposed by a machine and wait for a person's check.",
     studies: [
@@ -388,6 +398,7 @@ export const cards: Card[] = [
     question:
       'Can one area be traced from the 2025 reform back to 1882, each step with its own source?',
     status: 'stopped',
+    headline: 'Khánh Hội back to 1882: 3 of 7 steps had an independent source.',
     result:
       'For Khánh Hội and Vĩnh Hội (District 4), 3 of 7 steps have an independent source, and the test stopped at its deadline. The 1943 count of communes, 23,031, now rests on a primary figure.',
     studies: [
@@ -412,6 +423,7 @@ export const cards: Card[] = [
     title: 'One place, every source',
     question: 'When was the Nguyễn Huệ canal filled, and do independent sources agree?',
     status: 'done',
+    headline: 'The Nguyễn Huệ canal was filled in two stages, 1870 and 1887–90.',
     result:
       'The upper canal was filled by 1870, on two independent sources; the lower canal between January 1887 and September 1890. Plans, 17 dated photos and texts agree only where one does not copy another.',
     studies: [{ key: 'canal-case', label: 'The Nguyễn Huệ canal', where: 'private', source: '' }],
@@ -426,6 +438,7 @@ export const cards: Card[] = [
     title: 'Dating a city block by block',
     question: 'When was each block of the city built, read from dated maps under fixed rules?',
     status: 'partial',
+    headline: '8,085 of 46,682 city blocks dated from checked maps.',
     result:
       "8,085 of the city's 46,682 blocks have a built-by year from checked sources, 29,324 with draft sources added. All six checked sources rest on one person's labels.",
     studies: [

@@ -1,8 +1,9 @@
 <!--
   ResearchCard.svelte — one line of work on /research.
 
-  Question, status, the result with its numbers, then the studies it rests on
-  and where each one's files are. A study kept outside the public repository
+  Closed: status, title and a one-line headline. Open: the question, the full
+  result with its numbers, and the studies it rests on with where each one's
+  files are. A study kept outside the public repository
   says so instead of hiding: the card still names it. The data and its rules
   are in `src/routes/(editorial)/research/cards.ts`.
 -->
@@ -10,6 +11,7 @@
   import { t } from '$lib/core/i18n';
 
   export let title: string;
+  export let headline: string;
   export let question: string;
   export let status: 'done' | 'partial' | 'waiting' | 'stopped';
   export let result: string;
@@ -42,11 +44,15 @@
     {#if project}<span class="rc-project">{project}</span>{/if}
   </header>
   <h3 class="rc-title">{title}</h3>
-  <p class="rc-question">{question}</p>
-  <p class="rc-result">{result}</p>
+  <p class="rc-headline">{headline}</p>
 
-  <details class="rc-studies">
-    <summary>{$t('Studies')} ({studies.length})</summary>
+  <!-- Closed, a card is three lines; the question, the full result and the
+       files open on demand. -->
+  <details class="rc-more">
+    <summary>{$t('More')}</summary>
+    <p class="rc-question">{question}</p>
+    <p class="rc-result">{result}</p>
+    <h4 class="rc-sub">{$t('Studies')}</h4>
     <ul>
       {#each studies as s (s.key)}
         {@const link = href(s)}
@@ -59,15 +65,15 @@
         </li>
       {/each}
     </ul>
+    {#if posts.length}
+      <h4 class="rc-sub">{$t('Blog')}</h4>
+      <ul>
+        {#each posts as p (p.slug)}
+          <li><a href="/blog/{p.slug}">{p.title}</a></li>
+        {/each}
+      </ul>
+    {/if}
   </details>
-
-  {#if posts.length}
-    <ul class="rc-posts">
-      {#each posts as p (p.slug)}
-        <li><a href="/blog/{p.slug}">{p.title}</a></li>
-      {/each}
-    </ul>
-  {/if}
 </article>
 
 <style>
@@ -115,14 +121,30 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .rc-studies summary {
+  .rc-headline {
+    margin: 0;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rc-more > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .rc-sub {
+    margin: 0.9rem 0 0;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .rc-more summary {
     cursor: pointer;
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }
 
-  .rc-studies ul,
-  .rc-posts {
+  .rc-more ul {
     margin: 0.5rem 0 0;
     padding-left: 1.1rem;
     font-size: var(--text-sm);

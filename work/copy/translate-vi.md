@@ -665,11 +665,13 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 |---|---|
 | Research | Nghiên cứu |
 | The research built on the archive | Nghiên cứu dựa trên kho bản đồ |
-| Four lines of work. Each card gives a question, where it stands, and one result with its numbers; each result names the files it comes from. Studies that stopped stay on the page with the reason. | Bốn hướng nghiên cứu. Mỗi thẻ nêu một câu hỏi, tình trạng hiện tại và một kết quả kèm số liệu; mỗi kết quả ghi rõ tệp gốc. Các nghiên cứu đã dừng vẫn được giữ lại trên trang, kèm lý do. |
+| Four lines of work, each result with the files it comes from. Stopped studies stay. | Bốn hướng nghiên cứu, mỗi kết quả kèm tệp gốc. Nghiên cứu đã dừng vẫn được giữ lại. |
 | Topics | Chủ đề |
 | Projects | Dự án |
 | Work that runs for years and feeds cards in more than one topic. | Những công việc kéo dài nhiều năm và đóng góp cho thẻ ở nhiều chủ đề. |
 | Studies | Nghiên cứu thành phần |
+| More | Xem thêm |
+| About this topic | Về chủ đề này |
 | files kept private | tệp không công khai |
 | Waiting | Đang chờ |
 | Stopped | Đã dừng |
