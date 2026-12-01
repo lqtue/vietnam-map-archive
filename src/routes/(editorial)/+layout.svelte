@@ -14,16 +14,17 @@
   // lands, which is the safe direction — a row appears late rather than early.
   let role: string | null = null;
 
-  /** Reader pages that take the Swiss style (`src/styles/swiss.css`). */
-  const SWISS_ROUTES = new Set([
-    '/(editorial)',
+  /** Pages under these routes take the Swiss style (`src/styles/swiss.css`). */
+  const SWISS_PREFIXES = [
     '/(editorial)/about',
     '/(editorial)/blog',
-    '/(editorial)/blog/[slug]',
     '/(editorial)/changelog',
     '/(editorial)/research',
-  ]);
-  $: swiss = SWISS_ROUTES.has($page.route.id ?? '');
+    '/(editorial)/catalog',
+    '/(editorial)/contribute',
+  ];
+  $: id = $page.route.id ?? '';
+  $: swiss = id === '/(editorial)' || SWISS_PREFIXES.some((p) => id.startsWith(p));
 
   onMount(async () => {
     const id = $page.data.session?.user?.id;

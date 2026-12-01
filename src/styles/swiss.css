@@ -60,6 +60,8 @@
 }
 
 /* The dark and hero plates in editorial.css set their own `--shadow-ink`. */
+.swiss .on-light-plate,
+.swiss .editorial-hero,
 .swiss .hero,
 .swiss .footer,
 .swiss .sidebar-contact,
