@@ -23,6 +23,9 @@ from tick_nn_v2 import candidates_v2
 import os
 from tick_score_v2 import masked_v2, pairs, read_lex_v2, read_lex_v21
 READ = read_lex_v21 if os.environ.get("V21") else read_lex_v2  # V21=1: candidates_v21 chains
+if os.environ.get("V4"):  # v4: stacked-label line joining; ENHANCE=1 is applied here, so v4 must not enhance again
+    from tick_v4 import read_lex_v4
+    READ = lambda im, axis, net: read_lex_v4(im, axis, net, enhance=False)
 WHOLE = not os.environ.get("NOWHOLE")  # NOWHOLE=1: v2w, the expected value counts only in its full form
 
 TAUS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 14]  # v2 grid plus 1.5, 2.5
