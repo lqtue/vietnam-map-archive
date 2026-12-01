@@ -4,7 +4,7 @@
 
 **Answer.** It is safe on every spent set (0 false accepts on all five, same as without it) but it does not help enough. It reads 12 more whole-grade-only labels over the five sets, and only 4 of the 32 on series 325. **Stop test: fail** (needs half of series 325's whole-grade-only labels; got 6 of 32, 2 of them already read without the flag).
 
-**So what.** Bet 2: the guard can stay as an option, but it cannot lift series 325 past the 85% coverage bar (63.5% against 61.5% without it). On series 325, most whole-grade-only labels fail for other reasons: the reader's score is too low even with the guard forced open (13 of 28 misses), or map ink beside the label trips the guard (the rest). The next step for 325 is reader and crop work, not a looser guard.
+**So what.** Bet 2: the guard can stay as an option, but it cannot lift series 325 past the 85% coverage bar (63.5% against 61.5% without it). On series 325, most whole-grade-only labels fail for other reasons: the reader's score is too low even with the guard forced open (13 of the 26 still unread), or map ink beside the label trips the guard (the rest). The next step for 325 is reader and crop work, not a looser guard.
 
 ## The rule (`scripts/indochine100k/tick_whole_guard.py`, flag `NN_WHOLE_GUARD=1`, needs `NN_NOWHOLE=1`)
 

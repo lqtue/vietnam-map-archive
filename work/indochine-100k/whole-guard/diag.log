@@ -1,0 +1,10 @@
+g1 {'guard stops it': 3, 'read': 1, 'LLR fails even with guard open': 2}
+   [(30, [' ink', 'cover ink']), (117, ['cover ink']), (223, [' second', 'cover', 'cover second ink']), (271, 'llr'), (283, 'llr')]
+g2 {'read': 16, 'LLR fails even with guard open': 1, 'guard stops it': 1}
+   [(18, 'llr'), (147, [' second ink'])]
+g3 {'LLR fails even with guard open': 3, 'read': 23, 'guard stops it': 2}
+   [(0, 'llr'), (50, [' ink']), (59, [' ink']), (66, 'llr'), (240, 'llr')]
+s325 {'guard stops it': 6, 'read': 5, 'LLR fails even with guard open': 8}
+   [(9, ['', ' ink']), (21, 'llr'), (39, 'llr'), (53, [' ink', 'cover second ink']), (64, 'llr'), (74, 'llr'), (75, [' second ink', 'cover', 'cover ink']), (82, 'llr'), (110, [' ink', 'cover']), (113, [' ink', 'cover second ink']), (139, [' second', 'cover second ink']), (146, 'llr'), (166, 'llr'), (193, 'llr')]
+lonv2 {'read': 1, 'guard stops it': 7, 'LLR fails even with guard open': 5}
+   [(51, [' ink', 'cover second ink']), (90, [' ink', 'cover second ink']), (153, [' ink']), (179, [' ink', 'cover second ink']), (201, 'llr'), (219, 'llr'), (224, 'llr'), (226, [' ink']), (246, [' ink']), (259, 'llr'), (267, [' ink', 'cover second ink']), (281, 'llr')]

@@ -1,0 +1,90 @@
+== g1 flag OFF, old cache
+labelled crops 264: accepted-correct 241, read-but-not-accepted 23, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 36: accepted against some value 0
+label differs from the expected tick on 2 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 300 (labelled + no-label); correct 241 of 264
+== g1 flag ON (reads with guard features: work/indochine-100k/whole-guard/reads-g1-v3g.json)
+labelled crops 264: accepted-correct 242, read-but-not-accepted 22, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 36: accepted against some value 0
+label differs from the expected tick on 2 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 300 (labelled + no-label); correct 242 of 264
+== g1 flag OFF, new cache
+labelled crops 264: accepted-correct 241, read-but-not-accepted 23, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 36: accepted against some value 0
+label differs from the expected tick on 2 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 300 (labelled + no-label); correct 241 of 264
+== g2 flag OFF, old cache
+labelled crops 265: accepted-correct 237, read-but-not-accepted 27, empty 1
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 33: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 237 of 265
+== g2 flag ON (reads with guard features: work/indochine-100k/whole-guard/reads-g2-v3g.json)
+labelled crops 265: accepted-correct 241, read-but-not-accepted 23, empty 1
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 33: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 241 of 265
+== g2 flag OFF, new cache
+labelled crops 265: accepted-correct 237, read-but-not-accepted 27, empty 1
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 33: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 237 of 265
+== g3 flag OFF, old cache
+labelled crops 261: accepted-correct 243, read-but-not-accepted 16, empty 2
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 38: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 299 (labelled + no-label); correct 243 of 261
+== g3 flag ON (reads with guard features: work/indochine-100k/whole-guard/reads-g3-v3g.json)
+labelled crops 261: accepted-correct 246, read-but-not-accepted 13, empty 2
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 38: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 299 (labelled + no-label); correct 246 of 261
+== g3 flag OFF, new cache
+labelled crops 261: accepted-correct 243, read-but-not-accepted 16, empty 2
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 38: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 299 (labelled + no-label); correct 243 of 261
+== s325 flag OFF, old cache
+labelled crops 96: accepted-correct 49, read-but-not-accepted 39, empty 8
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 88: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 184 (labelled + no-label); correct 49 of 96
+== s325 flag ON (reads with guard features: work/indochine-100k/whole-guard/reads-s325-v3g.json)
+labelled crops 96: accepted-correct 52, read-but-not-accepted 36, empty 8
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 88: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 184 (labelled + no-label); correct 52 of 96
+== s325 flag OFF, new cache
+labelled crops 96: accepted-correct 49, read-but-not-accepted 39, empty 8
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 88: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 184 (labelled + no-label); correct 49 of 96
+== lonv2 flag OFF, old cache
+labelled crops 116: accepted-correct 86, read-but-not-accepted 30, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 4: accepted against some value 0
+label differs from the expected tick on 5 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 120 (labelled + no-label); correct 86 of 116
+== lonv2 flag ON (reads with guard features: work/indochine-100k/whole-guard/reads-lonv2-v3g.json)
+labelled crops 116: accepted-correct 87, read-but-not-accepted 29, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 4: accepted against some value 0
+label differs from the expected tick on 5 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 120 (labelled + no-label); correct 87 of 116
+== lonv2 flag OFF, new cache
+labelled crops 116: accepted-correct 86, read-but-not-accepted 30, empty 0
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 4: accepted against some value 0
+label differs from the expected tick on 5 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 120 (labelled + no-label); correct 86 of 116
