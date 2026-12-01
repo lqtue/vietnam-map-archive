@@ -17,6 +17,14 @@ neo-brutalist poster it started as either.
 is because the glyph *is* the content: the favourite heart, the GPS toggle, the placeholder for a
 map with no thumbnail. Everywhere else the label already says the word.
 
+**The reader pages are Swiss.** `/`, `/about`, `/blog`, `/blog/[slug]`, `/research` and
+`/changelog` sit under a `.swiss` class that the editorial layout sets from the route. The class
+only redefines tokens (`src/styles/swiss.css`): square corners, 1px hairlines, no shadows, one
+typeface and one heading weight, no hover lift. Colour and the type scale are unchanged. To put
+another page under it, add its route id to `SWISS_ROUTES` in `(editorial)/+layout.svelte`; to
+change the look, edit `swiss.css` only. Write new page CSS against tokens (`--radius-*`,
+`--border-*`, `--shadow-*`, `--font-*`, never a literal) so the scope can restyle it.
+
 Two registers coexist:
 
 - **Editorial** (`/`, `/about`, `/blog`, `/catalog`, `/contribute`, `/login`, `/profile`,

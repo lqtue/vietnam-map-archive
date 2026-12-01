@@ -14,12 +14,25 @@
   // lands, which is the safe direction — a row appears late rather than early.
   let role: string | null = null;
 
+  /** Reader pages that take the Swiss style (`src/styles/swiss.css`). */
+  const SWISS_ROUTES = new Set([
+    '/(editorial)',
+    '/(editorial)/about',
+    '/(editorial)/blog',
+    '/(editorial)/blog/[slug]',
+    '/(editorial)/changelog',
+    '/(editorial)/research',
+  ]);
+  $: swiss = SWISS_ROUTES.has($page.route.id ?? '');
+
   onMount(async () => {
     const id = $page.data.session?.user?.id;
     if (id) role = await fetchUserRole(supabase, id);
   });
 </script>
 
-<NavBar session={$page.data.session} {role} />
-<slot />
-<EditorialFooter />
+<div class:swiss style:display="contents">
+  <NavBar session={$page.data.session} {role} />
+  <slot />
+  <EditorialFooter />
+</div>

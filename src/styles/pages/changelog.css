@@ -39,7 +39,7 @@
 
 .changelog-page .release-version {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 2rem;
   line-height: 1;
   color: var(--color-text);
@@ -59,7 +59,7 @@
 
 .changelog-page .release-now {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 0.2rem 0.45rem;
