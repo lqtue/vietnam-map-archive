@@ -377,7 +377,7 @@
    "crop": "28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png",
    "old_status": "none",
    "new_status": "label",
-   "new_label_differs_from_target": "115.6"
+   "new_label_differs_from_target": null
   },
   {
    "i": 124,

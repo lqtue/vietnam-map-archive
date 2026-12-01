@@ -283,7 +283,8 @@
   "target": "113.2",
   "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.2_bottom.png",
   "status": "label",
-  "label": 115.2
+  "label": 115.2,
+  "note2": "printed 115,20 (flat-top 5 at 6x zoom) on the Son La sheet, whose content sits near 113 gr: likely misprint on the map"
  },
  {
   "i": 63,
@@ -593,7 +594,8 @@
   "target": "113.6",
   "crop": "28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png",
   "status": "label",
-  "label": 115.6
+  "label": 113.6,
+  "note2": "printed 113,60 (round-top 3 at 6x zoom); earlier changed to 115.6 in error"
  },
  {
   "i": 124,

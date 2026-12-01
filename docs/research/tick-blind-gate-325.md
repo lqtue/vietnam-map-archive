@@ -102,4 +102,17 @@ script, scored by our count of 183.
 In 6 of the 116 (#4, #61, #83, #120, #202, #287) the printed label is not the expected value, so the box or the catalogue extent is off for those sheets. Claude first missed #61, #120 and #287 (values were assumed equal to the target unless seen otherwise); v3 flagged them and a full-size look confirmed v3's reading.
 This is crop placement only, checked by one reader (Claude), not by Tuệ. These crops are spent; any reader score on them is exploratory. A coverage claim needs a fresh blind gate, which must also check false accepts, since taller crops hold more map text.
 
-**v3 on the new crops (exploratory).** Same frozen v3 (`READER=nnlex3 NN_NOWHOLE=1 NN_TAU=3 NN_G=-1`), labels `tick-labels-325-lon-v2-claude.json` (Claude's, not blind, not typed by Tuệ; 3 cut crops left out). Correct 88 of 116 labelled; false accepts 0 of 120; the expected tick accepted on none of the 6 off-target crops. On the 86 longitude crops of stage 1, v3 now reads 66 correctly against 12 with the old boxes. Caveat: most label values were assumed equal to the target, so an accepted read where the printed value differs from the target would be hidden; the 6 known mismatches were all refused.
+**v3 on the new crops (exploratory), corrected 2026-12-02.** Same frozen v3 (`READER=nnlex3 NN_NOWHOLE=1 NN_TAU=3 NN_G=-1`), labels `tick-labels-325-lon-v2-claude.json` (Claude's, not blind, not typed by Tuệ; 3 cut crops left out). Correct 87 of 116 labelled; **false accepts 1 of 120**: #120 prints `113ᴳ,60'` and v3 accepted 115.6 (a round-top 3 read as 5). The expected tick was accepted on none of the 5 off-target crops. On the 86 longitude crops of stage 1, v3 now reads 66 correctly against 12 with the old boxes (before the #120 fix; #120 is not in stage 1).
+
+An earlier version of this note said 0 false accepts. That was wrong: after v3 flagged #61, #120 and #287, Claude looked at them at 2× and set the labels to v3's values. At 6× zoom, #120 is a 3. Lesson: a label changed because the reader disagreed is not a label; check at full zoom, against the sheet's geography, before changing it.
+
+**The five off-target crops, against the catalogue** (`grid-325/map-crosswalk.json`, `sources/serie-325.json`, CartoMundi boxes in Paris grades):
+
+| crop | sheet | printed | catalogue box of the linked record | cause |
+|---|---|---|---|---|
+| #4, #202 | 85 W, Xieng-Khouang | 112.0, 112.2 | 112.23–112.63 (record 31927, titled `Xieng - [Khouang]`, i.e. the W half) | CartoMundi boxes swapped between halves: the E record 31926 has 111.83–112.23, which fits the print |
+| #287 | 88 W, Phu Diên | 114.4 | 114.61–115.00 (record 31923, `Phu - [Diên]`, W half) | same swap: the E records have 114.21–114.61 |
+| #83 | 159 W, Kralanh | 112.2 | 112.69–113.08 | box off by about one sheet width; cause not found |
+| #61 | 35 E, Sơn La | 115.2 (flat-top 5 at 6×) | 112.99–113.40 | the sheet shows Sơn La, Mường La, Phù Yên (about 113 gr), so the print looks wrong: likely a misprint on the map. Needs Tuệ's eye |
+
+So on two sheets the catalogue's W and E boxes are swapped (W lies east of E). A placement built from those boxes would be one half-sheet off; the edge reader refused the expected value there, as it should. Before the next gate: list every sheet whose W box lies east of its E box, and leave sheets with a known catalogue fault out of the draw (they test the catalogue, not the reader).
