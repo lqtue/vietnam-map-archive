@@ -116,3 +116,59 @@ Neither outcome may be fixed by re-tuning on these 300 crops.
 no-label crops, and Tesseract on the same crops.
 
 A ledger row goes on `placement-ledger` whether the readers pass or fail.
+
+## Result (scored once, 2026-12-01)
+
+Labels committed in `77d63388` before any reader read the crops. Tuệ answered all 300: 264
+labelled (6 whole-grade only), 36 no label, 0 cut, 0 unreadable. Seconds per crop: median 3.0,
+mean 4.4, 22.1 minutes in all. Read caches: `work/indochine-100k/tick-blind/` (untracked). The
+weight hashes match the table above.
+
+**As labelled (the pre-registered result):**
+
+| Reader | Correct of 264 | False-accept crops of 300 | 95% upper | Passes |
+|---|---|---|---|---|
+| v2 | 233 (88.3%) | 5 | 3.5% | **no**: false accepts |
+| v2.1 | 234 (88.6%) | 6 | 3.9% | **no**: false accepts |
+| Tesseract | 187 (70.8%) | 24 | 11.1% | no |
+| v2 + Tesseract veto | 177 (67.0%) | 3 | 2.6% | no |
+
+**Neither reader passes.** v2.1 does not replace v2: it has more false accepts (6 against 5) and
+only 1 more correct crop.
+
+**Label check, done after scoring and reported apart from the result above.** All five of v2's
+false-accept crops were checked by eye (Claude, 2026-12-01). Two were typing slips: #79 shows
+`111g80` but was typed `118g80`, and #186 shows `112g30` but was typed `122g30`. In both, all
+three readers accepted the true value, which the scorer counted as a false accept. The other
+three are real reader errors. Only crops flagged by a reader were checked, so this check favours
+the readers. The typed labels stay in `tick-labels-blind300.json`; the fixed copy is
+`tick-labels-blind300-adjudicated.json`, with each change recorded beside the crop.
+
+| Reader, fixed labels | Correct of 264 | False-accept crops of 300 | 95% upper | Passes |
+|---|---|---|---|---|
+| v2 | 235 (89.0%) | 3 | 2.6% | no: false accepts |
+| v2.1 | 236 (89.4%) | 4 | 3.0% | no: false accepts |
+| Tesseract | 189 (71.6%) | 22 | 10.3% | no |
+| v2 + Tesseract veto | 179 (67.8%) | 1 | 1.6% | no: coverage |
+| v2.1 + Tesseract veto | 181 (68.6%) | 1 | 1.6% | no: coverage |
+
+**Why v2 fails.** All three of v2's real false accepts take the whole-grade form:
+
+- #60: a label cut by the crop edge (`117G,`, with no minutes visible) was accepted as 117
+  whole. It was labelled *no label*.
+- #175: `113g10` was also accepted as 113 whole.
+- #295: a stacked `25G` over `20'` was accepted as 25 whole.
+
+v2.1 adds a minute-digit error (#107: `15g30` accepted as 15.1). The fix is to accept the
+whole-grade form only on stronger evidence, or not at all; only 6 of 264 labels were whole-grade
+only. That change was found on these crops, so claiming it needs a new blind set.
+
+**The pipeline's own case** is a label that differs from the tick the pipeline expects. Two
+crops are like this after the typo fixes, both on sheet `329da7e0` (Phu Diên Châu (W)). It prints
+`20g10` and `20g20` where the catalogue expects 21.1 and 21.2. No reader accepted the expected
+value. That sheet's catalogue record or the crop placement needs a look.
+
+**Labelling rule added during the sitting.** At crop 118 the rule was made explicit: when the
+only grade label in the crop belongs to a nearby tick, type that label. Earlier crops of that
+kind may have been answered *no label*. #60 is one such crop; its label is cut, so under the
+rule it would be *cut*.
