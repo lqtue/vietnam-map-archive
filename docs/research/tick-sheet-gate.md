@@ -30,3 +30,15 @@
 **Stop.** If any shifted test (sheet, axis) is confirmed, the rule fails as written: report it, and do not tune and re-run on the same sheets. If the independence check fails, claim only the model-free bound.
 
 **Limits known now.** The test sheets are the same 179 that all three crop gates drew from. Shifts are whole ticks only: a placement off by a fraction of a tick would cut crops between ticks, which this does not test. Sheet placement in the series run comes from detected lines plus the catalogue, so "true placement" means the placement the pipeline already has; this gate tests whether the ticks would catch it if it were wrong.
+
+## Result (2026-12-02, scored once: `sheet_gate.py`, `work/indochine-100k/tick-v3-all/sheet-gate.json`)
+
+- **p0:** 9 shifted accepts in 30,720 (test value units × 20 shifts); upper 95% bound 0.051%. Worst shift −1.0 (5 hits).
+- **Independence check fails.** Of the 9 test value units with a shifted accept on either copy, 5 have it on both copies. Shifted accepts cluster by sheet. So the NFA bound is not trusted; only the model-free bound is claimed.
+- **Coverage:** at this p0 the rule needs 2 confirmed values per axis, the same as today's rule. It places the same 261 sheets (148 test, 113 train_val). No coverage gain.
+- **Stop test, as written: failed.** One test sheet has a shifted axis confirmed: Phu Diên Châu (W), latitude, δ = −1.0, on all 10 crops. Model-free bound: 1 of 179, upper 2.6%.
+- **Why, checked by eye after scoring.** The crop the pipeline cut for 21.1 prints `20ᴳ,10'`. v3 never accepts the expected 21.x on this sheet and accepts 20.x on every crop. The sheet's placement is one grade off; the reader read the print correctly. The gate's premise ("the crop cut for t shows t") is false on this sheet, so the shifted placement is the right one. Two train_val sheets show the same thing: Ban Khana (W), longitude −0.4 on 7 crops (`111ᴳ,10'` where 111.5 was expected: a half-sheet swap, as on series 325), and Kralanh (W), longitude −0.8 (`112ᴳ,20'` where 113.0 was expected; the same −0.8 as series-325 sheet 159 of the same name). None of the three is placed by today's rule, since v3 refuses their expected values.
+- **One real double accept:** An Khê (E), crop R 15.5 prints `15ᴳ,50'`; v3 accepts both 15.5 and 16.5. Alone it confirms nothing, since the rule needs two values.
+- We do not re-score with the three sheets removed; that would be tuning after the fact. A fresh check must first fix each sheet's true placement independently (by eye on the scan, or from neighbours) and then count.
+
+**So what.** The sheet rule gives no coverage gain on series 561, and its premise breaks on sheets whose catalogue placement is wrong. But the shift search finds those sheets and the size of their error: three in series 561 (−1.0 lat, −0.4 lon, −0.8 lon) and the four on series 325. That is a catalogue audit for free, and a way to place those sheets right.
