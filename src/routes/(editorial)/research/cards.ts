@@ -104,7 +104,7 @@ export const projects: Project[] = [
     key: 'fabric',
     title: 'Temporal Fabric, Saigon',
     aim: 'Seven Saigon sheets from 1882 to 1968, each placed on its own, stacked in 3D by year so one place can be followed from map to map. A prototype.',
-    href: '/projects/fabric/index.html',
+    href: '/projects/fabric/',
   },
 ];
 
