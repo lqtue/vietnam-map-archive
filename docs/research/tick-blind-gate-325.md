@@ -116,3 +116,5 @@ An earlier version of this note said 0 false accepts. That was wrong: after v3 f
 | #61 | 35 E, Sơn La | 115.2 (flat-top 5 at 6×) | 112.99–113.40 | the sheet shows Sơn La, Mường La, Phù Yên (about 113 gr), so the print looks wrong: likely a misprint on the map. Needs Tuệ's eye |
 
 So on two sheets the catalogue's W and E boxes are swapped (W lies east of E). A placement built from those boxes would be one half-sheet off; the edge reader refused the expected value there, as it should. Before the next gate: list every sheet whose W box lies east of its E box, and leave sheets with a known catalogue fault out of the draw (they test the catalogue, not the reader).
+
+Series scan (same files): of 108 sheets with both halves catalogued, 3 have the W box east of the E box: sheets 84, 85 and 88, all with VMA maps. Leave them out of the next draw until the catalogue is fixed.
