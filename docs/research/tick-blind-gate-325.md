@@ -46,3 +46,16 @@ To save labelling time (Tuệ's choice), the gate runs in two fixed stages. Noth
   counted), but the stage-2 bound is not adjusted for the earlier look. This is reported with the result.
 - During labelling no reader output is shown or computed. The stop decision is made by Claude after the stage-1 label
   commit.
+
+## Amendment, 2026-12-01: stage-1 size and the two looks (committed before any crop is labelled or read)
+
+The addendum above stopped to *pass* after one look at full 5% error, which inflates the chance of a false pass
+(`tick-few-label-evaluation.md`, C). Corrected here, replacing the addendum's numbers:
+
+- Each look uses a one-sided 97.5% Clopper–Pearson upper bound (Bonferroni over two looks), so the overall false-pass
+  error stays at most 5%.
+- **Stage 1:** label until 183 crops are scored (labelled + no-label; cut and unreadable do not count). With 0 false
+  accepts the bound is at most 2.0% and labelling stops. 183 is the smallest n where 0 of n gives 2.0% at 97.5%.
+- **Stage 2** (any false accept at stage 1): label all 300; pass needs the 97.5% bound at most 2.0%, i.e. at most 1 false
+  accept in about 300 (1 of 299: 1.85%; 2 of 298 fails).
+- The coverage part is unchanged (at least 85% of labelled crops read correctly), reported with its interval.

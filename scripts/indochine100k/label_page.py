@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 LABELS = Path(__file__).resolve().parents[2] / "work/indochine-100k" / (
-    {"2": "tick-labels-blind300-2.json", "3": "tick-labels-blind300-3.json"}.get(
+    {"2": "tick-labels-blind300-2.json", "3": "tick-labels-blind300-3.json", "325": "tick-labels-325-blind300.json"}.get(
         sys.argv[3] if len(sys.argv) > 3 else "", "tick-labels-blind300.json"))
 NOTES = {"none": None, "cut": "label cut by the crop edge", "unreadable": "unreadable"}
 
