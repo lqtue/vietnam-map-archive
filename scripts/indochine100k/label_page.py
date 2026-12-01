@@ -50,7 +50,7 @@ function show(){const o=S[k];$('img').src='/img/'+o.i;$('pos').textContent=(k+1)
 $('axis').textContent=o.axis;$('done').textContent=S.filter(o=>o.status).length+' answered';
 $('prev').textContent=o.status?('saved: '+(o.status=='label'?o.text:o.status)):'';$('t').value='';$('msg').textContent='';
 $('t').focus();t0=performance.now();}
-function parse(s,axis){s=s.trim().toLowerCase();let m;
+function parse(s,axis){s=s.trim().toLowerCase().replace(/['`’′"]+$/,'').replace(/g\s*[;,]/,'g').trim();let m;
 const nd=axis=='longitude'?3:2;
 if(m=s.match(/^(\d+)g$/))return{w:+m[1],mm:null};
 if(m=s.match(/^(\d+)\s*[g. ,]\s*(\d{1,2})$/)){let mm=m[2].length==1?m[2]+'0':m[2];return{w:+m[1],mm:+mm,nd};}
