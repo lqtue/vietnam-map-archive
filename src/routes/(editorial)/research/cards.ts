@@ -420,7 +420,7 @@ export const cards: Card[] = [
         source: 'docs/journals/261110-biggest-admin-change.md',
       },
     ],
-    posts: [],
+    posts: ['khanh-hoi-three-of-seven-2026-12'],
   },
   {
     key: 'one-place',

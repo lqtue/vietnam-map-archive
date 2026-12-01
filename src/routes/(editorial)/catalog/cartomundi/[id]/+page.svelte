@@ -273,6 +273,11 @@
 <style>
   .back-link {
     display: inline-block;
+    /* the shared .back-link is a 40px round icon button; this one holds words */
+    width: auto;
+    height: auto;
+    padding: 0.4rem 0.875rem;
+    white-space: nowrap;
     margin-bottom: var(--space-4);
   }
   .facts {

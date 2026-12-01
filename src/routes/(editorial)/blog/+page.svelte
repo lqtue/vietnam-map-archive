@@ -35,7 +35,7 @@
   <title>Blog — Vietnam Map Archive</title>
   <meta
     name="description"
-    content="Research notes and updates from the Vietnam Map Archive, written when there is something to report. Posts carry a dated note where a claim has since turned out wrong."
+    content="Notes on the research built on the Vietnam Map Archive, written when there is something to report. A post carries a dated note where a claim has since turned out wrong."
   />
 </svelte:head>
 
@@ -43,7 +43,7 @@
   <PageHero
     eyebrow="Field notes"
     title={$t('Updates from the archive')}
-    sub="Research notes and updates, written when there is something worth reporting rather than on a schedule — so the gaps are real. No newsletter; everything lives here."
+    sub="Notes on the research built on the archive, written when there is something to report. Build notes are in the version history."
   />
 
   <main class="main">
