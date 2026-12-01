@@ -34,7 +34,8 @@ margin set so that validation showed no wrong accept) was frozen and tested on 3
 
 Run over all 5,319 crops of the series, this reader gives 261 of 348 sheets at least two accepted
 ticks on each axis, against none for Tesseract. All three gates drew from the same 179 test
-sheets, so a test on a second series is under way **[PENDING: series-325 gate]**. In all, the
+sheets. On a second series (198 new sheets of the first edition) v3 again accepted no wrong value
+(0 of 184; bound 2.0%), but read only 51% of labels, so it fails there on coverage. In all, the
 blind labels cost one person about 50 minutes. The labels, crops, model weights and scripts will
 be released.
 
@@ -356,8 +357,9 @@ again on new crops.
 - **Same sheets.** The blind crops are new ticks, but on the same 179 test sheets in all three
   gates, and v3's fix was chosen from gate-2 errors on those sheets. No other sheet of the series is
   unseen: the 24 sheets added late gave 41 crops to training. A blind gate on series 325 (the first
-  edition, 198 new sheets, labels beside the grid lines rather than the frame) is the test on new
-  sheets: written first, with two looks at 97.5% each **[PENDING: result]**. An 84-crop probe on 12
+  edition, 198 new sheets, labels beside the grid lines) was written first, with two looks at 97.5%
+  each. At stage 1, v3 made 0 false accepts in 184 (bound 1.98%) but read 49 of 96 labels (51%):
+  safe, not sufficient. v2w made 3 false accepts there, and Tesseract 11. An 84-crop probe on 12
   other sheets of that series, not blind, found 36 accepted and none of them a neighbour value.
 - **Stacked labels are the main miss.** v3 reads them less often than one-line labels; a fix that
   joins the two lines did not improve validation coverage (§7).

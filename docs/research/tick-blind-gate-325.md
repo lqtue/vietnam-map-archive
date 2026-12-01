@@ -59,3 +59,32 @@ The addendum above stopped to *pass* after one look at full 5% error, which infl
 - **Stage 2** (any false accept at stage 1): label all 300; pass needs the 97.5% bound at most 2.0%, i.e. at most 1 false
   accept in about 300 (1 of 299: 1.85%; 2 of 298 fails).
 - The coverage part is unchanged (at least 85% of labelled crops read correctly), reported with its interval.
+
+## Result, stage 1 (scored once, 2026-12-01)
+
+**Labels.** Tuệ answered all 300 (`3d05d238`): 133 labelled, 128 none, 39 cut; median 1.6 s, 17.7 minutes. The rule
+stops at stage 1; the 117 crops after it are committed but not scored.
+
+**Label check** (`d3c7ba51`, before any read): #205 and #230 none → cut (a grade label cut by the crop edge); #9 prints
+`15G,` against the expected 13.0, label stays. Many no-label longitude crops show map interior: the series-325 crop
+boxes often miss the margin (a crop-placement fault, not a reader fault). Minutes-only labels (`40'`) are common and
+were marked cut.
+
+**Stage 1** = the first 213 crops in draw order, 183 scored by our count (96 labelled, 87 none); `false_accept.py`
+counts 184 scored (88 no-label). Weights hash matched (`cf91f5f5…`).
+
+| Reader | Correct of 96 | False-accept crops of 184 | Bound | Passes |
+|---|---|---|---|---|
+| **v3 (the claim)** | **49 (51.0%; 95% CI 40.6–61.4%)** | **0** | **1.98% (97.5%)** | **no: coverage** |
+| v2w (reference) | 46 (47.9%) | 3 (#62, #106, #192, latitude read as another grade) | | no |
+| Tesseract | 40 (41.7%) | 11 | | no |
+
+- **The false-accept part passes at stage 1**, so labelling stops by the rule. On 198 sheets it never saw, v3 accepted no
+  wrong value.
+- **Coverage fails clearly:** 51% against 85%, below the written prediction (60–75%). 19 of the 96 labels are whole grade
+  only, which v3 refuses by design; 17 of its 47 misses are these. Without them: 49 of 77 (64%).
+- **The narrower claim this supports:** v3's refusals hold on a new series; its coverage depends on the series.
+
+**Exploratory, not pre-registered** (asked for after the result): v4s on the same stage-1 crops reads 51 of 96 and makes 1
+false accept (#192, 13.8 accepted as 15.8, the same crop v2w got wrong). It would fail the false-accept part. Ad hoc
+script, scored by our count of 183.

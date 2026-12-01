@@ -63,3 +63,6 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 7 | v4 / v4s | 103: 29 / 28 / 24 at τ 3 / 4 / 6; validation (353): v3 77.05%, v4 75.35%, v4s 78.19%, all 0 false accepts; series: +20 crops, +3 sheets | `calibration-353.json`, `calibration-v4s-353.json`, `tick-v4s-all/accepts.json` (u); `tick-v4-stack-join.md` | A (validation, series); R (103, ad hoc) |
 | 8 | Crops needed for 0 wrong accepts | 149 at 95%; 183 at 97.5% | `scipy.stats.beta.ppf` | A |
 | 9 | Series-325 probe | 36 of 84 accepted; 0 neighbour accepts; Tesseract 7, Gemini 49 | `325-graticule/label-compare.json` (u) + ad hoc v3 run | **R** until scripted |
+| Abs, 6, 9 | Series 325 stage 1 | v3 49 of 96, 0 of 184 (97.5% bound 1.98%); v2w 46, 3; Tesseract 40, 11 | `LABELS=tick-labels-325-stage1-checked.json`, `tick-325-blind/out-*-s1.json`, `tess-s1.log` (u); `tick-blind-gate-325.md` | A |
+| 6 | Series 325 labels | 133 labelled, 128 none, 39 cut (41 after check); median 1.6 s, 17.7 min | `tick-labels-325-blind300[-checked].json` | A |
+| 6 | Series 325 v4s (exploratory) | 51 of 96, 1 false accept (#192) | ad hoc | **R** until scripted |
