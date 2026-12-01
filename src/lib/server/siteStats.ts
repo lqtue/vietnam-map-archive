@@ -63,6 +63,7 @@ async function loadSiteStats() {
     surveys,
     l7014Total,
     l7014Held,
+    scoutPending,
   ] = await Promise.all([
     readAll((from, to) =>
       db
@@ -99,6 +100,8 @@ async function loadSiteStats() {
       .select('series_key', head)
       .eq('series_key', L7014_SERIES_KEY)
       .not('held_by', 'is', null),
+    // Candidate maps the scouts found that nobody has approved, rejected or ingested yet.
+    db.from('scout_candidates').select('id', head).eq('review_status', 'pending'),
   ]);
 
   const rows = published.data ?? [];
@@ -126,5 +129,6 @@ async function loadSiteStats() {
     surveySheetsHeld: surveySheetsHeld.count ?? 0,
     l7014Total: l7014Total.count ?? 0,
     l7014Held: l7014Held.count ?? 0,
+    scoutPending: scoutPending.count ?? 0,
   };
 }

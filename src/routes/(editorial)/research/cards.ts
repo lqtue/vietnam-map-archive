@@ -181,7 +181,7 @@ export const cards: Card[] = [
     title: "Every source on Vietnam's places, and who holds it",
     question: 'What exists, who holds it, and what has the archive taken in?',
     status: 'partial',
-    headline: '1,594 maps in the catalogue, and 1,479 more waiting for review.',
+    headline: '1,594 maps in the catalogue, and 1,472 more waiting for review.',
     result:
       'Held: 1,594 maps in the catalogue, 1,350 of them public. Queued: 1,479 more found at seven holders, of which 7 have been decided. Known but not yet in: 470 ANOM records, 532 Virtual Saigon titles, 142,036 French air photos of 1947–56, and 20,980 stele rubbings in the north.',
     studies: [

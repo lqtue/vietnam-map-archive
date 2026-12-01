@@ -137,8 +137,8 @@ export const vi: Record<string, string> = {
   'Counted from the archive database': 'Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ',
   '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.':
     '{S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu.',
-  '{N} sheets are public, and {D} more are drafts, not yet public.':
-    '{N} bản đồ đã công khai, và {D} bản nữa là bản nháp, chưa công khai.',
+  '{N} sheets are public, and {D} more are drafts, not yet public. {Q} candidate maps found by the scouts are waiting for review.':
+    '{N} bản đồ đã công khai, và {D} bản nữa là bản nháp, chưa công khai. {Q} bản đồ ứng viên do công cụ dò tìm phát hiện đang chờ duyệt.',
   'Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page.':
     'Việc liên kết những gì bản đồ khảo sát 1882 in với thành phố ngày nay đang được thử nghiệm. Các kết quả đến nay, kể cả những nghiên cứu đã dừng, có trên trang Nghiên cứu.',
   'What changed': 'Những gì đã thay đổi',

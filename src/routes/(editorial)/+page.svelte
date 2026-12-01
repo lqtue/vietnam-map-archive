@@ -616,10 +616,10 @@
         <h2 class="band-title">{$t('Where things stand')}</h2>
         <p class="band-note">{$t('Counted from the archive database')}</p>
         <p class="band-desc">
-          {$t('{N} sheets are public, and {D} more are drafts, not yet public.', {
-            N: num(stats.published),
-            D: num(stats.drafts),
-          })}
+          {$t(
+            '{N} sheets are public, and {D} more are drafts, not yet public. {Q} candidate maps found by the scouts are waiting for review.',
+            { N: num(stats.published), D: num(stats.drafts), Q: num(stats.scoutPending) }
+          )}
         </p>
         <p class="band-desc">
           {$t(
