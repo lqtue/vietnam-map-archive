@@ -6,9 +6,9 @@
 
 **1. The masker often leaves the label in place.**
 
-`tick_nn.masked()` whitens the three candidate chains. When the real label is not among them, it stays intact, and the crop is still labelled "no label". This happens, for example, when the `ᴳ` superscript and the comma split `117ᴳ,20'` out of its chain. Two of the five validation crops accepted at the strictest grid point (tau 0.995, floor −3) still show the label clearly: `23ᴳ,10'` and `117ᴳ,20'`.
+`tick_nn.masked()` whitens the three candidate chains. When the real label is not among them, it stays intact, and the crop is still labelled "no label". This happens, for example, when the `ᴳ` superscript and the comma split `117ᴳ,20'` out of its chain. All 5 of the 5 masked validation crops accepted at the strictest grid point (tau 0.995, floor −3) still show the label clearly, for example `23ᴳ,10'`, `117ᴳ,20'` and `112ᴳ,60'`. Three of the five come from one sheet, `452e84c2`, and two are the same tick from two harvests.
 
-On the 2,898 non-test crops that have a chain, model 1 still reads the target on at least 137 masked crops. Model 1 trained on those crops, so this count is a rough one.
+On the 2,898 non-test crops that have a chain, model 1 reads the target on 137 masked crops. This count is not a bound: model 1 trained on these crops and these targets. In a seeded random 20 of the 137 (`diagnose_nn_sample.py`), 16 still show the label. The other 4 show no label, and the model wrote the target anyway, onto lines or a blank.
 
 This changes two earlier conclusions:
 - **The floor rerun's "no valid threshold".** That result partly measured the masker, not the reader.
@@ -16,7 +16,11 @@ This changes two earlier conclusions:
 
 **2. Chain 0 is not the label on about 7% of training crops.**
 
-On 197 of 2,898 crops, model 1 reads the target from another candidate chain, not from chain 0. On those crops the training label (the target text) is fixed to the wrong region, map text for instance. The real label can then become an "other chain" with an empty label. Each of these crops teaches two wrong things.
+On 197 of 2,898 crops, model 1 reads the target from another candidate chain, not from chain 0. In a seeded random 20 of the 197, 16 are confirmed: chain 0 is hatching or contour texture and the label is another chain. On the other 4, the target was "read" from a grid number (`570` as `24g70`), from texture or from place lettering, and the real label is not a chain at all.
+
+In training, the target text is fixed to chain 0, so on these crops the model learns the target from texture. The real label can then become an "other chain" with an empty label. This does not contradict the test breakdown (only 3 of 29 wrong reads had the answer on another chain): at read time every candidate chain is scored and the best one is kept. Only training uses chain 0 alone. The all-tick harvest crops also use the wider production window, which holds more map texture.
+
+One caution for both counts: model 1 writes a well-formed label on nearly every chain (`16g70`, `20g80`, `13g10` on map texture). Part of that is memory of these same wrongly labelled training crops, so it is not clean evidence of a format prior.
 
 **3. The retrain was chosen for abstaining, not for reading.**
 
@@ -27,7 +31,11 @@ On 197 of 2,898 crops, model 1 reads the target from another candidate chain, no
 | Model 1 | 62% (207 of 332) | 49% |
 | Model 2 (abstain retrain) | 45% (148 of 332) | 98% |
 
-Model 2 traded reading for abstaining. That explains its loss of both accuracy and confidence (148 against 176 top-1 right on the test crops).
+Model 2 reads worse (148 against 176 top-1 right on the test crops). Two causes are possible, and they are not separated:
+- **Checkpoint selection.** The epoch was picked on the mixed metric.
+- **The training mix.** Half the targets are blank, which can depress reading at every epoch.
+
+Only the best epoch was saved, so this cannot be tested after the fact. The masker's label-intact "no label" examples are about 2% of the 5,465 training examples, too few on their own to explain the drop.
 
 **4. Not the cause: test values unseen in training.**
 
@@ -35,11 +43,20 @@ Every test value's whole grade appears in training, and all but one test value d
 
 **5. Not supported: "label fragments as negatives".**
 
-Six "other chain just below the label" negatives were viewed. All six are contours, paths or map lettering, not minute digits. That proxy count (173) is mostly real map text.
+Six "other chain just below the label" negatives were viewed: the first six found, not a random draw. All six are contours, paths or map lettering, not minute digits.
 
 **Still open: #85.** On the test set, model 1 read the grid number `340` as `115g40`. The model outputs a well-formed label where none is printed. This fits the implicit language model that LSTM OCR models learn (Sabir, Rawls & Natarajan, ICDAR 2017, arXiv 1805.09441: up to about 5 characters of context, and a 2.4% CER gap against random-character test sets). Here almost every non-empty training target has the same shape, `NNNgNN`. This is a hypothesis, not a measured result.
 
 ## Proposed v2 (same CRNN, cleaner data, a different way to abstain)
+
+**0. Find the label by where it sits.**
+
+`candidates()` ranks chains by how close their length is to the usual length, and keeps the top 3. In the wide windows, hatching and contour chains crowd out the label. Rank instead by:
+- distance from the tick, on the side where the label is printed;
+- glyph height, which is uniform for printed labels;
+- the `ᴳ` superscript.
+
+This is a reject-or-pick rule in Heitzler's sense: it chooses among regions read from the image and fills nothing in. Check it with the same seeded samples.
 
 **1. Clean labels with Tesseract agreement.**
 
@@ -70,7 +87,7 @@ Mix them with the real crops. This breaks the `NNNgNN` prior behind #85 and give
 Precedent:
 - Jaderberg et al. 2014 trained only on synthetic text.
 - Martínek et al. 2019, as cited in Chung & Wang 2026 (arXiv 2609.11495, §2), composited real glyph images into generated lines before fine-tuning on real data.
-- Chung & Wang found synthetic-only training worse than real (87.92% against 95–96%), so real crops stay in the mix.
+- In Chung & Wang, synthetic-only training reached at most 87.92%, against 95.09–96.28% for configurations that add real images, so real crops stay in the mix.
 
 Rule: use glyphs from training sheets only.
 
