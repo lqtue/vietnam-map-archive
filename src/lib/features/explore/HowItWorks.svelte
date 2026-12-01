@@ -139,10 +139,10 @@
         <h3 class="how-title">{$t('Check')}</h3>
         <p class="feature-description">
           {$t(
-            'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next.'
+            'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. The Research page lists what has been measured so far and what has not.'
           )}
         </p>
-        <a href="/about" class="text-link">{$t('What is done and what is not')}</a>
+        <a href="/research" class="text-link">{$t('The research built on the archive')}</a>
       </div>
     </li>
   </ol>

@@ -113,8 +113,8 @@ export const vi: Record<string, string> = {
   'No maps match this view — try another tab or the catalog.':
     'Không có bản đồ nào phù hợp với góc nhìn này — hãy thử tab khác hoặc danh mục.',
   'Browse the catalog': 'Duyệt danh mục',
-  'Build something on top of the archive — a scrollytelling story across historical layers, or your own points, lines and shapes on a sheet.':
-    'Xây dựng nội dung dựa trên kho dữ liệu — câu chuyện lịch sử theo lớp không gian, hoặc thêm điểm, đường và hình khối trên bản đồ.',
+  'Build on the archive: a story told across historical layers, or your own points, lines and shapes on a sheet.':
+    'Xây dựng trên kho bản đồ: một câu chuyện kể qua các lớp bản đồ lịch sử, hoặc điểm, đường và hình do bạn vẽ trên một mảnh bản đồ.',
   'Walk readers through a place, one layer at a time':
     'Dẫn dắt người đọc qua từng lớp thời gian của một địa điểm',
   'Draw on any map and save it as a set': 'Vẽ trên bất kỳ bản đồ nào và lưu lại thành tập dữ liệu',
@@ -137,12 +137,12 @@ export const vi: Record<string, string> = {
   'Counted from the archive database': 'Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ',
   '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.':
     '{S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu.',
-  'Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right.':
-    'Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu.',
+  'Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page.':
+    'Việc liên kết những gì bản đồ khảo sát 1882 in với thành phố ngày nay đang được thử nghiệm. Các kết quả đến nay, kể cả những nghiên cứu đã dừng, có trên trang Nghiên cứu.',
   'What changed': 'Những gì đã thay đổi',
   'Browse the surveys': 'Xem các bộ bản đồ',
-  'Most people come for one street and stay for the city. {N} sheets, {A} to {B}.':
-    'Khám phá {N} bản đồ từ năm {A} đến {B}.',
+  'Search a street, a district or a year. {N} sheets, {A} to {B}.':
+    'Tìm một con phố, một quận hoặc một năm. {N} bản đồ, từ năm {A} đến {B}.',
   'How this works': 'Cách thức hoạt động',
   'A scan of an 1882 survey, pinned to real coordinates, laid back over the ground it drew — then the plots traced off it and the names read off it. Drag the slider to move between the two cities.':
     'Bản scan khảo sát năm 1882 được ghim tọa độ thực, chồng khớp lên không gian thực tế; kèm theo các ô đất được số hóa và tên địa danh được trích xuất. Kéo thanh trượt để so sánh hai thời kỳ.',
@@ -169,9 +169,8 @@ export const vi: Record<string, string> = {
     'Cùng một tên trên nhiều bản đồ được gom thành một địa điểm có thể tìm kiếm: đến nay có {P} địa điểm. Liên kết cho biết một đối tượng trên bản đồ cũ liên quan thế nào với thành phố ngày nay (cùng công trình, đã dời đi, đã mất) đang được thử nghiệm ngoại tuyến trên bản đồ 1882. Liên kết tới tài liệu và ảnh chưa được xây dựng.',
   'Search for Khánh Hội': 'Tìm Khánh Hội',
   Check: 'Kiểm tra',
-  'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next.':
-    'Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo.',
-  'What is done and what is not': 'Việc gì đã xong, việc gì chưa',
+  'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. The Research page lists what has been measured so far and what has not.':
+    'Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Trang Nghiên cứu liệt kê những gì đã được đo và những gì chưa.',
   'Put in place': 'Định vị',
   'What you can do today': 'Tính năng khả dụng',
   'What is not built': 'Các tính năng chưa phát triển',

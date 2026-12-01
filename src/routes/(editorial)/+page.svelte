@@ -548,7 +548,7 @@
         </h2>
         <p class="band-desc">
           {$t(
-            'Build something on top of the archive — a scrollytelling story across historical layers, or your own points, lines and shapes on a sheet.'
+            'Build on the archive: a story told across historical layers, or your own points, lines and shapes on a sheet.'
           )}
         </p>
         <div class="micro-links">
@@ -606,7 +606,10 @@
             'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.'
           )}
         </p>
-        <a href="/about" class="info-link">{$t("What's actually done")}</a>
+        <div class="band-links">
+          <a href="/about" class="info-link">{$t("What's actually done")}</a>
+          <a href="/research" class="info-link">{$t('The research built on the archive')}</a>
+        </div>
       </section>
 
       <section class="band-col">
@@ -620,7 +623,7 @@
         </p>
         <p class="band-desc">
           {$t(
-            'Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right.'
+            'Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page.'
           )}
         </p>
         <!-- Two links, so one wrapper takes the `margin-top: auto` that pins
@@ -639,7 +642,7 @@
     <section class="home-cta">
       <h2 class="home-cta-title">{$t('What will you find?')}</h2>
       <p class="home-cta-sub">
-        {$t('Most people come for one street and stay for the city. {N} sheets, {A} to {B}.', {
+        {$t('Search a street, a district or a year. {N} sheets, {A} to {B}.', {
           N: mapCount,
           ...yearRange,
         })}

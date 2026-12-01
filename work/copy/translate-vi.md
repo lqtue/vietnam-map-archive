@@ -162,7 +162,7 @@ keyed on its own rather than as part of a sentence.
 | Heart any map and it lands here, on every device you sign in from. | Thả tim bất kỳ bản đồ nào để lưu vào đây trên mọi thiết bị đăng nhập của bạn. |
 | No maps match this view — try another tab or the catalog. | Không có bản đồ nào phù hợp với góc nhìn này — hãy thử tab khác hoặc danh mục. |
 | Browse the catalog | Duyệt danh mục |
-| Build something on top of the archive — a scrollytelling story across historical layers, or your own points, lines and shapes on a sheet. | Xây dựng nội dung dựa trên kho dữ liệu — câu chuyện lịch sử theo lớp không gian, hoặc thêm điểm, đường và hình khối trên bản đồ. |
+| Build on the archive: a story told across historical layers, or your own points, lines and shapes on a sheet. | Xây dựng trên kho bản đồ: một câu chuyện kể qua các lớp bản đồ lịch sử, hoặc điểm, đường và hình do bạn vẽ trên một mảnh bản đồ. |
 | Walk readers through a place, one layer at a time | Dẫn dắt người đọc qua từng lớp thời gian của một địa điểm |
 | Draw on any map and save it as a set | Vẽ trên bất kỳ bản đồ nào và lưu lại thành tập dữ liệu |
 | Crop a neatline, check the toponyms the pipeline pulled | Cắt khung bản đồ, kiểm soát tên địa danh hệ thống trích xuất |
@@ -178,10 +178,10 @@ keyed on its own rather than as part of a sentence.
 | VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL. | VMA gắn bản đồ, tài liệu, ảnh và bài viết với địa điểm và thời điểm mà chúng mô tả, để người nghiên cứu tìm thấy mọi nguồn về một nơi ở cùng một chỗ. Kho lưu giữ những gì có thể mất đi và cho mọi người xem một nơi như các nguồn đã ghi lại. Máy đề xuất từng liên kết, con người quyết định. Sài Gòn là nơi công việc đi sâu nhất, và bản đồ địa chính 1882 là ví dụ minh họa. Mọi dữ liệu công bố sẽ theo giấy phép CC-BY / ODbL. |
 | Counted from the archive database | Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ |
 | {S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing. | {S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu. |
-| Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right. | Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu. |
+| Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page. | Việc liên kết những gì bản đồ khảo sát 1882 in với thành phố ngày nay đang được thử nghiệm. Các kết quả đến nay, kể cả những nghiên cứu đã dừng, có trên trang Nghiên cứu. |
 | What changed | Những gì đã thay đổi |
 | Browse the surveys | Xem các bộ bản đồ |
-| Most people come for one street and stay for the city. {N} sheets, {A} to {B}. | Khám phá {N} bản đồ từ năm {A} đến {B}. |
+| Search a street, a district or a year. {N} sheets, {A} to {B}. | Tìm một con phố, một quận hoặc một năm. {N} bản đồ, từ năm {A} đến {B}. |
 
 ## 8 · Home — How this works
 
@@ -204,8 +204,7 @@ keyed on its own rather than as part of a sentence.
 | The same name on different sheets is grouped into one place you can search: {P} places so far. Links that say how a thing on an old map relates to the city today (same building, moved, gone) are in an offline test on the 1882 survey. Links to documents and photos are not built yet. | Cùng một tên trên nhiều bản đồ được gom thành một địa điểm có thể tìm kiếm: đến nay có {P} địa điểm. Liên kết cho biết một đối tượng trên bản đồ cũ liên quan thế nào với thành phố ngày nay (cùng công trình, đã dời đi, đã mất) đang được thử nghiệm ngoại tuyến trên bản đồ 1882. Liên kết tới tài liệu và ảnh chưa được xây dựng. |
 | Search for Khánh Hội | Tìm Khánh Hội |
 | Check | Kiểm tra |
-| A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next. | Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo. |
-| What is done and what is not | Việc gì đã xong, việc gì chưa |
+| A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. The Research page lists what has been measured so far and what has not. | Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Trang Nghiên cứu liệt kê những gì đã được đo và những gì chưa. |
 | Put in place | Định vị |
 
 ## 9 · About
