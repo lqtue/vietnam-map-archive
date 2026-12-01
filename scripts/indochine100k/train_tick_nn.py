@@ -7,6 +7,8 @@ that has a hand-labelled crop (work/indochine-100k/tick-labels-sample60*.json) -
 The rest of the sheets are split into train and validation by a hash of the sheet id. Label rules:
  - a glyph chain found: text from the target ("114g70"); whole-grade form ("114g") when the target
    is a whole grade and the chain has no minute digits and no second line;
+ - abstain examples (empty label): the same crop with its label chain whitened (half of the crops),
+   and other glyph chains in the crop that do not overlap the label (grid numbers like 340);
  - no chain found: empty label (the model learns to abstain), fed the whole crop squeezed to a line;
  - 5% of batches are blanked on purpose, also with an empty label.
 Seeded, CPU only. Writes weights.pt and meta.json (counts, seed, best epoch, commit) to <out dir>.
@@ -25,9 +27,10 @@ import torch.nn.functional as F
 from PIL import Image
 
 import tick_locate
-from tick_nn import VOCAB, Net, candidates, decode, label_region, tensor, text_for, whole_crop
+from tick_nn import VOCAB, Net, candidates, decode, label_region, masked, tensor, text_for, whole_crop
 
 SEED, EPOCHS, BATCH = 20261201, 120, 32
+random.seed(SEED)
 ROOT = Path(__file__).resolve().parents[2]
 LABEL_FILES = [ROOT / f"work/indochine-100k/tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")]
 
@@ -53,6 +56,17 @@ def examples(harvests):
                     ch = cands[0]
                     whole = abs(target - round(target)) < 1e-6 and tick_locate.looks_whole_only(ch, g, axis)
                     out.append((r["map_id"], label_region(g, ch), text_for(target, whole)))
+                    # abstain examples: the same crop with the label erased, and other text in the crop
+                    if random.random() < 0.5:
+                        mg = np.array(masked(Image.fromarray(g), axis).convert("L"))
+                        mc = candidates(mg, axis)
+                        out.append((r["map_id"], label_region(mg, mc[0]) if mc else whole_crop(mg), ""))
+                    bx = tick_locate.box(ch)
+                    pad = bx[3] - bx[1]
+                    for other in cands[1:]:
+                        ob = tick_locate.box(other)
+                        if ob[0] > bx[2] + pad or ob[2] < bx[0] - pad or ob[1] > bx[3] + 2 * pad or ob[3] < bx[1] - pad:
+                            out.append((r["map_id"], label_region(g, other), ""))
                 else:
                     out.append((r["map_id"], whole_crop(g), ""))
     return out

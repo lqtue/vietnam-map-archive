@@ -86,6 +86,19 @@ def whole_crop(g):
     return fit(np.array(Image.fromarray(g).resize((max(1, round(g.shape[1] * H / g.shape[0])), H), Image.BILINEAR)))
 
 
+def masked(im, axis):
+    """The crop with every candidate label chain (and its second line) whitened: no label left."""
+    g = np.array(im.convert("L"))
+    for ch in candidates(g, axis):
+        x0, y0, x1, y1 = tick_locate.box(ch)
+        p = int((y1 - y0) * 0.5)
+        g[max(0, y0 - p):y1 + p, max(0, x0 - p):x1 + p] = 255
+        sb = tick_locate.second_line_box(ch, g)
+        if sb:
+            g[max(0, sb[1] - p):sb[3] + p, max(0, sb[0] - p):sb[2] + p] = 255
+    return Image.fromarray(g)
+
+
 def tensor(img):
     return torch.from_numpy((255 - img).astype(np.float32) / 255.0)[None]  # ink = 1
 
