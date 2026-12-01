@@ -98,7 +98,7 @@ for the series.
   the 10 sheets of the 13 problem crops plus 12 others (11 passing at random, seed 1, and 1c72e59e).
   The 12 sheets that pass (11 at random, plus #120's sheet): the green neat line sits on the map's inner frame line,
   band line and outer border where they should be, at both corners. The 10 that fail: the "neat" line is inside
-  the map (hatching, contours) or one band line out, on 9; one (a94ca672, rejected only by the cross-check) was close. Images not kept in git.
+  the map (hatching, contours) or one band line out, on 9 and not judged on 1. Images not kept in git.
 
 ### c. Refetch estimate (no fetch)
 
