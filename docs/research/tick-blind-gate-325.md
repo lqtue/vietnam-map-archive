@@ -113,7 +113,7 @@ An earlier version of this note said 0 false accepts. That was wrong: after v3 f
 | #4, #202 | 85 W, Xieng-Khouang | 112.0, 112.2 | 112.23–112.63 (record 31927, titled `Xieng - [Khouang]`, i.e. the W half) | CartoMundi boxes swapped between halves: the E record 31926 has 111.83–112.23, which fits the print |
 | #287 | 88 W, Phu Diên | 114.4 | 114.61–115.00 (record 31923, `Phu - [Diên]`, W half) | same swap: the E records have 114.21–114.61 |
 | #83 | 159 W, Kralanh | 112.2 | 112.69–113.08 | box off by about one sheet width; cause not found |
-| #61 | 35 E, Sơn La | 115.2 (flat-top 5 at 6×) | 112.99–113.40 | the sheet shows Sơn La, Mường La, Phù Yên (about 113 gr), so the print looks wrong: likely a misprint on the map. Needs Tuệ's eye |
+| #61 | 35 E, Sơn La | 115.2 (flat-top 5 at 6×) | 112.99–113.40 | the sheet shows Sơn La, Mường La, Phù Yên (about 113 gr), so the print looks wrong: a misprint on the map: Tuệ read the crop at 3× on 2026-12-02 and confirmed `115ᴳ,20'` |
 
 So on two sheets the catalogue's W and E boxes are swapped (W lies east of E). A placement built from those boxes would be one half-sheet off; the edge reader refused the expected value there, as it should. Before the next gate: list every sheet whose W box lies east of its E box, and leave sheets with a known catalogue fault out of the draw (they test the catalogue, not the reader).
 
