@@ -118,3 +118,10 @@ An earlier version of this note said 0 false accepts. That was wrong: after v3 f
 So on two sheets the catalogue's W and E boxes are swapped (W lies east of E). A placement built from those boxes would be one half-sheet off; the edge reader refused the expected value there, as it should. Before the next gate: list every sheet whose W box lies east of its E box, and leave sheets with a known catalogue fault out of the draw (they test the catalogue, not the reader).
 
 Series scan (same files): of 108 sheets with both halves catalogued, 3 have the W box east of the E box: sheets 84, 85 and 88, all with VMA maps. Leave them out of the next draw until the catalogue is fixed.
+
+## Coverage ceiling for v3 on series 325 (2026-12-02)
+
+Before more reader work, a count of what v3 can read at all. v3 refuses whole-grade-only labels by design (`NN_NOWHOLE=1`).
+- Latitude, stage 1 (Tuệ's labels and notes): 84 labelled; 17 are whole-grade only. v3 read 37 of them. Of the other 30 misses, about half are stacked (`15ᴳ,` over `20'`) and the rest sit tight between the frame's vertical rules. Ceiling without whole grades: 67 of 84 (80%).
+- Longitude, new boxes (Claude, by eye on the 28 misses in `tick-325-lon-v2/out-v3.json`): 13 whole-grade only (#28, #51, #90, #153, #179, #201, #219, #224, #226, #246, #259, #267, #281); 5 minutes only (#8, #20, #34, #93, #291); 10 full one-line labels missed (#32, #66, #81, #98, #148, #172, #209, #228, #239, #299). Ceiling without whole grades: 103 of 116 (89%), or 98 (84%) without minutes-only.
+- Together, even a perfect fix of stacked labels, frame-line clutter and minutes-only gives about 84%, under the gate's 85%. Only reading whole-grade labels can lift series 325 past the coverage bar, and that form caused the gate-1 wrong accepts.
