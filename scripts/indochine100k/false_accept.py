@@ -26,7 +26,8 @@ from PIL import Image
 
 TOL = 0.015
 ROOT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
-FILES = [f"tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")]
+FILES = ([os.environ["LABELS"]] if os.environ.get("LABELS")  # e.g. tick-labels-blind300.json (gate: tick-blind-gate.md)
+         else [f"tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")])
 
 
 def one(args):
@@ -80,7 +81,8 @@ def main():
     caches = [Path(a) for a in sys.argv[2:]] or [Path("reads.json")]
     cache = caches[0]
     lab = [o for f in FILES for o in json.loads((ROOT / f).read_text())
-           if not o.get("note", "").startswith("label cut")]
+           if not o.get("note", "").startswith(("label cut", "unreadable"))
+           and o.get("status", "set") is not None]  # blind file: unanswered crops have status None
     reads = json.loads(cache.read_text()) if cache.exists() else {}
     todo = [o for o in lab if o["crop"] not in reads]
     if todo:
@@ -91,6 +93,7 @@ def main():
     pool = {ax: sorted({round(o["label"], 1) for o in lab if o["axis"] == ax and o["label"] is not None})
             for ax in ("longitude", "latitude")}
     n = ok = wrong_read = empty = nb_crops = ot_crops = nolabel = nolabel_acc = 0
+    off_target = off_target_acc = fa_union = 0  # the pipeline's own case: label != the tick it expects, yet accepted
     for o in lab:
         r = reads[o["crop"]]
         rs = [r] + [x[o["crop"]] for x in others]
@@ -100,19 +103,31 @@ def main():
             nolabel_acc += any(accepts(rs, v) for v in pool[o["axis"]])
             continue
         n += 1
+        bad_target = False
+        if "target" in o and abs(o["label"] - float(o["target"])) >= TOL:
+            off_target += 1
+            bad_target = accepts(rs, float(o["target"]))
+            off_target_acc += bad_target
         if accepts(rs, o["label"]):
             ok += 1
+            fa_union += bad_target
             continue
         if not any_read:
             empty += 1
         else:
             wrong_read += 1
         nb = [round(o["label"] + d, 1) for d in (-0.2, -0.1, 0.1, 0.2)]
-        nb_crops += any(accepts(rs, v) for v in nb)
-        ot_crops += any(accepts(rs, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
+        nb_hit = any(accepts(rs, v) for v in nb)
+        ot_hit = any(accepts(rs, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
+        nb_crops += nb_hit
+        ot_crops += ot_hit
+        fa_union += nb_hit or ot_hit or bad_target
     print(f"labelled crops {n}: accepted-correct {ok}, read-but-not-accepted {wrong_read}, empty {empty}")
     print(f"false-accept crops: neighbour tick {nb_crops}, any other axis value {ot_crops}")
     print(f"no-label crops {nolabel}: accepted against some value {nolabel_acc}")
+    print(f"label differs from the expected tick on {off_target} crops: expected tick accepted on {off_target_acc}")
+    print(f"gate: false-accept crops {fa_union + nolabel_acc} of {n + nolabel} (labelled + no-label); "
+          f"correct {ok} of {n}")
 
 
 if __name__ == "__main__":
