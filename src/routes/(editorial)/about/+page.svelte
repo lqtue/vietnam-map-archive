@@ -40,7 +40,7 @@
 <div class="page about-page">
   <PageHero
     eyebrow="About"
-    sub="A research project. It puts old maps of Vietnam back on the ground they drew, reads what is printed on them, and links each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides; the record keeps who checked it and how often they were right. Saigon is where the work goes deepest: it is the city the project is built in and the one with the best archives."
+    sub="A research project. It puts old maps of Vietnam back on the ground they drew, reads what is printed on them, and links each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides. Saigon is where the work goes deepest."
   >
     <svelte:fragment slot="title">
       {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
@@ -83,7 +83,7 @@
       <h2 class="section-title-sm">How it works, and where it stands</h2>
       <p class="section-desc">
         Four steps make a link: place, read, link, check. Each needs the one before. The figures are
-        counted from the database when this page loaded.
+        counted from the database when the page loads.
       </p>
 
       <figure class="flow-fig">
@@ -213,7 +213,6 @@
             person’s machine, or for some maps</span
           >
           <span><span class="mark is-planned" aria-hidden="true"></span>Not yet: a design</span>
-          <span>Counts are read from the database when the page loads.</span>
         </figcaption>
       </figure>
 
@@ -288,10 +287,10 @@
           where it sits on the ground.
         </li>
         <li>
-          <strong>The machine proposes three places today.</strong> Marker 1: Thảo Cầm Viên Sài Gòn, the
-          Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2: Vườn bướm, a
-          butterfly garden, 147 m away. Marker 3: Cây Di Sản Việt Nam – Cây Tung, a heritage tree, 54
-          m away. Each comes with its distance and its source.
+          <strong>The machine proposes three places today.</strong> Marker 1 is Thảo Cầm Viên Sài Gòn, the
+          Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2 is a
+          butterfly garden 147 m away, and marker 3 a heritage tree 54 m away. Each comes with its
+          distance and its source.
         </li>
         <li>
           <strong>A person chooses.</strong> A candidate, or search for another place, and then how the
@@ -347,7 +346,7 @@
           <a href="/explore">the viewer</a>.
         </li>
         <li>
-          Put a whole survey on the map in one tap — the
+          Put a whole survey on the map in one tap: the
           <a href="/explore?series=l7014#@16.1,107.2,5.7z,0r">US Army 1:50,000 of Vietnam</a>
           or the
           <a href="/explore?series=indochine-1-25-000-tonkin-thanh-hoa#@20.65,106.10,8.2z,0r"
@@ -356,7 +355,7 @@
           <a href="/catalog/series/series-l7014-vietnam-1-50-000">which sheets are missing</a>.
         </li>
         <li>
-          <a href="/scan?mode=shapes">Trace a building</a> — the same skill as tracing on OpenStreetMap.
+          <a href="/scan?mode=shapes">Trace a building</a>, the same skill as tracing on OpenStreetMap.
         </li>
         <li><a href="/scan?mode=text">Check what the OCR read</a>, one label at a time.</li>
         <li>
@@ -421,9 +420,9 @@
       <h2 class="section-title-sm">{$t('Get in touch')}</h2>
       <p class="section-desc">
         Tracing, checking labels, reading French or older Vietnamese romanization, or a grant that
-        might fit — all welcome, and a slow reply is likelier than a fast one. Saigoneer wrote about
-        the project in January 2026. The <a href="/blog">blog</a> has the working notes, including the
-        posts that turned out to be wrong.
+        might fit are all welcome. A slow reply is likelier than a fast one. The
+        <a href="/blog">blog</a> has notes on the research, including the posts that turned out to
+        be wrong, and the <a href="/changelog">version history</a> has the build notes.
       </p>
       <a href="mailto:vietnamma.project@gmail.com" class="btn is-lg">vietnamma.project@gmail.com</a>
     </section>
