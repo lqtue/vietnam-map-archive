@@ -37,6 +37,9 @@ body {
 
 .blog-post-page .back-link {
   display: inline-block;
+  /* the shared .back-link is a 40px round icon button; this one holds words */
+  width: auto;
+  height: auto;
   white-space: nowrap;
   font-family: var(--font-family-display);
   font-weight: var(--font-bold);

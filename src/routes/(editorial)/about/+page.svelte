@@ -138,7 +138,8 @@
                 <p class="figure"><b>None</b> published yet</p>
                 <p>
                   Which place today a name on an old sheet may mean, and how the two relate. Tested
-                  on the 1882 survey of Saigon.
+                  on the 1882 survey of Saigon, where 81% of street names fall within 15 m of a
+                  street today.
                 </p>
               </li>
             </ol>
@@ -150,7 +151,9 @@
                 >Offline only</span
               >
             </h3>
-            <p class="figure"><b>No</b> measured accuracy yet</p>
+            <p class="figure">
+              <b>216+ minutes</b> spent on 1,224 OCR checks; accuracy not yet measured
+            </p>
             <p>
               A person decides: same building, same site with a new building, moved, gone, none or
               unsure. Today every proposal goes to a person; sorting the sure from the unsure is not
@@ -232,6 +235,31 @@
       </ul>
     </section>
 
+    <!-- RESEARCH AND RELATED WORK — the Research page holds the results; this is the short list. -->
+    <section class="section-card">
+      <h2 class="section-title-sm">Research and related work</h2>
+      <p class="section-desc">
+        Studies built on the archive are on the Research page, each with the files its numbers come
+        from. Studies that stopped are listed too.
+      </p>
+      <ul class="plain-list">
+        <li>
+          <a href="/research">The research built on the archive</a>: four topics, with the result of
+          each study.
+        </li>
+        <li>
+          <a href="/projects/fabric/">Temporal Fabric, Saigon</a>: a prototype that stacks seven
+          Saigon sheets, 1882 to 1968, by year.
+        </li>
+        <li>
+          <a href="https://lqtue.github.io/HACW/">HACW</a>: a map, check-in and passport app for Hội
+          An Creative Week. Related work, not part of VMA.
+        </li>
+        <li>
+          <a href="/blog/saigoneer-feature">Saigoneer wrote about the project</a> in January 2026.
+        </li>
+      </ul>
+    </section>
     <!-- ONE LABEL — a real item from the 1882 place-link set (work/image-processing/experiments/place-links,
          item 92c05a79). No person has judged it, and the page says so; do not add a verdict that does
          not exist. The crop is the offline review page's own screen. -->

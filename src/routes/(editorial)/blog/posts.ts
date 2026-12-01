@@ -31,6 +31,43 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'khanh-hoi-three-of-seven-2026-12',
+    title: 'Khánh Hội, Back to 1882: Three of Seven Steps Had an Independent Source',
+    date: '2026-12-01',
+    topic: 'linking',
+    category: 'research',
+    excerpt:
+      'We tried to trace one area of Saigon from the 2025 reform back to the 1882 plan, with a source for every step. Three of seven steps had a source that does not copy the others. The test ended there, and this is where it stopped.',
+    content: `
+<p>The question was whether one area can be traced from the 2025 administrative reform back to the 1882 topographic plan of Saigon, each step a link with its own source, and how many of those steps rest on a source that does not depend on the others. We chose Khánh Hội and Vĩnh Hội, now in Quận 4. The 1882 plan shows three villages there, and dated acts run from 1880 to 1959.</p>
+
+<h2>How a step is counted</h2>
+<p>Sources that may copy each other count once. An act and the wiki page that cites it are one family. An OpenStreetMap polygon drawn from an act echoes it and is not a second witness. A step counts only if it rests on a source outside that family.</p>
+
+<h2>The seven steps</h2>
+<p><strong>Three count.</strong></p>
+<ul>
+<li>Quận Tư defined in 1959 as all of today's Quận 4. Archive records (National Archives Centre II, TTLTQG II) and the 1959 book print the same boundary. They differ on one date: the book gives 27 February, the acts 27 March.</li>
+<li>Khánh Hội village joined to Saigon, in part in 1895 and the rest in 1907. Archive captions and Baudrit (1943) agree on 1895. Saigoneer gives a different date for the formal step.</li>
+<li>The three villages inside canton Dương Minh, hạt 20, in the decree of 13 December 1880. The plan itself prints the names, the village limits and the canton, so plan and text are independent.</li>
+</ul>
+<p><strong>Four do not.</strong></p>
+<ul>
+<li>The 2025 ward merger. The source is a digest of the act, and the OpenStreetMap polygons were probably drawn from the act.</li>
+<li>The ward mergers of 2020 to 2025. The act texts for Quận 4 are unread. The support is wiki footnotes and press snippets, and OpenStreetMap snapshots that agree with them.</li>
+<li>The renumbering of 1976 to 2004. We read the full texts of decrees 147-HĐBT (1982) and 258-HĐBT (1985) and both agree with the wiki. The wiki cites them, so they count as one family.</li>
+<li>The merger of Tam Hội and Vĩnh Hội into Khánh Hội in 1888. The 1895 and 1907 texts still name Tam Hội as a village, so the sources conflict.</li>
+</ul>
+
+<h2>Why it stopped</h2>
+<p>The test depended on 1976 to 2004, and that stretch rests on one wiki. The books we have list no act for Quận 4 between 1986 and 2004, and the two main ones are one family. "No act found" is a result of its own, so we report it as that and not as a missing text. The kill date, 30 November, passed with the gap still open. By the rule fixed beforehand we publish three of seven with the gap, and the later phases do not start.</p>
+
+<h2>What the plan gave</h2>
+<p>We drew the 1882 village of Khánh Hội by hand from its dash-dot limit: 0.97 km², all inside Quận 4. Against the 2025 wards it overlaps Khánh Hội 60.9%, Xóm Chiếu 33.5% and Vĩnh Hội 5.6%. This has one reader. The plan is placed with three control points, none near Quận 4, so the area is extrapolated.</p>
+<p>The result sits with the other studies on the <a href="/research">Research</a> page.</p>
+		`,
+  },
+  {
     slug: 'what-we-are-doing-now-2026-09',
     title: 'What We Are Doing Now: Fixing the Ground Before Building Higher',
     date: '2026-09-23',
