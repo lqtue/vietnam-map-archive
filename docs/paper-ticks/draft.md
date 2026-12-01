@@ -1,6 +1,6 @@
 # Count the wrong accepts: a blind test of printed-graticule readers for map-series georeferencing
 
-*Draft 0, 2026-12-01. Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
+*Draft 1, 2026-12-01 (gate 3, the series run and the stacked-label attempt added). Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
 `claim-ledger.md`.*
 
 Lê Quang Tuệ (Vietnam Map Archive)
@@ -27,11 +27,16 @@ check that used no reader output). The figures below use the corrected labels.
 
 No reader met the bound of a 2% upper limit on wrong accepts. Every real error of our model, and
 most of Gemini's, came from one cause: a label stacked on two lines, read as a bare whole grade.
-We found a fix by looking at these errors and set its thresholds on validation sheets only. Then
-we tested it on 300 new crops under the same rule. The fix removed that failure, and the model
-read 87% of labels. It still failed the bound by 0.1 point, with 2 wrong accepts in 298 where
-the rule allowed 1. Both were misread minute digits. The labels, crops, model weights and
-scripts will be released.
+We fixed that and tested again on 300 new crops (gate 2): the failure was gone, but two misread
+minute digits failed the bound by 0.1 point. A second fix (ink measured against the paper, and a
+margin set so that validation showed no wrong accept) was frozen and tested on 300 more new crops
+(gate 3). It passed: 93.1% of labels read, 0 wrong accepts in 299, upper bound 1.0%.
+
+Run over all 5,319 crops of the series, this reader gives 261 of 348 sheets at least two accepted
+ticks on each axis, against none for Tesseract. All three gates drew from the same 179 test
+sheets, so a test on a second series is under way **[PENDING: series-325 gate]**. In all, the
+blind labels cost one person about 50 minutes. The labels, crops, model weights and scripts will
+be released.
 
 ## 1 Introduction
 
@@ -61,8 +66,8 @@ This paper makes three contributions:
    blind draw from unseen sheets, a blind labelling page, and one scoring (§5).
 2. **A measured result** for three kinds of reader on one series: classical OCR, a small trained
    model, and the two cheapest models of a commercial vision family, used zero shot (§6).
-3. **A released dataset**: 540 hand-labelled crops and 2,226 machine-labelled training crops,
-   with every reader's raw output (§10).
+3. **A released dataset**: 900 blind hand labels (three gates), 240 development labels, 103
+   hand-confirmed and 2,226 machine-labelled training crops, with every reader's raw output (§10).
 
 ## 2 Related work
 
@@ -142,6 +147,15 @@ form (`21g00`), and a bare `21g` reading counts against it. The change came from
 errors (§6), so gate 1 cannot test it. Its thresholds came from the same validation sheets, under
 a rule tightened after gate 1 failed: a 95% upper bound of 1%. That gives τ = 1.5 and g = −2,
 covering 75.4% with 2 wrong accepts in 686.
+
+**v3** keeps v2's weights and v2w's rule against the bare whole grade, and changes two things, both
+chosen from gate 2's errors and set on the validation sheets only:
+
+- **Ink measured against the paper.** The paper tone is estimated with a median filter over a
+  121-px window, and ink depth below it is doubled before the fixed cut-off. Faint, thin type no
+  longer breaks into fragments. About 14 of v2w's 33 gate-2 misses were of that kind.
+- **A wider margin.** τ and g were chosen so that validation showed no wrong accept at all:
+  τ = 3, g = −1, covering 77.1% with 0 wrong accepts in 686 units (upper bound 0.44%).
 
 **Gemini, zero shot.** The audit's production prompt, sent unchanged with the crop alone. We
 tested `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite`, the two cheapest models open to us.
@@ -235,6 +249,38 @@ The rule and the readers were the same as in gate 1.
   differs from it. Every false accept was a neighbour value, which matters only when a tick is
   located one or two places off.
 
+**Gate 3.** v3 was frozen (weights and calibration by SHA-256) and the rule committed before 300
+new crops were drawn from the same 179 sheets and labelled blind (10.9 minutes; 261 labelled, 38
+with no label, 1 cut). The label check ran before any reader and changed two no-label crops to cut
+(a grade label cut by the crop edge), leaving 299 scored.
+
+| Reader | Correct of 261 | False accepts of 299 | 95% upper | Passes |
+|---|---|---|---|---|
+| **v3** | **243 (93.1%)** | **0** | **1.0%** | **yes** |
+| v2w | 230 (88.1%) | 0 | 1.0% | yes |
+| Tesseract | 210 (80.5%) | 11 | 6.0% | no |
+
+- **v3 passes both parts of the rule.** It is the first test on crops that its fix never saw.
+- **Paired with v2w:** both read 228 right; v3 alone 15, v2w alone 2. Neither accepted a wrong value.
+- **v2w passes here too,** after 2 wrong accepts in gate 2. Its zero is partly luck: the two gates
+  together give it 2 in 597.
+
+**The whole series.** v3 was run once over all 5,319 crops on 348 sheets. An accept here means v3
+accepted the value the catalogue predicts; it is not checked against a label, so a sheet printed
+off its catalogue would count as a hit.
+
+| Sheets | Crops accepted | Sheets with 2+ accepted ticks on both axes |
+|---|---|---|
+| 179 test sheets | 2,331 of 2,887 (80.7%) | 148 (82.7%) |
+| 169 training and validation sheets | 1,755 of 2,432 (72.2%) | 113 (66.9%) |
+| All 348 | 4,086 of 5,319 | 261 (75.0%) |
+
+The crop rate is lower than the gate's because it counts crops with no label of their own (13% of
+gate 3's draw), where the right answer is to accept nothing. The audit needs two ticks per axis. With Tesseract, 0 of 360 sheets had
+them, because no latitude tick was ever accepted. The test sheets do better than the others; part
+of that gap is 24 sheets added late to the harvest (39% of their crops accepted), and the rest is
+unexplained. The gate's bound applies to the test sheets only.
+
 ## 7 How we got here
 
 The test design came from earlier mistakes, so we report them.
@@ -257,6 +303,19 @@ The test design came from earlier mistakes, so we report them.
   alone, the chosen model scored 62%, and a retrained model only 45%.
 - **The person who labels can be wrong.** In gate 1, two typing slips moved v2 from a bound of
   2.6% to 3.5%. Gate 2 checks labels against the expected tick before any reader runs.
+- **A fix that did not help.** v3 still misses many stacked labels. We tried to recover them with
+  more training labels, then found the gap was in the locator, not the model:
+  - Gemini 3.1 Flash-Lite read 614 training-sheet crops that v3 missed (US$0.19). It read the
+    expected value on 107; the author confirmed 103 on a yes/no page in about 2 minutes, 4 were
+    skipped as cut, none was wrong.
+  - On those 103, v3's best chain was another value on 71 and the right one with too small a margin
+    on 15. Boxing its candidates showed why: the locator splits `23G,` and `60'` into two chains, and
+    the second-line search lands on the wrong ink. The trainer already draws 30% of its synthetic
+    labels stacked.
+  - A version that joins the two lines (v4) accepted 24–29 of the 103, but on the 353 validation
+    crops it read less than v3 (75.4% against 77.1%) once its margin was set for no wrong accept,
+    and 78.2% with a separate margin for joined lines. Over all training sheets that is 20 more
+    crops and 3 more sheets. Too small to test, so v3 stays the reader.
 
 ## 8 Discussion
 
@@ -275,6 +334,16 @@ hand-labelled training data: only crops Tesseract can verify, plus synthetic lin
 sheets. It reads less than Gemini but is wrong far less often. We did not test which part of the
 design gives that, whether the scoring of a known value or the training.
 
+**Most of the human time is test labels, and that is right.** Training labels came free: the
+catalogue tells us which value to expect, so a crop is labelled when a reader finds exactly that
+value, and synthetic lines fill the rest. People were needed only for the test sets (about 50
+minutes for three gates) and to confirm 103 hard training crops (2 minutes). Work on map text
+cuts annotation the same ways, with synthetic maps (Li et al. 2021 **[CHECK]**) and gazetteer
+alignment (Weinman **[CHECK]**). Test labels are different: a page that shows a proposed answer
+invites agreement, so ours were typed blind. Fewer can be used without losing exact bounds. A
+zero-wrong-accept result needs 149 scored crops at 95% (183 if one interim look is allowed), and
+the series-325 gate stops at that point if it can (§9).
+
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
 so this is a warning, not a rule. Gate 2 keeps the prompt unchanged so the leak can be measured
@@ -284,7 +353,14 @@ again on new crops.
 
 - **One series.** The labels are clean, regular print. Hand-lettered or damaged labels would be
   harder.
-- **Same sheets.** The blind crops are new ticks, but on the same 179 test sheets in both gates.
+- **Same sheets.** The blind crops are new ticks, but on the same 179 test sheets in all three
+  gates, and v3's fix was chosen from gate-2 errors on those sheets. No other sheet of the series is
+  unseen: the 24 sheets added late gave 41 crops to training. A blind gate on series 325 (the first
+  edition, 198 new sheets, labels beside the grid lines rather than the frame) is the test on new
+  sheets: written first, with two looks at 97.5% each **[PENDING: result]**. An 84-crop probe on 12
+  other sheets of that series, not blind, found 36 accepted and none of them a neighbour value.
+- **Stacked labels are the main miss.** v3 reads them less often than one-line labels; a fix that
+  joins the two lines did not improve validation coverage (§7).
 - **One labeller.** The labels were checked only where a slip could show (§6). The 240 earlier
   labels have no recorded labeller.
 - **Crops centred on expected ticks.** Errors in finding the tick are not measured here.
@@ -299,8 +375,10 @@ again on new crops.
 ## 10 Data and code
 
 - Scripts are in `scripts/indochine100k/` of the VMA repository.
-- The gates, with their commands and weight hashes, are `docs/research/tick-blind-gate.md` and
-  `tick-blind-gate-2.md`.
+- The gates, with their commands and weight hashes, are `docs/research/tick-blind-gate.md`,
+  `tick-blind-gate-2.md`, `tick-blind-gate-3.md` and `tick-blind-gate-325.md`. The series run is
+  `tick-v3-all-sheets.md`; the stacked-label attempt is `tick-v4-stack-join.md`; the sampling note
+  is `tick-few-label-evaluation.md`.
 - The dataset holds:
   - the 300 blind labels, as typed and as checked;
   - 240 development labels;
@@ -329,6 +407,10 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
   produced or corrected a test label.
 - **AI under test.** Gemini 3.1 Flash-Lite and 3.5 Flash-Lite (Google) are readers under test,
   not assistants (§4, §6).
+- **AI-proposed training labels.** Gemini 3.1 Flash-Lite proposed 107 training labels; the author
+  confirmed or rejected each by eye (§7). None is a test label, and none was used in a gate.
+- **Literature.** A Claude subagent read the sampling papers in §8 and drafted
+  `tick-few-label-evaluation.md`; it marks which sources were read in full.
 - **References.** Every reference was checked against the source; pages are given where cited.
   **[CHECK: four references still to be read in full, see `claim-ledger.md`]**
 - **Record.** The commit history keeps the order of rule, labels and scores, and each commit
@@ -346,11 +428,18 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
   georeferencing of the Siegfried map. *e-Perimetron* 13(2): 85–100.
 - Jaderberg, M., Simonyan, K., Vedaldi, A., Zisserman, A. (2014). Synthetic data and artificial
   neural networks for natural scene text recognition. **[CHECK]**
+- Li, Z., et al. (2021). Synthetic map generation to provide unlimited training data for historical
+  map text detection. https://arxiv.org/abs/2112.06104 **[CHECK: read in full; authors]**
 - Lê, Q. T. (2026). Blind by construction: verifying a georeferenced map series when the check
   shares the error. Preprint. **[CHECK: section number]**
 - Milleville, K., Verstockt, S., Van de Weghe, N. (2022). Automatic georeferencing of topographic
   raster maps. *IJGI* 11:387. https://doi.org/10.3390/ijgi11070387
 - Strauß, T., Leifert, G., Grüning, T., Labahn, R. (2016). Regular expressions for decoding of
   neural network outputs. *Neural Networks*. https://arxiv.org/abs/1509.04438 **[CHECK]**
+- Poms, F., et al. (2021). Low-shot validation: active importance sampling for estimating
+  classifier performance on rare categories. ICCV. https://arxiv.org/abs/2109.05720 (read in full
+  by the subagent; **[CHECK]** by the author)
+- Weinman, J. Historical maps research (toponym and gazetteer alignment).
+  https://weinman.cs.grinnell.edu/research/maps.shtml **[CHECK: cite the paper, not the page]**
 - Uhl, J. H., Duan, W. (2021). Automating information extraction from large historical
   topographic map archives. In *Using Historical Maps in Scientific Studies*, ch. 20, §20.3.1.

@@ -53,3 +53,13 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 6 | Gate 3: v3 / v2w / Tesseract | 243 of 261, 0 of 299 (1.00%) / 230, 0 (1.00%) / 210, 11 (6.0%) | `LABELS=tick-labels-blind300-3-checked.json`, `tick-blind-3/out-*.json` (u); `tick-blind-gate-3.md` §Result | A |
 | 6 | Gate 3 labels and check | 261 labelled, 38 none, 1 cut; median 2.1 s, 10.9 min; #89 and #283 none → cut | `tick-labels-blind300-3[-checked].json` | A; B (one viewer) |
 | 6 | Gate 3 paired v3 vs v2w | both 228; v3 only 15; v2w only 2 | `paired_blind.py` on `out-v3.json`, `out-v2w.json` | A |
+| 4 | v3 settings | gain 2.0, window 121; τ 3, g −1; 77.1%, 0 of 686 (upper 0.44%) | `ENHANCE=1 ZERO_FA=1 NOWHOLE=1 calibrate_nn_v2.py` → `tick-nn3v3/calibration.json` (u); `tick-blind-gate-3.md` | A |
+| Abs, 6 | Series run | 4,086 of 5,319 crops; 261 of 348 sheets 2+ ticks both axes; test 2,331 of 2,887, 148 of 179; other 1,755 of 2,432, 113 of 169 | `run_v3_all.py` → `tick-v3-all/accepts.json` (u); `tick-v3-all-sheets.md` | A |
+| 6 | Tesseract harvest, sheets | 0 of 360 sheets 2+ both axes; latitude 0 of 868 | `tick-harvest-notes.md` | B |
+| 6 | Late sheets | 24 sheets, 191 crops, 39.3% accepted; 41 crops on 19 sheets used in training | `tick-v3-all/accepts.json`, `tick-nn3/tess-v2.json` + `attribute()` | A |
+| 7 | Gemini training pool | 614 crops, 106 sheets; 107 expected, 110 other, 107 whole, 290 empty; $0.19 (724,099 in + 5,739 out) | `tick-gemini-train/reads-gemini31.json`, `gemini-calls.jsonl` (u) | A |
+| 7 | Yes/no | 103 y, 4 s, 0 n; median 1.0 s | `tick-gemini-train/answers.json` (u) | A |
+| 7 | v3 on the 103 | far value 71, expected with small margin 15, no chain 9, neighbour 7, whole form 1 | ad hoc run; to script before posting | **R** until scripted |
+| 7 | v4 / v4s | 103: 29 / 28 / 24 at τ 3 / 4 / 6; validation (353): v3 77.05%, v4 75.35%, v4s 78.19%, all 0 false accepts; series: +20 crops, +3 sheets | `calibration-353.json`, `calibration-v4s-353.json`, `tick-v4s-all/accepts.json` (u); `tick-v4-stack-join.md` | A (validation, series); R (103, ad hoc) |
+| 8 | Crops needed for 0 wrong accepts | 149 at 95%; 183 at 97.5% | `scipy.stats.beta.ppf` | A |
+| 9 | Series-325 probe | 36 of 84 accepted; 0 neighbour accepts; Tesseract 7, Gemini 49 | `325-graticule/label-compare.json` (u) + ad hoc v3 run | **R** until scripted |
