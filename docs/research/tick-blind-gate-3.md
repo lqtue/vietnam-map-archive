@@ -77,3 +77,40 @@ v3 passes when, on the checked labels:
 - at least **85%** of labelled crops are read correctly.
 
 Report pass or fail, and add a ledger row either way. Do not tune on these crops.
+
+## Result (scored once, 2026-12-01)
+
+**Labels.** Tuệ answered all 300 (`55c80154`): 261 labelled, 38 none, 1 cut. Median 2.1 s per crop,
+10.9 minutes in all.
+
+**Label check** (`93edce64`, committed before any read). Claude viewed every crop whose label differs
+from the expected tick, and every no-label and cut crop (40 in all):
+
+- #89 and #283 were marked none but each shows a grade label cut by the crop edge. Both changed to cut.
+  Scored crops: 299.
+- #37 prints `12G,50` against the expected 12.6, so its label stays (12.5).
+- The other 35 no-label crops show only kilometre numbers, place names or bare frame.
+
+The weight and calibration hashes matched the table above (`cf91f5f5…`, `0a45c338…`).
+
+| Reader | Correct of 261 | False-accept crops of 299 | 95% upper | Passes |
+|---|---|---|---|---|
+| **v3 (the claim)** | **243 (93.1%)** | **0** | **1.00%** | **yes** |
+| v2w (reference) | 230 (88.1%) | 0 | 1.00% | yes |
+| Tesseract | 210 (80.5%) | 11 | 6.0% | no |
+
+**v3 passes gate 3.** Both parts of the rule hold: the false-accept bound is 1.00% against 2.0%, and
+93.1% read correctly against 85%.
+
+- **Paired, v3 against v2w:** correct by both 228; v3 only 15; v2w only 2. No false accept by either.
+- **The one crop whose label differs from the expected tick (#37):** no reader accepted the expected value.
+- **v2w also passes here.** It had 2 false accepts in gate 2, so its zero on these crops is partly luck.
+  v3's margin is the sturdier of the two, but the two gates don't separate them by a test.
+
+**What this does and does not show.**
+
+- It shows v3 as frozen meets the rule on 300 new crops.
+- v3's fix was chosen from gate 2's errors, so gate 3 is the first test on crops it never shaped.
+- The crops lie on the same 179 test sheets as gates 1 and 2. It says nothing about other sheets or
+  other series.
+- One pass is one draw. The upper bound (1.00%) is the honest size of the claim, not "zero errors".
