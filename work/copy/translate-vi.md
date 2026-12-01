@@ -93,6 +93,7 @@ keyed on its own rather than as part of a sentence.
 |---|---|
 | VMA | VMA |
 | Catalog | Danh mục |
+| Maps | Bản đồ |
 | About | Giới thiệu |
 | Blog | Nhật ký |
 | Tools | Công cụ |

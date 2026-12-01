@@ -55,6 +55,7 @@ export const vi: Record<string, string> = {
   '{N} maps cover this spot': '{N} bản đồ bao phủ khu vực này',
   '1 map covers this spot': '1 bản đồ bao phủ khu vực này',
   Catalog: 'Danh mục',
+  Maps: 'Bản đồ',
   About: 'Giới thiệu',
   Blog: 'Nhật ký',
   Tools: 'Công cụ',

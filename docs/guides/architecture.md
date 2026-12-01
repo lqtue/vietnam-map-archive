@@ -1275,8 +1275,8 @@ Component `<style>` blocks carry layout/positioning; every colour, border and sh
 `src/routes/(editorial)/+layout.svelte`, so a new editorial page only needs the links added in
 `src/lib/ui/NavBar.svelte` and `src/lib/ui/EditorialFooter.svelte`.
 
-**The top bar is two tiers.** `Catalog · About · Blog` sit in the bar itself; every tool is behind
-one `Tools ▾` menu, which also carries the staff rows (`/scan?mode=shapes&tab=validate` and
+**The top bar is two tiers.** `Maps ▾ · Research · Tools ▾ · Blog · About` make the bar; Maps holds All maps,
+Institutions and the map viewer, and every tool is behind one `Tools ▾` menu, which also carries the staff rows (`/scan?mode=shapes&tab=validate` and
 `/admin?tab=status` for mod, `/screens` for admin) and ends with `All pages → /directory`. The staff
 rows need a role, and `ui` may not import `data`, so `(editorial)/+layout.svelte` resolves it once
 with `fetchUserRole` and passes `role` to `NavBar` — the same reason `CommandPalette` gets it from

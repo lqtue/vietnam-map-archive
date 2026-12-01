@@ -1,13 +1,14 @@
 <!--
   NavBar.svelte — Shared top navigation for editorial pages.
 
-  Two tiers. The bar itself carries only what a visitor came to read —
-  Catalog, About, Blog — and every tool sits behind one Tools menu, which is
-  also where the staff pages appear once a role is known. A tool is something
-  you go and do; putting eight of them in the bar made the bar the tool.
+  Two tiers. The bar is Maps · Research · Tools · Blog · About. Maps and Tools
+  are menus; every tool sits behind Tools, which is also where the staff pages
+  appear once a role is known. A tool is something you go and do; putting
+  eight of them in the bar made the bar the tool.
 
-  Tools ▾:  Map viewer /explore
-            Story Builder /explore?mode=story | Studio /explore?mode=studio
+  Maps ▾:   All maps /catalog | Institutions | Map viewer /explore
+
+  Tools ▾:  Story Builder /explore?mode=story | Studio /explore?mode=studio
             ── Contribute /contribute | Georeference /contribute/georef
                Prepare a sheet /scan?mode=prepare | Check the text /scan?mode=text
                Shapes /scan?mode=shapes
@@ -91,14 +92,15 @@
 
   $: path = $page.url.pathname;
   // One page lights one nav item. The old rules overlapped on /explore, so
-  // Catalog and Tools both looked active there.
-  $: activeCatalog = path.startsWith('/catalog');
+  // Maps and Tools both looked active there.
+  $: inToolMode = path.startsWith('/explore') && /mode=(story|studio)/.test($page.url.search);
+  $: activeMaps = path.startsWith('/catalog') || (path.startsWith('/explore') && !inToolMode);
   $: activeResearch = path.startsWith('/research');
   $: activeAbout = path.startsWith('/about');
   $: activeBlog = path.startsWith('/blog');
-  $: activeTools = ['/explore', '/scan', '/contribute', '/admin', '/screens', '/directory'].some(
-    (p) => path.startsWith(p)
-  );
+  $: activeTools =
+    inToolMode ||
+    ['/scan', '/contribute', '/admin', '/screens', '/directory'].some((p) => path.startsWith(p));
 
   $: isStaff = role === 'admin' || role === 'mod';
 
@@ -121,18 +123,16 @@
 
   <!-- Desktop links: what you read stays in the bar -->
   <div class="nav-links">
-    <NavDropdown label={$t('Catalog')} active={activeCatalog}>
+    <NavDropdown label={$t('Maps')} active={activeMaps}>
       <a href="/catalog" class="dropdown-item" on:click={closeDrawer}>{$t('All maps')}</a>
       <a href="/catalog/institutions" class="dropdown-item" on:click={closeDrawer}
         >{$t('Institutions')}</a
       >
+      <a href="/explore" class="dropdown-item" on:click={closeDrawer}>{$t('Map viewer')}</a>
     </NavDropdown>
     <a href="/research" class="nav-link" class:active={activeResearch}>{$t('Research')}</a>
-    <a href="/about" class="nav-link" class:active={activeAbout}>{$t('About')}</a>
-    <a href="/blog" class="nav-link" class:active={activeBlog}>{$t('Blog')}</a>
 
-    <NavDropdown label="Tools" active={activeTools}>
-      <a href="/explore" class="dropdown-item" on:click={closeDrawer}>{$t('Map viewer')}</a>
+    <NavDropdown label={$t('Tools')} active={activeTools}>
       <a href="/explore?mode=story" class="dropdown-item" on:click={closeDrawer}
         >{$t('Story Builder')}</a
       >
@@ -175,6 +175,9 @@
       <span class="dropdown-rule" role="separator"></span>
       <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages</a>
     </NavDropdown>
+
+    <a href="/blog" class="nav-link" class:active={activeBlog}>{$t('Blog')}</a>
+    <a href="/about" class="nav-link" class:active={activeAbout}>{$t('About')}</a>
   </div>
 
   <!-- Auth + utils -->
@@ -303,16 +306,18 @@
     </div>
 
     <nav class="drawer-nav">
-      <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Catalog')}</a>
+      <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Maps')}</a>
       <a href="/catalog/institutions" class="drawer-link drawer-sublink" on:click={closeDrawer}
         >{$t('Institutions')}</a
+      >
+      <a href="/explore" class="drawer-link drawer-sublink" on:click={closeDrawer}
+        >{$t('Map viewer')}</a
       >
       <a href="/research" class="drawer-link" on:click={closeDrawer}>{$t('Research')}</a>
       <a href="/about" class="drawer-link" on:click={closeDrawer}>{$t('About')}</a>
       <a href="/blog" class="drawer-link" on:click={closeDrawer}>{$t('Blog')}</a>
 
       <p class="drawer-section-label">{$t('Tools')}</p>
-      <a href="/explore" class="drawer-link" on:click={closeDrawer}>{$t('Map viewer')}</a>
       <a href="/explore?mode=story" class="drawer-link" on:click={closeDrawer}
         >{$t('Story Builder')}</a
       >
