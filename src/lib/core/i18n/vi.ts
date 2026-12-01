@@ -514,7 +514,7 @@ export const vi: Record<string, string> = {
     'Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. Đã vẽ tay {N} hình khối; {M} hình đã được phê duyệt.',
   'Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only.':
     'Phê duyệt hoặc từ chối các khối công trình từ người đóng góp và hệ thống tự động. Chỉ dành cho quản trị viên.',
-  'Four steps turn a scan into a record you can search and cite: place, read, link, check. Each picture below is the real app, and each step says what is done and what is not.':
+  'Four steps turn a scan into a record you can search and cite: put it in place, read it, link it, check it. Each picture below is the real app, and each step says what is done and what is not.':
     'Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa.',
   'The edge of the 1882 Saigon survey, half-transparent over the modern map':
     'Mép bản đồ Sài Gòn 1882, bán trong suốt trên nền bản đồ hiện đại',
@@ -537,4 +537,12 @@ export const vi: Record<string, string> = {
   'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next.':
     'Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo.',
   'What is done and what is not': 'Việc gì đã xong, việc gì chưa',
+  'Put in place': 'Định vị',
+  'Could not load maps.': 'Không thể tải bản đồ.',
+  'Could not load maps covering this spot.': 'Không thể tải bản đồ bao phủ vị trí này.',
+  'First page': 'Trang đầu',
+  'Zoom in to view series scans': 'Phóng to để xem bản quét của bộ bản đồ',
+  Previous: 'Trước',
+  Next: 'Tiếp',
+  Page: 'Trang',
 };

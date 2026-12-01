@@ -766,7 +766,14 @@ longer opens on. Each shot is written twice, at 1600 and 800, and `HeroDemo` is 
 controls before shooting — the nav is sticky, so Playwright photographs it along with the map
 otherwise.
 
-`src/lib/features/explore/HeroDemo.svelte` is the section (`#how-it-works`, between the catalog and
+**Retired from the front page (Dec 2026).** `#how-it-works` is now
+`src/lib/features/explore/HowItWorks.svelte`: the four steps from `CONCEPT.md` (put in place, read,
+link, check), three with a real screenshot from `scripts/gen/gen-how-it-works-shots.mjs` and check as
+text, each with its count from `$lib/server/siteStats`. Nothing in it loads a map. `HeroDemo`,
+`HeroMap`, `HeroSequence` and the clip stay in the tree unused, and `gen-hero-still.mjs` cannot run
+until something renders `HeroDemo` again; what follows describes them as they were.
+
+`src/lib/features/explore/HeroDemo.svelte` was the section (`#how-it-works`, between the catalog and
 the band). **What plays by default is a clip, not the map** (Sept 2026).
 `scripts/gen/gen-hero-video.mjs` records the real section, so the clip is the same four beats — 699 kB
 at 1200px, 298 kB at 800px, against ~179 kB of JavaScript plus ~390 kB of basemap before OL draws a

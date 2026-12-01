@@ -192,7 +192,7 @@
    */
   $: metaDescription =
     `Old maps of Vietnam, put back in place: ${mapCount} sheets on real coordinates, readable in a browser. ` +
-    `A research tool: names are read off the sheets and checked by a person, and links to the city today are being tested.`;
+    `A research tool: names are read off the sheets, some checked by a person, and links to the city today are being tested.`;
 
   /**
    * Absolute, because a share card is read by a crawler with no page to resolve

@@ -45,7 +45,7 @@
     <h2 class="feature-title">{$t('How this works')}</h2>
     <p class="feature-description">
       {$t(
-        'Four steps turn a scan into a record you can search and cite: place, read, link, check. Each picture below is the real app, and each step says what is done and what is not.'
+        'Four steps turn a scan into a record you can search and cite: put it in place, read it, link it, check it. Each picture below is the real app, and each step says what is done and what is not.'
       )}
     </p>
   </div>
@@ -64,7 +64,7 @@
         decoding="async"
       />
       <div class="how-text">
-        <h3 class="how-title">{$t('Place')}</h3>
+        <h3 class="how-title">{$t('Put in place')}</h3>
         <p class="feature-description">
           {$t(
             'Points on the scan, a street corner or a bend in the river, are matched to the same places on the modern map, and the sheet lies over the city. {N} sheets are in place, and {S} surveys are indexed sheet by sheet.',

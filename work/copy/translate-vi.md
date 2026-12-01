@@ -635,7 +635,7 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. {N} readings so far; {M} have been checked. | Cắt khung bản đồ, thiết lập mức độ ưu tiên và kiểm tra địa danh OCR. Đã có {N} lượt đọc; {M} lượt đã được kiểm tra. |
 | Outline buildings, roads, and waterways on a georeferenced map. {N} shapes have been traced by hand so far; {M} are approved. | Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. Đã vẽ tay {N} hình khối; {M} hình đã được phê duyệt. |
 | Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only. | Phê duyệt hoặc từ chối các khối công trình từ người đóng góp và hệ thống tự động. Chỉ dành cho quản trị viên. |
-| Four steps turn a scan into a record you can search and cite: place, read, link, check. Each picture below is the real app, and each step says what is done and what is not. | Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa. |
+| Four steps turn a scan into a record you can search and cite: put it in place, read it, link it, check it. Each picture below is the real app, and each step says what is done and what is not. | Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa. |
 | The edge of the 1882 Saigon survey, half-transparent over the modern map | Mép bản đồ Sài Gòn 1882, bán trong suốt trên nền bản đồ hiện đại |
 | Points on the scan, a street corner or a bend in the river, are matched to the same places on the modern map, and the sheet lies over the city. {N} sheets are in place, and {S} surveys are indexed sheet by sheet. | Các điểm trên bản quét, một góc phố hay một khúc sông, được khớp với cùng nơi đó trên bản đồ hiện đại, và tấm bản đồ nằm chồng lên thành phố. {N} mảnh đã được định vị, và {S} bộ bản đồ đã có danh mục từng mảnh. |
 | Open the 1882 survey | Mở bản đồ 1882 |
@@ -650,6 +650,14 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Check | Kiểm tra |
 | A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next. | Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo. |
 | What is done and what is not | Việc gì đã xong, việc gì chưa |
+| Put in place | Định vị |
+| Could not load maps. | Không thể tải bản đồ. |
+| Could not load maps covering this spot. | Không thể tải bản đồ bao phủ vị trí này. |
+| First page | Trang đầu |
+| Zoom in to view series scans | Phóng to để xem bản quét của bộ bản đồ |
+| Previous | Trước |
+| Next | Tiếp |
+| Page | Trang |
 
 # PENDING — translated, not yet wired
 
