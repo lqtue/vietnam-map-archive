@@ -297,9 +297,26 @@ again on new crops.
 
 ## Use of AI
 
-The code, analysis and first drafts were written with Claude (Anthropic) under the author's
-direction. All labels in the blind sets were made by the author. Gemini (Google) was a reader
-under test.
+*Follows COPE's position on authorship and AI tools and Springer Nature's rule on LLMs: tools
+named, uses stated, the author responsible. **[CHECK]** wording against the venue chosen.*
+
+- **Assistance.** Claude (Anthropic; Claude Code, models Opus and Sonnet, November–December
+  2026) helped:
+  - write the reader, training, sampling, labelling-page and scoring code;
+  - run the experiments;
+  - draft this text.
+
+  The author set the questions and approved each pass rule before it was committed. The author
+  checked the results against the repository and is responsible for all content.
+- **No AI in the ground truth.** Every label in both blind sets was made by the author, on a page
+  that showed no machine output. The label check in §6 was done by eye. No language model
+  produced or corrected a test label.
+- **AI under test.** Gemini 3.1 Flash-Lite and 3.5 Flash-Lite (Google) are readers under test,
+  not assistants (§4, §6).
+- **References.** Every reference was checked against the source; pages are given where cited.
+  **[CHECK: four references still to be read in full, see `claim-ledger.md`]**
+- **Record.** The commit history keeps the order of rule, labels and scores, and each commit
+  carries a co-author line naming the assisting model.
 
 ## References
 
