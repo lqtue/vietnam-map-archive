@@ -169,6 +169,8 @@ One PR after `home-refresh` merges. Nothing pushed without the owner's yes.
 
 ## Open
 
-- Which † studies may go public: HCMC buildings (project card and topic-4 card), the single-sheet
-  refits, the canal case, the 1947 copy study.
+- **Decided 2026-12-01:** all † studies go on the page for now (results and text only; data,
+  third-party images and survey outlines stay private). Each card is then checked one by one with
+  the owner before the PR. A † card's `source` is a private path the repo test cannot see, so it
+  carries `private: true` and the test skips its path check.
 - CONCEPT.md's Words row "a small volunteer project" no longer appears on any page: change or keep.
