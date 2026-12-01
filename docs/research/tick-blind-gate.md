@@ -195,3 +195,42 @@ grade off; that is a separate check.
 **Labelling rule added during the sitting.** At crop 118 the rule was made explicit: when the
 only grade label in the crop belongs to a nearby tick, type that label. The no-label check above
 found no uncut label among the earlier *no label* answers.
+
+## Added after the gate: Gemini, zero shot (2026-12-01)
+
+This was not part of the pre-registered gate. Gemini is an outside reader that was never tuned on
+these crops, so it is scored on them once, under the same scorer and definitions.
+
+- **Setup.** `gemini_read_blind.py`, model `gemini-3.1-flash-lite`.
+  - The cheapest model open to this key: `gemini-2.5-flash-lite` answers 404 for new users.
+  - No thinking: 0 thinking tokens logged.
+  - The audit's production prompt, unchanged. Only the crop image was sent.
+- **Cost.** 300 calls, 353,148 input and 3,449 output tokens, about $0.09. Reads are in
+  `work/indochine-100k/tick-blind/reads-gemini.json` and the call log beside it (untracked).
+
+| Reader | Labels | Correct of 264 | False-accept crops of 300 | 95% upper |
+|---|---|---|---|---|
+| Gemini 3.1 Flash-Lite | as typed | 242 (91.7%) | 18 | 8.6% |
+| Gemini 3.1 Flash-Lite | fixed | 244 (92.4%) | 16 | 8.0% |
+
+**Errors on the fixed labels:**
+
+- **9 whole grades.** Stacked labels were read as the whole grade alone, such as `18g` for
+  `18G` over `60'` (#2, #40, #86, #102, #103, #129, #132, #167, #268, #295), plus the cut
+  `117G,` (#60). This is the same failure as v2.
+- **3 copies of the prompt's own example.** On no-label crops #142, #159 and #163, Gemini
+  answered `112g00`. That is the example value written in the prompt.
+- **2 others.** On no-label #80 it answered `118g50`. On #105 it answered `17g690`, accepted as
+  17.7 against a printed 17.9.
+
+**Indicative only.** These checks were chosen after seeing the errors, on a spent set, so they
+claim nothing:
+
+- Gemini with whole-grade reads ignored: 238 correct, 5 false accepts.
+- v2 with Gemini as a veto: 221 correct, 3 false accepts.
+- v2w with Gemini as a veto: 220 correct, 0 false accepts.
+- v2w alone: 235 correct, 0 false accepts.
+
+**So what.** Gemini reads the most labels, but it is confidently wrong on 16 of 300 (about 5%),
+against 3 for v2 and 22 for Tesseract. It also picks up the example from its own prompt. To use
+it as a reader, it needs the same gate as v2.
