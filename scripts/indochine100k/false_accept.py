@@ -54,6 +54,8 @@ def compute(todo, crops):
     if os.environ.get("READER") == "nnlex3":  # v3: v2 weights on the enhanced crop (tick_v3), scored like v2
         from tick_nn import load
         from tick_v3 import read_lex_v3
+        if os.environ.get("NN_WHOLE_GUARD"):  # guarded whole form (tick_whole_guard.py): reads carry guard features
+            from tick_whole_guard import read_lex_v3g as read_lex_v3
         net = load(os.environ["NN_WEIGHTS"])
         return [read_lex_v3(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
     if os.environ.get("READER") == "nn":
@@ -82,6 +84,10 @@ def acc(o, rs, v):
 def gate(r, expected):
     if r.get("v2"):  # v2 entry (NN_TAU = LLR threshold, NN_G = guard)
         from tick_score_v2 import accept_v2
+        if os.environ.get("NN_WHOLE_GUARD"):  # needs NN_NOWHOLE=1 too; raises on a read without guard features
+            from tick_whole_guard import accept_guard
+            assert os.environ.get("NN_NOWHOLE"), "NN_WHOLE_GUARD=1 builds on NN_NOWHOLE=1"
+            return accept_guard(r, expected, float(os.environ["NN_TAU"]), float(os.environ["NN_G"]))
         return accept_v2(r, expected, float(os.environ["NN_TAU"]), float(os.environ["NN_G"]),
                          whole=not os.environ.get("NN_NOWHOLE"))  # NN_NOWHOLE=1: v2w, no whole-grade form
     if "chains" in r:  # tick_nn.read_lex entry: P(expected | crop) among all legal labels, plus a floor
