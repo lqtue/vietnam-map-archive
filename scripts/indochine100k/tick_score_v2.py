@@ -20,14 +20,14 @@ _CTC = torch.nn.functional.ctc_loss
 
 
 @torch.no_grad()
-def read_lex_v2(im, axis, net):
+def read_lex_v2(im, axis, net, cands=candidates_v2):
     from tick_nn import VOCAB
     g = np.array(im.convert("L"))
     lex = lexicon(axis)
     flat = torch.tensor([VOCAB.index(c) + 1 for _, _, t in lex for c in t], dtype=torch.long)
     lens = torch.tensor([len(t) for _, _, t in lex], dtype=torch.long)
     chains = []
-    for ch in candidates_v2(g, axis):
+    for ch in cands(g, axis):
         lp = net(tensor(label_region(g, ch))[None])[:, 0]
         T = lp.shape[0]
         loss = _CTC(lp[:, None, :].expand(T, len(lex), lp.shape[1]), flat, torch.full((len(lex),), T, dtype=torch.long),
@@ -38,6 +38,12 @@ def read_lex_v2(im, axis, net):
                    zero_infinity=False)[0].item()
         chains.append({"lp": [round(-x, 3) for x in loss.tolist()], "free": free, "lpfree": round(lf, 3)})
     return {"axis": axis, "v2": True, "chains": chains}
+
+
+def read_lex_v21(im, axis, net):
+    """v2.1: chains from candidates_v21 (extended to the outer glyphs)."""
+    from tick_nn_v2 import candidates_v21
+    return read_lex_v2(im, axis, net, candidates_v21)
 
 
 def pairs(entry, v):

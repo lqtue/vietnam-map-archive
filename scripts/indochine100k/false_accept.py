@@ -45,6 +45,11 @@ def compute(todo, crops):
         from tick_score_v2 import read_lex_v2
         net = load(os.environ["NN_WEIGHTS"])
         return [read_lex_v2(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
+    if os.environ.get("READER") == "nnlex21":  # v2.1: candidates_v21 (chains extended to the outer glyphs)
+        from tick_nn import load
+        from tick_score_v2 import read_lex_v21
+        net = load(os.environ["NN_WEIGHTS"])
+        return [read_lex_v21(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
     if os.environ.get("READER") == "nn":
         from tick_nn import load, read_all_nn
         net = load(os.environ["NN_WEIGHTS"])

@@ -54,3 +54,40 @@ def candidates_v2(g, axis, top=3):
     """Glyph chains (3-12 blobs) that could be the label, best first by position, glyph height and the raised G."""
     ch = [p for c in tick_locate.chains(g) for p in split_chain(c) if 3 <= len(p) <= 12]
     return sorted(ch, key=lambda c: score_v2(c, g, axis))[:top]
+
+
+# ---- v2.1: the label chain must hold every glyph ------------------------------------------------------------
+# tick_locate.chains builds a row around each starting blob and keeps blobs within 0.9 of that blob's height of its
+# centre. A chain that starts at the raised G (or a small mark) therefore misses the outer digits, and the length
+# prior in score_v2 preferred it. Seen on non-test crops: `111g40` cut to `1g40`, `116g90` to `16g90`.
+def extend_chain(chain, bl):
+    """Add blobs level with the digits and within half a digit height of either end (a wider gap pulls in "E. Paris"), until nothing more joins."""
+    ch = sorted(chain)
+    hs = [b[3] for b in ch]
+    h = float(np.median(hs))
+    big = [b for b in ch if b[3] >= 0.7 * h]
+    cy = float(np.median([b[1] + b[3] / 2 for b in big]))
+    rest = [b for b in bl if b not in ch]
+    changed = True
+    while changed:
+        changed = False
+        for b in list(rest):
+            left, right = ch[0][0], ch[-1][0] + ch[-1][2]
+            near = b[0] + b[2] <= left + 2 and left - (b[0] + b[2]) <= 0.5 * h or b[0] >= right - 2 and b[0] - right <= 0.5 * h
+            if near and 0.5 * h <= b[3] <= 1.4 * h and abs(b[1] + b[3] / 2 - cy) <= 0.9 * h:
+                ch.append(b); rest.remove(b); ch.sort(); changed = True
+    return ch
+
+
+def candidates_v21(g, axis, top=3):
+    """candidates_v2 with every chain extended to its outer glyphs, duplicates dropped, then ranked the same way."""
+    bl = tick_locate.blobs(g)
+    seen, out = set(), []
+    for c in tick_locate.chains(g, bl):
+        for p in split_chain(c):
+            if len(p) < 3:
+                continue
+            e = extend_chain(p, bl)
+            if 3 <= len(e) <= 12 and tuple(e) not in seen:
+                seen.add(tuple(e)); out.append(e)
+    return sorted(out, key=lambda c: score_v2(c, g, axis))[:top]
