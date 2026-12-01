@@ -184,7 +184,7 @@ def synth_batch(rng, bank, n):
 
 
 # ---- data --------------------------------------------------------------------------------------------------
-def real_examples(tess):
+def real_examples(tess, extend=False, pseudo=()):
     """(map_id, image, text) real label crops; (map_id, image, '') no-chain crops; plus counts."""
     lab, empt, stat = [], [], {"crops": 0, "no_chain": 0, "kept": 0, "dropped": 0, "whole": 0}
     bank_items = []
@@ -201,11 +201,23 @@ def real_examples(tess):
             continue
         i, text = a
         ch = chain_of(e, i)
+        if extend:  # v2.1: the region holds every glyph (Tesseract read a wider region, so the attribution stands)
+            from tick_nn_v2 import extend_chain
+            ch = extend_chain(ch, tick_locate.blobs(g))
         stat["kept"] += 1
         stat["whole"] += text.endswith("g")
         lab.append((e["map_id"], label_region(g, ch), text))
         if not is_val(e["map_id"]):
             bank_items.append((g, ch, text, e["axis"]))
+    from tick_nn_v2 import extend_chain
+    stat["pseudo"] = 0
+    for p in pseudo:  # v2.1 round 2: v2's own confident reads on crops Tesseract could not read (training sheets only)
+        g = np.array(Image.open(p["crop"]).convert("L"))
+        ch = [tuple(b) for b in p["chain"]]
+        lab.append((p["map_id"], label_region(g, ch), p["text"]))
+        stat["pseudo"] += 1
+        if not is_val(p["map_id"]):
+            bank_items.append((g, ch, p["text"], p["axis"]))
     return lab, empt, bank_items, stat
 
 
@@ -229,7 +241,9 @@ def main():
         tess = tess[::max(1, len(tess) // sub)]
     random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED); torch.set_num_threads(6)
     assert not (test_sheets() & {e["map_id"] for e in tess}), "test sheet in training data"
-    lab, empt, bank_items, stat = real_examples(tess)
+    import os
+    pseudo = json.loads(Path(os.environ["PSEUDO"]).read_text()) if os.environ.get("PSEUDO") else []
+    lab, empt, bank_items, stat = real_examples(tess, extend=bool(os.environ.get("V21")), pseudo=pseudo)
     train = [e for e in lab if not is_val(e[0])]
     val = [e for e in lab if is_val(e[0])]
     val_empty = [e for e in empt if is_val(e[0])]
@@ -277,7 +291,7 @@ def main():
                   f"abstain acc {ab:.3f}, {time.time() - t0:.0f}s", flush=True)
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     (out / "meta.json").write_text(json.dumps({
-        "version": "v2", "seed": SEED, "epochs": epochs, "batch": BATCH, "tess": sys.argv[2], "commit": sha,
+        "version": "v2.1" if os.environ.get("V21") else "v2", "pseudo": stat["pseudo"], "pseudo_file": os.environ.get("PSEUDO"), "seed": SEED, "epochs": epochs, "batch": BATCH, "tess": sys.argv[2], "commit": sha,
         "crops_total": stat["crops"], "tesseract_clean": stat["kept"], "whole_form": stat["whole"],
         "no_chain": stat["no_chain"], "dropped_no_read": stat["dropped"],
         "n_train_real": len(train), "n_train_empty": len(keep_empty), "n_synthetic_per_epoch": n_syn,

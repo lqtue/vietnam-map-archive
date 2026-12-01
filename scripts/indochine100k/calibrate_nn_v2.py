@@ -20,10 +20,12 @@ from scipy.stats import beta
 from calibrate_nn import RANGE, val_rows
 from tick_nn import load
 from tick_nn_v2 import candidates_v2
-from tick_score_v2 import masked_v2, pairs, read_lex_v2
+import os
+from tick_score_v2 import masked_v2, pairs, read_lex_v2, read_lex_v21
+READ = read_lex_v21 if os.environ.get("V21") else read_lex_v2  # V21=1: candidates_v21 chains
 
-TAUS = [0, 0.5, 1, 2, 3, 4, 6, 8, 10, 14]
-GS = [-30, -15, -10, -6, -4, -3, -2, -1, -0.5, -0.2]
+TAUS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 14]  # v2 grid plus 1.5, 2.5
+GS = [-30, -15, -10, -6, -4, -3, -2, -1, -0.5, -0.2, -0.1, 0, 0.1, 0.3]  # v2 grid ended at -0.2; v2.1 adds both sides of it
 
 
 def main():
@@ -36,10 +38,10 @@ def main():
         neg += [round(rng.uniform(lo, hi), 1) for _ in range(5)]
         neg = [v for v in neg if abs(v - target) > 0.05]
         im = Image.open(p)
-        e = read_lex_v2(im, axis, net)
+        e = READ(im, axis, net)
         items.append(([pairs(e, target)], [pairs(e, v) for v in neg], mid))
         if candidates_v2(np.array(im.convert("L")), axis):
-            me = read_lex_v2(masked_v2(im, axis), axis, net)
+            me = READ(masked_v2(im, axis), axis, net)
             masked.append([pairs(me, v) for v in [target] + neg])
     n, nm = len(items), len(masked)
     acc = lambda ps, tau, g: any(a >= tau and b >= g for a, b in ps)
