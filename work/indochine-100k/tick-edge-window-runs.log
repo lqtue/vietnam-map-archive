@@ -1,0 +1,17 @@
+== gate3 WIN=none
+gate: false-accept crops 0 of 299 (labelled + no-label); correct 243 of 261
+== gate2 WIN=none
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 237 of 265
+== s325-stage1 WIN=none
+gate: false-accept crops 0 of 184 (labelled + no-label); correct 49 of 96
+== s325-lonv2 WIN=none
+gate: false-accept crops 1 of 120 (labelled + no-label); correct 87 of 116
+  false accept: #120 28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png label 113.6 accepted [115.6]
+== gate3 WIN=1.0
+gate: false-accept crops 0 of 299 (labelled + no-label); correct 243 of 261
+== gate2 WIN=1.0
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 237 of 265
+== s325-stage1 WIN=1.0
+gate: false-accept crops 0 of 184 (labelled + no-label); correct 49 of 96
+== s325-lonv2 WIN=1.0
+gate: false-accept crops 0 of 120 (labelled + no-label); correct 86 of 116

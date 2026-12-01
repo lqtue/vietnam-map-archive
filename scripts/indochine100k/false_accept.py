@@ -68,6 +68,17 @@ def accepts(rs, expected):
     return all(gate(r, expected) for r in rs)
 
 
+WIN = float(os.environ["NN_WIN"]) if os.environ.get("NN_WIN") else None  # window rule (tick-edge-window.md)
+
+
+def acc(o, rs, v):
+    """accepts() plus the window rule: with NN_WIN set, a value further than NN_WIN from the crop's catalogue-expected
+    tick (o["target"]) is never accepted. Crops without a target are unaffected."""
+    if WIN is not None and "target" in o and abs(v - float(o["target"])) > WIN + 1e-9:
+        return False
+    return accepts(rs, v)
+
+
 def gate(r, expected):
     if r.get("v2"):  # v2 entry (NN_TAU = LLR threshold, NN_G = guard)
         from tick_score_v2 import accept_v2
@@ -107,7 +118,7 @@ def main():
         any_read = bool(r["chains"]) if "chains" in r else (r["full"] is not None or r["whole"] is not None)
         if o["label"] is None:
             nolabel += 1
-            hit = [v for v in pool[o["axis"]] if accepts(rs, v)]
+            hit = [v for v in pool[o["axis"]] if acc(o, rs, v)]
             nolabel_acc += bool(hit)
             out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if hit else "no label, none accepted", "accepted": hit}
             continue
@@ -115,9 +126,9 @@ def main():
         bad_target = False
         if "target" in o and abs(o["label"] - float(o["target"])) >= TOL:
             off_target += 1
-            bad_target = accepts(rs, float(o["target"]))
+            bad_target = acc(o, rs, float(o["target"]))
             off_target_acc += bad_target
-        if accepts(rs, o["label"]):
+        if acc(o, rs, o["label"]):
             ok += 1
             fa_union += bad_target
             out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if bad_target else "correct",
@@ -128,13 +139,13 @@ def main():
         else:
             wrong_read += 1
         nb = [round(o["label"] + d, 1) for d in (-0.2, -0.1, 0.1, 0.2)]
-        nb_hit = any(accepts(rs, v) for v in nb)
-        ot_hit = any(accepts(rs, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
+        nb_hit = any(acc(o, rs, v) for v in nb)
+        ot_hit = any(acc(o, rs, v) for v in pool[o["axis"]] if abs(v - o["label"]) >= TOL)
         nb_crops += nb_hit
         ot_crops += ot_hit
         fa_union += nb_hit or ot_hit or bad_target
         wrong = sorted({v for v in nb + pool[o["axis"]] + ([float(o["target"])] if bad_target else [])
-                        if abs(v - o["label"]) >= TOL and accepts(rs, v)})
+                        if abs(v - o["label"]) >= TOL and acc(o, rs, v)})
         out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if (nb_hit or ot_hit or bad_target) else "missed",
                           "accepted": wrong}
     print(f"labelled crops {n}: accepted-correct {ok}, read-but-not-accepted {wrong_read}, empty {empty}")
