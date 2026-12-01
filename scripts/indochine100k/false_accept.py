@@ -40,6 +40,11 @@ def compute(todo, crops):
         from tick_nn import load, read_lex
         net = load(os.environ["NN_WEIGHTS"])
         return [read_lex(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
+    if os.environ.get("READER") == "nnlex2":  # v2: candidates_v2 chains, LLR + free-path guard (tick_score_v2)
+        from tick_nn import load
+        from tick_score_v2 import read_lex_v2
+        net = load(os.environ["NN_WEIGHTS"])
+        return [read_lex_v2(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
     if os.environ.get("READER") == "nn":
         from tick_nn import load, read_all_nn
         net = load(os.environ["NN_WEIGHTS"])
@@ -53,6 +58,9 @@ def accepts(rs, expected):
 
 
 def gate(r, expected):
+    if r.get("v2"):  # v2 entry (NN_TAU = LLR threshold, NN_G = guard)
+        from tick_score_v2 import accept_v2
+        return accept_v2(r, expected, float(os.environ["NN_TAU"]), float(os.environ["NN_G"]))
     if "chains" in r:  # tick_nn.read_lex entry: P(expected | crop) among all legal labels, plus a floor
         from tick_nn import posterior
         post, logp = posterior(r, expected)
