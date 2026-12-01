@@ -151,8 +151,8 @@ is the whole-grade failure.
 - #15: stacked `24G,` over `80'`, accepted as 24.6. The model's free read was `24g60`.
 - #209: `16G,60'`, accepted as 16.5. The free read was `16g50`.
 
-**The whole-grade fix worked.** v2's two extra false accepts (#47, a bare `113` as 113.0; #99,
-accepted as 22.0) are gone in v2w. On the 18 whole-grade labels, v2w is correct on 12.
+**The whole-grade fix worked.** v2's two extra false accepts are gone in v2w: #47, printed 113.4,
+accepted as the whole grade 113.0; #99, printed 14.5, accepted as 22.0 (not viewed). On the 18 whole-grade labels, v2w is correct on 12.
 
 **Paired, v2w against v2:**
 
