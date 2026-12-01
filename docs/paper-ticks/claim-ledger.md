@@ -50,3 +50,6 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 6 | Gate 2: v2w / v2 / Tesseract | 230 of 265, 2 of 298 (2.1%) / 232, 4 (3.0%) / 204, 8 (4.8%) | `LABELS=tick-labels-blind300-2-checked.json`, `tick-blind-2/reads-*.json` (u); `tick-blind-gate-2.md` §Result | A |
 | 6 | Gate 2 labels | 265 labelled (18 whole only), 33 none, 2 cut; median 2.2 s, 18.4 min | `tick-labels-blind300-2.json` | A |
 | 6 | Gate 2 paired | both 227; v2w only 3; v2 only 5 | `paired_blind.py` on the `DUMP` files | A |
+| 6 | Gate 3: v3 / v2w / Tesseract | 243 of 261, 0 of 299 (1.00%) / 230, 0 (1.00%) / 210, 11 (6.0%) | `LABELS=tick-labels-blind300-3-checked.json`, `tick-blind-3/out-*.json` (u); `tick-blind-gate-3.md` §Result | A |
+| 6 | Gate 3 labels and check | 261 labelled, 38 none, 1 cut; median 2.1 s, 10.9 min; #89 and #283 none → cut | `tick-labels-blind300-3[-checked].json` | A; B (one viewer) |
+| 6 | Gate 3 paired v3 vs v2w | both 228; v3 only 15; v2w only 2 | `paired_blind.py` on `out-v3.json`, `out-v2w.json` | A |
