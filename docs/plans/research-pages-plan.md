@@ -19,6 +19,20 @@ studies.
 3. **Kill:** fewer than 6 public studies have a number that traces to a repo file → no page; write
    one strong post instead.
 
+## Two models (read 2026-12-01)
+
+| | EPFL DHLAB | Digitizing Vietnam | VMA, proposed |
+|---|---|---|---|
+| Top level | People, Research, Projects, Datasets, Tools, Interfaces, Publications, … (16) | Collections, Research, Pedagogy, Outreach, Resources, About | **Maps · Research · Tools · Blog · About** |
+| Research | 11 named lines; a flat grid of ~14 project cards (picture, title, funder and years) | "hubs" by topic (Hán-Nôm, folklore), each with its collections, tools and resources; a separate tool list | lines = the four verbs; one card per study, with its result |
+| Tools | own page | own list, each tool "Learn more" | viewer, read, place, check, each one line and a link |
+| Others' work | partners named | Resources: indexes of other archives and journals | the corpus sources (`plans/corpus-plan.md`) as a "Where the maps are" list, later |
+
+What VMA takes: DHLAB's flat card grid and its separation of research from tools; DV's hub idea in
+small form (a line page shows its studies, the tool it uses and the maps it rests on). What VMA
+does not take: Pedagogy and Outreach as sections (no material yet), and a people page (one owner).
+DV's Resources lists "collections about Vietnam maps"; VMA could be one of them later.
+
 ## Scope
 
 In: the editorial register only (`docs/guides/design-system.md` §Philosophy): `/`, `/about`,
@@ -82,7 +96,8 @@ baseline; one stopped study and why it stopped.
 ## Order
 
 1. Check each candidate's number against its file; count survivors (the kill check).
-2. `studies.ts` + its test + `/research` + `StudyCard`; nav link.
+2. `studies.ts` + its test + `/research` + `StudyCard`; nav regrouped to Maps · Research · Tools ·
+   Blog · About (today's Explore and Contribute menus fold into Tools).
 3. Scoped tokens and the type scale; home, about, blog, research restyled.
 4. Posts.
 5. `npm run check`, `npm run build`, smoke and i18n tests; screenshots of each page, light and dark.
