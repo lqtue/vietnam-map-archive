@@ -13,5 +13,6 @@ place can be followed from map to map. Prototype; nothing here ships in the app.
 
 Run it from this folder with any static server, for example `python3 -m http.server`.
 
-The published copy of this prototype swaps the IIIF requests for 800 px JPEGs kept beside the page,
-because a published page may not load images from another site.
+The site serves a copy at `static/projects/fabric/` (`/projects/fabric/index.html`), listed under
+Projects on `/research`. After changing a file here, copy it over: static files skip the app's
+content-security policy, which is why the CDN scripts load there.

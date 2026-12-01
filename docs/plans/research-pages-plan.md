@@ -98,8 +98,8 @@ could have failed" applies to studies too.
 
 ### 1b. Projects
 
-Two, each one page: **Vietnam Map Archive** (the catalog and tools) and **HCMC buildings** (every
-block dated from maps; a public card only if the owner agrees, data stays private). A card sits
+Three: **Vietnam Map Archive** (the catalog and tools) and **HCMC buildings** (every
+block dated from maps; a public card only if the owner agrees, data stays private) and **Temporal Fabric, Saigon** (the `work/proto/fabric` viewer, served as a static page at `/projects/fabric/`; added 2026-12-01). A card sits
 under one topic and feeds at most one project. The Khánh Hội chain is a card, not a project (one
 question, a result, stopped).
 

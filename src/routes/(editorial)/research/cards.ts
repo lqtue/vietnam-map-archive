@@ -48,7 +48,7 @@ export interface Card {
   posts: string[];
 }
 
-export type ProjectKey = 'vma' | 'hcmc-buildings';
+export type ProjectKey = 'vma' | 'hcmc-buildings' | 'fabric';
 
 export interface Project {
   key: ProjectKey;
@@ -99,6 +99,12 @@ export const projects: Project[] = [
     key: 'hcmc-buildings',
     title: 'Ho Chi Minh City buildings',
     aim: 'A built-by date for every block in the city, read from dated maps under a fixed set of rules, each date with the sheets it rests on. Data kept private while the method is tested.',
+  },
+  {
+    key: 'fabric',
+    title: 'Temporal Fabric, Saigon',
+    aim: 'Seven Saigon sheets from 1882 to 1968, each placed on its own, stacked in 3D by year so one place can be followed from map to map. A prototype.',
+    href: '/projects/fabric/index.html',
   },
 ];
 
