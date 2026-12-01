@@ -118,3 +118,50 @@ Each passes or fails on its own.
   Then run `false_accept.py` with `LABELS=tick-labels-blind300-2-checked.json` on each cache.
 - **Cost:** about US$0.10 + $0.12, judging by gate 1. It is paid only with Tuệ's yes at scoring
   time.
+
+## Result (scored once, 2026-12-01)
+
+**Labels.** Tuệ answered all 300 (`234e8ebe`): 265 labelled, of which 18 were whole grade only;
+33 no label; 2 cut. Median 2.2 s per crop, 18.4 minutes in all.
+
+**Label check** (`0a4fbae8`, committed before any read). Claude viewed every crop where the label
+differs from the expected tick, and every no-label crop:
+
+- #6 prints `20G,40`, so the label stays. It is on sheet `329da7e0` again (Phu Diên Châu (W)),
+  where the print sits one grade below the catalogue.
+- All 33 no-label crops show only kilometre numbers, place names or bare frame.
+
+No label changed. The typed and checked files give the same scores.
+
+The weight and calibration hashes matched the table above (`cf91f5f5…`, `6fa82417…`).
+
+| Reader | Correct of 265 | False-accept crops of 298 | 95% upper | Passes |
+|---|---|---|---|---|
+| **v2w (the claim)** | 230 (86.8%) | 2 | **2.1%** | **no**: false accepts, by 0.1 point |
+| v2 (reference) | 232 (87.5%) | 4 | 3.0% | no |
+| Tesseract | 204 (77.0%) | 8 | 4.8% | no |
+| Gemini 3.1 / 3.5 Flash-Lite | **[not yet run: needs Tuệ's yes, about $0.22]** | | | |
+
+**v2w fails gate 2, narrowly.** Coverage passes, at 86.8% against the 85% needed. The
+false-accept bound is 2.10% against 2.0%: two wrong accepts where the rule allowed one.
+
+**Both false accepts are digit errors on correctly printed, correctly labelled crops.** Neither
+is the whole-grade failure.
+
+- #15: stacked `24G,` over `80'`, accepted as 24.6. The model's free read was `24g60`.
+- #209: `16G,60'`, accepted as 16.5. The free read was `16g50`.
+
+**The whole-grade fix worked.** v2's two extra false accepts (#47, a bare `113` as 113.0; #99,
+accepted as 22.0) are gone in v2w. On the 18 whole-grade labels, v2w is correct on 12.
+
+**Paired, v2w against v2:**
+
+- correct by both: 227; v2w only 3; v2 only 5;
+- false accepts by both: #15 and #209; v2 only: #47 and #99.
+
+**The pipeline's own case.** No reader accepted the expected value on the one crop whose label
+differs from it (#6). Every false accept above is a neighbour or other value. That kind of error
+reaches a placement only when the tick is located one or two ticks off.
+
+**Not done, by the rule.** Nothing is tuned on these crops. The next step is chosen from these
+errors and claimed only on new crops.
