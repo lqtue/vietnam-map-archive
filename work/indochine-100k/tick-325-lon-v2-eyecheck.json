@@ -1,5 +1,5 @@
 {
- "note": "By-eye check of label_boxes_v2 crops, Claude, 2026-12-01; exploratory, not a gate. none: 31 and 229 show a sheet number, 86 and 284 a handwritten degree note.",
+ "note": "By-eye check of label_boxes_v2 crops, Claude, 2026-12-01; exploratory, not a gate. none: 31 and 229 show a sheet number, 86 and 284 a handwritten degree note. Values: Claude assumed label = target except where noted; 61, 120, 287 corrected after v3 flagged them.",
  "rows": [
   {
    "i": 3,
@@ -181,7 +181,7 @@
    "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.2_bottom.png",
    "old_status": "none",
    "new_status": "label",
-   "new_label_differs_from_target": null
+   "new_label_differs_from_target": "115.2"
   },
   {
    "i": 63,
@@ -377,7 +377,7 @@
    "crop": "28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png",
    "old_status": "none",
    "new_status": "label",
-   "new_label_differs_from_target": null
+   "new_label_differs_from_target": "115.6"
   },
   {
    "i": 124,
@@ -811,7 +811,7 @@
    "crop": "03cb6e47-b2a3-4716-a972-907bc9980f11_lon114.8_top.png",
    "old_status": "none",
    "new_status": "label",
-   "new_label_differs_from_target": null
+   "new_label_differs_from_target": "114.4"
   },
   {
    "i": 291,

@@ -99,5 +99,7 @@ script, scored by our count of 183.
 | label cut | 1 | 3 (frame corners) |
 | no label | 107 | 4 (2 sheet numbers, 2 handwritten degree notes) |
 
-In 3 of the 116 (#4, #83, #202) the printed label is not the expected value, so the box or the catalogue extent is off for those sheets.
+In 6 of the 116 (#4, #61, #83, #120, #202, #287) the printed label is not the expected value, so the box or the catalogue extent is off for those sheets. Claude first missed #61, #120 and #287 (values were assumed equal to the target unless seen otherwise); v3 flagged them and a full-size look confirmed v3's reading.
 This is crop placement only, checked by one reader (Claude), not by Tuệ. These crops are spent; any reader score on them is exploratory. A coverage claim needs a fresh blind gate, which must also check false accepts, since taller crops hold more map text.
+
+**v3 on the new crops (exploratory).** Same frozen v3 (`READER=nnlex3 NN_NOWHOLE=1 NN_TAU=3 NN_G=-1`), labels `tick-labels-325-lon-v2-claude.json` (Claude's, not blind, not typed by Tuệ; 3 cut crops left out). Correct 88 of 116 labelled; false accepts 0 of 120; the expected tick accepted on none of the 6 off-target crops. On the 86 longitude crops of stage 1, v3 now reads 66 correctly against 12 with the old boxes. Caveat: most label values were assumed equal to the target, so an accepted read where the printed value differs from the target would be hidden; the 6 known mismatches were all refused.
