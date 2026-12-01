@@ -24,7 +24,7 @@
   <PageHero
     eyebrow={$t('Research')}
     title={$t('The research built on the archive')}
-    sub={$t('Four lines of work, each result with the files it comes from. Stopped studies stay.')}
+    sub={$t('Each result names the files it comes from. Studies that stopped are listed too.')}
   />
 
   <main class="editorial-main">

@@ -440,12 +440,12 @@
                     </span>
                     {#if p.unresolved}<span class="p-meta">Printing unresolved</span>{/if}
                     {#if p.scans?.length}
-                      {#each p.scans as scan (scan.url)}<a href={scan.url}>Scan: {scan.name} →</a
+                      {#each p.scans as scan (scan.url)}<a href={scan.url}>Scan: {scan.name}</a
                         >{/each}
-                    {:else if p.url}<a href={p.url}>Open record →</a>{/if}
+                    {:else if p.url}<a href={p.url}>Open record</a>{/if}
                     {#each p.sourceItems ?? [] as source (source.url ?? source.institution)}
                       {#if source.url}<a href={source.url} rel="noreferrer external"
-                          >{source.institution ?? 'Institution source'} →</a
+                          >{source.institution ?? 'Institution source'}</a
                         >{/if}
                       {#if source.rights}<span class="p-meta">Rights: {source.rights}</span>{/if}
                     {/each}
@@ -471,13 +471,13 @@
                           >{/if}
                       </span>
                       {#if p.url}
-                        <a href={p.url} rel="noreferrer external">{p.institution ?? 'Source'} →</a>
+                        <a href={p.url} rel="noreferrer external">{p.institution ?? 'Source'}</a>
                       {:else if p.institution}
                         <span class="p-meta">{p.institution}</span>
                       {/if}
                       {#each p.sourceItems ?? [] as source (source.url ?? source.institution)}
                         {#if source.url}<a href={source.url} rel="noreferrer external"
-                            >{source.institution ?? 'Institution source'} →</a
+                            >{source.institution ?? 'Institution source'}</a
                           >{/if}
                         {#if source.rights}<span class="p-meta">Rights: {source.rights}</span>{/if}
                       {/each}

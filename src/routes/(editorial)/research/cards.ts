@@ -63,28 +63,28 @@ export const topics: Topic[] = [
     title: 'Source Discovery and Criticism',
     line: 'Which maps, texts and photos exist, which copy which, and how far each can be trusted.',
     about:
-      'Before a map can be used it has to be found, and before two maps can confirm each other it has to be shown that one did not copy the other. Checking is the part of this work the archive measures: what a check costs, how often it is right, and whether it could have failed.',
+      'A map has to be found before anyone can use it, and two maps confirm each other only if one did not copy the other. The archive also measures its own checks: how long each takes and how often it is right.',
   },
   {
     key: 'extraction',
     title: 'Georeferencing and Information Extraction',
     line: 'Putting sheets in place, and reading their names and shapes as data.',
     about:
-      'A scan becomes evidence once it sits on the ground in the right place and what it prints can be searched. This covers whole map series, single sheets that were cut or glued, place names read by OCR, and streets and buildings traced by hand or by a model, each scored against something the model did not see.',
+      'A scan is placed by matching points on it to the same points on a map of today. Then its names are read by OCR and its streets and buildings are traced. Each result is scored against something the model did not see.',
   },
   {
     key: 'linking',
     title: 'Historical Gazetteers and Multimodal Linking',
     line: 'One place across names, regimes, maps, texts and photos.',
     about:
-      'A place in Vietnam may carry a Nôm name, a French name and a new name after each reform. A gazetteer holds them as one place, with the source and date of each name. Linking goes further: a map, a decree, a book page and a photo tied to the same place and time, and the link records who decided it.',
+      'A place in Vietnam may have a Nôm name, a French name and a new name after each reform. A gazetteer keeps them as one place, with the source and date of each name. A link ties a map, a decree, a book page or a photo to that place and date, and records who made it.',
   },
   {
     key: 'change',
     title: 'Spatial History and Urban Change',
     line: 'When streets, blocks and canals changed, with Saigon–Ho Chi Minh City as the worked case.',
     about:
-      'Dated maps of one city, placed and read, can say when each block was built and what stood there before. The method is only as good as its sources are independent, so each date carries the maps it rests on.',
+      'Dated maps of one city show when each block was built and what stood there before. Each date lists the maps it comes from, because two maps that copy each other count as one.',
   },
 ];
 
@@ -149,9 +149,9 @@ export const cards: Card[] = [
     title: 'Copies and independent witnesses',
     question: 'When two maps agree, is that a second witness or a copy?',
     status: 'done',
-    headline: 'The 1947 plans copy the 1942 sheet: not a second witness.',
+    headline: 'The 1947 plans copy the 1942 sheet, so they do not confirm it.',
     result:
-      'The 1947 plans of Saigon repeat the 1942 sheet: 81% and 88% of their lines lie within 2 pixels of it, and of 5,585 readings one was kept as new, then withdrawn. They are not a second witness. For the US Army 1:50,000 survey, image features inside the neatline told the same sheet apart across two institutions on 11 of 11 sheets.',
+      'The 1947 plans of Saigon repeat the 1942 sheet: 81% and 88% of their lines lie within 2 pixels of it, and of 5,585 readings one was kept as new, then withdrawn. For the US Army 1:50,000 survey, image features inside the neatline told the same sheet apart across two institutions on 11 of 11 sheets.',
     studies: [
       {
         key: 'agreement-not-confirmation',
@@ -175,7 +175,7 @@ export const cards: Card[] = [
     title: "Every source on Vietnam's places, and who holds it",
     question: 'What exists, who holds it, and what has the archive taken in?',
     status: 'partial',
-    headline: '1,594 maps held, 1,479 queued, and where the rest are.',
+    headline: '1,594 maps in the catalogue, and 1,479 more waiting for review.',
     result:
       'Held: 1,594 maps in the catalogue, 1,350 of them public. Queued: 1,479 more found at seven holders, of which 7 have been decided. Known but not yet in: 470 ANOM records, 532 Virtual Saigon titles, 142,036 French air photos of 1947–56, and 20,980 stele rubbings in the north.',
     studies: [
@@ -255,9 +255,8 @@ export const cards: Card[] = [
     key: 'sheets',
     topic: 'extraction',
     project: 'hcmc-buildings',
-    title: 'Single sheets: pieces, seams and honest errors',
-    question:
-      'What does it take to place one important sheet well, and to state its error honestly?',
+    title: 'Single sheets: pieces, seams and error',
+    question: 'How well can one sheet be placed, and how large is the error?',
     status: 'partial',
     headline: "Rejoining the 1923 plan's four pieces halved its error.",
     result:
@@ -425,7 +424,7 @@ export const cards: Card[] = [
     status: 'done',
     headline: 'The Nguyễn Huệ canal was filled in two stages, 1870 and 1887–90.',
     result:
-      'The upper canal was filled by 1870, on two independent sources; the lower canal between January 1887 and September 1890. Plans, 17 dated photos and texts agree only where one does not copy another.',
+      'The upper canal was filled by 1870, on two independent sources; the lower canal between January 1887 and September 1890. Plans, 17 dated photos and written sources were checked against each other; only sources that do not copy each other count.',
     studies: [{ key: 'canal-case', label: 'The Nguyễn Huệ canal', where: 'private', source: '' }],
     posts: [],
   },

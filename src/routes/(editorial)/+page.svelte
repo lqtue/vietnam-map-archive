@@ -386,7 +386,7 @@
         Vietnam<br /><span class="text-highlight">Map Archive</span>
       </h1>
       <p class="hero-subtitle">
-        {$t('{N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew.', {
+        {$t('{N} sheets of Vietnam, {A} to {B}, placed on the map of today.', {
           N: mapCount,
           ...yearRange,
         })}
@@ -571,9 +571,7 @@
       <section class="band-col" id="contribute">
         <h2 class="band-title">{$t('Contribute')}</h2>
         <p class="band-desc">
-          {$t(
-            'Your name stays on what you submit, and all of it is meant to be released openly.'
-          )}
+          {$t('Your name stays on what you submit, and all of it is meant to be released openly.')}
         </p>
         <div class="micro-links">
           <a href="/scan?mode=prepare" class="micro-link-card">
@@ -608,7 +606,7 @@
             'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.'
           )}
         </p>
-        <a href="/about" class="info-link">{$t("What's actually done →")}</a>
+        <a href="/about" class="info-link">{$t("What's actually done")}</a>
       </section>
 
       <section class="band-col">
@@ -629,8 +627,8 @@
              them to the foot of the column; on the anchors themselves it would
              push the pair apart instead. -->
         <div class="band-links">
-          <a href="/changelog" class="info-link">{$t('What changed →')}</a>
-          <a href="/catalog" class="info-link">{$t('Browse the surveys →')}</a>
+          <a href="/changelog" class="info-link">{$t('What changed')}</a>
+          <a href="/catalog" class="info-link">{$t('Browse the surveys')}</a>
         </div>
       </section>
     </div>

@@ -172,14 +172,14 @@ keyed on its own rather than as part of a sentence.
 | Where things stand | Trạng thái hiện tại |
 | What will you find? | Bạn sẽ tìm thấy gì? |
 | Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way. | Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập. |
-| What's actually done → | Tiến độ thực tế → |
-| {N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew. | {N} mảnh bản đồ Việt Nam ({A}–{B}) được chồng khớp lên không gian thực tế. |
+| What's actually done | Tiến độ thực tế |
+| {N} sheets of Vietnam, {A} to {B}, placed on the map of today. | {N} mảnh bản đồ Việt Nam ({A}–{B}), đặt lên bản đồ ngày nay. |
 | VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL. | VMA gắn bản đồ, tài liệu, ảnh và bài viết với địa điểm và thời điểm mà chúng mô tả, để người nghiên cứu tìm thấy mọi nguồn về một nơi ở cùng một chỗ. Kho lưu giữ những gì có thể mất đi và cho mọi người xem một nơi như các nguồn đã ghi lại. Máy đề xuất từng liên kết, con người quyết định. Sài Gòn là nơi công việc đi sâu nhất, và bản đồ địa chính 1882 là ví dụ minh họa. Mọi dữ liệu công bố sẽ theo giấy phép CC-BY / ODbL. |
 | Counted from the archive database | Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ |
 | {S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing. | {S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu. |
 | Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right. | Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu. |
-| What changed → | Những gì đã thay đổi → |
-| Browse the surveys → | Xem các bộ bản đồ → |
+| What changed | Những gì đã thay đổi |
+| Browse the surveys | Xem các bộ bản đồ |
 | Most people come for one street and stay for the city. {N} sheets, {A} to {B}. | Khám phá {N} bản đồ từ năm {A} đến {B}. |
 
 ## 8 · Home — How this works
@@ -349,7 +349,7 @@ the catalogue.
 | This sheet is a draft: it is not published, and this page is visible only because you are signed in. | Bản đồ này là bản nháp: chưa được xuất bản, và trang này chỉ hiển thị vì bạn đã đăng nhập. |
 | View the original at {institution} | Xem bản gốc tại {institution} |
 | Trace this sheet in OpenHistoricalMap | Số hóa bản đồ này trên OpenHistoricalMap |
-| The sheet is served as warped map tiles, so it can sit under the OpenHistoricalMap editor while you draw. The button opens the editor with it already set as the background; if the editor does not pick it up, add it by hand under Background → Custom with this URL. | Bản đồ được cung cấp dưới dạng các ô lưới biến dạng làm nền trong trình soạn thảo OpenHistoricalMap. Nếu trình soạn thảo không nhận diện tự động, hãy thêm thủ công vào phần Background → Custom bằng đường dẫn này. |
+| The sheet is served as warped map tiles, so it can sit under the OpenHistoricalMap editor while you draw. The button opens the editor with it already set as the background; if the editor does not pick it up, add it by hand under Background, then Custom, with this URL. | Bản đồ được cung cấp dưới dạng các ô lưới biến dạng làm nền trong trình soạn thảo OpenHistoricalMap. Nếu trình soạn thảo không nhận diện tự động, hãy thêm thủ công vào phần Background, rồi Custom bằng đường dẫn này. |
 | Open in OpenHistoricalMap | Mở trong OpenHistoricalMap |
 | Places named on this sheet | Địa danh được ghi trên bản đồ này |
 | Read by optical character recognition from the sheet itself, then corrected by hand where a reviewer has reached it. | Trích xuất tự động qua nhận dạng ký tự quang học (OCR) và được kiểm duyệt thủ công. |
@@ -370,7 +370,7 @@ the catalogue.
 | Latest | Mới nhất |
 | Earlier posts | Bài viết trước |
 | No newsletter | Không có bản tin email |
-| ← All posts | ← Tất cả bài viết |
+| All posts | Tất cả bài viết |
 | Since this was written | Kể từ khi bài viết được đăng |
 | Want to help? | Bạn muốn hỗ trợ dự án? |
 | Every traced building, tagged photo, and cited source is permanently attributed in the archive. | Mọi công trình số hóa, ảnh được gán nhãn và nguồn trích dẫn đều được ghi nhận vĩnh viễn trong kho lưu trữ. |
@@ -386,7 +386,7 @@ the catalogue.
 | English | Tiếng Việt |
 |---|---|
 | The research built on the archive | Nghiên cứu dựa trên kho bản đồ |
-| Four lines of work, each result with the files it comes from. Stopped studies stay. | Bốn hướng nghiên cứu, mỗi kết quả kèm tệp gốc. Nghiên cứu đã dừng vẫn được giữ lại. |
+| Each result names the files it comes from. Studies that stopped are listed too. | Mỗi kết quả ghi rõ tệp gốc. Các nghiên cứu đã dừng cũng được liệt kê. |
 | Studies | Các nghiên cứu |
 | files kept private | tệp không công khai |
 

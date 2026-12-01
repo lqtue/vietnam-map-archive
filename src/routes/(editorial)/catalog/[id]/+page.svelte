@@ -287,7 +287,7 @@
         <h2>{$t('Trace this sheet in OpenHistoricalMap')}</h2>
         <p>
           {$t(
-            'The sheet is served as warped map tiles, so it can sit under the OpenHistoricalMap editor while you draw. The button opens the editor with it already set as the background; if the editor does not pick it up, add it by hand under Background → Custom with this URL.'
+            'The sheet is served as warped map tiles, so it can sit under the OpenHistoricalMap editor while you draw. The button opens the editor with it already set as the background; if the editor does not pick it up, add it by hand under Background, then Custom, with this URL.'
           )}
         </p>
         <div class="share-actions">

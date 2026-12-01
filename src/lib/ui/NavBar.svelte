@@ -173,7 +173,7 @@
       {/if}
 
       <span class="dropdown-rule" role="separator"></span>
-      <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages →</a>
+      <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages</a>
     </NavDropdown>
   </div>
 
