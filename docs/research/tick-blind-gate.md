@@ -210,7 +210,7 @@ these crops, so it is scored on them once, under the same scorer and definitions
 
 | Reader | Labels | Correct of 264 | False-accept crops of 300 | 95% upper |
 |---|---|---|---|---|
-| Gemini 3.1 Flash-Lite | as typed | 242 (91.7%) | 18 | 8.6% |
+| Gemini 3.1 Flash-Lite | as typed | 242 (91.7%) | 18 | 8.8% |
 | Gemini 3.1 Flash-Lite | fixed | 244 (92.4%) | 16 | 8.0% |
 
 **Errors on the fixed labels:**
