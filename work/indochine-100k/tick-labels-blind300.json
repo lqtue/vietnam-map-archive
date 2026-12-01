@@ -4,32 +4,44 @@
   "crop": "338188ee-186e-49c7-9857-338c7bd2c9fa_T_longitude_113.2.png",
   "axis": "longitude",
   "target": "113.2",
-  "label": null,
-  "status": null
+  "label": 113.2,
+  "status": "label",
+  "secs": 125.0,
+  "at": "2026-12-01T17:25:28",
+  "text": "113g20"
  },
  {
   "i": 1,
   "crop": "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360_L_latitude_14.2.png",
   "axis": "latitude",
   "target": "14.2",
-  "label": null,
-  "status": null
+  "label": 14.2,
+  "status": "label",
+  "secs": 4.3,
+  "at": "2026-12-01T17:25:32",
+  "text": "14g20"
  },
  {
   "i": 2,
   "crop": "3fd3527b-a79b-4556-aba3-6aba93d0cc0d_L_latitude_18.6.png",
   "axis": "latitude",
   "target": "18.6",
-  "label": null,
-  "status": null
+  "label": 18.6,
+  "status": "label",
+  "secs": 5.2,
+  "at": "2026-12-01T17:25:37",
+  "text": "18g60"
  },
  {
   "i": 3,
   "crop": "7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17_L_latitude_23.0.png",
   "axis": "latitude",
   "target": "23.0",
-  "label": null,
-  "status": null
+  "label": 23.0,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:25:41",
+  "text": "23g00"
  },
  {
   "i": 4,
@@ -37,127 +49,175 @@
   "axis": "longitude",
   "target": "113.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 3.8,
+  "at": "2026-12-01T17:25:45",
+  "text": null
  },
  {
   "i": 5,
   "crop": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3_T_longitude_114.4.png",
   "axis": "longitude",
   "target": "114.4",
-  "label": null,
-  "status": null
+  "label": 114.4,
+  "status": "label",
+  "secs": 4.4,
+  "at": "2026-12-01T17:25:50",
+  "text": "114g40"
  },
  {
   "i": 6,
   "crop": "40901d43-3ba9-40c5-92e9-e571fae47016_T_longitude_117.9.png",
   "axis": "longitude",
   "target": "117.9",
-  "label": null,
-  "status": null
+  "label": 117.9,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:25:53",
+  "text": "117g90"
  },
  {
   "i": 7,
   "crop": "00270fcf-9db6-47a3-ab4b-a012a811cbc0_T_longitude_113.9.png",
   "axis": "longitude",
   "target": "113.9",
-  "label": null,
-  "status": null
+  "label": 113.9,
+  "status": "label",
+  "secs": 90.7,
+  "at": "2026-12-01T17:27:24",
+  "text": "113g90"
  },
  {
   "i": 8,
   "crop": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb_T_longitude_112.0.png",
   "axis": "longitude",
   "target": "112.0",
-  "label": null,
-  "status": null
+  "label": 112.0,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:27:27",
+  "text": "112g00"
  },
  {
   "i": 9,
   "crop": "9b67946f-3053-440b-9f05-ac07a1fb236b_R_latitude_22.6.png",
   "axis": "latitude",
   "target": "22.6",
-  "label": null,
-  "status": null
+  "label": 22.6,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:27:29",
+  "text": "22g60"
  },
  {
   "i": 10,
   "crop": "9a1808b9-be9c-4323-9574-9d56bec7b5ca_R_latitude_12.5.png",
   "axis": "latitude",
   "target": "12.5",
-  "label": null,
-  "status": null
+  "label": 12.5,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:27:32",
+  "text": "12g50"
  },
  {
   "i": 11,
   "crop": "2705faf5-537d-4786-90a6-c278779d03ac_R_latitude_17.6.png",
   "axis": "latitude",
   "target": "17.6",
-  "label": null,
-  "status": null
+  "label": 17.6,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:27:34",
+  "text": "17g60"
  },
  {
   "i": 12,
   "crop": "a387ff3f-05c4-4d46-8470-079323555c40_L_latitude_24.6.png",
   "axis": "latitude",
   "target": "24.6",
-  "label": null,
-  "status": null
+  "label": 24.6,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:27:38",
+  "text": "24g60"
  },
  {
   "i": 13,
   "crop": "e89efc64-76cd-4eff-84c3-d92b12819c60_L_latitude_20.9.png",
   "axis": "latitude",
   "target": "20.9",
-  "label": null,
-  "status": null
+  "label": 20.9,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:27:40",
+  "text": "20g90"
  },
  {
   "i": 14,
   "crop": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009_B_longitude_116.4.png",
   "axis": "longitude",
   "target": "116.4",
-  "label": null,
-  "status": null
+  "label": 116.4,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:27:43",
+  "text": "116g40"
  },
  {
   "i": 15,
   "crop": "ae657f84-69bf-497a-8fac-0ecb0e95cea5_T_longitude_117.1.png",
   "axis": "longitude",
   "target": "117.1",
-  "label": null,
-  "status": null
+  "label": 117.1,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:27:47",
+  "text": "117g10"
  },
  {
   "i": 16,
   "crop": "bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4_T_longitude_116.3.png",
   "axis": "longitude",
   "target": "116.3",
-  "label": null,
-  "status": null
+  "label": 116.3,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:27:50",
+  "text": "116g30"
  },
  {
   "i": 17,
   "crop": "16ab1934-7b4f-4d4a-8ba3-98b07e679ee9_L_latitude_13.2.png",
   "axis": "latitude",
   "target": "13.2",
-  "label": null,
-  "status": null
+  "label": 13.2,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:27:53",
+  "text": "13g20"
  },
  {
   "i": 18,
   "crop": "8e4520ca-5fd9-457b-9647-8a1f374d68ea_T_longitude_113.8.png",
   "axis": "longitude",
   "target": "113.8",
-  "label": null,
-  "status": null
+  "label": 113.8,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:27:56",
+  "text": "113g80"
  },
  {
   "i": 19,
   "crop": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b_R_latitude_20.5.png",
   "axis": "latitude",
   "target": "20.5",
-  "label": null,
-  "status": null
+  "label": 20.5,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:28:00",
+  "text": "20g50"
  },
  {
   "i": 20,
@@ -165,167 +225,231 @@
   "axis": "latitude",
   "target": "22.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:28:01",
+  "text": null
  },
  {
   "i": 21,
   "crop": "ef0c22d1-720b-4f0e-9f42-814b700131c3_L_latitude_19.1.png",
   "axis": "latitude",
   "target": "19.1",
-  "label": null,
-  "status": null
+  "label": 19.1,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:28:04",
+  "text": "19g10"
  },
  {
   "i": 22,
   "crop": "5e57bfba-6492-454e-ba58-54cb26dbd3e7_T_longitude_118.3.png",
   "axis": "longitude",
   "target": "118.3",
-  "label": null,
-  "status": null
+  "label": 118.3,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:28:07",
+  "text": "118g30"
  },
  {
   "i": 23,
   "crop": "3a5be1b2-b181-47f7-85f2-179b72954f78_R_latitude_15.5.png",
   "axis": "latitude",
   "target": "15.5",
-  "label": null,
-  "status": null
+  "label": 15.5,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:28:10",
+  "text": "15g50"
  },
  {
   "i": 24,
   "crop": "16e9af6c-2c30-450e-8aaf-3dac8be15f62_R_latitude_21.7.png",
   "axis": "latitude",
   "target": "21.7",
-  "label": null,
-  "status": null
+  "label": 21.7,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:28:13",
+  "text": "21g70"
  },
  {
   "i": 25,
   "crop": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c_L_latitude_13.8.png",
   "axis": "latitude",
   "target": "13.8",
-  "label": null,
-  "status": null
+  "label": 13.8,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:28:16",
+  "text": "13g80"
  },
  {
   "i": 26,
   "crop": "04fb7b4c-13ed-456f-b4cc-63b5f36db22e_T_longitude_116.5.png",
   "axis": "longitude",
   "target": "116.5",
-  "label": null,
-  "status": null
+  "label": 116.5,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:28:19",
+  "text": "116g50"
  },
  {
   "i": 27,
   "crop": "69914af7-ac7d-41d4-b1ed-517f3a33fee9_L_latitude_14.0.png",
   "axis": "latitude",
   "target": "14.0",
-  "label": null,
-  "status": null
+  "label": 14.0,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:28:21",
+  "text": "14g00"
  },
  {
   "i": 28,
   "crop": "fcc45374-c84d-4901-89c8-bd7cc938791d_T_longitude_117.8.png",
   "axis": "longitude",
   "target": "117.8",
-  "label": null,
-  "status": null
+  "label": 117.8,
+  "status": "label",
+  "secs": 4.1,
+  "at": "2026-12-01T17:28:26",
+  "text": "117g80"
  },
  {
   "i": 29,
   "crop": "d5482d05-911f-46dd-b02d-c0f85dae5abd_B_longitude_117.6.png",
   "axis": "longitude",
   "target": "117.6",
-  "label": null,
-  "status": null
+  "label": 117.6,
+  "status": "label",
+  "secs": 6.2,
+  "at": "2026-12-01T17:28:32",
+  "text": "117g60"
  },
  {
   "i": 30,
   "crop": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370_T_longitude_118.0.png",
   "axis": "longitude",
   "target": "118.0",
-  "label": null,
-  "status": null
+  "label": 118.0,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:28:35",
+  "text": "118g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 31,
   "crop": "48584dae-d4e3-4821-82a1-bab588ec3dd2_B_longitude_118.4.png",
   "axis": "longitude",
   "target": "118.4",
-  "label": null,
-  "status": null
+  "label": 118.4,
+  "status": "label",
+  "secs": 4.1,
+  "at": "2026-12-01T17:28:40",
+  "text": "118g40"
  },
  {
   "i": 32,
   "crop": "d5139795-2c78-4159-a376-0ef11f1c0f46_T_longitude_113.3.png",
   "axis": "longitude",
   "target": "113.3",
-  "label": null,
-  "status": null
+  "label": 113.3,
+  "status": "label",
+  "secs": 5.0,
+  "at": "2026-12-01T17:28:45",
+  "text": "113g30"
  },
  {
   "i": 33,
   "crop": "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9_L_latitude_14.3.png",
   "axis": "latitude",
   "target": "14.3",
-  "label": null,
-  "status": null
+  "label": 14.3,
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T17:28:48",
+  "text": "14g30"
  },
  {
   "i": 34,
   "crop": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea_T_longitude_112.0.png",
   "axis": "longitude",
   "target": "112.0",
-  "label": null,
-  "status": null
+  "label": 112.0,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:28:51",
+  "text": "112g00"
  },
  {
   "i": 35,
   "crop": "661ad123-b536-4d20-bd9d-ed80508a6670_B_longitude_117.6.png",
   "axis": "longitude",
   "target": "117.6",
-  "label": null,
-  "status": null
+  "label": 117.6,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:28:55",
+  "text": "117g60"
  },
  {
   "i": 36,
   "crop": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3_T_longitude_114.6.png",
   "axis": "longitude",
   "target": "114.6",
-  "label": null,
-  "status": null
+  "label": 114.6,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:28:58",
+  "text": "114g60"
  },
  {
   "i": 37,
   "crop": "cd6025f9-4e9b-46ab-8554-94053bcb6e97_B_longitude_115.9.png",
   "axis": "longitude",
   "target": "115.9",
-  "label": null,
-  "status": null
+  "label": 115.9,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:29:01",
+  "text": "115g90"
  },
  {
   "i": 38,
   "crop": "01d5110b-9f84-4e80-9d29-d92ec940db38_T_longitude_112.4.png",
   "axis": "longitude",
   "target": "112.4",
-  "label": null,
-  "status": null
+  "label": 112.4,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:29:04",
+  "text": "112g40"
  },
  {
   "i": 39,
   "crop": "a387ff3f-05c4-4d46-8470-079323555c40_R_latitude_25.0.png",
   "axis": "latitude",
   "target": "25.0",
-  "label": null,
-  "status": null
+  "label": 25.0,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:29:07",
+  "text": "25g00"
  },
  {
   "i": 40,
   "crop": "59b7ab12-6586-4aec-9e3a-55b5fb6624de_L_latitude_23.4.png",
   "axis": "latitude",
   "target": "23.4",
-  "label": null,
-  "status": null
+  "label": 23.4,
+  "status": "label",
+  "secs": 38.1,
+  "at": "2026-12-01T17:29:45",
+  "text": "23g40"
  },
  {
   "i": 41,
@@ -333,23 +457,32 @@
   "axis": "latitude",
   "target": "24.1",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 81.4,
+  "at": "2026-12-01T17:31:06",
+  "text": null
  },
  {
   "i": 42,
   "crop": "261c851c-4c2c-4243-8155-9a2dc201dd25_L_latitude_15.5.png",
   "axis": "latitude",
   "target": "15.5",
-  "label": null,
-  "status": null
+  "label": 15.5,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:31:10",
+  "text": "15g50"
  },
  {
   "i": 43,
   "crop": "f889bb60-3c3c-4b0e-b14b-69754e1afa15_T_longitude_118.8.png",
   "axis": "longitude",
   "target": "118.8",
-  "label": null,
-  "status": null
+  "label": 118.8,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:31:13",
+  "text": "118g80"
  },
  {
   "i": 44,
@@ -357,31 +490,43 @@
   "axis": "latitude",
   "target": "23.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 22.6,
+  "at": "2026-12-01T17:31:36",
+  "text": null
  },
  {
   "i": 45,
   "crop": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21_L_latitude_12.7.png",
   "axis": "latitude",
   "target": "12.7",
-  "label": null,
-  "status": null
+  "label": 12.7,
+  "status": "label",
+  "secs": 30.4,
+  "at": "2026-12-01T17:32:06",
+  "text": "12g70"
  },
  {
   "i": 46,
   "crop": "57f24746-d879-45ae-9ce0-0b69b5e087a4_R_latitude_20.8.png",
   "axis": "latitude",
   "target": "20.8",
-  "label": null,
-  "status": null
+  "label": 20.8,
+  "status": "label",
+  "secs": 7.4,
+  "at": "2026-12-01T17:32:13",
+  "text": "20g80"
  },
  {
   "i": 47,
   "crop": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4_L_latitude_12.6.png",
   "axis": "latitude",
   "target": "12.6",
-  "label": null,
-  "status": null
+  "label": 12.6,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:32:17",
+  "text": "12g60"
  },
  {
   "i": 48,
@@ -389,47 +534,65 @@
   "axis": "longitude",
   "target": "112.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 2.0,
+  "at": "2026-12-01T17:32:19",
+  "text": null
  },
  {
   "i": 49,
   "crop": "ab1d3f59-f24f-4462-a398-24f53e7a0e66_L_latitude_22.1.png",
   "axis": "latitude",
   "target": "22.1",
-  "label": null,
-  "status": null
+  "label": 22.1,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:32:21",
+  "text": "22g10"
  },
  {
   "i": 50,
   "crop": "2d35666c-53d0-43a2-b34c-3e4135e71587_L_latitude_15.2.png",
   "axis": "latitude",
   "target": "15.2",
-  "label": null,
-  "status": null
+  "label": 15.2,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:32:23",
+  "text": "15g20"
  },
  {
   "i": 51,
   "crop": "40901d43-3ba9-40c5-92e9-e571fae47016_T_longitude_118.1.png",
   "axis": "longitude",
   "target": "118.1",
-  "label": null,
-  "status": null
+  "label": 118.1,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:32:26",
+  "text": "118g10"
  },
  {
   "i": 52,
   "crop": "b90ff4e3-f256-43f0-9316-52163827f955_R_latitude_24.1.png",
   "axis": "latitude",
   "target": "24.1",
-  "label": null,
-  "status": null
+  "label": 24.1,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:32:28",
+  "text": "24g10"
  },
  {
   "i": 53,
   "crop": "7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17_T_longitude_111.9.png",
   "axis": "longitude",
   "target": "111.9",
-  "label": null,
-  "status": null
+  "label": 111.9,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:32:31",
+  "text": "111g90"
  },
  {
   "i": 54,
@@ -437,47 +600,65 @@
   "axis": "longitude",
   "target": "114.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 2.9,
+  "at": "2026-12-01T17:32:34",
+  "text": null
  },
  {
   "i": 55,
   "crop": "b5bdbead-dd62-4a7c-b935-9e237211fcc6_B_longitude_117.1.png",
   "axis": "longitude",
   "target": "117.1",
-  "label": null,
-  "status": null
+  "label": 117.1,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:32:37",
+  "text": "117g10"
  },
  {
   "i": 56,
   "crop": "d968da88-9c90-46bb-8376-b410f1bfc9fd_T_longitude_117.5.png",
   "axis": "longitude",
   "target": "117.5",
-  "label": null,
-  "status": null
+  "label": 117.5,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:32:40",
+  "text": "117g50"
  },
  {
   "i": 57,
   "crop": "ab99db79-58e1-4535-928e-49fe6c7723e8_R_latitude_24.8.png",
   "axis": "latitude",
   "target": "24.8",
-  "label": null,
-  "status": null
+  "label": 24.8,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:32:43",
+  "text": "24g80"
  },
  {
   "i": 58,
   "crop": "55a96be2-22a2-47e7-88b3-5013cfdb1498_T_longitude_114.6.png",
   "axis": "longitude",
   "target": "114.6",
-  "label": null,
-  "status": null
+  "label": 114.6,
+  "status": "label",
+  "secs": 4.2,
+  "at": "2026-12-01T17:32:47",
+  "text": "114g60"
  },
  {
   "i": 59,
   "crop": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59_L_latitude_12.4.png",
   "axis": "latitude",
   "target": "12.4",
-  "label": null,
-  "status": null
+  "label": 12.4,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:32:49",
+  "text": "12g40"
  },
  {
   "i": 60,
@@ -485,39 +666,54 @@
   "axis": "longitude",
   "target": "117.4",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 5.0,
+  "at": "2026-12-01T17:32:54",
+  "text": null
  },
  {
   "i": 61,
   "crop": "ef0c22d1-720b-4f0e-9f42-814b700131c3_B_longitude_114.7.png",
   "axis": "longitude",
   "target": "114.7",
-  "label": null,
-  "status": null
+  "label": 114.7,
+  "status": "label",
+  "secs": 5.0,
+  "at": "2026-12-01T17:32:59",
+  "text": "114g70"
  },
  {
   "i": 62,
   "crop": "3a6fb0d4-3f91-4977-acd7-7f9889c840fe_T_longitude_116.6.png",
   "axis": "longitude",
   "target": "116.6",
-  "label": null,
-  "status": null
+  "label": 116.6,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:33:02",
+  "text": "116g60"
  },
  {
   "i": 63,
   "crop": "ec38e660-4e32-4a88-abc8-aaf4d591b34f_B_longitude_113.0.png",
   "axis": "longitude",
   "target": "113.0",
-  "label": null,
-  "status": null
+  "label": 113.0,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:33:05",
+  "text": "113g00"
  },
  {
   "i": 64,
   "crop": "338188ee-186e-49c7-9857-338c7bd2c9fa_L_latitude_21.9.png",
   "axis": "latitude",
   "target": "21.9",
-  "label": null,
-  "status": null
+  "label": 21.9,
+  "status": "label",
+  "secs": 4.3,
+  "at": "2026-12-01T17:33:09",
+  "text": "21g90"
  },
  {
   "i": 65,
@@ -525,7 +721,10 @@
   "axis": "longitude",
   "target": "113.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T17:33:11",
+  "text": null
  },
  {
   "i": 66,
@@ -533,7 +732,10 @@
   "axis": "longitude",
   "target": "113.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T17:33:12",
+  "text": null
  },
  {
   "i": 67,
@@ -541,103 +743,143 @@
   "axis": "latitude",
   "target": "23.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T17:33:13",
+  "text": null
  },
  {
   "i": 68,
   "crop": "c2e4834c-c81d-4666-a264-42587589851a_R_latitude_20.1.png",
   "axis": "latitude",
   "target": "20.1",
-  "label": null,
-  "status": null
+  "label": 20.1,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:33:16",
+  "text": "20g10"
  },
  {
   "i": 69,
   "crop": "b3b427b3-26d3-4646-9159-f6d09f6a54b1_T_longitude_114.3.png",
   "axis": "longitude",
   "target": "114.3",
-  "label": null,
-  "status": null
+  "label": 114.3,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:33:19",
+  "text": "114g30"
  },
  {
   "i": 70,
   "crop": "facf1520-9fbd-481c-914a-a7f55428972c_T_longitude_113.1.png",
   "axis": "longitude",
   "target": "113.1",
-  "label": null,
-  "status": null
+  "label": 113.1,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:33:21",
+  "text": "113g10"
  },
  {
   "i": 71,
   "crop": "611af307-111a-4198-b954-ed364ea4df57_R_latitude_17.2.png",
   "axis": "latitude",
   "target": "17.2",
-  "label": null,
-  "status": null
+  "label": 17.2,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:33:24",
+  "text": "17g20"
  },
  {
   "i": 72,
   "crop": "2293e554-3ee6-456f-a841-fde1d2a9580d_L_latitude_16.9.png",
   "axis": "latitude",
   "target": "16.9",
-  "label": null,
-  "status": null
+  "label": 16.9,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:33:27",
+  "text": "16g90"
  },
  {
   "i": 73,
   "crop": "756df82a-ee3b-40c9-9e33-7973830c8f85_R_latitude_14.7.png",
   "axis": "latitude",
   "target": "14.7",
-  "label": null,
-  "status": null
+  "label": 14.7,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:33:30",
+  "text": "14g70"
  },
  {
   "i": 74,
   "crop": "7525950b-3475-4a08-a33e-db09654e4e25_T_longitude_115.5.png",
   "axis": "longitude",
   "target": "115.5",
-  "label": null,
-  "status": null
+  "label": 115.5,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:33:33",
+  "text": "115g50"
  },
  {
   "i": 75,
   "crop": "6bd7a6dd-5863-44d0-9cf1-21940df72f24_L_latitude_17.2.png",
   "axis": "latitude",
   "target": "17.2",
-  "label": null,
-  "status": null
+  "label": 17.2,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:33:35",
+  "text": "17g20"
  },
  {
   "i": 76,
   "crop": "0d2bc33e-f09b-4a3f-8263-075611bd265b_R_latitude_17.0.png",
   "axis": "latitude",
   "target": "17.0",
-  "label": null,
-  "status": null
+  "label": 17.0,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:33:38",
+  "text": "17g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 77,
   "crop": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba_B_longitude_117.3.png",
   "axis": "longitude",
   "target": "117.3",
-  "label": null,
-  "status": null
+  "label": 117.3,
+  "status": "label",
+  "secs": 4.6,
+  "at": "2026-12-01T17:33:42",
+  "text": "117g30"
  },
  {
   "i": 78,
   "crop": "4e70153f-d765-4966-a794-e5d86c8fa6d8_T_longitude_111.4.png",
   "axis": "longitude",
   "target": "111.4",
-  "label": null,
-  "status": null
+  "label": 111.4,
+  "status": "label",
+  "secs": 4.2,
+  "at": "2026-12-01T17:33:47",
+  "text": "111g40"
  },
  {
   "i": 79,
   "crop": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb_T_longitude_111.8.png",
   "axis": "longitude",
   "target": "111.8",
-  "label": null,
-  "status": null
+  "label": 118.8,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:33:50",
+  "text": "118g80"
  },
  {
   "i": 80,
@@ -645,79 +887,109 @@
   "axis": "longitude",
   "target": "114.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T17:33:51",
+  "text": null
  },
  {
   "i": 81,
   "crop": "cd6025f9-4e9b-46ab-8554-94053bcb6e97_T_longitude_115.8.png",
   "axis": "longitude",
   "target": "115.8",
-  "label": null,
-  "status": null
+  "label": 115.8,
+  "status": "label",
+  "secs": 5.4,
+  "at": "2026-12-01T17:33:57",
+  "text": "115g80"
  },
  {
   "i": 82,
   "crop": "02e923e5-efbb-4c55-bd67-962f7fae8e33_B_longitude_116.9.png",
   "axis": "longitude",
   "target": "116.9",
-  "label": null,
-  "status": null
+  "label": 116.9,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:34:01",
+  "text": "116g90"
  },
  {
   "i": 83,
   "crop": "0549534c-7354-412e-a940-0932e765932f_L_latitude_15.9.png",
   "axis": "latitude",
   "target": "15.9",
-  "label": null,
-  "status": null
+  "label": 15.9,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:34:04",
+  "text": "15g90"
  },
  {
   "i": 84,
   "crop": "edb34855-cc39-4b9b-83cd-113f5aafb505_L_latitude_19.9.png",
   "axis": "latitude",
   "target": "19.9",
-  "label": null,
-  "status": null
+  "label": 19.9,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:34:07",
+  "text": "19g90"
  },
  {
   "i": 85,
   "crop": "2b289c7e-b8fb-4f91-8718-7baa688f6db4_R_latitude_22.2.png",
   "axis": "latitude",
   "target": "22.2",
-  "label": null,
-  "status": null
+  "label": 22.2,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:34:10",
+  "text": "22g20"
  },
  {
   "i": 86,
   "crop": "e7cc411f-63a5-46c8-81da-719ec613014b_R_latitude_24.6.png",
   "axis": "latitude",
   "target": "24.6",
-  "label": null,
-  "status": null
+  "label": 24.6,
+  "status": "label",
+  "secs": 4.6,
+  "at": "2026-12-01T17:34:14",
+  "text": "24g60"
  },
  {
   "i": 87,
   "crop": "6eca3a2a-3c32-4a95-8fc6-21934716ac48_R_latitude_23.3.png",
   "axis": "latitude",
   "target": "23.3",
-  "label": null,
-  "status": null
+  "label": 23.3,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:34:17",
+  "text": "23g30"
  },
  {
   "i": 88,
   "crop": "269eb049-dbfa-4679-b1af-a2fe58bdffa0_B_longitude_111.6.png",
   "axis": "longitude",
   "target": "111.6",
-  "label": null,
-  "status": null
+  "label": 111.6,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:34:21",
+  "text": "111g60"
  },
  {
   "i": 89,
   "crop": "15645cbe-4ab5-49bd-b349-0e4914828941_L_latitude_12.9.png",
   "axis": "latitude",
   "target": "12.9",
-  "label": null,
-  "status": null
+  "label": 12.9,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:34:25",
+  "text": "12g90"
  },
  {
   "i": 90,
@@ -725,111 +997,153 @@
   "axis": "latitude",
   "target": "24.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T17:34:26",
+  "text": null
  },
  {
   "i": 91,
   "crop": "4020fa6b-0087-4512-8cae-862d95070785_L_latitude_14.7.png",
   "axis": "latitude",
   "target": "14.7",
-  "label": null,
-  "status": null
+  "label": 14.7,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:34:29",
+  "text": "14g70"
  },
  {
   "i": 92,
   "crop": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3_L_latitude_14.8.png",
   "axis": "latitude",
   "target": "14.8",
-  "label": null,
-  "status": null
+  "label": 14.8,
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T17:34:32",
+  "text": "14g80"
  },
  {
   "i": 93,
   "crop": "59ccd22b-c179-467c-8e60-619554a72c13_L_latitude_17.8.png",
   "axis": "latitude",
   "target": "17.8",
-  "label": null,
-  "status": null
+  "label": 17.8,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:34:36",
+  "text": "17g80"
  },
  {
   "i": 94,
   "crop": "b3b427b3-26d3-4646-9159-f6d09f6a54b1_B_longitude_114.4.png",
   "axis": "longitude",
   "target": "114.4",
-  "label": null,
-  "status": null
+  "label": 114.4,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:34:39",
+  "text": "114g40"
  },
  {
   "i": 95,
   "crop": "2199b9d8-0d32-4852-913a-9872372d94e7_T_longitude_116.2.png",
   "axis": "longitude",
   "target": "116.2",
-  "label": null,
-  "status": null
+  "label": 116.2,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:34:42",
+  "text": "116g20"
  },
  {
   "i": 96,
   "crop": "84fd3f51-4dda-4e87-8b5f-925b47c7c4a3_T_longitude_114.2.png",
   "axis": "longitude",
   "target": "114.2",
-  "label": null,
-  "status": null
+  "label": 114.2,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:34:45",
+  "text": "114g20"
  },
  {
   "i": 97,
   "crop": "15645cbe-4ab5-49bd-b349-0e4914828941_L_latitude_12.8.png",
   "axis": "latitude",
   "target": "12.8",
-  "label": null,
-  "status": null
+  "label": 12.8,
+  "status": "label",
+  "secs": 4.7,
+  "at": "2026-12-01T17:35:30",
+  "text": "12g80"
  },
  {
   "i": 98,
   "crop": "dfe53d27-d8d1-4410-b107-941e5fa19061_B_longitude_116.1.png",
   "axis": "longitude",
   "target": "116.1",
-  "label": null,
-  "status": null
+  "label": 116.1,
+  "status": "label",
+  "secs": 5.3,
+  "at": "2026-12-01T17:35:35",
+  "text": "116g10"
  },
  {
   "i": 99,
   "crop": "bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4_L_latitude_14.2.png",
   "axis": "latitude",
   "target": "14.2",
-  "label": null,
-  "status": null
+  "label": 14.2,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:35:37",
+  "text": "14g20"
  },
  {
   "i": 100,
   "crop": "3c0fb979-fbf6-4451-8352-abfd657a0059_T_longitude_112.9.png",
   "axis": "longitude",
   "target": "112.9",
-  "label": null,
-  "status": null
+  "label": 112.9,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:35:40",
+  "text": "112g90"
  },
  {
   "i": 101,
   "crop": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871_T_longitude_112.6.png",
   "axis": "longitude",
   "target": "112.6",
-  "label": null,
-  "status": null
+  "label": 112.6,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:35:43",
+  "text": "112g60"
  },
  {
   "i": 102,
   "crop": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f_R_latitude_13.4.png",
   "axis": "latitude",
   "target": "13.4",
-  "label": null,
-  "status": null
+  "label": 13.4,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:35:46",
+  "text": "13g40"
  },
  {
   "i": 103,
   "crop": "65366fa5-092a-4225-a576-69e83bf4c647_L_latitude_21.2.png",
   "axis": "latitude",
   "target": "21.2",
-  "label": null,
-  "status": null
+  "label": 21.2,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:35:48",
+  "text": "21g20"
  },
  {
   "i": 104,
@@ -837,87 +1151,120 @@
   "axis": "latitude",
   "target": "25.1",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:35:49",
+  "text": null
  },
  {
   "i": 105,
   "crop": "d381f1c3-5d92-4b25-8e36-0106480d525e_L_latitude_17.9.png",
   "axis": "latitude",
   "target": "17.9",
-  "label": null,
-  "status": null
+  "label": 17.9,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:35:52",
+  "text": "17g90"
  },
  {
   "i": 106,
   "crop": "46d9171d-1447-4465-a315-89d8671a1462_L_latitude_14.7.png",
   "axis": "latitude",
   "target": "14.7",
-  "label": null,
-  "status": null
+  "label": 14.7,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:35:56",
+  "text": "14g70"
  },
  {
   "i": 107,
   "crop": "79ee184d-f9cc-435f-a5c9-23896d14930d_L_latitude_15.3.png",
   "axis": "latitude",
   "target": "15.3",
-  "label": null,
-  "status": null
+  "label": 15.3,
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T17:36:00",
+  "text": "15g30"
  },
  {
   "i": 108,
   "crop": "b4943ce2-14f7-40f4-a375-f9f0f5b4da5a_B_longitude_114.4.png",
   "axis": "longitude",
   "target": "114.4",
-  "label": null,
-  "status": null
+  "label": 114.4,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:36:03",
+  "text": "114g40"
  },
  {
   "i": 109,
   "crop": "302ad01e-78c3-4fd4-98e4-552b85e0b570_L_latitude_14.8.png",
   "axis": "latitude",
   "target": "14.8",
-  "label": null,
-  "status": null
+  "label": 14.8,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:36:06",
+  "text": "14g80"
  },
  {
   "i": 110,
   "crop": "0d2bc33e-f09b-4a3f-8263-075611bd265b_R_latitude_17.4.png",
   "axis": "latitude",
   "target": "17.4",
-  "label": null,
-  "status": null
+  "label": 17.4,
+  "status": "label",
+  "secs": 5.0,
+  "at": "2026-12-01T17:36:11",
+  "text": "17g40"
  },
  {
   "i": 111,
   "crop": "4020fa6b-0087-4512-8cae-862d95070785_B_longitude_117.0.png",
   "axis": "longitude",
   "target": "117.0",
-  "label": null,
-  "status": null
+  "label": 117.0,
+  "status": "label",
+  "secs": 4.5,
+  "at": "2026-12-01T17:36:16",
+  "text": "117g00"
  },
  {
   "i": 112,
   "crop": "f19d7c4c-c0f5-4974-999a-78a1769ab739_B_longitude_112.3.png",
   "axis": "longitude",
   "target": "112.3",
-  "label": null,
-  "status": null
+  "label": 112.3,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:36:18",
+  "text": "112g30"
  },
  {
   "i": 113,
   "crop": "2b6b8fad-f328-4f42-8fe2-21a8bc09d947_T_longitude_114.6.png",
   "axis": "longitude",
   "target": "114.6",
-  "label": null,
-  "status": null
+  "label": 114.6,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:36:21",
+  "text": "114g60"
  },
  {
   "i": 114,
   "crop": "329da7e0-8e4e-4b24-8928-ccac16a1e345_L_latitude_21.2.png",
   "axis": "latitude",
   "target": "21.2",
-  "label": null,
-  "status": null
+  "label": 20.2,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:36:23",
+  "text": "20g20"
  },
  {
   "i": 115,
@@ -925,7 +1272,10 @@
   "axis": "longitude",
   "target": "112.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T17:36:24",
+  "text": null
  },
  {
   "i": 116,
@@ -933,207 +1283,286 @@
   "axis": "longitude",
   "target": "115.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T17:36:25",
+  "text": null
  },
  {
   "i": 117,
   "crop": "753b93ac-e569-4a49-8018-e089354e2be2_R_latitude_24.0.png",
   "axis": "latitude",
   "target": "24.0",
-  "label": null,
-  "status": null
+  "label": 24.0,
+  "status": "label",
+  "secs": 42.9,
+  "at": "2026-12-01T17:37:08",
+  "text": "24g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 118,
   "crop": "60a3de16-8bb6-4827-9b1b-d51a50320689_L_latitude_13.2.png",
   "axis": "latitude",
   "target": "13.2",
-  "label": null,
-  "status": null
+  "label": 13.2,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:37:10",
+  "text": "13g20"
  },
  {
   "i": 119,
   "crop": "57f24746-d879-45ae-9ce0-0b69b5e087a4_B_longitude_113.8.png",
   "axis": "longitude",
   "target": "113.8",
-  "label": null,
-  "status": null
+  "label": 113.8,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:37:13",
+  "text": "113g80"
  },
  {
   "i": 120,
   "crop": "6b40af90-88e3-444c-b8c8-1757809bbdc7_T_longitude_113.1.png",
   "axis": "longitude",
   "target": "113.1",
-  "label": null,
-  "status": null
+  "label": 113.1,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:37:15",
+  "text": "113g10"
  },
  {
   "i": 121,
   "crop": "f96d1436-5762-4120-8c52-c41234dc3ddc_B_longitude_112.3.png",
   "axis": "longitude",
   "target": "112.3",
-  "label": null,
-  "status": null
+  "label": 112.3,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:37:17",
+  "text": "112g30"
  },
  {
   "i": 122,
   "crop": "4e70153f-d765-4966-a794-e5d86c8fa6d8_L_latitude_21.6.png",
   "axis": "latitude",
   "target": "21.6",
-  "label": null,
-  "status": null
+  "label": 21.6,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:37:20",
+  "text": "21g60"
  },
  {
   "i": 123,
   "crop": "a7902329-39c0-4ce2-939b-fda7dd57f9b8_B_longitude_117.1.png",
   "axis": "longitude",
   "target": "117.1",
-  "label": null,
-  "status": null
+  "label": 117.1,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:37:23",
+  "text": "117g10"
  },
  {
   "i": 124,
   "crop": "661ad123-b536-4d20-bd9d-ed80508a6670_T_longitude_117.4.png",
   "axis": "longitude",
   "target": "117.4",
-  "label": null,
-  "status": null
+  "label": 117.4,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:37:26",
+  "text": "117g40"
  },
  {
   "i": 125,
   "crop": "16e9af6c-2c30-450e-8aaf-3dac8be15f62_R_latitude_21.9.png",
   "axis": "latitude",
   "target": "21.9",
-  "label": null,
-  "status": null
+  "label": 21.9,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:37:28",
+  "text": "21g90"
  },
  {
   "i": 126,
   "crop": "69914af7-ac7d-41d4-b1ed-517f3a33fee9_B_longitude_118.0.png",
   "axis": "longitude",
   "target": "118.0",
-  "label": null,
-  "status": null
+  "label": 118.0,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:37:32",
+  "text": "118g00"
  },
  {
   "i": 127,
   "crop": "ea1c8a7d-775c-49bc-9896-5040f07ac4c6_R_latitude_20.4.png",
   "axis": "latitude",
   "target": "20.4",
-  "label": null,
-  "status": null
+  "label": 20.4,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:37:34",
+  "text": "20g40"
  },
  {
   "i": 128,
   "crop": "3658780c-ef1b-401a-8447-6dd4b9e8aab1_T_longitude_116.0.png",
   "axis": "longitude",
   "target": "116.0",
-  "label": null,
-  "status": null
+  "label": 116.0,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:37:36",
+  "text": "116g00"
  },
  {
   "i": 129,
   "crop": "bccf5524-8214-4088-8453-2395a08927a4_L_latitude_24.8.png",
   "axis": "latitude",
   "target": "24.8",
-  "label": null,
-  "status": null
+  "label": 24.8,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:37:39",
+  "text": "24g80"
  },
  {
   "i": 130,
   "crop": "f96d1436-5762-4120-8c52-c41234dc3ddc_L_latitude_12.5.png",
   "axis": "latitude",
   "target": "12.5",
-  "label": null,
-  "status": null
+  "label": 12.5,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:37:42",
+  "text": "12g50"
  },
  {
   "i": 131,
   "crop": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a_T_longitude_115.6.png",
   "axis": "longitude",
   "target": "115.6",
-  "label": null,
-  "status": null
+  "label": 115.6,
+  "status": "label",
+  "secs": 4.4,
+  "at": "2026-12-01T17:37:46",
+  "text": "115g60"
  },
  {
   "i": 132,
   "crop": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba_L_latitude_21.2.png",
   "axis": "latitude",
   "target": "21.2",
-  "label": null,
-  "status": null
+  "label": 21.2,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:37:50",
+  "text": "21g20"
  },
  {
   "i": 133,
   "crop": "2b289c7e-b8fb-4f91-8718-7baa688f6db4_T_longitude_110.8.png",
   "axis": "longitude",
   "target": "110.8",
-  "label": null,
-  "status": null
+  "label": 110.8,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:37:53",
+  "text": "110g80"
  },
  {
   "i": 134,
   "crop": "44aae444-8403-49a7-b5b6-e9657f90f7ad_R_latitude_23.2.png",
   "axis": "latitude",
   "target": "23.2",
-  "label": null,
-  "status": null
+  "label": 23.2,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:37:57",
+  "text": "23g20"
  },
  {
   "i": 135,
   "crop": "302ad01e-78c3-4fd4-98e4-552b85e0b570_R_latitude_14.6.png",
   "axis": "latitude",
   "target": "14.6",
-  "label": null,
-  "status": null
+  "label": 14.6,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:37:59",
+  "text": "14g60"
  },
  {
   "i": 136,
   "crop": "6b40af90-88e3-444c-b8c8-1757809bbdc7_T_longitude_113.3.png",
   "axis": "longitude",
   "target": "113.3",
-  "label": null,
-  "status": null
+  "label": 113.3,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:38:03",
+  "text": "113g30"
  },
  {
   "i": 137,
   "crop": "c18b8494-09c5-43e6-bd9b-18f40696b32e_L_latitude_21.6.png",
   "axis": "latitude",
   "target": "21.6",
-  "label": null,
-  "status": null
+  "label": 21.6,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:38:06",
+  "text": "21g60"
  },
  {
   "i": 138,
   "crop": "d1db5882-a158-43d8-8ae8-420b57f13919_T_longitude_116.7.png",
   "axis": "longitude",
   "target": "116.7",
-  "label": null,
-  "status": null
+  "label": 116.7,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:38:10",
+  "text": "116g70"
  },
  {
   "i": 139,
   "crop": "bf9b52c4-b626-4171-87c0-c1e538fdccbe_L_latitude_15.2.png",
   "axis": "latitude",
   "target": "15.2",
-  "label": null,
-  "status": null
+  "label": 15.2,
+  "status": "label",
+  "secs": 4.1,
+  "at": "2026-12-01T17:38:14",
+  "text": "15g20"
  },
  {
   "i": 140,
   "crop": "a8039626-c205-4a4d-a136-87acb33c2fc8_L_latitude_24.4.png",
   "axis": "latitude",
   "target": "24.4",
-  "label": null,
-  "status": null
+  "label": 24.4,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:38:18",
+  "text": "24g40"
  },
  {
   "i": 141,
   "crop": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e_R_latitude_21.6.png",
   "axis": "latitude",
   "target": "21.6",
-  "label": null,
-  "status": null
+  "label": 21.6,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:38:21",
+  "text": "21g60"
  },
  {
   "i": 142,
@@ -1141,79 +1570,109 @@
   "axis": "longitude",
   "target": "111.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.7,
+  "at": "2026-12-01T17:38:22",
+  "text": null
  },
  {
   "i": 143,
   "crop": "9a1808b9-be9c-4323-9574-9d56bec7b5ca_R_latitude_12.6.png",
   "axis": "latitude",
   "target": "12.6",
-  "label": null,
-  "status": null
+  "label": 12.6,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:38:26",
+  "text": "12g60"
  },
  {
   "i": 144,
   "crop": "52c814cf-0256-4369-8be6-30e3ba225468_R_latitude_25.6.png",
   "axis": "latitude",
   "target": "25.6",
-  "label": null,
-  "status": null
+  "label": 25.6,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:38:29",
+  "text": "25g60"
  },
  {
   "i": 145,
   "crop": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4_R_latitude_15.4.png",
   "axis": "latitude",
   "target": "15.4",
-  "label": null,
-  "status": null
+  "label": 15.4,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:38:31",
+  "text": "15g40"
  },
  {
   "i": 146,
   "crop": "5e57bfba-6492-454e-ba58-54cb26dbd3e7_L_latitude_14.6.png",
   "axis": "latitude",
   "target": "14.6",
-  "label": null,
-  "status": null
+  "label": 14.6,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:38:34",
+  "text": "14g60"
  },
  {
   "i": 147,
   "crop": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3_R_latitude_14.8.png",
   "axis": "latitude",
   "target": "14.8",
-  "label": null,
-  "status": null
+  "label": 14.8,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:38:37",
+  "text": "14g80"
  },
  {
   "i": 148,
   "crop": "bccf5524-8214-4088-8453-2395a08927a4_R_latitude_24.6.png",
   "axis": "latitude",
   "target": "24.6",
-  "label": null,
-  "status": null
+  "label": 24.6,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:38:41",
+  "text": "24g60"
  },
  {
   "i": 149,
   "crop": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871_L_latitude_25.4.png",
   "axis": "latitude",
   "target": "25.4",
-  "label": null,
-  "status": null
+  "label": 25.4,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:38:44",
+  "text": "25g40"
  },
  {
   "i": 150,
   "crop": "39c8bc64-df4e-4231-b2d0-343f818b5442_L_latitude_15.0.png",
   "axis": "latitude",
   "target": "15.0",
-  "label": null,
-  "status": null
+  "label": 15.0,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:38:46",
+  "text": "15g00"
  },
  {
   "i": 151,
   "crop": "9b67946f-3053-440b-9f05-ac07a1fb236b_R_latitude_22.9.png",
   "axis": "latitude",
   "target": "22.9",
-  "label": null,
-  "status": null
+  "label": 22.9,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:38:48",
+  "text": "22g90"
  },
  {
   "i": 152,
@@ -1221,39 +1680,54 @@
   "axis": "longitude",
   "target": "116.1",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T17:38:50",
+  "text": null
  },
  {
   "i": 153,
   "crop": "99adde4f-9d56-4a66-b186-6c8e81b63d39_R_latitude_20.8.png",
   "axis": "latitude",
   "target": "20.8",
-  "label": null,
-  "status": null
+  "label": 20.8,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:38:53",
+  "text": "20g80"
  },
  {
   "i": 154,
   "crop": "13b11b89-ced4-4eaf-907a-19d7806a3dca_L_latitude_15.6.png",
   "axis": "latitude",
   "target": "15.6",
-  "label": null,
-  "status": null
+  "label": 15.6,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:38:56",
+  "text": "15g60"
  },
  {
   "i": 155,
   "crop": "968508c9-868f-4610-bb24-0ad49e9913a9_B_longitude_115.2.png",
   "axis": "longitude",
   "target": "115.2",
-  "label": null,
-  "status": null
+  "label": 115.2,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:38:58",
+  "text": "115g20"
  },
  {
   "i": 156,
   "crop": "5621306f-dcbe-4580-a51f-54c9cbcb30f3_B_longitude_114.8.png",
   "axis": "longitude",
   "target": "114.8",
-  "label": null,
-  "status": null
+  "label": 114.8,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:39:01",
+  "text": "114g80"
  },
  {
   "i": 157,
@@ -1261,15 +1735,21 @@
   "axis": "longitude",
   "target": "116.2",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.9,
+  "at": "2026-12-01T17:39:03",
+  "text": null
  },
  {
   "i": 158,
   "crop": "03973ced-e945-4fa1-923b-b66a526eabf8_T_longitude_111.7.png",
   "axis": "longitude",
   "target": "111.7",
-  "label": null,
-  "status": null
+  "label": 111.7,
+  "status": "label",
+  "secs": 5.7,
+  "at": "2026-12-01T17:39:09",
+  "text": "111g70"
  },
  {
   "i": 159,
@@ -1277,23 +1757,32 @@
   "axis": "longitude",
   "target": "116.1",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:39:10",
+  "text": null
  },
  {
   "i": 160,
   "crop": "04fb7b4c-13ed-456f-b4cc-63b5f36db22e_L_latitude_12.9.png",
   "axis": "latitude",
   "target": "12.9",
-  "label": null,
-  "status": null
+  "label": 12.9,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:39:14",
+  "text": "12g90"
  },
  {
   "i": 161,
   "crop": "00270fcf-9db6-47a3-ab4b-a012a811cbc0_R_latitude_15.1.png",
   "axis": "latitude",
   "target": "15.1",
-  "label": null,
-  "status": null
+  "label": 15.1,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:39:16",
+  "text": "15g10"
  },
  {
   "i": 162,
@@ -1301,7 +1790,10 @@
   "axis": "longitude",
   "target": "115.1",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T17:39:17",
+  "text": null
  },
  {
   "i": 163,
@@ -1309,39 +1801,54 @@
   "axis": "longitude",
   "target": "114.6",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T17:39:18",
+  "text": null
  },
  {
   "i": 164,
   "crop": "f1730eb8-f52f-483d-a00c-dc1d9e29e648_L_latitude_16.2.png",
   "axis": "latitude",
   "target": "16.2",
-  "label": null,
-  "status": null
+  "label": 16.2,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:39:21",
+  "text": "16g20"
  },
  {
   "i": 165,
   "crop": "a7902329-39c0-4ce2-939b-fda7dd57f9b8_T_longitude_117.2.png",
   "axis": "longitude",
   "target": "117.2",
-  "label": null,
-  "status": null
+  "label": 117.2,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:39:25",
+  "text": "117g20"
  },
  {
   "i": 166,
   "crop": "5185e960-ddb1-4f98-9cba-f9198e91840e_R_latitude_14.0.png",
   "axis": "latitude",
   "target": "14.0",
-  "label": null,
-  "status": null
+  "label": 14.0,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:39:27",
+  "text": "14g00"
  },
  {
   "i": 167,
   "crop": "e19e7743-f209-4947-a2d1-d40c3a11948d_R_latitude_18.2.png",
   "axis": "latitude",
   "target": "18.2",
-  "label": null,
-  "status": null
+  "label": 18.2,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:39:30",
+  "text": "18g20"
  },
  {
   "i": 168,
@@ -1349,271 +1856,373 @@
   "axis": "latitude",
   "target": "12.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T17:39:31",
+  "text": null
  },
  {
   "i": 169,
   "crop": "b0cc3cba-df54-42d8-80f0-5d9be95560ef_B_longitude_112.6.png",
   "axis": "longitude",
   "target": "112.6",
-  "label": null,
-  "status": null
+  "label": 112.6,
+  "status": "label",
+  "secs": 18.1,
+  "at": "2026-12-01T17:39:50",
+  "text": "112g60"
  },
  {
   "i": 170,
   "crop": "44176367-f159-472d-a9bd-6bd334a5737a_R_latitude_22.5.png",
   "axis": "latitude",
   "target": "22.5",
-  "label": null,
-  "status": null
+  "label": 22.5,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:39:52",
+  "text": "22g50"
  },
  {
   "i": 171,
   "crop": "5c36fcb3-3161-40b7-b3e5-d9762d5a485a_T_longitude_116.8.png",
   "axis": "longitude",
   "target": "116.8",
-  "label": null,
-  "status": null
+  "label": 116.8,
+  "status": "label",
+  "secs": 6.8,
+  "at": "2026-12-01T17:39:59",
+  "text": "116g80"
  },
  {
   "i": 172,
   "crop": "6eca3a2a-3c32-4a95-8fc6-21934716ac48_T_longitude_110.7.png",
   "axis": "longitude",
   "target": "110.7",
-  "label": null,
-  "status": null
+  "label": 110.7,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:40:02",
+  "text": "110g70"
  },
  {
   "i": 173,
   "crop": "85967c9c-9bb7-4acb-9688-2eaf3d93216b_L_latitude_22.8.png",
   "axis": "latitude",
   "target": "22.8",
-  "label": null,
-  "status": null
+  "label": 22.8,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:40:05",
+  "text": "22g80"
  },
  {
   "i": 174,
   "crop": "d968da88-9c90-46bb-8376-b410f1bfc9fd_R_latitude_14.5.png",
   "axis": "latitude",
   "target": "14.5",
-  "label": null,
-  "status": null
+  "label": 14.5,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:40:09",
+  "text": "14g50"
  },
  {
   "i": 175,
   "crop": "7d1e6918-25a0-481b-b798-04b8df15aa57_T_longitude_113.1.png",
   "axis": "longitude",
   "target": "113.1",
-  "label": null,
-  "status": null
+  "label": 113.1,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:40:12",
+  "text": "113g10"
  },
  {
   "i": 176,
   "crop": "3a6fb0d4-3f91-4977-acd7-7f9889c840fe_B_longitude_116.7.png",
   "axis": "longitude",
   "target": "116.7",
-  "label": null,
-  "status": null
+  "label": 116.7,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:40:15",
+  "text": "116g70"
  },
  {
   "i": 177,
   "crop": "c2e4834c-c81d-4666-a264-42587589851a_T_longitude_112.3.png",
   "axis": "longitude",
   "target": "112.3",
-  "label": null,
-  "status": null
+  "label": 112.3,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:40:17",
+  "text": "112g30"
  },
  {
   "i": 178,
   "crop": "0549534c-7354-412e-a940-0932e765932f_R_latitude_15.5.png",
   "axis": "latitude",
   "target": "15.5",
-  "label": null,
-  "status": null
+  "label": 15.5,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:40:19",
+  "text": "15g50"
  },
  {
   "i": 179,
   "crop": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea_B_longitude_112.2.png",
   "axis": "longitude",
   "target": "112.2",
-  "label": null,
-  "status": null
+  "label": 112.2,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:40:22",
+  "text": "112g20"
  },
  {
   "i": 180,
   "crop": "dfe53d27-d8d1-4410-b107-941e5fa19061_T_longitude_115.9.png",
   "axis": "longitude",
   "target": "115.9",
-  "label": null,
-  "status": null
+  "label": 115.9,
+  "status": "label",
+  "secs": 4.4,
+  "at": "2026-12-01T17:40:26",
+  "text": "115g90"
  },
  {
   "i": 181,
   "crop": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6_R_latitude_16.5.png",
   "axis": "latitude",
   "target": "16.5",
-  "label": null,
-  "status": null
+  "label": 16.5,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:40:29",
+  "text": "16g50"
  },
  {
   "i": 182,
   "crop": "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05_R_latitude_12.0.png",
   "axis": "latitude",
   "target": "12.0",
-  "label": null,
-  "status": null
+  "label": 12.0,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:40:31",
+  "text": "12g00"
  },
  {
   "i": 183,
   "crop": "38305a6d-b86f-41af-8f5d-b4b8f7f6d9df_L_latitude_15.9.png",
   "axis": "latitude",
   "target": "15.9",
-  "label": null,
-  "status": null
+  "label": 15.9,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:40:34",
+  "text": "15g90"
  },
  {
   "i": 184,
   "crop": "2d35666c-53d0-43a2-b34c-3e4135e71587_R_latitude_15.1.png",
   "axis": "latitude",
   "target": "15.1",
-  "label": null,
-  "status": null
+  "label": 15.1,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:40:37",
+  "text": "15g10"
  },
  {
   "i": 185,
   "crop": "329da7e0-8e4e-4b24-8928-ccac16a1e345_L_latitude_21.1.png",
   "axis": "latitude",
   "target": "21.1",
-  "label": null,
-  "status": null
+  "label": 20.1,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:40:40",
+  "text": "20g10"
  },
  {
   "i": 186,
   "crop": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9_T_longitude_112.3.png",
   "axis": "longitude",
   "target": "112.3",
-  "label": null,
-  "status": null
+  "label": 122.3,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:40:42",
+  "text": "122g30"
  },
  {
   "i": 187,
   "crop": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1_B_longitude_117.8.png",
   "axis": "longitude",
   "target": "117.8",
-  "label": null,
-  "status": null
+  "label": 117.8,
+  "status": "label",
+  "secs": 4.3,
+  "at": "2026-12-01T17:40:47",
+  "text": "117g80"
  },
  {
   "i": 188,
   "crop": "9ac129b4-5037-407d-9f21-293766435fd4_B_longitude_117.6.png",
   "axis": "longitude",
   "target": "117.6",
-  "label": null,
-  "status": null
+  "label": 117.6,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:40:50",
+  "text": "117g60"
  },
  {
   "i": 189,
   "crop": "59ccd22b-c179-467c-8e60-619554a72c13_R_latitude_17.9.png",
   "axis": "latitude",
   "target": "17.9",
-  "label": null,
-  "status": null
+  "label": 17.9,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:40:53",
+  "text": "17g90"
  },
  {
   "i": 190,
   "crop": "13b11b89-ced4-4eaf-907a-19d7806a3dca_L_latitude_15.5.png",
   "axis": "latitude",
   "target": "15.5",
-  "label": null,
-  "status": null
+  "label": 15.5,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:40:55",
+  "text": "15g50"
  },
  {
   "i": 191,
   "crop": "b0cc3cba-df54-42d8-80f0-5d9be95560ef_B_longitude_112.5.png",
   "axis": "longitude",
   "target": "112.5",
-  "label": null,
-  "status": null
+  "label": 112.5,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:40:59",
+  "text": "112g50"
  },
  {
   "i": 192,
   "crop": "ab99db79-58e1-4535-928e-49fe6c7723e8_R_latitude_24.9.png",
   "axis": "latitude",
   "target": "24.9",
-  "label": null,
-  "status": null
+  "label": 24.9,
+  "status": "label",
+  "secs": 4.4,
+  "at": "2026-12-01T17:41:04",
+  "text": "24g90"
  },
  {
   "i": 193,
   "crop": "55394603-825c-4d62-b8ff-15a2d6bb0291_B_longitude_114.9.png",
   "axis": "longitude",
   "target": "114.9",
-  "label": null,
-  "status": null
+  "label": 114.9,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:41:07",
+  "text": "114g90"
  },
  {
   "i": 194,
   "crop": "facf1520-9fbd-481c-914a-a7f55428972c_L_latitude_20.6.png",
   "axis": "latitude",
   "target": "20.6",
-  "label": null,
-  "status": null
+  "label": 20.6,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:41:09",
+  "text": "20g60"
  },
  {
   "i": 195,
   "crop": "4981483e-68b0-485a-a7d5-d319b15b3147_L_latitude_12.3.png",
   "axis": "latitude",
   "target": "12.3",
-  "label": null,
-  "status": null
+  "label": 12.3,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:41:12",
+  "text": "12g30"
  },
  {
   "i": 196,
   "crop": "fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9_R_latitude_14.9.png",
   "axis": "latitude",
   "target": "14.9",
-  "label": null,
-  "status": null
+  "label": 14.9,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:41:15",
+  "text": "14g90"
  },
  {
   "i": 197,
   "crop": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6_L_latitude_16.9.png",
   "axis": "latitude",
   "target": "16.9",
-  "label": null,
-  "status": null
+  "label": 16.9,
+  "status": "label",
+  "secs": 4.1,
+  "at": "2026-12-01T17:41:19",
+  "text": "16g90"
  },
  {
   "i": 198,
   "crop": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0_L_latitude_17.2.png",
   "axis": "latitude",
   "target": "17.2",
-  "label": null,
-  "status": null
+  "label": 17.2,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:41:21",
+  "text": "17g20"
  },
  {
   "i": 199,
   "crop": "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05_T_longitude_112.4.png",
   "axis": "longitude",
   "target": "112.4",
-  "label": null,
-  "status": null
+  "label": 112.4,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:41:25",
+  "text": "112g40"
  },
  {
   "i": 200,
   "crop": "1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f_R_latitude_18.6.png",
   "axis": "latitude",
   "target": "18.6",
-  "label": null,
-  "status": null
+  "label": 18.6,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:41:28",
+  "text": "18g60"
  },
  {
   "i": 201,
   "crop": "69c78109-7163-4434-bd24-1662e7b15a49_B_longitude_115.6.png",
   "axis": "longitude",
   "target": "115.6",
-  "label": null,
-  "status": null
+  "label": 115.6,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:41:31",
+  "text": "115g60"
  },
  {
   "i": 202,
@@ -1621,31 +2230,43 @@
   "axis": "longitude",
   "target": "113.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:41:32",
+  "text": null
  },
  {
   "i": 203,
   "crop": "10c5ebee-97b0-4dd8-a7f1-482442a60b9f_L_latitude_20.3.png",
   "axis": "latitude",
   "target": "20.3",
-  "label": null,
-  "status": null
+  "label": 20.3,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:41:36",
+  "text": "20g30"
  },
  {
   "i": 204,
   "crop": "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5_L_latitude_13.5.png",
   "axis": "latitude",
   "target": "13.5",
-  "label": null,
-  "status": null
+  "label": 13.5,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:41:39",
+  "text": "13g50"
  },
  {
   "i": 205,
   "crop": "c18b8494-09c5-43e6-bd9b-18f40696b32e_R_latitude_21.6.png",
   "axis": "latitude",
   "target": "21.6",
-  "label": null,
-  "status": null
+  "label": 21.6,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:41:42",
+  "text": "21g60"
  },
  {
   "i": 206,
@@ -1653,119 +2274,164 @@
   "axis": "longitude",
   "target": "110.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T17:41:43",
+  "text": null
  },
  {
   "i": 207,
   "crop": "f3406ea3-521d-4bb9-a252-d2b2d18b2315_T_longitude_118.3.png",
   "axis": "longitude",
   "target": "118.3",
-  "label": null,
-  "status": null
+  "label": 118.3,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:41:46",
+  "text": "118g30"
  },
  {
   "i": 208,
   "crop": "44176367-f159-472d-a9bd-6bd334a5737a_B_longitude_111.2.png",
   "axis": "longitude",
   "target": "111.2",
-  "label": null,
-  "status": null
+  "label": 111.2,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:41:49",
+  "text": "111g20"
  },
  {
   "i": 209,
   "crop": "7e292f27-1cd0-404a-ae59-5258900d5d54_R_latitude_23.6.png",
   "axis": "latitude",
   "target": "23.6",
-  "label": null,
-  "status": null
+  "label": 23.6,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:41:52",
+  "text": "23g60"
  },
  {
   "i": 210,
   "crop": "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360_B_longitude_115.4.png",
   "axis": "longitude",
   "target": "115.4",
-  "label": null,
-  "status": null
+  "label": 115.4,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:41:54",
+  "text": "115g40"
  },
  {
   "i": 211,
   "crop": "e19e7743-f209-4947-a2d1-d40c3a11948d_T_longitude_114.6.png",
   "axis": "longitude",
   "target": "114.6",
-  "label": null,
-  "status": null
+  "label": 114.6,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:41:58",
+  "text": "114g60"
  },
  {
   "i": 212,
   "crop": "34d187dc-8046-4d01-998c-1276f54697bc_T_longitude_111.7.png",
   "axis": "longitude",
   "target": "111.7",
-  "label": null,
-  "status": null
+  "label": 111.7,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:42:01",
+  "text": "111g70"
  },
  {
   "i": 213,
   "crop": "5621306f-dcbe-4580-a51f-54c9cbcb30f3_R_latitude_15.6.png",
   "axis": "latitude",
   "target": "15.6",
-  "label": null,
-  "status": null
+  "label": 15.6,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:42:04",
+  "text": "15g60"
  },
  {
   "i": 214,
   "crop": "07d62603-5fe6-4c34-82eb-c7d5161eae4b_T_longitude_115.9.png",
   "axis": "longitude",
   "target": "115.9",
-  "label": null,
-  "status": null
+  "label": 115.9,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:42:07",
+  "text": "115g90"
  },
  {
   "i": 215,
   "crop": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1_L_latitude_13.9.png",
   "axis": "latitude",
   "target": "13.9",
-  "label": null,
-  "status": null
+  "label": 13.9,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:42:09",
+  "text": "13g90"
  },
  {
   "i": 216,
   "crop": "60b8180d-71de-4402-b994-d44b6e4a2c85_L_latitude_13.6.png",
   "axis": "latitude",
   "target": "13.6",
-  "label": null,
-  "status": null
+  "label": 13.6,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:42:12",
+  "text": "13g60"
  },
  {
   "i": 217,
   "crop": "3f740ce8-2041-4f54-a556-4edebc2a1f45_L_latitude_22.4.png",
   "axis": "latitude",
   "target": "22.4",
-  "label": null,
-  "status": null
+  "label": 22.4,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:42:15",
+  "text": "22g40"
  },
  {
   "i": 218,
   "crop": "611af307-111a-4198-b954-ed364ea4df57_L_latitude_17.2.png",
   "axis": "latitude",
   "target": "17.2",
-  "label": null,
-  "status": null
+  "label": 17.2,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:42:18",
+  "text": "17g20"
  },
  {
   "i": 219,
   "crop": "6d7a282f-d568-4466-b6e2-e00b5b7d531b_L_latitude_14.2.png",
   "axis": "latitude",
   "target": "14.2",
-  "label": null,
-  "status": null
+  "label": 14.2,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:42:21",
+  "text": "14g20"
  },
  {
   "i": 220,
   "crop": "2199b9d8-0d32-4852-913a-9872372d94e7_L_latitude_13.9.png",
   "axis": "latitude",
   "target": "13.9",
-  "label": null,
-  "status": null
+  "label": 13.9,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:42:23",
+  "text": "13g90"
  },
  {
   "i": 221,
@@ -1773,31 +2439,44 @@
   "axis": "latitude",
   "target": "22.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 3.0,
+  "at": "2026-12-01T17:42:26",
+  "text": null
  },
  {
   "i": 222,
   "crop": "48584dae-d4e3-4821-82a1-bab588ec3dd2_T_longitude_118.5.png",
   "axis": "longitude",
   "target": "118.5",
-  "label": null,
-  "status": null
+  "label": 118.5,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:42:30",
+  "text": "118g50"
  },
  {
   "i": 223,
   "crop": "bf9b52c4-b626-4171-87c0-c1e538fdccbe_L_latitude_15.0.png",
   "axis": "latitude",
   "target": "15.0",
-  "label": null,
-  "status": null
+  "label": 15.0,
+  "status": "label",
+  "secs": 1.7,
+  "at": "2026-12-01T17:42:31",
+  "text": "15g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 224,
   "crop": "2293e554-3ee6-456f-a841-fde1d2a9580d_R_latitude_16.6.png",
   "axis": "latitude",
   "target": "16.6",
-  "label": null,
-  "status": null
+  "label": 16.6,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:42:34",
+  "text": "16g60"
  },
  {
   "i": 225,
@@ -1805,7 +2484,10 @@
   "axis": "longitude",
   "target": "112.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.6,
+  "at": "2026-12-01T17:42:36",
+  "text": null
  },
  {
   "i": 226,
@@ -1813,111 +2495,153 @@
   "axis": "latitude",
   "target": "14.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T17:42:36",
+  "text": null
  },
  {
   "i": 227,
   "crop": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b_L_latitude_15.0.png",
   "axis": "latitude",
   "target": "15.0",
-  "label": null,
-  "status": null
+  "label": 15.0,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:42:38",
+  "text": "15g00"
  },
  {
   "i": 228,
   "crop": "fcc45374-c84d-4901-89c8-bd7cc938791d_L_latitude_12.5.png",
   "axis": "latitude",
   "target": "12.5",
-  "label": null,
-  "status": null
+  "label": 12.5,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:42:40",
+  "text": "12g50"
  },
  {
   "i": 229,
   "crop": "9038fcc1-e05b-4217-92a5-1942e2b0da80_B_longitude_111.8.png",
   "axis": "longitude",
   "target": "111.8",
-  "label": null,
-  "status": null
+  "label": 111.8,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:42:44",
+  "text": "111g80"
  },
  {
   "i": 230,
   "crop": "46d9171d-1447-4465-a315-89d8671a1462_L_latitude_14.5.png",
   "axis": "latitude",
   "target": "14.5",
-  "label": null,
-  "status": null
+  "label": 14.5,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:42:47",
+  "text": "14g50"
  },
  {
   "i": 231,
   "crop": "3b2b62bb-5557-477e-888f-bed1fa477fe2_L_latitude_24.2.png",
   "axis": "latitude",
   "target": "24.2",
-  "label": null,
-  "status": null
+  "label": 24.2,
+  "status": "label",
+  "secs": 4.6,
+  "at": "2026-12-01T17:42:52",
+  "text": "24g20"
  },
  {
   "i": 232,
   "crop": "39c8bc64-df4e-4231-b2d0-343f818b5442_B_longitude_114.3.png",
   "axis": "longitude",
   "target": "114.3",
-  "label": null,
-  "status": null
+  "label": 114.3,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:42:55",
+  "text": "114g30"
  },
  {
   "i": 233,
   "crop": "8e4520ca-5fd9-457b-9647-8a1f374d68ea_R_latitude_22.3.png",
   "axis": "latitude",
   "target": "22.3",
-  "label": null,
-  "status": null
+  "label": 22.3,
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T17:42:58",
+  "text": "22g30"
  },
  {
   "i": 234,
   "crop": "b88f996a-4c14-4a61-b753-71a8b1a341b6_B_longitude_113.2.png",
   "axis": "longitude",
   "target": "113.2",
-  "label": null,
-  "status": null
+  "label": 113.2,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:43:02",
+  "text": "113g20"
  },
  {
   "i": 235,
   "crop": "5185e960-ddb1-4f98-9cba-f9198e91840e_T_longitude_116.0.png",
   "axis": "longitude",
   "target": "116.0",
-  "label": null,
-  "status": null
+  "label": 116.0,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:43:05",
+  "text": "116g00"
  },
  {
   "i": 236,
   "crop": "f9dd1cd4-018d-4b59-acfa-7d5536ceb55c_B_longitude_112.1.png",
   "axis": "longitude",
   "target": "112.1",
-  "label": null,
-  "status": null
+  "label": 112.1,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:43:07",
+  "text": "112g10"
  },
  {
   "i": 237,
   "crop": "3f740ce8-2041-4f54-a556-4edebc2a1f45_T_longitude_115.3.png",
   "axis": "longitude",
   "target": "115.3",
-  "label": null,
-  "status": null
+  "label": 115.3,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:43:10",
+  "text": "115g30"
  },
  {
   "i": 238,
   "crop": "b88f996a-4c14-4a61-b753-71a8b1a341b6_T_longitude_113.2.png",
   "axis": "longitude",
   "target": "113.2",
-  "label": null,
-  "status": null
+  "label": 113.2,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:43:12",
+  "text": "113g20"
  },
  {
   "i": 239,
   "crop": "51288411-20dc-4e5c-b0a0-db91ed754018_B_longitude_114.2.png",
   "axis": "longitude",
   "target": "114.2",
-  "label": null,
-  "status": null
+  "label": 114.2,
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T17:43:14",
+  "text": "114g20"
  },
  {
   "i": 240,
@@ -1925,15 +2649,21 @@
   "axis": "longitude",
   "target": "115.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:43:15",
+  "text": null
  },
  {
   "i": 241,
   "crop": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed_R_latitude_24.3.png",
   "axis": "latitude",
   "target": "24.3",
-  "label": null,
-  "status": null
+  "label": 24.3,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:43:18",
+  "text": "24g30"
  },
  {
   "i": 242,
@@ -1941,7 +2671,10 @@
   "axis": "longitude",
   "target": "114.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T17:43:19",
+  "text": null
  },
  {
   "i": 243,
@@ -1949,63 +2682,87 @@
   "axis": "latitude",
   "target": "24.5",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T17:43:19",
+  "text": null
  },
  {
   "i": 244,
   "crop": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a_L_latitude_13.4.png",
   "axis": "latitude",
   "target": "13.4",
-  "label": null,
-  "status": null
+  "label": 13.4,
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T17:43:22",
+  "text": "13g40"
  },
  {
   "i": 245,
   "crop": "f889bb60-3c3c-4b0e-b14b-69754e1afa15_L_latitude_15.5.png",
   "axis": "latitude",
   "target": "15.5",
-  "label": null,
-  "status": null
+  "label": 15.5,
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T17:43:24",
+  "text": "15g50"
  },
  {
   "i": 246,
   "crop": "8a876d4c-7193-461b-b60d-851df9542a1f_B_longitude_112.3.png",
   "axis": "longitude",
   "target": "112.3",
-  "label": null,
-  "status": null
+  "label": 112.3,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:43:27",
+  "text": "112g30"
  },
  {
   "i": 247,
   "crop": "b5bdbead-dd62-4a7c-b935-9e237211fcc6_L_latitude_18.0.png",
   "axis": "latitude",
   "target": "18.0",
-  "label": null,
-  "status": null
+  "label": 18.0,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:43:30",
+  "text": "18g00"
  },
  {
   "i": 248,
   "crop": "f3406ea3-521d-4bb9-a252-d2b2d18b2315_B_longitude_118.4.png",
   "axis": "longitude",
   "target": "118.4",
-  "label": null,
-  "status": null
+  "label": 118.4,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:43:33",
+  "text": "118g40"
  },
  {
   "i": 249,
   "crop": "38518ffe-3e88-4469-a162-abd10c4a4b32_T_longitude_113.5.png",
   "axis": "longitude",
   "target": "113.5",
-  "label": null,
-  "status": null
+  "label": 113.5,
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T17:43:35",
+  "text": "113g50"
  },
  {
   "i": 250,
   "crop": "8de9e954-dc8d-468f-8dca-bae49e0ef081_T_longitude_118.8.png",
   "axis": "longitude",
   "target": "118.8",
-  "label": null,
-  "status": null
+  "label": 118.8,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:43:39",
+  "text": "118g80"
  },
  {
   "i": 251,
@@ -2013,55 +2770,76 @@
   "axis": "longitude",
   "target": "114.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:43:41",
+  "text": null
  },
  {
   "i": 252,
   "crop": "3d8d139e-7609-4d57-94dc-733e35032ae6_B_longitude_112.2.png",
   "axis": "longitude",
   "target": "112.2",
-  "label": null,
-  "status": null
+  "label": 112.2,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:43:45",
+  "text": "112g20"
  },
  {
   "i": 253,
   "crop": "3c0fb979-fbf6-4451-8352-abfd657a0059_L_latitude_23.2.png",
   "axis": "latitude",
   "target": "23.2",
-  "label": null,
-  "status": null
+  "label": 23.2,
+  "status": "label",
+  "secs": 4.3,
+  "at": "2026-12-01T17:43:49",
+  "text": "23g20"
  },
  {
   "i": 254,
   "crop": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4_T_longitude_118.2.png",
   "axis": "longitude",
   "target": "118.2",
-  "label": null,
-  "status": null
+  "label": 118.2,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:43:52",
+  "text": "118g20"
  },
  {
   "i": 255,
   "crop": "51288411-20dc-4e5c-b0a0-db91ed754018_T_longitude_114.1.png",
   "axis": "longitude",
   "target": "114.1",
-  "label": null,
-  "status": null
+  "label": 114.1,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:43:55",
+  "text": "114g10"
  },
  {
   "i": 256,
   "crop": "96773ca7-1f10-4969-93d0-ee8b35a33522_T_longitude_115.4.png",
   "axis": "longitude",
   "target": "115.4",
-  "label": null,
-  "status": null
+  "label": 115.4,
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T17:43:58",
+  "text": "115g40"
  },
  {
   "i": 257,
   "crop": "cf74a1ab-79c2-4c98-9007-20225ffa35f9_R_latitude_19.9.png",
   "axis": "latitude",
   "target": "19.9",
-  "label": null,
-  "status": null
+  "label": 19.9,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:44:01",
+  "text": "19g90"
  },
  {
   "i": 258,
@@ -2069,87 +2847,120 @@
   "axis": "latitude",
   "target": "14.9",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:44:03",
+  "text": null
  },
  {
   "i": 259,
   "crop": "d5482d05-911f-46dd-b02d-c0f85dae5abd_L_latitude_15.4.png",
   "axis": "latitude",
   "target": "15.4",
-  "label": null,
-  "status": null
+  "label": 15.4,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:44:05",
+  "text": "15g40"
  },
  {
   "i": 260,
   "crop": "5923ac6c-4ca8-4256-8f7a-72405403b80b_L_latitude_15.7.png",
   "axis": "latitude",
   "target": "15.7",
-  "label": null,
-  "status": null
+  "label": 15.7,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:44:08",
+  "text": "15g70"
  },
  {
   "i": 261,
   "crop": "34d187dc-8046-4d01-998c-1276f54697bc_R_latitude_12.9.png",
   "axis": "latitude",
   "target": "12.9",
-  "label": null,
-  "status": null
+  "label": 12.9,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:44:10",
+  "text": "12g90"
  },
  {
   "i": 262,
   "crop": "f4201ba5-30de-46e8-8ae6-b109b9dc6f41_R_latitude_14.4.png",
   "axis": "latitude",
   "target": "14.4",
-  "label": null,
-  "status": null
+  "label": 14.4,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:44:14",
+  "text": "14g40"
  },
  {
   "i": 263,
   "crop": "287d7a08-d14e-4186-a0e3-e31c1456a4e2_L_latitude_24.6.png",
   "axis": "latitude",
   "target": "24.6",
-  "label": null,
-  "status": null
+  "label": 24.6,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:44:17",
+  "text": "24g60"
  },
  {
   "i": 264,
   "crop": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0_B_longitude_115.3.png",
   "axis": "longitude",
   "target": "115.3",
-  "label": null,
-  "status": null
+  "label": 115.3,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:44:21",
+  "text": "115g30"
  },
  {
   "i": 265,
   "crop": "3b2b62bb-5557-477e-888f-bed1fa477fe2_R_latitude_24.2.png",
   "axis": "latitude",
   "target": "24.2",
-  "label": null,
-  "status": null
+  "label": 24.2,
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T17:44:24",
+  "text": "24g20"
  },
  {
   "i": 266,
   "crop": "ea1c8a7d-775c-49bc-9896-5040f07ac4c6_B_longitude_112.2.png",
   "axis": "longitude",
   "target": "112.2",
-  "label": null,
-  "status": null
+  "label": 112.2,
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T17:44:27",
+  "text": "112g20"
  },
  {
   "i": 267,
   "crop": "3a5be1b2-b181-47f7-85f2-179b72954f78_L_latitude_15.8.png",
   "axis": "latitude",
   "target": "15.8",
-  "label": null,
-  "status": null
+  "label": 15.8,
+  "status": "label",
+  "secs": 5.7,
+  "at": "2026-12-01T17:44:33",
+  "text": "15g80"
  },
  {
   "i": 268,
   "crop": "59b7ab12-6586-4aec-9e3a-55b5fb6624de_L_latitude_23.2.png",
   "axis": "latitude",
   "target": "23.2",
-  "label": null,
-  "status": null
+  "label": 23.2,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:44:36",
+  "text": "23g20"
  },
  {
   "i": 269,
@@ -2157,63 +2968,88 @@
   "axis": "latitude",
   "target": "24.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T17:44:37",
+  "text": null
  },
  {
   "i": 270,
   "crop": "38d8877f-64e9-42cf-bb98-8ac90c5d3c8f_L_latitude_21.8.png",
   "axis": "latitude",
   "target": "21.8",
-  "label": null,
-  "status": null
+  "label": 21.8,
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T17:44:41",
+  "text": "21g80"
  },
  {
   "i": 271,
   "crop": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff_L_latitude_24.0.png",
   "axis": "latitude",
   "target": "24.0",
-  "label": null,
-  "status": null
+  "label": 24.0,
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T17:44:45",
+  "text": "24g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 272,
   "crop": "79ee184d-f9cc-435f-a5c9-23896d14930d_R_latitude_15.0.png",
   "axis": "latitude",
   "target": "15.0",
-  "label": null,
-  "status": null
+  "label": 15.0,
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T17:44:48",
+  "text": "15g00"
  },
  {
   "i": 273,
   "crop": "a38bfb69-ab45-455b-abe8-9368598edf0e_R_latitude_13.1.png",
   "axis": "latitude",
   "target": "13.1",
-  "label": null,
-  "status": null
+  "label": 13.1,
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T17:44:50",
+  "text": "13g10"
  },
  {
   "i": 274,
   "crop": "756df82a-ee3b-40c9-9e33-7973830c8f85_T_longitude_116.1.png",
   "axis": "longitude",
   "target": "116.1",
-  "label": null,
-  "status": null
+  "label": 116.1,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:44:53",
+  "text": "116g10"
  },
  {
   "i": 275,
   "crop": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e_L_latitude_21.9.png",
   "axis": "latitude",
   "target": "21.9",
-  "label": null,
-  "status": null
+  "label": 21.9,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:44:56",
+  "text": "21g90"
  },
  {
   "i": 276,
   "crop": "d8d61cd1-216a-4d0c-a3d2-7461eca8741e_L_latitude_22.6.png",
   "axis": "latitude",
   "target": "22.6",
-  "label": null,
-  "status": null
+  "label": 22.6,
+  "status": "label",
+  "secs": 3.4,
+  "at": "2026-12-01T17:44:59",
+  "text": "22g60"
  },
  {
   "i": 277,
@@ -2221,111 +3057,154 @@
   "axis": "latitude",
   "target": "21.3",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:45:01",
+  "text": null
  },
  {
   "i": 278,
   "crop": "5c36fcb3-3161-40b7-b3e5-d9762d5a485a_R_latitude_13.7.png",
   "axis": "latitude",
   "target": "13.7",
-  "label": null,
-  "status": null
+  "label": 13.7,
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T17:45:04",
+  "text": "13g70"
  },
  {
   "i": 279,
   "crop": "22def28f-cd1b-4f6a-9019-63e703ab22d9_L_latitude_12.2.png",
   "axis": "latitude",
   "target": "12.2",
-  "label": null,
-  "status": null
+  "label": 12.2,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:45:07",
+  "text": "12g20"
  },
  {
   "i": 280,
   "crop": "dd424aed-fd34-4882-a2b7-6953ec6d82d9_L_latitude_25.4.png",
   "axis": "latitude",
   "target": "25.4",
-  "label": null,
-  "status": null
+  "label": 25.4,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:45:10",
+  "text": "25g40"
  },
  {
   "i": 281,
   "crop": "3fd3527b-a79b-4556-aba3-6aba93d0cc0d_T_longitude_115.6.png",
   "axis": "longitude",
   "target": "115.6",
-  "label": null,
-  "status": null
+  "label": 115.6,
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T17:45:13",
+  "text": "115g60"
  },
  {
   "i": 282,
   "crop": "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9_L_latitude_14.1.png",
   "axis": "latitude",
   "target": "14.1",
-  "label": null,
-  "status": null
+  "label": 14.1,
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T17:45:17",
+  "text": "14g10"
  },
  {
   "i": 283,
   "crop": "60a3de16-8bb6-4827-9b1b-d51a50320689_R_latitude_13.0.png",
   "axis": "latitude",
   "target": "13.0",
-  "label": null,
-  "status": null
+  "label": 13.0,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:45:19",
+  "text": "13g",
+  "note": "whole grade only, no minutes printed"
  },
  {
   "i": 284,
   "crop": "4981483e-68b0-485a-a7d5-d319b15b3147_B_longitude_117.2.png",
   "axis": "longitude",
   "target": "117.2",
-  "label": null,
-  "status": null
+  "label": 117.2,
+  "status": "label",
+  "secs": 4.6,
+  "at": "2026-12-01T17:45:24",
+  "text": "117g20"
  },
  {
   "i": 285,
   "crop": "fbb1f2cc-31e8-4d10-926a-d5de49d105ad_T_longitude_116.3.png",
   "axis": "longitude",
   "target": "116.3",
-  "label": null,
-  "status": null
+  "label": 116.3,
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T17:45:27",
+  "text": "116g30"
  },
  {
   "i": 286,
   "crop": "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5_L_latitude_13.7.png",
   "axis": "latitude",
   "target": "13.7",
-  "label": null,
-  "status": null
+  "label": 13.7,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:45:31",
+  "text": "13g70"
  },
  {
   "i": 287,
   "crop": "38305a6d-b86f-41af-8f5d-b4b8f7f6d9df_B_longitude_113.8.png",
   "axis": "longitude",
   "target": "113.8",
-  "label": null,
-  "status": null
+  "label": 113.8,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:45:34",
+  "text": "113g80"
  },
  {
   "i": 288,
   "crop": "fbb1f2cc-31e8-4d10-926a-d5de49d105ad_L_latitude_18.7.png",
   "axis": "latitude",
   "target": "18.7",
-  "label": null,
-  "status": null
+  "label": 18.7,
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T17:45:37",
+  "text": "18g70"
  },
  {
   "i": 289,
   "crop": "9ac129b4-5037-407d-9f21-293766435fd4_L_latitude_15.9.png",
   "axis": "latitude",
   "target": "15.9",
-  "label": null,
-  "status": null
+  "label": 15.9,
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T17:45:40",
+  "text": "15g90"
  },
  {
   "i": 290,
   "crop": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916_R_latitude_12.5.png",
   "axis": "latitude",
   "target": "12.5",
-  "label": null,
-  "status": null
+  "label": 12.5,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:45:42",
+  "text": "12g50"
  },
  {
   "i": 291,
@@ -2333,15 +3212,21 @@
   "axis": "latitude",
   "target": "21.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T17:45:43",
+  "text": null
  },
  {
   "i": 292,
   "crop": "e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2_T_longitude_118.5.png",
   "axis": "longitude",
   "target": "118.5",
-  "label": null,
-  "status": null
+  "label": 118.5,
+  "status": "label",
+  "secs": 5.6,
+  "at": "2026-12-01T17:45:49",
+  "text": "118g50"
  },
  {
   "i": 293,
@@ -2349,54 +3234,75 @@
   "axis": "latitude",
   "target": "13.7",
   "label": null,
-  "status": null
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T17:45:50",
+  "text": null
  },
  {
   "i": 294,
   "crop": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b_R_latitude_20.7.png",
   "axis": "latitude",
   "target": "20.7",
-  "label": null,
-  "status": null
+  "label": 20.7,
+  "status": "label",
+  "secs": 5.2,
+  "at": "2026-12-01T17:45:55",
+  "text": "20g70"
  },
  {
   "i": 295,
   "crop": "dd424aed-fd34-4882-a2b7-6953ec6d82d9_L_latitude_25.2.png",
   "axis": "latitude",
   "target": "25.2",
-  "label": null,
-  "status": null
+  "label": 25.2,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:45:58",
+  "text": "25g20"
  },
  {
   "i": 296,
   "crop": "38518ffe-3e88-4469-a162-abd10c4a4b32_B_longitude_113.8.png",
   "axis": "longitude",
   "target": "113.8",
-  "label": null,
-  "status": null
+  "label": 113.8,
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T17:46:01",
+  "text": "113g80"
  },
  {
   "i": 297,
   "crop": "a38bfb69-ab45-455b-abe8-9368598edf0e_L_latitude_13.2.png",
   "axis": "latitude",
   "target": "13.2",
-  "label": null,
-  "status": null
+  "label": 13.2,
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T17:46:03",
+  "text": "13g20"
  },
  {
   "i": 298,
   "crop": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21_T_longitude_118.8.png",
   "axis": "longitude",
   "target": "118.8",
-  "label": null,
-  "status": null
+  "label": 118.8,
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T17:46:06",
+  "text": "118g80"
  },
  {
   "i": 299,
   "crop": "0c592559-86c5-4c4e-994a-6c255a614f60_B_longitude_114.2.png",
   "axis": "longitude",
   "target": "114.2",
-  "label": null,
-  "status": null
+  "label": 114.2,
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T17:46:10",
+  "text": "114g20"
  }
 ]
