@@ -43,7 +43,7 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 7 | Label-only accuracy | model 1 62%, retrain 45% | `diagnose_nn.py` | B |
 | 1 | A tenth of a grade is about 10 km | 0.1 × 0.9° ≈ 0.09° ≈ 10 km | arithmetic | D |
 | 1, 2 | Heitzler 2018 | 460 of 481 (95.6%); 2 of 20 sheets; 9,562 symbols | paper pp. 93, 98 (read in full) | C |
-| 1, 2 | Gede & Varga 2021 | 75.9%; 1.4% | §3.2 (read in full) | C |
+| 1, 2 | Gede & Varga 2021 | 75.9%; 1.4% | §3.2 per one note; a second note gives 261 of 1,148 and 1.4% for Gede, Kerkovits & Varga 2022 (*e-Perimetron*). Find which paper holds 75.9% | **[CHECK]** |
 | 2 | Milleville 2022: no edge-read accuracy | — | §3.1 (read in full) | C |
 | 2 | Graves 2006; Strauß 2016; Jaderberg 2014; Geifman 2017 | method claims only | **not read in full** | R until read |
 | 1 | Companion paper section | §6 | `docs/paper/draft.md` | **[CHECK]** |

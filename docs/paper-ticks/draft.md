@@ -16,6 +16,8 @@ wrong value, and only then by how much they read.
 We test this on the *Indochine 1:100,000* series (Service Géographique de l'Indochine, 1947–1959).
 The rule was written down before the test. Then 300 tick crops were drawn from 179 sheets that no
 reader had seen, and labelled blind by a person in 22 minutes. Each reader was scored once.
+Our model accepted 5 wrong values as labelled (3 after correcting two typing slips, found by a
+check that used no reader output). The figures below use the corrected labels.
 
 | Reader | Labels read correctly | Wrong values accepted |
 |---|---|---|
@@ -26,8 +28,9 @@ reader had seen, and labelled blind by a person in 22 minutes. Each reader was s
 
 No reader met the bound of a 2% upper limit on wrong accepts. Every real error of our model, and
 most of Gemini's, came from one cause: a label stacked on two lines, read as a bare whole grade.
-A fix chosen on validation sheets alone is under a second blind test **[PENDING]**. The labels,
-crops, model weights and scripts are released.
+We found the fix by looking at these errors, set its thresholds on validation sheets only, and
+are testing it on 300 new crops under the same rule **[PENDING]**. The labels, crops, model
+weights and scripts will be released.
 
 ## 1 Introduction
 
@@ -56,7 +59,7 @@ This paper makes three contributions:
 1. **A test design** for map-text readers that measures wrong accepts: a rule written first, a
    blind draw from unseen sheets, a blind labelling page, and one scoring (§5).
 2. **A measured result** for three kinds of reader on one series: classical OCR, a small trained
-   model, and a commercial vision model (§6).
+   model, and the two cheapest models of a commercial vision family, used zero shot (§6).
 3. **A released dataset**: 540 hand-labelled crops and 2,226 machine-labelled training crops,
    with every reader's raw output (§10).
 
@@ -93,7 +96,7 @@ variant we use (§4).
   in the form `113G,90'`: whole grade, a raised G, a comma, two minute digits and a mark. Labels
   near a corner are often stacked, with `21G` above `20'`. Some ticks carry a whole-grade label
   only. Kilometre grid numbers (`1510`, `1450 K`) are printed in the same margin and look alike.
-  Figure 1 shows each kind.
+  Figure 1 shows each kind **[FIGURE TO MAKE]**.
 - **The crops.** For every tick, the placement pipeline knows which value it expects from the
   sheet's catalogue extent. It cuts a crop (800 × 400 px for longitude, 620 × 500 px for
   latitude) centred on where that tick should be. The 360 sheets gave 5,795 crops on 348 sheets.
@@ -134,8 +137,9 @@ Latitude labels have two whole digits and longitude labels three.
 confident reads (743 crops).
 
 **v2w** is v2 with the bare whole-grade form removed: an expected value counts only in its full
-form (`21g00`), and a bare `21g` reading counts against it. Its thresholds came from the same
-validation sheets under a stricter rule, a 95% upper bound of 1%. That gives τ = 1.5 and g = −2,
+form (`21g00`), and a bare `21g` reading counts against it. The change came from reading gate 1's
+errors (§6), so gate 1 cannot test it. Its thresholds came from the same validation sheets, under
+a rule tightened after gate 1 failed: a 95% upper bound of 1%. That gives τ = 1.5 and g = −2,
 covering 75.4% with 2 wrong accepts in 686.
 
 **Gemini, zero shot.** The audit's production prompt, sent unchanged with the crop alone. We
@@ -255,8 +259,10 @@ hand-labelled training data: only crops Tesseract can verify, plus synthetic lin
 sheets. It reads less than Gemini but is wrong far less often. We did not test which part of the
 design gives that, whether the scoring of a known value or the training.
 
-**Prompts leak.** Three of Gemini's wrong accepts are the example value from its own prompt. Any
-prompt that shows a sample value can give that value back on an empty crop.
+**The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
+from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
+so this is a warning, not a rule. Gate 2 keeps the prompt unchanged so the leak can be measured
+again on new crops.
 
 ## 9 Limits
 
@@ -266,8 +272,13 @@ prompt that shows a sample value can give that value back on an empty crop.
 - **One labeller.** The labels were checked only where a slip could show (§6). The 240 earlier
   labels have no recorded labeller.
 - **Crops centred on expected ticks.** Errors in finding the tick are not measured here.
-- **Gemini was added after the gate.** It was never tuned on these crops, but its rows were not
-  pre-registered.
+- **Gemini was added after gate 1.** It was never tuned on these crops, but its gate-1 rows were
+  not pre-registered (gate 2 names it in advance).
+- **Only the cheapest Gemini models.** We tested 3.1 and 3.5 Flash-Lite. The larger
+  `gemini-3.8-flash`, which the audit used, is untested. Crops were sent without the audit's ×2
+  upscale.
+- **Our parser made one of Gemini's errors.** It read the malformed reply `17g690` as 17.69, within
+  tolerance of 17.7. A strict parser gives 15 false accepts, not 16. Gate 2 uses the strict one.
 
 ## 10 Data and code
 
