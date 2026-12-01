@@ -51,6 +51,11 @@ def compute(todo, crops):
         from tick_score_v2 import read_lex_v21
         net = load(os.environ["NN_WEIGHTS"])
         return [read_lex_v21(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
+    if os.environ.get("READER") == "nnlex3":  # v3: v2 weights on the enhanced crop (tick_v3), scored like v2
+        from tick_nn import load
+        from tick_v3 import read_lex_v3
+        net = load(os.environ["NN_WEIGHTS"])
+        return [read_lex_v3(Image.open(crops / o["crop"]), o["axis"], net) for o in todo]
     if os.environ.get("READER") == "nn":
         from tick_nn import load, read_all_nn
         net = load(os.environ["NN_WEIGHTS"])

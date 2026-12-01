@@ -39,6 +39,9 @@ def main():
         neg += [round(rng.uniform(lo, hi), 1) for _ in range(5)]
         neg = [v for v in neg if abs(v - target) > 0.05]
         im = Image.open(p)
+        if os.environ.get("ENHANCE"):  # v3: label and erased copies both cut from the enhanced crop
+            from tick_v3 import enhance_im
+            im = enhance_im(im)
         e = READ(im, axis, net)
         items.append(([pairs(e, target, WHOLE)], [pairs(e, v, WHOLE) for v in neg], mid))
         if candidates_v2(np.array(im.convert("L")), axis):
@@ -58,8 +61,13 @@ def main():
                          "fa_rate": (fa + fm) / u, "fa_upper95": ub})
     # MAX_UPPER=0.01 (v2w): the stricter rule, 95% upper bound <= 1% instead of observed rate <= 1%; the test gate
     # allows about 1 false accept in 300, so the observed-rate rule is too loose for it
-    ok = ([r for r in rows if r["fa_upper95"] <= float(os.environ["MAX_UPPER"])] if os.environ.get("MAX_UPPER")
-          else [r for r in rows if r["fa_rate"] <= 0.01])
+    # ZERO_FA=1 (v3): only grid points with no false accept on validation; the gate-2 errors were single digit
+    # misreads that a wider margin removes, and the test allows about 1 in 300
+    if os.environ.get("ZERO_FA"):
+        ok = [r for r in rows if r["fa_label_crops"] + r["fa_masked_crops"] == 0]
+    else:
+        ok = ([r for r in rows if r["fa_upper95"] <= float(os.environ["MAX_UPPER"])] if os.environ.get("MAX_UPPER")
+              else [r for r in rows if r["fa_rate"] <= 0.01])
     pick = max(ok, key=lambda r: (r["coverage"], r["tau"], r["g"])) if ok else None
     out.write_text(json.dumps({"n_val_crops": n, "n_masked_crops": nm, "n_val_sheets": len({i[2] for i in items}),
                                "grid": rows, "picked": pick}, indent=1))

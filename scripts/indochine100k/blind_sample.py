@@ -23,6 +23,8 @@ OUT = ROOT / "tick-labels-blind300.json"
 ROUND2 = len(sys.argv) > 2 and sys.argv[2] == "2"
 if ROUND2:
     SEED, OLD, OUT = 20261206, OLD + [OUT], ROOT / "tick-labels-blind300-2.json"
+if len(sys.argv) > 2 and sys.argv[2] == "3":  # gate 3: every earlier blind set left out
+    SEED, OLD, OUT = 20261207, OLD + [OUT, ROOT / "tick-labels-blind300-2.json"], ROOT / "tick-labels-blind300-3.json"
 
 
 def main():
