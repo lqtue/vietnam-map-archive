@@ -88,3 +88,16 @@ counts 184 scored (88 no-label). Weights hash matched (`cf91f5f5…`).
 **Exploratory, not pre-registered** (asked for after the result): v4s on the same stage-1 crops reads 51 of 96 and makes 1
 false accept (#192, 13.8 accepted as 15.8, the same crop v2w got wrong). It would fail the false-accept part. Ad hoc
 script, scored by our count of 183.
+
+## After the gate: longitude crop boxes (exploratory, 2026-12-01)
+
+107 of the 123 longitude crops in this gate showed no label. The boxes reached only inward from the detected top or bottom line, and the label is often printed outside it. `label_boxes_v2` (`indochine325_labels.py`) reaches 240 px both ways. `refetch_325_lon_v2.py` refetched the same 123 crops with the new boxes (tiles.maparchive.vn, 38 MB); Claude checked each by eye (`work/indochine-100k/tick-325-lon-v2-eyecheck.json`).
+
+| | old boxes | new boxes |
+|---|---|---|
+| label in crop | 15 | 116 |
+| label cut | 1 | 3 (frame corners) |
+| no label | 107 | 4 (2 sheet numbers, 2 handwritten degree notes) |
+
+In 3 of the 116 (#4, #83, #202) the printed label is not the expected value, so the box or the catalogue extent is off for those sheets.
+This is crop placement only, checked by one reader (Claude), not by Tuệ. These crops are spent; any reader score on them is exploratory. A coverage claim needs a fresh blind gate, which must also check false accepts, since taller crops hold more map text.
