@@ -24,7 +24,7 @@ studies.
 | | EPFL DHLAB | Digitizing Vietnam | VMA, proposed |
 |---|---|---|---|
 | Top level | People, Research, Projects, Datasets, Tools, Interfaces, Publications, … (16) | Collections, Research, Pedagogy, Outreach, Resources, About | **Maps · Research · Tools · Blog · About** |
-| Research | 11 named lines; a flat grid of ~14 project cards (picture, title, funder and years) | "hubs" by topic (Hán-Nôm, folklore), each with its collections, tools and resources; a separate tool list | lines = the four verbs; one card per study, with its result |
+| Research | 11 named lines; a flat grid of ~14 project cards (picture, title, funder and years) | "hubs" by topic (Hán-Nôm, folklore), each with its collections, tools and resources; a separate tool list | six topics; one card per study, with its result |
 | Tools | own page | own list, each tool "Learn more" | viewer, read, place, check, each one line and a link |
 | Others' work | partners named | Resources: indexes of other archives and journals | the corpus sources (`plans/corpus-plan.md`) as a "Where the maps are" list, later |
 
@@ -41,8 +41,17 @@ NavBar lives in `(editorial)/+layout.svelte`, so the change stays inside that gr
 
 ## 1. `/research`: the studies
 
-- **Lines** are CONCEPT's four verbs, not a new taxonomy: **place** (georeferencing), **read**
-  (names and shapes), **link**, **check**. A study sits under one line.
+- **Topics**, as DHLAB names its research lines: broad, in the field's words, each with a
+  paragraph on what it is and why it matters, then its studies. Chosen 2026-12-01:
+  1. Georeferencing historical map series
+  2. Reading maps: text and shape extraction
+  3. Historical gazetteers and administrative units
+  4. Verification and provenance
+  5. Urban change in Vietnam (Saigon–Ho Chi Minh City as the worked case; towns elsewhere)
+  6. Corpus building
+  Each topic notes which DHLAB line it touches. A study sits under one topic.
+- **Outreach** is not a section yet: HACW (a related project, linked out; not part of VMA), the
+  press and the one public story go in a short list on About until there are about five items.
 - **Data** in `src/routes/(editorial)/research/studies.ts`, shaped like `blog/posts.ts`:
   `key`, `title`, `line`, `question`, `status` (`done · partial · waiting · stopped`), `result` (one
   sentence, one number), `source` (repo path), `post?` (blog slug), `years`.
