@@ -91,7 +91,7 @@ class H(BaseHTTPRequestHandler):
         if self.path == "/":
             return self.send(200, PAGE.encode(), "text/html; charset=utf-8")
         if self.path == "/state":  # index, axis and own answer only: no target, no file name
-            st = [{"i": o["i"], "axis": o["axis"], "status": o["status"], "text": o.get("text")} for o in data]
+            st = [{"i": o["i"], "axis": o["axis"], "status": o.get("status"), "text": o.get("text")} for o in data]
             return self.send(200, json.dumps(st).encode(), "application/json")
         if self.path.startswith("/img/"):
             i = int(self.path[5:])
