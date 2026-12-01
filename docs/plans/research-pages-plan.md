@@ -24,7 +24,7 @@ studies.
 | | EPFL DHLAB | Digitizing Vietnam | VMA, proposed |
 |---|---|---|---|
 | Top level | People, Research, Projects, Datasets, Tools, Interfaces, Publications, … (16) | Collections, Research, Pedagogy, Outreach, Resources, About | **Maps · Research · Tools · Blog · About** |
-| Research | 11 named lines; a flat grid of ~14 project cards (picture, title, funder and years) | "hubs" by topic (Hán-Nôm, folklore), each with its collections, tools and resources; a separate tool list | seven topics and a few projects; one card per study, with its result |
+| Research | 11 named lines; a flat grid of ~14 project cards (picture, title, funder and years) | "hubs" by topic (Hán-Nôm, folklore), each with its collections, tools and resources; a separate tool list | four topics and a few projects; one card per study, with its result |
 | Tools | own page | own list, each tool "Learn more" | viewer, read, place, check, each one line and a link |
 | Others' work | partners named | Resources: indexes of other archives and journals | the corpus sources (`plans/corpus-plan.md`) as a "Where the maps are" list, later |
 
@@ -46,17 +46,23 @@ NavBar lives in `(editorial)/+layout.svelte`, so the change stays inside that gr
   personal research page may list them later. Words: "an archive and the research built on it",
   "projects", "studies"; not "lab" (one owner), "platform" or "branch".
 - **Two levels, as DHLAB has them:**
-  - **Topics** (research lines): broad, in the field's words, each with a paragraph on what it is
-    and why it matters, then its studies. The key matches `~/Work/KNOWLEDGE.md` §3b, so the page,
-    the index and the notebooks share one set:
-    1. Cartobibliography and sources (`discovery`)
-    2. Cartometry and georeferencing (`georeferencing`): series placement, datum shifts, and
-       single-sheet refits (sheets in pieces, seams, honest error numbers)
-    3. Toponymy (`text-spotting`)
-    4. Map vectorisation and urban form (`segmentation`): what shape was drawn here
-    5. Historical gazetteers and administrative geography (`entity-linking`)
-    6. Source criticism and verification (`verification`)
-    7. Spatial history of Vietnam's cities (`change`): when it changed
+  - **Topics** (research lines), four, named in the field's words with one plain line under
+    each (decided 2026-12-01). Each topic page has a paragraph on what the field is and why it
+    matters, then its studies. The seven keys of `~/Work/KNOWLEDGE.md` §3b stay underneath, so the
+    index and the notebooks do not change; the page only groups them:
+
+    | Topic | Plain line | Keys |
+    |---|---|---|
+    | **Source Discovery and Criticism** | Which maps, texts and photos exist, which copy which, and how far each can be trusted | `discovery`, `verification` |
+    | **Georeferencing and Information Extraction** | Putting sheets in place, and reading their names and shapes as data | `georeferencing`, `text-spotting`, `segmentation` |
+    | **Historical Gazetteers and Multimodal Linking** | One place across names, regimes, maps, texts and photos | `entity-linking` |
+    | **Spatial History and Urban Change** | When streets, blocks and canals changed, with Saigon–Ho Chi Minh City as the worked case | `change` |
+
+    Verification is VMA's contribution, so in the first topic the checking studies come first and
+    the paragraph says that checking is the part VMA measures. Georeferencing covers series
+    placement, datum shifts and single-sheet refits (sheets in pieces, seams, honest error
+    numbers). Multimodal linking is new and early: the canal case is its model; new work there
+    goes through the idea gate.
   - **Projects**: work that crosses topics, one card each, linking to its studies. Vietnam Map
     Archive itself; HCMC buildings (if the owner agrees to a public card; data stays private);
     the Khánh Hội chain (stopped). A study sits under one topic and at most one project.
