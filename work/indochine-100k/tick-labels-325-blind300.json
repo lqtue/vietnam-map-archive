@@ -12,7 +12,12 @@
    5010
   ],
   "i": 0,
-  "crop": "8740fc58-5e41-4387-aa9f-66c9e0977644_lat12.6_right.png"
+  "crop": "8740fc58-5e41-4387-aa9f-66c9e0977644_lat12.6_right.png",
+  "status": "none",
+  "secs": 7.5,
+  "at": "2026-12-01T23:14:58",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "09cbc4a5-dae2-41f1-ba3f-097106975994",
@@ -27,7 +32,12 @@
    1593
   ],
   "i": 1,
-  "crop": "09cbc4a5-dae2-41f1-ba3f-097106975994_lat12.4_right.png"
+  "crop": "09cbc4a5-dae2-41f1-ba3f-097106975994_lat12.4_right.png",
+  "status": "label",
+  "secs": 6.3,
+  "at": "2026-12-01T23:15:04",
+  "text": "12 4",
+  "label": 12.4
  },
  {
   "sheet": "910f8bed-20da-4633-9130-65bb73f1dafe",
@@ -42,7 +52,12 @@
    3967
   ],
   "i": 2,
-  "crop": "910f8bed-20da-4633-9130-65bb73f1dafe_lat15.2_left.png"
+  "crop": "910f8bed-20da-4633-9130-65bb73f1dafe_lat15.2_left.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:15:07",
+  "text": "15 2",
+  "label": 15.2
  },
  {
   "sheet": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f",
@@ -57,7 +72,12 @@
    3827
   ],
   "i": 3,
-  "crop": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f_lon114.2_bottom.png"
+  "crop": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f_lon114.2_bottom.png",
+  "status": "none",
+  "secs": 3.2,
+  "at": "2026-12-01T23:15:10",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
@@ -72,7 +92,12 @@
    774
   ],
   "i": 4,
-  "crop": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22_lon112.4_top.png"
+  "crop": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22_lon112.4_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:15:11",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c",
@@ -87,7 +112,13 @@
    1909
   ],
   "i": 5,
-  "crop": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c_lat23.4_right.png"
+  "crop": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c_lat23.4_right.png",
+  "status": "cut",
+  "secs": 39.7,
+  "at": "2026-12-01T23:15:51",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d454fe24-da36-4cd9-be43-2c22925f3d17",
@@ -102,7 +133,12 @@
    6753
   ],
   "i": 6,
-  "crop": "d454fe24-da36-4cd9-be43-2c22925f3d17_lat17.0_right.png"
+  "crop": "d454fe24-da36-4cd9-be43-2c22925f3d17_lat17.0_right.png",
+  "status": "none",
+  "secs": 2.1,
+  "at": "2026-12-01T23:15:53",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
@@ -117,7 +153,12 @@
    6126
   ],
   "i": 7,
-  "crop": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b_lat15.0_left.png"
+  "crop": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b_lat15.0_left.png",
+  "status": "none",
+  "secs": 5.2,
+  "at": "2026-12-01T23:15:58",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "30905575-c341-4e31-84d7-68c42d8188f6",
@@ -132,7 +173,12 @@
    907
   ],
   "i": 8,
-  "crop": "30905575-c341-4e31-84d7-68c42d8188f6_lon114.8_top.png"
+  "crop": "30905575-c341-4e31-84d7-68c42d8188f6_lon114.8_top.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:15:59",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53",
@@ -147,7 +193,13 @@
    6192
   ],
   "i": 9,
-  "crop": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53_lat13.0_right.png"
+  "crop": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53_lat13.0_right.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:16:02",
+  "text": "15",
+  "label": 15.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "9d2ddd65-c466-4aeb-9576-2c8164120ddf",
@@ -162,7 +214,12 @@
    866
   ],
   "i": 10,
-  "crop": "9d2ddd65-c466-4aeb-9576-2c8164120ddf_lon116.8_top.png"
+  "crop": "9d2ddd65-c466-4aeb-9576-2c8164120ddf_lon116.8_top.png",
+  "status": "none",
+  "secs": 2.1,
+  "at": "2026-12-01T23:16:04",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
@@ -177,7 +234,13 @@
    885
   ],
   "i": 11,
-  "crop": "88670b1a-5d5f-4e6c-9eff-1173772aae76_lat24.0_left.png"
+  "crop": "88670b1a-5d5f-4e6c-9eff-1173772aae76_lat24.0_left.png",
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T23:16:07",
+  "text": "24",
+  "label": 24.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "1c72e59e-9a04-460b-aabc-5d7a154df3db",
@@ -192,7 +255,12 @@
    4356
   ],
   "i": 12,
-  "crop": "1c72e59e-9a04-460b-aabc-5d7a154df3db_lat23.2_left.png"
+  "crop": "1c72e59e-9a04-460b-aabc-5d7a154df3db_lat23.2_left.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:16:10",
+  "text": "23 2",
+  "label": 23.2
  },
  {
   "sheet": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
@@ -207,7 +275,12 @@
    2694
   ],
   "i": 13,
-  "crop": "840d85cc-07b8-4b31-82b0-7e08e61d5c61_lat17.8_left.png"
+  "crop": "840d85cc-07b8-4b31-82b0-7e08e61d5c61_lat17.8_left.png",
+  "status": "label",
+  "secs": 4.0,
+  "at": "2026-12-01T23:16:14",
+  "text": "17 8",
+  "label": 17.8
  },
  {
   "sheet": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10",
@@ -222,7 +295,12 @@
    4210
   ],
   "i": 14,
-  "crop": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10_lat17.2_left.png"
+  "crop": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10_lat17.2_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:16:16",
+  "text": "17 2",
+  "label": 17.2
  },
  {
   "sheet": "87d9f32c-1c86-476b-af1f-ab62ecde50a2",
@@ -237,7 +315,12 @@
    5622
   ],
   "i": 15,
-  "crop": "87d9f32c-1c86-476b-af1f-ab62ecde50a2_lat24.6_left.png"
+  "crop": "87d9f32c-1c86-476b-af1f-ab62ecde50a2_lat24.6_left.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:16:19",
+  "text": "24 6",
+  "label": 24.6
  },
  {
   "sheet": "a73229cf-7048-4228-8dbf-2724b5d6358f",
@@ -252,7 +335,12 @@
    4404
   ],
   "i": 16,
-  "crop": "a73229cf-7048-4228-8dbf-2724b5d6358f_lat20.2_left.png"
+  "crop": "a73229cf-7048-4228-8dbf-2724b5d6358f_lat20.2_left.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:16:22",
+  "text": "20 2",
+  "label": 20.2
  },
  {
   "sheet": "c2291893-4d17-4370-a25e-075016f4db68",
@@ -267,7 +355,12 @@
    1026
   ],
   "i": 17,
-  "crop": "c2291893-4d17-4370-a25e-075016f4db68_lon117.6_top.png"
+  "crop": "c2291893-4d17-4370-a25e-075016f4db68_lon117.6_top.png",
+  "status": "none",
+  "secs": 1.6,
+  "at": "2026-12-01T23:16:24",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "fb316eef-cc4c-4962-be72-998e45f7daa0",
@@ -282,7 +375,12 @@
    6416
   ],
   "i": 18,
-  "crop": "fb316eef-cc4c-4962-be72-998e45f7daa0_lon115.6_bottom.png"
+  "crop": "fb316eef-cc4c-4962-be72-998e45f7daa0_lon115.6_bottom.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:16:25",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
@@ -297,7 +395,12 @@
    5418
   ],
   "i": 19,
-  "crop": "8ef5dcf3-e57f-458e-8185-46496f28bf87_lat24.6_left.png"
+  "crop": "8ef5dcf3-e57f-458e-8185-46496f28bf87_lat24.6_left.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:16:28",
+  "text": "24 6",
+  "label": 24.6
  },
  {
   "sheet": "744055c6-1e8d-4b66-ab98-68ca00bc9050",
@@ -312,7 +415,12 @@
    6490
   ],
   "i": 20,
-  "crop": "744055c6-1e8d-4b66-ab98-68ca00bc9050_lon114.6_bottom.png"
+  "crop": "744055c6-1e8d-4b66-ab98-68ca00bc9050_lon114.6_bottom.png",
+  "status": "none",
+  "secs": 1.7,
+  "at": "2026-12-01T23:16:30",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "aa072191-861f-43a8-a1f3-c77baf5acc59",
@@ -327,7 +435,13 @@
    6041
   ],
   "i": 21,
-  "crop": "aa072191-861f-43a8-a1f3-c77baf5acc59_lat14.0_right.png"
+  "crop": "aa072191-861f-43a8-a1f3-c77baf5acc59_lat14.0_right.png",
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T23:16:33",
+  "text": "14",
+  "label": 14.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
@@ -342,7 +456,13 @@
    2108
   ],
   "i": 22,
-  "crop": "e31a3d7e-ae24-478b-bd53-8b166b9ef834_lat25.4_right.png"
+  "crop": "e31a3d7e-ae24-478b-bd53-8b166b9ef834_lat25.4_right.png",
+  "status": "cut",
+  "secs": 1.7,
+  "at": "2026-12-01T23:16:35",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670",
@@ -357,7 +477,12 @@
    6697
   ],
   "i": 23,
-  "crop": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670_lon113.4_bottom.png"
+  "crop": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670_lon113.4_bottom.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:16:36",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "495ef497-0785-409f-bdaf-f09e22ca89b1",
@@ -372,7 +497,12 @@
    6545
   ],
   "i": 24,
-  "crop": "495ef497-0785-409f-bdaf-f09e22ca89b1_lon114.8_bottom.png"
+  "crop": "495ef497-0785-409f-bdaf-f09e22ca89b1_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:16:37",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "60bc0dd7-fec5-4736-94b1-f26bcb233562",
@@ -387,7 +517,12 @@
    6392
   ],
   "i": 25,
-  "crop": "60bc0dd7-fec5-4736-94b1-f26bcb233562_lon114.8_bottom.png"
+  "crop": "60bc0dd7-fec5-4736-94b1-f26bcb233562_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:16:37",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "076e8bb9-2914-4502-a85f-8eaa6c12f73e",
@@ -402,7 +537,12 @@
    3821
   ],
   "i": 26,
-  "crop": "076e8bb9-2914-4502-a85f-8eaa6c12f73e_lat17.2_right.png"
+  "crop": "076e8bb9-2914-4502-a85f-8eaa6c12f73e_lat17.2_right.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:16:40",
+  "text": "17 2",
+  "label": 17.2
  },
  {
   "sheet": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec",
@@ -417,7 +557,12 @@
    4286
   ],
   "i": 27,
-  "crop": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec_lat22.2_right.png"
+  "crop": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec_lat22.2_right.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:16:42",
+  "text": "22 2",
+  "label": 22.2
  },
  {
   "sheet": "74b3514d-0f39-4adf-b99d-45b293035646",
@@ -432,7 +577,12 @@
    6386
   ],
   "i": 28,
-  "crop": "74b3514d-0f39-4adf-b99d-45b293035646_lon116.0_bottom.png"
+  "crop": "74b3514d-0f39-4adf-b99d-45b293035646_lon116.0_bottom.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:16:43",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "7be8a136-5263-4e8c-9aea-5fdf712de542",
@@ -447,7 +597,13 @@
    2074
   ],
   "i": 29,
-  "crop": "7be8a136-5263-4e8c-9aea-5fdf712de542_lat24.4_left.png"
+  "crop": "7be8a136-5263-4e8c-9aea-5fdf712de542_lat24.4_left.png",
+  "status": "cut",
+  "secs": 484.0,
+  "at": "2026-12-01T23:24:47",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
@@ -462,7 +618,12 @@
    1787
   ],
   "i": 30,
-  "crop": "1e5b6160-ca9a-457a-aa6a-20cd31797b47_lat20.4_left.png"
+  "crop": "1e5b6160-ca9a-457a-aa6a-20cd31797b47_lat20.4_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:24:50",
+  "text": "20 4",
+  "label": 20.4
  },
  {
   "sheet": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
@@ -477,7 +638,12 @@
    677
   ],
   "i": 31,
-  "crop": "dfc05a73-6f27-4b97-91c7-72c7d543d9af_lon112.2_top.png"
+  "crop": "dfc05a73-6f27-4b97-91c7-72c7d543d9af_lon112.2_top.png",
+  "status": "none",
+  "secs": 1.6,
+  "at": "2026-12-01T23:24:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "0f858548-0542-454d-a8d8-4058492c1879",
@@ -492,7 +658,12 @@
    6655
   ],
   "i": 32,
-  "crop": "0f858548-0542-454d-a8d8-4058492c1879_lon114.4_bottom.png"
+  "crop": "0f858548-0542-454d-a8d8-4058492c1879_lon114.4_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:24:52",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "446bed8d-1934-4d8d-a13b-aa7849bab45a",
@@ -507,7 +678,12 @@
    1937
   ],
   "i": 33,
-  "crop": "446bed8d-1934-4d8d-a13b-aa7849bab45a_lat22.4_left.png"
+  "crop": "446bed8d-1934-4d8d-a13b-aa7849bab45a_lat22.4_left.png",
+  "status": "label",
+  "secs": 1.8,
+  "at": "2026-12-01T23:24:54",
+  "text": "22 4",
+  "label": 22.4
  },
  {
   "sheet": "08d92d98-fbff-4e65-9e43-71d2613c8826",
@@ -522,7 +698,13 @@
    6700
   ],
   "i": 34,
-  "crop": "08d92d98-fbff-4e65-9e43-71d2613c8826_lon117.4_bottom.png"
+  "crop": "08d92d98-fbff-4e65-9e43-71d2613c8826_lon117.4_bottom.png",
+  "status": "cut",
+  "secs": 1.6,
+  "at": "2026-12-01T23:24:55",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
@@ -537,7 +719,12 @@
    5397
   ],
   "i": 35,
-  "crop": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268_lat20.6_right.png"
+  "crop": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268_lat20.6_right.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:24:58",
+  "text": "20 6",
+  "label": 20.6
  },
  {
   "sheet": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
@@ -552,7 +739,12 @@
    6646
   ],
   "i": 36,
-  "crop": "9e1da627-6092-41dc-ab4a-29d6e2612fb9_lon114.6_bottom.png"
+  "crop": "9e1da627-6092-41dc-ab4a-29d6e2612fb9_lon114.6_bottom.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:25:01",
+  "text": "114 6",
+  "label": 114.6
  },
  {
   "sheet": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
@@ -567,7 +759,12 @@
    5312
   ],
   "i": 37,
-  "crop": "4860f2ef-c283-4aca-9b9c-c2aba578eacd_lat21.6_left.png"
+  "crop": "4860f2ef-c283-4aca-9b9c-c2aba578eacd_lat21.6_left.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:25:02",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "737a720f-65f9-4649-bf14-449237014ba2",
@@ -582,7 +779,12 @@
    6719
   ],
   "i": 38,
-  "crop": "737a720f-65f9-4649-bf14-449237014ba2_lon114.6_bottom.png"
+  "crop": "737a720f-65f9-4649-bf14-449237014ba2_lon114.6_bottom.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:25:05",
+  "text": "114 6",
+  "label": 114.6
  },
  {
   "sheet": "9308ff93-2642-4e00-ae30-99ffd5a4522a",
@@ -597,7 +799,13 @@
    6304
   ],
   "i": 39,
-  "crop": "9308ff93-2642-4e00-ae30-99ffd5a4522a_lat15.0_right.png"
+  "crop": "9308ff93-2642-4e00-ae30-99ffd5a4522a_lat15.0_right.png",
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T23:25:07",
+  "text": "15",
+  "label": 15.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
@@ -612,7 +820,12 @@
    6582
   ],
   "i": 40,
-  "crop": "83f3e6e6-405a-464e-a56b-1a1e8144083a_lat24.0_right.png"
+  "crop": "83f3e6e6-405a-464e-a56b-1a1e8144083a_lat24.0_right.png",
+  "status": "none",
+  "secs": 1.9,
+  "at": "2026-12-01T23:25:09",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "137019d6-29f3-48bf-90e2-a270eff533a0",
@@ -627,7 +840,12 @@
    4993
   ],
   "i": 41,
-  "crop": "137019d6-29f3-48bf-90e2-a270eff533a0_lat15.6_left.png"
+  "crop": "137019d6-29f3-48bf-90e2-a270eff533a0_lat15.6_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:25:11",
+  "text": "15 6",
+  "label": 15.6
  },
  {
   "sheet": "705f1ee9-7898-4567-934a-c98f4adb0c1e",
@@ -642,7 +860,13 @@
    898
   ],
   "i": 42,
-  "crop": "705f1ee9-7898-4567-934a-c98f4adb0c1e_lat25.0_left.png"
+  "crop": "705f1ee9-7898-4567-934a-c98f4adb0c1e_lat25.0_left.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:25:13",
+  "text": "25",
+  "label": 25.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e",
@@ -657,7 +881,12 @@
    6390
   ],
   "i": 43,
-  "crop": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e_lon116.2_bottom.png"
+  "crop": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e_lon116.2_bottom.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:25:14",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "45d39f7a-750d-4f09-a002-b26fcad50eef",
@@ -672,7 +901,13 @@
    3061
   ],
   "i": 44,
-  "crop": "45d39f7a-750d-4f09-a002-b26fcad50eef_lat23.8_left.png"
+  "crop": "45d39f7a-750d-4f09-a002-b26fcad50eef_lat23.8_left.png",
+  "status": "cut",
+  "secs": 1.7,
+  "at": "2026-12-01T23:25:16",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "cf029676-c4d9-4552-ba71-720c530b702b",
@@ -687,7 +922,12 @@
    714
   ],
   "i": 45,
-  "crop": "cf029676-c4d9-4552-ba71-720c530b702b_lon116.4_top.png"
+  "crop": "cf029676-c4d9-4552-ba71-720c530b702b_lon116.4_top.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:25:17",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a8d7f718-e5d5-4d1a-8862-dc74231dca44",
@@ -702,7 +942,12 @@
    6519
   ],
   "i": 46,
-  "crop": "a8d7f718-e5d5-4d1a-8862-dc74231dca44_lon114.0_bottom.png"
+  "crop": "a8d7f718-e5d5-4d1a-8862-dc74231dca44_lon114.0_bottom.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:25:17",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4",
@@ -717,7 +962,12 @@
    4308
   ],
   "i": 47,
-  "crop": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4_lat23.2_right.png"
+  "crop": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4_lat23.2_right.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:25:19",
+  "text": "23 2",
+  "label": 23.2
  },
  {
   "sheet": "75554cca-2864-463e-9a2e-5a436fa49af9",
@@ -732,7 +982,12 @@
    1778
   ],
   "i": 48,
-  "crop": "75554cca-2864-463e-9a2e-5a436fa49af9_lat18.4_right.png"
+  "crop": "75554cca-2864-463e-9a2e-5a436fa49af9_lat18.4_right.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:25:22",
+  "text": "18 4",
+  "label": 18.4
  },
  {
   "sheet": "9f3d7f8f-e3b6-4222-a912-f012bccc9324",
@@ -747,7 +1002,12 @@
    884
   ],
   "i": 49,
-  "crop": "9f3d7f8f-e3b6-4222-a912-f012bccc9324_lon112.4_top.png"
+  "crop": "9f3d7f8f-e3b6-4222-a912-f012bccc9324_lon112.4_top.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:25:24",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "610c3bda-4307-4de1-80e6-5e673b7273f0",
@@ -762,7 +1022,12 @@
    609
   ],
   "i": 50,
-  "crop": "610c3bda-4307-4de1-80e6-5e673b7273f0_lon118.6_top.png"
+  "crop": "610c3bda-4307-4de1-80e6-5e673b7273f0_lon118.6_top.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:25:27",
+  "text": "118 6",
+  "label": 118.6
  },
  {
   "sheet": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49",
@@ -777,7 +1042,12 @@
    6492
   ],
   "i": 51,
-  "crop": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49_lon113.0_bottom.png"
+  "crop": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49_lon113.0_bottom.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:25:28",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
@@ -792,7 +1062,13 @@
    5523
   ],
   "i": 52,
-  "crop": "49d28930-8c4b-4970-8fa0-ccc0e2714599_lat23.6_left.png"
+  "crop": "49d28930-8c4b-4970-8fa0-ccc0e2714599_lat23.6_left.png",
+  "status": "cut",
+  "secs": 1.9,
+  "at": "2026-12-01T23:25:30",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d",
@@ -807,7 +1083,13 @@
    807
   ],
   "i": 53,
-  "crop": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d_lat23.0_left.png"
+  "crop": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d_lat23.0_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:25:32",
+  "text": "23",
+  "label": 23.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "adcbef30-0861-4e37-a945-8c90d428b7e0",
@@ -822,7 +1104,12 @@
    6651
   ],
   "i": 54,
-  "crop": "adcbef30-0861-4e37-a945-8c90d428b7e0_lat21.0_left.png"
+  "crop": "adcbef30-0861-4e37-a945-8c90d428b7e0_lat21.0_left.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:25:33",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a04bb796-19e4-4130-a47f-411400f5e085",
@@ -837,7 +1124,12 @@
    7398
   ],
   "i": 55,
-  "crop": "a04bb796-19e4-4130-a47f-411400f5e085_lon117.6_bottom.png"
+  "crop": "a04bb796-19e4-4130-a47f-411400f5e085_lon117.6_bottom.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:25:34",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e",
@@ -852,7 +1144,12 @@
    2712
   ],
   "i": 56,
-  "crop": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e_lat13.8_right.png"
+  "crop": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e_lat13.8_right.png",
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T23:25:37",
+  "text": "13 8",
+  "label": 13.8
  },
  {
   "sheet": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
@@ -867,7 +1164,12 @@
    2405
   ],
   "i": 57,
-  "crop": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6_lat13.2_left.png"
+  "crop": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6_lat13.2_left.png",
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T23:25:41",
+  "text": "13 2",
+  "label": 13.2
  },
  {
   "sheet": "b0c0941c-cee2-4641-8717-b0c1014422d0",
@@ -882,7 +1184,12 @@
    770
   ],
   "i": 58,
-  "crop": "b0c0941c-cee2-4641-8717-b0c1014422d0_lon113.6_top.png"
+  "crop": "b0c0941c-cee2-4641-8717-b0c1014422d0_lon113.6_top.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:25:42",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "636afdbe-2d0d-4295-8a9f-6ce9ef025034",
@@ -897,7 +1204,12 @@
    984
   ],
   "i": 59,
-  "crop": "636afdbe-2d0d-4295-8a9f-6ce9ef025034_lon115.8_top.png"
+  "crop": "636afdbe-2d0d-4295-8a9f-6ce9ef025034_lon115.8_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:25:43",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93",
@@ -912,7 +1224,12 @@
    2657
   ],
   "i": 60,
-  "crop": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93_lat12.8_left.png"
+  "crop": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93_lat12.8_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:25:45",
+  "text": "12 8",
+  "label": 12.8
  },
  {
   "sheet": "3258f393-e69d-4621-af29-1191ce88851c",
@@ -927,7 +1244,12 @@
    6403
   ],
   "i": 61,
-  "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.2_bottom.png"
+  "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.2_bottom.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:25:47",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "41b944b2-ab0a-4604-947b-061956f01ee2",
@@ -942,7 +1264,12 @@
    1736
   ],
   "i": 62,
-  "crop": "41b944b2-ab0a-4604-947b-061956f01ee2_lat18.4_right.png"
+  "crop": "41b944b2-ab0a-4604-947b-061956f01ee2_lat18.4_right.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:25:49",
+  "text": "18 4",
+  "label": 18.4
  },
  {
   "sheet": "a04a2c88-6847-4483-8694-752082101a2e",
@@ -957,7 +1284,12 @@
    6575
   ],
   "i": 63,
-  "crop": "a04a2c88-6847-4483-8694-752082101a2e_lon118.2_bottom.png"
+  "crop": "a04a2c88-6847-4483-8694-752082101a2e_lon118.2_bottom.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:25:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "20ca3c18-d5a2-4f81-a94a-740599acd864",
@@ -972,7 +1304,13 @@
    847
   ],
   "i": 64,
-  "crop": "20ca3c18-d5a2-4f81-a94a-740599acd864_lat24.0_left.png"
+  "crop": "20ca3c18-d5a2-4f81-a94a-740599acd864_lat24.0_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:25:53",
+  "text": "24",
+  "label": 24.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "efb843b4-2230-4f0f-924c-7be00abdb335",
@@ -987,7 +1325,12 @@
    800
   ],
   "i": 65,
-  "crop": "efb843b4-2230-4f0f-924c-7be00abdb335_lon116.2_top.png"
+  "crop": "efb843b4-2230-4f0f-924c-7be00abdb335_lon116.2_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:25:54",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "f364df16-c729-43cd-ad9c-85703085a684",
@@ -1002,7 +1345,12 @@
    851
   ],
   "i": 66,
-  "crop": "f364df16-c729-43cd-ad9c-85703085a684_lon112.4_top.png"
+  "crop": "f364df16-c729-43cd-ad9c-85703085a684_lon112.4_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:25:55",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "d60287ef-6904-49ab-8ec6-e24a648d25cb",
@@ -1017,7 +1365,12 @@
    5514
   ],
   "i": 67,
-  "crop": "d60287ef-6904-49ab-8ec6-e24a648d25cb_lat19.6_left.png"
+  "crop": "d60287ef-6904-49ab-8ec6-e24a648d25cb_lat19.6_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:25:57",
+  "text": "19 6",
+  "label": 19.6
  },
  {
   "sheet": "a2104ba5-a3d6-491b-b877-a91b56902a84",
@@ -1032,7 +1385,12 @@
    6412
   ],
   "i": 68,
-  "crop": "a2104ba5-a3d6-491b-b877-a91b56902a84_lon113.8_bottom.png"
+  "crop": "a2104ba5-a3d6-491b-b877-a91b56902a84_lon113.8_bottom.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:25:58",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "427427a1-7b44-49c7-96fe-34048cbdd20f",
@@ -1047,7 +1405,12 @@
    806
   ],
   "i": 69,
-  "crop": "427427a1-7b44-49c7-96fe-34048cbdd20f_lon116.2_top.png"
+  "crop": "427427a1-7b44-49c7-96fe-34048cbdd20f_lon116.2_top.png",
+  "status": "none",
+  "secs": 2.0,
+  "at": "2026-12-01T23:26:49",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "3c89705e-e390-4e29-9716-38282a775633",
@@ -1062,7 +1425,12 @@
    868
   ],
   "i": 70,
-  "crop": "3c89705e-e390-4e29-9716-38282a775633_lon114.4_top.png"
+  "crop": "3c89705e-e390-4e29-9716-38282a775633_lon114.4_top.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:26:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
@@ -1077,7 +1445,12 @@
    865
   ],
   "i": 71,
-  "crop": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389_lon113.6_top.png"
+  "crop": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389_lon113.6_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:26:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "9843602c-a0d1-41b9-9431-97a4579636a9",
@@ -1092,7 +1465,12 @@
    781
   ],
   "i": 72,
-  "crop": "9843602c-a0d1-41b9-9431-97a4579636a9_lon113.2_top.png"
+  "crop": "9843602c-a0d1-41b9-9431-97a4579636a9_lon113.2_top.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:26:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "e2c531ea-7b66-49be-aac6-5de2b085baf6",
@@ -1107,7 +1485,12 @@
    756
   ],
   "i": 73,
-  "crop": "e2c531ea-7b66-49be-aac6-5de2b085baf6_lon117.0_top.png"
+  "crop": "e2c531ea-7b66-49be-aac6-5de2b085baf6_lon117.0_top.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:26:52",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "1acdba18-814c-431e-be1d-2dd78b26529d",
@@ -1122,7 +1505,13 @@
    6064
   ],
   "i": 74,
-  "crop": "1acdba18-814c-431e-be1d-2dd78b26529d_lat13.0_right.png"
+  "crop": "1acdba18-814c-431e-be1d-2dd78b26529d_lat13.0_right.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:26:55",
+  "text": "13",
+  "label": 13.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67",
@@ -1137,7 +1526,13 @@
    6156
   ],
   "i": 75,
-  "crop": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67_lat11.0_left.png"
+  "crop": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67_lat11.0_left.png",
+  "status": "label",
+  "secs": 1.3,
+  "at": "2026-12-01T23:26:56",
+  "text": "11",
+  "label": 11.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "8d96b643-9a73-421c-ae92-67601fd3c4d6",
@@ -1152,7 +1547,12 @@
    6674
   ],
   "i": 76,
-  "crop": "8d96b643-9a73-421c-ae92-67601fd3c4d6_lon113.6_bottom.png"
+  "crop": "8d96b643-9a73-421c-ae92-67601fd3c4d6_lon113.6_bottom.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:26:58",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "34ef3598-8406-4f43-b5cf-42373df0610f",
@@ -1167,7 +1567,13 @@
    6079
   ],
   "i": 77,
-  "crop": "34ef3598-8406-4f43-b5cf-42373df0610f_lat11.0_right.png"
+  "crop": "34ef3598-8406-4f43-b5cf-42373df0610f_lat11.0_right.png",
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T23:27:02",
+  "text": "11",
+  "label": 11.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5",
@@ -1182,7 +1588,12 @@
    6420
   ],
   "i": 78,
-  "crop": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5_lon114.8_bottom.png"
+  "crop": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:27:03",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "58bb9367-2c02-42d5-96ca-498337bb7b5b",
@@ -1197,7 +1608,13 @@
    1958
   ],
   "i": 79,
-  "crop": "58bb9367-2c02-42d5-96ca-498337bb7b5b_lat24.4_left.png"
+  "crop": "58bb9367-2c02-42d5-96ca-498337bb7b5b_lat24.4_left.png",
+  "status": "cut",
+  "secs": 2.0,
+  "at": "2026-12-01T23:27:05",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "0cd26d16-2a68-4706-bc25-cd37cff90409",
@@ -1212,7 +1629,13 @@
    3101
   ],
   "i": 80,
-  "crop": "0cd26d16-2a68-4706-bc25-cd37cff90409_lat20.8_right.png"
+  "crop": "0cd26d16-2a68-4706-bc25-cd37cff90409_lat20.8_right.png",
+  "status": "cut",
+  "secs": 0.7,
+  "at": "2026-12-01T23:27:05",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "28e5d86f-6a84-426b-a944-0f4c27c778eb",
@@ -1227,7 +1650,12 @@
    6403
   ],
   "i": 81,
-  "crop": "28e5d86f-6a84-426b-a944-0f4c27c778eb_lon115.4_bottom.png"
+  "crop": "28e5d86f-6a84-426b-a944-0f4c27c778eb_lon115.4_bottom.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:27:06",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "062006ba-0ae0-49be-9491-41eb8004baa8",
@@ -1242,7 +1670,13 @@
    6266
   ],
   "i": 82,
-  "crop": "062006ba-0ae0-49be-9491-41eb8004baa8_lat14.0_right.png"
+  "crop": "062006ba-0ae0-49be-9491-41eb8004baa8_lat14.0_right.png",
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T23:27:09",
+  "text": "14",
+  "label": 14.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "3f82b037-dfbf-41d4-bb81-2b87874238bc",
@@ -1257,7 +1691,12 @@
    6461
   ],
   "i": 83,
-  "crop": "3f82b037-dfbf-41d4-bb81-2b87874238bc_lon113.0_bottom.png"
+  "crop": "3f82b037-dfbf-41d4-bb81-2b87874238bc_lon113.0_bottom.png",
+  "status": "none",
+  "secs": 2.4,
+  "at": "2026-12-01T23:27:12",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
@@ -1272,7 +1711,13 @@
    5717
   ],
   "i": 84,
-  "crop": "97641c41-d1d4-406e-8882-2e5a5c4c1cda_lat25.6_left.png"
+  "crop": "97641c41-d1d4-406e-8882-2e5a5c4c1cda_lat25.6_left.png",
+  "status": "cut",
+  "secs": 1.4,
+  "at": "2026-12-01T23:27:13",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
@@ -1287,7 +1732,12 @@
    859
   ],
   "i": 85,
-  "crop": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d_lon115.8_top.png"
+  "crop": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d_lon115.8_top.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:27:14",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "365cd561-0a3f-47a3-ae11-58f311ccbdb2",
@@ -1302,7 +1752,12 @@
    868
   ],
   "i": 86,
-  "crop": "365cd561-0a3f-47a3-ae11-58f311ccbdb2_lon119.0_top.png"
+  "crop": "365cd561-0a3f-47a3-ae11-58f311ccbdb2_lon119.0_top.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:27:15",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "4113b924-8e24-4614-bfe2-3df752cf61ae",
@@ -1317,7 +1772,12 @@
    5566
   ],
   "i": 87,
-  "crop": "4113b924-8e24-4614-bfe2-3df752cf61ae_lat23.6_right.png"
+  "crop": "4113b924-8e24-4614-bfe2-3df752cf61ae_lat23.6_right.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:27:18",
+  "text": "23 6",
+  "label": 23.6
  },
  {
   "sheet": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a",
@@ -1332,7 +1792,12 @@
    6546
   ],
   "i": 88,
-  "crop": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a_lon114.4_bottom.png"
+  "crop": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a_lon114.4_bottom.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:27:19",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "03cb6e47-b2a3-4716-a972-907bc9980f11",
@@ -1347,7 +1812,13 @@
    1928
   ],
   "i": 89,
-  "crop": "03cb6e47-b2a3-4716-a972-907bc9980f11_lat21.4_right.png"
+  "crop": "03cb6e47-b2a3-4716-a972-907bc9980f11_lat21.4_right.png",
+  "status": "cut",
+  "secs": 1.1,
+  "at": "2026-12-01T23:27:20",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d",
@@ -1362,7 +1833,12 @@
    6506
   ],
   "i": 90,
-  "crop": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d_lon116.0_bottom.png"
+  "crop": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d_lon116.0_bottom.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:27:21",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "987e53c0-e9c0-421f-9794-98a6ab3fb4db",
@@ -1377,7 +1853,12 @@
    3735
   ],
   "i": 91,
-  "crop": "987e53c0-e9c0-421f-9794-98a6ab3fb4db_lat11.2_left.png"
+  "crop": "987e53c0-e9c0-421f-9794-98a6ab3fb4db_lat11.2_left.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:27:23",
+  "text": "11 2",
+  "label": 11.2
  },
  {
   "sheet": "f834ac44-b644-48e6-90fe-d20032e45e60",
@@ -1392,7 +1873,12 @@
    1501
   ],
   "i": 92,
-  "crop": "f834ac44-b644-48e6-90fe-d20032e45e60_lat15.4_right.png"
+  "crop": "f834ac44-b644-48e6-90fe-d20032e45e60_lat15.4_right.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:27:25",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81",
@@ -1407,7 +1893,12 @@
    821
   ],
   "i": 93,
-  "crop": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81_lon114.8_top.png"
+  "crop": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81_lon114.8_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:27:25",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
@@ -1422,7 +1913,12 @@
    4038
   ],
   "i": 94,
-  "crop": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e_lat15.2_right.png"
+  "crop": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e_lat15.2_right.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:27:27",
+  "text": "15 2",
+  "label": 15.2
  },
  {
   "sheet": "cbe53ed1-58c4-4123-9670-8a11dde97fc6",
@@ -1437,7 +1933,12 @@
    4328
   ],
   "i": 95,
-  "crop": "cbe53ed1-58c4-4123-9670-8a11dde97fc6_lat24.2_right.png"
+  "crop": "cbe53ed1-58c4-4123-9670-8a11dde97fc6_lat24.2_right.png",
+  "status": "label",
+  "secs": 3.2,
+  "at": "2026-12-01T23:27:30",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "a94ca672-522c-41db-af6b-079062652a28",
@@ -1452,7 +1953,12 @@
    741
   ],
   "i": 96,
-  "crop": "a94ca672-522c-41db-af6b-079062652a28_lon115.4_top.png"
+  "crop": "a94ca672-522c-41db-af6b-079062652a28_lon115.4_top.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:27:32",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "5a9491f7-0a8e-46d1-bde5-69ce046335bc",
@@ -1467,7 +1973,12 @@
    5402
   ],
   "i": 97,
-  "crop": "5a9491f7-0a8e-46d1-bde5-69ce046335bc_lat18.6_left.png"
+  "crop": "5a9491f7-0a8e-46d1-bde5-69ce046335bc_lat18.6_left.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:27:34",
+  "text": "18 6",
+  "label": 18.6
  },
  {
   "sheet": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb",
@@ -1482,7 +1993,12 @@
    833
   ],
   "i": 98,
-  "crop": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb_lon113.4_top.png"
+  "crop": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb_lon113.4_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:27:36",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
@@ -1497,7 +2013,12 @@
    560
   ],
   "i": 99,
-  "crop": "53076632-dd16-4a70-ae0f-2a3878c93d6c_lon115.4_top.png"
+  "crop": "53076632-dd16-4a70-ae0f-2a3878c93d6c_lon115.4_top.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:27:38",
+  "text": "115 4",
+  "label": 115.4
  },
  {
   "sheet": "b16b2c17-4d4d-458f-995c-ecd09d8589ba",
@@ -1512,7 +2033,13 @@
    5409
   ],
   "i": 100,
-  "crop": "b16b2c17-4d4d-458f-995c-ecd09d8589ba_lat20.6_left.png"
+  "crop": "b16b2c17-4d4d-458f-995c-ecd09d8589ba_lat20.6_left.png",
+  "status": "cut",
+  "secs": 1.5,
+  "at": "2026-12-01T23:27:39",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "7e18a262-cd46-4be7-841e-2667c097970a",
@@ -1527,7 +2054,12 @@
    886
   ],
   "i": 101,
-  "crop": "7e18a262-cd46-4be7-841e-2667c097970a_lon116.4_top.png"
+  "crop": "7e18a262-cd46-4be7-841e-2667c097970a_lon116.4_top.png",
+  "status": "none",
+  "secs": 1.6,
+  "at": "2026-12-01T23:27:41",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
@@ -1542,7 +2074,13 @@
    981
   ],
   "i": 102,
-  "crop": "f982ae5a-f622-4919-8bba-5cbc25d384c9_lat26.0_left.png"
+  "crop": "f982ae5a-f622-4919-8bba-5cbc25d384c9_lat26.0_left.png",
+  "status": "cut",
+  "secs": 1.3,
+  "at": "2026-12-01T23:27:42",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "9c974b0b-bad6-4116-970d-625f2ce7d44a",
@@ -1557,7 +2095,12 @@
    4273
   ],
   "i": 103,
-  "crop": "9c974b0b-bad6-4116-970d-625f2ce7d44a_lat19.2_left.png"
+  "crop": "9c974b0b-bad6-4116-970d-625f2ce7d44a_lat19.2_left.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:27:45",
+  "text": "19 2",
+  "label": 19.2
  },
  {
   "sheet": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
@@ -1572,7 +2115,13 @@
    1829
   ],
   "i": 104,
-  "crop": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8_lat19.4_right.png"
+  "crop": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8_lat19.4_right.png",
+  "status": "cut",
+  "secs": 2.3,
+  "at": "2026-12-01T23:27:47",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "b3a2b6cf-fc44-4722-98a1-904cae863c8b",
@@ -1587,7 +2136,12 @@
    6611
   ],
   "i": 105,
-  "crop": "b3a2b6cf-fc44-4722-98a1-904cae863c8b_lon117.4_bottom.png"
+  "crop": "b3a2b6cf-fc44-4722-98a1-904cae863c8b_lon117.4_bottom.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:27:50",
+  "text": "117 4",
+  "label": 117.4
  },
  {
   "sheet": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
@@ -1602,7 +2156,12 @@
    3994
   ],
   "i": 106,
-  "crop": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906_lat24.2_right.png"
+  "crop": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906_lat24.2_right.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:27:52",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "db37ae35-e0ed-4dab-8449-070e79955de7",
@@ -1617,7 +2176,12 @@
    2661
   ],
   "i": 107,
-  "crop": "db37ae35-e0ed-4dab-8449-070e79955de7_lat12.8_right.png"
+  "crop": "db37ae35-e0ed-4dab-8449-070e79955de7_lat12.8_right.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:27:54",
+  "text": "12 8",
+  "label": 12.8
  },
  {
   "sheet": "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6",
@@ -1632,7 +2196,13 @@
    6067
   ],
   "i": 108,
-  "crop": "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6_lat15.0_left.png"
+  "crop": "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6_lat15.0_left.png",
+  "status": "label",
+  "secs": 1.4,
+  "at": "2026-12-01T23:27:56",
+  "text": "15",
+  "label": 15.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "4e7cac73-256c-4231-8ed4-bd9057c137a6",
@@ -1647,7 +2217,12 @@
    903
   ],
   "i": 109,
-  "crop": "4e7cac73-256c-4231-8ed4-bd9057c137a6_lon116.6_top.png"
+  "crop": "4e7cac73-256c-4231-8ed4-bd9057c137a6_lon116.6_top.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:27:57",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4",
@@ -1662,7 +2237,13 @@
    882
   ],
   "i": 110,
-  "crop": "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4_lat24.0_left.png"
+  "crop": "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4_lat24.0_left.png",
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T23:28:00",
+  "text": "24",
+  "label": 24.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "73beda89-8d01-491f-ae5e-db14163cb7a7",
@@ -1677,7 +2258,12 @@
    6899
   ],
   "i": 111,
-  "crop": "73beda89-8d01-491f-ae5e-db14163cb7a7_lon113.8_bottom.png"
+  "crop": "73beda89-8d01-491f-ae5e-db14163cb7a7_lon113.8_bottom.png",
+  "status": "label",
+  "secs": 3.9,
+  "at": "2026-12-01T23:28:04",
+  "text": "113 8",
+  "label": 113.8
  },
  {
   "sheet": "487d48ce-4c9b-467f-80a7-e0f99cd03d65",
@@ -1692,7 +2278,12 @@
    5471
   ],
   "i": 112,
-  "crop": "487d48ce-4c9b-467f-80a7-e0f99cd03d65_lat21.6_left.png"
+  "crop": "487d48ce-4c9b-467f-80a7-e0f99cd03d65_lat21.6_left.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:28:07",
+  "text": "21 6",
+  "label": 21.6
  },
  {
   "sheet": "fe62430e-0ba8-42e0-950c-59bb75a83cb8",
@@ -1707,7 +2298,13 @@
    775
   ],
   "i": 113,
-  "crop": "fe62430e-0ba8-42e0-950c-59bb75a83cb8_lat21.0_left.png"
+  "crop": "fe62430e-0ba8-42e0-950c-59bb75a83cb8_lat21.0_left.png",
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T23:28:09",
+  "text": "21",
+  "label": 21.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "185cc073-18a4-42be-826d-c6a02fb17277",
@@ -1722,7 +2319,12 @@
    1934
   ],
   "i": 114,
-  "crop": "185cc073-18a4-42be-826d-c6a02fb17277_lat17.4_left.png"
+  "crop": "185cc073-18a4-42be-826d-c6a02fb17277_lat17.4_left.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:28:11",
+  "text": "17 4",
+  "label": 17.4
  },
  {
   "sheet": "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd",
@@ -1737,7 +2339,12 @@
    738
   ],
   "i": 115,
-  "crop": "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd_lon115.8_top.png"
+  "crop": "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd_lon115.8_top.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:28:13",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c5fe64ef-62fb-4e30-a525-166259681009",
@@ -1752,7 +2359,12 @@
    6538
   ],
   "i": 116,
-  "crop": "c5fe64ef-62fb-4e30-a525-166259681009_lon112.4_bottom.png"
+  "crop": "c5fe64ef-62fb-4e30-a525-166259681009_lon112.4_bottom.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:28:13",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "49717028-2032-437e-a57e-c2732d6855a1",
@@ -1767,7 +2379,13 @@
    2657
   ],
   "i": 117,
-  "crop": "49717028-2032-437e-a57e-c2732d6855a1_lat16.8_right.png"
+  "crop": "49717028-2032-437e-a57e-c2732d6855a1_lat16.8_right.png",
+  "status": "cut",
+  "secs": 2.2,
+  "at": "2026-12-01T23:28:15",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "5ba27947-0a68-4175-b9f3-85a75336e4c0",
@@ -1782,7 +2400,13 @@
    2166
   ],
   "i": 118,
-  "crop": "5ba27947-0a68-4175-b9f3-85a75336e4c0_lat25.4_right.png"
+  "crop": "5ba27947-0a68-4175-b9f3-85a75336e4c0_lat25.4_right.png",
+  "status": "cut",
+  "secs": 0.8,
+  "at": "2026-12-01T23:28:16",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "cca5f602-655c-4528-a48c-8fd4b81b58ba",
@@ -1797,7 +2421,12 @@
    1234
   ],
   "i": 119,
-  "crop": "cca5f602-655c-4528-a48c-8fd4b81b58ba_lat13.4_right.png"
+  "crop": "cca5f602-655c-4528-a48c-8fd4b81b58ba_lat13.4_right.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:28:17",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "28566824-7c09-45cd-8a6f-69a03d7d2b90",
@@ -1812,7 +2441,12 @@
    3874
   ],
   "i": 120,
-  "crop": "28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png"
+  "crop": "28566824-7c09-45cd-8a6f-69a03d7d2b90_lon113.6_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:28:18",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
@@ -1827,7 +2461,12 @@
    6620
   ],
   "i": 121,
-  "crop": "f9425582-3d97-4b2c-a2fe-8993b9c09f6a_lat19.0_left.png"
+  "crop": "f9425582-3d97-4b2c-a2fe-8993b9c09f6a_lat19.0_left.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:28:18",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3",
@@ -1842,7 +2481,12 @@
    4915
   ],
   "i": 122,
-  "crop": "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3_lat14.6_left.png"
+  "crop": "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3_lat14.6_left.png",
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T23:28:21",
+  "text": "14 6",
+  "label": 14.6
  },
  {
   "sheet": "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d",
@@ -1857,7 +2501,13 @@
    3312
   ],
   "i": 123,
-  "crop": "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d_lat22.8_right.png"
+  "crop": "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d_lat22.8_right.png",
+  "status": "cut",
+  "secs": 2.6,
+  "at": "2026-12-01T23:28:24",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
@@ -1872,7 +2522,12 @@
    7002
   ],
   "i": 124,
-  "crop": "43b6937f-a42c-446e-b0a0-c5a79a38a454_lon115.2_bottom.png"
+  "crop": "43b6937f-a42c-446e-b0a0-c5a79a38a454_lon115.2_bottom.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:28:26",
+  "text": "115 2",
+  "label": 115.2
  },
  {
   "sheet": "14d25f66-bc76-4f3d-8812-5c4df694deac",
@@ -1887,7 +2542,13 @@
    5572
   ],
   "i": 125,
-  "crop": "14d25f66-bc76-4f3d-8812-5c4df694deac_lat19.6_left.png"
+  "crop": "14d25f66-bc76-4f3d-8812-5c4df694deac_lat19.6_left.png",
+  "status": "cut",
+  "secs": 0.9,
+  "at": "2026-12-01T23:28:27",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "3088c85a-4e5d-4adb-a6d9-400525506076",
@@ -1902,7 +2563,12 @@
    906
   ],
   "i": 126,
-  "crop": "3088c85a-4e5d-4adb-a6d9-400525506076_lon114.4_top.png"
+  "crop": "3088c85a-4e5d-4adb-a6d9-400525506076_lon114.4_top.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:28:28",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "b80a4119-2480-4aa6-937b-96b2f33894f2",
@@ -1917,7 +2583,12 @@
    1851
   ],
   "i": 127,
-  "crop": "b80a4119-2480-4aa6-937b-96b2f33894f2_lat18.4_left.png"
+  "crop": "b80a4119-2480-4aa6-937b-96b2f33894f2_lat18.4_left.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:28:31",
+  "text": "18 4",
+  "label": 18.4
  },
  {
   "sheet": "fbe07d12-2977-48bd-a332-b40b159b7145",
@@ -1932,7 +2603,12 @@
    780
   ],
   "i": 128,
-  "crop": "fbe07d12-2977-48bd-a332-b40b159b7145_lon117.2_top.png"
+  "crop": "fbe07d12-2977-48bd-a332-b40b159b7145_lon117.2_top.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:28:32",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "19d4396c-6449-412e-ab17-c253351096f9",
@@ -1947,7 +2623,13 @@
    2019
   ],
   "i": 129,
-  "crop": "19d4396c-6449-412e-ab17-c253351096f9_lat24.4_left.png"
+  "crop": "19d4396c-6449-412e-ab17-c253351096f9_lat24.4_left.png",
+  "status": "cut",
+  "secs": 1.7,
+  "at": "2026-12-01T23:28:33",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d1704060-65df-4738-ad09-d4b95fa0ae84",
@@ -1962,7 +2644,12 @@
    10296
   ],
   "i": 130,
-  "crop": "d1704060-65df-4738-ad09-d4b95fa0ae84_lat19.8_left.png"
+  "crop": "d1704060-65df-4738-ad09-d4b95fa0ae84_lat19.8_left.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:28:36",
+  "text": "19 8",
+  "label": 19.8
  },
  {
   "sheet": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
@@ -1977,7 +2664,12 @@
    6564
   ],
   "i": 131,
-  "crop": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9_lat16.0_right.png"
+  "crop": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9_lat16.0_right.png",
+  "status": "none",
+  "secs": 4.9,
+  "at": "2026-12-01T23:28:41",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "683dad2d-faea-45f8-a848-aafc9bba2736",
@@ -1992,7 +2684,13 @@
    3184
   ],
   "i": 132,
-  "crop": "683dad2d-faea-45f8-a848-aafc9bba2736_lat24.8_right.png"
+  "crop": "683dad2d-faea-45f8-a848-aafc9bba2736_lat24.8_right.png",
+  "status": "cut",
+  "secs": 1.4,
+  "at": "2026-12-01T23:28:43",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
@@ -2007,7 +2705,12 @@
    896
   ],
   "i": 133,
-  "crop": "0823467d-5f04-44d7-8e90-b0dd7d8f804a_lon118.4_top.png"
+  "crop": "0823467d-5f04-44d7-8e90-b0dd7d8f804a_lon118.4_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:28:43",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "14b5e9c9-cfba-4764-881c-f5a6027138c6",
@@ -2022,7 +2725,12 @@
    2665
   ],
   "i": 134,
-  "crop": "14b5e9c9-cfba-4764-881c-f5a6027138c6_lat15.8_left.png"
+  "crop": "14b5e9c9-cfba-4764-881c-f5a6027138c6_lat15.8_left.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:28:46",
+  "text": "15 8",
+  "label": 15.8
  },
  {
   "sheet": "59e9bd38-a561-4701-b001-04c36e35ace6",
@@ -2037,7 +2745,12 @@
    6460
   ],
   "i": 135,
-  "crop": "59e9bd38-a561-4701-b001-04c36e35ace6_lon115.6_bottom.png"
+  "crop": "59e9bd38-a561-4701-b001-04c36e35ace6_lon115.6_bottom.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:28:47",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "79ec6c29-8051-4afa-9ef0-44c428f79395",
@@ -2052,7 +2765,12 @@
    4332
   ],
   "i": 136,
-  "crop": "79ec6c29-8051-4afa-9ef0-44c428f79395_lat23.2_left.png"
+  "crop": "79ec6c29-8051-4afa-9ef0-44c428f79395_lat23.2_left.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:28:49",
+  "text": "23 2",
+  "label": 23.2
  },
  {
   "sheet": "31831ade-c90c-4486-a6d0-eea57fc3515f",
@@ -2067,7 +2785,12 @@
    805
   ],
   "i": 137,
-  "crop": "31831ade-c90c-4486-a6d0-eea57fc3515f_lon115.2_top.png"
+  "crop": "31831ade-c90c-4486-a6d0-eea57fc3515f_lon115.2_top.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:28:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "9cbf096c-4c6a-41f3-a6d1-db27b601545e",
@@ -2082,7 +2805,12 @@
    751
   ],
   "i": 138,
-  "crop": "9cbf096c-4c6a-41f3-a6d1-db27b601545e_lon113.8_top.png"
+  "crop": "9cbf096c-4c6a-41f3-a6d1-db27b601545e_lon113.8_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:28:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc",
@@ -2097,7 +2825,13 @@
    6318
   ],
   "i": 139,
-  "crop": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc_lat14.0_right.png"
+  "crop": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc_lat14.0_right.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:28:54",
+  "text": "14",
+  "label": 14.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "6d360ba3-fd14-4ee0-9228-1707dd57562b",
@@ -2112,7 +2846,12 @@
    3865
   ],
   "i": 140,
-  "crop": "6d360ba3-fd14-4ee0-9228-1707dd57562b_lat14.2_left.png"
+  "crop": "6d360ba3-fd14-4ee0-9228-1707dd57562b_lat14.2_left.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:28:56",
+  "text": "14 2",
+  "label": 14.2
  },
  {
   "sheet": "858bcf84-bd8b-4358-94d7-c39644c84276",
@@ -2127,7 +2866,12 @@
    802
   ],
   "i": 141,
-  "crop": "858bcf84-bd8b-4358-94d7-c39644c84276_lon117.0_top.png"
+  "crop": "858bcf84-bd8b-4358-94d7-c39644c84276_lon117.0_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:28:57",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd",
@@ -2142,7 +2886,12 @@
    4518
   ],
   "i": 142,
-  "crop": "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd_lat25.2_right.png"
+  "crop": "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd_lat25.2_right.png",
+  "status": "label",
+  "secs": 1.8,
+  "at": "2026-12-01T23:28:59",
+  "text": "25 2",
+  "label": 25.2
  },
  {
   "sheet": "56264af3-3248-4382-83a4-62b753501e49",
@@ -2157,7 +2906,12 @@
    1261
   ],
   "i": 143,
-  "crop": "56264af3-3248-4382-83a4-62b753501e49_lat12.4_left.png"
+  "crop": "56264af3-3248-4382-83a4-62b753501e49_lat12.4_left.png",
+  "status": "label",
+  "secs": 1.7,
+  "at": "2026-12-01T23:29:00",
+  "text": "12 4",
+  "label": 12.4
  },
  {
   "sheet": "03d09a78-2197-4762-ac79-f0c85962eba1",
@@ -2172,7 +2926,12 @@
    831
   ],
   "i": 144,
-  "crop": "03d09a78-2197-4762-ac79-f0c85962eba1_lon117.0_top.png"
+  "crop": "03d09a78-2197-4762-ac79-f0c85962eba1_lon117.0_top.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:29:02",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "4bb33f0c-ce4a-46b5-b978-d606ac49b772",
@@ -2187,7 +2946,12 @@
    5509
   ],
   "i": 145,
-  "crop": "4bb33f0c-ce4a-46b5-b978-d606ac49b772_lat23.6_right.png"
+  "crop": "4bb33f0c-ce4a-46b5-b978-d606ac49b772_lat23.6_right.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:29:04",
+  "text": "23 6",
+  "label": 23.6
  },
  {
   "sheet": "4f388ac7-35b6-415e-90af-a0e05475b5be",
@@ -2202,7 +2966,13 @@
    780
   ],
   "i": 146,
-  "crop": "4f388ac7-35b6-415e-90af-a0e05475b5be_lat23.0_right.png"
+  "crop": "4f388ac7-35b6-415e-90af-a0e05475b5be_lat23.0_right.png",
+  "status": "label",
+  "secs": 1.3,
+  "at": "2026-12-01T23:29:05",
+  "text": "23",
+  "label": 23.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "85cce041-aece-449d-9a19-20e4d74ba2aa",
@@ -2217,7 +2987,12 @@
    797
   ],
   "i": 147,
-  "crop": "85cce041-aece-449d-9a19-20e4d74ba2aa_lon116.6_top.png"
+  "crop": "85cce041-aece-449d-9a19-20e4d74ba2aa_lon116.6_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:29:07",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c612a2a9-691c-4ba1-9520-0f38d3bfaf57",
@@ -2232,7 +3007,12 @@
    706
   ],
   "i": 148,
-  "crop": "c612a2a9-691c-4ba1-9520-0f38d3bfaf57_lon113.2_top.png"
+  "crop": "c612a2a9-691c-4ba1-9520-0f38d3bfaf57_lon113.2_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:29:07",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba",
@@ -2247,7 +3027,12 @@
    6554
   ],
   "i": 149,
-  "crop": "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba_lon115.4_bottom.png"
+  "crop": "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba_lon115.4_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:29:08",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "1cc01b6d-fb57-41e9-82be-51b1ff4cf576",
@@ -2262,7 +3047,12 @@
    6479
   ],
   "i": 150,
-  "crop": "1cc01b6d-fb57-41e9-82be-51b1ff4cf576_lon114.8_bottom.png"
+  "crop": "1cc01b6d-fb57-41e9-82be-51b1ff4cf576_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:29:08",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "40a63c9c-bae3-402e-b932-4f92660b56ff",
@@ -2277,7 +3067,12 @@
    4993
   ],
   "i": 151,
-  "crop": "40a63c9c-bae3-402e-b932-4f92660b56ff_lat11.6_left.png"
+  "crop": "40a63c9c-bae3-402e-b932-4f92660b56ff_lat11.6_left.png",
+  "status": "label",
+  "secs": 2.8,
+  "at": "2026-12-01T23:29:11",
+  "text": "11 6",
+  "label": 11.6
  },
  {
   "sheet": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
@@ -2292,7 +3087,13 @@
    5663
   ],
   "i": 152,
-  "crop": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3_lat24.6_left.png"
+  "crop": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3_lat24.6_left.png",
+  "status": "cut",
+  "secs": 1.4,
+  "at": "2026-12-01T23:29:13",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "447742a8-a489-43a1-93c9-a4a41d07c10e",
@@ -2307,7 +3108,12 @@
    912
   ],
   "i": 153,
-  "crop": "447742a8-a489-43a1-93c9-a4a41d07c10e_lon112.0_top.png"
+  "crop": "447742a8-a489-43a1-93c9-a4a41d07c10e_lon112.0_top.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:29:13",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "711f723c-dd45-4852-b337-5b95d4c3400d",
@@ -2322,7 +3128,12 @@
    5557
   ],
   "i": 154,
-  "crop": "711f723c-dd45-4852-b337-5b95d4c3400d_lat19.6_right.png"
+  "crop": "711f723c-dd45-4852-b337-5b95d4c3400d_lat19.6_right.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:29:16",
+  "text": "19 6",
+  "label": 19.6
  },
  {
   "sheet": "f41b75cf-e555-47e4-bc7e-c0299db15622",
@@ -2337,7 +3148,12 @@
    4949
   ],
   "i": 155,
-  "crop": "f41b75cf-e555-47e4-bc7e-c0299db15622_lat11.6_right.png"
+  "crop": "f41b75cf-e555-47e4-bc7e-c0299db15622_lat11.6_right.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:29:18",
+  "text": "11 6",
+  "label": 11.6
  },
  {
   "sheet": "0b2a324d-9e75-439a-8554-2ece9c30ea0b",
@@ -2352,7 +3168,12 @@
    4136
   ],
   "i": 156,
-  "crop": "0b2a324d-9e75-439a-8554-2ece9c30ea0b_lat18.2_right.png"
+  "crop": "0b2a324d-9e75-439a-8554-2ece9c30ea0b_lat18.2_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:29:20",
+  "text": "18 2",
+  "label": 18.2
  },
  {
   "sheet": "3c3da051-3c82-451d-9d8f-3eb4d581affc",
@@ -2367,7 +3188,13 @@
    1920
   ],
   "i": 157,
-  "crop": "3c3da051-3c82-451d-9d8f-3eb4d581affc_lat21.4_left.png"
+  "crop": "3c3da051-3c82-451d-9d8f-3eb4d581affc_lat21.4_left.png",
+  "status": "cut",
+  "secs": 1.2,
+  "at": "2026-12-01T23:29:21",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d5048941-9e76-4054-9b8a-7dac86e679db",
@@ -2382,7 +3209,12 @@
    3063
   ],
   "i": 158,
-  "crop": "d5048941-9e76-4054-9b8a-7dac86e679db_lat15.8_right.png"
+  "crop": "d5048941-9e76-4054-9b8a-7dac86e679db_lat15.8_right.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:29:24",
+  "text": "15 8",
+  "label": 15.8
  },
  {
   "sheet": "331d201f-5d94-4635-9739-5dd326a4d496",
@@ -2397,7 +3229,13 @@
    2109
   ],
   "i": 159,
-  "crop": "331d201f-5d94-4635-9739-5dd326a4d496_lat24.4_left.png"
+  "crop": "331d201f-5d94-4635-9739-5dd326a4d496_lat24.4_left.png",
+  "status": "cut",
+  "secs": 2.2,
+  "at": "2026-12-01T23:29:26",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d86e53a5-038b-4586-ba36-457d236f221a",
@@ -2412,7 +3250,12 @@
    5052
   ],
   "i": 160,
-  "crop": "d86e53a5-038b-4586-ba36-457d236f221a_lat11.6_right.png"
+  "crop": "d86e53a5-038b-4586-ba36-457d236f221a_lat11.6_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:29:28",
+  "text": "11 6",
+  "label": 11.6
  },
  {
   "sheet": "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
@@ -2427,7 +3270,12 @@
    6415
   ],
   "i": 161,
-  "crop": "f7100a99-105f-4327-bafc-0ba1e36b6ce2_lon115.6_bottom.png"
+  "crop": "f7100a99-105f-4327-bafc-0ba1e36b6ce2_lon115.6_bottom.png",
+  "status": "none",
+  "secs": 2.8,
+  "at": "2026-12-01T23:29:31",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "f38da67e-97fa-4049-9f0d-cac08ad81203",
@@ -2442,7 +3290,12 @@
    834
   ],
   "i": 162,
-  "crop": "f38da67e-97fa-4049-9f0d-cac08ad81203_lon112.8_top.png"
+  "crop": "f38da67e-97fa-4049-9f0d-cac08ad81203_lon112.8_top.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:29:31",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "d51c7031-b35a-4f11-8085-66bbcb4aed54",
@@ -2457,7 +3310,12 @@
    4539
   ],
   "i": 163,
-  "crop": "d51c7031-b35a-4f11-8085-66bbcb4aed54_lat24.2_left.png"
+  "crop": "d51c7031-b35a-4f11-8085-66bbcb4aed54_lat24.2_left.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:29:34",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "1cc1b0aa-5157-4ef0-af5f-5a991b130647",
@@ -2472,7 +3330,12 @@
    4285
   ],
   "i": 164,
-  "crop": "1cc1b0aa-5157-4ef0-af5f-5a991b130647_lat23.2_left.png"
+  "crop": "1cc1b0aa-5157-4ef0-af5f-5a991b130647_lat23.2_left.png",
+  "status": "label",
+  "secs": 1.5,
+  "at": "2026-12-01T23:29:35",
+  "text": "23 2",
+  "label": 23.2
  },
  {
   "sheet": "6e2228cc-8381-438e-ba77-15dd7d9662ba",
@@ -2487,7 +3350,12 @@
    4341
   ],
   "i": 165,
-  "crop": "6e2228cc-8381-438e-ba77-15dd7d9662ba_lat24.2_left.png"
+  "crop": "6e2228cc-8381-438e-ba77-15dd7d9662ba_lat24.2_left.png",
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T23:29:38",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe",
@@ -2502,7 +3370,13 @@
    808
   ],
   "i": 166,
-  "crop": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe_lat24.0_right.png"
+  "crop": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe_lat24.0_right.png",
+  "status": "label",
+  "secs": 1.7,
+  "at": "2026-12-01T23:29:40",
+  "text": "24",
+  "label": 24.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
@@ -2517,7 +3391,12 @@
    623
   ],
   "i": 167,
-  "crop": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010_lon115.8_top.png"
+  "crop": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010_lon115.8_top.png",
+  "status": "label",
+  "secs": 3.8,
+  "at": "2026-12-01T23:29:44",
+  "text": "115 8",
+  "label": 115.8
  },
  {
   "sheet": "42fcdb33-d461-4285-af3d-dd07f49b236f",
@@ -2532,7 +3411,12 @@
    5383
   ],
   "i": 168,
-  "crop": "42fcdb33-d461-4285-af3d-dd07f49b236f_lat15.6_left.png"
+  "crop": "42fcdb33-d461-4285-af3d-dd07f49b236f_lat15.6_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:29:46",
+  "text": "15 6",
+  "label": 15.6
  },
  {
   "sheet": "efe53260-9710-4513-b4af-8485e9c64f72",
@@ -2547,7 +3431,12 @@
    935
   ],
   "i": 169,
-  "crop": "efe53260-9710-4513-b4af-8485e9c64f72_lon115.2_top.png"
+  "crop": "efe53260-9710-4513-b4af-8485e9c64f72_lon115.2_top.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:29:47",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "13c46626-ec75-4dbc-a117-fbb9fa85565e",
@@ -2562,7 +3451,12 @@
    6723
   ],
   "i": 170,
-  "crop": "13c46626-ec75-4dbc-a117-fbb9fa85565e_lon114.6_bottom.png"
+  "crop": "13c46626-ec75-4dbc-a117-fbb9fa85565e_lon114.6_bottom.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:29:50",
+  "text": "114 6",
+  "label": 114.6
  },
  {
   "sheet": "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
@@ -2577,7 +3471,12 @@
    4170
   ],
   "i": 171,
-  "crop": "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17_lat21.2_right.png"
+  "crop": "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17_lat21.2_right.png",
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T23:29:52",
+  "text": "21 2",
+  "label": 21.2
  },
  {
   "sheet": "79a34e70-836d-4691-8eec-3b5371feb925",
@@ -2592,7 +3491,12 @@
    6562
   ],
   "i": 172,
-  "crop": "79a34e70-836d-4691-8eec-3b5371feb925_lon115.8_bottom.png"
+  "crop": "79a34e70-836d-4691-8eec-3b5371feb925_lon115.8_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:29:53",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
@@ -2607,7 +3511,12 @@
    5439
   ],
   "i": 173,
-  "crop": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c_lat18.6_right.png"
+  "crop": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c_lat18.6_right.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:29:55",
+  "text": "18 6",
+  "label": 18.6
  },
  {
   "sheet": "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7",
@@ -2622,7 +3531,12 @@
    4384
   ],
   "i": 174,
-  "crop": "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7_lat25.2_right.png"
+  "crop": "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7_lat25.2_right.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:29:57",
+  "text": "25 2",
+  "label": 25.2
  },
  {
   "sheet": "bd61f95b-c548-4391-98fb-beb4147a84d1",
@@ -2637,7 +3551,12 @@
    4491
   ],
   "i": 175,
-  "crop": "bd61f95b-c548-4391-98fb-beb4147a84d1_lat24.2_right.png"
+  "crop": "bd61f95b-c548-4391-98fb-beb4147a84d1_lat24.2_right.png",
+  "status": "label",
+  "secs": 1.5,
+  "at": "2026-12-01T23:29:59",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa",
@@ -2652,7 +3571,12 @@
    6474
   ],
   "i": 176,
-  "crop": "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa_lon115.2_bottom.png"
+  "crop": "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa_lon115.2_bottom.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:30:00",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
@@ -2667,7 +3591,12 @@
    6485
   ],
   "i": 177,
-  "crop": "b5f07444-4a4f-44ae-8c95-edd6e5cef875_lat17.0_right.png"
+  "crop": "b5f07444-4a4f-44ae-8c95-edd6e5cef875_lat17.0_right.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:30:01",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "5454a767-0c05-4f9a-8d17-4db899c76569",
@@ -2682,7 +3611,12 @@
    6504
   ],
   "i": 178,
-  "crop": "5454a767-0c05-4f9a-8d17-4db899c76569_lon115.2_bottom.png"
+  "crop": "5454a767-0c05-4f9a-8d17-4db899c76569_lon115.2_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:30:03",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c8af856b-9d1f-4c2c-8054-b638fd28126d",
@@ -2697,7 +3631,12 @@
    747
   ],
   "i": 179,
-  "crop": "c8af856b-9d1f-4c2c-8054-b638fd28126d_lon113.0_top.png"
+  "crop": "c8af856b-9d1f-4c2c-8054-b638fd28126d_lon113.0_top.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:30:03",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "d073eebe-bf59-469c-936f-0159b61ae3ba",
@@ -2712,7 +3651,12 @@
    6519
   ],
   "i": 180,
-  "crop": "d073eebe-bf59-469c-936f-0159b61ae3ba_lon115.6_bottom.png"
+  "crop": "d073eebe-bf59-469c-936f-0159b61ae3ba_lon115.6_bottom.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:30:05",
+  "text": "115 6",
+  "label": 115.6
  },
  {
   "sheet": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
@@ -2727,7 +3671,12 @@
    704
   ],
   "i": 181,
-  "crop": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb_lon115.8_top.png"
+  "crop": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb_lon115.8_top.png",
+  "status": "label",
+  "secs": 2.6,
+  "at": "2026-12-01T23:30:08",
+  "text": "115 8",
+  "label": 115.8
  },
  {
   "sheet": "f02210c2-f72d-46a9-9784-6b88c38ba536",
@@ -2742,7 +3691,12 @@
    5542
   ],
   "i": 182,
-  "crop": "f02210c2-f72d-46a9-9784-6b88c38ba536_lat20.6_right.png"
+  "crop": "f02210c2-f72d-46a9-9784-6b88c38ba536_lat20.6_right.png",
+  "status": "label",
+  "secs": 1.8,
+  "at": "2026-12-01T23:30:10",
+  "text": "20 6",
+  "label": 20.6
  },
  {
   "sheet": "a563ec9b-5c21-440d-9a2c-09bb33341f0b",
@@ -2757,7 +3711,12 @@
    879
   ],
   "i": 183,
-  "crop": "a563ec9b-5c21-440d-9a2c-09bb33341f0b_lon114.4_top.png"
+  "crop": "a563ec9b-5c21-440d-9a2c-09bb33341f0b_lon114.4_top.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:30:11",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e",
@@ -2772,7 +3731,12 @@
    6369
   ],
   "i": 184,
-  "crop": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e_lon114.8_bottom.png"
+  "crop": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 0.5,
+  "at": "2026-12-01T23:30:11",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c450a73b-a98a-45c5-9a32-e24f12bb4b7c",
@@ -2787,7 +3751,13 @@
    1898
   ],
   "i": 185,
-  "crop": "c450a73b-a98a-45c5-9a32-e24f12bb4b7c_lat20.4_right.png"
+  "crop": "c450a73b-a98a-45c5-9a32-e24f12bb4b7c_lat20.4_right.png",
+  "status": "cut",
+  "secs": 1.1,
+  "at": "2026-12-01T23:30:12",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "4891053d-8b36-4842-b705-1b7243c03d5d",
@@ -2802,7 +3772,12 @@
    4346
   ],
   "i": 186,
-  "crop": "4891053d-8b36-4842-b705-1b7243c03d5d_lat25.2_left.png"
+  "crop": "4891053d-8b36-4842-b705-1b7243c03d5d_lat25.2_left.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:30:15",
+  "text": "25 2",
+  "label": 25.2
  },
  {
   "sheet": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac",
@@ -2817,7 +3792,13 @@
    2843
   ],
   "i": 187,
-  "crop": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac_lat13.8_right.png"
+  "crop": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac_lat13.8_right.png",
+  "status": "cut",
+  "secs": 5.3,
+  "at": "2026-12-01T23:30:22",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
@@ -2832,7 +3813,12 @@
    5495
   ],
   "i": 188,
-  "crop": "c8137f51-b9be-41d9-9e46-bdf79c278cb2_lat24.6_right.png"
+  "crop": "c8137f51-b9be-41d9-9e46-bdf79c278cb2_lat24.6_right.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:30:24",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936",
@@ -2847,7 +3833,12 @@
    2886
   ],
   "i": 189,
-  "crop": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936_lat21.8_left.png"
+  "crop": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936_lat21.8_left.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:30:27",
+  "text": "21 8",
+  "label": 21.8
  },
  {
   "sheet": "6a797234-a42a-4534-ba4d-7b8a56f13eff",
@@ -2862,7 +3853,13 @@
    793
   ],
   "i": 190,
-  "crop": "6a797234-a42a-4534-ba4d-7b8a56f13eff_lat20.0_right.png"
+  "crop": "6a797234-a42a-4534-ba4d-7b8a56f13eff_lat20.0_right.png",
+  "status": "label",
+  "secs": 1.7,
+  "at": "2026-12-01T23:30:28",
+  "text": "20",
+  "label": 20.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "78e814df-07ec-4006-85d3-cde3a70d9224",
@@ -2877,7 +3874,12 @@
    1488
   ],
   "i": 191,
-  "crop": "78e814df-07ec-4006-85d3-cde3a70d9224_lat13.4_right.png"
+  "crop": "78e814df-07ec-4006-85d3-cde3a70d9224_lat13.4_right.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:30:30",
+  "text": "13 4",
+  "label": 13.4
  },
  {
   "sheet": "fb91658a-b6f7-4b7a-80d5-c8db7d66a811",
@@ -2892,7 +3894,12 @@
    2759
   ],
   "i": 192,
-  "crop": "fb91658a-b6f7-4b7a-80d5-c8db7d66a811_lat13.8_right.png"
+  "crop": "fb91658a-b6f7-4b7a-80d5-c8db7d66a811_lat13.8_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:30:32",
+  "text": "13 8",
+  "label": 13.8
  },
  {
   "sheet": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
@@ -2907,7 +3914,13 @@
    6163
   ],
   "i": 193,
-  "crop": "a60d49f2-da90-4d3a-9bc1-02112f4860ab_lat16.0_left.png"
+  "crop": "a60d49f2-da90-4d3a-9bc1-02112f4860ab_lat16.0_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:30:35",
+  "text": "16",
+  "label": 16.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "0bde07b3-291c-4a51-9425-3610862a4b06",
@@ -2922,7 +3935,13 @@
    4408
   ],
   "i": 194,
-  "crop": "0bde07b3-291c-4a51-9425-3610862a4b06_lat19.2_right.png"
+  "crop": "0bde07b3-291c-4a51-9425-3610862a4b06_lat19.2_right.png",
+  "status": "cut",
+  "secs": 1.3,
+  "at": "2026-12-01T23:30:36",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d56304d8-2f43-4943-8827-2bef96277ff3",
@@ -2937,7 +3956,12 @@
    3735
   ],
   "i": 195,
-  "crop": "d56304d8-2f43-4943-8827-2bef96277ff3_lat15.2_left.png"
+  "crop": "d56304d8-2f43-4943-8827-2bef96277ff3_lat15.2_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:30:38",
+  "text": "15 2",
+  "label": 15.2
  },
  {
   "sheet": "3a559e64-809b-4cad-a027-6142eca2270c",
@@ -2952,7 +3976,12 @@
    2940
   ],
   "i": 196,
-  "crop": "3a559e64-809b-4cad-a027-6142eca2270c_lat16.8_right.png"
+  "crop": "3a559e64-809b-4cad-a027-6142eca2270c_lat16.8_right.png",
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T23:30:42",
+  "text": "16 8",
+  "label": 16.8
  },
  {
   "sheet": "a05f4196-8fab-4229-87bc-e2e5d5222c92",
@@ -2967,7 +3996,13 @@
    5454
   ],
   "i": 197,
-  "crop": "a05f4196-8fab-4229-87bc-e2e5d5222c92_lat22.6_left.png"
+  "crop": "a05f4196-8fab-4229-87bc-e2e5d5222c92_lat22.6_left.png",
+  "status": "cut",
+  "secs": 1.1,
+  "at": "2026-12-01T23:30:43",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "8740fc58-5e41-4387-aa9f-66c9e0977644",
@@ -2982,7 +4017,12 @@
    5010
   ],
   "i": 198,
-  "crop": "8740fc58-5e41-4387-aa9f-66c9e0977644_lat12.6_left.png"
+  "crop": "8740fc58-5e41-4387-aa9f-66c9e0977644_lat12.6_left.png",
+  "status": "label",
+  "secs": 3.1,
+  "at": "2026-12-01T23:30:46",
+  "text": "12 6",
+  "label": 12.6
  },
  {
   "sheet": "09cbc4a5-dae2-41f1-ba3f-097106975994",
@@ -2997,7 +4037,12 @@
    3942
   ],
   "i": 199,
-  "crop": "09cbc4a5-dae2-41f1-ba3f-097106975994_lat12.2_right.png"
+  "crop": "09cbc4a5-dae2-41f1-ba3f-097106975994_lat12.2_right.png",
+  "status": "label",
+  "secs": 1.4,
+  "at": "2026-12-01T23:30:47",
+  "text": "12 2",
+  "label": 12.2
  },
  {
   "sheet": "910f8bed-20da-4633-9130-65bb73f1dafe",
@@ -3012,7 +4057,12 @@
    6588
   ],
   "i": 200,
-  "crop": "910f8bed-20da-4633-9130-65bb73f1dafe_lon117.6_bottom.png"
+  "crop": "910f8bed-20da-4633-9130-65bb73f1dafe_lon117.6_bottom.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:30:48",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f",
@@ -3027,7 +4077,12 @@
    3827
   ],
   "i": 201,
-  "crop": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f_lon114.0_bottom.png"
+  "crop": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f_lon114.0_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:30:49",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
@@ -3042,7 +4097,12 @@
    774
   ],
   "i": 202,
-  "crop": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22_lon112.6_top.png"
+  "crop": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22_lon112.6_top.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:30:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c",
@@ -3057,7 +4117,12 @@
    6406
   ],
   "i": 203,
-  "crop": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c_lon116.8_bottom.png"
+  "crop": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c_lon116.8_bottom.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:30:51",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "d454fe24-da36-4cd9-be43-2c22925f3d17",
@@ -3072,7 +4137,12 @@
    6753
   ],
   "i": 204,
-  "crop": "d454fe24-da36-4cd9-be43-2c22925f3d17_lat17.0_left.png"
+  "crop": "d454fe24-da36-4cd9-be43-2c22925f3d17_lat17.0_left.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:30:52",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
@@ -3087,7 +4157,12 @@
    3776
   ],
   "i": 205,
-  "crop": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b_lat15.2_right.png"
+  "crop": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b_lat15.2_right.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:30:53",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "30905575-c341-4e31-84d7-68c42d8188f6",
@@ -3102,7 +4177,13 @@
    5781
   ],
   "i": 206,
-  "crop": "30905575-c341-4e31-84d7-68c42d8188f6_lat25.6_right.png"
+  "crop": "30905575-c341-4e31-84d7-68c42d8188f6_lat25.6_right.png",
+  "status": "cut",
+  "secs": 1.2,
+  "at": "2026-12-01T23:30:54",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53",
@@ -3117,7 +4198,12 @@
    6629
   ],
   "i": 207,
-  "crop": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53_lon116.6_bottom.png"
+  "crop": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53_lon116.6_bottom.png",
+  "status": "label",
+  "secs": 4.5,
+  "at": "2026-12-01T23:30:58",
+  "text": "116 6",
+  "label": 116.6
  },
  {
   "sheet": "9d2ddd65-c466-4aeb-9576-2c8164120ddf",
@@ -3132,7 +4218,12 @@
    3846
   ],
   "i": 208,
-  "crop": "9d2ddd65-c466-4aeb-9576-2c8164120ddf_lat12.2_right.png"
+  "crop": "9d2ddd65-c466-4aeb-9576-2c8164120ddf_lat12.2_right.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:31:00",
+  "text": "12 2",
+  "label": 12.2
  },
  {
   "sheet": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
@@ -3147,7 +4238,12 @@
    6514
   ],
   "i": 209,
-  "crop": "88670b1a-5d5f-4e6c-9eff-1173772aae76_lon113.4_bottom.png"
+  "crop": "88670b1a-5d5f-4e6c-9eff-1173772aae76_lon113.4_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:31:01",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "1c72e59e-9a04-460b-aabc-5d7a154df3db",
@@ -3162,7 +4258,13 @@
    2003
   ],
   "i": 210,
-  "crop": "1c72e59e-9a04-460b-aabc-5d7a154df3db_lat23.4_right.png"
+  "crop": "1c72e59e-9a04-460b-aabc-5d7a154df3db_lat23.4_right.png",
+  "status": "cut",
+  "secs": 0.5,
+  "at": "2026-12-01T23:31:03",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
@@ -3177,7 +4279,13 @@
    2694
   ],
   "i": 211,
-  "crop": "840d85cc-07b8-4b31-82b0-7e08e61d5c61_lat17.8_right.png"
+  "crop": "840d85cc-07b8-4b31-82b0-7e08e61d5c61_lat17.8_right.png",
+  "status": "cut",
+  "secs": 1.4,
+  "at": "2026-12-01T23:31:05",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10",
@@ -3192,7 +4300,12 @@
    1863
   ],
   "i": 212,
-  "crop": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10_lat17.4_left.png"
+  "crop": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10_lat17.4_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:31:07",
+  "text": "17 4",
+  "label": 17.4
  },
  {
   "sheet": "87d9f32c-1c86-476b-af1f-ab62ecde50a2",
@@ -3207,7 +4320,13 @@
    913
   ],
   "i": 213,
-  "crop": "87d9f32c-1c86-476b-af1f-ab62ecde50a2_lat25.0_left.png"
+  "crop": "87d9f32c-1c86-476b-af1f-ab62ecde50a2_lat25.0_left.png",
+  "status": "label",
+  "secs": 3.3,
+  "at": "2026-12-01T23:31:11",
+  "text": "25",
+  "label": 25.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "a73229cf-7048-4228-8dbf-2724b5d6358f",
@@ -3222,7 +4341,12 @@
    4404
   ],
   "i": 214,
-  "crop": "a73229cf-7048-4228-8dbf-2724b5d6358f_lat20.2_right.png"
+  "crop": "a73229cf-7048-4228-8dbf-2724b5d6358f_lat20.2_right.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:31:14",
+  "text": "20 2",
+  "label": 20.2
  },
  {
   "sheet": "c2291893-4d17-4370-a25e-075016f4db68",
@@ -3237,7 +4361,12 @@
    6676
   ],
   "i": 215,
-  "crop": "c2291893-4d17-4370-a25e-075016f4db68_lon117.4_bottom.png"
+  "crop": "c2291893-4d17-4370-a25e-075016f4db68_lon117.4_bottom.png",
+  "status": "none",
+  "secs": 2.2,
+  "at": "2026-12-01T23:31:16",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "fb316eef-cc4c-4962-be72-998e45f7daa0",
@@ -3252,7 +4381,12 @@
    6416
   ],
   "i": 216,
-  "crop": "fb316eef-cc4c-4962-be72-998e45f7daa0_lon115.8_bottom.png"
+  "crop": "fb316eef-cc4c-4962-be72-998e45f7daa0_lon115.8_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:31:17",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
@@ -3267,7 +4401,12 @@
    595
   ],
   "i": 217,
-  "crop": "8ef5dcf3-e57f-458e-8185-46496f28bf87_lon112.2_top.png"
+  "crop": "8ef5dcf3-e57f-458e-8185-46496f28bf87_lon112.2_top.png",
+  "status": "label",
+  "secs": 1.8,
+  "at": "2026-12-01T23:31:19",
+  "text": "112 2",
+  "label": 112.2
  },
  {
   "sheet": "744055c6-1e8d-4b66-ab98-68ca00bc9050",
@@ -3282,7 +4421,12 @@
    5521
   ],
   "i": 218,
-  "crop": "744055c6-1e8d-4b66-ab98-68ca00bc9050_lat21.6_right.png"
+  "crop": "744055c6-1e8d-4b66-ab98-68ca00bc9050_lat21.6_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:31:21",
+  "text": "21 6",
+  "label": 21.6
  },
  {
   "sheet": "aa072191-861f-43a8-a1f3-c77baf5acc59",
@@ -3297,7 +4441,12 @@
    747
   ],
   "i": 219,
-  "crop": "aa072191-861f-43a8-a1f3-c77baf5acc59_lon118.0_top.png"
+  "crop": "aa072191-861f-43a8-a1f3-c77baf5acc59_lon118.0_top.png",
+  "status": "none",
+  "secs": 1.9,
+  "at": "2026-12-01T23:31:23",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
@@ -3312,7 +4461,12 @@
    4455
   ],
   "i": 220,
-  "crop": "e31a3d7e-ae24-478b-bd53-8b166b9ef834_lat25.2_left.png"
+  "crop": "e31a3d7e-ae24-478b-bd53-8b166b9ef834_lat25.2_left.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:31:25",
+  "text": "25 2",
+  "label": 25.2
  },
  {
   "sheet": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670",
@@ -3327,7 +4481,12 @@
    5531
   ],
   "i": 221,
-  "crop": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670_lat19.6_right.png"
+  "crop": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670_lat19.6_right.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:31:27",
+  "text": "19 6",
+  "label": 19.6
  },
  {
   "sheet": "495ef497-0785-409f-bdaf-f09e22ca89b1",
@@ -3342,7 +4501,13 @@
    6496
   ],
   "i": 222,
-  "crop": "495ef497-0785-409f-bdaf-f09e22ca89b1_lat16.0_left.png"
+  "crop": "495ef497-0785-409f-bdaf-f09e22ca89b1_lat16.0_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:31:29",
+  "text": "16",
+  "label": 16.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "60bc0dd7-fec5-4736-94b1-f26bcb233562",
@@ -3357,7 +4522,12 @@
    2794
   ],
   "i": 223,
-  "crop": "60bc0dd7-fec5-4736-94b1-f26bcb233562_lat15.8_right.png"
+  "crop": "60bc0dd7-fec5-4736-94b1-f26bcb233562_lat15.8_right.png",
+  "status": "label",
+  "secs": 3.7,
+  "at": "2026-12-01T23:31:33",
+  "text": "15 8",
+  "label": 15.8
  },
  {
   "sheet": "076e8bb9-2914-4502-a85f-8eaa6c12f73e",
@@ -3372,7 +4542,12 @@
    6388
   ],
   "i": 224,
-  "crop": "076e8bb9-2914-4502-a85f-8eaa6c12f73e_lon118.0_bottom.png"
+  "crop": "076e8bb9-2914-4502-a85f-8eaa6c12f73e_lon118.0_bottom.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:31:34",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec",
@@ -3387,7 +4562,13 @@
    1940
   ],
   "i": 225,
-  "crop": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec_lat22.4_right.png"
+  "crop": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec_lat22.4_right.png",
+  "status": "cut",
+  "secs": 1.2,
+  "at": "2026-12-01T23:31:35",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "74b3514d-0f39-4adf-b99d-45b293035646",
@@ -3402,7 +4583,12 @@
    719
   ],
   "i": 226,
-  "crop": "74b3514d-0f39-4adf-b99d-45b293035646_lon116.0_top.png"
+  "crop": "74b3514d-0f39-4adf-b99d-45b293035646_lon116.0_top.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:31:36",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "7be8a136-5263-4e8c-9aea-5fdf712de542",
@@ -3417,7 +4603,12 @@
    4427
   ],
   "i": 227,
-  "crop": "7be8a136-5263-4e8c-9aea-5fdf712de542_lat24.2_left.png"
+  "crop": "7be8a136-5263-4e8c-9aea-5fdf712de542_lat24.2_left.png",
+  "status": "label",
+  "secs": 2.0,
+  "at": "2026-12-01T23:31:38",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
@@ -3432,7 +4623,12 @@
    6569
   ],
   "i": 228,
-  "crop": "1e5b6160-ca9a-457a-aa6a-20cd31797b47_lon112.0_bottom.png"
+  "crop": "1e5b6160-ca9a-457a-aa6a-20cd31797b47_lon112.0_bottom.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:31:39",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
@@ -3447,7 +4643,12 @@
    677
   ],
   "i": 229,
-  "crop": "dfc05a73-6f27-4b97-91c7-72c7d543d9af_lon112.0_top.png"
+  "crop": "dfc05a73-6f27-4b97-91c7-72c7d543d9af_lon112.0_top.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:31:39",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "0f858548-0542-454d-a8d8-4058492c1879",
@@ -3462,7 +4663,12 @@
    5243
   ],
   "i": 230,
-  "crop": "0f858548-0542-454d-a8d8-4058492c1879_lat12.6_right.png"
+  "crop": "0f858548-0542-454d-a8d8-4058492c1879_lat12.6_right.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:31:41",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "446bed8d-1934-4d8d-a13b-aa7849bab45a",
@@ -3477,7 +4683,12 @@
    4289
   ],
   "i": 231,
-  "crop": "446bed8d-1934-4d8d-a13b-aa7849bab45a_lat22.2_left.png"
+  "crop": "446bed8d-1934-4d8d-a13b-aa7849bab45a_lat22.2_left.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:31:43",
+  "text": "22 2",
+  "label": 22.2
  },
  {
   "sheet": "08d92d98-fbff-4e65-9e43-71d2613c8826",
@@ -3492,7 +4703,12 @@
    6412
   ],
   "i": 232,
-  "crop": "08d92d98-fbff-4e65-9e43-71d2613c8826_lat18.0_right.png"
+  "crop": "08d92d98-fbff-4e65-9e43-71d2613c8826_lat18.0_right.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:31:44",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
@@ -3507,7 +4723,13 @@
    5397
   ],
   "i": 233,
-  "crop": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268_lat20.6_left.png"
+  "crop": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268_lat20.6_left.png",
+  "status": "cut",
+  "secs": 2.1,
+  "at": "2026-12-01T23:31:46",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
@@ -3522,7 +4744,12 @@
    657
   ],
   "i": 234,
-  "crop": "9e1da627-6092-41dc-ab4a-29d6e2612fb9_lon114.4_top.png"
+  "crop": "9e1da627-6092-41dc-ab4a-29d6e2612fb9_lon114.4_top.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:31:48",
+  "text": "114 4",
+  "label": 114.4
  },
  {
   "sheet": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
@@ -3537,7 +4764,12 @@
    2957
   ],
   "i": 235,
-  "crop": "4860f2ef-c283-4aca-9b9c-c2aba578eacd_lat21.8_left.png"
+  "crop": "4860f2ef-c283-4aca-9b9c-c2aba578eacd_lat21.8_left.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:31:49",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "737a720f-65f9-4649-bf14-449237014ba2",
@@ -3552,7 +4784,12 @@
    832
   ],
   "i": 236,
-  "crop": "737a720f-65f9-4649-bf14-449237014ba2_lon114.6_top.png"
+  "crop": "737a720f-65f9-4649-bf14-449237014ba2_lon114.6_top.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:31:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "9308ff93-2642-4e00-ae30-99ffd5a4522a",
@@ -3567,7 +4804,12 @@
    3957
   ],
   "i": 237,
-  "crop": "9308ff93-2642-4e00-ae30-99ffd5a4522a_lat15.2_right.png"
+  "crop": "9308ff93-2642-4e00-ae30-99ffd5a4522a_lat15.2_right.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:31:52",
+  "text": "15 2",
+  "label": 15.2
  },
  {
   "sheet": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
@@ -3582,7 +4824,12 @@
    6582
   ],
   "i": 238,
-  "crop": "83f3e6e6-405a-464e-a56b-1a1e8144083a_lat24.0_left.png"
+  "crop": "83f3e6e6-405a-464e-a56b-1a1e8144083a_lat24.0_left.png",
+  "status": "none",
+  "secs": 1.3,
+  "at": "2026-12-01T23:31:53",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "137019d6-29f3-48bf-90e2-a270eff533a0",
@@ -3597,7 +4844,12 @@
    860
   ],
   "i": 239,
-  "crop": "137019d6-29f3-48bf-90e2-a270eff533a0_lon118.4_top.png"
+  "crop": "137019d6-29f3-48bf-90e2-a270eff533a0_lon118.4_top.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:31:54",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "705f1ee9-7898-4567-934a-c98f4adb0c1e",
@@ -3612,7 +4864,13 @@
    898
   ],
   "i": 240,
-  "crop": "705f1ee9-7898-4567-934a-c98f4adb0c1e_lat25.0_right.png"
+  "crop": "705f1ee9-7898-4567-934a-c98f4adb0c1e_lat25.0_right.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:31:55",
+  "text": "25",
+  "label": 25.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e",
@@ -3627,7 +4885,13 @@
    1954
   ],
   "i": 241,
-  "crop": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e_lat23.4_right.png"
+  "crop": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e_lat23.4_right.png",
+  "status": "cut",
+  "secs": 1.2,
+  "at": "2026-12-01T23:31:57",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "45d39f7a-750d-4f09-a002-b26fcad50eef",
@@ -3642,7 +4906,12 @@
    844
   ],
   "i": 242,
-  "crop": "45d39f7a-750d-4f09-a002-b26fcad50eef_lon117.6_top.png"
+  "crop": "45d39f7a-750d-4f09-a002-b26fcad50eef_lon117.6_top.png",
+  "status": "none",
+  "secs": 4.8,
+  "at": "2026-12-01T23:32:01",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "cf029676-c4d9-4552-ba71-720c530b702b",
@@ -3657,7 +4926,12 @@
    6380
   ],
   "i": 243,
-  "crop": "cf029676-c4d9-4552-ba71-720c530b702b_lon116.2_bottom.png"
+  "crop": "cf029676-c4d9-4552-ba71-720c530b702b_lon116.2_bottom.png",
+  "status": "none",
+  "secs": 1.7,
+  "at": "2026-12-01T23:32:03",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a8d7f718-e5d5-4d1a-8862-dc74231dca44",
@@ -3672,7 +4946,12 @@
    2692
   ],
   "i": 244,
-  "crop": "a8d7f718-e5d5-4d1a-8862-dc74231dca44_lat11.8_right.png"
+  "crop": "a8d7f718-e5d5-4d1a-8862-dc74231dca44_lat11.8_right.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:32:06",
+  "text": "11 8",
+  "label": 11.8
  },
  {
   "sheet": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4",
@@ -3687,7 +4966,13 @@
    1953
   ],
   "i": 245,
-  "crop": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4_lat23.4_right.png"
+  "crop": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4_lat23.4_right.png",
+  "status": "cut",
+  "secs": 1.1,
+  "at": "2026-12-01T23:32:07",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "75554cca-2864-463e-9a2e-5a436fa49af9",
@@ -3702,7 +4987,12 @@
    781
   ],
   "i": 246,
-  "crop": "75554cca-2864-463e-9a2e-5a436fa49af9_lon114.0_top.png"
+  "crop": "75554cca-2864-463e-9a2e-5a436fa49af9_lon114.0_top.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:08",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "9f3d7f8f-e3b6-4222-a912-f012bccc9324",
@@ -3717,7 +5007,13 @@
    6514
   ],
   "i": 247,
-  "crop": "9f3d7f8f-e3b6-4222-a912-f012bccc9324_lat20.0_left.png"
+  "crop": "9f3d7f8f-e3b6-4222-a912-f012bccc9324_lat20.0_left.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:32:11",
+  "text": "20",
+  "label": 20.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "610c3bda-4307-4de1-80e6-5e673b7273f0",
@@ -3732,7 +5028,12 @@
    7000
   ],
   "i": 248,
-  "crop": "610c3bda-4307-4de1-80e6-5e673b7273f0_lon118.6_bottom.png"
+  "crop": "610c3bda-4307-4de1-80e6-5e673b7273f0_lon118.6_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:12",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49",
@@ -3747,7 +5048,12 @@
    2003
   ],
   "i": 249,
-  "crop": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49_lat23.4_left.png"
+  "crop": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49_lat23.4_left.png",
+  "status": "label",
+  "secs": 2.7,
+  "at": "2026-12-01T23:32:15",
+  "text": "23 4",
+  "label": 23.4
  },
  {
   "sheet": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
@@ -3762,7 +5068,13 @@
    3175
   ],
   "i": 250,
-  "crop": "49d28930-8c4b-4970-8fa0-ccc0e2714599_lat23.8_right.png"
+  "crop": "49d28930-8c4b-4970-8fa0-ccc0e2714599_lat23.8_right.png",
+  "status": "cut",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:16",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d",
@@ -3777,7 +5089,13 @@
    5514
   ],
   "i": 251,
-  "crop": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d_lat22.6_left.png"
+  "crop": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d_lat22.6_left.png",
+  "status": "cut",
+  "secs": 0.5,
+  "at": "2026-12-01T23:32:16",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "adcbef30-0861-4e37-a945-8c90d428b7e0",
@@ -3792,7 +5110,13 @@
    3954
   ],
   "i": 252,
-  "crop": "adcbef30-0861-4e37-a945-8c90d428b7e0_lat21.2_right.png"
+  "crop": "adcbef30-0861-4e37-a945-8c90d428b7e0_lat21.2_right.png",
+  "status": "cut",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:17",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "a04bb796-19e4-4130-a47f-411400f5e085",
@@ -3807,7 +5131,13 @@
    6026
   ],
   "i": 253,
-  "crop": "a04bb796-19e4-4130-a47f-411400f5e085_lat12.0_right.png"
+  "crop": "a04bb796-19e4-4130-a47f-411400f5e085_lat12.0_right.png",
+  "status": "label",
+  "secs": 1.5,
+  "at": "2026-12-01T23:32:19",
+  "text": "12",
+  "label": 12.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e",
@@ -3822,7 +5152,12 @@
    5053
   ],
   "i": 254,
-  "crop": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e_lat13.6_right.png"
+  "crop": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e_lat13.6_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:32:21",
+  "text": "13 6",
+  "label": 13.6
  },
  {
   "sheet": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
@@ -3837,7 +5172,12 @@
    2405
   ],
   "i": 255,
-  "crop": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6_lat13.2_right.png"
+  "crop": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6_lat13.2_right.png",
+  "status": "label",
+  "secs": 1.8,
+  "at": "2026-12-01T23:32:22",
+  "text": "13 2",
+  "label": 13.2
  },
  {
   "sheet": "b0c0941c-cee2-4641-8717-b0c1014422d0",
@@ -3852,7 +5192,12 @@
    6432
   ],
   "i": 256,
-  "crop": "b0c0941c-cee2-4641-8717-b0c1014422d0_lon113.6_bottom.png"
+  "crop": "b0c0941c-cee2-4641-8717-b0c1014422d0_lon113.6_bottom.png",
+  "status": "none",
+  "secs": 1.6,
+  "at": "2026-12-01T23:32:24",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "636afdbe-2d0d-4295-8a9f-6ce9ef025034",
@@ -3867,7 +5212,12 @@
    2876
   ],
   "i": 257,
-  "crop": "636afdbe-2d0d-4295-8a9f-6ce9ef025034_lat12.8_left.png"
+  "crop": "636afdbe-2d0d-4295-8a9f-6ce9ef025034_lat12.8_left.png",
+  "status": "label",
+  "secs": 2.5,
+  "at": "2026-12-01T23:32:27",
+  "text": "12 8",
+  "label": 12.8
  },
  {
   "sheet": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93",
@@ -3882,7 +5232,12 @@
    6410
   ],
   "i": 258,
-  "crop": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93_lon114.8_bottom.png"
+  "crop": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:32:28",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "3258f393-e69d-4621-af29-1191ce88851c",
@@ -3897,7 +5252,12 @@
    6403
   ],
   "i": 259,
-  "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.0_bottom.png"
+  "crop": "3258f393-e69d-4621-af29-1191ce88851c_lon113.0_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:32:28",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "41b944b2-ab0a-4604-947b-061956f01ee2",
@@ -3912,7 +5272,12 @@
    4083
   ],
   "i": 260,
-  "crop": "41b944b2-ab0a-4604-947b-061956f01ee2_lat18.2_right.png"
+  "crop": "41b944b2-ab0a-4604-947b-061956f01ee2_lat18.2_right.png",
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T23:32:31",
+  "text": "18 2",
+  "label": 18.2
  },
  {
   "sheet": "a04a2c88-6847-4483-8694-752082101a2e",
@@ -3927,7 +5292,12 @@
    2601
   ],
   "i": 261,
-  "crop": "a04a2c88-6847-4483-8694-752082101a2e_lat13.8_left.png"
+  "crop": "a04a2c88-6847-4483-8694-752082101a2e_lat13.8_left.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:32:33",
+  "text": "13 8",
+  "label": 13.8
  },
  {
   "sheet": "20ca3c18-d5a2-4f81-a94a-740599acd864",
@@ -3942,7 +5312,13 @@
    5545
   ],
   "i": 262,
-  "crop": "20ca3c18-d5a2-4f81-a94a-740599acd864_lat23.6_right.png"
+  "crop": "20ca3c18-d5a2-4f81-a94a-740599acd864_lat23.6_right.png",
+  "status": "cut",
+  "secs": 2.7,
+  "at": "2026-12-01T23:32:36",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "efb843b4-2230-4f0f-924c-7be00abdb335",
@@ -3957,7 +5333,12 @@
    2974
   ],
   "i": 263,
-  "crop": "efb843b4-2230-4f0f-924c-7be00abdb335_lat18.8_left.png"
+  "crop": "efb843b4-2230-4f0f-924c-7be00abdb335_lat18.8_left.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:32:37",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "f364df16-c729-43cd-ad9c-85703085a684",
@@ -3972,7 +5353,12 @@
    6507
   ],
   "i": 264,
-  "crop": "f364df16-c729-43cd-ad9c-85703085a684_lon112.4_bottom.png"
+  "crop": "f364df16-c729-43cd-ad9c-85703085a684_lon112.4_bottom.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:32:37",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "d60287ef-6904-49ab-8ec6-e24a648d25cb",
@@ -3987,7 +5373,12 @@
    6631
   ],
   "i": 265,
-  "crop": "d60287ef-6904-49ab-8ec6-e24a648d25cb_lon114.2_bottom.png"
+  "crop": "d60287ef-6904-49ab-8ec6-e24a648d25cb_lon114.2_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:32:38",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a2104ba5-a3d6-491b-b877-a91b56902a84",
@@ -4002,7 +5393,12 @@
    1518
   ],
   "i": 266,
-  "crop": "a2104ba5-a3d6-491b-b877-a91b56902a84_lat14.4_right.png"
+  "crop": "a2104ba5-a3d6-491b-b877-a91b56902a84_lat14.4_right.png",
+  "status": "label",
+  "secs": 2.2,
+  "at": "2026-12-01T23:32:40",
+  "text": "14 4",
+  "label": 14.4
  },
  {
   "sheet": "427427a1-7b44-49c7-96fe-34048cbdd20f",
@@ -4017,7 +5413,12 @@
    6460
   ],
   "i": 267,
-  "crop": "427427a1-7b44-49c7-96fe-34048cbdd20f_lon116.0_bottom.png"
+  "crop": "427427a1-7b44-49c7-96fe-34048cbdd20f_lon116.0_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:41",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "3c89705e-e390-4e29-9716-38282a775633",
@@ -4032,7 +5433,12 @@
    4497
   ],
   "i": 268,
-  "crop": "3c89705e-e390-4e29-9716-38282a775633_lat24.2_right.png"
+  "crop": "3c89705e-e390-4e29-9716-38282a775633_lat24.2_right.png",
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T23:32:43",
+  "text": "24 2",
+  "label": 24.2
  },
  {
   "sheet": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
@@ -4047,7 +5453,12 @@
    5172
   ],
   "i": 269,
-  "crop": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389_lat14.6_right.png"
+  "crop": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389_lat14.6_right.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:32:44",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "9843602c-a0d1-41b9-9431-97a4579636a9",
@@ -4062,7 +5473,12 @@
    2723
   ],
   "i": 270,
-  "crop": "9843602c-a0d1-41b9-9431-97a4579636a9_lat14.8_right.png"
+  "crop": "9843602c-a0d1-41b9-9431-97a4579636a9_lat14.8_right.png",
+  "status": "label",
+  "secs": 2.3,
+  "at": "2026-12-01T23:32:46",
+  "text": "14 8",
+  "label": 14.8
  },
  {
   "sheet": "e2c531ea-7b66-49be-aac6-5de2b085baf6",
@@ -4077,7 +5493,12 @@
    3689
   ],
   "i": 271,
-  "crop": "e2c531ea-7b66-49be-aac6-5de2b085baf6_lat12.2_right.png"
+  "crop": "e2c531ea-7b66-49be-aac6-5de2b085baf6_lat12.2_right.png",
+  "status": "label",
+  "secs": 2.4,
+  "at": "2026-12-01T23:32:49",
+  "text": "12 2",
+  "label": 12.2
  },
  {
   "sheet": "1acdba18-814c-431e-be1d-2dd78b26529d",
@@ -4092,7 +5513,12 @@
    6488
   ],
   "i": 272,
-  "crop": "1acdba18-814c-431e-be1d-2dd78b26529d_lon117.8_bottom.png"
+  "crop": "1acdba18-814c-431e-be1d-2dd78b26529d_lon117.8_bottom.png",
+  "status": "none",
+  "secs": 1.0,
+  "at": "2026-12-01T23:32:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67",
@@ -4107,7 +5533,12 @@
    816
   ],
   "i": 273,
-  "crop": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67_lon114.4_top.png"
+  "crop": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67_lon114.4_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:32:50",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "8d96b643-9a73-421c-ae92-67601fd3c4d6",
@@ -4122,7 +5553,12 @@
    4426
   ],
   "i": 274,
-  "crop": "8d96b643-9a73-421c-ae92-67601fd3c4d6_lat20.2_left.png"
+  "crop": "8d96b643-9a73-421c-ae92-67601fd3c4d6_lat20.2_left.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:32:52",
+  "text": "20 2",
+  "label": 20.2
  },
  {
   "sheet": "34ef3598-8406-4f43-b5cf-42373df0610f",
@@ -4137,7 +5573,12 @@
    6437
   ],
   "i": 275,
-  "crop": "34ef3598-8406-4f43-b5cf-42373df0610f_lon113.6_bottom.png"
+  "crop": "34ef3598-8406-4f43-b5cf-42373df0610f_lon113.6_bottom.png",
+  "status": "none",
+  "secs": 0.9,
+  "at": "2026-12-01T23:32:53",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5",
@@ -4152,7 +5593,12 @@
    5504
   ],
   "i": 276,
-  "crop": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5_lat22.6_left.png"
+  "crop": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5_lat22.6_left.png",
+  "status": "label",
+  "secs": 3.5,
+  "at": "2026-12-01T23:32:56",
+  "text": "22 6",
+  "label": 22.6
  },
  {
   "sheet": "58bb9367-2c02-42d5-96ca-498337bb7b5b",
@@ -4167,7 +5613,12 @@
    753
   ],
   "i": 277,
-  "crop": "58bb9367-2c02-42d5-96ca-498337bb7b5b_lon116.8_top.png"
+  "crop": "58bb9367-2c02-42d5-96ca-498337bb7b5b_lon116.8_top.png",
+  "status": "none",
+  "secs": 1.1,
+  "at": "2026-12-01T23:32:58",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "0cd26d16-2a68-4706-bc25-cd37cff90409",
@@ -4182,7 +5633,13 @@
    747
   ],
   "i": 278,
-  "crop": "0cd26d16-2a68-4706-bc25-cd37cff90409_lat21.0_right.png"
+  "crop": "0cd26d16-2a68-4706-bc25-cd37cff90409_lat21.0_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:33:00",
+  "text": "21",
+  "label": 21.0,
+  "note": "whole grade only, no minutes printed"
  },
  {
   "sheet": "28e5d86f-6a84-426b-a944-0f4c27c778eb",
@@ -4197,7 +5654,12 @@
    755
   ],
   "i": 279,
-  "crop": "28e5d86f-6a84-426b-a944-0f4c27c778eb_lon115.6_top.png"
+  "crop": "28e5d86f-6a84-426b-a944-0f4c27c778eb_lon115.6_top.png",
+  "status": "none",
+  "secs": 1.5,
+  "at": "2026-12-01T23:33:01",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "062006ba-0ae0-49be-9491-41eb8004baa8",
@@ -4212,7 +5674,12 @@
    3917
   ],
   "i": 280,
-  "crop": "062006ba-0ae0-49be-9491-41eb8004baa8_lat14.2_left.png"
+  "crop": "062006ba-0ae0-49be-9491-41eb8004baa8_lat14.2_left.png",
+  "status": "label",
+  "secs": 1.5,
+  "at": "2026-12-01T23:33:03",
+  "text": "14 2",
+  "label": 14.2
  },
  {
   "sheet": "3f82b037-dfbf-41d4-bb81-2b87874238bc",
@@ -4227,7 +5694,12 @@
    803
   ],
   "i": 281,
-  "crop": "3f82b037-dfbf-41d4-bb81-2b87874238bc_lon112.8_top.png"
+  "crop": "3f82b037-dfbf-41d4-bb81-2b87874238bc_lon112.8_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:33:03",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
@@ -4242,7 +5714,13 @@
    3368
   ],
   "i": 282,
-  "crop": "97641c41-d1d4-406e-8882-2e5a5c4c1cda_lat25.8_left.png"
+  "crop": "97641c41-d1d4-406e-8882-2e5a5c4c1cda_lat25.8_left.png",
+  "status": "cut",
+  "secs": 1.2,
+  "at": "2026-12-01T23:33:05",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
@@ -4257,7 +5735,12 @@
    1854
   ],
   "i": 283,
-  "crop": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d_lat18.4_right.png"
+  "crop": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d_lat18.4_right.png",
+  "status": "label",
+  "secs": 2.9,
+  "at": "2026-12-01T23:33:07",
+  "text": "18 4",
+  "label": 18.4
  },
  {
   "sheet": "365cd561-0a3f-47a3-ae11-58f311ccbdb2",
@@ -4272,7 +5755,12 @@
    868
   ],
   "i": 284,
-  "crop": "365cd561-0a3f-47a3-ae11-58f311ccbdb2_lon119.2_top.png"
+  "crop": "365cd561-0a3f-47a3-ae11-58f311ccbdb2_lon119.2_top.png",
+  "status": "none",
+  "secs": 1.2,
+  "at": "2026-12-01T23:33:09",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "4113b924-8e24-4614-bfe2-3df752cf61ae",
@@ -4287,7 +5775,13 @@
    3213
   ],
   "i": 285,
-  "crop": "4113b924-8e24-4614-bfe2-3df752cf61ae_lat23.8_right.png"
+  "crop": "4113b924-8e24-4614-bfe2-3df752cf61ae_lat23.8_right.png",
+  "status": "cut",
+  "secs": 1.0,
+  "at": "2026-12-01T23:33:10",
+  "label": null,
+  "text": null,
+  "note": "label cut by the crop edge"
  },
  {
   "sheet": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a",
@@ -4302,7 +5796,12 @@
    4423
   ],
   "i": 286,
-  "crop": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a_lat22.2_left.png"
+  "crop": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a_lat22.2_left.png",
+  "status": "label",
+  "secs": 1.4,
+  "at": "2026-12-01T23:33:11",
+  "text": "22 2",
+  "label": 22.2
  },
  {
   "sheet": "03cb6e47-b2a3-4716-a972-907bc9980f11",
@@ -4317,7 +5816,12 @@
    777
   ],
   "i": 287,
-  "crop": "03cb6e47-b2a3-4716-a972-907bc9980f11_lon114.8_top.png"
+  "crop": "03cb6e47-b2a3-4716-a972-907bc9980f11_lon114.8_top.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:33:12",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d",
@@ -4332,7 +5836,12 @@
    4247
   ],
   "i": 288,
-  "crop": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d_lat19.2_left.png"
+  "crop": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d_lat19.2_left.png",
+  "status": "label",
+  "secs": 3.0,
+  "at": "2026-12-01T23:33:15",
+  "text": "19 2",
+  "label": 19.2
  },
  {
   "sheet": "987e53c0-e9c0-421f-9794-98a6ab3fb4db",
@@ -4347,7 +5856,12 @@
    1392
   ],
   "i": 289,
-  "crop": "987e53c0-e9c0-421f-9794-98a6ab3fb4db_lat11.4_left.png"
+  "crop": "987e53c0-e9c0-421f-9794-98a6ab3fb4db_lat11.4_left.png",
+  "status": "label",
+  "secs": 1.6,
+  "at": "2026-12-01T23:33:16",
+  "text": "11 4",
+  "label": 11.4
  },
  {
   "sheet": "f834ac44-b644-48e6-90fe-d20032e45e60",
@@ -4362,7 +5876,12 @@
    6557
   ],
   "i": 290,
-  "crop": "f834ac44-b644-48e6-90fe-d20032e45e60_lat15.0_right.png"
+  "crop": "f834ac44-b644-48e6-90fe-d20032e45e60_lat15.0_right.png",
+  "status": "none",
+  "secs": 0.8,
+  "at": "2026-12-01T23:33:17",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81",
@@ -4377,7 +5896,12 @@
    6490
   ],
   "i": 291,
-  "crop": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81_lon114.8_bottom.png"
+  "crop": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81_lon114.8_bottom.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:33:18",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
@@ -4392,7 +5916,12 @@
    6590
   ],
   "i": 292,
-  "crop": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e_lon117.2_bottom.png"
+  "crop": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e_lon117.2_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:33:19",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "cbe53ed1-58c4-4123-9670-8a11dde97fc6",
@@ -4407,7 +5936,12 @@
    6378
   ],
   "i": 293,
-  "crop": "cbe53ed1-58c4-4123-9670-8a11dde97fc6_lon114.0_bottom.png"
+  "crop": "cbe53ed1-58c4-4123-9670-8a11dde97fc6_lon114.0_bottom.png",
+  "status": "none",
+  "secs": 0.7,
+  "at": "2026-12-01T23:33:19",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "a94ca672-522c-41db-af6b-079062652a28",
@@ -4422,7 +5956,12 @@
    6427
   ],
   "i": 294,
-  "crop": "a94ca672-522c-41db-af6b-079062652a28_lon115.6_bottom.png"
+  "crop": "a94ca672-522c-41db-af6b-079062652a28_lon115.6_bottom.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:33:20",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "5a9491f7-0a8e-46d1-bde5-69ce046335bc",
@@ -4437,7 +5976,12 @@
    838
   ],
   "i": 295,
-  "crop": "5a9491f7-0a8e-46d1-bde5-69ce046335bc_lon115.2_top.png"
+  "crop": "5a9491f7-0a8e-46d1-bde5-69ce046335bc_lon115.2_top.png",
+  "status": "none",
+  "secs": 0.6,
+  "at": "2026-12-01T23:33:20",
+  "label": null,
+  "text": null
  },
  {
   "sheet": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb",
@@ -4452,7 +5996,12 @@
    3048
   ],
   "i": 296,
-  "crop": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb_lat20.8_right.png"
+  "crop": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb_lat20.8_right.png",
+  "status": "label",
+  "secs": 2.1,
+  "at": "2026-12-01T23:33:23",
+  "text": "20 8",
+  "label": 20.8
  },
  {
   "sheet": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
@@ -4467,7 +6016,12 @@
    6611
   ],
   "i": 297,
-  "crop": "53076632-dd16-4a70-ae0f-2a3878c93d6c_lon115.4_bottom.png"
+  "crop": "53076632-dd16-4a70-ae0f-2a3878c93d6c_lon115.4_bottom.png",
+  "status": "label",
+  "secs": 1.9,
+  "at": "2026-12-01T23:33:24",
+  "text": "115 4",
+  "label": 115.4
  },
  {
   "sheet": "b16b2c17-4d4d-458f-995c-ecd09d8589ba",
@@ -4482,7 +6036,12 @@
    3063
   ],
   "i": 298,
-  "crop": "b16b2c17-4d4d-458f-995c-ecd09d8589ba_lat20.8_right.png"
+  "crop": "b16b2c17-4d4d-458f-995c-ecd09d8589ba_lat20.8_right.png",
+  "status": "label",
+  "secs": 3.6,
+  "at": "2026-12-01T23:33:28",
+  "text": "20 8",
+  "label": 20.8
  },
  {
   "sheet": "7e18a262-cd46-4be7-841e-2667c097970a",
@@ -4497,6 +6056,11 @@
    886
   ],
   "i": 299,
-  "crop": "7e18a262-cd46-4be7-841e-2667c097970a_lon116.6_top.png"
+  "crop": "7e18a262-cd46-4be7-841e-2667c097970a_lon116.6_top.png",
+  "status": "none",
+  "secs": 1.4,
+  "at": "2026-12-01T23:33:29",
+  "label": null,
+  "text": null
  }
 ]
