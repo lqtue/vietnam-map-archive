@@ -287,10 +287,10 @@
           where it sits on the ground.
         </li>
         <li>
-          <strong>The machine proposes three places today.</strong> Marker 1 is Thảo Cầm Viên Sài Gòn, the
-          Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2 is a
-          butterfly garden 147 m away, and marker 3 a heritage tree 54 m away. Each comes with its
-          distance and its source.
+          <strong>The machine proposes three places today.</strong> Marker 1 is Thảo Cầm Viên Sài Gòn,
+          the Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2 is a butterfly
+          garden 147 m away, and marker 3 a heritage tree 54 m away. Each comes with its distance and
+          its source.
         </li>
         <li>
           <strong>A person chooses.</strong> A candidate, or search for another place, and then how the
@@ -355,7 +355,8 @@
           <a href="/catalog/series/series-l7014-vietnam-1-50-000">which sheets are missing</a>.
         </li>
         <li>
-          <a href="/scan?mode=shapes">Trace a building</a>, the same skill as tracing on OpenStreetMap.
+          <a href="/scan?mode=shapes">Trace a building</a>, the same skill as tracing on
+          OpenStreetMap.
         </li>
         <li><a href="/scan?mode=text">Check what the OCR read</a>, one label at a time.</li>
         <li>
