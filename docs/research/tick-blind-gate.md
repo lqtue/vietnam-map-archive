@@ -215,7 +215,7 @@ these crops, so it is scored on them once, under the same scorer and definitions
 
 **Errors on the fixed labels:**
 
-- **9 whole grades.** Stacked labels were read as the whole grade alone, such as `18g` for
+- **11 whole grades.** Stacked labels were read as the whole grade alone, such as `18g` for
   `18G` over `60'` (#2, #40, #86, #102, #103, #129, #132, #167, #268, #295), plus the cut
   `117G,` (#60). This is the same failure as v2.
 - **3 copies of the prompt's own example.** On no-label crops #142, #159 and #163, Gemini

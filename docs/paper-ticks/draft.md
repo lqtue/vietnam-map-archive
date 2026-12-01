@@ -1,0 +1,305 @@
+# Count the wrong accepts: a blind test of printed-graticule readers for map-series georeferencing
+
+*Draft 0, 2026-12-01. Not for posting. Items marked **[PENDING]** wait on gate 2 or a run in
+progress; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
+`claim-ledger.md`.*
+
+Lê Quang Tuệ (Vietnam Map Archive)
+
+## Abstract
+
+A historical map sheet can be placed on the earth by reading the coordinates printed along its
+frame. A machine reader that gets a label wrong but accepts it moves the whole sheet, and nothing
+downstream notices. We argue that such readers should be judged first by how often they accept a
+wrong value, and only then by how much they read.
+
+We test this on the *Indochine 1:100,000* series (Service Géographique de l'Indochine, 1947–1959).
+The rule was written down before the test. Then 300 tick crops were drawn from 179 sheets that no
+reader had seen, and labelled blind by a person in 22 minutes. Each reader was scored once.
+
+| Reader | Labels read correctly | Wrong values accepted |
+|---|---|---|
+| Small CRNN we trained (0.44 M parameters, 33 minutes on a CPU) | 89% | 3 of 300 |
+| Tesseract with a pattern check | 72% | 22 |
+| Gemini 3.1 Flash-Lite, zero shot | 92% | 16 |
+
+No reader met the bound of a 2% upper limit on wrong accepts. Every real error of our model, and
+most of Gemini's, came from one cause: a label stacked on two lines, read as a bare whole grade.
+A fix chosen on validation sheets alone is under a second blind test **[PENDING]**. The labels,
+crops, model weights and scripts are released.
+
+## 1 Introduction
+
+Map series were printed so that a reader could place them. A topographic sheet carries its
+graticule as ticks along the frame, each with its value printed beside it. Archives that
+georeference whole series usually ignore these labels. They look up each sheet's corners in an
+index and detect the frame by line finding (Gede & Varga 2021; Uhl & Duan 2021, §20.3.1). That
+works when the index is right. When it is wrong, the sheet is placed wrongly, and every check
+that uses the same index agrees with the error. Our companion paper calls this "blind by
+construction" (Lê 2026, §6).
+
+The printed labels are an independent witness, because they came from the plate, not from the
+catalogue. Reading them by machine brings a new risk. A reader that reads `21G` where the plate
+says `21G` over `20'` does not fail loudly. It returns a valid value, one or two ticks away, and the
+sheet moves by 10–20 km (a tenth of a grade is about 10 km). We call this a *wrong accept*.
+
+Published work reports how much a reader reads:
+
+- 95.6% of coordinate symbols on the Siegfried map (Heitzler et al. 2018);
+- 75.9% of sheet IDs (Gede & Varga 2021).
+
+Neither reports how often a confident read is wrong. We could not find a paper that does.
+
+This paper makes three contributions:
+
+1. **A test design** for map-text readers that measures wrong accepts: a rule written first, a
+   blind draw from unseen sheets, a blind labelling page, and one scoring (§5).
+2. **A measured result** for three kinds of reader on one series: classical OCR, a small trained
+   model, and a commercial vision model (§6).
+3. **A released dataset**: 540 hand-labelled crops and 2,226 machine-labelled training crops,
+   with every reader's raw output (§10).
+
+## 2 Related work
+
+**Series georeferencing.** Gede & Varga (2021) detect sheet corners with OpenCV and read sheet
+IDs with default Tesseract, checked by a regular expression. They read 75.9% of IDs and misread
+1.4% beyond automatic repair. Milleville et al. (2022) read edge coordinates only to crop the map
+face. They place sheets from geocoded place names and report no accuracy for the edge read.
+
+**Printed coordinates.** Heitzler et al. (2018) are the closest precedent. A per-symbol CNN
+trained on 9,562 hand-labelled symbols read 460 of 481 coordinate symbols correctly on 20 random
+Siegfried sheets. Only 2 of 20 sheets needed no manual fix. Doubtful reads go to a person, and
+there is no automatic accept threshold.
+
+**Scoring a known answer.** When the expected text is known, a CTC model can score it directly
+instead of decoding freely (Graves et al. 2006 **[CHECK]**). The same holds when the text must
+match a pattern (Strauß et al. 2016 **[CHECK]**). This turns reading into a check, which is what
+placement needs.
+
+**Synthetic training lines.** Training text recognisers on synthetic lines is standard (Jaderberg
+et al. 2014 **[CHECK]**). Building them from real glyphs cut from the target documents is a
+variant we use (§4).
+
+**Abstaining.** Selective classification trades coverage against the error among accepted cases
+(Geifman & El-Yaniv 2017 **[CHECK]**). Our gate is a selective test with a fixed error bound.
+
+## 3 Material
+
+- **The series.** The *Indochine 1:100,000, 2nd edition* was printed by the Service Géographique
+  de l'Indochine between 1947 and 1959. VMA holds scans of 360 of its sheets. Coordinates are in
+  centesimal grades: 400 grades make a circle, and longitudes are counted east of Paris.
+- **How the labels look.** Each sheet prints a label at every tenth of a grade along its frame,
+  in the form `113G,90'`: whole grade, a raised G, a comma, two minute digits and a mark. Labels
+  near a corner are often stacked, with `21G` above `20'`. Some ticks carry a whole-grade label
+  only. Kilometre grid numbers (`1510`, `1450 K`) are printed in the same margin and look alike.
+  Figure 1 shows each kind.
+- **The crops.** For every tick, the placement pipeline knows which value it expects from the
+  sheet's catalogue extent. It cuts a crop (800 × 400 px for longitude, 620 × 500 px for
+  latitude) centred on where that tick should be. The 360 sheets gave 5,795 crops on 348 sheets.
+- **The task.** Given a crop and the expected value, accept or abstain. Locating the tick is out
+  of scope.
+
+## 4 Readers
+
+**Tesseract.** Stock Tesseract on the label region, parsed by a pattern that knows the axis.
+Latitude labels have two whole digits and longitude labels three.
+
+**v2, our model.**
+
+- **Network.** A CRNN with four convolutional blocks, a bidirectional GRU and a CTC output over
+  `0–9` and `g`. It has 0.44 M parameters and reads a 32 × 192 line.
+- **Input.** A locator finds the glyph chain of the label. Chains are ranked by position, glyph
+  height and the raised G. A stacked label's second line is joined to the first, so every label
+  becomes one line, such as `21g20`.
+- **Training data.** It never trains on the 179 test sheets. Training uses:
+  - 1,306 real crops from 144 training sheets, kept only where Tesseract read the expected value;
+  - 1,306 new synthetic lines each epoch, built from glyphs cut out of those crops (a bank of 382
+    zeros down to 54 fours, 338 G's), with 30% plain 2–4 digit numbers so the model learns that
+    grid numbers are not labels.
+- **Training run.** Seeded, 80 epochs, 33 minutes on a CPU. The checkpoint was chosen on
+  label-only exact match on 177 validation crops from 19 other sheets: 97.7% at epoch 34.
+- **Scoring.** The model scores every legal label on the axis with the CTC forward pass. For
+  each candidate chain:
+  - the **margin** is log p(expected value) minus the best log p of any other legal value;
+  - the **guard** is log p(expected value) minus log p(the model's own free reading).
+
+  It accepts when both pass their thresholds τ and g. The guard stops it from accepting a
+  value when the crop plainly says something else.
+- **Thresholds.** τ = 2 and g = −0.2 were chosen on the 19 validation sheets: the most coverage
+  with an observed wrong-accept rate of at most 1%. That covered 76.5%, with 6 wrong accepts in
+  686 units (353 crops plus 333 copies with the label erased).
+
+**v2.1** extends each chain to the outer glyphs and adds a round of training on v2's own
+confident reads (743 crops).
+
+**v2w** is v2 with the bare whole-grade form removed: an expected value counts only in its full
+form (`21g00`), and a bare `21g` reading counts against it. Its thresholds came from the same
+validation sheets under a stricter rule, a 95% upper bound of 1%. That gives τ = 1.5 and g = −2,
+covering 75.4% with 2 wrong accepts in 686.
+
+**Gemini, zero shot.** The audit's production prompt, sent unchanged with the crop alone. We
+tested `gemini-3.1-flash-lite` with no thinking (0 thinking tokens) and `gemini-3.5-flash-lite`
+**[PENDING]**. A reply is accepted when it parses to the expected value. 300 calls cost US$0.09.
+
+## 5 The gate
+
+The test was built so that its result could not be tuned:
+
+1. **Rule first.** The pass rule, the readers and their frozen weights (by SHA-256), the scorer
+   and the exact commands were committed before any crop was drawn.
+2. **Blind draw.** 300 crops came from the 2,649 unlabelled crops on 179 sheets that no reader
+   was trained or tuned on. One crop came from each sheet, then a second from 121 of them. The
+   draw was seeded, and no reader output was used.
+3. **Blind labels.** One person labelled every crop on a local page. The page showed the crop
+   and its axis, but never the expected value, the sheet or any reader's output. Median time was
+   3.0 seconds a crop, 22 minutes for 300. The labels were committed before any reader ran.
+4. **One scoring.**
+
+A **false-accept crop** is any one of:
+
+- a labelled crop where the reader accepts a value 0.1 or 0.2 grade from the printed one;
+- a labelled crop where it accepts any other value on the axis;
+- a labelled crop where the printed label differs from the expected tick and the reader accepts
+  the expected tick;
+- a crop with no label where the reader accepts anything.
+
+**The rule.** A reader passes when the one-sided 95% Clopper–Pearson upper bound on false-accept
+crops is at most 2.0%, and it reads at least 85% of labelled crops correctly. With 300 crops, the
+first condition allows at most one wrong accept.
+
+## 6 Results
+
+Gate 1, 300 crops: 264 labelled, 36 with no label.
+
+| Reader | Correct of 264 | False accepts of 300 | 95% upper | Passes |
+|---|---|---|---|---|
+| v2 | 233 (88.3%) | 5 | 3.5% | no |
+| v2.1 | 234 (88.6%) | 6 | 3.9% | no |
+| Tesseract | 187 (70.8%) | 24 | 11.1% | no |
+| v2 with Tesseract as a veto | 177 (67.0%) | 3 | 2.6% | no |
+
+**Label check.** After scoring, we viewed every crop whose typed label differed from the
+expected tick (4), and every no-label crop (36). Two were typing slips (`118g80` for `111g80`,
+`122g30` for `112g30`). All readers had read those crops right, so they were wrongly counted as
+false accepts. Two no-label crops show a grade label cut by the crop edge. With the slips fixed:
+
+| Reader | Correct of 264 | False accepts of 300 | 95% upper |
+|---|---|---|---|
+| v2 | 235 (89.0%) | 3 | 2.6% |
+| v2.1 | 236 (89.4%) | 4 | 3.0% |
+| Tesseract | 189 (71.6%) | 22 | 10.3% |
+| Gemini 3.1 Flash-Lite (scored after the gate) | 244 (92.4%) | 16 | 8.0% |
+| Gemini 3.5 Flash-Lite (scored after the gate) | **[PENDING]** | | |
+
+If the two cut labels are also left out, v2 has 2 false accepts of 298 (upper bound 2.1%). **The
+verdict holds under every version of the labels.**
+
+**One cause.**
+
+- **v2.** All three real false accepts read a label as a bare whole grade: a cut `117G,`, and
+  two stacked labels (`21G` over `20'`, `25G` over `20'`).
+- **Gemini.** 11 of its 16 are the same failure. Three more are copies of the example in its own
+  prompt (`112g00`) on crops with no label at all. The other two are an invented `118g50` and a
+  misread `17g690`.
+- **Tesseract.** Its errors are mostly other values; it misreads digits.
+
+**Paired.** v2 and v2.1 both read 227 crops right; v2 alone read 6 more and v2.1 alone read 7
+more. v2.1's one extra false accept is a minute-digit error.
+
+**Gate 2 [PENDING].** v2w removes the whole-grade form. On the gate-1 crops, which are now spent
+and so prove nothing, it reads 235 and accepts 0 wrong values. Gate 2 repeats the test on 300 new
+crops under the same rule.
+
+## 7 How we got here
+
+The test design came from earlier mistakes, so we report them.
+
+- **The first trained model was scored on a set it had shaped.** Our first 207 hand-labelled
+  crops were scored by several runs in turn, and their errors guided changes. On that set:
+  - Tesseract read 162, with 12 false accepts;
+  - model 1 read 170, with 2 false accepts and 1 accept on a crop with no label;
+  - v2 read 188, with 0.
+
+  None of these is a clean claim, and that is why gate 1 exists.
+- **The first model learned from bad negatives.** To teach abstaining, we erased the label and
+  trained the model to output nothing. The eraser often missed. Model 1 still read the target on
+  137 of 2,898 erased training crops; in a seeded 20 of those, 16 still showed the label. So the
+  model was told to see nothing where a label was.
+- **The first locator's top chain was often not the label.** By model 1's reads this held on 197
+  of 2,898 training crops (16 of a seeded 20 confirmed by eye), so the target text was attached to
+  map texture.
+- **The first checkpoint was chosen on a mixed metric**, half of it empty targets. On labels
+  alone, the chosen model scored 62%, and a retrained model only 45%.
+- **The person who labels can be wrong.** In gate 1, two typing slips moved v2 from a bound of
+  2.6% to 3.5%. Gate 2 checks labels against the expected tick before any reader runs.
+
+## 8 Discussion
+
+**Wrong accepts decide.** Gemini reads the most labels and Tesseract the fewest, yet both are
+confidently wrong several times more often than v2. A reader ranked by reading rate alone would
+put Gemini first. For placing sheets, Gemini is the wrong choice unless it is gated.
+
+**A veto is costly.** Requiring a second reader to agree cut v2's false accepts from 3 to 1, but
+it lost a quarter of the correct reads. Removing the one failing form cost about 1 point of
+coverage on validation (76.5% to 75.4%).
+
+**Small and local is enough.** v2 trains in half an hour on a laptop CPU. It needs no
+hand-labelled training data: only crops Tesseract can verify, plus synthetic lines from the same
+sheets. It reads less than Gemini but is wrong far less often. We did not test which part of the
+design gives that, whether the scoring of a known value or the training.
+
+**Prompts leak.** Three of Gemini's wrong accepts are the example value from its own prompt. Any
+prompt that shows a sample value can give that value back on an empty crop.
+
+## 9 Limits
+
+- **One series.** The labels are clean, regular print. Hand-lettered or damaged labels would be
+  harder.
+- **Same sheets.** The blind crops are new ticks, but on the same 179 test sheets in both gates.
+- **One labeller.** The labels were checked only where a slip could show (§6). The 240 earlier
+  labels have no recorded labeller.
+- **Crops centred on expected ticks.** Errors in finding the tick are not measured here.
+- **Gemini was added after the gate.** It was never tuned on these crops, but its rows were not
+  pre-registered.
+
+## 10 Data and code
+
+- Scripts are in `scripts/indochine100k/` of the VMA repository.
+- The gates, with their commands and weight hashes, are `docs/research/tick-blind-gate.md` and
+  `tick-blind-gate-2.md`.
+- The dataset holds:
+  - the 300 blind labels, as typed and as checked;
+  - 240 development labels;
+  - 2,226 machine-labelled training crops;
+  - every reader's raw output;
+  - SHA-256 sums.
+
+  Its datasheet is `docs/research/tick-label-dataset.md`. Zenodo DOI **[PENDING: rights check
+  on the scans]**.
+
+## Use of AI
+
+The code, analysis and first drafts were written with Claude (Anthropic) under the author's
+direction. All labels in the blind sets were made by the author. Gemini (Google) was a reader
+under test.
+
+## References
+
+- Gede, M., Varga, L. (2021). Automatic georeferencing of topographic map sheets using OpenCV and
+  Tesseract. *Proc. ICA* 4:38. https://doi.org/10.5194/ica-proc-4-38-2021
+- Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.
+  https://arxiv.org/abs/1705.08500 **[CHECK]**
+- Graves, A., Fernández, S., Gomez, F., Schmidhuber, J. (2006). Connectionist temporal
+  classification. ICML. **[CHECK]**
+- Heitzler, M., Gkonos, C., Tsorlini, A., Hurni, L. (2018). A modular process to improve the
+  georeferencing of the Siegfried map. *e-Perimetron* 13(2): 85–100.
+- Jaderberg, M., Simonyan, K., Vedaldi, A., Zisserman, A. (2014). Synthetic data and artificial
+  neural networks for natural scene text recognition. **[CHECK]**
+- Lê, Q. T. (2026). Blind by construction: verifying a georeferenced map series when the check
+  shares the error. Preprint. **[CHECK: section number]**
+- Milleville, K., Verstockt, S., Van de Weghe, N. (2022). Automatic georeferencing of topographic
+  raster maps. *IJGI* 11:387. https://doi.org/10.3390/ijgi11070387
+- Strauß, T., Leifert, G., Grüning, T., Labahn, R. (2016). Regular expressions for decoding of
+  neural network outputs. *Neural Networks*. https://arxiv.org/abs/1509.04438 **[CHECK]**
+- Uhl, J. H., Duan, W. (2021). Automating information extraction from large historical
+  topographic map archives. In *Using Historical Maps in Scientific Studies*, ch. 20, §20.3.1.

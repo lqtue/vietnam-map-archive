@@ -3,7 +3,8 @@
 work/ocr/.venv/bin/python gemini_read_blind.py <label json name> <tick-harvest-all dir> <reads out.json> [limit]
   (from the main checkout; needs GEMINI_API_KEY in work/ocr/.env)
 
-Model gemini-3.1-flash-lite: the cheapest open to this key on 2026-12-01 at $0.25 per 1M input, $1.50 output
+GEMINI_MODEL=gemini-3.5-flash-lite or gemini-3.8-flash picks another model (thinking level "low", the lowest
+3.8 Flash accepts). Default gemini-3.1-flash-lite: the cheapest open to this key on 2026-12-01 at $0.25 per 1M input, $1.50 output
 (2.5-flash-lite, $0.10/$0.40, answers 404 "no longer available to new users").
 The prompt is the one the 100k audit used in production (indochine100k_georef.read_tick), unchanged, so this
 measures the reader the pipeline had. Only the crop image is sent: no label, target, sheet or reader output.
@@ -18,8 +19,11 @@ from pathlib import Path
 
 from PIL import Image
 
-MODEL = "gemini-3.1-flash-lite"
-PRICE_IN, PRICE_OUT = 0.25, 1.50  # USD per 1M tokens (output includes thinking)
+import os
+PRICES = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.8-flash": (0.75, 3.75)}
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")  # USD per 1M tokens below; output includes thinking
+PRICE_IN, PRICE_OUT = PRICES[MODEL]
+THINK = MODEL == "gemini-3.1-flash-lite"  # 3.1 Flash-Lite does not think by default; the others are asked for "low"
 ROOT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
 SYSTEM = "Read only the printed grade coordinate beside the graticule tick in this crop."
 USER = ("Read the {axis} grade value printed next to the short black tick. "
@@ -51,12 +55,12 @@ def main():
     crops, out = Path(sys.argv[2]) / "crops", Path(sys.argv[3])
     limit = int(sys.argv[4]) if len(sys.argv) > 4 else len(lab)
     reads = json.loads(out.read_text()) if out.exists() else {}
-    log = out.parent / "gemini-calls.jsonl"
+    log = out.parent / ("gemini-calls.jsonl" if MODEL == "gemini-3.1-flash-lite" else f"calls-{MODEL}.jsonl")
     for o in lab[:limit]:
         if o["crop"] in reads:
             continue
         reply = G.extract_labels(Image.open(crops / o["crop"]).convert("RGB"), system_prompt=SYSTEM,
-                                 user_prompt=USER.format(axis=o["axis"]), schema=SCHEMA, model=MODEL,
+                                 user_prompt=USER.format(axis=o["axis"]), schema=SCHEMA, model=MODEL, thinking=THINK,
                                  log_path=log, cache_dir=out.parent / "gemini_cache")
         reads[o["crop"]] = {**parse(reply.get("value")), "raw": reply.get("value")}
         out.write_text(json.dumps(reads))
@@ -64,7 +68,8 @@ def main():
     ti = sum(c["input_tokens"] or 0 for c in calls)
     to = sum((c["total_tokens"] or 0) - (c["input_tokens"] or 0) for c in calls)
     print(f"{len(reads)} crops read; {len(calls)} paid calls, {ti} input + {to} output tokens, "
-          f"about ${ti * PRICE_IN / 1e6 + to * PRICE_OUT / 1e6:.4f}")
+          f"about ${ti * PRICE_IN / 1e6 + to * PRICE_OUT / 1e6:.4f}; thinking tokens "
+          f"{sum(c.get('thoughts_tokens') or 0 for c in calls)}")
 
 
 if __name__ == "__main__":
