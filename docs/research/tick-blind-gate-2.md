@@ -1,0 +1,92 @@
+# Tick reader: blind gate 2 (written before any label or read)
+
+Written 2026-12-01 and committed before the first label was collected and before any reader read
+these crops. Nothing below changes after that commit.
+
+**Question.** Does v2w, which is v2 without the whole-grade form, pass the same rule that v2
+failed in gate 1 (`tick-blind-gate.md`)?
+
+**Why.** Gate 1 failed on false accepts. v2 had 5 of 300 as typed, and 3 after two typing slips
+were fixed. All three real errors accepted a bare whole grade (`21g`) where the label carries
+minutes on a second line or the minutes are cut off. v2w counts an expected value only in its
+full form (`21g00`). A bare whole-grade reading stays among the rivals, so it now counts against
+the value instead of for it.
+
+## How v2w was made (validation sheets only)
+
+- Same weights as v2 (`tick-nn3`), same chains, same scoring (`READER=nnlex2`). New: `NN_NOWHOLE=1`
+  (`tick_score_v2.pairs(whole=False)`).
+- Thresholds were picked by `calibrate_nn_v2.py` on the 353 validation crops (19 sheets) and 333
+  label-erased units. The setting was `NOWHOLE=1 MAX_UPPER=0.01`: among grid points whose 95%
+  upper bound is at most 1%, the most coverage wins. This is stricter than v2's rule (observed
+  rate at most 1%), because the test allows about 1 false accept in 300.
+  - Picked: tau 1.5, g -2.
+  - Validation coverage 75.4%, with 2 false accepts in 686 units (upper bound 0.91%).
+  - For comparison, v2 on the same validation crops: 76.5% coverage, 6 false accepts (1.72%).
+- Run once on the spent sets, as an indicative check and not tuned on:
+  - Gate-1 crops with fixed labels: 235 of 264 correct, 0 false accepts of 300.
+  - Old 207 crops: 176 of 207 correct, 0 of 229.
+
+## Crops
+
+- `scripts/indochine100k/blind_sample.py <tick-harvest-all> 2`, seed 20261206, writes
+  `work/indochine-100k/tick-labels-blind300-2.json`.
+- 300 crops: one from each of the 179 test sheets, then a second from 121 sheets. The axes are
+  166 latitude and 134 longitude.
+- The pool is 2,349 crops: the 2,649 of gate 1 minus its 300. No crop appears in any earlier
+  label file.
+- No reader output is used in the draw.
+- **Known limit:** the crops lie on the same 179 sheets as both spent sets.
+
+## Labels
+
+- Tuệ labels every crop on `label_page.py <tick-harvest-all> 8794 2`. It is the same blind page:
+  no target, sheet or reader output is shown.
+- The rules are given in full from the start:
+  - The label beside the tick nearest the centre.
+  - If the only grade label belongs to a nearby tick, that label.
+  - `15g` for a whole-grade label with no minutes.
+  - `n` if there is no grade label (kilometre numbers and place names count as none).
+  - `c` if the label is cut by the crop edge.
+  - `u` if you can't read it.
+- **Label check before any read.** After all 300 are answered and committed, and before any
+  reader runs, Claude views every crop whose typed label differs from the expected tick, and every
+  no-label crop.
+  - Clear typing slips are fixed, and a no-label crop that shows a grade label cut by the edge is
+    marked cut.
+  - Each change is recorded beside the crop in `tick-labels-blind300-2-checked.json`, which is
+    committed before any read.
+  - **The checked file is the primary result.** The typed file is scored too and reported.
+  - This check uses no reader output, so it cannot favour a reader.
+
+## Readers, frozen
+
+| Reader | Scorer setting | Weights and thresholds |
+|---|---|---|
+| **v2w (the claim)** | `READER=nnlex2 NN_NOWHOLE=1 NN_TAU=1.5 NN_G=-2` | `tick-nn3/weights.pt` sha256 `cf91f5f581012f06a7b0bc72a44c5570aba1033d4a400f2bfb08362d4e45c546`; `tick-nn3w/calibration.json` sha256 `6fa82417f3153e9ee8b853b89c905eef2cbd392706f70e76060f28f330227afc` |
+| v2 (reference) | `READER=nnlex2 NN_TAU=2 NN_G=-0.2` | same weights; `tick-nn3/calibration.json` |
+| Tesseract (baseline) | default | `tick_reader.read_all` |
+
+## Scoring, once
+
+Score with the same scorer and definitions as gate 1:
+
+- `LABELS=tick-labels-blind300-2-checked.json`, crops dir `work/indochine-100k/tick-harvest-all`;
+- read caches in `work/indochine-100k/tick-blind-2/`;
+- `DUMP=` per-crop outputs, and `paired_blind.py` for v2w against v2.
+
+## The rule (unchanged from gate 1)
+
+**v2w passes** when both hold, on the checked labels:
+
+1. The one-sided 95% Clopper–Pearson upper bound on false-accept crops ÷ scored crops is at most
+   **2.0%**. With about 300 scored crops, that is at most 1.
+2. Correct ÷ labelled crops is at least **85%**.
+
+If v2w passes, it is the reader for placing sheets from their printed ticks, alone, with no
+veto.
+
+If v2w fails, report which part failed. Do not tune on these crops. The next step is chosen from
+the errors and claimed only on a new set.
+
+A ledger row goes on `placement-ledger` whether v2w passes or fails.

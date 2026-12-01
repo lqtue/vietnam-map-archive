@@ -5,7 +5,7 @@ read_lex_v2(im, axis, net) -> {"axis", "chains": [{"lp": log p(each legal label)
 pairs(entry, v) -> [(llr, guard)] per chain for expected value v:
   llr   = log p(v) - max over legal labels of other values of log p(label)   (v's two forms, 114g00 and 114g, count together)
   guard = log p(v) - log p(free greedy text)
-accept_v2: some chain has llr >= tau and guard >= g (any chain passes both tests).
+accept_v2: some chain has llr >= tau and guard >= g (any chain passes both tests). whole=False: see pairs.
 masked_v2: the crop with every candidates_v2 chain (and its second line) whitened.
 """
 import numpy as np
@@ -46,9 +46,11 @@ def read_lex_v21(im, axis, net):
     return read_lex_v2(im, axis, net, candidates_v21)
 
 
-def pairs(entry, v):
+def pairs(entry, v, whole=True):
+    """whole=False (v2w): v counts only in its full form (21g00); a whole-grade reading (21g) stays among the rivals,
+    so a stacked or cut label read as a bare whole grade can no longer pass. Costs the labels printed as whole grade only."""
     lex = lexicon(entry["axis"])
-    idx = [i for i, (val, _, _) in enumerate(lex) if abs(val - v) < 1e-6]
+    idx = [i for i, (val, form, _) in enumerate(lex) if abs(val - v) < 1e-6 and (whole or form == "full")]
     if not idx:
         return []
     out = []
@@ -60,8 +62,8 @@ def pairs(entry, v):
     return out
 
 
-def accept_v2(entry, v, tau, g):
-    return any(a >= tau and b >= g for a, b in pairs(entry, v))
+def accept_v2(entry, v, tau, g, whole=True):
+    return any(a >= tau and b >= g for a, b in pairs(entry, v, whole))
 
 
 def masked_v2(im, axis):

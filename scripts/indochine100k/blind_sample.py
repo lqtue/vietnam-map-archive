@@ -1,6 +1,8 @@
 """Draw the blind label sample: 300 crops on the held-out test sheets, none labelled before.
 
 python3 blind_sample.py <tick-harvest-all dir>   ->   work/indochine-100k/tick-labels-blind300.json
+python3 blind_sample.py <tick-harvest-all dir> 2  ->   work/indochine-100k/tick-labels-blind300-2.json (gate 2: seed
+        20261206, crops in any earlier label file left out)
 
 Pool: every cropped tick in tick-harvest-all whose sheet holds a hand-labelled crop (the 179 test
 sheets, never trained on or calibrated on) and whose crop is not already in a label file.
@@ -18,12 +20,16 @@ SEED, N, PER_SHEET = 20261205, 300, 2
 ROOT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
 OLD = [ROOT / f"tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")]
 OUT = ROOT / "tick-labels-blind300.json"
+ROUND2 = len(sys.argv) > 2 and sys.argv[2] == "2"
+if ROUND2:
+    SEED, OLD, OUT = 20261206, OLD + [OUT], ROOT / "tick-labels-blind300-2.json"
 
 
 def main():
     harvest = Path(sys.argv[1])
     old = [o for f in OLD for o in json.loads(f.read_text())]
-    held, done = {o["crop"][:36] for o in old}, {o["crop"] for o in old}
+    held = {o["crop"][:36] for o in old}  # test sheets: the same 179 either round (blind300 adds no sheet)
+    done = {o["crop"] for o in old}
     by_sheet, seen = {}, set()
     for f in sorted(harvest.glob("attempts*.csv")):
         for r in csv.DictReader(f.open()):

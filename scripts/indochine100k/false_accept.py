@@ -66,7 +66,8 @@ def accepts(rs, expected):
 def gate(r, expected):
     if r.get("v2"):  # v2 entry (NN_TAU = LLR threshold, NN_G = guard)
         from tick_score_v2 import accept_v2
-        return accept_v2(r, expected, float(os.environ["NN_TAU"]), float(os.environ["NN_G"]))
+        return accept_v2(r, expected, float(os.environ["NN_TAU"]), float(os.environ["NN_G"]),
+                         whole=not os.environ.get("NN_NOWHOLE"))  # NN_NOWHOLE=1: v2w, no whole-grade form
     if "chains" in r:  # tick_nn.read_lex entry: P(expected | crop) among all legal labels, plus a floor
         from tick_nn import posterior
         post, logp = posterior(r, expected)
