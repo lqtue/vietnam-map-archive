@@ -17,10 +17,12 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 from scipy.stats import beta
 
-from tick_nn import load, posterior, read_lex
+import tick_locate
+from tick_nn import candidates, load, posterior, read_lex
 from train_tick_nn import is_val, test_sheets
 
 TAUS = [0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995]
@@ -39,16 +41,37 @@ def val_rows(harvests):
                     yield p, r["axis"], float(r["target"]), r["map_id"]
 
 
+def acc2(e, v, tau, fl):
+    post, lp = posterior(e, v)
+    return post >= tau and lp >= fl
+
+
+def masked(im, axis):
+    """The crop with every candidate label chain (and its second line) whitened: no label left."""
+    g = np.array(im.convert("L"))
+    for ch in candidates(g, axis):
+        x0, y0, x1, y1 = tick_locate.box(ch)
+        p = int((y1 - y0) * 0.5)
+        g[max(0, y0 - p):y1 + p, max(0, x0 - p):x1 + p] = 255
+        sb = tick_locate.second_line_box(ch, g)
+        if sb:
+            g[max(0, sb[1] - p):sb[3] + p, max(0, sb[0] - p):sb[2] + p] = 255
+    return Image.fromarray(g)
+
+
 def main():
     net = load(sys.argv[1]); out = Path(sys.argv[2])
     rng = random.Random(20261201)
-    items = []
+    items, blank = [], []
     for p, axis, target, mid in val_rows(sys.argv[3:]):
         lo, hi = RANGE[axis]
         neg = [round(target + d, 1) for d in (-0.2, -0.1, 0.1, 0.2) if lo <= target + d <= hi]
         neg += [round(rng.uniform(lo, hi), 1) for _ in range(5)]
         neg = [v for v in neg if abs(v - target) > 0.05]
-        items.append((read_lex(Image.open(p), axis, net), target, neg, mid))
+        im = Image.open(p)
+        items.append((read_lex(im, axis, net), target, neg, mid))
+        if candidates(np.array(im.convert("L")), axis):
+            blank.append((read_lex(masked(im, axis), axis, net), target, neg))
     n = len(items)
     rows = []
     for tau in TAUS:
@@ -60,10 +83,11 @@ def main():
                     return post >= tau and lp >= fl
                 ok += acc(t)
                 fa += any(acc(v) for v in neg)
+            mk = sum(any(acc2(e, v, tau, fl) for v in [t] + neg) for e, t, neg in blank)
             ub = beta.ppf(0.95, fa + 1, n - fa) if fa < n else 1.0
             rows.append({"tau": tau, "floor": fl, "coverage": ok / n, "false_accept_crops": fa,
-                         "false_accept_rate": fa / n, "fa_upper95": ub})
-    ok_rows = [r for r in rows if r["false_accept_rate"] <= 0.01]
+                         "false_accept_rate": fa / n, "fa_upper95": ub, "masked_accepted": mk})
+    ok_rows = [r for r in rows if r["false_accept_rate"] <= 0.01 and r["masked_accepted"] == 0]
     pick = max(ok_rows, key=lambda r: (r["coverage"], r["tau"])) if ok_rows else None
     out.write_text(json.dumps({"n_val_crops": n, "n_val_sheets": len({i[3] for i in items}),
                                "grid": rows, "picked": pick}, indent=1))
@@ -71,7 +95,8 @@ def main():
     for r in rows:
         if r["false_accept_rate"] <= 0.03:
             print(f"tau {r['tau']} floor {r['floor']}: coverage {r['coverage']:.3f}, false-accept crops "
-                  f"{r['false_accept_crops']} ({r['false_accept_rate']:.3f}, 95% upper {r['fa_upper95']:.3f})")
+                  f"{r['false_accept_crops']} ({r['false_accept_rate']:.3f}, 95% upper {r['fa_upper95']:.3f}), "
+                  f"masked crops accepted {r['masked_accepted']} of {len(blank)}")
     print("picked:", pick)
 
 
