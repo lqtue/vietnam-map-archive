@@ -66,9 +66,10 @@ def read_lex_v4(im, axis, net, enhance=True):
     lex = lexicon(axis)
     flat = torch.tensor([VOCAB.index(c) + 1 for _, _, t in lex for c in t], dtype=torch.long)
     lens = torch.tensor([len(t) for _, _, t in lex], dtype=torch.long)
-    cands = [(ch, tick_locate.second_line_box(ch, g)) for ch in candidates_v2(g, axis)] + stacked_pairs(g, axis)
+    cands = [(ch, tick_locate.second_line_box(ch, g), False) for ch in candidates_v2(g, axis)] \
+        + [(a, b, True) for a, b in stacked_pairs(g, axis)]
     chains = []
-    for ch, sb in cands:
+    for ch, sb, joined in cands:
         lp = net(tensor(region(g, ch, sb))[None])[:, 0]
         T = lp.shape[0]
         loss = _CTC(lp[:, None, :].expand(T, len(lex), lp.shape[1]), flat, torch.full((len(lex),), T, dtype=torch.long),
@@ -77,5 +78,5 @@ def read_lex_v4(im, axis, net, enhance=True):
         ft = torch.tensor([VOCAB.index(c) + 1 for c in free], dtype=torch.long)
         lf = -_CTC(lp[:, None, :], ft[None], torch.tensor([T]), torch.tensor([len(free)]), blank=0, reduction="none",
                    zero_infinity=False)[0].item()
-        chains.append({"lp": [round(-x, 3) for x in loss.tolist()], "free": free, "lpfree": round(lf, 3)})
+        chains.append({"lp": [round(-x, 3) for x in loss.tolist()], "free": free, "lpfree": round(lf, 3), "joined": joined})
     return {"axis": axis, "v2": True, "chains": chains}
