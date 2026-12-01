@@ -74,7 +74,7 @@ def main():
                          "label": "" if o["label"] is None else o["label"], "label_text": "",
                          "status": "cut" if note.startswith("label cut") else ("none" if o["label"] is None else "label"),
                          "note": note, "seconds": "", "label_as_typed": "", "adjudication": "",
-                         "labeller": f"Claude session, sample60{s} (target stored beside the label)"})
+                         "labeller": f"not recorded, sample60{s} (target stored beside the label)"})
     with (out / "labels.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
 
@@ -95,6 +95,7 @@ def main():
         if p["crop"] in kept:
             mrows.append({"crop": rel(p["crop"]), "map_id": p["map_id"], "axis": p["axis"], "expected": p["target"],
                           "text": p["text"], "source": "pseudo-v2 (own confident read)", "split": "train"})
+    assert not ({m["map_id"] for m in mrows} & {r["map_id"] for r in rows}), "a test sheet has machine labels"
     with (out / "machine-labels.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, list(mrows[0])); w.writeheader(); w.writerows(mrows)
     if train:

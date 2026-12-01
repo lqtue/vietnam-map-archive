@@ -136,13 +136,31 @@ weight hashes match the table above.
 **Neither reader passes.** v2.1 does not replace v2: it has more false accepts (6 against 5) and
 only 1 more correct crop.
 
-**Label check, done after scoring and reported apart from the result above.** All five of v2's
-false-accept crops were checked by eye (Claude, 2026-12-01). Two were typing slips: #79 shows
-`111g80` but was typed `118g80`, and #186 shows `112g30` but was typed `122g30`. In both, all
-three readers accepted the true value, which the scorer counted as a false accept. The other
-three are real reader errors. Only crops flagged by a reader were checked, so this check favours
-the readers. The typed labels stay in `tick-labels-blind300.json`; the fixed copy is
-`tick-labels-blind300-adjudicated.json`, with each change recorded beside the crop.
+**Paired counts** (`DUMP=` outputs of `false_accept.py`, compared by `paired_blind.py`):
+
+- Correct reads: both readers 227, v2 only 6, v2.1 only 7.
+- False accepts by both: #60, #79, #132, #186 and #295.
+- False accept by v2.1 only: #107.
+
+**Label check, done after scoring and reported apart from the result above** (Claude, by eye,
+2026-12-01).
+
+- *Labelled crops.* A typing slip that changes the value makes the label differ from the
+  expected tick. All 4 crops where it differs were viewed, so every labelled crop is covered,
+  whatever any reader did.
+  - Two are slips: #79 shows `111g80` but was typed `118g80`, and #186 shows `112g30` but was
+    typed `122g30`. In both, all three readers accepted the true value, and the scorer counted
+    that as a false accept.
+  - The other two are real; see sheet `329da7e0` below.
+- *No-label crops.* All 36 were viewed on one contact sheet. Each shows only kilometre grid
+  numbers, place names or bare frame, except two that show a grade label cut by the crop edge:
+  - #60, `117G,` with no minutes visible;
+  - #157, `116` at the right edge.
+
+  Under the labelling rules both would be *cut*.
+- The typed labels stay in `tick-labels-blind300.json`. The fixed copy is
+  `tick-labels-blind300-adjudicated.json`, with each change recorded beside the crop. #60 and
+  #157 stay *no label* in both files.
 
 | Reader, fixed labels | Correct of 264 | False-accept crops of 300 | 95% upper | Passes |
 |---|---|---|---|---|
@@ -152,23 +170,28 @@ the readers. The typed labels stay in `tick-labels-blind300.json`; the fixed cop
 | v2 + Tesseract veto | 179 (67.8%) | 1 | 1.6% | no: coverage |
 | v2.1 + Tesseract veto | 181 (68.6%) | 1 | 1.6% | no: coverage |
 
+If #60 and #157 are also left out as *cut*, v2 has 2 false-accept crops of 298 (upper bound
+2.1%), which still fails. v2.1 has 3 of 298 (2.6%). **The verdict holds under every version of
+the labels.**
+
 **Why v2 fails.** All three of v2's real false accepts take the whole-grade form:
 
-- #60: a label cut by the crop edge (`117G,`, with no minutes visible) was accepted as 117
-  whole. It was labelled *no label*.
-- #175: `113g10` was also accepted as 113 whole.
+- #60: a label cut by the crop edge (`117G,`, no minutes visible) was accepted as 117 whole.
+- #132: a stacked `21G` over `20'` was accepted as 21 whole.
 - #295: a stacked `25G` over `20'` was accepted as 25 whole.
 
-v2.1 adds a minute-digit error (#107: `15g30` accepted as 15.1). The fix is to accept the
-whole-grade form only on stronger evidence, or not at all; only 6 of 264 labels were whole-grade
-only. That change was found on these crops, so claiming it needs a new blind set.
+v2.1 adds a minute-digit error: #107, `15g30` accepted as 15.1.
+
+The fix is to accept the whole-grade form only on stronger evidence, or not at all. Only 6 of
+264 labels were whole-grade only. That change was found on these crops, so claiming it needs a
+new blind set.
 
 **The pipeline's own case** is a label that differs from the tick the pipeline expects. Two
 crops are like this after the typo fixes, both on sheet `329da7e0` (Phu Diên Châu (W)). It prints
-`20g10` and `20g20` where the catalogue expects 21.1 and 21.2. No reader accepted the expected
-value. That sheet's catalogue record or the crop placement needs a look.
+`20g10` and `20g20` where its catalogue extent (21.0–21.5 grades) expects 21.1 and 21.2. No reader
+accepted the expected value. If this sheet is among the published rows, it may be placed one
+grade off; that is a separate check.
 
 **Labelling rule added during the sitting.** At crop 118 the rule was made explicit: when the
-only grade label in the crop belongs to a nearby tick, type that label. Earlier crops of that
-kind may have been answered *no label*. #60 is one such crop; its label is cut, so under the
-rule it would be *cut*.
+only grade label in the crop belongs to a nearby tick, type that label. The no-label check above
+found no uncut label among the earlier *no label* answers.

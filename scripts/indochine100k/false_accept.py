@@ -94,13 +94,16 @@ def main():
             for ax in ("longitude", "latitude")}
     n = ok = wrong_read = empty = nb_crops = ot_crops = nolabel = nolabel_acc = 0
     off_target = off_target_acc = fa_union = 0  # the pipeline's own case: label != the tick it expects, yet accepted
+    out = {}  # per crop: outcome and the wrong values accepted (DUMP=<path> writes it; paired_blind.py reads it)
     for o in lab:
         r = reads[o["crop"]]
         rs = [r] + [x[o["crop"]] for x in others]
         any_read = bool(r["chains"]) if "chains" in r else (r["full"] is not None or r["whole"] is not None)
         if o["label"] is None:
             nolabel += 1
-            nolabel_acc += any(accepts(rs, v) for v in pool[o["axis"]])
+            hit = [v for v in pool[o["axis"]] if accepts(rs, v)]
+            nolabel_acc += bool(hit)
+            out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if hit else "no label, none accepted", "accepted": hit}
             continue
         n += 1
         bad_target = False
@@ -111,6 +114,8 @@ def main():
         if accepts(rs, o["label"]):
             ok += 1
             fa_union += bad_target
+            out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if bad_target else "correct",
+                              "accepted": [float(o["target"])] if bad_target else []}
             continue
         if not any_read:
             empty += 1
@@ -122,12 +127,21 @@ def main():
         nb_crops += nb_hit
         ot_crops += ot_hit
         fa_union += nb_hit or ot_hit or bad_target
+        wrong = sorted({v for v in nb + pool[o["axis"]] + ([float(o["target"])] if bad_target else [])
+                        if abs(v - o["label"]) >= TOL and accepts(rs, v)})
+        out[o["crop"]] = {"i": o.get("i"), "outcome": "false accept" if (nb_hit or ot_hit or bad_target) else "missed",
+                          "accepted": wrong}
     print(f"labelled crops {n}: accepted-correct {ok}, read-but-not-accepted {wrong_read}, empty {empty}")
     print(f"false-accept crops: neighbour tick {nb_crops}, any other axis value {ot_crops}")
     print(f"no-label crops {nolabel}: accepted against some value {nolabel_acc}")
     print(f"label differs from the expected tick on {off_target} crops: expected tick accepted on {off_target_acc}")
     print(f"gate: false-accept crops {fa_union + nolabel_acc} of {n + nolabel} (labelled + no-label); "
           f"correct {ok} of {n}")
+    for c, e in out.items():
+        if e["outcome"] == "false accept":
+            print(f"  false accept: #{e['i']} {c} label {next(o['label'] for o in lab if o['crop'] == c)} accepted {e['accepted']}")
+    if os.environ.get("DUMP"):
+        Path(os.environ["DUMP"]).write_text(json.dumps(out, indent=0))
 
 
 if __name__ == "__main__":
