@@ -1,7 +1,6 @@
 # Count the wrong accepts: a blind test of printed-graticule readers for map-series georeferencing
 
-*Draft 0, 2026-12-01. Not for posting. Items marked **[PENDING]** wait on gate 2 or a run in
-progress; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
+*Draft 0, 2026-12-01. Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
 `claim-ledger.md`.*
 
 Lê Quang Tuệ (Vietnam Map Archive)
@@ -28,9 +27,11 @@ check that used no reader output). The figures below use the corrected labels.
 
 No reader met the bound of a 2% upper limit on wrong accepts. Every real error of our model, and
 most of Gemini's, came from one cause: a label stacked on two lines, read as a bare whole grade.
-We found the fix by looking at these errors, set its thresholds on validation sheets only, and
-are testing it on 300 new crops under the same rule **[PENDING]**. The labels, crops, model
-weights and scripts will be released.
+We found a fix by looking at these errors and set its thresholds on validation sheets only. Then
+we tested it on 300 new crops under the same rule. The fix removed that failure, and the model
+read 87% of labels. It still failed the bound by 0.1 point, with 2 wrong accepts in 298 where
+the rule allowed 1. Both were misread minute digits. The labels, crops, model weights and
+scripts will be released.
 
 ## 1 Introduction
 
@@ -215,9 +216,24 @@ verdict holds under every version of the labels.**
 **Paired.** v2 and v2.1 both read 227 crops right; v2 alone read 6 more and v2.1 alone read 7
 more. v2.1's one extra false accept is a minute-digit error.
 
-**Gate 2 [PENDING].** v2w removes the whole-grade form. On the gate-1 crops, which are now spent
-and so prove nothing, it reads 235 and accepts 0 wrong values. Gate 2 repeats the test on 300 new
-crops under the same rule.
+**Gate 2.** v2w removes the whole-grade form. The test used 300 new crops on the same 179
+sheets, labelled blind in 18 minutes. The label check ran before any reader and changed nothing.
+The rule and the readers were the same as in gate 1.
+
+| Reader | Correct of 265 | False accepts of 298 | 95% upper | Passes |
+|---|---|---|---|---|
+| v2w | 230 (86.8%) | 2 | 2.1% | no, by 0.1 point |
+| v2 | 232 (87.5%) | 4 | 3.0% | no |
+| Tesseract | 204 (77.0%) | 8 | 4.8% | no |
+| Gemini 3.1 / 3.5 Flash-Lite | **[PENDING: run needs approval]** | | | |
+
+- **The fix worked.** v2's two extra false accepts (#47, accepted as the whole grade 113.0; #99)
+  are gone in v2w. It costs 2 correct reads.
+- **Two minute-digit misreads remain,** both on correctly printed labels: a stacked `24G,` over
+  `80'` accepted as 24.6, and `16G,60'` accepted as 16.5.
+- **The pipeline's own case:** no reader accepted the expected value on the one crop whose label
+  differs from it. Every false accept was a neighbour value, which matters only when a tick is
+  located one or two places off.
 
 ## 7 How we got here
 

@@ -47,3 +47,6 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 2 | Milleville 2022: no edge-read accuracy | — | §3.1 (read in full) | C |
 | 2 | Graves 2006; Strauß 2016; Jaderberg 2014; Geifman 2017 | method claims only | **not read in full** | R until read |
 | 1 | Companion paper section | §6 | `docs/paper/draft.md` | **[CHECK]** |
+| 6 | Gate 2: v2w / v2 / Tesseract | 230 of 265, 2 of 298 (2.1%) / 232, 4 (3.0%) / 204, 8 (4.8%) | `LABELS=tick-labels-blind300-2-checked.json`, `tick-blind-2/reads-*.json` (u); `tick-blind-gate-2.md` §Result | A |
+| 6 | Gate 2 labels | 265 labelled (18 whole only), 33 none, 2 cut; median 2.2 s, 18.4 min | `tick-labels-blind300-2.json` | A |
+| 6 | Gate 2 paired | both 227; v2w only 3; v2 only 5 | `paired_blind.py` on the `DUMP` files | A |
