@@ -28,7 +28,7 @@
   />
 
   <main class="editorial-main">
-    <nav class="topic-index" aria-label={$t('Topics')}>
+    <nav class="topic-index" aria-label={$t('Research')}>
       <ol>
         {#each topics as tp (tp.key)}
           <li><a href="#{tp.key}">{tp.title}</a></li>
@@ -44,7 +44,7 @@
             <h2 class="topic-title">{tp.title}</h2>
             <p class="topic-line">{tp.line}</p>
             <details class="topic-more">
-              <summary>{$t('About this topic')}</summary>
+              <summary>{$t('More')}</summary>
               <p class="topic-about">{tp.about}</p>
             </details>
           </div>
@@ -68,9 +68,6 @@
 
     <section class="projects" id="projects">
       <h2 class="topic-title">{$t('Projects')}</h2>
-      <p class="topic-about">
-        {$t('Work that runs for years and feeds cards in more than one topic.')}
-      </p>
       <div class="topic-cards">
         {#each projects as p (p.key)}
           <article class="section-card is-sm">

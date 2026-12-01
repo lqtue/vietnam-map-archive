@@ -39,6 +39,13 @@ export const vi: Record<string, string> = {
   'Reset filters': 'Đặt lại bộ lọc',
   'Move up': 'Di chuyển lên',
   'Move down': 'Di chuyển xuống',
+  Previous: 'Trước',
+  Next: 'Tiếp',
+  Page: 'Trang',
+  'First page': 'Trang đầu',
+  More: 'Xem thêm',
+  Waiting: 'Đang chờ',
+  Stopped: 'Đã dừng',
   stops: 'điểm dừng',
   min: 'phút',
   minutes: 'phút',
@@ -71,6 +78,7 @@ export const vi: Record<string, string> = {
   'Open menu': 'Mở menu',
   'Close menu': 'Đóng menu',
   Navigation: 'Điều hướng',
+  Research: 'Nghiên cứu',
   Home: 'Trang chủ',
   'Version history': 'Lịch sử phiên bản',
   'Built openly with': 'Xây dựng mã nguồn mở với',
@@ -121,12 +129,49 @@ export const vi: Record<string, string> = {
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
     "Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập.",
   "What's actually done →": 'Tiến độ thực tế →',
+  '{N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew.':
+    '{N} mảnh bản đồ Việt Nam ({A}–{B}) được chồng khớp lên không gian thực tế.',
+  'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.':
+    'VMA gắn bản đồ, tài liệu, ảnh và bài viết với địa điểm và thời điểm mà chúng mô tả, để người nghiên cứu tìm thấy mọi nguồn về một nơi ở cùng một chỗ. Kho lưu giữ những gì có thể mất đi và cho mọi người xem một nơi như các nguồn đã ghi lại. Máy đề xuất từng liên kết, con người quyết định. Sài Gòn là nơi công việc đi sâu nhất, và bản đồ địa chính 1882 là ví dụ minh họa. Mọi dữ liệu công bố sẽ theo giấy phép CC-BY / ODbL.',
+  'Counted from the archive database': 'Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ',
+  '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.':
+    '{S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu.',
+  'Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right.':
+    'Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu.',
+  'What changed →': 'Những gì đã thay đổi →',
+  'Browse the surveys →': 'Xem các bộ bản đồ →',
+  'Most people come for one street and stay for the city. {N} sheets, {A} to {B}.':
+    'Khám phá {N} bản đồ từ năm {A} đến {B}.',
   'How this works': 'Cách thức hoạt động',
   'A scan of an 1882 survey, pinned to real coordinates, laid back over the ground it drew — then the plots traced off it and the names read off it. Drag the slider to move between the two cities.':
     'Bản scan khảo sát năm 1882 được ghim tọa độ thực, chồng khớp lên không gian thực tế; kèm theo các ô đất được số hóa và tên địa danh được trích xuất. Kéo thanh trượt để so sánh hai thời kỳ.',
   'The 1882 cadastral survey of Saigon laid over the modern city around the Charner canal':
     'Bản đồ địa chính Sài Gòn năm 1882 chồng lên thành phố hiện đại khu vực kênh Charner',
   'Open this sheet in the viewer': 'Mở bản đồ này trong trình xem',
+  'Four steps turn a scan into a record you can search and cite: put it in place, read it, link it, check it. Each picture below is the real app, and each step says what is done and what is not.':
+    'Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa.',
+  'The edge of the 1882 Saigon survey, half-transparent over the modern map':
+    'Mép bản đồ Sài Gòn 1882, bán trong suốt trên nền bản đồ hiện đại',
+  'Points on the scan, a street corner or a bend in the river, are matched to the same places on the modern map, and the sheet lies over the city. {N} sheets are in place, and {S} surveys are indexed sheet by sheet.':
+    'Các điểm trên bản quét, một góc phố hay một khúc sông, được khớp với cùng nơi đó trên bản đồ hiện đại, và tấm bản đồ nằm chồng lên thành phố. {N} mảnh đã được định vị, và {S} bộ bản đồ đã có danh mục từng mảnh.',
+  'Open the 1882 survey': 'Mở bản đồ 1882',
+  'Traced plots and buildings drawn over the 1882 survey of Saigon':
+    'Các thửa đất và công trình được vẽ trên bản đồ Sài Gòn 1882',
+  Read: 'Đọc',
+  'What a sheet prints becomes data. A model reads the names: {R} readings so far, {C} of them checked by a person. Shapes are traced by hand: {T} outlines, {A} approved.':
+    'Những gì in trên bản đồ trở thành dữ liệu. Máy đọc tên địa danh: đã có {R} lượt đọc, {C} lượt được người kiểm tra. Hình khối được vẽ tay: {T} đường viền, {A} đã được phê duyệt.',
+  'Help read a sheet': 'Góp sức đọc bản đồ',
+  'A search for Khánh Hội: the places the archive has read, and the maps that print the name':
+    'Tìm kiếm Khánh Hội: các địa danh kho đã đọc và những bản đồ ghi tên này',
+  Link: 'Liên kết',
+  'The same name on different sheets is grouped into one place you can search: {P} places so far. Links that say how a thing on an old map relates to the city today (same building, moved, gone) are in an offline test on the 1882 survey. Links to documents and photos are not built yet.':
+    'Cùng một tên trên nhiều bản đồ được gom thành một địa điểm có thể tìm kiếm: đến nay có {P} địa điểm. Liên kết cho biết một đối tượng trên bản đồ cũ liên quan thế nào với thành phố ngày nay (cùng công trình, đã dời đi, đã mất) đang được thử nghiệm ngoại tuyến trên bản đồ 1882. Liên kết tới tài liệu và ảnh chưa được xây dựng.',
+  'Search for Khánh Hội': 'Tìm Khánh Hội',
+  Check: 'Kiểm tra',
+  'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next.':
+    'Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo.',
+  'What is done and what is not': 'Việc gì đã xong, việc gì chưa',
+  'Put in place': 'Định vị',
   'What you can do today': 'Tính năng khả dụng',
   'What is not built': 'Các tính năng chưa phát triển',
   'The plan is larger than the archive. Written out so nobody has to guess which parts exist.':
@@ -163,6 +208,14 @@ export const vi: Record<string, string> = {
   'Complete bibliographic records: titles, shelfmarks, creators, dates, rights, and physical descriptions.':
     'Hoàn thiện hồ sơ thư mục: tiêu đề, mã kệ, tác giả, ngày tháng, bản quyền và mô tả vật lý.',
   'Edit the catalog': 'Chỉnh sửa danh mục',
+  'Your name stays on what you submit, and all of it is meant to be released openly.':
+    'Tên của bạn sẽ được lưu giữ trên các đóng góp, và toàn bộ dữ liệu sẽ được công khai.',
+  "Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. {N} readings so far; {M} have been checked.":
+    'Cắt khung bản đồ, thiết lập mức độ ưu tiên và kiểm tra địa danh OCR. Đã có {N} lượt đọc; {M} lượt đã được kiểm tra.',
+  'Outline buildings, roads, and waterways on a georeferenced map. {N} shapes have been traced by hand so far; {M} are approved.':
+    'Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. Đã vẽ tay {N} hình khối; {M} hình đã được phê duyệt.',
+  'Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only.':
+    'Phê duyệt hoặc từ chối các khối công trình từ người đóng góp và hệ thống tự động. Chỉ dành cho quản trị viên.',
   'How it works': 'Cách thức hoạt động',
   'Drop at least 3 ground control points — match a spot on the map to the same spot on the modern world.':
     'Đặt tối thiểu 3 điểm kiểm soát mặt đất — khớp vị trí trên bản đồ lịch sử với thế giới hiện đại.',
@@ -225,6 +278,7 @@ export const vi: Record<string, string> = {
   'Open in map': 'Mở trên bản đồ',
   'All sheets': 'Toàn bộ mảnh',
   'Filter the catalog': 'Lọc danh mục',
+  'Zoom in to view series scans': 'Phóng to để xem bản quét của bộ bản đồ',
   'Browse the archive': 'Duyệt kho lưu trữ',
   'Open on the map': 'Mở trên bản đồ',
   'Zoom into the scan': 'Phóng to bản quét',
@@ -266,6 +320,11 @@ export const vi: Record<string, string> = {
   'More posts': 'Bài viết khác',
   'Funder, researcher, volunteer, or just curious?':
     'Nhà tài trợ, nhà nghiên cứu, tình nguyện viên hay bạn đang tò mò?',
+  'The research built on the archive': 'Nghiên cứu dựa trên kho bản đồ',
+  'Four lines of work, each result with the files it comes from. Stopped studies stay.':
+    'Bốn hướng nghiên cứu, mỗi kết quả kèm tệp gốc. Nghiên cứu đã dừng vẫn được giữ lại.',
+  Studies: 'Các nghiên cứu',
+  'files kept private': 'tệp không công khai',
   'Running now': 'Đang hoạt động',
   'Only two versions here carry a screenshot. The ones between them were never deployed anywhere they could be photographed, and their code no longer runs against the archive as it is now — a reconstruction would be a picture of something that never shipped.':
     'Chỉ có hai phiên bản có ảnh chụp màn hình do các phiên bản trung gian chưa từng được triển khai công khai.',
@@ -493,70 +552,6 @@ export const vi: Record<string, string> = {
   'That spot is above or left of this scan, which cannot be stored.':
     'Vị trí đó nằm phía trên hoặc bên trái bản scan này nên không thể lưu.',
   'Click on sheet': 'Nhấp trên tờ bản đồ',
-  '{N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew.':
-    '{N} mảnh bản đồ Việt Nam ({A}–{B}) được chồng khớp lên không gian thực tế.',
-  'Your name stays on what you submit, and all of it is meant to be released openly.':
-    'Tên của bạn sẽ được lưu giữ trên các đóng góp, và toàn bộ dữ liệu sẽ được công khai.',
-  'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.':
-    'VMA gắn bản đồ, tài liệu, ảnh và bài viết với địa điểm và thời điểm mà chúng mô tả, để người nghiên cứu tìm thấy mọi nguồn về một nơi ở cùng một chỗ. Kho lưu giữ những gì có thể mất đi và cho mọi người xem một nơi như các nguồn đã ghi lại. Máy đề xuất từng liên kết, con người quyết định. Sài Gòn là nơi công việc đi sâu nhất, và bản đồ địa chính 1882 là ví dụ minh họa. Mọi dữ liệu công bố sẽ theo giấy phép CC-BY / ODbL.',
-  'Counted from the archive database': 'Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ',
-  '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.':
-    '{S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu.',
-  'Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right.':
-    'Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu.',
-  'What changed →': 'Những gì đã thay đổi →',
-  'Browse the surveys →': 'Xem các bộ bản đồ →',
-  'Most people come for one street and stay for the city. {N} sheets, {A} to {B}.':
-    'Khám phá {N} bản đồ từ năm {A} đến {B}.',
-  "Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. {N} readings so far; {M} have been checked.":
-    'Cắt khung bản đồ, thiết lập mức độ ưu tiên và kiểm tra địa danh OCR. Đã có {N} lượt đọc; {M} lượt đã được kiểm tra.',
-  'Outline buildings, roads, and waterways on a georeferenced map. {N} shapes have been traced by hand so far; {M} are approved.':
-    'Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. Đã vẽ tay {N} hình khối; {M} hình đã được phê duyệt.',
-  'Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only.':
-    'Phê duyệt hoặc từ chối các khối công trình từ người đóng góp và hệ thống tự động. Chỉ dành cho quản trị viên.',
-  'Four steps turn a scan into a record you can search and cite: put it in place, read it, link it, check it. Each picture below is the real app, and each step says what is done and what is not.':
-    'Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa.',
-  'The edge of the 1882 Saigon survey, half-transparent over the modern map':
-    'Mép bản đồ Sài Gòn 1882, bán trong suốt trên nền bản đồ hiện đại',
-  'Points on the scan, a street corner or a bend in the river, are matched to the same places on the modern map, and the sheet lies over the city. {N} sheets are in place, and {S} surveys are indexed sheet by sheet.':
-    'Các điểm trên bản quét, một góc phố hay một khúc sông, được khớp với cùng nơi đó trên bản đồ hiện đại, và tấm bản đồ nằm chồng lên thành phố. {N} mảnh đã được định vị, và {S} bộ bản đồ đã có danh mục từng mảnh.',
-  'Open the 1882 survey': 'Mở bản đồ 1882',
-  'Traced plots and buildings drawn over the 1882 survey of Saigon':
-    'Các thửa đất và công trình được vẽ trên bản đồ Sài Gòn 1882',
-  Read: 'Đọc',
-  'What a sheet prints becomes data. A model reads the names: {R} readings so far, {C} of them checked by a person. Shapes are traced by hand: {T} outlines, {A} approved.':
-    'Những gì in trên bản đồ trở thành dữ liệu. Máy đọc tên địa danh: đã có {R} lượt đọc, {C} lượt được người kiểm tra. Hình khối được vẽ tay: {T} đường viền, {A} đã được phê duyệt.',
-  'Help read a sheet': 'Góp sức đọc bản đồ',
-  'A search for Khánh Hội: the places the archive has read, and the maps that print the name':
-    'Tìm kiếm Khánh Hội: các địa danh kho đã đọc và những bản đồ ghi tên này',
-  Link: 'Liên kết',
-  'The same name on different sheets is grouped into one place you can search: {P} places so far. Links that say how a thing on an old map relates to the city today (same building, moved, gone) are in an offline test on the 1882 survey. Links to documents and photos are not built yet.':
-    'Cùng một tên trên nhiều bản đồ được gom thành một địa điểm có thể tìm kiếm: đến nay có {P} địa điểm. Liên kết cho biết một đối tượng trên bản đồ cũ liên quan thế nào với thành phố ngày nay (cùng công trình, đã dời đi, đã mất) đang được thử nghiệm ngoại tuyến trên bản đồ 1882. Liên kết tới tài liệu và ảnh chưa được xây dựng.',
-  'Search for Khánh Hội': 'Tìm Khánh Hội',
-  Check: 'Kiểm tra',
-  'A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next.':
-    'Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo.',
-  'What is done and what is not': 'Việc gì đã xong, việc gì chưa',
-  'Put in place': 'Định vị',
   'Could not load maps.': 'Không thể tải bản đồ.',
   'Could not load maps covering this spot.': 'Không thể tải bản đồ bao phủ vị trí này.',
-  'First page': 'Trang đầu',
-  'Zoom in to view series scans': 'Phóng to để xem bản quét của bộ bản đồ',
-  Previous: 'Trước',
-  Next: 'Tiếp',
-  Page: 'Trang',
-  Research: 'Nghiên cứu',
-  'The research built on the archive': 'Nghiên cứu dựa trên kho bản đồ',
-  'Four lines of work, each result with the files it comes from. Stopped studies stay.':
-    'Bốn hướng nghiên cứu, mỗi kết quả kèm tệp gốc. Nghiên cứu đã dừng vẫn được giữ lại.',
-  Topics: 'Chủ đề',
-  Projects: 'Dự án',
-  'Work that runs for years and feeds cards in more than one topic.':
-    'Những công việc kéo dài nhiều năm và đóng góp cho thẻ ở nhiều chủ đề.',
-  Studies: 'Nghiên cứu thành phần',
-  More: 'Xem thêm',
-  'About this topic': 'Về chủ đề này',
-  'files kept private': 'tệp không công khai',
-  Waiting: 'Đang chờ',
-  Stopped: 'Đã dừng',
 };
