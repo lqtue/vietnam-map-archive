@@ -139,8 +139,8 @@ export const vi: Record<string, string> = {
     '{S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu.',
   '{N} sheets are public, and {D} more are drafts, not yet public. {Q} candidate maps found by the scouts are waiting for review.':
     '{N} bản đồ đã công khai, và {D} bản nữa là bản nháp, chưa công khai. {Q} bản đồ ứng viên do công cụ dò tìm phát hiện đang chờ duyệt.',
-  'Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page.':
-    'Việc liên kết những gì bản đồ khảo sát 1882 in với thành phố ngày nay đang được thử nghiệm. Các kết quả đến nay, kể cả những nghiên cứu đã dừng, có trên trang Nghiên cứu.',
+  'Linking what the 1882 survey prints to the city today is being tested. One test, tracing Khánh Hội back to 1882, stopped at 3 of 7 steps with an independent source. All results are on the Research page.':
+    'Việc liên kết những gì bản đồ khảo sát 1882 in với thành phố ngày nay đang được thử nghiệm. Một thử nghiệm, truy Khánh Hội ngược về 1882, đã dừng ở 3 trên 7 bước có nguồn độc lập. Mọi kết quả có trên trang Nghiên cứu.',
   'What changed': 'Những gì đã thay đổi',
   'Browse the surveys': 'Xem các bộ bản đồ',
   'Search a street, a district or a year. {N} sheets, {A} to {B}.':

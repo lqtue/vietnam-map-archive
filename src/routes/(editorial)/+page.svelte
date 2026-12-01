@@ -629,7 +629,7 @@
         </p>
         <p class="band-desc">
           {$t(
-            'Linking what the 1882 survey prints to the city today is being tested. The results so far, including studies that stopped, are on the Research page.'
+            'Linking what the 1882 survey prints to the city today is being tested. One test, tracing Khánh Hội back to 1882, stopped at 3 of 7 steps with an independent source. All results are on the Research page.'
           )}
         </p>
         <!-- Two links, so one wrapper takes the `margin-top: auto` that pins
