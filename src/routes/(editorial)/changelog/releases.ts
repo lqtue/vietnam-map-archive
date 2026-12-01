@@ -123,6 +123,7 @@ export const releases: Release[] = [
       'The map viewer has two panels now: the archive on the left, the sheet you are looking at on the right. One search box drives both.',
       'Reading the names off a sheet can finally be measured. A sheet that prints its own street directory is scored against it, so a change to the reader is judged on numbers rather than on how the output looks.',
       'The basemap is ours, hosted by us, covering Hanoi to the Mekong — no third-party tile service, no API key.',
+      'The previous basemap provider began stamping "API KEY REQUIRED" on its tiles and the OSM Foundation’s tiles do not cover a busy site, so the base layer is one file we host. Ten deploys failed on the way.',
     ],
   },
   {
@@ -167,6 +168,7 @@ export const releases: Release[] = [
       'Footprints can be traced by hand — buildings, roads, waterways.',
       'The first pipeline that reads the printed names off a sheet.',
       'Scans are mirrored to our own storage, so the archive does not depend on someone else keeping a file online.',
+      'The US Army 1:50,000 series (500+ sheets) was finished and its code deleted. Tiles moved to our own storage, and the first reading pipeline uses Gemini.',
     ],
   },
   {
@@ -177,6 +179,7 @@ export const releases: Release[] = [
       'An about page and a blog.',
       'Anything traced can be exported as a data file.',
       'A first go at tracing shapes automatically, later replaced.',
+      'The first monthly note. It was also the only one.',
     ],
   },
   {

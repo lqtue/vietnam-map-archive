@@ -1,8 +1,17 @@
+import type { TopicKey } from '../research/cards';
+
+export type BlogTopic = TopicKey | 'press';
+
 export interface BlogPost {
   slug: string;
   title: string;
   date: string;
   category: 'update' | 'research' | 'community' | 'announcement';
+  /**
+   * The research topic this post belongs to (`research/cards.ts`), or `press`.
+   * The blog page filters on it. A post with no topic is a build note.
+   */
+  topic?: BlogTopic;
   excerpt: string;
   /**
    * Dated correction, rendered above the post body. A post is a record of what
@@ -25,6 +34,7 @@ export const posts: BlogPost[] = [
     slug: 'what-we-are-doing-now-2026-09',
     title: 'What We Are Doing Now: Fixing the Ground Before Building Higher',
     date: '2026-09-23',
+    topic: 'extraction',
     category: 'update',
     items: ['l7014-iiif', 'three-point-residuals', 'indochine-100k-georef'],
     excerpt:
@@ -60,6 +70,7 @@ export const posts: BlogPost[] = [
     slug: 'two-map-series-2026-09',
     title: 'Two Map Series, 536 Sheets: Vietnam at 1:50,000 and 1:25,000 (1903–1989)',
     date: '2026-09-14',
+    topic: 'extraction',
     category: 'announcement',
     excerpt:
       "The archive now holds surveys, not just sheets. Two of them go onto the map as one row each — the US Army's Series L7014, 461 of its 627 sheets, and the French Indochine 1:25,000 of Tonkin, now 75 of its 79 — with a public page for every sheet a survey contains, held or not. The search box now takes the grid reference those sheets were written in — and the larger of the two surveys is, as we write this, drawn 470 metres out of place.",
@@ -146,6 +157,7 @@ export const posts: BlogPost[] = [
     slug: 'measuring-the-ocr-2026-09',
     title: 'The Gate That Could Not Read Vietnamese, and the One Printed on the Sheet Itself',
     date: '2026-09-10',
+    topic: 'extraction',
     category: 'research',
     excerpt:
       'A fix that recovered a third more street names moved every number on our official quality gate by exactly zero. So we built a new gate out of the street directory the sheets already print — free ground truth, no human labelling — and it immediately found a published, georeferenced sheet that had never really been read.',
@@ -393,38 +405,10 @@ export const posts: BlogPost[] = [
 		`,
   },
   {
-    slug: 'routes-design-ocr-2026-09',
-    title: 'Sixteen Pages, One Palette, and an OCR Change That Failed Its Own Test',
-    date: '2026-09-08',
-    category: 'update',
-    excerpt:
-      'Twenty-three pages merged into sixteen with modes as query params, a palette taken off the sheets themselves plus a dark theme, a front page that plays the pipeline as a live map, and an OCR prompt that measured worse than the one it replaced — so it was rejected.',
-    content: `
-<p>Four weeks of work, one post. The first three items are cleanup a reader might notice; the fourth is the one worth reading.</p>
-
-<h2>Twenty-three pages became sixteen</h2>
-<p>The tools had accumulated a route each — a page for browsing, a page for annotating, a page for authoring a story, four more for the image-space work. Modes are now query params on two pages: <code>/explore?mode=browse|annotate|story</code> and <code>/scan?mode=inspect|triage|trace|review</code>.</p>
-<p>The grouping is by <em>shell</em> rather than by verb, which is the whole point. /explore is the surface with a geographic map on it; /scan is the surface with a scanned image on it. Switching modes inside one of them keeps the OpenLayers map, the basemap source and the warped tiles alive instead of tearing them down and rebuilding them. Every retired path 301s, so old links and bookmarks still land. The three admin pages became one console with tabs, and <code>/directory</code> now lists every page in the app from the same list the command palette reads, so adding a page means adding one row.</p>
-
-<h2>One design system, and a dark theme</h2>
-<p>The app had two palettes: a warm one for the editorial pages and a cool, bright one that the map sidebars had inherited from an earlier pass. They now come from one set of tokens taken off the sheets themselves — plate tones, paper and ink. Emoji iconography is gone, buttons are one system rather than four, and the map tools use the same inks as the pages.</p>
-<p>Dark mode is written as <code>light-dark(light, dark)</code> on every colour token, so there is one value per ink and no second theme to drift out of step. Four things deliberately do not flip: the yellow surfaces, the ink slab under the footers, and the plates that pin a subtree to its light face. Contrast is asserted in a test against the token file rather than eyeballed, because a dark theme fails quietly — the page still renders, it just cannot be read.</p>
-
-<h2>The front page is a live map now</h2>
-<p>It plays the pipeline in five beats: the modern city, the 1882 cadastral sheet warping over it, the 46 shapes traced off that sheet, the labels a person has checked, then the masthead. It is the archive demonstrating itself rather than a screenshot claiming to.</p>
-<p>Three things keep a decorative map from costing what a tool costs: it renders at pixel ratio 1 (at a Retina screen's own ratio OpenLayers asks for about four times the tiles), it is skipped entirely when the browser reports a metered connection, and a reload composes the final frame at once instead of replaying the sequence.</p>
-
-<h2>The OCR result, including the part that failed</h2>
-<p>The row-sequence OCR call had a bug: it was sending its own hardcoded prompt instead of the one the run selected. Fixing the plumbing meant the selected prompt (v8) finally reached the model — and it scored <em>worse</em> than the hardcoded fallback it replaced. Same sheet, same model, same tiling, one variable: recall fell from 0.77 to 0.63 and character accuracy dropped 2.7 points. The fix was correct and the prompt it delivered was rejected as the default. That is what the eval gate is for.</p>
-<p>A rewritten prompt did pass. <code>seq-v1</code> — v8 with the per-tile fragment rule replaced by whole-label assembly, and abbreviations transcribed as printed — matched 39 of the 43 human-checked labels at IoU 0.5, with character accuracy 0.990 and diacritic recall 1.0, in about seven minutes a sheet. Running it twice, once on the tile grid and once on the grid shifted half a tile, then merging the two by vote, reaches 41 of 43. A third pass adds nothing, so the recipe stops at two.</p>
-<p>One more finding, from filling in the prompt-by-model square: the two variables do different jobs. The newer model moved the <em>boxes</em>; the prompt moved the <em>reading</em>. On the same model, two prompts boxed nearly the same labels (38 versus 39) but one read 31 of them correctly to the other's 40.</p>
-<p>Caveat worth repeating: the ground truth is 43 labels a person validated on a single sheet. It is enough to reject a change that makes things clearly worse, which is what it just did. It is not enough to certify one that looks slightly better.</p>
-		`,
-  },
-  {
     slug: 'inside-the-sheets-2026-09',
     title: 'Searching Inside the Sheets, and Asking the Model What a Sheet Is Made Of',
     date: '2026-09-05',
+    topic: 'extraction',
     category: 'update',
     excerpt:
       'A place-time index and a page per attested place name, so a label on a map is a searchable, citable URL. Plus a layout pass that looks at a whole sheet once and says which rectangle is the map, the legend, the title block or the name list.',
@@ -446,63 +430,10 @@ export const posts: BlogPost[] = [
 		`,
   },
   {
-    slug: 'self-hosted-basemap-2026-09',
-    title: 'Our Own Basemap, After Two Tile Servers Said No',
-    date: '2026-09-01',
-    category: 'update',
-    excerpt:
-      'CARTO started stamping "API KEY REQUIRED" across every tile and the OSM Foundation\'s policy does not cover a busy site, so the modern map under the historical sheets is now one PMTiles archive we host ourselves. Also: ten failed deploys, and what caused them.',
-    content: `
-<p>A historical map needs a modern one underneath it, or there is nothing to line it up against. Ours came from a third party until that stopped working twice.</p>
-
-<h2>What broke</h2>
-<p>The keyless raster endpoint we were using began stamping <strong>API KEY REQUIRED</strong> diagonally across every tile — fair enough, it was never promised to us. The obvious fallback, the OSM Foundation's own tiles, has a usage policy that does not cover a site with real traffic. Both roads end in either a bill or a breach.</p>
-
-<h2>What replaced it</h2>
-<p>One PMTiles archive in our own object storage, built from Protomaps' daily OpenStreetMap extract, drawn by a deliberately quiet OpenLayers style: land, water, roads, buildings, boundaries, place labels, and nothing that competes with a 140-year-old sheet on top of it. No API key, no quota, no third-party policy.</p>
-<p>The first cut covered Saigon only — 37 MB, and cheap. It also left 21 of the georeferenced sheets, every Huế and Hanoi one, floating on bare land fill with no city under them, which is a good illustration of how a "we only work on Saigon" assumption gets baked into infrastructure. It was replaced a few days later by an extract spanning Hanoi to the Mekong: 348 MB, zoom 0–15.</p>
-<p>Two details worth writing down. The storage key carries the build date, because the archive sits behind a long edge cache — writing a new build over the same key would strand every reader on stale bytes, so a rebuild is a new name and a config change. And it is served straight off the bucket on its own domain rather than through our worker: PMTiles is nothing but byte-range reads, and the worker could not cache them, because the cache API refuses to store a 206 Partial Content response. Off the worker, those reads are the CDN's to cache.</p>
-
-<h2>Ten failed deploys, for the record</h2>
-<p>The same week ate ten builds on two mistakes, both worth knowing if you deploy a SvelteKit app to Cloudflare Pages.</p>
-<ul>
-<li>A <code>wrangler.toml</code> in the repo root that declares the build output directory <em>replaces the dashboard's entire environment</em> — including the secrets. The site built and then could not reach its own database. There is no root <code>wrangler.toml</code> now, on purpose.</li>
-<li><code>$env/dynamic/private</code> returns undefined in Pages Functions. Private values have to come through <code>$env/static/private</code>, which resolves at build time, which in turn means every environment that builds needs every secret present or the build fails on the first import.</li>
-</ul>
-<p>Related, and the reason this took longer to diagnose than it should have: a blank page immediately after a deploy is usually edge propagation, not a bug. Chunks 404 for a minute or two, and one missing chunk on a client-rendered page is a blank document. Wait, hard-reload, then debug.</p>
-		`,
-  },
-  {
-    slug: 'cleanup-2026-08',
-    title: '3,194 Lines Deleted, a Job Queue, and a Rule the Linter Enforces',
-    date: '2026-08-31',
-    category: 'update',
-    excerpt:
-      'A cleanup week with nothing a reader can see: dead code deleted, the library restructured into layers with the import direction enforced by lint, status changes moved into the database, and the copy-paste pipeline commands replaced by a job queue and a worker that holds no credentials.',
-    content: `
-<p>Every visible feature this project ships gets slower to build if this work never happens. One commit range removed 3,194 lines and added 155.</p>
-
-<h2>Layers, enforced</h2>
-<p>The library is now five directories with one allowed import direction: pure helpers, then data access, then the map runtime, then the product surfaces, then the routes. Generic UI primitives may import none of it. The rule is a lint error rather than something a reviewer is supposed to notice, which is the only version of an architecture rule that survives a busy week. Features declare their shared seams the same way — one feature reaching into another's internals now fails the same check.</p>
-
-<h2>Status changes belong to the database</h2>
-<p>Validating an extraction, approving a footprint, claiming a job: those used to be an API route reading a row, deciding, and writing it back. They are now functions inside Postgres, callable only by the service role. The queue claims work with a locking select that skips locked rows, so two workers cannot take the same job. Anything that writes has one code path instead of one per caller.</p>
-
-<h2>Enqueue, never execute</h2>
-<p>Pipeline work used to be a CLI command the page printed for you to paste into a terminal. It is now a row in a job queue: the page returns immediately, and a worker claims the job when one is free. The worker holds <em>no database credentials</em> — it authenticates with a minted key and talks to the API, which owns the writes. A machine with a GPU can run the segmentation jobs and nothing else, from a notebook, without ever seeing the service key.</p>
-
-<h2>The leak this found</h2>
-<p>Consolidating visibility onto one model — draft, public, featured — surfaced that draft maps were readable anonymously. Unpublished scans, some from institutions whose terms we are careful about, were one API call away from anyone. Fixed the next day; drafts are now visible only to a signed-in user, and a published map must carry a georeference or it cannot be published at all.</p>
-<p>Alongside it: contributions are rate-limited, submitted stories go through a review queue instead of appearing directly, and a share page for each published map is server-rendered so a link preview works without running JavaScript.</p>
-
-<h2>Tests, finally</h2>
-<p>A browser smoke suite that reads production without writing to it, a set of pure checks that ride the same runner, and — separately — write-path tests against a local database stack that refuses to run unless the URL it is given is a loopback address. Continuous integration runs the type-checker and the build on every push. The write tests found a broken trigger on their first run, which is the return on the whole exercise.</p>
-		`,
-  },
-  {
     slug: 'ocr-audit-2026-08',
     title: 'Nine Faults in the OCR Pipeline, and a Gate So the Next Change Is Measured',
     date: '2026-08-10',
+    topic: 'extraction',
     category: 'research',
     excerpt:
       'An audit of the OCR pipeline found nine problems, including two coordinate conventions living in one database column and a permission that let any signed-in user rewrite a label. The more useful outcome is the eval harness: a core-loop change now has to beat a measured baseline before it ships.',
@@ -528,71 +459,10 @@ export const posts: BlogPost[] = [
 		`,
   },
   {
-    slug: 'explore-and-trip-2026-06',
-    title: 'A Front Door for the Maps, and a URL for a Printed QR Code',
-    date: '2026-06-01',
-    category: 'update',
-    excerpt:
-      'The viewer got an entry point that asks what you came for, a coverage lookup that answers whether the archive has anything where you are standing, and a guided tour. Story playback moved to its own stable URL so a printed QR code has something durable to point at.',
-    content: `
-<p>Two small releases, both about arriving rather than about capability.</p>
-
-<h2>An entry point</h2>
-<p>The map viewer opened onto a map and a catalog and expected you to know what to do. It now opens with a chooser — browse the archive, look up where you are, or take a short guided tour — and remembers that you have seen it, so it appears once.</p>
-<p>The coverage lookup is the useful half: it answers the first question a visitor from Ho Chi Minh City actually has, which is whether the archive holds anything covering the ground under their feet. Sometimes the answer is no, and it is better to say so in a sentence than to leave someone panning around an empty map.</p>
-
-<h2>A URL that can be printed</h2>
-<p>Story playback — a route with stops, meant to be walked with a phone — is now its own page per story, at a stable address. The reason is physical: a QR code on a printed card or a wall label cannot be re-pointed after it is printed. Everything else in the app is free to move; that URL is not.</p>
-<p>Honest state: one story exists to play. The tool works, the format works, and there is a single walk in the archive to try it on.</p>
-
-<h2>Two weeks later, the boring half</h2>
-<p>Mid-June cleaned up what the release exposed. The catalog had three search implementations that behaved differently; they are one engine now. The coverage lookup learned about draft maps, so staff see the unpublished sheets they are working on and the public does not. Map editing came back into the catalog for admins and moderators, where it belongs, instead of living on a separate page. And the "Looking up maps…" spinner that never stopped spinning when a lookup returned nothing was fixed — the version of a bug that makes an app feel broken rather than empty.</p>
-		`,
-  },
-  {
-    slug: 'layer-stack-2026-05',
-    title: 'Rebuilding the Map Viewer Around a Single Concept: the Layer Stack',
-    date: '2026-05-24',
-    category: 'update',
-    excerpt:
-      'A short post on a long refactor. The map viewer had grown three overlapping mental models — active map, base map, compare set — each with their own UI surface, each leaking into the others. We collapsed them into one Photoshop-style layer stack with a single store, then redesigned mobile around two labeled bottom drawers.',
-    note: 'September 2026 — the route in this post, <code>/view</code>, is now <code>/explore</code>: a later merge folded twenty-three pages into sixteen and turned modes into query params. The layer stack itself is unchanged and is what /explore still renders.',
-    content: `
-<p>If you opened <code>/view</code> a week ago and tried to put one historical map under another and a third on top to compare, you would have used three different buttons in three different places, talking to three different stores, rendered by three different components. It worked, but only if you already understood the model. New users didn't. Even we kept tripping on it.</p>
-<p>This post is about the cleanup: what was wrong, what we replaced it with, and the mobile UX that fell out of doing the work properly.</p>
-
-<h2>What was wrong</h2>
-<p>The state for "what the map is showing" was split across three stores:</p>
-<ul>
-<li><strong><code>mapStore.activeMapId</code></strong> — the single overlay historical map (set by clicking a catalog row)</li>
-<li><strong><code>mapStore.baseMapId</code></strong> — a separate slot for a historical map used as the base layer (set by a "B" button)</li>
-<li><strong><code>compareStore.ids[]</code></strong> — additional overlays for compare/stack modes (set by a "+" button)</li>
-</ul>
-<p>Three writes, three renderers (<code>HistoricalOverlay</code>, <code>HistoricalBaseLayer</code>, a manual <code>StackedOverlay</code> loop), three concepts the user had to keep straight. On top of that, the bottom map toolbar had its own "view mode" (Overlay/Lens/Dual) AND "compare mode" (Split/Stack) — and Split and Dual rendered the same thing, while Stack and the default "show two overlays" did the same thing differently. The opacity slider in the toolbar only controlled one of the layers; the others were hard-coded at 0.6. So toggling between modes changed which thing was opaque-controllable in confusing ways.</p>
-<p>This is what happens when features land sequentially without revisiting the model.</p>
-
-<h2>The new mental model</h2>
-<p>One concept: a <strong>layer stack</strong>, exactly like Photoshop. There's a <em>base</em> at the bottom (Maps, Satellite, or None) and zero-to-ten <em>overlays</em> stacked on top. Each overlay has its own opacity slider, visibility toggle, remove button, and drag handle for reordering. The catalog has two actions per row: click the row replaces the stack with this one map, and the "+" button adds to the stack alongside whatever's there.</p>
-<p>Display mode (Stacked / Lens / Side-by-side) is now orthogonal to the stack contents — it's how the stack is shown, not what's in it. Side-by-side drops the topmost overlay in the right pane, so you can flick between "with this top map" and "without" by looking left vs. right. The top two layers get a small L / R badge so it's obvious which one is which.</p>
-<p>Internally, this collapsed three stores into one (<code>layersStore</code>) and three renderers into one (<code>LayerRenderer</code>). Persistence to <code>localStorage</code> means your stack survives a refresh, which is a small thing that matters a lot when you're comparing maps.</p>
-
-<h2>The cleanup was bigger than the new feature</h2>
-<p>The actual layer-stack work was maybe a third of this commit. The other two thirds were deletion: <code>compareStore</code>, <code>CompareTray</code>, <code>HistoricalOverlay</code>, <code>HistoricalBaseLayer</code>, <code>StackedOverlay</code>, <code>MapToolbar</code>, the floating basemap toggle, the active-info card, the "Back to Catalog" sidebar link, and a couple hundred lines of orphaned CSS in <code>tool-page.css</code>. Net change: +2,543 / −2,334 across 34 files. Roughly break-even line-wise; substantially less surface area.</p>
-<p>One of the warnings about premature abstraction is that the abstractions stop being neutral — they start nudging future code into shapes that fit them. <code>compareStore</code> was that. Anything to do with multiple maps got routed through "compare," which made it hard to think of layers as a generic stack. Deleting it freed us to think about layers as layers.</p>
-
-<h2>Mobile got rebuilt around two drawers</h2>
-<p>Once layers were a stack, the desktop sidebar split into two halves — layer controls on top, browse catalog on the bottom — at a 40/60 ratio. On mobile, we couldn't fit both at once, but tabs felt wrong: users coming from the map don't want to lose the map to read a list. So the answer was two bottom drawers, stacked: one labeled <strong>🗺️ Layers</strong>, the other <strong>📋 Browse</strong>. Both labels are always visible at the bottom of the screen. Tap one, it slides up to 70vh; tap again or tap the backdrop, it slides back down. The labels stay pinned at the bottom of each drawer so you never lose orientation.</p>
-<p>This came out of a small reusable component, <code>MobileDrawer.svelte</code>, that takes a label, an icon, and an open boolean. Most of the complexity that used to live in <code>ToolLayout</code>'s mobile branch is now just two instances of that component plus an open-drawer state.</p>
-
-<h2>Why this post exists</h2>
-<p>VMA is a small project run on volunteer time. The pace of feature work means it's easy to add things and never look back. But complexity compounds — every new feature that lands on a confused model multiplies the confusion. Spending a week to rip out three half-baked abstractions and replace them with one good one is rarely the loudest commit, but it's often the most useful. The next person to touch the viewer — possibly future-me, possibly a new contributor — will hopefully look at <code>layersStore</code>, understand it in two minutes, and add their feature without breaking anything else.</p>
-<p>If you want to try it: open <a href="/explore" target="_blank">/explore</a>, click any map in the catalog to load it, click "+" on another to stack them, drag layers to reorder, and switch between Stacked / Lens / Side-by-side from the panel header. On a phone, the two drawers sit at the bottom and behave like the rest of mobile internet. That's it. That's the whole interface.</p>
-		`,
-  },
-  {
     slug: 'scout-pipeline-2026-05',
     title: 'Scouting 3,373 Maps: Building a Discovery Pipeline for Vietnam Cartography',
     date: '2026-05-16',
+    topic: 'sources',
     category: 'update',
     excerpt:
       'We built a multi-source discovery pipeline that pulls Vietnam-related map records from BnF Gallica, Humazur, David Rumsey, and the Library of Congress into a single reviewable grid. 3,373 candidates surfaced — 758 high-confidence — now curatable from /admin?tab=scout with thumbnails, scoring, and one-click bulk-ingest into the catalog.',
@@ -649,6 +519,7 @@ export const posts: BlogPost[] = [
     slug: 'tonkin-topographic-series-2026-05',
     title: 'Ingested: 62 Tonkin Topographic Sheets (1903–1927)',
     date: '2026-05-14',
+    topic: 'sources',
     category: 'announcement',
     excerpt:
       "A batch of 62 colonial-era topographic sheets covering the Red River delta — Hà Nội, Hải Phòng, Nam Định, Thanh Hóa, and surrounding provinces — has been tiled to R2 and ingested as drafts. All from the Service Géographique de l'Indochine, surveyed between 1903 and 1927.",
@@ -670,81 +541,10 @@ export const posts: BlogPost[] = [
 		`,
   },
   {
-    slug: 'mid-april-2026-platform-notes',
-    title: 'Platform Notes: Universal IIIF, Gemini OCR, and the MapShell Refactor',
-    date: '2026-04-18',
-    category: 'update',
-    excerpt:
-      "Self-hosted tiles on R2 for better performance, a Gemini-powered OCR pipeline for toponym discovery, and a core architecture refactor around MapShell. April's updates focus on scaling our data foundation and unifying the user experience.",
-    note: 'September 2026 — three corrections. The OCR pass is called “Project Scout” here; a month later we shipped an unrelated map-discovery tool also called Scout, and the name in this post is the confusing one. The tile-speed figure was an impression from clicking around, not a benchmark. And the Label tool listed under MapShell was retired in the route merge.',
-    content: `
-<p>Stability in a research archive comes from two places: the reliability of the data sources and the clarity of the interface. This week's updates address both, moving us away from reliance on institutional IIIF servers and toward a unified architecture that can support our next phase of growth.</p>
-
-<h2>Universal IIIF: Solving the "Paris Latency" Problem</h2>
-<p>For months, our performance has been throttled by the physical distance between our users and the primary scans hosted at the BnF in Paris. While Gallica is an invaluable partner, their IIIF Image API wasn't designed for high-concurrency tile requests from Southeast Asia. Furthermore, the mismatch between IIIF v2 (Gallica) and IIIF v3 (modern standards) required increasingly complex workarounds in our client code.</p>
-<p>We've solved this by deploying a custom <strong>Cloudflare Worker and R2 backend</strong>. When a map is mirrored to our internal <code>iiif.maparchive.vn</code> service, we fetch the source image, tile it ourselves, and host it on the edge. The worker acts as a universal IIIF translator, serving perfect v3-compliant <code>info.json</code> manifests regardless of the original source. The result is a nearly 10x improvement in tile load times and a much simpler display layer.</p>
-
-<h2>Project Scout: Gemini OCR for Map Discovery</h2>
-<p>Georeferencing a map is only the first step. To make these maps searchable, we need to extract the text—street names, administrative boundaries, and landmark labels. Doing this by hand across a whole collection is impossible.</p>
-<p>We've introduced <strong>Project Scout</strong>, an OCR pipeline powered by Gemini 3 Flash. Unlike standard OCR, Scout is tuned for the specific typography and layout of historical maps. It runs in two passes: a low-resolution "Scout Pass" to identify major features and a high-resolution "Detail Pass" for precise bounding boxes. We're already seeing high-accuracy extractions from the 1882 cadastral survey, which are being used to seed our search index and knowledge graph.</p>
-
-<h2>MapShell: A Unified Architecture</h2>
-<p>As we added more tools—Trace, Label, Review, Georef—our frontend code began to fragment. Each tool was managing its own OpenLayers instance, leading to inconsistent behavior and state drift.</p>
-<p>The new <strong>MapShell</strong> architecture modularizes the map engine. By using Svelte context to share a single, robust map instance across components, we've unified the user experience. Whether you're in the Catalog, the Annotation tool, or the Story viewer, the map behaves the same way, respects the same global state, and shares the same high-performance overlay logic. This refactor reduced the codebase size while making it significantly easier to build new collaborative features.</p>
-
-<h2>Route Groups and Editorial Polish</h2>
-<p>Finally, we've reorganized the application's URL structure using SvelteKit route groups. This separates our <code>(editorial)</code> pages (like this blog, the about page, and the catalog) from the full-screen <code>(app)</code> tools. This separation allows us to apply distinct layout strategies—like the clean, typography-focused look of the editorial site vs. the dense, data-rich interface of the contribution tools—without cluttering the code with conditional logic.</p>
-<p>The roadmap for the rest of April is clear: batch processing the remaining colonial maps through the R2 mirror and scaling up the OCR extraction to build our first comprehensive street-name index.</p>
-`,
-  },
-  {
-    slug: 'platform-notes-april-2026',
-    title: 'Platform Notes: Retiring a Pipeline and Rebuilding the Data Foundation',
-    date: '2026-04-10',
-    category: 'update',
-    excerpt:
-      'The L7014 pipeline is done and its code is gone. In its place: a modular maps data layer with proper source provenance, multi-IIIF support, and metadata backfilled for all 37 maps in the collection. What we built, why we built it that way, and what it reveals about running a research archive as software.',
-    content: `
-<p>Most software projects accumulate features. Research archives accumulate debt. The distinction matters: features add capability; debt is the difference between what the code says and what the project actually needs. This month we settled a significant account.</p>
-
-<h2>Retiring the L7014 pipeline</h2>
-<p>The US Army L7014 georeferencing pipeline — five API routes, two utility modules, a datum correction library, a propagation algorithm — has been removed from the codebase. Not archived, not commented out. Deleted.</p>
-<p>This is the right outcome. The pipeline completed its mission: 500+ sheets georeferenced, datum-corrected from Indian 1960 to WGS84, uploaded to Internet Archive, served over IIIF. The work is done and permanent. The code that produced it does not need to persist in a codebase built around different problems. Keeping it would have meant maintaining it, explaining it to contributors, and treating a completed batch job as if it were ongoing infrastructure. It wasn't. It was a one-time construction project and the building is standing.</p>
-<p>The two functions that were genuinely generic — building a W3C Georeference Annotation from IIIF source and GCP corners, and fetching IIIF info.json with retry logic — have been moved to <code>src/lib/iiif/iiifImageInfo.ts</code>, where they belong. Everything else is gone. The codebase is materially smaller and the remaining code is materially clearer about what the project does.</p>
-
-<h2>What the cleanup revealed</h2>
-<p>Removing the pipeline exposed a design assumption that had been quietly propagating errors. The <code>allmaps_id</code> column — the Allmaps annotation identifier that links a map image to its georeferencing — had been copied onto two other tables, <code>label_tasks</code> and <code>footprint_submissions</code>, as a convenience. The idea was that queries involving footprints wouldn't need a join to the maps table to find the annotation URL.</p>
-<p>In practice, the copies drifted. When an annotation was updated, the copy wasn't. We found a footprint submission where the <code>map_id</code> foreign key pointed to "Saigon &amp; Surroundings (1882)" but the denormalized <code>allmaps_id</code> pointed to the "Plan Cadastral (1882)" — a different map entirely. The join was cheap. The denormalization was expensive and wrong.</p>
-<p>Both copies have been removed. The join is now required. The principle is the same one that governs how we store building footprints: a fact belongs in one place, and dependent data is computed on demand. Pixel coordinates + georeferencing annotation = geographic coordinates. Map UUID + maps table = annotation URL. Neither result needs to be stored separately.</p>
-
-<h2>The maps data layer</h2>
-<p>The more substantial work was rebuilding how maps are described and sourced. The original <code>maps</code> table had nine columns: an ID, name, type, summary, description, thumbnail, featured flag, year, and the Allmaps annotation identifier. This was enough to display a catalog and load an overlay. It was not enough to treat a map as an archival object with provenance.</p>
-<p>Fourteen columns have been added, grouped into three concerns.</p>
-<p><strong>Source provenance.</strong> <code>source_type</code> (the originating institution: BnF, EFEO, Internet Archive, etc.), <code>collection</code> (the human-readable collection name), <code>source_url</code> (the canonical page at the institution — a citable URL, not an API endpoint), and <code>ia_identifier</code> for Internet Archive items specifically. A BnF Gallica map now carries a link to its Gallica record. A researcher citing a building footprint derived from that map can trace the provenance chain: footprint → annotation → map → Gallica record. That chain didn't exist before.</p>
-<p><strong>IIIF metadata.</strong> <code>iiif_manifest</code> and <code>iiif_image</code> store the manifest and image service URLs. These were previously implicit — reconstructed from the Allmaps annotation on every request. They're now first-class fields, with a corresponding <code>map_iiif_sources</code> table that lets a map have multiple IIIF image sources: the original BnF scan, a re-uploaded copy on Internet Archive for better tile performance, a self-hosted version for maps with restrictive access terms. One is designated primary; the others are ordered fallbacks. The primary source's URLs are kept in sync on the parent row via a database trigger.</p>
-<p><strong>Classification and coverage.</strong> <code>map_type</code> separates what the map is (cadastral, topographic, city plan, panorama) from the city it depicts. <code>bbox</code> stores the geographic bounding box for spatial queries. <code>status</code> tracks the lifecycle: pending georeferencing → georeferenced → processing → published. The old <code>type</code> column, which contained city names like "Saigon-HCMC", remains for backward compatibility while we migrate.</p>
-
-<h2>Multiple IIIF sources per map</h2>
-<p>The multi-source design deserves a note. This is not about redundancy for its own sake. It's about the gap between where a map lives archivally and where it should be served from operationally.</p>
-<p>BnF Gallica serves excellent scans, but the IIIF Image API response times from Paris are slow for tile-by-tile loading from Southeast Asia. For most of our maps, the scan lives on BnF; a IIIF-compatible copy lives on Internet Archive, which has edge caching. The system records both sources, marks one primary, and can switch without losing the provenance link to the original institution.</p>
-<p>The same pattern applies to maps with complicated access terms. EFEO maps, for instance, may be freely downloadable but not freely redistributable. Keeping the BnF or EFEO source as the canonical record, with a self-hosted copy for serving, lets the display layer do the right thing without the data layer pretending the institutional relationship doesn't exist.</p>
-
-<h2>Metadata backfill: 37 maps, 20 minutes</h2>
-<p>The new fields are only useful if they're populated. For all 37 maps in the current collection, we ran an automated backfill: fetch the Allmaps annotation, extract the IIIF image service URL, detect the source institution from URL patterns, fetch the IIIF manifest, parse title/creator/date/rights, compute a thumbnail URL, and write everything back. For the 20 BnF Gallica maps, the canonical Gallica page URL is derivable from the manifest URL arithmetically — the ark identifier is the same, the path prefix is different. All 20 were filled in without manual lookup.</p>
-<p>The 17 Internet Archive maps require manual source attribution. These were often scanned from physical copies at various institutions and uploaded without structured provenance metadata — the IA manifest might say "1882" as a title. We're going through these individually to establish where the original scan came from. That's the remaining gap.</p>
-
-<h2>What changed in the codebase structure</h2>
-<p>Beyond the maps domain, the reorganization consolidated several modules that had accumulated around the pipeline and early prototyping: a <code>pipeline/</code> module became two functions in <code>iiif/</code>; a <code>studio/</code> module became one file in <code>annotate/</code>; a <code>viewer/</code> module merged into <code>map/</code>; a <code>core/</code> module merged into <code>utils/</code>. Styles moved from a <code>lib/styles/</code> directory that required relative imports to <code>src/styles/</code> with a <code>$styles</code> alias. Seven orphaned components were deleted. The type checker now reports zero errors on the full build.</p>
-<p>None of these changes are visible to users. They're the kind of changes that make the next visible change easier to ship.</p>
-
-<h2>What's next</h2>
-<p>The maps data layer is the foundation for the catalog redesign — filter by city, by type, by collection, by coverage area. That's the next front-end milestone. In parallel: the <code>supabase/types.ts</code> generated types need regenerating to reflect the new schema, and the admin map-editing UI needs updating to surface the new fields. We're also mid-way through attributing the 17 IA maps to their original institutions — if you know where the 1863 "Plan du port de Saigon" or the 1882 "Saigon &amp; Surroundings" were first scanned, tell us.</p>
-		`,
-  },
-  {
     slug: 'buildings-as-ground-control',
     title: 'Buildings as Ground Control: A New Method for Vectorizing Colonial Maps',
     date: '2026-03-13',
+    topic: 'extraction',
     category: 'research',
     excerpt:
       'The 1882 and 1898 Saigon maps share hundreds of the same buildings. We use those stable structures as automatic ground control points — letting maps georeference each other, and producing a 1880–1900 building dataset as a byproduct.',
@@ -804,32 +604,10 @@ export const posts: BlogPost[] = [
 		`,
   },
   {
-    slug: 'march-2026-update',
-    title: "March 2026 Update: Maps, Methods, and What's Next",
-    date: '2026-03-10',
-    category: 'update',
-    excerpt:
-      "Featured in Saigoneer. Automated 500+ L7014 maps. Now planning the knowledge graph, 3D pipeline, and community tier system. Here's where things stand.",
-    note: 'September 2026 — no tier system was ever built: there are no Photo Hunter or Cartographer roles, and no photogrammetry mission has run on any of the five landmarks. The 500+ L7014 sheets are georeferenced and served from Internet Archive, but were never ingested into this catalog, which holds 39 published sheets. The knowledge graph is still a design document. This was also the only monthly digest.',
-    content: `
-<p>This was meant to be the first monthly digest. The rule: two paragraphs, no slide decks, no meetings requested. What shipped, what didn't, what's next.</p>
-
-<h2>What shipped</h2>
-<p>The <strong>L7014 pipeline is complete and archived</strong>. 500+ US Army maps of Vietnam are georeferenced, datum-corrected (Indian 1960 → WGS84), and served over IIIF. The propagation algorithm — using seed maps to extrapolate corners across the regular grid — eliminated manual GCP placement for roughly 90% of the series. This work is done; the pipeline code has been retired now that the series is fully processed.</p>
-<p>We were <strong>featured in Saigoneer</strong> (January 2026), Vietnam's leading English-language culture publication. The coverage framed the project clearly: we're not building a map app, we're building the spatial memory of a city most of the world has only seen in wartime. It brought the first readers who were not already looking for us.</p>
-
-<h2>What didn't ship</h2>
-<p>The knowledge graph is fully designed (schema, predicates, temporal encoding, source types) but not yet built. Community tracing UI exists as a label studio but lacks the gamification layer needed to attract contributors at scale. The 3D pipeline is planned in detail — we've adapted the Morlighem (TU Delft 2021) method to our IIIF output — but Phase 3 starts after Phase 1 footprints are in hand.</p>
-
-<h2>What's next</h2>
-<p><strong>Phase 1</strong> focus: ingest 30–50 colonial maps from BnF Gallica/EFEO, vectorize map features into geometry, build the community tracing UI with Photo Hunter + Cartographer tiers, launch the first photogrammetry missions for 5 landmark buildings (Notre Dame, City Hall, Central Post Office, Opera House, Ben Thanh Market). First public footprint dataset target: 1900 Saigon core.</p>
-<p>We're actively looking for: a part-time French-reading researcher to work with ANOM/BnF archival sources, OSM mappers interested in historical Saigon tracing, and Blender artists for landmark 3D modelling. If that's you — or if you know a funder with a confirmed fit (French Institute, EFEO, Wikimedia, Asia Foundation) — say hello.</p>
-		`,
-  },
-  {
     slug: 'dissecting-space-six-layer-methodology',
     title: 'Dissecting Space: The Six-Layer Method Behind the Archive',
     date: '2026-03-05',
+    topic: 'extraction',
     category: 'research',
     excerpt:
       "How we treat a historical city as a data stack — translating the modern world's six-layer spatial model into a framework that works with 19th-century maps, panoramic paintings, and archival photos.",
@@ -872,6 +650,7 @@ export const posts: BlogPost[] = [
     slug: 'how-the-georef-pipeline-works',
     title: 'How GCP Propagation Georeferences a Whole Map Series',
     date: '2026-02-01',
+    topic: 'extraction',
     category: 'research',
     excerpt:
       'A plain-language explanation of the GCP propagation algorithm that turns a 500-sheet military map series into an automatically georeferenced archive.',
@@ -896,6 +675,7 @@ export const posts: BlogPost[] = [
     slug: 'saigoneer-feature',
     title: "We're in Saigoneer — and What It Means",
     date: '2026-01-15',
+    topic: 'press',
     category: 'announcement',
     excerpt:
       "Saigoneer covered us in January 2026. Here's the project vision in plain language — recovering the body and soul of a city lost to wartime imagery.",
@@ -933,4 +713,19 @@ export const CATEGORY_COLORS: Record<BlogPost['category'], string> = {
   research: 'var(--color-green)',
   community: 'var(--color-orange)',
   announcement: 'var(--color-purple)',
+};
+
+/**
+ * Build notes that moved to `/changelog` (the version that covers each). The
+ * post page sends these old addresses there with a 301 instead of a 404.
+ */
+export const MOVED_TO_CHANGELOG: Record<string, string> = {
+  'march-2026-update': '4.1',
+  'platform-notes-april-2026': '5.0',
+  'mid-april-2026-platform-notes': '5.0',
+  'layer-stack-2026-05': '5.1',
+  'explore-and-trip-2026-06': '5.2',
+  'cleanup-2026-08': '6.0',
+  'self-hosted-basemap-2026-09': '7.0',
+  'routes-design-ocr-2026-09': '7.0',
 };

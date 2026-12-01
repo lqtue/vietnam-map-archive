@@ -369,6 +369,7 @@ the catalogue.
 | Updates from the archive | Cập nhật từ kho lưu trữ |
 | Latest | Mới nhất |
 | Earlier posts | Bài viết trước |
+| Press | Báo chí |
 | No newsletter | Không có bản tin email |
 | All posts | Tất cả bài viết |
 | Since this was written | Kể từ khi bài viết được đăng |
