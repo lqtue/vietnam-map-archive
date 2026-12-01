@@ -12,21 +12,31 @@ synthetic labels stacked (`compose`), so the gap is in finding the lines, not in
 **What was built.** `tick_v4.py`: v3's enhanced crop, the v2 candidates, plus up to 4 joined pairs (chain A, chain B
 just below it and lined up). Same weights (`tick-nn3/weights.pt`), same scoring. `calibrate_nn_v2.py` takes `V4=1`.
 
-**Results (training and validation sheets only; no test crop used).**
+**Results (training and validation sheets only; no test crop used).** All validation rows below use the same 353
+crops on 19 sheets and 333 erased units: `calibrate_nn_v2.py` / `calibrate_v4s.py` with both harvest dirs
+(`tick-harvest`, `tick-harvest-all`), as v3's own calibration did. An earlier version of this note compared v4 on a
+273-crop subset (`tick-harvest-all` alone) with v3's 353-crop figure; that was not like for like and is replaced here.
 
-| | v3 (tau 3, g -1) | v4 |
+| Reader (rule: no false accept on any unit) | Validation coverage | False accepts |
 |---|---|---|
-| The 103 confirmed crops (all v3 misses, so not a fair sample) | 0 accepted | 29 at tau 3, 28 at tau 4, 24 at tau 6 |
-| Validation coverage, rule: no false accept (273 crops, 256 erased units) | 77.1% at tau 3 | 75.8% at tau 6 |
-| Validation, tau 3, g -1 | 77.1%, 0 false accepts | 78.8%, 1 false accept |
-| Validation, tau 6, g -1 | 73.9%, 0 | 75.8%, 0 |
+| v3 (tau 3, g -1; the `tau_s` = infinity row of `calibration-v4s-353.json`) | 77.05% | 0 |
+| v4, one threshold (tau 6, g -1; `calibration-353.json`) | 75.35% | 0 |
+| v4s: tau 3, g -1 for ordinary candidates; tau_s 6, g_s -0.5 for joined ones (`calibration-v4s-353.json`) | 78.19% | 0 (upper 0.44%) |
 
-**Answer.** Joining recovers about a quarter of the confirmed stacked misses, but the extra candidates give more
-chances to accept a wrong value, so the zero-false-accept rule forces a wider margin (tau 6) and validation coverage
-ends 1.3 points *below* v3's. That is about 3 crops of 273, within noise, so there is no gain to show.
+On the 103 confirmed crops (all v3 misses, hence not a fair sample, and the dev set for this idea): v4 accepts 29
+at tau 3, 28 at tau 4, 24 at tau 6. v3 accepts none.
 
-**So what.** Do not spend a gate 4 on this version. A separate, stricter threshold for joined candidates might keep
-the gain; that is a small calibration change, not run. It would need a fresh blind gate to claim.
+**Answer.** One threshold for both kinds of candidate loses 1.7 points against v3 (more candidates, more chances to
+accept a wrong value, so the margin has to widen). A separate threshold for the joined candidates gains 1.1 points,
+about 4 crops of 353. That gain was chosen from a 24-point grid on top of v3's own sweep, on 19 sheets, so it is
+the size of the noise. Not a claim.
+
+**Order of work (stated plainly).** `calibrate_v4s.py` carried its selection rule in its docstring, but the script
+was written and first run in the same step and committed after the run. The pre-registration is therefore weaker
+than for gates 1 to 3. No test crop was used.
+
+**So what.** Do not spend a gate on v4 or v4s. If a v4s gate is ever run, freeze the rule and commit it first, draw
+with a new seed, and leave out gates 1 to 3 and every crop shown on the yes/no page.
 
 **Data.** Yes/no answers: `work/indochine-100k/tick-gemini-train/answers.json` (103 y, 4 s), untracked. Gemini 3.1
 reads and the $0.19 call log sit beside it. Calibration: `work/indochine-100k/tick-nn3v4/calibration.json`.

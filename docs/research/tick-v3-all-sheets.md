@@ -19,6 +19,9 @@ For comparison, the Tesseract harvest on 2026-11-30 had 0 of 360 sheets with 2+ 
 **Why the two groups differ.** Partly explained, partly not.
 
 - 24 of the other sheets are not in the first harvest (191 crops, 39.3% accepted). These sheets were added later.
+  They are not unseen: 41 of their crops (on 19 of the 24 sheets) were Tesseract-attributed and used in v2's
+  training (`tick-nn3/tess-v2.json`, `attribute()`). Five have no trained crop; no clean unseen Indochine sheets
+  exist beyond the 179 test sheets, which are the ones gates 1 to 3 reused.
 - Without them the other sheets reach 75.0% of crops, against 80.7% on the test sheets. About 6 points stay
   unexplained. Latitude on the other sheets is the weakest cell (69%, against 81% on the test sheets).
 - The test sheets were drawn for hand labelling, not at random from all 348. So the gate's bound holds for
@@ -26,6 +29,8 @@ For comparison, the Tesseract harvest on 2026-11-30 had 0 of 360 sheets with 2+ 
 
 **Limits.**
 
+- An accept means v3 accepted the pipeline's expected value, not that it matched a printed label. A sheet printed one
+  grade off its catalogue (329da7e0) would score as a hit.
 - These are accepted ticks, not placements. The geometry step needs sheet tiles, and it has not been run.
 - The 1.00% false-accept bound (gate 3) is for test-sheet crops. It is not shown for the other sheets.
 - The accepted ticks on training sheets are not independent of training.
