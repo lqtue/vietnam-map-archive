@@ -616,6 +616,12 @@
         <h2 class="band-title">{$t('Where things stand')}</h2>
         <p class="band-note">{$t('Counted from the archive database')}</p>
         <p class="band-desc">
+          {$t('{N} sheets are public, and {D} more are drafts, not yet public.', {
+            N: num(stats.published),
+            D: num(stats.drafts),
+          })}
+        </p>
+        <p class="band-desc">
           {$t(
             '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.',
             { S: stats.surveys, H: num(stats.surveySheetsHeld), T: num(stats.surveySheets) }
