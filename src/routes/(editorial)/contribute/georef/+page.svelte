@@ -68,7 +68,7 @@
     sub="Place control points in the Allmaps Editor to anchor each map to real-world coordinates. No specialist software needed — just a browser."
   >
     <svelte:fragment slot="eyebrow"
-      ><a href="/contribute" class="chip-back">← Contribute</a></svelte:fragment
+      ><a href="/contribute" class="chip-back">Contribute</a></svelte:fragment
     >
     <svelte:fragment slot="title">
       {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span

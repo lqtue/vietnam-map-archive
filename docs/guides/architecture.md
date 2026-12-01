@@ -68,6 +68,7 @@ The group in parentheses is the SvelteKit layout group, not part of the URL. Bot
 | `/catalog/institutions/[slug]` | One holding institution: its series, published maps and external source records | `src/routes/(editorial)/catalog/institutions/[slug]/` |
 | `/catalog/cartomundi/[id]` | One CartoMundi series: its sheets and item-level rights evidence | `src/routes/(editorial)/catalog/cartomundi/[id]/` |
 | `/changelog` | Every release, from `releases.ts` | `src/routes/(editorial)/changelog/` |
+| `/research` | Research topics, cards and projects, from `cards.ts`; `tests/research.spec.ts` checks every cited path | `src/routes/(editorial)/research/` |
 | `/directory` | All pages, one list (the palette destinations) | `src/routes/(editorial)/directory/` |
 | `/screens` | Every design-system component on one page; for whoever builds the UI | `src/routes/(editorial)/screens/` |
 | `/login`, `/profile` | Sign in; the signed-in reader's own page (303 to `/login` without a session) | `src/routes/(editorial)/{login,profile}/` |
@@ -161,7 +162,7 @@ Google retired the sitelinks searchbox.
 say so itself.
 
 - `(editorial)` — public pages with nav/footer: `/`, `/catalog`, `/catalog/[id]`,
-  `/catalog/place/[name]`, `/about`, `/blog`, `/blog/[slug]`, `/directory`, `/screens`, `/profile`,
+  `/catalog/place/[name]`, `/about`, `/research`, `/blog`, `/blog/[slug]`, `/directory`, `/screens`, `/profile`,
   `/login`, `/contribute`, `/contribute/georef`, `/admin`. There is no `/signup`.
 
 **/catalog is one column, top down** (Sept 2026). It was a 260px `FacetRail` of counted chips beside
@@ -241,7 +242,7 @@ Four registers. The register decides the shell and the CSS.
 
 #### Editorial
 
-`/`, `/about`, `/blog`, `/blog/[slug]`, `/catalog`, `/contribute`, `/contribute/georef`, `/login`,
+`/`, `/about`, `/research`, `/blog`, `/blog/[slug]`, `/catalog`, `/contribute`, `/contribute/georef`, `/login`,
 `/profile`, `/admin?tab=bulk`, `/admin?tab=scout`.
 
 Nav and footer come from the group layout, so a page renders only its own body:
@@ -766,7 +767,14 @@ longer opens on. Each shot is written twice, at 1600 and 800, and `HeroDemo` is 
 controls before shooting — the nav is sticky, so Playwright photographs it along with the map
 otherwise.
 
-`src/lib/features/explore/HeroDemo.svelte` is the section (`#how-it-works`, between the catalog and
+**Retired from the front page (Dec 2026).** `#how-it-works` is now
+`src/lib/features/explore/HowItWorks.svelte`: the four steps from `CONCEPT.md` (put in place, read,
+link, check), three with a real screenshot from `scripts/gen/gen-how-it-works-shots.mjs` and check as
+text, each with its count from `$lib/server/siteStats`. Nothing in it loads a map. `HeroDemo`,
+`HeroMap`, `HeroSequence` and the clip stay in the tree unused, and `gen-hero-still.mjs` cannot run
+until something renders `HeroDemo` again; what follows describes them as they were.
+
+`src/lib/features/explore/HeroDemo.svelte` was the section (`#how-it-works`, between the catalog and
 the band). **What plays by default is a clip, not the map** (Sept 2026).
 `scripts/gen/gen-hero-video.mjs` records the real section, so the clip is the same four beats — 699 kB
 at 1200px, 298 kB at 800px, against ~179 kB of JavaScript plus ~390 kB of basemap before OL draws a
@@ -1267,8 +1275,8 @@ Component `<style>` blocks carry layout/positioning; every colour, border and sh
 `src/routes/(editorial)/+layout.svelte`, so a new editorial page only needs the links added in
 `src/lib/ui/NavBar.svelte` and `src/lib/ui/EditorialFooter.svelte`.
 
-**The top bar is two tiers.** `Catalog · About · Blog` sit in the bar itself; every tool is behind
-one `Tools ▾` menu, which also carries the staff rows (`/scan?mode=shapes&tab=validate` and
+**The top bar is two tiers.** `Maps ▾ · Research · Tools ▾ · Blog · About` make the bar; Maps holds All maps,
+Institutions and the map viewer, and every tool is behind one `Tools ▾` menu, which also carries the staff rows (`/scan?mode=shapes&tab=validate` and
 `/admin?tab=status` for mod, `/screens` for admin) and ends with `All pages → /directory`. The staff
 rows need a role, and `ui` may not import `data`, so `(editorial)/+layout.svelte` resolves it once
 with `fetchUserRole` and passes `role` to `NavBar` — the same reason `CommandPalette` gets it from

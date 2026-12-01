@@ -32,7 +32,7 @@
     <!-- ARTICLE -->
     <article class="article">
       <header class="article-header">
-        <a href="/blog" class="back-link">{$t('← All posts')}</a>
+        <a href="/blog" class="back-link">{$t('All posts')}</a>
         <div class="article-meta">
           <span class="cat-chip" style="background: {CATEGORY_COLORS[post.category]}">
             {CATEGORY_LABELS[post.category]}

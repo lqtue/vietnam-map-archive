@@ -14,6 +14,7 @@
       <a href="/catalog/institutions">{$t('Institution catalog')}</a>
       <a href="/explore">{$t('Map viewer')}</a>
       <a href="/contribute">{$t('Contribute')}</a>
+      <a href="/research">{$t('Research')}</a>
       <a href="/about">{$t('About')}</a>
       <a href="/blog">{$t('Blog')}</a>
       <a href="/changelog">{$t('Version history')}</a>

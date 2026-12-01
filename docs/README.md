@@ -51,6 +51,7 @@ Scripts, datasets and local experiments: the [work directory guide](../work/READ
 | --- | --- |
 | [Strategy](plans/strategy.md) | Product direction and funding |
 | [Theory](plans/theory.md) | The intellectual framework |
+| [Research pages](plans/research-pages-plan.md) | A `/research` page of studies and a Swiss editorial style (plan, Dec 2026) |
 | [Knowledge system](plans/knowledge-system-plan.md) | The object model, its gaps, and every ROADMAP item by layer (§9) |
 | [Data model target](plans/data-model-target.md) | No rebuild: places, feature-to-place links and activities, the tables bets 1a and 2 need |
 | [Model dedup](plans/model-dedup-plan.md) | One fact, one writer: the duplicated series, edition and JSON columns, measured |

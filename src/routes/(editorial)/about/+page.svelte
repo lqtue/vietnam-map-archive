@@ -33,14 +33,14 @@
   <title>About — Vietnam Map Archive</title>
   <meta
     name="description"
-    content="A small volunteer project putting old maps of Vietnam back in place, reading what is printed on them and linking them to the city today. {s.published} sheets are placed so far; this page says what is done and what is not."
+    content="A research project putting old maps of Vietnam back in place, reading what is printed on them and linking them to the city today. {s.published} sheets are placed so far; this page says what is done and what is not."
   />
 </svelte:head>
 
 <div class="page about-page">
   <PageHero
     eyebrow="About"
-    sub="A small volunteer project. We put old maps of Vietnam back on the ground they drew, read what is printed on them, and link each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides; we record who checked it and how often they were right. Saigon is where the work goes deepest: it is the city we live in and the one with the best archives."
+    sub="A research project. It puts old maps of Vietnam back on the ground they drew, reads what is printed on them, and links each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides; the record keeps who checked it and how often they were right. Saigon is where the work goes deepest: it is the city the project is built in and the one with the best archives."
   >
     <svelte:fragment slot="title">
       {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
@@ -64,8 +64,8 @@
           source for free.
         </li>
         <li>
-          <strong>The places are going.</strong> The 2025 merge put old names on new ground, and a building
-          that comes down leaves only what recorded it.
+          <strong>The places are going.</strong> In 2025 Vietnam's 63 provinces became 34, so old names
+          now sit on new ground, and a building that comes down leaves only what recorded it.
         </li>
       </ul>
       <p class="section-desc flow-lead">
@@ -122,10 +122,10 @@
                   >
                 </h3>
                 <p class="figure">
-                  <b>{num(s.labels)}</b> place names read, {num(s.labelsChecked)} checked
+                  <b>{num(s.labels)}</b> readings of printed names, {num(s.labelsChecked)} checked
                 </p>
                 <p class="figure">
-                  <b>{num(s.shapes)}</b> shapes traced by hand, {num(s.shapesApproved)} approved
+                  <b>{num(s.shapesTraced)}</b> shapes traced by hand, {num(s.shapesApproved)} approved
                 </p>
                 <p>Names are read by a machine. Shapes are not yet.</p>
               </li>
@@ -210,7 +210,7 @@
             person’s machine, or for some maps</span
           >
           <span><span class="mark is-planned" aria-hidden="true"></span>Not yet: a design</span>
-          <span>Status as of October 2026.</span>
+          <span>Counts are read from the database when the page loads.</span>
         </figcaption>
       </figure>
 
