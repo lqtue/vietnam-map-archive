@@ -66,3 +66,8 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | Abs, 6, 9 | Series 325 stage 1 | v3 49 of 96, 0 of 184 (97.5% bound 1.98%); v2w 46, 3; Tesseract 40, 11 | `LABELS=tick-labels-325-stage1-checked.json`, `tick-325-blind/out-*-s1.json`, `tess-s1.log` (u); `tick-blind-gate-325.md` | A |
 | 6 | Series 325 labels | 133 labelled, 128 none, 39 cut (41 after check); median 1.6 s, 17.7 min | `tick-labels-325-blind300[-checked].json` | A |
 | 6 | Series 325 v4s (exploratory) | 51 of 96, 1 false accept (#192) | ad hoc | **R** until scripted |
+| Abs, 9 | Series 325 longitude crop boxes | old 15 / 1 cut / 107 none; new 116 / 3 / 4 of 123 (Claude's eye) | `refetch_325_lon_v2.py`, `tick-325-lon-v2-eyecheck.json` | A (one reader) |
+| Abs, 9 | v3 on new longitude crops (exploratory) | 87 of 116, 1 false accept of 120 (#120); stage-1 lon 66 vs 12 | `LABELS=tick-labels-325-lon-v2-claude.json` false_accept.py on `tick-325-lon-v2` (u) | A (labels not blind) |
+| 8 | Catalogue faults found by refusals | sheets 84, 85, 88 W/E boxes swapped (3 of 108); 159 off ~1 sheet; 35 E misprint 115G,20 (Tuệ) | `grid-325/map-crosswalk.json`, `sources/serie-325.json` (u); scan is inline in `tick-blind-gate-325.md` | **R** until scripted |
+| 9 | Frame finder | 47 of 220 sheets pass; 0 of 9 problem crops fixed | `frame325.py`, `eval_frame325.py`, `frame325-eval.json` | A |
+| 9 | Gate pass odds at 1/120 | about 0.29 (Poisson λ 2.5, ≤1) | arithmetic | A |

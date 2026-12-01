@@ -35,7 +35,11 @@ margin set so that validation showed no wrong accept) was frozen and tested on 3
 Run over all 5,319 crops of the series, this reader gives 261 of 348 sheets at least two accepted
 ticks on each axis, against none for Tesseract. All three gates drew from the same 179 test
 sheets. On a second series (198 new sheets of the first edition) v3 again accepted no wrong value
-(0 of 184; bound 2.0%), but read only 51% of labels, so it fails there on coverage. In all, the
+(0 of 184; bound 2.0%), but read only 51% of labels, so it fails there on coverage. Most of that
+gap was crop placement, not reading: longitude crops missed labels printed outside the frame. With
+wider crops, v3 read 87 of 116 longitude labels in an exploratory rerun, with 1 wrong accept (a 3
+read as a 5), so series 325 is not yet passed. Refused labels also exposed catalogue faults: three
+sheets whose half-sheet boxes are swapped, and one misprinted label. In all, the
 blind labels cost one person about 50 minutes. The labels, crops, model weights and scripts will
 be released.
 
@@ -345,6 +349,14 @@ invites agreement, so ours were typed blind. Fewer can be used without losing ex
 zero-wrong-accept result needs 149 scored crops at 95% (183 if one interim look is allowed), and
 the series-325 gate stops at that point if it can (§9).
 
+**A refusal can be a finding.** On series 325, five crops printed a different value from the one
+the catalogue predicts, and v3 refused the predicted value on all five. Two causes were in the
+catalogue: on sheets 84, 85 and 88 the CartoMundi boxes of the west and east halves are swapped
+(3 of 108 sheets with both halves), and on sheet 159 the box is off by about one sheet width. The
+fifth is a misprint on the map itself: sheet 35 E prints `115ᴳ,20'` where its places lie near 113
+grades (checked by eye by the labeller). A reader that may not fill in the expected value
+therefore also audits the catalogue it is checked against.
+
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
 so this is a warning, not a rule. Gate 2 keeps the prompt unchanged so the leak can be measured
@@ -361,6 +373,20 @@ again on new crops.
   each. At stage 1, v3 made 0 false accepts in 184 (bound 1.98%) but read 49 of 96 labels (51%):
   safe, not sufficient. v2w made 3 false accepts there, and Tesseract 11. An 84-crop probe on 12
   other sheets of that series, not blind, found 36 accepted and none of them a neighbour value.
+  After the gate, 107 of its 123 longitude crops proved to hold no label: the boxes reached only
+  inward from the detected frame line, and the label is often printed outside it. Boxes reaching
+  240 px both ways put a label in 116 of the same 123 crops. On these, v3 read 87 of 116 labels and
+  accepted 1 wrong value in 120 (#120: `113ᴳ,60'` read as 115.6). These labels are ours, not
+  blind, and the crops are spent, so this is exploratory. At that rate a 300-crop gate would pass
+  about 3 times in 10, so we add an edge check before gating again. Only 6 sheets of the series are
+  still unused, so the next gate can use new crops but not new sheets.
+- **We changed a label because the reader disagreed, and were wrong.** After v3 flagged three
+  crops, we set their labels to v3's values from a 2× view. At 6× one of them is a 3, not a 5. A
+  label may change only after a full-zoom look and a check against the sheet's own geography.
+- **A frame finder did not help.** Following Gede & Varga (2021) and Meijers & Schoonman (2024),
+  we predicted the frame from the sheet's known size and rejected frames whose sides or diagonals
+  disagreed. It passed its own checks on 47 of 220 sheets (21%) and fixed none of the problem
+  crops, so we kept the simpler wide boxes.
 - **Stacked labels are the main miss.** v3 reads them less often than one-line labels; a fix that
   joins the two lines did not improve validation coverage (§7).
 - **One labeller.** The labels were checked only where a slip could show (§6). The 240 earlier
@@ -380,7 +406,8 @@ again on new crops.
 - The gates, with their commands and weight hashes, are `docs/research/tick-blind-gate.md`,
   `tick-blind-gate-2.md`, `tick-blind-gate-3.md` and `tick-blind-gate-325.md`. The series run is
   `tick-v3-all-sheets.md`; the stacked-label attempt is `tick-v4-stack-join.md`; the sampling note
-  is `tick-few-label-evaluation.md`.
+  is `tick-few-label-evaluation.md`. What to try next, from the literature, is
+  `tick-what-to-try-lit.md`; the frame finder is `tick-frame-325.md`.
 - The dataset holds:
   - the 300 blind labels, as typed and as checked;
   - 240 development labels;
@@ -422,6 +449,9 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 
 - Gede, M., Varga, L. (2021). Automatic georeferencing of topographic map sheets using OpenCV and
   Tesseract. *Proc. ICA* 4:38. https://doi.org/10.5194/ica-proc-4-38-2021
+- Meijers, M., Schoonman, J. (2024). Mapping the edge: a novel approach to georeferencing historical
+  map series. ICA Commission on Cartographic Heritage into the Digital, 18th conference, Bologna,
+  pp. 268–280.
 - Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.
   https://arxiv.org/abs/1705.08500 **[CHECK]**
 - Graves, A., Fernández, S., Gomez, F., Schmidhuber, J. (2006). Connectionist temporal
