@@ -2,8 +2,8 @@
 
 python3 yesno_page.py <tick-harvest-all dir> <proposals.json> <answers.json> [port 8795]
 proposals.json: [{"i","crop","axis","text","target"}]; the page shows the crop and the proposed label, e.g. 22G,20'.
-Keys: y = the crop says this, n = it does not, s = skip / can't tell, left/right = move, z = undo last.
-Answers are written to answers.json at once (atomic): {crop: {"answer": "y"|"n"|"s", "secs"}}."""
+Keys: y = the crop says this, n = it does not, s = skip / can't tell, h = hand-written annotation (left out of training), left/right = move, z = undo last.
+Answers are written to answers.json at once (atomic): {crop: {"answer": "y"|"n"|"s"|"h", "secs"}}."""
 import json, os, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,14 +16,14 @@ PAGE = """<!doctype html><meta charset=utf-8><title>Yes/no</title>
 <style>body{font:16px system-ui;margin:16px;background:#f4f4f0}#img{max-width:calc(100vw - 40px);max-height:66vh;border:1px solid #999;background:#fff}
 #q{font:34px ui-monospace,monospace;margin:10px 0}.k{font:13px ui-monospace,monospace;background:#ddd;padding:1px 5px;border-radius:3px}</style>
 <div id=pos></div><img id=img><div id=q></div>
-<div><span class=k>y</span> yes, it says this &nbsp; <span class=k>n</span> no &nbsp; <span class=k>s</span> skip &nbsp;
+<div><span class=k>y</span> yes, it says this &nbsp; <span class=k>n</span> no &nbsp; <span class=k>s</span> skip &nbsp; <span class=k>h</span> hand-written note on it &nbsp;
 <span class=k>z</span> undo &nbsp; <span class=k>&larr;</span><span class=k>&rarr;</span> move</div>
 <script>let S=[],k=0,t0=0;const $=i=>document.getElementById(i);
 async function load(){S=await(await fetch('/state')).json();k=Math.max(0,S.findIndex(o=>!o.a));show()}
 function show(){const o=S[k];if(!o){$('q').textContent='all done';return}$('img').src='/img/'+o.i;$('pos').textContent=(k+1)+' / '+S.length+' ('+S.filter(o=>o.a).length+' answered)'+(o.a?' saved: '+o.a:'');
 $('q').textContent='does it say '+o.text+' ?  ('+o.axis+')';t0=performance.now()}
 async function put(a){const o=S[k];await fetch('/ans',{method:'POST',body:JSON.stringify({i:o.i,a:a,secs:(performance.now()-t0)/1000})});o.a=a;if(k<S.length-1)k++;show()}
-document.onkeydown=e=>{if(e.key=='y'||e.key=='n'||e.key=='s')put(e.key);else if(e.key=='z'){k=Math.max(0,k-1);S[k].a=null;fetch('/ans',{method:'POST',body:JSON.stringify({i:S[k].i,a:null,secs:0})});show()}
+document.onkeydown=e=>{if(e.key=='y'||e.key=='n'||e.key=='s'||e.key=='h')put(e.key);else if(e.key=='z'){k=Math.max(0,k-1);S[k].a=null;fetch('/ans',{method:'POST',body:JSON.stringify({i:S[k].i,a:null,secs:0})});show()}
 else if(e.key=='ArrowRight'&&k<S.length-1){k++;show()}else if(e.key=='ArrowLeft'&&k>0){k--;show()}};load()</script>"""
 
 class H(BaseHTTPRequestHandler):
