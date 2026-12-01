@@ -212,6 +212,8 @@ these crops, so it is scored on them once, under the same scorer and definitions
 |---|---|---|---|---|
 | Gemini 3.1 Flash-Lite | as typed | 242 (91.7%) | 18 | 8.8% |
 | Gemini 3.1 Flash-Lite | fixed | 244 (92.4%) | 16 | 8.0% |
+| Gemini 3.5 Flash-Lite | as typed | 210 (79.5%) | 6 | 3.9% |
+| Gemini 3.5 Flash-Lite | fixed | 212 (80.3%) | 4 | 3.0% |
 
 **Errors on the fixed labels:**
 
@@ -230,6 +232,17 @@ claim nothing:
 - v2 with Gemini as a veto: 221 correct, 3 false accepts.
 - v2w with Gemini as a veto: 220 correct, 0 false accepts.
 - v2w alone: 235 correct, 0 false accepts.
+
+**Gemini 3.5 Flash-Lite** (same prompt and crops; thinking set to "low", 0 thinking tokens
+used): 300 calls, 353,148 input and 4,452 output tokens, about $0.12. It reads less: 29 replies
+were empty. It is wrong less often, with 4 false accepts on the fixed labels:
+
+- #60, the cut `117G,` read as `117g`;
+- #280, `25g40` read as `25g`;
+- #295, `25g20` read as `25g00`;
+- #67, a no-label crop read as `14g90`.
+
+It did not copy the prompt's example.
 
 **So what.** Gemini reads the most labels, but it is confidently wrong on 16 of 300 (about 5%),
 against 3 for v2 and 22 for Tesseract. It also picks up the example from its own prompt. To use

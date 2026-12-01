@@ -22,8 +22,8 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | Abs, 6 | Gemini 3.1 Flash-Lite, fixed | 244, 16 (8.0%) | `gemini_read_blind.py`; `reads-gemini.json` (u); scored with default gate | A, from cache; the API is not deterministic |
 | 4 | Gemini cost | $0.09; 353,148 input + 3,449 output tokens; 0 thinking | `tick-blind/gemini-calls.jsonl` (u) × list price $0.25 / $1.50 per 1M | A |
 | 6 | Gemini error classes | 11 whole grade; 3 × `112g00`; `118g50`; `17g690` | `false_accept.py` per-crop list; raw replies in the cache | A |
-| 6 | Gemini 3.5 Flash-Lite | **[PENDING]** | run in progress | — |
-| 6 | Bounds | 2.1% (2/298), 2.6% (3/300), 3.5% (5/300), 3.9% (6/300), 8.0% (16/300), 10.3% (22/300), 11.1% (24/300) | `scipy.stats.beta.ppf(.95, x+1, n-x)` | A |
+| 6 | Gemini 3.5 Flash-Lite as typed / fixed | 210, 6 / 212, 4 (3.0%); 29 empty replies; $0.12 (353,148 + 4,452 tokens, 0 thinking) | `GEMINI_MODEL=gemini-3.5-flash-lite gemini_read_blind.py`; `reads-gemini35lite.json`, `calls-gemini-3.5-flash-lite.jsonl` (u) | A, from cache |
+| 6 | Bounds | 2.1% (2/298), 2.6% (3/300), 3.5% (5/300), 3.9% (6/300), 3.0% (4/300, 3.5 Flash-Lite), 8.0% (16/300), 10.3% (22/300), 11.1% (24/300) | `scipy.stats.beta.ppf(.95, x+1, n-x)` | A |
 | 6 | Paired v2 / v2.1 | both 227; v2 only 6; v2.1 only 7 | `DUMP=` and `paired_blind.py` | A |
 | 6 | Label check | 2 slips (#79, #186); 2 cut labels among the no-label crops (#60, #157) | by eye, `tick-labels-blind300-adjudicated.json` | B (one viewer) |
 | 6 | v2w on spent gate-1 crops | 235, 0 | `NN_NOWHOLE=1 NN_TAU=1.5 NN_G=-2` | A (indicative) |

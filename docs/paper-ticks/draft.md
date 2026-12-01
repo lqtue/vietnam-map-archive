@@ -22,6 +22,7 @@ reader had seen, and labelled blind by a person in 22 minutes. Each reader was s
 | Small CRNN we trained (0.44 M parameters, 33 minutes on a CPU) | 89% | 3 of 300 |
 | Tesseract with a pattern check | 72% | 22 |
 | Gemini 3.1 Flash-Lite, zero shot | 92% | 16 |
+| Gemini 3.5 Flash-Lite, zero shot | 80% | 4 |
 
 No reader met the bound of a 2% upper limit on wrong accepts. Every real error of our model, and
 most of Gemini's, came from one cause: a label stacked on two lines, read as a bare whole grade.
@@ -138,8 +139,9 @@ validation sheets under a stricter rule, a 95% upper bound of 1%. That gives τ 
 covering 75.4% with 2 wrong accepts in 686.
 
 **Gemini, zero shot.** The audit's production prompt, sent unchanged with the crop alone. We
-tested `gemini-3.1-flash-lite` with no thinking (0 thinking tokens) and `gemini-3.5-flash-lite`
-**[PENDING]**. A reply is accepted when it parses to the expected value. 300 calls cost US$0.09.
+tested `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite`, the two cheapest models open to us.
+Neither used any thinking tokens. A reply is accepted when it parses to the expected value. 300
+calls cost US$0.09 and US$0.12.
 
 ## 5 The gate
 
@@ -189,7 +191,7 @@ false accepts. Two no-label crops show a grade label cut by the crop edge. With 
 | v2.1 | 236 (89.4%) | 4 | 3.0% |
 | Tesseract | 189 (71.6%) | 22 | 10.3% |
 | Gemini 3.1 Flash-Lite (scored after the gate) | 244 (92.4%) | 16 | 8.0% |
-| Gemini 3.5 Flash-Lite (scored after the gate) | **[PENDING]** | | |
+| Gemini 3.5 Flash-Lite (scored after the gate) | 212 (80.3%) | 4 | 3.0% |
 
 If the two cut labels are also left out, v2 has 2 false accepts of 298 (upper bound 2.1%). **The
 verdict holds under every version of the labels.**
@@ -201,6 +203,9 @@ verdict holds under every version of the labels.**
 - **Gemini.** 11 of its 16 are the same failure. Three more are copies of the example in its own
   prompt (`112g00`) on crops with no label at all. The other two are an invented `118g50` and a
   misread `17g690`.
+- **Gemini 3.5 Flash-Lite.** It leaves 29 crops empty and reads less, but it is wrong less often.
+  Three of its 4 false accepts are the same whole-grade failure; the fourth is a value read on a
+  crop with no label.
 - **Tesseract.** Its errors are mostly other values; it misreads digits.
 
 **Paired.** v2 and v2.1 both read 227 crops right; v2 alone read 6 more and v2.1 alone read 7
@@ -235,8 +240,10 @@ The test design came from earlier mistakes, so we report them.
 
 ## 8 Discussion
 
-**Wrong accepts decide.** Gemini reads the most labels and Tesseract the fewest, yet both are
-confidently wrong several times more often than v2. A reader ranked by reading rate alone would
+**Wrong accepts decide.** Gemini 3.1 Flash-Lite reads the most labels and Tesseract the fewest,
+yet both are confidently wrong several times more often than v2. The newer Gemini 3.5 Flash-Lite
+trades coverage for caution, reading 80% with 4 wrong accepts. That is close to v2's rate, though
+it reads less. A reader ranked by reading rate alone would
 put Gemini first. For placing sheets, Gemini is the wrong choice unless it is gated.
 
 **A veto is costly.** Requiring a second reader to agree cut v2's false accepts from 3 to 1, but
