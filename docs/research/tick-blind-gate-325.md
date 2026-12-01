@@ -30,3 +30,19 @@ eye (every label that differs from the expected value, every no-label crop) is c
 fails (60–75% of labelled crops read), because on the earlier 84-crop probe v3 read 36 and the misses were mostly
 stacked and whole-grade labels. If coverage falls under 85% the gate fails; the false-accept result is the finding.
 If it fails, nothing is tuned on these crops.
+
+## Addendum, 2026-12-01: two-stage stopping (committed before any crop is fetched, labelled or read)
+
+To save labelling time (Tuệ's choice), the gate runs in two fixed stages. Nothing else changes.
+
+- **Stage 1.** Tuệ labels crops in index order (the draw order, already random) until 150 crops are answered.
+  The label check by eye is committed, then the readers are scored once on those crops.
+  - If v3 has **0** false accepts on the scored crops, and at least 149 crops are scored (labelled + no-label), the
+    false-accept part is decided: the upper bound is at most 2.0%. Labelling stops. Coverage is reported from the
+    stage-1 labelled crops with its 95% Clopper–Pearson interval, against the 85% bar.
+  - Otherwise labelling continues to 300 crops, and the gate is scored once more on all of them under the original rule.
+- **Two looks, stated.** Stage 1 is a second look at the false-accept part. Stopping only when the count is zero,
+  and continuing otherwise, can only make the pass rule stricter at stage 2 (a crop that failed at stage 1 stays
+  counted), but the stage-2 bound is not adjusted for the earlier look. This is reported with the result.
+- During labelling no reader output is shown or computed. The stop decision is made by Claude after the stage-1 label
+  commit.
