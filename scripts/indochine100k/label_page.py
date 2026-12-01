@@ -36,8 +36,8 @@ input{font:22px ui-monospace,monospace;width:9em;padding:4px}
 <div id="bar"><b id="pos"></b><span id="axis"></span><span id="done"></span></div>
 <div id="wrap"><img id="img"><div class="mk" id="v"></div><div class="mk" id="h"></div></div>
 <div id="bar">
-<input id="t" autocomplete="off" placeholder="15g10">
-<span><span class="k">Enter</span> save</span><span><span class="k">n</span> no label</span>
+<input id="t" autocomplete="off" placeholder="15 10">
+<span><span class="k">Enter</span> save (space = g; "23 " = whole grade)</span><span><span class="k">n</span> no label</span>
 <span><span class="k">c</span> cut</span><span><span class="k">u</span> can't read</span>
 <span><span class="k">←</span><span class="k">→</span> move</span><span><span class="k">m</span> centre lines</span>
 <span id="prev"></span><span id="msg"></span></div>
@@ -51,7 +51,7 @@ function show(){const o=S[k];$('img').src='/img/'+o.i;$('pos').textContent=(k+1)
 $('axis').textContent=o.axis;$('done').textContent=S.filter(o=>o.status).length+' answered';
 $('prev').textContent=o.status?('saved: '+(o.status=='label'?o.text:o.status)):'';$('t').value='';$('msg').textContent='';
 $('t').focus();t0=performance.now();}
-function parse(s,axis){s=s.trim().toLowerCase().replace(/['`’′"]+$/,'').replace(/g\s*[;,]/,'g').trim();let m;
+function parse(s,axis){if(/^\s*\d+\s+$/.test(s))s=s.trim()+'g';s=s.trim().toLowerCase().replace(/['`’′"]+$/,'').replace(/g\s*[;,]/,'g').trim();let m;
 const nd=axis=='longitude'?3:2;
 if(m=s.match(/^(\d+)g$/))return{w:+m[1],mm:null};
 if(m=s.match(/^(\d+)\s*[g. ,]\s*(\d{1,2})$/)){let mm=m[2].length==1?m[2]+'0':m[2];return{w:+m[1],mm:+mm,nd};}
