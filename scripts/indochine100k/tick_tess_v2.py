@@ -15,7 +15,9 @@ import tick_reader
 
 ROOT = Path(__file__).resolve().parents[2]
 LABEL_FILES = [ROOT / f"work/indochine-100k/tick-labels-sample60{s}.json" for s in ("", "b", "c", "d")]
-HARV = [Path("work/indochine-100k/tick-harvest"), Path("work/indochine-100k/tick-harvest-all")]
+import os
+HARV = ([Path(d) for d in os.environ["TESS_HARV"].split(":")] if os.environ.get("TESS_HARV")  # e.g. the series-325 train half
+        else [Path("work/indochine-100k/tick-harvest"), Path("work/indochine-100k/tick-harvest-all")])
 
 
 def rows():
