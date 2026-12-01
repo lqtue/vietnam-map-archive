@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SITE_ORIGIN } from '$lib/core/site';
   import { jsonLd } from '$lib/core/utils/jsonLd';
-  import { t } from '$lib/core/i18n';
+  import { t, locale } from '$lib/core/i18n';
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import type { PageData } from './$types';
@@ -10,7 +10,7 @@
   import { addFavorite, removeFavorite } from '$lib/data/supabase/favorites';
   import { loadFavorites, resolveThumbnails } from '$lib/features/catalog/homeCatalog';
   import FeaturedSheet from '$lib/features/catalog/FeaturedSheet.svelte';
-  import HeroDemo from '$lib/features/explore/HeroDemo.svelte';
+  import HowItWorks from '$lib/features/explore/HowItWorks.svelte';
   import Tabs from '$lib/ui/Tabs.svelte';
   import PaletteSearchField from '$lib/ui/PaletteSearchField.svelte';
   import { openPaletteWith, pageOwnsSearch } from '$lib/core/utils/commandPalette';
@@ -44,81 +44,26 @@
   $: seeAllHref = place?.area ? `/catalog?area=${encodeURIComponent(place.area)}` : '/catalog';
 
   /**
-   * The sheet the "how this works" section plays, and how to hold it.
-   *
-   * `bbox` is what to frame, so the demo shows the whole sheet with a margin
-   * rather than a pinned detail of it — `HeroMap.fitSheet` works out the zoom
-   * from the stage's own size, which is the only way one number is right on a
-   * phone and on a 27-inch screen at once.
-   *
-   * It is **not** `maps.bbox`. That column is the bbox of the georeferenced
-   * *mask*; what the warped layer actually draws is the whole scan — paper
-   * edges, shelfmark, legend — which here runs 830 m further east than the
-   * mask does, so fitting the column cropped the bottom of the sheet. These
-   * are the scan's four corners `(0,0)…(width,height)` put through the
-   * annotation's own transform. Swapping the sheet means recomputing them;
-   * the cheap check is the shot itself, since anything clipped is visible in
-   * `hero-1882.webp`.
-   *
-   * `rotation` holds the sheet square in the frame, which for this one is
-   * essentially a quarter turn: the scan's own x-axis runs north, so at
-   * rotation 0 the sheet stands on end and a 16:9 stage is mostly margin.
-   * /explore is where to find it for another sheet — ⌘/ctrl-drag until the
-   * sheet sits square, then take the `r` out of the address bar
-   * (`#@<lat>,<lng>,<zoom>z,<rotation>r`).
-   *
-   * The sheet has to be georeferenced and mirrored (publishing enqueues
-   * `mirror_annotation`), because HeroMap plays our own copy of the annotation.
-   *
-   * ponytail: hardcoded rather than queried. Picking "the sheet with the most
-   * of everything" needs a join the front page has no other use for; when a
-   * second sheet is this complete, that is the moment to write it. This one is
-   * the only sheet carrying all three layers the demo shows — a georeference,
-   * 46 traced footprints and 43 validated OCR labels — so it is the only one
-   * where the sequence tells the truth.
+   * The 1882 cadastral survey: the sheet the header stills show and the first
+   * step of "How this works" opens. Only its address is needed now that the
+   * section is screenshots; a stale slug still 301s to the current one.
    */
-  const HERO_SHEET = {
-    id: '0e02b9d9-9d40-4cca-8e41-8c8373d54d3b',
-    /* Pinned alongside the uuid rather than looked up: this is a hard-coded
-       sheet, and the slug is what the outbound link should say. The uuid stays
-       as the identity — `maps.slug` can be re-minted, `maps.id` cannot. */
-    slug: 'plan-cadastral-de-la-ville-de-saigon-cochinchine-francaise',
-    view: {
-      bbox: [106.687488, 10.759901, 106.716015, 10.797223] as [number, number, number, number],
-      rotation: 1.5772,
-    },
-  };
+  const HERO_SLUG = 'plan-cadastral-de-la-ville-de-saigon-cochinchine-francaise';
 
   /**
    * The header used to be the live map itself, which put OpenLayers,
    * ol-pmtiles and Allmaps in the front page's first chunk — 179 kB of
    * JavaScript with ~390 kB of basemap behind it — before the masthead had
-   * painted. It is two stills now, cross-faded by the slider in the column,
-   * and the real map plays further down in `HeroDemo` for a reader who
-   * scrolls to it. The two come out of one shoot, which is why the ends of the
-   * slider line up to the pixel.
+   * painted. It is two stills now, cross-faded by the slider in the column.
+   * The two come out of one shoot, which is why the ends of the slider line up
+   * to the pixel.
    *
-   * They are a **pinned close-up, kept on purpose**. `HERO_SHEET` below now
-   * frames the whole sheet, and the live section was refitted to it; the
-   * header was left as it was. So `scripts/gen/gen-hero-still.mjs`, which shoots
-   * the live section, would replace these with the wide view — a decision,
-   * not a repair. Re-run it only when you want the header to follow the demo
-   * again.
+   * They are a **pinned close-up, kept on purpose**. `scripts/gen/gen-hero-still.mjs`
+   * shoots `HeroDemo`'s stage, which the front page no longer renders, so it
+   * cannot be re-run as it stands; the committed pair is the header's only copy.
    */
   const HERO_NOW = '/images/hero-now.webp';
   const HERO_1882 = '/images/hero-1882.webp';
-
-  /**
-   * The demo section's own assets, which are **not** the header's. These come
-   * out of `scripts/gen/gen-hero-video.mjs`, which records the live section — so
-   * they are the wide camera the section actually uses, and the poster is the
-   * clip's own first frame. Handing the section `HERO_1882` instead is what put
-   * an enlarged sheet behind the live map: that still is the pinned close-up,
-   * kept deliberately for the header above and wrong for the section below.
-   */
-  const HERO_CLIP = '/video/hero-demo.mp4';
-  const HERO_CLIP_SMALL = '/video/hero-demo-800.mp4';
-  const HERO_CLIP_POSTER = '/video/hero-demo-poster.webp';
 
   /**
    * The header image is full-bleed, so a 390px phone was being handed the whole
@@ -126,14 +71,8 @@
    * of it pixels the screen cannot draw. `gen-hero-still.mjs` writes an 800px
    * cut beside each one; this is the naming convention, in the one place that
    * needs to know it.
-   *
-   * `wide` because the two shoots do not agree on it: the stills are 1600 and
-   * the clip's poster is 1200, which is the width its own recording is encoded
-   * at. Declaring the poster as 1600w would have the browser pick it for a
-   * screen it cannot fill.
    */
-  const twoCuts = (src: string, wide = 1600) =>
-    `${src.replace('.webp', '-800.webp')} 800w, ${src} ${wide}w`;
+  const twoCuts = (src: string) => `${src.replace('.webp', '-800.webp')} 800w, ${src} 1600w`;
 
   /**
    * How much of the 1882 sheet the header shows: 1 is the sheet, 0 is the
@@ -212,31 +151,6 @@
   }
 
   /**
-   * The figures quoted in the copy below. A dated snapshot on purpose —
-   * refresh them when they embarrass us, which is the point of putting them on
-   * the front page. `labels` is distinct names, not rows: the OCR pass has been
-   * re-run on some sheets and `ocr_extractions` holds 1,767 rows for 958 actual
-   * labels, so quoting the row count would inflate the number by 85%.
-   */
-  /**
-   * The front page's hand-kept numbers. `mapCount` beside them is a real query
-   * over `maps`, and the two answer different questions on purpose: a catalogue
-   * record is a sheet someone can open, while `sheetsDrawn` counts everything
-   * the map can paint — 452 of which are cells of the L7014 mosaic and have no
-   * `maps` row at all. Say which is which wherever both appear.
-   */
-  const STATS = {
-    snapshot: 'September 2026',
-    labels: 958,
-    labelsChecked: 43,
-    footprints: 46,
-    l7014Held: 461,
-    l7014Total: 627,
-    sheetsDrawn: 583,
-    sheetsDrawnBefore: 94,
-  };
-
-  /**
    * The three things to type into an empty search box. Every one of them
    * currently returns something — seven sheets for Hanoi, two OCR'd labels for
    * Khánh Hội, several sheets for the year — which is the whole point: a
@@ -260,12 +174,15 @@
   let paletteKey = '⌘K';
 
   /**
-   * Counted by the server, so it is right in the HTML a crawler reads. The
-   * fallback covers a failed query rather than a slow one — the alternative is
-   * a sentence claiming the archive holds zero sheets.
+   * Every figure on this page comes from `$lib/server/siteStats`, the same counts
+   * /about and /contribute print. Nothing is typed in: the page used to carry a
+   * "September 2026" snapshot that disagreed with /about by the November.
    */
-  const MAP_COUNT_FALLBACK = 39;
-  $: mapCount = data.mapCount || MAP_COUNT_FALLBACK;
+  $: stats = data.stats;
+  /** 1,350 in English, 1.350 in Vietnamese. */
+  $: num = new Intl.NumberFormat($locale === 'vi' ? 'vi-VN' : 'en-US').format;
+  $: mapCount = num(stats.published);
+  $: yearRange = { A: stats.yearFrom ?? '', B: stats.yearTo ?? '' };
 
   /**
    * One sentence, three places: the meta description, the OG card and the
@@ -275,7 +192,7 @@
    */
   $: metaDescription =
     `Old maps of Vietnam, put back in place: ${mapCount} sheets on real coordinates, readable in a browser. ` +
-    `A small volunteer project; reading the names off them and linking them to the city today have only just started.`;
+    `A research tool: names are read off the sheets and checked by a person, and links to the city today are being tested.`;
 
   /**
    * Absolute, because a share card is read by a crawler with no page to resolve
@@ -469,8 +386,9 @@
         Vietnam<br /><span class="text-highlight">Map Archive</span>
       </h1>
       <p class="hero-subtitle">
-        {$t('{N} sheets of Vietnam, 1791 to 1984, laid back over the ground they drew.', {
+        {$t('{N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew.', {
           N: mapCount,
+          ...yearRange,
         })}
       </p>
       <!-- The field is a paper plate sitting on the masthead's dark ground, so
@@ -604,17 +522,18 @@
     </section>
 
     <!-- ============ HOW THIS WORKS ============
-         The animated hero, moved out of the header. Same map, same four beats;
-         the difference is that a reader who never scrolls this far never pays
-         for OpenLayers. -->
-    <HeroDemo
-      mapId={HERO_SHEET.id}
-      slug={HERO_SHEET.slug}
-      view={HERO_SHEET.view}
-      video={HERO_CLIP}
-      videoSmall={HERO_CLIP_SMALL}
-      poster={HERO_CLIP_POSTER}
-      posterSrcset={twoCuts(HERO_CLIP_POSTER, 1200)}
+         The four steps a record goes through (CONCEPT.md §four verbs), each a
+         real screenshot beside its honest state. It replaced `HeroDemo`, a
+         clip with a live map behind it. -->
+    <HowItWorks
+      slug={HERO_SLUG}
+      published={stats.published}
+      surveys={stats.surveys}
+      readings={stats.labels}
+      readingsChecked={stats.labelsChecked}
+      places={stats.placeNames}
+      shapesTraced={stats.shapesTraced}
+      shapesApproved={stats.shapesApproved}
     />
 
     <!-- ============ THE BAND ============
@@ -653,7 +572,7 @@
         <h2 class="band-title">{$t('Contribute')}</h2>
         <p class="band-desc">
           {$t(
-            'The archive is built by volunteers, and there are not many of us yet. Your name stays on what you submit, and all of it is meant to be released openly.'
+            'Your name stays on what you submit, and all of it is meant to be released openly.'
           )}
         </p>
         <div class="micro-links">
@@ -686,7 +605,7 @@
         <h2 class="band-title">{$t('About the project')}</h2>
         <p class="band-desc">
           {$t(
-            'Volunteers put those sheets back on the ground they drew. Next we read what is printed on them, names and shapes, and link each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides, and we record how often they were right. The 1882 cadastral survey of Saigon is where it starts. Everything published will be CC-BY / ODbL.'
+            'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.'
           )}
         </p>
         <a href="/about" class="info-link">{$t("What's actually done →")}</a>
@@ -694,36 +613,24 @@
 
       <section class="band-col">
         <h2 class="band-title">{$t('Where things stand')}</h2>
-        <p class="band-note">{STATS.snapshot}</p>
+        <p class="band-note">{$t('Counted from the archive database')}</p>
         <p class="band-desc">
           {$t(
-            'Two surveys went on the map this week: the US Army 1:50,000 of Vietnam — {N} of its {T} sheets — and the Indochine 1:25,000 of Tonkin. The map draws {D} sheets now, against {B} a week ago.',
-            {
-              N: STATS.l7014Held,
-              T: STATS.l7014Total,
-              D: STATS.sheetsDrawn,
-              B: STATS.sheetsDrawnBefore,
-            }
+            '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.',
+            { S: stats.surveys, H: num(stats.surveySheetsHeld), T: num(stats.surveySheets) }
           )}
         </p>
         <p class="band-desc">
           {$t(
-            'The OCR pass has read {N} distinct place names off six sheets, {M} of which have been checked by a person — so that queue has barely started.',
-            { N: STATS.labels, M: STATS.labelsChecked }
-          )}
-          {$t(
-            '{N} building outlines have been traced on the 1882 cadastral survey, and none are approved yet.',
-            { N: STATS.footprints }
+            'Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right.'
           )}
         </p>
         <!-- Two links, so one wrapper takes the `margin-top: auto` that pins
              them to the foot of the column; on the anchors themselves it would
              push the pair apart instead. -->
         <div class="band-links">
-          <a href="/blog/two-map-series-2026-09" class="info-link">{$t('Read the update →')}</a>
-          <a href="/explore?series=l7014#@16.1,107.2,5.7z,0r" class="info-link"
-            >{$t('Open L7014 on the map →')}</a
-          >
+          <a href="/changelog" class="info-link">{$t('What changed →')}</a>
+          <a href="/catalog" class="info-link">{$t('Browse the surveys →')}</a>
         </div>
       </section>
     </div>
@@ -734,8 +641,9 @@
     <section class="home-cta">
       <h2 class="home-cta-title">{$t('What will you find?')}</h2>
       <p class="home-cta-sub">
-        {$t('Most people come for one street and stay for the city. {N} sheets, 1791 to 1984.', {
+        {$t('Most people come for one street and stay for the city. {N} sheets, {A} to {B}.', {
           N: mapCount,
+          ...yearRange,
         })}
       </p>
       <PaletteSearchField variant="home-cta-search" />

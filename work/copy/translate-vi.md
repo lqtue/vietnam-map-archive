@@ -140,7 +140,6 @@ keyed on its own rather than as part of a sentence.
 | English | Tiếng Việt |
 |---|---|
 | Vietnam Map Archive — old maps of Vietnam, put back in place | Kho Lưu trữ Bản đồ Việt Nam — bản đồ lịch sử Việt Nam, khôi phục về đúng vị trí |
-| {N} sheets of Vietnam, 1791 to 1984, laid back over the ground they drew. | {N} mảnh bản đồ Việt Nam (1791–1984) được chồng khớp lên không gian thực tế. |
 | Today | Hôm nay |
 | The 1882 cadastral survey of Saigon laid over the modern city, fading between the two | Bản đồ địa chính Sài Gòn năm 1882 chồng lên thành phố hiện đại, hiệu ứng chuyển đổi giữa hai thời kỳ |
 | All sheets in this survey | Tất cả bản đồ trong bộ này |
@@ -157,23 +156,14 @@ keyed on its own rather than as part of a sentence.
 | Build something on top of the archive — a scrollytelling story across historical layers, or your own points, lines and shapes on a sheet. | Xây dựng nội dung dựa trên kho dữ liệu — câu chuyện lịch sử theo lớp không gian, hoặc thêm điểm, đường và hình khối trên bản đồ. |
 | Walk readers through a place, one layer at a time | Dẫn dắt người đọc qua từng lớp thời gian của một địa điểm |
 | Draw on any map and save it as a set | Vẽ trên bất kỳ bản đồ nào và lưu lại thành tập dữ liệu |
-| The archive is built by volunteers, and there are not many of us yet. Your name stays on what you submit, and all of it is meant to be released openly. | Kho lưu trữ do cộng đồng tình nguyện xây dựng với số lượng thành viên còn hạn chế. Tên của bạn sẽ được lưu giữ trên các đóng góp và toàn bộ dữ liệu được công khai. |
 | Crop a neatline, check the toponyms the pipeline pulled | Cắt khung bản đồ, kiểm soát tên địa danh hệ thống trích xuất |
 | Trace buildings | Số hóa công trình |
 | Outline buildings, roads and waterways | Khoanh vẽ tòa nhà, đường sá và sông ngòi |
 | Pin a scan to real coordinates in the Allmaps Editor | Ghim bản scan vào tọa độ thực tế trong Allmaps Editor |
 | About the project | Về dự án |
 | Where things stand | Trạng thái hiện tại |
-| The OCR pass has read {N} distinct place names off six sheets, {M} of which have been checked by a person — so that queue has barely started. | Bộ lọc OCR đã đọc {N} địa danh riêng biệt từ 6 bản đồ, với {M} địa danh đã được kiểm duyệt thủ công — tiến độ mới chỉ bắt đầu. |
-| Two surveys went on the map this week: the US Army 1:50,000 of Vietnam — {N} of its {T} sheets — and the Indochine 1:25,000 of Tonkin. The map draws {D} sheets now, against {B} a week ago. | Tuần này có hai bộ bản đồ địa hình lên bản đồ: bộ 1:50.000 của Lục quân Hoa Kỳ ({N} trong tổng số {T} mảnh) và bộ Đông Dương 1:25.000 vùng Bắc Kỳ. Bản đồ hiện hiển thị {D} mảnh, so với {B} mảnh một tuần trước. |
-| {N} building outlines have been traced on the 1882 cadastral survey, and none are approved yet. | {N} khối công trình đã được vẽ trên bản đồ địa chính 1882, chưa có bản nào được phê duyệt. |
-| Read the update → | Đọc bài cập nhật → |
-| Open L7014 on the map → | Mở bộ L7014 trên bản đồ → |
 | What will you find? | Bạn sẽ tìm thấy gì? |
-| Most people come for one street and stay for the city. {N} sheets, 1791 to 1984. | Khám phá {N} bản đồ từ năm 1791 đến 1984 của Sài Gòn và các vùng lân cận. |
-| Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. Around 950 distinct names are waiting; 43 have been checked. | Cắt khung bản đồ, thiết lập mức độ ưu tiên và kiểm tra địa danh OCR. Khoảng 950 địa danh đang chờ xử lý; 43 đã hoàn thành. |
 | Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way. | Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập. |
-| Volunteers put those sheets back on the ground they drew. Next we read what is printed on them, names and shapes, and link each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides, and we record how often they were right. The 1882 cadastral survey of Saigon is where it starts. Everything published will be CC-BY / ODbL. | Các tình nguyện viên đưa những tấm bản đồ này về đúng vị trí trên mặt đất. Bước tiếp theo là đọc những gì in trên đó — tên địa danh và hình dạng công trình — rồi liên kết từng thứ với các bản đồ khác, với nguồn gốc của nó và với thành phố ngày nay. Máy đề xuất từng liên kết, con người quyết định, và chúng tôi ghi lại tỉ lệ quyết định đúng. Khởi đầu là bản đồ địa chính Sài Gòn năm 1882. Mọi dữ liệu xuất bản đều theo giấy phép CC-BY / ODbL. |
 | What's actually done → | Tiến độ thực tế → |
 
 ## 8 · Home — demo section
@@ -219,13 +209,11 @@ The number lives in its own `<dt>`, so these captions are keyed without it.
 | English | Tiếng Việt |
 |---|---|
 | Start preparing | Bắt đầu chuẩn bị |
-| Outline buildings, roads, and waterways on a georeferenced map. 46 shapes have been traced so far, all on the 1882 cadastral survey. | Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. 46 hình khối đã được số hóa trên bản đồ địa chính 1882. |
 | Open the tracer | Mở công cụ số hóa |
 | Georeference a map | Định vị tọa độ bản đồ |
 | Place ground control points in the Allmaps Editor to anchor a historical map to real-world coordinates. | Đặt điểm kiểm soát mặt đất trong Allmaps Editor để neo bản đồ lịch sử vào tọa độ thực tế. |
 | See what needs georef | Xem danh sách cần định vị |
 | Review footprints | Kiểm duyệt hình khối |
-| Approve or reject building traces from volunteers and the SAM2 pipeline. Nothing is approved yet. Mods and admins only. | Phê duyệt hoặc từ chối các khối công trình từ tình nguyện viên và hệ thống tự động. Chỉ dành cho quản trị viên. |
 | Open the review queue | Mở hàng chờ kiểm duyệt |
 | Catalog metadata | Siêu dữ liệu danh mục |
 | Complete bibliographic records: titles, shelfmarks, creators, dates, rights, and physical descriptions. | Hoàn thiện hồ sơ thư mục: tiêu đề, mã kệ, tác giả, ngày tháng, bản quyền và mô tả vật lý. |
@@ -630,6 +618,38 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Could not place the point. | Không thể đặt điểm. |
 | That spot is above or left of this scan, which cannot be stored. | Vị trí đó nằm phía trên hoặc bên trái bản scan này nên không thể lưu. |
 | Click on sheet | Nhấp trên tờ bản đồ |
+
+## Home refresh (Dec 2026)
+
+| English | Tiếng Việt |
+|---|---|
+| {N} sheets of Vietnam, {A} to {B}, laid back over the ground they drew. | {N} mảnh bản đồ Việt Nam ({A}–{B}) được chồng khớp lên không gian thực tế. |
+| Your name stays on what you submit, and all of it is meant to be released openly. | Tên của bạn sẽ được lưu giữ trên các đóng góp, và toàn bộ dữ liệu sẽ được công khai. |
+| VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL. | VMA gắn bản đồ, tài liệu, ảnh và bài viết với địa điểm và thời điểm mà chúng mô tả, để người nghiên cứu tìm thấy mọi nguồn về một nơi ở cùng một chỗ. Kho lưu giữ những gì có thể mất đi và cho mọi người xem một nơi như các nguồn đã ghi lại. Máy đề xuất từng liên kết, con người quyết định. Sài Gòn là nơi công việc đi sâu nhất, và bản đồ địa chính 1882 là ví dụ minh họa. Mọi dữ liệu công bố sẽ theo giấy phép CC-BY / ODbL. |
+| Counted from the archive database | Số liệu đếm từ cơ sở dữ liệu của kho lưu trữ |
+| {S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing. | {S} bộ bản đồ đã có danh mục từng mảnh, và kho đang giữ {H} trong tổng số {T} mảnh. Trang của mỗi bộ cho biết mảnh nào đã có và mảnh nào còn thiếu. |
+| Next: linking what the 1882 survey prints to the city today, and measuring how often those links are right. | Tiếp theo: liên kết những gì bản đồ 1882 ghi lại với thành phố ngày nay, và đo xem các liên kết đó đúng thường xuyên đến đâu. |
+| What changed → | Những gì đã thay đổi → |
+| Browse the surveys → | Xem các bộ bản đồ → |
+| Most people come for one street and stay for the city. {N} sheets, {A} to {B}. | Khám phá {N} bản đồ từ năm {A} đến {B}. |
+| Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. {N} readings so far; {M} have been checked. | Cắt khung bản đồ, thiết lập mức độ ưu tiên và kiểm tra địa danh OCR. Đã có {N} lượt đọc; {M} lượt đã được kiểm tra. |
+| Outline buildings, roads, and waterways on a georeferenced map. {N} shapes have been traced by hand so far; {M} are approved. | Khoanh vẽ tòa nhà, đường sá và sông ngòi trên bản đồ đã định vị. Đã vẽ tay {N} hình khối; {M} hình đã được phê duyệt. |
+| Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only. | Phê duyệt hoặc từ chối các khối công trình từ người đóng góp và hệ thống tự động. Chỉ dành cho quản trị viên. |
+| Four steps turn a scan into a record you can search and cite: place, read, link, check. Each picture below is the real app, and each step says what is done and what is not. | Bốn bước biến một bản quét thành dữ liệu có thể tìm kiếm và trích dẫn: định vị, đọc, liên kết, kiểm tra. Mỗi hình dưới đây là ứng dụng thật, và mỗi bước cho biết việc gì đã xong, việc gì chưa. |
+| The edge of the 1882 Saigon survey, half-transparent over the modern map | Mép bản đồ Sài Gòn 1882, bán trong suốt trên nền bản đồ hiện đại |
+| Points on the scan, a street corner or a bend in the river, are matched to the same places on the modern map, and the sheet lies over the city. {N} sheets are in place, and {S} surveys are indexed sheet by sheet. | Các điểm trên bản quét, một góc phố hay một khúc sông, được khớp với cùng nơi đó trên bản đồ hiện đại, và tấm bản đồ nằm chồng lên thành phố. {N} mảnh đã được định vị, và {S} bộ bản đồ đã có danh mục từng mảnh. |
+| Open the 1882 survey | Mở bản đồ 1882 |
+| Traced plots and buildings drawn over the 1882 survey of Saigon | Các thửa đất và công trình được vẽ trên bản đồ Sài Gòn 1882 |
+| Read | Đọc |
+| What a sheet prints becomes data. A model reads the names: {R} readings so far, {C} of them checked by a person. Shapes are traced by hand: {T} outlines, {A} approved. | Những gì in trên bản đồ trở thành dữ liệu. Máy đọc tên địa danh: đã có {R} lượt đọc, {C} lượt được người kiểm tra. Hình khối được vẽ tay: {T} đường viền, {A} đã được phê duyệt. |
+| Help read a sheet | Góp sức đọc bản đồ |
+| A search for Khánh Hội: the places the archive has read, and the maps that print the name | Tìm kiếm Khánh Hội: các địa danh kho đã đọc và những bản đồ ghi tên này |
+| Link | Liên kết |
+| The same name on different sheets is grouped into one place you can search: {P} places so far. Links that say how a thing on an old map relates to the city today (same building, moved, gone) are in an offline test on the 1882 survey. Links to documents and photos are not built yet. | Cùng một tên trên nhiều bản đồ được gom thành một địa điểm có thể tìm kiếm: đến nay có {P} địa điểm. Liên kết cho biết một đối tượng trên bản đồ cũ liên quan thế nào với thành phố ngày nay (cùng công trình, đã dời đi, đã mất) đang được thử nghiệm ngoại tuyến trên bản đồ 1882. Liên kết tới tài liệu và ảnh chưa được xây dựng. |
+| Search for Khánh Hội | Tìm Khánh Hội |
+| Check | Kiểm tra |
+| A machine proposes and a person decides. A check counts only if it could have failed: a reviewer who only agrees with the machine, or a second map copied from the first, proves nothing. Not every tool records who decided yet, and how often the checks are right is not measured yet. Both come next. | Máy đề xuất, con người quyết định. Một lần kiểm tra chỉ có giá trị nếu nó có thể sai: người duyệt chỉ đồng ý theo máy, hay một bản đồ thứ hai chép từ bản đầu, đều không chứng minh được gì. Chưa phải công cụ nào cũng ghi lại ai đã quyết định, và tỉ lệ kiểm tra đúng chưa được đo. Cả hai là việc tiếp theo. |
+| What is done and what is not | Việc gì đã xong, việc gì chưa |
 
 # PENDING — translated, not yet wired
 
