@@ -8,7 +8,9 @@ Join rule: box B is "under" box A when their x-ranges overlap by >= 50% of the n
 height below A's top, and the gap B.top - A.bottom is between -0.4 and 0.6 of A's height. A tall box (two lines) is also
 split at its emptiest ink row in the middle third, and its halves join. The pair is pasted side by side (B scaled to A's height, a small
 white gap between) and read with read_lex_v3. Each join image is read like a detector box: accepted values are the
-union over the full crop, single boxes and joins. Nothing here is frozen; it is a development tool on spent crops."""
+union over the full crop, single boxes and joins. Each accepted value's best margin is saved (score_full, score_box), so
+the scorer can hold box-only values to a higher bar (tick_stack_score.py, tau_box 4.0). Built on spent crops; frozen for
+series-325 gate C (docs/research/tick-blind-gate-325c.md) together with tick_stack_score.py."""
 import json, sys
 from pathlib import Path
 
@@ -36,7 +38,7 @@ elif step == "read":
     from PIL import Image
     from tick_nn import load, lexicon
     from tick_v3 import read_lex_v3
-    from tick_score_v2 import accept_v2
+    from tick_score_v2 import accept_v2, pairs
     net = load("tick-nn3/weights.pt")
     polys = json.loads((D / "polys.json").read_text())
     ids = set(int(x) for x in sys.argv[4].split(",")) if len(sys.argv) > 4 else None
@@ -88,13 +90,20 @@ elif step == "read":
             # bare form: only the expected value itself, never a neighbour in the window
             if bare_ok and t not in a and accept_v2(e, t, TAU, G, whole=True):
                 a = a + [t]; bare_hits.append(o["i"])
-            return a, [c["free"] for c in e["chains"]][:2]
-        full, ffree = acc(im)
+            # best margin per accepted value (guard passed), so a stricter bar can be set offline
+            sc = {str(v): max(x for x, y in pairs(e, v, whole=(bare_ok and v == t)) if y >= G) for v in a}
+            return a, [c["free"] for c in e["chains"]][:2], sc
+        full, ffree, fsc = acc(im)
         singles = [acc(im.crop(pad(b, W, H))) for b in polys[o["crop"]]]
         js = [acc(j) for j in joins(im, polys[o["crop"]])]
-        res[o["crop"]] = {"i": o["i"], "full": full, "single": sorted({v for a, _ in singles for v in a}),
-                          "join": sorted({v for a, _ in js for v in a}), "join_free": [f for _, f in js],
-                          "accepted": sorted(set(full) | {v for a, _ in singles for v in a} | {v for a, _ in js for v in a})}
+        bsc = {}
+        for _, _, sc in singles + js:
+            for v, x in sc.items():
+                bsc[v] = max(bsc.get(v, -1e9), x)
+        res[o["crop"]] = {"i": o["i"], "full": full, "single": sorted({v for a, _, _ in singles for v in a}),
+                          "join": sorted({v for a, _, _ in js for v in a}), "join_free": [f for _, f, _ in js],
+                          "score_full": fsc, "score_box": bsc,
+                          "accepted": sorted(set(full) | {v for a, _, _ in singles for v in a} | {v for a, _, _ in js for v in a})}
     for v in res.values():
         v["bare_used"] = v["i"] in bare_hits
     (D / "stack-reads.json").write_text(json.dumps(res, indent=0))
