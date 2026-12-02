@@ -36,7 +36,7 @@ Gate C's 300 crops are the only fresh series-325 set ready. If this rule is kept
 | Minutes accepts on crops with a held `label` | 15: 14 right, **1 wrong** (`10` on 114.6, `tick-325-lon-v2`) |
 | Minutes accepts on crops held as `none` | **1** (`50`, `tick-325b`, lon 118.6) |
 | Minutes accepts on crops held as `cut` | 17 (most are minutes-only labels; truth not typed) |
-| Off-target minutes reads (refuse the axis) | 17; 9 of them on longitude, 4 read an odd minute (`10`, `50`) that series 325 does not print |
+| Off-target minutes reads (refuse the axis) | 17; 7 of them on longitude, 5 read an odd minute (`10`, `50`) that series 325 does not print |
 | Fault sheets placed | 0 |
 
 Lost sheets (an off-target minutes read now refuses an axis that passed): 13c46626, 88670b1a, a04a2c88, c5a6776f, fe62430e. Gained: 19d4396c, 45d39f7a, 4891053d, 49d28930, 5cbd1eeb, 744055c6, 7e18a262, 8fb1e1bf, c8af856b, c8d3e7fa, e178b85b, e31a3d7e, f9425582.
