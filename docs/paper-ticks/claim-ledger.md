@@ -48,7 +48,7 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 2 | Graves 2006; Strauß 2016; Jaderberg 2014; Geifman 2017 | method claims only | **not read in full** | R until read |
 | 1 | Companion paper section | §6 | `docs/paper/draft.md` | **[CHECK]** |
 | 6 | Gate 2: v2w / v2 / Tesseract | 230 of 265, 2 of 298 (2.1%) / 232, 4 (3.0%) / 204, 8 (4.8%) | `LABELS=tick-labels-blind300-2-checked.json`, `tick-blind-2/reads-*.json` (u); `tick-blind-gate-2.md` §Result | A |
-| 6 | Gate 2 labels | 265 labelled (18 whole only), 33 none, 2 cut; median 2.2 s, 18.4 min | `tick-labels-blind300-2.json` | A |
+| 6 | Gate 2 labels | 265 labelled (18 noted whole only; the note is set by the page for any bare grade typed, so it includes `,00′` labels), 33 none, 2 cut; median 2.2 s, 18.4 min | `tick-labels-blind300-2.json` | A |
 | 6 | Gate 2 paired | both 227; v2w only 3; v2 only 5 | `paired_blind.py` on the `DUMP` files | A |
 | 6 | Gate 3: v3 / v2w / Tesseract | 243 of 261, 0 of 299 (1.00%) / 230, 0 (1.00%) / 210, 11 (6.0%) | `LABELS=tick-labels-blind300-3-checked.json`, `tick-blind-3/out-*.json` (u); `tick-blind-gate-3.md` §Result | A |
 | 6 | Gate 3 labels and check | 261 labelled, 38 none, 1 cut; median 2.1 s, 10.9 min; #89 and #283 none → cut | `tick-labels-blind300-3[-checked].json` | A; B (one viewer) |
@@ -77,3 +77,6 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 7, 9 | Sheet gate, series 561 | 9 of 30,720 shifted accepts (upper 0.051%); independence fails (5 of 9 on both copies); placed 261 = old rule; stop test fails, 1 of 179 (upper 2.6%) | `sheet_gate.py` → `tick-v3-all/sheet-gate.json` (u); `tick-sheet-gate.md` | A |
 | 8 | Series-561 misplaced sheets | rule-confirmed: Phu Diên Châu (W, test) lat −1.0, 10 of 10 crops; Ban Khana (W, train_val) lon −0.4, 7 of 7; one crop only: Kralanh (W, test) lon −0.8 | `claim_rows_r.py shift561` → `claim-rows-r.json` (u); print checked by eye | A |
 | 7 | 325 coverage ceiling | 170 of 200 without whole-grade-only (lat 67 of 84, lon 103 of 116) | `tick-blind-gate-325.md` §Coverage ceiling | A (lon by Claude's eye) |
+
+| 3 | Figure 1 | 7 panels: gate 3 #39, #0, #235, #93; gate 1 #132; series-325 lon #150 old and wide box | `make_fig1.py` → `fig1-label-forms.png` | A |
+| 7 | Whole-grade-only counts | counted by the label note, which `label_page.py` sets for any bare grade typed (`24g`), including labels printed `24ᴳ,00′`. Gate 3: most of the 28 noted print `,00′` (by eye); series-325 stage 1: 17 of 19 print no minutes (by eye; #77, #108 print `,00′`). Values and gate scores unaffected | `label_page.py` line 113; contact sheet by eye | B (one viewer); counts in `tick-whole-guard.md` overstate whole-only on gates 1–3 |

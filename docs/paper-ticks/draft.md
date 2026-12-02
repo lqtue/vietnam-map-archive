@@ -111,7 +111,14 @@ variant we use (§4).
   in the form `113G,90'`: whole grade, a raised G, a comma, two minute digits and a mark. Labels
   near a corner are often stacked, with `21G` above `20'`. Some ticks carry a whole-grade label
   only. Kilometre grid numbers (`1510`, `1450 K`) are printed in the same margin and look alike.
-  Figure 1 shows each kind **[FIGURE TO MAKE]**.
+  Figure 1 shows each kind.
+
+  ![Figure 1](fig1-label-forms.png)
+
+  *Figure 1. Label forms, as cut by the pipeline. (a) One line. (b) Stacked on two lines. (c) A
+  whole grade with no minutes. (d) A kilometre grid number printed beside a label. (e) A crop
+  with no label. (f, g) The same series-325 tick with the first crop box, which reached only
+  inward from the frame line, and with the wider box. Made by `make_fig1.py`.*
 - **The crops.** For every tick, the placement pipeline knows which value it expects from the
   sheet's catalogue extent. It cuts a crop (800 × 400 px for longitude, 620 × 500 px for
   latitude) centred on where that tick should be. The 360 sheets gave 5,795 crops on 348 sheets.

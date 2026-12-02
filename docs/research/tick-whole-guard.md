@@ -54,3 +54,7 @@ No correct read was lost on any set. Whole-grade-only counts come from the label
 - The 'blank' test has a thin margin on one validation chain (1.3x). A fainter minutes line on new sheets could pass it.
 - The series-325 longitude labels are Claude's, not typed by Tuệ.
 - Parameters sit at a grid edge on ink (0.03 of 0.0 to 0.1); no finer search was done, to avoid tuning on these sets.
+
+## Correction (2026-12-02, found while making Figure 1)
+
+The "whole-grade-only" counts above come from the label note `whole grade only, no minutes printed`. That note is not the labeller's judgment: `label_page.py` (line 113) sets it whenever a bare grade is typed (`24g`), which is also how a label printed `24ᴳ,00′` is typed. By eye on a contact sheet, most of gate 3's 28 noted crops print `,00′` (for example #26, #38, #113, #118, #122), and 2 of series-325 stage 1's 19 do (#77, #108). Label values and every gate score are unaffected (24g and 24ᴳ,00′ are the same value). What is affected: the per-set whole-grade-only columns for gates 1–3 overstate the true bare-grade labels, so the guard's gain on true bare grades there is not measured. The series-325 figures (6 of 32) stand within 2 crops. The longitude whole-only list was made by eye and is not affected.
