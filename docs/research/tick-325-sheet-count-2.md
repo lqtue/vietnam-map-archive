@@ -9,7 +9,7 @@ Not a gate: the reads are not blind and nothing was pre-registered. Gate C's 300
 
 ## What was fetched (`scripts/indochine100k/fetch_325_rest.py`)
 
-Pool as in `blind_sample_325c.py`: 917 crops (probe sheets, fault sheets, gate A and B spent). Of them 300 are gate C's draw, and 313 of the other 617 were already held (gate-A/B folders, the training half, the wide longitude refetch). That leaves **304 crops on 83 sheets**, about 53 MB (the brief expected about 600; the real remainder is smaller because the pool counts the 300 gate-C crops).
+Pool as in `blind_sample_325c.py`: 917 crops (probe sheets, fault sheets, gate A and B spent). Of them 300 are gate C's draw, and 313 of the other 617 were already held (gate-A/B folders, the training half, the wide longitude refetch). That leaves **304 crops on 83 sheets**, 57 MB (the brief expected about 600; the real remainder is smaller because the pool counts the 300 gate-C crops).
 
 | Step | Count |
 |---|---|
