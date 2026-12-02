@@ -62,3 +62,15 @@ if __name__ == "__main__":
         wo = a[mode]["whole_only"] + b[mode]["whole_only"]; wc = a[mode]["whole_correct"] + b[mode]["whole_correct"]
         print(f"## series 325 combined {mode}: correct {cor}/{lab} = {cor/lab:.3f} (bar 0.85), whole-only {wc}/{wo}, "
               f"fa {len(a[mode]['fa'])}+{len(b[mode]['fa'])}")
+
+    # gates 1-3, by what the crop prints (whole-bare-recount.tsv, made by eye; the page's note counts any typed bare grade)
+    import csv
+    rows = list(csv.DictReader((WORLD / "whole-bare-recount.tsv").open(), delimiter="\t"))
+    for g in ("g1", "g2", "g3"):
+        labs = {o["i"]: o for o in json.loads((WORLD / SETS[g]).read_text())}
+        off = json.loads((G / f"out-{g}-off-old.json").read_text()); on = json.loads((G / f"out-{g}-on.json").read_text())
+        for kind in ("bare grade", "grade,00 minutes"):
+            ids = [int(r["crop_i"]) for r in rows if r["set"] == g and r["printed_by_eye"] == kind]
+            a = [i for i in ids if off[labs[i]["crop"]]["outcome"] == "correct"]
+            b = [i for i in ids if on[labs[i]["crop"]]["outcome"] == "correct"]
+            print(f"## {g} noted-whole labels that print a {kind}: {len(ids)}; read off {len(a)}, on {len(b)}; new {sorted(set(b) - set(a))}")

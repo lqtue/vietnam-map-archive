@@ -121,7 +121,7 @@ Each passes or fails on its own.
 
 ## Result (scored once, 2026-12-01)
 
-**Labels.** Tuệ answered all 300 (`234e8ebe`): 265 labelled, of which 18 were whole grade only;
+**Labels.** Tuệ answered all 300 (`234e8ebe`): 265 labelled, of which 18 were typed as a bare grade (by eye, 6 print a bare grade and 12 print `,00′`; see `tick-whole-guard.md`, Recount);
 33 no label; 2 cut. Median 2.2 s per crop, 18.4 minutes in all.
 
 **Label check** (`0a4fbae8`, committed before any read). Claude viewed every crop where the label
@@ -152,7 +152,7 @@ is the whole-grade failure.
 - #209: `16G,60'`, accepted as 16.5. The free read was `16g50`.
 
 **The whole-grade fix worked.** v2's two extra false accepts are gone in v2w: #47, printed 113.4,
-accepted as the whole grade 113.0; #99, printed 14.5, accepted as 22.0 (not viewed). On the 18 whole-grade labels, v2w is correct on 12.
+accepted as the whole grade 113.0; #99, printed 14.5, accepted as 22.0 (not viewed). On the 18 typed as a bare grade, v2w is correct on 12: all 12 that print `,00′`, and none of the 6 that print a bare grade (by design).
 
 **Paired, v2w against v2:**
 

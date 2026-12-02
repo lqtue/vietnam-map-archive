@@ -29,9 +29,9 @@ Bound = one-sided 95% Clopper-Pearson upper bound on false-accept crops, `beta.p
 
 | Set | Flag off: correct / labelled, false accepts | Flag on: correct / labelled, false accepts | 95% bound (on) | Whole-grade-only read, off → on | New reads (crop #) |
 |---|---|---|---|---|---|
-| Gate 1 (adjudicated labels) | 241 / 264, 0 | 242 / 264, 0 of 300 | 0.99% | 0 → 1 of 6 | 76 |
-| Gate 2 | 237 / 265, 0 | 241 / 265, 0 of 298 | 1.00% | 12 → 16 of 18 | 181, 218, 276, 283 |
-| Gate 3 | 243 / 261, 0 | 246 / 261, 0 of 299 | 1.00% | 20 → 23 of 28 | 88, 146, 253 |
+| Gate 1 (adjudicated labels) | 241 / 264, 0 | 242 / 264, 0 of 300 | 0.99% | 0 → 1 of 6 (see Correction) | 76 |
+| Gate 2 | 237 / 265, 0 | 241 / 265, 0 of 298 | 1.00% | 12 → 16 of 18 noted; bare only 0 → 4 of 6 | 181, 218, 276, 283 |
+| Gate 3 | 243 / 261, 0 | 246 / 261, 0 of 299 | 1.00% | 20 → 23 of 28 noted; bare only 0 → 3 of 8 | 88, 146, 253 |
 | Series 325 stage 1 (all 96 labelled) | 49 / 96, 0 | 52 / 96, 0 of 184 | 1.61% | 2 → 5 of 19 | 11, 42, 190 |
 | Series 325 longitude, new boxes (Claude's labels) | 86 / 116, 0 | 87 / 116, 0 of 120 | 2.47% | 0 → 1 of 13 | 28 |
 
@@ -58,3 +58,14 @@ No correct read was lost on any set. Whole-grade-only counts come from the label
 ## Correction (2026-12-02, found while making Figure 1)
 
 The "whole-grade-only" counts above come from the label note `whole grade only, no minutes printed`. That note is not the labeller's judgment: `label_page.py` (line 113) sets it whenever a bare grade is typed (`24g`), which is also how a label printed `24ᴳ,00′` is typed. By eye on a contact sheet, most of gate 3's 28 noted crops print `,00′` (for example #26, #38, #113, #118, #122), and 2 of series-325 stage 1's 19 do (#77, #108). Label values and every gate score are unaffected (24g and 24ᴳ,00′ are the same value). What is affected: the per-set whole-grade-only columns for gates 1–3 overstate the true bare-grade labels, so the guard's gain on true bare grades there is not measured. The series-325 figures (6 of 32) stand within 2 crops. The longitude whole-only list was made by eye and is not affected.
+
+**Recount, by what the crop prints (2026-12-02).** Method: `label_page.py` set the note on every bare grade typed, and the labellers typed `24g` for both `24ᴳ` and `24ᴳ,00′` (in gate 1 the labeller typed `24g00` for the second form, so its note is reliable; in gates 2 and 3 the typed text cannot tell them apart). So the text and the target do not settle it, and I looked at every noted crop (gate 1: 6, gate 2: 18, gate 3: 28) on contact sheets and sorted each by what it prints. The list is `work/indochine-100k/whole-bare-recount.tsv` (one viewer, Claude; the label files are unchanged). `whole_guard_report.py` prints the guard counts from it.
+
+| Set | Noted by the page (old) | Print a bare grade (new) | Print `,00′` | Bare read, flag off → on | `,00′` read, off → on |
+|---|---|---|---|---|---|
+| Gate 1 | 6 | 6 | 0 | 0 → 1 (#76) | none |
+| Gate 2 | 18 | 6 | 12 | 0 → 4 (#181, #218, #276, #283) | 12 → 12 |
+| Gate 3 | 28 | 8 | 20 | 0 → 3 (#88, #146, #253) | 20 → 20 |
+| **Gates 1–3** | **52** | **20** | **32** | **0 → 8 of 20** | **32 → 32** |
+
+So the guard's gain on true bare grades is 8 of 20 on the three blind gates (old reading: 12 of 52 added). All 8 new reads are bare grades; flag off, no bare grade was read, as designed; the `,00′` labels were read in full with or without the guard. The series-325 counts (6 of 32) and the ceiling of 170 of 200 are not changed here. Fix: from now on the page sets the note only when the labeller ticks "bare grade, no minutes printed" (or Shift+Enter).
