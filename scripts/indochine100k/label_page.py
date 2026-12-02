@@ -1,6 +1,7 @@
 """Local blind labelling page for tick-labels-blind300.json. No network beyond localhost.
 
-python3 label_page.py <tick-harvest-all dir> [port] [2]  (default port 8794; open http://localhost:8794; 2 = gate 2 file)
+python3 label_page.py <tick-harvest-all dir> [port] [2|3|325|325b]  (default port 8794; open http://localhost:8794; the third
+argument picks the gate's label file; 325b = series-325 gate B, crops dir work/indochine-100k/tick-325b)
 
 The page shows one crop at a time by its index, and the axis. It never sends the target, the file
 name, the sheet or any reader output to the browser. Every answer is written to the label file at
@@ -20,7 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 LABELS = Path(__file__).resolve().parents[2] / "work/indochine-100k" / (
-    {"2": "tick-labels-blind300-2.json", "3": "tick-labels-blind300-3.json", "325": "tick-labels-325-blind300.json"}.get(
+    {"2": "tick-labels-blind300-2.json", "3": "tick-labels-blind300-3.json", "325": "tick-labels-325-blind300.json", "325b": "tick-labels-325b-blind300.json"}.get(
         sys.argv[3] if len(sys.argv) > 3 else "", "tick-labels-blind300.json"))
 NOTES = {"none": None, "cut": "label cut by the crop edge", "unreadable": "unreadable"}
 
