@@ -83,44 +83,70 @@ This paper makes three contributions:
 
 ## 2 Related work
 
-**Series georeferencing.** Gede & Varga (2021) detect sheet corners with OpenCV and read sheet
+The question for this section is: when a machine places or reads a map and no person checks each
+result, how often is it wrong, and how do we know? We searched OpenAlex on 2 December 2026 with
+ten fixed queries on map georeferencing, map text and numbers, and selective reading. We kept
+papers that place sheets or read map text automatically and report an error, and papers that
+bound the error of what a reader accepts. The queries, the 217 hits and the screen are in
+`lit-search/`. Papers found earlier by hand are marked there too.
+
+**Placing sheets of a series.** Gede & Varga (2021) detect sheet corners with OpenCV and read sheet
 IDs with default Tesseract, checked by a regular expression. They read 75.9% of IDs and misread
 1.4% beyond automatic repair. Milleville et al. (2022) read edge coordinates only to crop the map
-face. They place sheets from geocoded place names and report no accuracy for the edge read.
-Vaienti et al. (2025) transfer placement from georeferenced to new maps by feature matching. Their
-accept rule is a confidence signal: with more than 100 matched keypoints, 86.9% of map pairs had
-an error under 1% of the image diagonal, against 78.1% above 50. The rule was read off the same 86
-evaluation maps, and the 86 of 113 new maps it accepted have no measured error. Ours is the same
-kind of rule, set on validation sheets and then tested once on crops it never saw. Favretto (2012)
-checks a finished placement with independent points: mean error, its spread, and the share of the
-map the points cover.
+face, then place sheets from geocoded place names. Bahgat & Runfola (2021) also place maps from
+place names. On 6,430 simulated maps, where the true placement is known, 26.9% came out within
+5% error. Vaienti et al. (2025) transfer placement from placed maps to new ones by feature
+matching, and accept a match by its number of matched keypoints. With more than 100, 86.9% of
+map pairs had an error under 1% of the image diagonal, against 78.1% above 50. Favretto (2012)
+checks a finished placement with independent points.
 
-**Map text at scale.** mapKurator has read over 60,000 maps of the David Rumsey collection,
-over 100 million labels, but its system paper reports no error rate (Kim et al. 2023). Yu et al.
-(2016) read the same area across several editions and check words against OpenStreetMap names.
-On nine Ordnance Survey areas they report word precision 153% higher than Strabo's, as a
-relative gain without intervals.
+**Reading map text and numbers.** mapKurator has read over 60,000 maps of the David Rumsey
+collection, over 100 million labels (Kim et al. 2023). Yu et al. (2016) check words read across
+several editions against OpenStreetMap names. Anegawa et al. (1995) read elevation values on a
+Japanese 1:50,000 sheet; an operator confirmed every string. Arundel et al. (2022) read spot
+heights on USGS sheets. A model trained only on benchmark text read none; with 350 hand-made
+examples and augmentation, accuracy rose to about 95%. Heitzler et al. (2018) are the closest
+precedent: a CNN read 460 of 481 printed coordinate symbols on 20 random Siegfried sheets.
 
-**Printed coordinates and numbers.** Reading numbers on topographic maps is old work. Anegawa et
-al. (1995) read elevation values on a Japanese 1:50,000 sheet. An operator confirmed every string
-the machine found and fixed its errors, and 95.1% of 102 strings ended correct. The machine alone
-also proposed about 0.7 false strings for each true one shown. A person caught those, so wrong
-accepts were not an issue there. Heitzler et al. (2018) are the closest precedent. A per-symbol CNN
-trained on 9,562 hand-labelled symbols read 460 of 481 coordinate symbols correctly on 20 random
-Siegfried sheets. Only 2 of 20 sheets needed no manual fix. Doubtful reads go to a person, and
-there is no automatic accept threshold.
+**Where they agree.** All of this work shows that a machine can find and read most of what is
+printed, and that a few hundred hand labels from the target maps go a long way (Heitzler, Arundel,
+and §4 here). None of it doubts that some reads will be wrong.
 
-**Scoring a known answer.** When the expected text is known, a CTC model can score it directly
-instead of decoding freely (Graves et al. 2006, §4.1). The same holds when the text must
-match a pattern (Strauß et al. 2016). This turns reading into a check, which is what
-placement needs.
+**Where they differ: what happens to a wrong read.** The papers take four positions.
 
-**Synthetic training lines.** Training text recognisers on synthetic lines is standard (Jaderberg
-et al. 2014). Building them from real glyphs cut from the target documents is a
-variant we use (§4).
+- *A person checks every result.* Anegawa's operator and Heitzler's manual fix (2 of 20 sheets
+  needed none) catch wrong reads, so the machine's own wrong-accept rate is never the thing
+  measured.
+- *The rule and its error come from the same maps.* Vaienti's keypoint rule was read off the 86
+  evaluation maps, and the 86 of 113 new maps it accepted have no measured error.
+- *The error is reported as a gain, or not at all.* Yu et al. report word precision 153% above
+  Strabo's on nine Ordnance Survey areas, without intervals. The mapKurator system paper reports
+  no error rate.
+- *The error is measured on maps the method did not see.* Gede & Varga refuse IDs that fail a
+  regular expression and give 1.4% misread IDs; Bahgat & Runfola test on simulated maps whose
+  answer is known. Neither puts a bound on the error of what is accepted.
 
-**Abstaining.** Selective classification trades coverage against the error among accepted cases
-(Geifman & El-Yaniv 2017, §2). Our gate is a selective test with a fixed error bound.
+Accuracy here means the share read right among all reads. A placement pipeline needs something
+else: the share wrong among the reads it accepts without a person.
+
+**Bounding what is accepted.** Outside maps, this second quantity has a name and methods.
+Selective classification trades coverage against the error among accepted cases (Geifman &
+El-Yaniv 2017, §2). Recent work on invoices and receipts sets an accept rule on one sample,
+tests it once on another, and bounds the error among accepted fields with an exact one-sided
+binomial bound (Lonkar 2026, a framework shown on synthetic examples; Gurram 2026, on 13,859 fields
+from 800 receipts). Gurram also shows the catch: fields from one document are not independent,
+which roughly halves the effective sample (design effect 1.84–2.45). Two older tools make the
+rule cheap to run on printed labels. When the expected text is known, a CTC model can score it
+directly instead of decoding freely (Graves et al. 2006, §4.1), also under a pattern (Strauß et
+al. 2016). Training on synthetic lines is standard (Jaderberg et al. 2014); we build ours from
+real glyphs cut from the target sheets (§4).
+
+**The gap.** We found no map-processing paper that fixes an accept rule before testing, tests it
+once on labels typed blind, and bounds the wrong accepts. The document-extraction work shows how,
+but on invoices, where the expected value is not known in advance. Sheet placement is easier in
+one way: the catalogue says which tick each crop should show, so the reader only has to confirm
+or refuse it. This paper does that and counts wrong accepts first. Following Gurram, we also
+report the bound by sheet as well as by crop (§9).
 
 ## 3 Material
 
@@ -435,6 +461,11 @@ again on new crops.
 
 - **One series.** The labels are clean, regular print. Hand-lettered or damaged labels would be
   harder.
+- **Crops on one sheet are not independent.** The gate's bound treats crops as independent trials,
+  but gate 3's 299 scored crops come from 178 sheets (at most 2 per sheet), and one sheet's print
+  and scan affect both. Gurram (2026) measured a design effect near 2 for fields within one
+  document. In the worst case, where a sheet's crops count as one trial, 0 false accepts in 178
+  give an upper bound of 1.67%, still under the 2% gate.
 - **Same sheets.** The blind crops are new ticks, but on the same 179 test sheets in all three
   gates, and v3's fix was chosen from gate-2 errors on those sheets. No other sheet of the series is
   unseen: the 24 sheets added late gave 41 crops to training. A blind gate on series 325 (the first
@@ -523,6 +554,16 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 
 ## References
 
+- Arundel, S. T., Morgan, T. P., Thiem, P. T. (2022). Deep learning detection and recognition of
+  spot elevations on historical topographic maps. *Frontiers in Environmental Science* 10: 804155.
+  https://doi.org/10.3389/fenvs.2022.804155
+- Bahgat, K., Runfola, D. (2021). Toponym-assisted map georeferencing: evaluating the use of
+  toponyms for the digitization of map collections. *PLoS ONE* 16(11): e0260039.
+  https://doi.org/10.1371/journal.pone.0260039
+- Gurram, B. (2026). Valid per-field selective risk control for document extraction: three failure
+  modes, a validity ladder, and when conditioning pays. arXiv 2608.14639.
+- Lonkar, S. (2026). Human-centred, risk-constrained evaluation of financial document recognition:
+  evidence, critical errors, and selective automation. arXiv 2611.02775.
 - Anegawa, M., Shiku, O., Nakamura, A., Ohyama, T., Kuroda, H. (1995). A system for recognizing
   numeric strings from topographical maps. *Proc. 3rd ICDAR*, pp. 940–943. **[CHECK: page range
   from the scan's page numbers 940–942; confirm the last page]**

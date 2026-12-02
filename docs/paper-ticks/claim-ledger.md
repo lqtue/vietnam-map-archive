@@ -88,3 +88,9 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 2 | Favretto 2012 | independent check points: mean error distance, SD, % of map area covered by a control grid | Library PDF abstract | A |
 | 8 | Weinman 2017 | 30 maps 1866–1927; word error −36% vs OCR alone; toponym matching error −32% | Library PDF abstract | A |
 | Abs, 1, 10 | Blind labels in all | 1,200 crops in four sets; 22.1 + 18.4 + 10.9 + 17.7 = 69.1 min (sum of per-crop seconds) | `tick-labels-blind300{,-2,-3}.json`, `tick-labels-325-blind300.json` | A |
+| 2 | Search protocol | OpenAlex, 10 fixed queries, 2 Dec 2026; 217 unique hits; 7 kept or already cited, 12 to read | `lit-search/search.py`, `hits.json`, `screen.md` | A |
+| 2 | Bahgat & Runfola 2021 | 6,430 simulated maps; 26.9% within 5% error (77.7% within 100%) | PLoS ONE PDF, results | A |
+| 2 | Arundel 2022 | benchmark-only model reads no HTMC spot heights; 350 custom pairs + augmentation, accuracy up to ~95% | Frontiers PDF abstract | A |
+| 2 | Lonkar 2026 | framework; threshold set on calibration and evaluated once on held-out; exact one-sided Clopper–Pearson bound; synthetic exemplars only | arXiv 2611.02775 §4 | A |
+| 2, 9 | Gurram 2026 | 13,859 fields, 800 CORD receipts; Clopper–Pearson; design effect 1.84–2.45 from document clustering | arXiv 2608.14639 abstract, §3 | A |
+| 9 | Sheet-level bound, gate 3 | 299 scored crops on 178 sheets, at most 2 per sheet; 0 of 178 → 1 − 0.05^(1/178) = 1.67% | `tick-labels-blind300-3-checked.json` (crop name prefix = map id; scored = note not "label cut"/"unreadable") | A |
