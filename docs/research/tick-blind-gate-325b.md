@@ -42,3 +42,17 @@ coverage's 95% interval, and with the bound counting each sheet once (worst case
 **Prediction, written first.** False accepts 0 or 1 of about 270 scored crops (bound about 1.1–1.8%); coverage 60–72%,
 so the gate **fails on coverage**. The finding is then the blind safe coverage of this reader on series 325. If it
 fails, nothing is tuned on these crops.
+
+## Labels and label check (committed before any read)
+
+Typed blind by Tuệ: 246 labelled, 17 none, 37 cut; median 2.1 s per crop, 20.9 minutes (`6233e1b9`).
+Check by eye (Claude), every label that differs from the expected tick and every none and cut crop
+(`tick-labels-325b-checked.json`):
+- 4 labels differ from the expected tick and match the print: #154 `115G,60'`, #172 `113G,40'`, #211 `18G` over
+  `60'`, #240 `25G,20` against an expected 23.2 (two grades off: a catalogue fault is suspected). All stay.
+- 17 none: all show map interior or kilometre numbers only. All stay.
+- 37 cut: 9 grade labels cut by the crop edge; 26 minutes-only labels (`40'`, no grade printed), kept as cut as in
+  gate A; 2 show no grade label at all (#69 a place name only; #170 a handwritten `109°35`), changed cut → none, which
+  is stricter (any accept on them counts as a false accept).
+Result: 246 labelled, 19 none, 35 cut; 265 crops to score. Minutes-only labels are 26 of 300 crops (8.7%) and are
+outside the score, as in gate A.
