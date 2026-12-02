@@ -3,13 +3,14 @@
 python3 build_tick_dataset.py <main checkout> <out dir> [--train-crops]
 
 Writes to <out dir> (outside the repo; nothing is published by this script):
-  crops/blind300/  the 300 blind crops (tick-harvest-all pixels), named by index: b000.png ...
+  crops/gate1, gate2, gate3/  the 300 blind crops of each gate (tick-harvest-all pixels), gate1-000.png ...
+  crops/s325/      the 300 blind crops of the series-325 draw (tick-325-blind pixels), s325-000.png ...
   crops/dev/       the earlier hand-labelled crops (tick-harvest pixels), d000.png ...
-  labels.csv       one row per hand-labelled crop (both sets)
+  labels.csv       one row per hand-labelled crop (four blind sets and the dev set: 1,200 + 240 rows)
   machine-labels.csv  training crops labelled by Tesseract attribution or by v2's own reads
   crops/train/     those training crops, only with --train-crops (about 1 GB)
-  reads/           the frozen readers' raw outputs on the blind set (scored once)
-  README.md        the datasheet (docs/research/tick-label-dataset.md)
+  reads/<set>/     the readers' raw outputs on each blind set (scored once)
+  README.md, GATE*.md, whole-bare-recount.tsv  the datasheet, the four gate write-ups, the by-eye recount (docs/research/tick-label-dataset.md)
   SHA256SUMS       every file above
 """
 import csv
@@ -22,6 +23,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[2]
 LAB = REPO / "work/indochine-100k"
+
+
+# set -> (typed labels, checked labels, crop folder, reads folder, extra on how)
+SETS = {
+    "gate1": ("tick-labels-blind300.json", "tick-labels-blind300-adjudicated.json", "tick-harvest-all", "tick-blind", ""),
+    "gate2": ("tick-labels-blind300-2.json", "tick-labels-blind300-2-checked.json", "tick-harvest-all", "tick-blind-2", ""),
+    "gate3": ("tick-labels-blind300-3.json", "tick-labels-blind300-3-checked.json", "tick-harvest-all", "tick-blind-3", ""),
+    "s325": ("tick-labels-325-blind300.json", "tick-labels-325-blind300-checked.json", "tick-325-blind", "tick-325-blind", ""),
+}
+name_key = {"gate1": "g1", "gate2": "g2", "gate3": "g3", "s325": ""}
 
 
 def rel(path):
@@ -46,18 +57,28 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     names = sheet_info(main_co)
     rows = []
-    blind = json.loads((LAB / "tick-labels-blind300-adjudicated.json").read_text())
-    (out / "crops/blind300").mkdir(parents=True, exist_ok=True)
-    for o in blind:
-        f = f"b{o['i']:03d}.png"
-        shutil.copy2(W / "tick-harvest-all/crops" / o["crop"], out / "crops/blind300" / f)
-        rows.append({"set": "blind300", "file": f"crops/blind300/{f}", "source_crop": o["crop"],
-                     "map_id": o["crop"][:36], "sheet": names.get(o["crop"][:36], ""),
-                     "side": o["crop"].split("_")[1], "axis": o["axis"], "expected": o["target"],
-                     "label": "" if o["label"] is None else o["label"], "label_text": o.get("text") or "",
-                     "status": o["status"], "note": o.get("note", ""), "seconds": o.get("secs", ""),
-                     "label_as_typed": o.get("label_as_typed", ""), "adjudication": o.get("adjudication", ""),
-                     "labeller": "Tuệ, blind page (target hidden)"})
+    eye = {(r["set"], int(r["crop_i"])): r["printed_by_eye"]
+           for r in csv.DictReader((LAB / "whole-bare-recount.tsv").open(), delimiter="\t")}
+    for name, (raw_f, chk_f, crop_dir, read_dir, how) in SETS.items():
+        raw = {o["i"]: o for o in json.loads((LAB / raw_f).read_text())}
+        (out / "crops" / name).mkdir(parents=True, exist_ok=True)
+        for o in json.loads((LAB / chk_f).read_text()):
+            f = f"{name}-{o['i']:03d}.png"
+            shutil.copy2(W / crop_dir / "crops" / o["crop"], out / "crops" / name / f)
+            r = raw[o["i"]]
+            map_id = o.get("sheet") or o["crop"][:36]
+            typed = r.get("text") or r.get("status") or ""
+            changed = (r.get("status"), r.get("text")) != (o.get("status"), o.get("text"))
+            rows.append({"set": name, "file": f"crops/{name}/{f}", "source_crop": o["crop"],
+                         "map_id": map_id, "sheet": names.get(map_id, ""),
+                         "side": o.get("side") or o["crop"].split("_")[1], "axis": o["axis"], "expected": o["target"],
+                         "label": "" if o["label"] is None else o["label"], "label_text": o.get("text") or "",
+                         "status": o["status"], "note": o.get("note", ""), "seconds": o.get("secs", ""),
+                         "label_as_typed": (r.get("text") or r.get("status")) if changed else "",
+                         "adjudication": o.get("adjudication") or o.get("check") or "",
+                         "printed_by_eye_if_noted_whole": eye.get((name_key[name], o["i"]), ""),
+                         "stage_325": ("1 (scored)" if o["i"] < 213 else "2 (labelled, not scored)") if name == "s325" else "",
+                         "labeller": "Tuệ, blind page (target hidden)" + how})
     (out / "crops/dev").mkdir(parents=True, exist_ok=True)
     k = 0
     for s in ("", "b", "c", "d"):
@@ -74,6 +95,7 @@ def main():
                          "label": "" if o["label"] is None else o["label"], "label_text": "",
                          "status": "cut" if note.startswith("label cut") else ("none" if o["label"] is None else "label"),
                          "note": note, "seconds": "", "label_as_typed": "", "adjudication": "",
+                         "printed_by_eye_if_noted_whole": "", "stage_325": "",
                          "labeller": f"not recorded, sample60{s} (target stored beside the label)"})
     with (out / "labels.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
@@ -106,10 +128,14 @@ def main():
             shutil.copy2(W / d / "crops" / name, out / "crops/train" / m)
 
     (out / "reads").mkdir(exist_ok=True)
-    for f in ("reads-v2.json", "reads-v21.json", "reads-tess.json"):
-        shutil.copy2(W / "tick-blind" / f, out / "reads" / f)
+    for name, (_, _, _, read_dir, _) in SETS.items():
+        (out / "reads" / name).mkdir(exist_ok=True)
+        for f in sorted((W / read_dir).glob("reads-*.json")):
+            shutil.copy2(f, out / "reads" / name / f.name)
     shutil.copy2(REPO / "docs/research/tick-label-dataset.md", out / "README.md")
-    shutil.copy2(REPO / "docs/research/tick-blind-gate.md", out / "GATE.md")
+    shutil.copy2(LAB / "whole-bare-recount.tsv", out / "whole-bare-recount.tsv")
+    for g, d in (("", "tick-blind-gate"), ("-2", "tick-blind-gate-2"), ("-3", "tick-blind-gate-3"), ("-325", "tick-blind-gate-325")):
+        shutil.copy2(REPO / f"docs/research/{d}.md", out / f"GATE{g}.md")
 
     sums = []
     for p in sorted(out.rglob("*")):

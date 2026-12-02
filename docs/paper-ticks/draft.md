@@ -524,9 +524,8 @@ again on new crops.
   - every reader's raw output;
   - SHA-256 sums.
 
-  Its datasheet is `docs/research/tick-label-dataset.md` **[PENDING: it covers gate 1 only;
-  extend to gates 2–3 and series 325 before release]**. Zenodo DOI **[PENDING: rights check
-  on the scans]**.
+  Its datasheet is `docs/research/tick-label-dataset.md`; it covers all four sets and lists the
+  known issues. Zenodo DOI **[PENDING: rights check on the scans]**.
 
 ## Use of AI
 
