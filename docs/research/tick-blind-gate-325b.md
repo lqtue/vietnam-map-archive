@@ -89,3 +89,30 @@ label stays 25.2; it does not change the score.
 the same line labelled on both edges: left `25G,20` (#240), right `23G,20'`; the line above prints `40'` on both
 edges. One label on the left edge is misprinted; the catalogue (23.2) is right. Evidence image kept locally
 (`vma-snapshots/261202-bare-grade-check/sheet51W-lat-labels-both-edges.png`; third-party scan, not in the repo).
+
+## After the gate: why the 71 misses (exploratory, 2026-12-02; gate B crops are now spent)
+
+v3 rerun on each missed crop and its detector boxes, keeping the best chain (`work/indochine-100k/tick-325b/miss-diagnosis.json` in the main checkout).
+
+**39 bare grades:**
+- 36 read right as the whole grade, and refused only because whole=False;
+- 2 misread;
+- 1 had no text chain.
+
+**32 others:**
+
+| Why missed | Crops | Examples |
+|---|---|---|
+| Right read, just under the bar (LLR 1.5–2.2 < tau 3, or the guard at −1.0) | 5 | #92 `24g6`, #152 `113g20`, #193 `115g40`, #263 `113g60`, #9 `119g40` |
+| Stacked label: only the grade line read, minutes line missed | 7 | #12, #44, #98, #198, #272 (`19g`, `14g`, …), #21, #297 |
+| Part of the label read (a digit or the minutes dropped) | 4 | #71 `1g60`, #110 `17g6`, #113 `11g80`, #293 `12g6` |
+| Chain on another mark (minutes only, km grid, a stray number) | 11 | #0 `184`, #51 `240`, #161 `80`, #284 `40`, #14 `20`, … |
+| No text chain found | 4 | #27, #180, #189, #214 |
+| Misprint refused by the window rule (right behaviour) | 1 | #240 (`25G,20` vs 23.2) |
+
+**Bare grades with a second-line check (exploratory):**
+- The check accepts the whole form only when `tick_locate.second_line_box` finds no line under the chain.
+- It lets through 30 of the 36 correctly read bare grades.
+- It blocks 6 of the 7 stacked grade-only reads. The seventh would be a wrong accept (grade without minutes, inside the 1-grade window).
+- On these spent crops, that is 205 of 246 (83.3%) with about 2 wrong accepts: still under 85%.
+- A claim needs a new pre-registered gate.
