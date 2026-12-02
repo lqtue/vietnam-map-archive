@@ -541,8 +541,7 @@ gave the example value on 3 of 33 no-label crops, 3.5 Flash-Lite on none.
   `tick-edge-window.md`, `tick-whole-guard.md`, `tick-nn5-325.md` and `tick-sheet-gate.md` (with
   `tick-sheet-verify-lit.md`).
 - The dataset holds:
-  - the 1,500 blind labels (gates 1–3 and the two series-325 draws), as typed and as checked
-    **[PENDING: add series-325 gate B to the datasheet and package before release]**;
+  - the 1,500 blind labels (gates 1–3 and the two series-325 draws), as typed and as checked;
   - 240 development labels;
   - 2,226 machine-labelled training crops;
   - every reader's raw output;

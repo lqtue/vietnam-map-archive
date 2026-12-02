@@ -5,12 +5,13 @@ python3 build_tick_dataset.py <main checkout> <out dir> [--train-crops]
 Writes to <out dir> (outside the repo; nothing is published by this script):
   crops/gate1, gate2, gate3/  the 300 blind crops of each gate (tick-harvest-all pixels), gate1-000.png ...
   crops/s325/      the 300 blind crops of the series-325 draw (tick-325-blind pixels), s325-000.png ...
+  crops/s325b/     the 300 blind crops of series-325 gate B (tick-325b pixels), s325b-000.png ...
   crops/dev/       the earlier hand-labelled crops (tick-harvest pixels), d000.png ...
-  labels.csv       one row per hand-labelled crop (four blind sets and the dev set: 1,200 + 240 rows)
+  labels.csv       one row per hand-labelled crop (five blind sets and the dev set: 1,500 + 240 rows)
   machine-labels.csv  training crops labelled by Tesseract attribution or by v2's own reads
   crops/train/     those training crops, only with --train-crops (about 1 GB)
   reads/<set>/     the readers' raw outputs on each blind set (scored once)
-  README.md, GATE*.md, whole-bare-recount.tsv  the datasheet, the four gate write-ups, the by-eye recount (docs/research/tick-label-dataset.md)
+  README.md, GATE*.md, whole-bare-recount.tsv, whole-bare-check-blind.json  the datasheet, the five gate write-ups, the by-eye recount (docs/research/tick-label-dataset.md)
   SHA256SUMS       every file above
 """
 import csv
@@ -31,8 +32,9 @@ SETS = {
     "gate2": ("tick-labels-blind300-2.json", "tick-labels-blind300-2-checked.json", "tick-harvest-all", "tick-blind-2", ""),
     "gate3": ("tick-labels-blind300-3.json", "tick-labels-blind300-3-checked.json", "tick-harvest-all", "tick-blind-3", ""),
     "s325": ("tick-labels-325-blind300.json", "tick-labels-325-blind300-checked.json", "tick-325-blind", "tick-325-blind", ""),
+    "s325b": ("tick-labels-325b-blind300.json", "tick-labels-325b-checked.json", "tick-325b", "tick-325b", ""),
 }
-name_key = {"gate1": "g1", "gate2": "g2", "gate3": "g3", "s325": ""}
+name_key = {"gate1": "g1", "gate2": "g2", "gate3": "g3", "s325": "", "s325b": ""}
 
 
 def rel(path):
@@ -130,11 +132,15 @@ def main():
     (out / "reads").mkdir(exist_ok=True)
     for name, (_, _, _, read_dir, _) in SETS.items():
         (out / "reads" / name).mkdir(exist_ok=True)
-        for f in sorted((W / read_dir).glob("reads-*.json")):
-            shutil.copy2(f, out / "reads" / name / f.name)
+        pats = ("reads.json", "boxes.json", "score.json") if name == "s325b" else ("reads-*.json",)
+        for pat in pats:
+            for f in sorted((W / read_dir).glob(pat)):
+                shutil.copy2(f, out / "reads" / name / f.name)
     shutil.copy2(REPO / "docs/research/tick-label-dataset.md", out / "README.md")
     shutil.copy2(LAB / "whole-bare-recount.tsv", out / "whole-bare-recount.tsv")
-    for g, d in (("", "tick-blind-gate"), ("-2", "tick-blind-gate-2"), ("-3", "tick-blind-gate-3"), ("-325", "tick-blind-gate-325")):
+    shutil.copy2(LAB / "whole-bare-check-blind.json", out / "whole-bare-check-blind.json")
+    for g, d in (("", "tick-blind-gate"), ("-2", "tick-blind-gate-2"), ("-3", "tick-blind-gate-3"), ("-325", "tick-blind-gate-325"),
+                 ("-325b", "tick-blind-gate-325b")):
         shutil.copy2(REPO / f"docs/research/{d}.md", out / f"GATE{g}.md")
 
     sums = []

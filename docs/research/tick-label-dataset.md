@@ -1,6 +1,6 @@
 # Indochine 1:100,000 tick labels: a hand-labelled dataset
 
-*Datasheet. Draft, 2026-12-02. Covers all four blind label sets. Not yet deposited or published;
+*Datasheet. Draft, 2026-12-02. Covers all five blind label sets. Not yet deposited or published;
 deposit needs Tuệ's yes and the rights check below.*
 
 ## What it is
@@ -26,18 +26,19 @@ The package is built by `scripts/indochine100k/build_tick_dataset.py`.
 | `gate2` | 300 crops on the same 179 sheets (265 labelled, 33 no label, 2 cut); 18.4 min, median 2.2 s | Tuệ, same page | Gate 2 (`GATE-2.md`). Scored once |
 | `gate3` | 300 crops on 178 sheets of the same series (261 labelled, 36 no label, 3 cut); 10.9 min, median 2.1 s | Tuệ, same page | Gate 3 (`GATE-3.md`). Scored once |
 | `s325` | 300 crops on 198 sheets of series 325, sheets the reader had never seen (133 labelled, 126 no label, 41 cut); 17.7 min, median 1.6 s | Tuệ, same page | Series-325 gate (`GATE-325.md`). Only the first 213 crops (stage 1) were scored; the other 87 are labelled but not scored |
+| `s325b` | 300 new crops on 186 series-325 sheets (246 labelled, 19 no label, 35 cut, of which 26 print minutes only); 20.9 min, median 2.1 s | Tuệ, same page (with the "bare grade" box) | Series-325 gate B (`GATE-325b.md`): PP-OCRv5 detector + v3. Scored once |
 | `dev`: `crops/dev/`, `labels.csv` | 240 crops on the same 179 sheets (207 labelled, 22 no label, 11 cut) | Labeller not recorded (commits by Tuệ, Nov 2026, with Claude as co-author; to confirm); the expected value and reader output were stored beside each label | Development set. It was scored by many runs, so it is spent as a test |
 | `machine-labels.csv` (crops in `crops/train/<harvest>/` with `--train-crops`) | 2,226 crops on 165 non-test sheets: 1,483 Tesseract-attributed (1,306 train, 177 validation) and 743 v2 pseudo-labels | Machines, not people | Training only; noisy by design |
-| `reads/<set>/` | per set, the raw outputs of the readers that were scored (v2, v2.1, v2w, v3, Tesseract; Gemini on gates 1 and 2) | n/a | The raw outputs behind the gate results |
+| `reads/<set>/` | per set, the raw outputs of the readers that were scored (v2, v2.1, v2w, v3, Tesseract; Gemini on gates 1 and 2; for `s325b` the detector boxes, v3 reads and score) | n/a | The raw outputs behind the gate results |
 | `whole-bare-recount.tsv`, `whole-bare-check-blind.json` | 52 crops (gates 1–3) | Claude by eye; then Tuệ blind (shuffled, Claude's calls hidden): 52 of 52 agree | Which noted whole-grade crops print a bare grade and which print `,00′` |
 
-The four blind sets hold 1,200 labelled crops and took 69 minutes of labelling in all. The same
-person labelled all four; the gates drew crops at random with the stated seeds and at most 2
+The five blind sets hold 1,500 labelled crops and took 90 minutes of labelling in all. The same
+person labelled all five; the gates drew crops at random with the stated seeds and at most 2
 crops per sheet. A crop appears in only one set.
 
 **`labels.csv` columns:**
 
-- `set` (gate1, gate2, gate3, s325, dev), `file`, `source_crop`, `map_id` (the VMA sheet id),
+- `set` (gate1, gate2, gate3, s325, s325b, dev), `file`, `source_crop`, `map_id` (the VMA sheet id),
   `sheet`, `side` (T/B/L/R), `axis`;
 - `expected`: the tick value the pipeline expected;
 - `label`: the printed value in grades, empty for no label or cut; `label_text`, as typed;
@@ -46,7 +47,7 @@ crops per sheet. A crop appears in only one set.
   `label cut by the crop edge`;
 - `seconds`: labelling time;
 - `label_as_typed` and `adjudication`: what was typed where a later check changed the label, and
-  why (typing slips in gate 1; none to cut in gate 3 and series 325);
+  why (typing slips in gate 1; none to cut in gate 3 and series 325; cut to none in gate B);
 - `printed_by_eye_if_noted_whole`: for the 52 noted crops of gates 1–3, `bare grade` or
   `grade,00 minutes`;
 - `stage_325`: stage 1 (scored) or stage 2 (labelled, not scored);
@@ -56,13 +57,15 @@ crops per sheet. A crop appears in only one set.
 
 1. The pass rule (`GATE*.md`) was written and committed first, before any label or read.
 2. The crops were drawn by `blind_sample.py` (seeds 20261205, 20261206, 20261207) or
-   `blind_sample_325.py` (seed 20261208); no reader output was used.
+   `blind_sample_325.py` (seed 20261208) or `blind_sample_325b.py` (seed 20261203); no reader output
+   was used.
 3. Tuệ labelled the crops on a local page (`label_page.py`), with the target hidden.
 4. The typed labels were committed before any reader read the crops.
 5. A label check by eye (Claude) covered every crop whose label differs from the expected tick
    and every no-label crop. It is committed before any read, and where it changed a label the
    typed answer is kept in `label_as_typed`. Gate 1: 2 typing slips fixed. Gate 2: no change.
-   Gate 3: 2 no-label crops changed to cut. Series 325: 2 no-label crops changed to cut.
+   Gate 3: 2 no-label crops changed to cut. Series 325: 2 no-label crops changed to cut. Gate B: 2
+   cut crops with no grade label changed to none (stricter).
 6. Each reader was scored once.
 
 ## Splits: never train on the test sheets
@@ -86,7 +89,8 @@ crops per sheet. A crop appears in only one set.
 
 ## Known limits and known issues
 
-- Gates 1 to 3 lie on the same 179 sheets as the dev set. Only series 325 is on new sheets.
+- Gates 1 to 3 lie on the same 179 sheets as the dev set. Only series 325 is on new sheets; gate B
+  draws new crops from 186 of the series-325 sheets already used by the first draw.
 - One labeller for the blind sets. The check by eye is a second look by one reader (Claude), not
   an independent second label.
 - **The `whole grade only` note is unreliable (gates 1–3 and series-325 stage 1).** The labelling
@@ -108,6 +112,11 @@ crops per sheet. A crop appears in only one set.
 - **Catalogue faults on series 325.** Sheets 84, 85 and 88 have W and E swapped in the catalogue,
   159 is off by one sheet and 35 E is a misprint, so a few `expected` values there are wrong by
   design; the label is what is printed.
+- **Minutes-only labels are marked cut (series 325, both draws).** Series 325 prints many ticks
+  with minutes only (`40'`, no grade). Both gates mark them cut, so they are outside the score;
+  in gate B they are 26 of 300 crops (`adjudication` says which). Coverage figures leave them out.
+- **Sheet 51 W prints a latitude label that disagrees with its geography** (gate B #240, `25G,20`
+  against an expected 23.2; Tuệ confirmed the print). The label is what is printed.
 - **Gate 1 #60 and #157 show a grade label cut by the crop edge but stay `none`** (found by the
   check; left as no label).
 - The dev labels may have been made with the expected value visible; who made them is not
@@ -130,5 +139,6 @@ See the gate write-ups. In short (false-accept crops, v3 is the reader the paper
 |---|---|---|---|
 | Gate 3 (frozen v3, first test on crops its fix never saw) | 243 of 261 | 0 of 299 (bound 1.0%) | pass |
 | Series 325, stage 1 | 49 of 96 | 0 of 184 (bound 1.6%) | false-accept part passes; coverage fails (51% against 85%) |
+| Series 325, gate B (PP-OCRv5 detector + v3) | 175 of 246 (v3 alone 160) | 1 of 265 (bound 1.78%) | false-accept part passes per crop (2.73% by sheet); coverage fails (71% against 85%) |
 
 Gates 1 and 2 are in `GATE.md` and `GATE-2.md` (v2 and v2.1 failed gate 1; v2w, v2 without the bare whole-grade form, was scored on gate 2). Numbers for each reader are in the gate write-ups and the preprint.
