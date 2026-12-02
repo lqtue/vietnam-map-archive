@@ -79,3 +79,8 @@ Detector: 482 boxes on 300 crops. v3 weights hash matched (`cf91f5f5…`). 0.12 
 **So what.** Blind, on new crops: PP-OCRv5 + v3 reads 71% of series-325 labels with 1 wrong accept in 265 (bound
 1.8%). Series 325 stays a coverage limit; the honest figure for the preprint moves from "about 62%" (exploratory) to
 "71%, blind". Nothing is tuned on these crops.
+
+**#240, checked by Tuệ (2026-12-02):** the print reads `25G,20` "for sure". Sheet 51 W (Ke – [Bao]): its longitude
+label (#54) matches the catalogue (116.8), and the catalogue latitude 23.2–23.4 G (about 20.9–21.1° N) fits Kế Bào
+island; 25.2 G would be about 22.7° N. So the sheet appears to carry a misprinted latitude label, like sheet 35 E. The
+label stays 25.2; it does not change the score.
