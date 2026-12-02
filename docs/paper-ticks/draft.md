@@ -67,7 +67,9 @@ Published work reports how much a reader reads:
 - 95.6% of coordinate symbols on the Siegfried map (Heitzler et al. 2018);
 - 75.9% of sheet IDs (Gede & Varga 2021).
 
-Neither reports how often a confident read is wrong. We could not find a paper that does.
+Neither reports how often a confident read is wrong. Map-text work that does report precision
+(Yu et al. 2016) gives it on a few map areas, as a point value, with no interval and no rule fixed
+before the test. We could not find one that bounds wrong accepts.
 
 This paper makes three contributions:
 
@@ -84,6 +86,12 @@ This paper makes three contributions:
 IDs with default Tesseract, checked by a regular expression. They read 75.9% of IDs and misread
 1.4% beyond automatic repair. Milleville et al. (2022) read edge coordinates only to crop the map
 face. They place sheets from geocoded place names and report no accuracy for the edge read.
+
+**Map text at scale.** mapKurator has read over 60,000 maps of the David Rumsey collection,
+over 100 million labels, but its system paper reports no error rate (Kim et al. 2023). Yu et al.
+(2016) read the same area across several editions and check words against OpenStreetMap names.
+On nine Ordnance Survey areas they report word precision 153% higher than Strabo's, as a
+relative gain without intervals.
 
 **Printed coordinates.** Heitzler et al. (2018) are the closest precedent. A per-symbol CNN
 trained on 9,562 hand-labelled symbols read 460 of 481 coordinate symbols correctly on 20 random
@@ -520,6 +528,9 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - Li, Z., Guan, R., Yu, Q., Chiang, Y.-Y., Knoblock, C. A. (2021). Synthetic map generation to
   provide unlimited training data for historical map text detection.
   https://doi.org/10.1145/3486635.3491070 (arXiv 2112.06104; abstract read)
+- Kim, J., Li, Z., Lin, Y., Namgung, M., Jang, L., Chiang, Y.-Y. (2023). The mapKurator system:
+  a complete pipeline for extracting and linking text from historical maps. SIGSPATIAL '23 (demo).
+  arXiv 2306.17059.
 - Lê, Q. T. (2026). Blind by construction: verifying a georeferenced map series when the check
   shares the error. Preprint.
 - Moisan, L., Moulon, P., Monasse, P. (2012). Automatic homographic registration of a pair of
@@ -534,5 +545,7 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
   by the subagent; **[CHECK]** by the author)
 - Weinman, J. (2013). Toponym recognition in historical maps by gazetteer alignment. *ICDAR*.
   https://doi.org/10.1109/ICDAR.2013.209
+- Yu, R., Luo, Z., Chiang, Y.-Y. (2016). Recognizing text in historical maps using maps from
+  multiple time periods. *ICPR*.
 - Uhl, J. H., Duan, W. (2021). Automating information extraction from large historical
   topographic map archives. In *Using Historical Maps in Scientific Studies*, ch. 20, §20.3.1.
