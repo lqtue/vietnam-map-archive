@@ -84,3 +84,8 @@ Detector: 482 boxes on 300 crops. v3 weights hash matched (`cf91f5f5…`). 0.12 
 label (#54) matches the catalogue (116.8), and the catalogue latitude 23.2–23.4 G (about 20.9–21.1° N) fits Kế Bào
 island; 25.2 G would be about 22.7° N. So the sheet appears to carry a misprinted latitude label, like sheet 35 E. The
 label stays 25.2; it does not change the score.
+
+**#240 settled (2026-12-02).** A wider fetch of sheet 51 W's latitude labels (about 1 MB, tiles.maparchive.vn) shows
+the same line labelled on both edges: left `25G,20` (#240), right `23G,20'`; the line above prints `40'` on both
+edges. One label on the left edge is misprinted; the catalogue (23.2) is right. Evidence image kept locally
+(`vma-snapshots/261202-bare-grade-check/sheet51W-lat-labels-both-edges.png`; third-party scan, not in the repo).

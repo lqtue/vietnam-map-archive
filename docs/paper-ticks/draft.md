@@ -464,6 +464,15 @@ fifth is a misprint on the map itself: sheet 35 E prints `115ᴳ,20'` where its 
 grades (checked by eye by the labeller). A reader that may not fill in the expected value
 therefore also audits the catalogue it is checked against.
 
+A misprint cannot be found from the print alone; it needs a second, independent witness. Gate B
+gives the cleanest case. On sheet 51 W (Ke – [Bao]) the left edge labels a latitude line `25ᴳ,20`
+(#240; the labeller confirmed the print). The catalogue expects 23.2, and the place itself, Kế Bào
+island near 21.1° N, fits about 23.4 grades, not 25.2. The deciding witness was on the same sheet:
+the right edge labels the same line `23ᴳ,20'`, and the next line up prints `40'` on both edges.
+So one label is misprinted and the catalogue is right. The reader refused 23.2 on that crop, as it
+should; which source was wrong took three more: the catalogue, the geography and the opposite
+edge.
+
 The sheet-level test (§7) did the same on series 561. Its stop test failed on one test sheet: on
 Phu Diên Châu (W), v3 accepted the latitude shifted by −1.0 grade on all 10 crops and the expected
 value on none. The crop cut for 21.1 prints `20ᴳ,10'`: the reader was right and the placement one
