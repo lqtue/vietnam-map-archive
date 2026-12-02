@@ -28,7 +28,7 @@ The package is built by `scripts/indochine100k/build_tick_dataset.py`.
 | `s325` | 300 crops on 198 sheets of series 325, sheets the reader had never seen (133 labelled, 126 no label, 41 cut); 17.7 min, median 1.6 s | Tuệ, same page | Series-325 gate (`GATE-325.md`). Only the first 213 crops (stage 1) were scored; the other 87 are labelled but not scored |
 | `dev`: `crops/dev/`, `labels.csv` | 240 crops on the same 179 sheets (207 labelled, 22 no label, 11 cut) | Labeller not recorded (commits by Tuệ, Nov 2026, with Claude as co-author; to confirm); the expected value and reader output were stored beside each label | Development set. It was scored by many runs, so it is spent as a test |
 | `machine-labels.csv` (crops in `crops/train/<harvest>/` with `--train-crops`) | 2,226 crops on 165 non-test sheets: 1,483 Tesseract-attributed (1,306 train, 177 validation) and 743 v2 pseudo-labels | Machines, not people | Training only; noisy by design |
-| `reads/<set>/` | per set, the raw outputs of the readers that were scored (v2, v2.1, v2w, v3, Tesseract; Gemini on gate 1) | n/a | The raw outputs behind the gate results |
+| `reads/<set>/` | per set, the raw outputs of the readers that were scored (v2, v2.1, v2w, v3, Tesseract; Gemini on gates 1 and 2) | n/a | The raw outputs behind the gate results |
 | `whole-bare-recount.tsv` | 52 crops (gates 1–3) | Claude, by eye | Which noted whole-grade crops print a bare grade and which print `,00′` |
 
 The four blind sets hold 1,200 labelled crops and took 69 minutes of labelling in all. The same

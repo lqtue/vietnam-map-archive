@@ -301,7 +301,8 @@ The rule and the readers were the same as in gate 1.
 | v2w | 230 (86.8%) | 2 | 2.1% | no, by 0.1 point |
 | v2 | 232 (87.5%) | 4 | 3.0% | no |
 | Tesseract | 204 (77.0%) | 8 | 4.8% | no |
-| Gemini 3.1 / 3.5 Flash-Lite | **[PENDING: run needs approval]** | | | |
+| Gemini 3.1 Flash-Lite | 242 (91.3%) | 8 | 4.8% | no |
+| Gemini 3.5 Flash-Lite | 214 (80.8%) | 3 | 2.6% | no |
 
 - **The fix worked.** v2's two extra false accepts (#47, accepted as the whole grade 113.0; #99)
   are gone in v2w. It costs 2 correct reads.
@@ -457,8 +458,8 @@ error. We report this as found, not as tested: the three were seen after scoring
 
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
-so this is a warning, not a rule. Gate 2 keeps the prompt unchanged so the leak can be measured
-again on new crops.
+so this is a warning, not a rule. Gate 2 kept the prompt unchanged and measured it again: 3.1 Flash-Lite
+gave the example value on 3 of 33 no-label crops, 3.5 Flash-Lite on none.
 
 ## 9 Limits
 

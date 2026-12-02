@@ -140,7 +140,17 @@ The weight and calibration hashes matched the table above (`cf91f5f5…`, `6fa82
 | **v2w (the claim)** | 230 (86.8%) | 2 | **2.1%** | **no**: false accepts, by 0.1 point |
 | v2 (reference) | 232 (87.5%) | 4 | 3.0% | no |
 | Tesseract | 204 (77.0%) | 8 | 4.8% | no |
-| Gemini 3.1 / 3.5 Flash-Lite | **[not yet run: needs Tuệ's yes, about $0.22]** | | | |
+| Gemini 3.1 Flash-Lite | 242 (91.3%) | 8 | 4.8% | no: false accepts |
+| Gemini 3.5 Flash-Lite | 214 (80.8%) | 3 | 2.6% | no: false accepts and coverage |
+
+**Gemini (run 2026-12-02, with Tuệ's yes, strict parser, prompt unchanged; scored once).** Both models fail.
+3.1 Flash-Lite reads most (242 of 265) but 8 crops are false accepts: 5 on labelled crops where the whole
+grade was accepted for a neighbour tick (23.0 for a label of 23.2, and the like), and 3 on no-label crops (#78 and #86 accepted as 118.0, #136 as
+112.0). It gave the prompt's example `112g00` on 3 no-label crops (#75, #136, #278), so the leak seen on gate 1
+shows again. 3.5 Flash-Lite never gave it, but reads fewer (214 of 265), and has 3 false accepts (#209, #238, #281).
+Empty replies: 19 (3.1) and 24 (3.5). Cost from the call logs: $0.0935 (3.1, 353,192 in + 3,491 out tokens) plus
+$0.1172 (3.5, 353,192 in + 4,489 out, no thinking tokens), $0.21 in all. Per-crop lists come from `false_accept.py`
+on `tick-blind-2/reads-gemini31.json` and `reads-gemini35.json`.
 
 **v2w fails gate 2, narrowly.** Coverage passes, at 86.8% against the 85% needed. The
 false-accept bound is 2.10% against 2.0%: two wrong accepts where the rule allowed one.
