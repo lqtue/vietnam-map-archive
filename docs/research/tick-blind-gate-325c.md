@@ -115,3 +115,15 @@ Each part is reported on its own, with the coverage's 95% interval and the bound
 - **Verdict:** about even odds of passing on coverage.
 
 If it fails, nothing is tuned on these crops. The finding is then the blind safe coverage of this reader on series 325.
+
+## Labels, y/n pass (2026-12-02, before any read)
+
+Tuệ answered all 300 in 10.4 minutes (median 1.4 s per crop): 218 labelled (180 by y), 23 none, 48 cut, 11 unreadable.
+
+**Plant check failed.** Of 36 planted crops that carry a label, 5 got the planted value: 3 by y (#82, #84, #253) and 2
+typed (#7, #205). Claude's check by eye: all 5 prints show the expected value, not the planted one. So these are
+labelling misses, not catalogue faults: 5 of 36, 14% (95% CI 5–29%). That is more than 2, so by the rule above the y
+answers are not trusted. Typing was anchored too (#7, #205), so the typed answers are suspect as well.
+
+**Lesson:** showing a value draws the eye to it. Gates A and B, typed blind, had no such check, but nothing showed them
+the expected value.
