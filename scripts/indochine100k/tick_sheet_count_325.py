@@ -1,6 +1,6 @@
 """Exploratory: how many series-325 sheets would be placed from the reads we hold? (2026-12-02, not a gate)
 
-python3 <this> <work/indochine-100k dir>   reads tick-325-sheet/{draw.json,stack-reads.json} (tick_stack_join.py output)
+python3 <this> <work/indochine-100k dir> [set dir name, default tick-325-sheet]   reads <set>/{draw.json,stack-reads.json} (tick_stack_join.py output)
 Gate C's 300 crops are not in the set (144 of them sit in the training-half folder; left out by name).
 
 Axis rule (per sheet, per axis):
@@ -18,9 +18,9 @@ import json, sys
 from collections import defaultdict
 from pathlib import Path
 
-W = Path(sys.argv[1]); WT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
-draw = json.loads((W / "tick-325-sheet/draw.json").read_text())
-r = json.loads((W / "tick-325-sheet/stack-reads.json").read_text())
+W = Path(sys.argv[1]); SET = sys.argv[2] if len(sys.argv) > 2 else "tick-325-sheet"; WT = Path(__file__).resolve().parents[2] / "work/indochine-100k"
+draw = json.loads((W / f"{SET}/draw.json").read_text())
+r = json.loads((W / f"{SET}/stack-reads.json").read_text())
 fault = set(json.loads((WT / "tick-325-split.json").read_text())["excluded"])
 labels = {}  # a label counts only for the image it was typed on: same file name exists in several folders with different boxes
 for f, src in (("tick-labels-325-blind300-checked.json", "tick-325-blind"), ("tick-labels-325-lon-v2-claude.json", "tick-325-lon-v2"),
@@ -71,4 +71,5 @@ for name, fn in (("cand", lambda e, t: cand(e)), ("gateB", gateb)):
           f"axes refused for an off-target accept: {len(shifted)} sheets; fault sheets placed: {len(placed & fault)} of {len(fault & sheets)}; "
           f"confirmed crops with a label: {lab_checked}, wrong: {lab_wrong}")
     print("   wrong:", wrong)
-    json.dump(sorted(placed), open(W / f"tick-325-sheet/placed-{name}.json", "w"))
+    json.dump(sorted(placed), open(W / f"{SET}/placed-{name}.json", "w"))
+    json.dump({f"{s}|{a_}": {"ok": sorted(v["ok"]), "bad": v["bad"], "n": v["n"]} for (s, a_), v in ax.items()}, open(W / f"{SET}/axis-{name}.json", "w"))
