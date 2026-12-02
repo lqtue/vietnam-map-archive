@@ -56,3 +56,26 @@ Check by eye (Claude), every label that differs from the expected tick and every
   is stricter (any accept on them counts as a false accept).
 Result: 246 labelled, 19 none, 35 cut; 265 crops to score. Minutes-only labels are 26 of 300 crops (8.7%) and are
 outside the score, as in gate A.
+
+## Result (scored once, 2026-12-02)
+
+Detector: 482 boxes on 300 crops. v3 weights hash matched (`cf91f5f5…`). 0.12 s per crop for the v3 step.
+
+| Reader | Correct of 246 labelled | False accepts of 265 scored | 95% upper bound | Passes |
+|---|---|---|---|---|
+| **PP-OCRv5 det + v3 (the claim)** | **175 (71.1%; 95% CI 65.0–76.7%)** | **1 (#258)** | **1.78%** | **no: coverage** |
+| v3 on the full crop only (secondary, same reads) | 160 (65.0%) | 1 (#258) | 1.78% | no: coverage |
+
+- **False-accept part passes** (1.78% ≤ 2.0%). Counting each sheet once (265 crops on 172 sheets), the bound is 2.73%,
+  above 2%: the pass holds per crop, not under the worst-case sheet count.
+- **Coverage fails** (71.1% < 85%), as predicted (60–72%).
+- **#258**, the false accept: the crop prints `12G,40'` clearly (latitude). v3 on the full crop accepted 11.4 as well
+  as 12.4; the detector boxes accepted nothing. A plain recognition slip (1 for 2) on clean print, within the 1-grade
+  window. It comes from v3 itself, not from the detector.
+- The detector adds 15 labels (160 → 175) and no false accept.
+- Bare-grade labels: 39 labelled, 0 read (the reader is run with whole=False, so this form is never accepted).
+- Not counted: 26 minutes-only labels (cut, as in gate A).
+
+**So what.** Blind, on new crops: PP-OCRv5 + v3 reads 71% of series-325 labels with 1 wrong accept in 265 (bound
+1.8%). Series 325 stays a coverage limit; the honest figure for the preprint moves from "about 62%" (exploratory) to
+"71%, blind". Nothing is tuned on these crops.
