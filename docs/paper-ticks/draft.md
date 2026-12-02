@@ -86,6 +86,13 @@ This paper makes three contributions:
 IDs with default Tesseract, checked by a regular expression. They read 75.9% of IDs and misread
 1.4% beyond automatic repair. Milleville et al. (2022) read edge coordinates only to crop the map
 face. They place sheets from geocoded place names and report no accuracy for the edge read.
+Vaienti et al. (2025) transfer placement from georeferenced to new maps by feature matching. Their
+accept rule is a confidence signal: with more than 100 matched keypoints, 86.9% of map pairs had
+an error under 1% of the image diagonal, against 78.1% above 50. The rule was read off the same 86
+evaluation maps, and the 86 of 113 new maps it accepted have no measured error. Ours is the same
+kind of rule, set on validation sheets and then tested once on crops it never saw. Favretto (2012)
+checks a finished placement with independent points: mean error, its spread, and the share of the
+map the points cover.
 
 **Map text at scale.** mapKurator has read over 60,000 maps of the David Rumsey collection,
 over 100 million labels, but its system paper reports no error rate (Kim et al. 2023). Yu et al.
@@ -93,7 +100,11 @@ over 100 million labels, but its system paper reports no error rate (Kim et al. 
 On nine Ordnance Survey areas they report word precision 153% higher than Strabo's, as a
 relative gain without intervals.
 
-**Printed coordinates.** Heitzler et al. (2018) are the closest precedent. A per-symbol CNN
+**Printed coordinates and numbers.** Reading numbers on topographic maps is old work. Anegawa et
+al. (1995) read elevation values on a Japanese 1:50,000 sheet. An operator confirmed every string
+the machine found and fixed its errors, and 95.1% of 102 strings ended correct. The machine alone
+also proposed about 0.7 false strings for each true one shown. A person caught those, so wrong
+accepts were not an issue there. Heitzler et al. (2018) are the closest precedent. A per-symbol CNN
 trained on 9,562 hand-labelled symbols read 460 of 481 coordinate symbols correctly on 20 random
 Siegfried sheets. Only 2 of 20 sheets needed no manual fix. Doubtful reads go to a person, and
 there is no automatic accept threshold.
@@ -389,7 +400,8 @@ value, and synthetic lines fill the rest. People were needed only for the test s
 minutes for three gates) and to confirm 103 hard training crops (2 minutes). Work on map text
 also trains on synthetic maps (Li et al. 2021), and uses outside knowledge to check a reading:
 Weinman (2013) aligns recognised words to a gazetteer and reranks them, removing 9% of word
-errors (nearly 19% among words the gazetteer holds). Our catalogue plays the gazetteer's part,
+errors (nearly 19% among words the gazetteer holds); joining placement with reading and type
+style later cut word error by 36% on 30 maps (Weinman 2017). Our catalogue plays the gazetteer's part,
 but it proposes one value per tick instead of reranking many. Test labels are different: a page that shows a proposed answer
 invites agreement, so ours were typed blind. Fewer can be used without losing exact bounds. A
 zero-wrong-accept result needs 149 scored crops at 95% (183 if one interim look is allowed), and
@@ -509,6 +521,9 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 
 ## References
 
+- Anegawa, M., Shiku, O., Nakamura, A., Ohyama, T., Kuroda, H. (1995). A system for recognizing
+  numeric strings from topographical maps. *Proc. 3rd ICDAR*, pp. 940–943. **[CHECK: page range
+  from the scan's page numbers 940–942; confirm the last page]**
 - Gede, M., Varga, L. (2021). Automatic georeferencing of topographic map sheets using OpenCV and
   Tesseract. *Proc. ICA* 4:38. https://doi.org/10.5194/ica-proc-4-38-2021
 - Meijers, M., Schoonman, J. (2024). Mapping the edge: a novel approach to georeferencing historical
@@ -516,6 +531,8 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
   pp. 268–280.
 - Desolneux, A., Moisan, L., Morel, J.-M. (2000). Meaningful alignments. *IJCV* 40(1): 7–23.
   §2.3: the expected number of ε-meaningful events under the null is at most ε.
+- Favretto, A. (2012). Georeferencing historical cartography: a quality-control method.
+  *Cartographica* 47(3): 161–167. https://doi.org/10.3138/carto.47.3.1147
 - Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks.
   arXiv 1705.08500v2. **[CHECK: NeurIPS 2017 proceedings line not seen in the copy read]**
 - Graves, A., Fernández, S., Gomez, F., Schmidhuber, J. (2006). Connectionist temporal
@@ -543,6 +560,11 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - Poms, F., et al. (2021). Low-shot validation: active importance sampling for estimating
   classifier performance on rare categories. ICCV. https://arxiv.org/abs/2109.05720 (read in full
   by the subagent; **[CHECK]** by the author)
+- Vaienti, B., di Lenardo, I., Kaplan, F. (2025). Georeferencing historical maps using local
+  feature matching and Delaunay consistency. *Cartography and Geographic Information Science*.
+  https://doi.org/10.1080/15230406.2025.2566789
+- Weinman, J. (2017). Geographic and style models for historical map alignment and toponym
+  recognition. *ICDAR*. https://doi.org/10.1109/ICDAR.2017.160
 - Weinman, J. (2013). Toponym recognition in historical maps by gazetteer alignment. *ICDAR*.
   https://doi.org/10.1109/ICDAR.2013.209
 - Yu, R., Luo, Z., Chiang, Y.-Y. (2016). Recognizing text in historical maps using maps from
