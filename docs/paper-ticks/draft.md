@@ -55,7 +55,7 @@ georeference whole series usually ignore these labels. They look up each sheet's
 index and detect the frame by line finding (Gede & Varga 2021; Uhl & Duan 2021, §20.3.1). That
 works when the index is right. When it is wrong, the sheet is placed wrongly, and every check
 that uses the same index agrees with the error. Our companion paper calls this "blind by
-construction" (Lê 2026, §6).
+construction" (Lê 2026, §7.8).
 
 The printed labels are an independent witness, because they came from the plate, not from the
 catalogue. Reading them by machine brings a new risk. A reader that reads `21G` where the plate
@@ -91,16 +91,16 @@ Siegfried sheets. Only 2 of 20 sheets needed no manual fix. Doubtful reads go to
 there is no automatic accept threshold.
 
 **Scoring a known answer.** When the expected text is known, a CTC model can score it directly
-instead of decoding freely (Graves et al. 2006 **[CHECK]**). The same holds when the text must
-match a pattern (Strauß et al. 2016 **[CHECK]**). This turns reading into a check, which is what
+instead of decoding freely (Graves et al. 2006, §4.1). The same holds when the text must
+match a pattern (Strauß et al. 2016). This turns reading into a check, which is what
 placement needs.
 
 **Synthetic training lines.** Training text recognisers on synthetic lines is standard (Jaderberg
-et al. 2014 **[CHECK]**). Building them from real glyphs cut from the target documents is a
+et al. 2014). Building them from real glyphs cut from the target documents is a
 variant we use (§4).
 
 **Abstaining.** Selective classification trades coverage against the error among accepted cases
-(Geifman & El-Yaniv 2017 **[CHECK]**). Our gate is a selective test with a fixed error bound.
+(Geifman & El-Yaniv 2017, §2). Our gate is a selective test with a fixed error bound.
 
 ## 3 Material
 
@@ -348,8 +348,8 @@ The test design came from earlier mistakes, so we report them.
     held-out half, the new weights read 24 of 49 stage-1 labels (v3: 23) and 43 of 55 longitude
     labels (v3: 45). The hard forms gained no examples, so the misses lie in finding and cutting
     the label, not in reading it.
-  - *Judging the sheet, not the crop.* Following a-contrario detection (Moisan & Stival 2004
-    **[CHECK]**), we simulated wrong placements on series 561 by asking each crop for its value
+  - *Judging the sheet, not the crop.* Following a-contrario detection (Desolneux et al. 2000, §2.3;
+    Moisan et al. 2012), we simulated wrong placements on series 561 by asking each crop for its value
     shifted by 1 to 10 ticks. v3 accepted 9 of 30,720 such questions on test sheets (upper bound
     0.051%), but shifted accepts clustered on the same sheet, so the binomial odds cannot be
     trusted. At that rate the sheet rule needs two ticks per axis, the rule already in use: no
@@ -379,7 +379,7 @@ design gives that, whether the scoring of a known value or the training.
 catalogue tells us which value to expect, so a crop is labelled when a reader finds exactly that
 value, and synthetic lines fill the rest. People were needed only for the test sets (about 50
 minutes for three gates) and to confirm 103 hard training crops (2 minutes). Work on map text
-cuts annotation the same ways, with synthetic maps (Li et al. 2021 **[CHECK]**) and gazetteer
+cuts annotation the same ways, with synthetic maps (Li et al. 2021) and gazetteer
 alignment (Weinman **[CHECK]**). Test labels are different: a page that shows a proposed answer
 invites agreement, so ours were typed blind. Fewer can be used without losing exact bounds. A
 zero-wrong-accept result needs 149 scored crops at 95% (183 if one interim look is allowed), and
@@ -493,7 +493,7 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - **Literature.** A Claude subagent read the sampling papers in §8 and drafted
   `tick-few-label-evaluation.md`; it marks which sources were read in full.
 - **References.** Every reference was checked against the source; pages are given where cited.
-  **[CHECK: four references still to be read in full, see `claim-ledger.md`]**
+  **[CHECK: Weinman, Poms and the Geifman venue still open, see `claim-ledger.md`]**
 - **Record.** The commit history keeps the order of rule, labels and scores, and each commit
   carries a co-author line naming the assisting model.
 
@@ -504,26 +504,29 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - Meijers, M., Schoonman, J. (2024). Mapping the edge: a novel approach to georeferencing historical
   map series. ICA Commission on Cartographic Heritage into the Digital, 18th conference, Bologna,
   pp. 268–280.
-- Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.
-  https://arxiv.org/abs/1705.08500 **[CHECK]**
+- Desolneux, A., Moisan, L., Morel, J.-M. (2000). Meaningful alignments. *IJCV* 40(1): 7–23.
+  §2.3: the expected number of ε-meaningful events under the null is at most ε.
+- Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks.
+  arXiv 1705.08500v2. **[CHECK: NeurIPS 2017 proceedings line not seen in the copy read]**
 - Graves, A., Fernández, S., Gomez, F., Schmidhuber, J. (2006). Connectionist temporal
-  classification. ICML. **[CHECK]**
+  classification: labelling unsegmented sequence data with recurrent neural networks. *ICML*,
+  pp. 369–376.
 - Heitzler, M., Gkonos, C., Tsorlini, A., Hurni, L. (2018). A modular process to improve the
   georeferencing of the Siegfried map. *e-Perimetron* 13(2): 85–100.
 - Jaderberg, M., Simonyan, K., Vedaldi, A., Zisserman, A. (2014). Synthetic data and artificial
-  neural networks for natural scene text recognition. **[CHECK]**
-- Li, Z., et al. (2021). Synthetic map generation to provide unlimited training data for historical
-  map text detection. https://arxiv.org/abs/2112.06104 **[CHECK: read in full; authors]**
+  neural networks for natural scene text recognition. arXiv 1406.2227v4.
+- Li, Z., Guan, R., Yu, Q., Chiang, Y.-Y., Knoblock, C. A. (2021). Synthetic map generation to
+  provide unlimited training data for historical map text detection.
+  https://doi.org/10.1145/3486635.3491070 (arXiv 2112.06104; abstract read)
 - Lê, Q. T. (2026). Blind by construction: verifying a georeferenced map series when the check
-  shares the error. Preprint. **[CHECK: section number]**
-- Moisan, L., Stival, B. (2004). A probabilistic criterion to detect rigid point matches between
-  two images and estimate the fundamental matrix. *IJCV* 57: 201–218.
-  https://doi.org/10.1023/B:VISI.0000013094.38752.54 **[CHECK: abstract only read; the bound
-  itself is in Desolneux, Moisan & Morel]**
+  shares the error. Preprint.
+- Moisan, L., Moulon, P., Monasse, P. (2012). Automatic homographic registration of a pair of
+  images, with a contrario elimination of outliers. *IPOL* 2: 56–73.
+  https://doi.org/10.5201/ipol.2012.mmm-oh
 - Milleville, K., Verstockt, S., Van de Weghe, N. (2022). Automatic georeferencing of topographic
   raster maps. *IJGI* 11:387. https://doi.org/10.3390/ijgi11070387
 - Strauß, T., Leifert, G., Grüning, T., Labahn, R. (2016). Regular expressions for decoding of
-  neural network outputs. *Neural Networks*. https://arxiv.org/abs/1509.04438 **[CHECK]**
+  neural network outputs. *Neural Networks*. https://doi.org/10.1016/j.neunet.2016.03.003
 - Poms, F., et al. (2021). Low-shot validation: active importance sampling for estimating
   classifier performance on rare categories. ICCV. https://arxiv.org/abs/2109.05720 (read in full
   by the subagent; **[CHECK]** by the author)
