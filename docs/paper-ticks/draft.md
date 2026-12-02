@@ -40,11 +40,13 @@ gap was crop placement, not reading: longitude crops missed labels printed outsi
 wider crops, v3 read 87 of 116 longitude labels in an exploratory rerun, with 1 wrong accept (a 3
 read as a 5). A rule that refuses any value more than one grade from the expected tick removes it.
 Three further attempts to read more of series 325 were safe but gained little: a guarded
-whole-grade form, retraining on series-325 crops, and judging whole sheets instead of crops. We
-report series 325 as a measured coverage limit (about 62% of labels), not a pass. Refused labels
+whole-grade form, retraining on series-325 crops, and judging whole sheets instead of crops. A text
+detector that finds the label before v3 reads it did better: in a second blind gate on 300 new crops
+it read 71% of labels, with 1 wrong accept in 265 (bound 1.8%). That still fails the 85% bar, so we
+report series 325 as a measured coverage limit, not a pass. Refused labels
 also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
 off by a sheet, one misprinted label, and two misplaced sheets in the main series (a third
-suspected). In all, 1,200 blind labels in four sets cost one person 69 minutes. The labels, crops, model weights and scripts will
+suspected). In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
 be released.
 
 ## 1 Introduction
@@ -77,7 +79,7 @@ This paper makes three contributions:
    blind draw from unseen sheets, a blind labelling page, and one scoring (§5).
 2. **A measured result** for three kinds of reader on one series: classical OCR, a small trained
    model, and the two cheapest models of a commercial vision family, used zero shot (§6).
-3. **A released dataset**: 1,200 blind hand labels (three gates on the main series, one on
+3. **A released dataset**: 1,500 blind hand labels (three gates on the main series, two on
    series 325), 240 development labels, 103
    hand-confirmed and 2,226 machine-labelled training crops, with every reader's raw output (§10).
 
@@ -404,6 +406,22 @@ The test design came from earlier mistakes, so we report them.
     0.051%), but shifted accepts clustered on the same sheet, so the binomial odds cannot be
     trusted. At that rate the sheet rule needs two ticks per axis, the rule already in use: no
     sheet gained.
+- **Finding the label first: series-325 gate B.** The misses were in finding the label, so we
+  added a small text detector (PP-OCRv5 mobile, 5M parameters) in front of v3: v3 reads the whole
+  crop and every box the detector finds, and a value is accepted if any of them accepts it. On the
+  200 series-325 labels we hold (spent), it read 136 against v3's 123, with 0 wrong accepts. We then
+  froze it and ran a new pre-registered gate on 300 new crops from 186 sheets, labelled blind
+  (`tick-blind-gate-325b.md`). It read 175 of 246 labels (71.1%; 95% CI 65.0–76.7%), against 160
+  (65.0%) for v3 alone on the same crops, with 1 wrong accept in 265 scored crops (bound 1.78%).
+  The wrong accept (#258) prints `12ᴳ,40′` clean; v3 on the whole crop also accepted 11.4, a 1 read
+  as a 2; the detector boxes added no wrong accept. The gate fails on coverage, as predicted
+  (60–72%). Not read: 39 bare-grade labels (the form is off) and 26 minutes-only labels (left out
+  as cut, as in the first gate).
+- **Local vision-language models do not help as free readers.** Qwen3-VL-4B, run locally and asked
+  to read each crop, read 158 of the 200 spent labels but made 26 wrong accepts in 217; on 10 of
+  17 crops with no label it returned the prompt's example value (`tick-local-models-325.md`,
+  exploratory). Scoring the expected value instead took about 100 s per crop on our laptop and was
+  not run.
 - **The ceiling on series 325.** Without whole-grade-only labels, v3 could read at most 170 of
   the 200 series-325 labels we hold (85%), and only if every stacked, cluttered and minutes-only
   label were read. So series 325 is a coverage limit of this reader, not a fault of the gate.
@@ -483,8 +501,12 @@ gave the example value on 3 of 33 no-label crops, 3.5 Flash-Lite on none.
   accepted 1 wrong value in 120 (#120: `113ᴳ,60'` read as 115.6). These labels are ours, not
   blind, and the crops are spent, so this is exploratory. At that rate a 300-crop gate would pass
   about 3 times in 10. The window rule (§7) removes that wrong accept, but even with it v3 reads
-  about 62% of series-325 labels, far under the 85% bar, so we do not run stage 2. Only 6 sheets
-  of the series are still unused, so a later gate could use new crops but not new sheets.
+  about 62% of series-325 labels, far under the 85% bar, so we do not run stage 2. A second gate (B)
+  froze a detector in front of v3 and drew 300 new crops on 186 already-used sheets (§7): 71.1% read,
+  1 wrong accept in 265 (bound 1.78%). Counting each sheet once (172 sheets), that bound is 2.73%,
+  over 2%, so the safety half holds per crop but not under the worst-case sheet count. Gate B also
+  leaves out 26 minutes-only labels as cut, which flatters coverage. Only 6 sheets of the series are
+  still unused, so a later gate could use new crops but not new sheets.
 - **The sheet gate's premise can be false.** It assumes the crop cut for a tick shows that tick.
   On a sheet the catalogue misplaces, it does not, and the gate counts a correct read as a wrong
   placement (§8). Its model-free bound is therefore 1 of 179 sheets (upper 2.6%), not 0.
@@ -519,7 +541,8 @@ gave the example value on 3 of 33 no-label crops, 3.5 Flash-Lite on none.
   `tick-edge-window.md`, `tick-whole-guard.md`, `tick-nn5-325.md` and `tick-sheet-gate.md` (with
   `tick-sheet-verify-lit.md`).
 - The dataset holds:
-  - the 1,200 blind labels (gates 1–3 and the series-325 draw), as typed and as checked;
+  - the 1,500 blind labels (gates 1–3 and the two series-325 draws), as typed and as checked
+    **[PENDING: add series-325 gate B to the datasheet and package before release]**;
   - 240 development labels;
   - 2,226 machine-labelled training crops;
   - every reader's raw output;
