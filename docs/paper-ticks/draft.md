@@ -161,7 +161,7 @@ report the bound by sheet as well as by crop (§9).
   only. Kilometre grid numbers (`1510`, `1450 K`) are printed in the same margin and look alike.
   Figure 1 shows each kind.
 
-  ![Figure 1](fig1-label-forms.png)
+  ![Figure 1](fig1-label-forms.png) <!-- local file, not in the repo: the crops wait on a rights check. Rebuild with scripts/indochine100k/make_fig1.py -->
 
   *Figure 1. Label forms, as cut by the pipeline. (a) One line. (b) Stacked on two lines. (c) A
   whole grade with no minutes. (d) A kilometre grid number printed beside a label. (e) A crop
