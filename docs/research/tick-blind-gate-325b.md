@@ -1,0 +1,44 @@
+# Series 325, gate B: PP-OCRv5 detector + v3 (written before any crop is fetched, labelled or read)
+
+Committed with the unlabelled draw. Nothing below changes after this commit.
+
+**Question.** On new series-325 crops, does the reader "PP-OCRv5 finds the text, v3 reads it" meet the gate rule? And,
+whatever the verdict, what share of labels does it read safely, measured blind?
+
+**Why a new gate.** Gate A (`tick-blind-gate-325.md`) froze v3 alone and closed at stage 1 (49 of 96 read, 0 of 184
+false accepts). Its stage-2 crops are not usable for this reader: all its longitude crops were refetched with wider
+boxes and labelled by Claude, and the exploratory run that suggested this reader (136 of 200 read, 0 false accepts,
+`tick-local-models-325.md`) used those crops. So gate B draws new crops.
+
+**Reader, frozen.** `scripts/indochine100k/tick_325b_gate.py` (sha256
+`8e63b07d8361dca63bb9471ecbdddcf6854cfca58211f241b9ae7a2e672f0a2c`):
+- PP-OCRv5 mobile text detector (`PP-OCRv5_mobile_det`, paddleocr 3.7.0, paddlepaddle 3.3.1); boxes padded 4 px.
+- v3: weights `tick-nn3/weights.pt` (sha256 `cf91f5f581012f06a7b0bc72a44c5570aba1033d4a400f2bfb08362d4e45c546`),
+  `tick_v3.py` `eb8f3664…`, `tick_nn.py` `0d76d0dd…`, `tick_score_v2.py` `33d6e268…` (sha256 prefixes);
+  `accept_v2(…, tau 3.0, guard -1.0, whole=False)`; window rule: only values within 1.0 grade of the expected tick.
+- A value is accepted when v3 accepts it on the full crop **or** on any detector box. No retraining, no threshold change.
+
+**Crops.** `blind_sample_325b.py`, seed 20261203: 300 crops on 186 sheets (1 or 2 per sheet; 141 longitude, 159
+latitude), from a pool of 1,217 crops (`tick-labels-325b-blind300.json`, sha256 `0925a74c…`). Boxes from
+`label_boxes_v2` (longitude boxes reach 240 px both ways from the frame line). Left out: all 285 crops drawn for gate A
+(spent), every crop of the 11 probe sheets, both halves of the catalogue-fault sheets 35, 84, 85, 88 and 159. Kept: crops
+on the tick-nn5 training half; only Tesseract read those, to make training data for tick-nn5, which is not under test,
+and no person labelled them. No reader output is used in the draw. Fetch: `fetch_325b.py`, `tiles.maparchive.vn` only.
+
+**Labels.** Tuệ labels all 300 blind on `label_page.py` (no target, sheet or reader output shown), as in gate A: the
+printed label beside the line nearest the centre; `n` none; `c` cut; `u` unreadable. The page's new "bare grade" box
+marks a label printed with no minutes. A label check by eye (every label that differs from the expected tick, every
+no-label and cut crop) is committed as `tick-labels-325b-checked.json` before any read. No reader is run before that
+commit.
+
+**Scoring, once.** `tick_325b_gate.py score`. Scored crops: labelled + no-label (cut and unreadable left out).
+Correct: the printed label is accepted. False accept: any other value accepted on a labelled crop (a neighbour, the
+expected tick when the print differs, anything), or any value on a no-label crop.
+
+**The rule (unchanged, one look).** Pass when the one-sided 95% Clopper–Pearson upper bound on false-accept crops is at
+most 2.0% **and** at least 85% of labelled crops are read correctly. Both parts are reported on their own, with the
+coverage's 95% interval, and with the bound counting each sheet once (worst case for crops on one sheet).
+
+**Prediction, written first.** False accepts 0 or 1 of about 270 scored crops (bound about 1.1–1.8%); coverage 60–72%,
+so the gate **fails on coverage**. The finding is then the blind safe coverage of this reader on series 325. If it
+fails, nothing is tuned on these crops.
