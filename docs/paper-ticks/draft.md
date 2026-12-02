@@ -1,6 +1,6 @@
 # Count the wrong accepts: a blind test of printed-graticule readers for map-series georeferencing
 
-*Draft 1, 2026-12-01 (gate 3, the series run and the stacked-label attempt added). Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
+*Draft 1, 2026-12-02 (series-325 limit, window rule, whole-grade guard, retrain and sheet gate added). Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
 `claim-ledger.md`.*
 
 Lê Quang Tuệ (Vietnam Map Archive)
@@ -38,8 +38,12 @@ sheets. On a second series (198 new sheets of the first edition) v3 again accept
 (0 of 184; bound 2.0%), but read only 51% of labels, so it fails there on coverage. Most of that
 gap was crop placement, not reading: longitude crops missed labels printed outside the frame. With
 wider crops, v3 read 87 of 116 longitude labels in an exploratory rerun, with 1 wrong accept (a 3
-read as a 5), so series 325 is not yet passed. Refused labels also exposed catalogue faults: three
-sheets whose half-sheet boxes are swapped, and one misprinted label. In all, the
+read as a 5). A rule that refuses any value more than one grade from the expected tick removes it.
+Three further attempts to read more of series 325 were safe but gained little: a guarded
+whole-grade form, retraining on series-325 crops, and judging whole sheets instead of crops. We
+report series 325 as a measured coverage limit (about 62% of labels), not a pass. Refused labels
+also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
+off by a sheet, one misprinted label, and three misplaced sheets in the main series. In all, the
 blind labels cost one person about 50 minutes. The labels, crops, model weights and scripts will
 be released.
 
@@ -321,6 +325,31 @@ The test design came from earlier mistakes, so we report them.
     crops it read less than v3 (75.4% against 77.1%) once its margin was set for no wrong accept,
     and 78.2% with a separate margin for joined lines. Over all training sheets that is 20 more
     crops and 3 more sheets. Too small to test, so v3 stays the reader.
+- **Three ways to read more of series 325, none enough.** All were checked on spent sets only, so
+  each shows no harm, not a gain. Each kept 0 wrong accepts on every set.
+  - *A window.* v3 refuses any value more than 1.0 grade from the crop's expected tick (a
+    series-325 half-sheet is 0.4 grade wide). It removes the one wrong accept on the new longitude
+    crops (#120) and costs one correct read, the misprinted label on sheet 35 E. Gates 2 and 3 do
+    not change. The width was chosen after seeing #120.
+  - *A guarded whole-grade form.* v3 may accept a bare `116ᴳ,` when no minutes line can hide
+    below or beside it (cover, second-line and ink tests, tuned on validation and gates 1–2,
+    frozen before gate 3 and series 325 were read). It stopped all 9 attack crops where the bare
+    form would have been a wrong accept. But it read only 6 of the 32 whole-grade-only labels on
+    series 325, and series-325 coverage moved from 61.5% to 63.5% of 200 labels.
+  - *Retraining.* Adding 786 crops from half of the series-325 sheets (seeded split; the other
+    half kept for testing) gave Tesseract training labels on only 253, the easy ones. On the
+    held-out half, the new weights read 24 of 49 stage-1 labels (v3: 23) and 43 of 55 longitude
+    labels (v3: 45). The hard forms gained no examples, so the misses lie in finding and cutting
+    the label, not in reading it.
+  - *Judging the sheet, not the crop.* Following a-contrario detection (Moisan & Stival 2004
+    **[CHECK]**), we simulated wrong placements on series 561 by asking each crop for its value
+    shifted by 1 to 10 ticks. v3 accepted 9 of 30,720 such questions on test sheets (upper bound
+    0.051%), but shifted accepts clustered on the same sheet, so the binomial odds cannot be
+    trusted. At that rate the sheet rule needs two ticks per axis, the rule already in use: no
+    sheet gained.
+- **The ceiling on series 325.** Without whole-grade-only labels, v3 could read at most 170 of
+  the 200 series-325 labels we hold (85%), and only if every stacked, cluttered and minutes-only
+  label were read. So series 325 is a coverage limit of this reader, not a fault of the gate.
 
 ## 8 Discussion
 
@@ -357,6 +386,15 @@ fifth is a misprint on the map itself: sheet 35 E prints `115ᴳ,20'` where its 
 grades (checked by eye by the labeller). A reader that may not fill in the expected value
 therefore also audits the catalogue it is checked against.
 
+The sheet-level test (§7) did the same on series 561. Its stop test failed on one test sheet: on
+Phu Diên Châu (W), v3 accepted the latitude shifted by −1.0 grade on all 10 crops and the expected
+value on none. The crop cut for 21.1 prints `20ᴳ,10'`: the reader was right and the placement one
+grade off. Two training sheets show the same pattern: Ban Khana (W), longitude −0.4 on 7 crops (a
+half-sheet swap, as on series 325), and Kralanh (W), longitude −0.8 (the same −0.8 as series-325
+sheet 159 of the same name). None of the three is placed by the two-ticks rule, since v3 refuses
+their expected values. Searching over shifts thus finds a misplaced sheet and the size of its
+error. We report this as found, not as tested: the three were seen after scoring.
+
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
 so this is a warning, not a rule. Gate 2 keeps the prompt unchanged so the leak can be measured
@@ -378,8 +416,12 @@ again on new crops.
   240 px both ways put a label in 116 of the same 123 crops. On these, v3 read 87 of 116 labels and
   accepted 1 wrong value in 120 (#120: `113ᴳ,60'` read as 115.6). These labels are ours, not
   blind, and the crops are spent, so this is exploratory. At that rate a 300-crop gate would pass
-  about 3 times in 10, so we add an edge check before gating again. Only 6 sheets of the series are
-  still unused, so the next gate can use new crops but not new sheets.
+  about 3 times in 10. The window rule (§7) removes that wrong accept, but even with it v3 reads
+  about 62% of series-325 labels, far under the 85% bar, so we do not run stage 2. Only 6 sheets
+  of the series are still unused, so a later gate could use new crops but not new sheets.
+- **The sheet gate's premise can be false.** It assumes the crop cut for a tick shows that tick.
+  On a sheet the catalogue misplaces, it does not, and the gate counts a correct read as a wrong
+  placement (§8). Its model-free bound is therefore 1 of 179 sheets (upper 2.6%), not 0.
 - **We changed a label because the reader disagreed, and were wrong.** After v3 flagged three
   crops, we set their labels to v3's values from a 2× view. At 6× one of them is a 3, not a 5. A
   label may change only after a full-zoom look and a check against the sheet's own geography.
@@ -407,7 +449,9 @@ again on new crops.
   `tick-blind-gate-2.md`, `tick-blind-gate-3.md` and `tick-blind-gate-325.md`. The series run is
   `tick-v3-all-sheets.md`; the stacked-label attempt is `tick-v4-stack-join.md`; the sampling note
   is `tick-few-label-evaluation.md`. What to try next, from the literature, is
-  `tick-what-to-try-lit.md`; the frame finder is `tick-frame-325.md`.
+  `tick-what-to-try-lit.md`; the frame finder is `tick-frame-325.md`. The series-325 attempts are
+  `tick-edge-window.md`, `tick-whole-guard.md`, `tick-nn5-325.md` and `tick-sheet-gate.md` (with
+  `tick-sheet-verify-lit.md`).
 - The dataset holds:
   - the 300 blind labels, as typed and as checked;
   - 240 development labels;
@@ -464,6 +508,10 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
   map text detection. https://arxiv.org/abs/2112.06104 **[CHECK: read in full; authors]**
 - Lê, Q. T. (2026). Blind by construction: verifying a georeferenced map series when the check
   shares the error. Preprint. **[CHECK: section number]**
+- Moisan, L., Stival, B. (2004). A probabilistic criterion to detect rigid point matches between
+  two images and estimate the fundamental matrix. *IJCV* 57: 201–218.
+  https://doi.org/10.1023/B:VISI.0000013094.38752.54 **[CHECK: abstract only read; the bound
+  itself is in Desolneux, Moisan & Morel]**
 - Milleville, K., Verstockt, S., Van de Weghe, N. (2022). Automatic georeferencing of topographic
   raster maps. *IJGI* 11:387. https://doi.org/10.3390/ijgi11070387
 - Strauß, T., Leifert, G., Grüning, T., Labahn, R. (2016). Regular expressions for decoding of

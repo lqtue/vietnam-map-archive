@@ -71,3 +71,9 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 8 | Catalogue faults found by refusals | sheets 84, 85, 88 W/E boxes swapped (3 of 108); 159 off ~1 sheet; 35 E misprint 115G,20 (Tuệ) | `grid-325/map-crosswalk.json`, `sources/serie-325.json` (u); scan is inline in `tick-blind-gate-325.md` | **R** until scripted |
 | 9 | Frame finder | 47 of 220 sheets pass; 0 of 9 problem crops fixed | `frame325.py`, `eval_frame325.py`, `frame325-eval.json` | A |
 | 9 | Gate pass odds at 1/120 | about 0.29 (Poisson λ 2.5, ≤1) | arithmetic | A |
+| Abs, 7 | Window rule | removes #120; costs #61 (sheet 35 E misprint); gates 2, 3, 325 stage 1 unchanged | `NN_WIN=1.0 false_accept.py`; `tick-edge-window-runs.log`; `tick-edge-window.md` | A |
+| 7 | Whole-grade guard | 0 false accepts on 5 sets; 9 attack crops stopped; 325 whole-only 2 → 6 of 32; 325 coverage 123 → 127 of 200 (61.5% → 63.5%) | `NN_WHOLE_GUARD=1`; `whole-guard/final.log`, `report.log`, `attack.log` (u); `tick-whole-guard.md` | A |
+| 7 | Retrain with 325 crops (tick-nn5) | 786 train-half crops, 253 Tesseract-labelled; 325 test half stage 1 23 → 24 of 49, lon 45 → 43 of 55; 0 false accepts all sets | `harvest_325_train.py`, `tick-325-split.json`, `tick-nn5-compare.log`; `tick-nn5-325.md` | A (lon labels not blind) |
+| 7, 9 | Sheet gate, series 561 | 9 of 30,720 shifted accepts (upper 0.051%); independence fails (5 of 9 on both copies); placed 261 = old rule; stop test fails, 1 of 179 (upper 2.6%) | `sheet_gate.py` → `tick-v3-all/sheet-gate.json` (u); `tick-sheet-gate.md` | A |
+| 8 | Series-561 misplaced sheets | Phu Diên Châu (W) lat −1.0 (10 crops); Ban Khana (W) lon −0.4 (7); Kralanh (W) lon −0.8 | `sheet-gate.json` per-sheet shifts + eye check of crops | **R** until scripted (list per sheet) |
+| 7 | 325 coverage ceiling | 170 of 200 without whole-grade-only (lat 67 of 84, lon 103 of 116) | `tick-blind-gate-325.md` §Coverage ceiling | A (lon by Claude's eye) |
