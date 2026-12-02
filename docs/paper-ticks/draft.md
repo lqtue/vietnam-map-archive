@@ -43,8 +43,8 @@ Three further attempts to read more of series 325 were safe but gained little: a
 whole-grade form, retraining on series-325 crops, and judging whole sheets instead of crops. We
 report series 325 as a measured coverage limit (about 62% of labels), not a pass. Refused labels
 also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
-off by a sheet, one misprinted label, and three misplaced sheets in the main series. In all, the
-blind labels cost one person about 50 minutes. The labels, crops, model weights and scripts will
+off by a sheet, one misprinted label, and two misplaced sheets in the main series (a third
+suspected). In all, 1,200 blind labels in four sets cost one person 69 minutes. The labels, crops, model weights and scripts will
 be released.
 
 ## 1 Introduction
@@ -77,7 +77,8 @@ This paper makes three contributions:
    blind draw from unseen sheets, a blind labelling page, and one scoring (§5).
 2. **A measured result** for three kinds of reader on one series: classical OCR, a small trained
    model, and the two cheapest models of a commercial vision family, used zero shot (§6).
-3. **A released dataset**: 900 blind hand labels (three gates), 240 development labels, 103
+3. **A released dataset**: 1,200 blind hand labels (three gates on the main series, one on
+   series 325), 240 development labels, 103
    hand-confirmed and 2,226 machine-labelled training crops, with every reader's raw output (§10).
 
 ## 2 Related work
@@ -483,13 +484,14 @@ again on new crops.
   `tick-edge-window.md`, `tick-whole-guard.md`, `tick-nn5-325.md` and `tick-sheet-gate.md` (with
   `tick-sheet-verify-lit.md`).
 - The dataset holds:
-  - the 300 blind labels, as typed and as checked;
+  - the 1,200 blind labels (gates 1–3 and the series-325 draw), as typed and as checked;
   - 240 development labels;
   - 2,226 machine-labelled training crops;
   - every reader's raw output;
   - SHA-256 sums.
 
-  Its datasheet is `docs/research/tick-label-dataset.md`. Zenodo DOI **[PENDING: rights check
+  Its datasheet is `docs/research/tick-label-dataset.md` **[PENDING: it covers gate 1 only;
+  extend to gates 2–3 and series 325 before release]**. Zenodo DOI **[PENDING: rights check
   on the scans]**.
 
 ## Use of AI

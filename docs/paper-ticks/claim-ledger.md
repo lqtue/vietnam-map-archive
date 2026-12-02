@@ -87,3 +87,4 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 2 | Vaienti 2025 | 86 Jerusalem maps, 71 RMSE < 1% diagonal; >50 keypoints 78.1%, >100 86.9% (max 2.64%); threshold read off the evaluation set; 86 of 113 new maps accepted, no ground truth | Library PDF §results, Fig. 15, conclusion | A |
 | 2 | Favretto 2012 | independent check points: mean error distance, SD, % of map area covered by a control grid | Library PDF abstract | A |
 | 8 | Weinman 2017 | 30 maps 1866–1927; word error −36% vs OCR alone; toponym matching error −32% | Library PDF abstract | A |
+| Abs, 1, 10 | Blind labels in all | 1,200 crops in four sets; 22.1 + 18.4 + 10.9 + 17.7 = 69.1 min (sum of per-crop seconds) | `tick-labels-blind300{,-2,-3}.json`, `tick-labels-325-blind300.json` | A |
