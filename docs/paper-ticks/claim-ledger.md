@@ -59,21 +59,21 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 6 | Late sheets | 24 sheets, 191 crops, 39.3% accepted; 41 crops on 19 sheets used in training | `tick-v3-all/accepts.json`, `tick-nn3/tess-v2.json` + `attribute()` | A |
 | 7 | Gemini training pool | 614 crops, 106 sheets; 107 expected, 110 other, 107 whole, 290 empty; $0.19 (724,099 in + 5,739 out) | `tick-gemini-train/reads-gemini31.json`, `gemini-calls.jsonl` (u) | A |
 | 7 | Yes/no | 103 y, 4 s, 0 n; median 1.0 s | `tick-gemini-train/answers.json` (u) | A |
-| 7 | v3 on the 103 | far value 71, expected with small margin 15, no chain 9, neighbour 7, whole form 1 | ad hoc run; to script before posting | **R** until scripted |
-| 7 | v4 / v4s | 103: 29 / 28 / 24 at τ 3 / 4 / 6; validation (353): v3 77.05%, v4 75.35%, v4s 78.19%, all 0 false accepts; series: +20 crops, +3 sheets | `calibration-353.json`, `calibration-v4s-353.json`, `tick-v4s-all/accepts.json` (u); `tick-v4-stack-join.md` | A (validation, series); R (103, ad hoc) |
+| 7 | v3 on the 103 | far value 71, expected with small margin 15, no chain 9, neighbour 7, whole form 1 | `claim_rows_r.py g103` → `claim-rows-r.json` (u) | A |
+| 7 | v4 / v4s | 103: 29 / 28 / 24 at τ 3 / 4 / 6; validation (353): v3 77.05%, v4 75.35%, v4s 78.19%, all 0 false accepts; series: +20 crops, +3 sheets | `calibration-353.json`, `calibration-v4s-353.json`, `tick-v4s-all/accepts.json` (u); `tick-v4-stack-join.md` | A (103: `claim_rows_r.py g103v4`) |
 | 8 | Crops needed for 0 wrong accepts | 149 at 95%; 183 at 97.5% | `scipy.stats.beta.ppf` | A |
-| 9 | Series-325 probe | 36 of 84 accepted; 0 neighbour accepts; Tesseract 7, Gemini 49 | `325-graticule/label-compare.json` (u) + ad hoc v3 run | **R** until scripted |
+| 9 | Series-325 probe | 84 crops on 11 sheets; v3 36 accepted; 0 neighbour accepts; Tesseract 7, Gemini 49 right | `claim_rows_r.py probe` on `325-graticule/label-compare.json` (u) | A |
 | Abs, 6, 9 | Series 325 stage 1 | v3 49 of 96, 0 of 184 (97.5% bound 1.98%); v2w 46, 3; Tesseract 40, 11 | `LABELS=tick-labels-325-stage1-checked.json`, `tick-325-blind/out-*-s1.json`, `tess-s1.log` (u); `tick-blind-gate-325.md` | A |
 | 6 | Series 325 labels | 133 labelled, 128 none, 39 cut (41 after check); median 1.6 s, 17.7 min | `tick-labels-325-blind300[-checked].json` | A |
-| 6 | Series 325 v4s (exploratory) | 51 of 96, 1 false accept (#192) | ad hoc | **R** until scripted |
+| 6 | Series 325 v4s (exploratory) | 51 of 96, 1 false accept of 183 (#192) | `claim_rows_r.py v4s` | A |
 | Abs, 9 | Series 325 longitude crop boxes | old 15 / 1 cut / 107 none; new 116 / 3 / 4 of 123 (Claude's eye) | `refetch_325_lon_v2.py`, `tick-325-lon-v2-eyecheck.json` | A (one reader) |
 | Abs, 9 | v3 on new longitude crops (exploratory) | 87 of 116, 1 false accept of 120 (#120); stage-1 lon 66 vs 12 | `LABELS=tick-labels-325-lon-v2-claude.json` false_accept.py on `tick-325-lon-v2` (u) | A (labels not blind) |
-| 8 | Catalogue faults found by refusals | sheets 84, 85, 88 W/E boxes swapped (3 of 108); 159 off ~1 sheet; 35 E misprint 115G,20 (Tuệ) | `grid-325/map-crosswalk.json`, `sources/serie-325.json` (u); scan is inline in `tick-blind-gate-325.md` | **R** until scripted |
+| 8 | Catalogue faults found by refusals | sheets 84, 85, 88 W/E boxes swapped (3 of 108); 159 W box 112.69–113.08 vs print 112.2; 35 E misprint 115G,20 (Tuệ) | `claim_rows_r.py catalogue` on `grid-325/map-crosswalk.json`, `sources/serie-325.json` (u) | A (misprint: Tuệ's eye) |
 | 9 | Frame finder | 47 of 220 sheets pass; 0 of 9 problem crops fixed | `frame325.py`, `eval_frame325.py`, `frame325-eval.json` | A |
 | 9 | Gate pass odds at 1/120 | about 0.29 (Poisson λ 2.5, ≤1) | arithmetic | A |
 | Abs, 7 | Window rule | removes #120; costs #61 (sheet 35 E misprint); gates 2, 3, 325 stage 1 unchanged | `NN_WIN=1.0 false_accept.py`; `tick-edge-window-runs.log`; `tick-edge-window.md` | A |
 | 7 | Whole-grade guard | 0 false accepts on 5 sets; 9 attack crops stopped; 325 whole-only 2 → 6 of 32; 325 coverage 123 → 127 of 200 (61.5% → 63.5%) | `NN_WHOLE_GUARD=1`; `whole-guard/final.log`, `report.log`, `attack.log` (u); `tick-whole-guard.md` | A |
 | 7 | Retrain with 325 crops (tick-nn5) | 786 train-half crops, 253 Tesseract-labelled; 325 test half stage 1 23 → 24 of 49, lon 45 → 43 of 55; 0 false accepts all sets | `harvest_325_train.py`, `tick-325-split.json`, `tick-nn5-compare.log`; `tick-nn5-325.md` | A (lon labels not blind) |
 | 7, 9 | Sheet gate, series 561 | 9 of 30,720 shifted accepts (upper 0.051%); independence fails (5 of 9 on both copies); placed 261 = old rule; stop test fails, 1 of 179 (upper 2.6%) | `sheet_gate.py` → `tick-v3-all/sheet-gate.json` (u); `tick-sheet-gate.md` | A |
-| 8 | Series-561 misplaced sheets | Phu Diên Châu (W) lat −1.0 (10 crops); Ban Khana (W) lon −0.4 (7); Kralanh (W) lon −0.8 | `sheet-gate.json` per-sheet shifts + eye check of crops | **R** until scripted (list per sheet) |
+| 8 | Series-561 misplaced sheets | rule-confirmed: Phu Diên Châu (W, test) lat −1.0, 10 of 10 crops; Ban Khana (W, train_val) lon −0.4, 7 of 7; one crop only: Kralanh (W, test) lon −0.8 | `claim_rows_r.py shift561` → `claim-rows-r.json` (u); print checked by eye | A |
 | 7 | 325 coverage ceiling | 170 of 200 without whole-grade-only (lat 67 of 84, lon 103 of 116) | `tick-blind-gate-325.md` §Coverage ceiling | A (lon by Claude's eye) |

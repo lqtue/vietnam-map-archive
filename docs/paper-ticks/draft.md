@@ -389,10 +389,11 @@ therefore also audits the catalogue it is checked against.
 The sheet-level test (§7) did the same on series 561. Its stop test failed on one test sheet: on
 Phu Diên Châu (W), v3 accepted the latitude shifted by −1.0 grade on all 10 crops and the expected
 value on none. The crop cut for 21.1 prints `20ᴳ,10'`: the reader was right and the placement one
-grade off. Two training sheets show the same pattern: Ban Khana (W), longitude −0.4 on 7 crops (a
-half-sheet swap, as on series 325), and Kralanh (W), longitude −0.8 (the same −0.8 as series-325
-sheet 159 of the same name). None of the three is placed by the two-ticks rule, since v3 refuses
-their expected values. Searching over shifts thus finds a misplaced sheet and the size of its
+grade off. A training sheet shows the same pattern: Ban Khana (W), longitude −0.4 on all 7 crops
+(a half-sheet swap, as on series 325). On a second test sheet, Kralanh (W), one longitude crop
+cut for 113.0 is accepted at −0.8 and refused at its expected value, the same −0.8 as series-325
+sheet 159 of the same name; one value is below the rule. None of the three is placed by the
+two-ticks rule, since v3 refuses their expected values. Searching over shifts thus finds a misplaced sheet and the size of its
 error. We report this as found, not as tested: the three were seen after scoring.
 
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
@@ -409,7 +410,7 @@ again on new crops.
   unseen: the 24 sheets added late gave 41 crops to training. A blind gate on series 325 (the first
   edition, 198 new sheets, labels beside the grid lines) was written first, with two looks at 97.5%
   each. At stage 1, v3 made 0 false accepts in 184 (bound 1.98%) but read 49 of 96 labels (51%):
-  safe, not sufficient. v2w made 3 false accepts there, and Tesseract 11. An 84-crop probe on 12
+  safe, not sufficient. v2w made 3 false accepts there, and Tesseract 11. An 84-crop probe on 11
   other sheets of that series, not blind, found 36 accepted and none of them a neighbour value.
   After the gate, 107 of its 123 longitude crops proved to hold no label: the boxes reached only
   inward from the detected frame line, and the label is often printed outside it. Boxes reaching

@@ -1,0 +1,431 @@
+{
+ "catalogue": {
+  "sheets_both_halves": 108,
+  "w_east_of_e": [
+   "84",
+   "85",
+   "88"
+  ],
+  "w_east_of_e_with_map": [
+   "84",
+   "85",
+   "88"
+  ],
+  "boxes": {
+   "35 E": [
+    {
+     "fkey": "31983",
+     "title": "[Són] - La",
+     "w_deg": 104.028,
+     "w_gr": 112.99,
+     "e_gr": 113.4
+    },
+    {
+     "fkey": "31982",
+     "title": "[Són] - La",
+     "w_deg": 104.028,
+     "w_gr": 112.99,
+     "e_gr": 113.4
+    }
+   ],
+   "85 W": [
+    {
+     "fkey": "31927",
+     "title": "Xieng - [Khouang]",
+     "w_deg": 103.341,
+     "w_gr": 112.23,
+     "e_gr": 112.63
+    }
+   ],
+   "85 E": [
+    {
+     "fkey": "31926",
+     "title": "[Xieng - ] Thouang",
+     "w_deg": 102.984,
+     "w_gr": 111.83,
+     "e_gr": 112.23
+    }
+   ],
+   "88 W": [
+    {
+     "fkey": "31925",
+     "title": "Phu - [Diên ]",
+     "w_deg": 105.482,
+     "w_gr": 114.61,
+     "e_gr": 115.0
+    },
+    {
+     "fkey": "31923",
+     "title": "Phu - [Diên ]",
+     "w_deg": 105.482,
+     "w_gr": 114.61,
+     "e_gr": 115.0
+    },
+    {
+     "fkey": "31924",
+     "title": "Phu - [Diên ]",
+     "w_deg": 105.482,
+     "w_gr": 114.61,
+     "e_gr": 115.0
+    }
+   ],
+   "88 E": [
+    {
+     "fkey": "31920",
+     "title": "[Phu -] Diên",
+     "w_deg": 105.125,
+     "w_gr": 114.21,
+     "e_gr": 114.61
+    },
+    {
+     "fkey": "31922",
+     "title": "[Phu -] Diên",
+     "w_deg": 105.125,
+     "w_gr": 114.21,
+     "e_gr": 114.61
+    },
+    {
+     "fkey": "31921",
+     "title": "[Phu -] Diên",
+     "w_deg": 105.125,
+     "w_gr": 114.21,
+     "e_gr": 114.61
+    }
+   ],
+   "159 W": [
+    {
+     "fkey": "32059",
+     "title": "Kra[lanh]",
+     "w_deg": 103.757,
+     "w_gr": 112.69,
+     "e_gr": 113.08
+    },
+    {
+     "fkey": "32058",
+     "title": "Kra[lanh]",
+     "w_deg": 103.757,
+     "w_gr": 112.69,
+     "e_gr": 113.08
+    }
+   ]
+  }
+ },
+ "shift561": {
+  "rule_confirmed": [
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "shift": -1.0,
+    "values": 5,
+    "confirmed": 5,
+    "crops": 10,
+    "crops_shift_accepted": 10,
+    "crops_expected_accepted": 0
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "shift": -0.4,
+    "values": 4,
+    "confirmed": 4,
+    "crops": 7,
+    "crops_shift_accepted": 7,
+    "crops_expected_accepted": 0
+   }
+  ],
+  "crops_with_shift_accept": [
+   {
+    "name": "An Khê (E)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 15.5,
+    "shifts": [
+     1.0
+    ],
+    "expected_accepted": true
+   },
+   {
+    "name": "Ban Song Kon (E)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 17.6,
+    "shifts": [
+     -0.6
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Hon Quan (E)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 12.6,
+    "shifts": [
+     -0.1
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Kralanh (W)",
+    "group": "test",
+    "axis": "longitude",
+    "target": 113.0,
+    "shifts": [
+     -0.8
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.1,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.1,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.2,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.2,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.3,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.3,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.4,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.4,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.5,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phu Diên Châu (W)",
+    "group": "test",
+    "axis": "latitude",
+    "target": 21.5,
+    "shifts": [
+     -1.0
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.4,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.4,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.5,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.6,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.6,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.7,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Khana (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.7,
+    "shifts": [
+     -0.4
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Ban Taphane (E)",
+    "group": "train_val",
+    "axis": "latitude",
+    "target": 17.6,
+    "shifts": [
+     0.2
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Dinh-Lâp (W)",
+    "group": "train_val",
+    "axis": "latitude",
+    "target": 23.8,
+    "shifts": [
+     -0.2
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Muong Phine (W)",
+    "group": "train_val",
+    "axis": "latitude",
+    "target": 18.2,
+    "shifts": [
+     -0.2
+    ],
+    "expected_accepted": false
+   },
+   {
+    "name": "Phong Thô (W)",
+    "group": "train_val",
+    "axis": "latitude",
+    "target": 25.4,
+    "shifts": [
+     0.3
+    ],
+    "expected_accepted": true
+   },
+   {
+    "name": "Tourakom (W)",
+    "group": "train_val",
+    "axis": "longitude",
+    "target": 111.3,
+    "shifts": [
+     -0.1
+    ],
+    "expected_accepted": false
+   }
+  ]
+ },
+ "g103": {
+  "n": 103,
+  "far value": 71,
+  "expected, margin too small": 15,
+  "no chain": 9,
+  "neighbour (<= 0.2)": 7,
+  "same value, whole-grade form": 1
+ },
+ "probe": {
+  "crops": 84,
+  "sheets": 11,
+  "v3_accepted": 36,
+  "v3_neighbour_accepts": 0,
+  "tesseract_right": 7,
+  "gemini_right": 49
+ },
+ "v4s": {
+  "labelled": 96,
+  "correct": 51,
+  "scored": 183,
+  "false_accepts": 1,
+  "fa_crops": [
+   192
+  ]
+ },
+ "g103v4": {
+  "tau_joined_3": 29,
+  "tau_joined_4": 28,
+  "tau_joined_6": 24
+ }
+}
