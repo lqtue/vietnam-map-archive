@@ -313,8 +313,11 @@ The rule and the readers were the same as in gate 1.
 
 **Gate 3.** v3 was frozen (weights and calibration by SHA-256) and the rule committed before 300
 new crops were drawn from the same 179 sheets and labelled blind (10.9 minutes; 261 labelled, 38
-with no label, 1 cut). The label check ran before any reader and changed two no-label crops to cut
-(a grade label cut by the crop edge), leaving 299 scored.
+with no label, 1 cut). The label check ran before any reader and changed two no-label crops (#89, #283) to cut
+(a grade label cut by the crop edge). The scoring script leaves out only cut crops that carry a
+note, and these two carry none, so it scored them as no-label crops: any accept on them would
+count as a false accept. That is why 299 crops are scored, not 297. No reader accepted anything on
+either crop, so leaving them out gives 0 of 297 and the same 1.0% bound.
 
 | Reader | Correct of 261 | False accepts of 299 | 95% upper | Passes |
 |---|---|---|---|---|

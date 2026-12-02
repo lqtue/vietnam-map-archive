@@ -87,7 +87,10 @@ Report pass or fail, and add a ledger row either way. Do not tune on these crops
 from the expected tick, and every no-label and cut crop (40 in all):
 
 - #89 and #283 were marked none but each shows a grade label cut by the crop edge. Both changed to cut.
-  Scored crops: 299.
+  `false_accept.py` leaves out a cut crop only if it has a `note` ("label cut" or "unreadable"); these two
+  have none, so both were scored as no-label crops (the stricter way: any accept would count as a false
+  accept). Scored crops: 299 (300 less the one cut crop that has a note). v3, v2w and Tesseract accepted
+  nothing on either crop (stored outputs `out-*.json`), so leaving them out gives 0 of 297, same 1.0% bound.
 - #37 prints `12G,50` against the expected 12.6, so its label stays (12.5).
 - The other 35 no-label crops show only kilometre numbers, place names or bare frame.
 
