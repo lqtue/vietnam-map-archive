@@ -42,3 +42,7 @@ Gate C's 300 crops are the only fresh series-325 set ready. If this rule is kept
 Lost sheets (an off-target minutes read now refuses an axis that passed): 13c46626, 88670b1a, a04a2c88, c5a6776f, fe62430e. Gained: 19d4396c, 45d39f7a, 4891053d, 49d28930, 5cbd1eeb, 744055c6, 7e18a262, 8fb1e1bf, c8af856b, c8d3e7fa, e178b85b, e31a3d7e, f9425582.
 
 No dev labels were made: the held labels fired the kill first. Raw output (untracked, main checkout): `tick-325-sheet2/minutes-reads.json`, `minutes-accepts.json`, `placed-cand-min.json`.
+
+## Fresh crops for a second version? (checked 2026-12-02, nothing fetched)
+
+A second version (even minutes only) was to be judged on crops cut at ticks we don't hold yet. There are almost none. On the 195 graticule sheets (probe and fault sheets left out), `label_boxes_v2` gives a box for 751 of 841 ticks. Of the 90 without one (40 longitude, 50 latitude), only 3 sit on an axis with at least 2 traced lines, so few can be placed from the sheet's own lines. **None of the 90 is on the 26 minutes-only sheets.** Gate C's 300 crops are the only unread series-325 crops left on those sheets.
