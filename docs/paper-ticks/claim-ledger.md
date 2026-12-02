@@ -51,7 +51,7 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 6 | Gate 2 labels | 265 labelled (18 typed as a bare grade; by eye 6 print a bare grade, 12 print `,00′`), 33 none, 2 cut; median 2.2 s, 18.4 min | `tick-labels-blind300-2.json` | A |
 | 6 | Gate 2 paired | both 227; v2w only 3; v2 only 5 | `paired_blind.py` on the `DUMP` files | A |
 | 6 | Gate 3: v3 / v2w / Tesseract | 243 of 261, 0 of 299 (1.00%) / 230, 0 (1.00%) / 210, 11 (6.0%) | `LABELS=tick-labels-blind300-3-checked.json`, `tick-blind-3/out-*.json` (u); `tick-blind-gate-3.md` §Result | A |
-| 6 | Gate 3 labels and check | 261 labelled, 38 none, 1 cut; median 2.1 s, 10.9 min; #89 and #283 none → cut | `tick-labels-blind300-3[-checked].json` | A; B (one viewer) |
+| 6 | Gate 3 labels and check | 261 labelled, 38 none, 1 cut; median 2.1 s, 10.9 min; #89 and #283 none → cut (no note: scored as no-label; 0 of 297 if left out, same 1.0% bound; v3, v2w, Tesseract accept nothing on either) | `tick-labels-blind300-3[-checked].json`; `tick-blind-3/out-{v3,v2w,tess}.json` (u) | A; B (one viewer) |
 | 6 | Gate 3 paired v3 vs v2w | both 228; v3 only 15; v2w only 2 | `paired_blind.py` on `out-v3.json`, `out-v2w.json` | A |
 | 4 | v3 settings | gain 2.0, window 121; τ 3, g −1; 77.1%, 0 of 686 (upper 0.44%) | `ENHANCE=1 ZERO_FA=1 NOWHOLE=1 calibrate_nn_v2.py` → `tick-nn3v3/calibration.json` (u); `tick-blind-gate-3.md` | A |
 | Abs, 6 | Series run | 4,086 of 5,319 crops; 261 of 348 sheets 2+ ticks both axes; test 2,331 of 2,887, 148 of 179; other 1,755 of 2,432, 113 of 169 | `run_v3_all.py` → `tick-v3-all/accepts.json` (u); `tick-v3-all-sheets.md` | A |
@@ -72,7 +72,7 @@ files are marked (u): weights, read caches and crops, to be deposited with the d
 | 9 | Frame finder | 47 of 220 sheets pass; 0 of 9 problem crops fixed | `frame325.py`, `eval_frame325.py`, `frame325-eval.json` | A |
 | 9 | Gate pass odds at 1/120 | about 0.29 (Poisson λ 2.5, ≤1) | arithmetic | A |
 | Abs, 7 | Window rule | removes #120; costs #61 (sheet 35 E misprint); gates 2, 3, 325 stage 1 unchanged | `NN_WIN=1.0 false_accept.py`; `tick-edge-window-runs.log`; `tick-edge-window.md` | A |
-| 7 | Whole-grade guard | 0 false accepts on 5 sets; 9 attack crops stopped; 325 whole-only 2 → 6 of 32; 325 coverage 123 → 127 of 200 (61.5% → 63.5%) | `NN_WHOLE_GUARD=1`; `whole-guard/final.log`, `report.log`, `attack.log` (u); `tick-whole-guard.md` | A |
+| 7 | Whole-grade guard | 0 false accepts on 5 sets; 9 attack crops stopped; 325 whole-only 2 → 6 of 32 by note, 0 → 4 of 30 true bare grades (#77, #108 print `,00′`); 325 coverage 123 → 127 of 200 (61.5% → 63.5%) | `NN_WHOLE_GUARD=1`; `whole-guard/final.log`, `report.log`, `attack.log` (u); `tick-whole-guard.md` | A |
 | 7 | Retrain with 325 crops (tick-nn5) | 786 train-half crops, 253 Tesseract-labelled; 325 test half stage 1 23 → 24 of 49, lon 45 → 43 of 55; 0 false accepts all sets | `harvest_325_train.py`, `tick-325-split.json`, `tick-nn5-compare.log`; `tick-nn5-325.md` | A (lon labels not blind) |
 | 7, 9 | Sheet gate, series 561 | 9 of 30,720 shifted accepts (upper 0.051%); independence fails (5 of 9 on both copies); placed 261 = old rule; stop test fails, 1 of 179 (upper 2.6%) | `sheet_gate.py` → `tick-v3-all/sheet-gate.json` (u); `tick-sheet-gate.md` | A |
 | 8 | Series-561 misplaced sheets | rule-confirmed: Phu Diên Châu (W, test) lat −1.0, 10 of 10 crops; Ban Khana (W, train_val) lon −0.4, 7 of 7; one crop only: Kralanh (W, test) lon −0.8 | `claim_rows_r.py shift561` → `claim-rows-r.json` (u); print checked by eye | A |

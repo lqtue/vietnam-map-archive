@@ -390,8 +390,8 @@ The test design came from earlier mistakes, so we report them.
   - *A guarded whole-grade form.* v3 may accept a bare `116ᴳ,` when no minutes line can hide
     below or beside it (cover, second-line and ink tests, tuned on validation and gates 1–2,
     frozen before gate 3 and series 325 were read). It stopped all 9 attack crops where the bare
-    form would have been a wrong accept. But it read only 6 of the 32 whole-grade-only labels on
-    series 325, and series-325 coverage moved from 61.5% to 63.5% of 200 labels.
+    form would have been a wrong accept. But it read only 4 of the 30 bare-grade labels on
+    series 325 (6 of 32 by the labels' note, which counts 2 labels printed `,00′`), and series-325 coverage moved from 61.5% to 63.5% of 200 labels.
   - *Retraining.* Adding 786 crops from half of the series-325 sheets (seeded split; the other
     half kept for testing) gave Tesseract training labels on only 253, the easy ones. On the
     held-out half, the new weights read 24 of 49 stage-1 labels (v3: 23) and 43 of 55 longitude

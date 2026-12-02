@@ -33,7 +33,7 @@ The package is built by `scripts/indochine100k/build_tick_dataset.py`.
 
 The four blind sets hold 1,200 labelled crops and took 69 minutes of labelling in all. The same
 person labelled all four; the gates drew crops at random with the stated seeds and at most 2
-crops per sheet (3 for gate 3). A crop appears in only one set.
+crops per sheet. A crop appears in only one set.
 
 **`labels.csv` columns:**
 
@@ -98,7 +98,7 @@ crops per sheet (3 for gate 3). A crop appears in only one set.
   when the labeller marks it.
 - **Cut crops without the note (gate 3 #89, #283; series 325 #205, #230).** The check changed
   these from none to cut and wrote no `note`. The scoring script drops a cut crop only if it has
-  the note, so these four were scored as no-label crops (the stricter way). Gate 3 reports 299
+  the note, so the three in scored sets (#89, #283, #205) were scored as no-label crops (the stricter way); #230 is in stage 2, which was not scored. Gate 3 reports 299
   scored crops, not 297; 0 of 297 gives the same 1.0% bound. Stage 1 of series 325 is 184 scored
   by the script and 183 by our count. Filter on `status`, not on `note`, to find all cut crops.
 - **Series-325 longitude crops use boxes that often miss the label.** The crop box for longitude
@@ -108,6 +108,8 @@ crops per sheet (3 for gate 3). A crop appears in only one set.
 - **Catalogue faults on series 325.** Sheets 84, 85 and 88 have W and E swapped in the catalogue,
   159 is off by one sheet and 35 E is a misprint, so a few `expected` values there are wrong by
   design; the label is what is printed.
+- **Gate 1 #60 and #157 show a grade label cut by the crop edge but stay `none`** (found by the
+  check; left as no label).
 - The dev labels may have been made with the expected value visible; who made them is not
   recorded.
 - The machine labels inherit Tesseract's errors and v2's errors.

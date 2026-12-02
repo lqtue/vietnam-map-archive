@@ -2,7 +2,7 @@
 
 **Question.** Can v3 accept a bare whole grade (`116ᴳ,` with no minutes) safely, if it first checks that no minutes line can hide below or beside the label? (`tick-what-to-try-lit.md`, item 7.)
 
-**Answer.** It is safe on every spent set (0 false accepts on all five, same as without it) but it does not help enough. It reads 12 more whole-grade-only labels over the five sets, and only 4 of the 32 on series 325. **Stop test: fail** (needs half of series 325's whole-grade-only labels; got 6 of 32, 2 of them already read without the flag).
+**Answer.** It is safe on every spent set (0 false accepts on all five, same as without it) but it does not help enough. It reads 12 more whole-grade-only labels over the five sets, and only 4 of the 32 on series 325. **Stop test: fail** (needs half of series 325's whole-grade-only labels; got 6 of 32, 2 of them already read without the flag; by eye those 2 (#77, #108) print `,00′`, so on true bare grades it is 4 of 30, none read without the flag).
 
 **So what.** Bet 2: the guard can stay as an option, but it cannot lift series 325 past the 85% coverage bar (63.5% against 61.5% without it). On series 325, most whole-grade-only labels fail for other reasons: the reader's score is too low even with the guard forced open (13 of the 26 still unread), or map ink beside the label trips the guard (the rest). The next step for 325 is reader and crop work, not a looser guard.
 
@@ -32,12 +32,12 @@ Bound = one-sided 95% Clopper-Pearson upper bound on false-accept crops, `beta.p
 | Gate 1 (adjudicated labels) | 241 / 264, 0 | 242 / 264, 0 of 300 | 0.99% | 0 → 1 of 6 (see Correction) | 76 |
 | Gate 2 | 237 / 265, 0 | 241 / 265, 0 of 298 | 1.00% | 12 → 16 of 18 noted; bare only 0 → 4 of 6 | 181, 218, 276, 283 |
 | Gate 3 | 243 / 261, 0 | 246 / 261, 0 of 299 | 1.00% | 20 → 23 of 28 noted; bare only 0 → 3 of 8 | 88, 146, 253 |
-| Series 325 stage 1 (all 96 labelled) | 49 / 96, 0 | 52 / 96, 0 of 184 | 1.61% | 2 → 5 of 19 | 11, 42, 190 |
+| Series 325 stage 1 (all 96 labelled) | 49 / 96, 0 | 52 / 96, 0 of 184 | 1.61% | 2 → 5 of 19 noted; bare only 0 → 3 of 17 (the 2 read without the flag, #77 and #108, print `,00′`) | 11, 42, 190 |
 | Series 325 longitude, new boxes (Claude's labels) | 86 / 116, 0 | 87 / 116, 0 of 120 | 2.47% | 0 → 1 of 13 | 28 |
 
 No correct read was lost on any set. Whole-grade-only counts come from the labels' note (`whole grade only`); for the longitude set they are the 13 crops listed in `tick-blind-gate-325.md`, "Coverage ceiling". Stage 1 holds 19 such labels by note (that note says 17 for latitude; both counts are of 'only' labels, the file has 19).
 
-**Series 325 coverage** (stage-1 latitude 84 + longitude new boxes 116 = 200 labelled; the longitude labels are Claude's, not blind): flag off 123 / 200 = 61.5%; **flag on 127 / 200 = 63.5%**; bar 85%. Whole-grade-only: 2 → 6 of 32.
+**Series 325 coverage** (stage-1 latitude 84 + longitude new boxes 116 = 200 labelled; the longitude labels are Claude's, not blind): flag off 123 / 200 = 61.5%; **flag on 127 / 200 = 63.5%**; bar 85%. Whole-grade-only: 2 → 6 of 32 by note; on true bare grades (stage 1: 17 by eye, longitude: 13 by eye) 0 → 4 of 30. The 170-of-200 ceiling is unchanged.
 
 ## Failures with crop numbers
 
