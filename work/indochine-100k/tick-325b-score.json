@@ -1,0 +1,14 @@
+{
+ "scored": 265,
+ "labelled": 246,
+ "correct": 175,
+ "read_share": 0.7114,
+ "false_accepts": 1,
+ "fa_crops": [
+  258
+ ],
+ "fa_upper95": 0.017775418086689046,
+ "passes_fa": true,
+ "passes_cover": false,
+ "passes": false
+}

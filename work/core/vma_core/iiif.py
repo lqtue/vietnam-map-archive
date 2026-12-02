@@ -28,6 +28,29 @@ from .paths import ENV_FILE, TILE_CACHE
 CACHE_DIR = TILE_CACHE
 
 
+def _r2_tile_url(url: str) -> str:
+    """Our tiles also sit on an R2 custom domain that does not go through the
+    Worker, so it does not count against the Worker's daily request quota.
+    Opt in with VMA_TILES_R2=1; the cache key stays the original URL."""
+    pre = "https://iiif.maparchive.vn/iiif/"
+    if os.environ.get("VMA_TILES_R2") and url.startswith(pre):
+        return "https://tiles.maparchive.vn/tiles/" + url[len(pre):]
+    return url
+
+
+def _vma_get(url: str, **kw):
+    """requests.get that sends our IIIF key, and only to our own image host.
+
+    Cloudflare's bot rules on iiif.maparchive.vn let requests with this header
+    through. The value comes from the VMA_IIIF_KEY env var and is never committed;
+    it must not go to any other host (Allmaps, Gallica, the Internet Archive)."""
+    key = os.environ.get("VMA_IIIF_KEY")
+    if key and url.startswith("https://iiif.maparchive.vn/"):
+        kw["headers"] = {**(kw.get("headers") or {}), "X-VMA-Key": key}
+    return requests.get(url, **kw)
+
+
+
 def _ia_direct_url(iiif_base: str) -> str | None:
     """Convert an IA IIIF base URL to a direct download URL, or None if not IA."""
     # IA IIIF base: https://iiif.archive.org/image/iiif/3/<item>%2F<file>
@@ -48,7 +71,7 @@ def _download_full(url: str, cache_path: Path) -> Image.Image:
     """Download a full image, suppressing DecompressionBomb warning for large maps."""
     import warnings
     from PIL import Image as _Image
-    resp = requests.get(url, timeout=120)
+    resp = _vma_get(url, timeout=120)
     resp.raise_for_status()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -111,7 +134,7 @@ def fetch_crop(
 
     def _try_region():
         try:
-            resp = requests.get(region_url, timeout=30)
+            resp = _vma_get(region_url, timeout=30)
             if resp.ok:
                 img = Image.open(BytesIO(resp.content)).convert("RGB")
                 img.save(cache_path)
@@ -290,7 +313,7 @@ def fetch_crop_level0(
             # twice, but do not retry a definite non-200 response.
             for attempt in range(3):
                 try:
-                    resp = requests.get(url, timeout=10)
+                    resp = _vma_get(_r2_tile_url(url), timeout=10)
                     if not resp.ok:
                         break
                     tile_img = Image.open(BytesIO(resp.content)).convert("RGB")
@@ -865,10 +888,10 @@ def get_image_info(iiif_base: str, retries: int = 3) -> dict:
     dimensions avoids server-side scaling and is cheaper/faster.
     scale_factors describe the tile pyramid: factor N means full_w // N pixels wide.
     """
-    url = f"{iiif_base}/info.json"
+    url = _r2_tile_url(f"{iiif_base}/info.json")  # R2 route when VMA_TILES_R2=1: no Worker quota
     for attempt in range(retries):
         try:
-            resp = requests.get(url, timeout=45)
+            resp = _vma_get(url, timeout=45)
             resp.raise_for_status()
             data = resp.json()
 

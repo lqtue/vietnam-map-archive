@@ -1,0 +1,11 @@
+val label c4a278c5-dc5d-4375-879b-2a7bc95f68ad_R_latitude_12.8.png accepts [12.0]; ink below/right (thr140, default region): (2522, 808) cover=True; (2360, 870) cover=True; (604, 974) cover=True
+val label 8fcd3ac5-7661-4284-9e43-d9dbcd5213fc_T_longitude_115.2.png accepts [115.0]; ink below/right (thr140, default region): (1337, 0) cover=False; (1363, 0) cover=False
+val label 8fcd3ac5-7661-4284-9e43-d9dbcd5213fc_L_latitude_24.0.png accepts [23.0]; ink below/right (thr140, default region): (955, 0) cover=False; (339, 0) cover=False; (957, 0) cover=False
+val label 6e9b839f-2294-4307-b8f3-e38544e21907_R_latitude_21.0.png accepts [20.0]; ink below/right (thr140, default region): (836, 106) cover=True; (1916, 159) cover=True; (102, 120) cover=True
+g1 forced guard: 
+  g1 #60 559ba082-a861-45a8-bbff-e0285f727bd9_T_longitude_117.4.png accepts [117.0]; ink(below,right)=(217, 0) cover=False second=False ok=False; ink(below,right)=(217, 0) cover=False second=False ok=False; ink(below,right)=(217, 247) cover=False second=False ok=False
+  g1 #132 b3d24e3f-eeb0-47dc-9d81-3456c27794ba_L_latitude_21.2.png accepts [21.0]; ink(below,right)=(1901, 552) cover=True second=True ok=False; ink(below,right)=(1920, 718) cover=True second=True ok=False; ink(below,right)=(99, 0) cover=True second=True ok=False
+  g1 #140 a8039626-c205-4a4d-a136-87acb33c2fc8_L_latitude_24.4.png accepts [24.0]; ink(below,right)=(1347, 474) cover=True second=True ok=False; ink(below,right)=(1460, 428) cover=True second=True ok=False; ink(below,right)=(342, 567) cover=True second=True ok=False
+g2 forced guard: 
+  g2 #47 85967c9c-9bb7-4acb-9688-2eaf3d93216b_T_longitude_113.4.png accepts [113.0]; ink(below,right)=(2870, 138) cover=True second=True ok=False; ink(below,right)=(185, 3291) cover=True second=False ok=False; ink(below,right)=(0, 118) cover=False second=False ok=False
+  g2 #279 8289d9a6-6780-4f1e-8ead-7f9f137d6ada_T_longitude_116.2.png accepts [116.0]; ink(below,right)=(42, 20) cover=True second=True ok=False; ink(below,right)=(46, 1470) cover=True second=False ok=False; ink(below,right)=(345, 57) cover=True second=False ok=False

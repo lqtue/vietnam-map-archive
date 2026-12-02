@@ -1,0 +1,5 @@
+labelled crops 265: accepted-correct 238, read-but-not-accepted 26, empty 1
+false-accept crops: neighbour tick 0, any other axis value 0
+no-label crops 33: accepted against some value 0
+label differs from the expected tick on 1 crops: expected tick accepted on 0
+gate: false-accept crops 0 of 298 (labelled + no-label); correct 238 of 265

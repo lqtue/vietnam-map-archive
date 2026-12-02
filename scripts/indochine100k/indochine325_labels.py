@@ -70,6 +70,22 @@ def label_boxes(res):
     return out
 
 
+def label_boxes_v2(res):
+    """label_boxes with the longitude boxes reaching both ways from the detected top/bottom line (240 px each side).
+    Why (2026-12-01, series-325 gate): 107 of 123 longitude crops showed no label. Where border_candidates found the
+    neat line, the label is printed outside it and the old box (inward only) missed it; where it found the outer border,
+    the label is inside. Latitude boxes are unchanged."""
+    out = label_boxes(res)
+    s = res["scale"]
+    bc = res["border_candidates"]
+    Tp, B = bc["T"] * s, bc["B"] * s
+    for name, sides in out.items():
+        if name.startswith("lon"):
+            at = (sides[0][1][0] + sides[0][1][2]) / 2
+            out[name] = [("top", (at - 200, Tp - 240, at + 200, Tp + 240)), ("bottom", (at - 200, B - 240, at + 200, B + 240))]
+    return out
+
+
 def clip(box, W, H):
     x0, y0, x1, y1 = (int(round(v)) for v in box)
     return max(0, x0), max(0, y0), min(W, x1), min(H, y1)

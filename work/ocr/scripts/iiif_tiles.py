@@ -19,6 +19,8 @@ if str(_CORE) not in sys.path:
 
 from vma_core.iiif import (  # noqa: E402,F401
     CACHE_DIR,
+    _r2_tile_url,
+    _vma_get,
     _ia_direct_url,
     _download_full,
     fetch_crop,

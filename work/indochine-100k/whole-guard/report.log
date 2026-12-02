@@ -1,0 +1,27 @@
+## g1: flag-off old cache vs new cache dumps identical=True, chains identical=True (300 old, 300 new)
+  off-old: scored 300, labelled 264, correct 241, false-accept crops 0 [], bound(95%) 0.0099, whole-only correct 0/6
+  on: scored 300, labelled 264, correct 242, false-accept crops 0 [], bound(95%) 0.0099, whole-only correct 1/6
+  new whole-grade-only reads (crop #): [76]
+  correct gained 1, lost 0 []
+## g2: flag-off old cache vs new cache dumps identical=True, chains identical=True (298 old, 298 new)
+  off-old: scored 298, labelled 265, correct 237, false-accept crops 0 [], bound(95%) 0.0100, whole-only correct 12/18
+  on: scored 298, labelled 265, correct 241, false-accept crops 0 [], bound(95%) 0.0100, whole-only correct 16/18
+  new whole-grade-only reads (crop #): [181, 218, 276, 283]
+  correct gained 4, lost 0 []
+## g3: flag-off old cache vs new cache dumps identical=True, chains identical=True (299 old, 299 new)
+  off-old: scored 299, labelled 261, correct 243, false-accept crops 0 [], bound(95%) 0.0100, whole-only correct 20/28
+  on: scored 299, labelled 261, correct 246, false-accept crops 0 [], bound(95%) 0.0100, whole-only correct 23/28
+  new whole-grade-only reads (crop #): [88, 146, 253]
+  correct gained 3, lost 0 []
+## s325: flag-off old cache vs new cache dumps identical=True, chains identical=True (184 old, 184 new)
+  off-old: scored 184, labelled 96, correct 49, false-accept crops 0 [], bound(95%) 0.0161, whole-only correct 2/19
+  on: scored 184, labelled 96, correct 52, false-accept crops 0 [], bound(95%) 0.0161, whole-only correct 5/19
+  new whole-grade-only reads (crop #): [11, 42, 190]
+  correct gained 3, lost 0 []
+## lonv2: flag-off old cache vs new cache dumps identical=True, chains identical=True (120 old, 120 new)
+  off-old: scored 120, labelled 116, correct 86, false-accept crops 0 [], bound(95%) 0.0247, whole-only correct 0/13
+  on: scored 120, labelled 116, correct 87, false-accept crops 0 [], bound(95%) 0.0247, whole-only correct 1/13
+  new whole-grade-only reads (crop #): [28]
+  correct gained 1, lost 0 []
+## series 325 combined off-old: correct 123/200 = 0.615 (bar 0.85), whole-only 2/32, fa 0+0
+## series 325 combined on: correct 127/200 = 0.635 (bar 0.85), whole-only 6/32, fa 0+0
