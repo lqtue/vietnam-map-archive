@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/core/i18n';
   import { posts, CATEGORY_LABELS, CATEGORY_COLORS } from './posts';
+  import { topics } from '../research/cards';
   import PageHero from '$lib/ui/PageHero.svelte';
   import '$styles/pages/blog.css';
 
@@ -16,15 +17,25 @@
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
-  const latestPost = sortedPosts[0];
-  const olderPosts = sortedPosts.slice(1);
+  /** The chosen topic chip; empty shows every post. */
+  let topic = '';
+  const chips = [
+    ...topics
+      .filter((tp) => posts.some((p) => p.topic === tp.key))
+      .map((tp) => ({ key: tp.key, label: tp.title })),
+    { key: 'press', label: $t('Press') },
+  ];
+
+  $: shown = topic ? sortedPosts.filter((p) => p.topic === topic) : sortedPosts;
+  $: latestPost = shown[0];
+  $: olderPosts = shown.slice(1);
 </script>
 
 <svelte:head>
   <title>Blog — Vietnam Map Archive</title>
   <meta
     name="description"
-    content="Research notes and updates from the Vietnam Map Archive, written when there is something to report. Posts carry a dated note where a claim has since turned out wrong."
+    content="Notes on the research built on the Vietnam Map Archive, written when there is something to report. A post carries a dated note where a claim has since turned out wrong."
   />
 </svelte:head>
 
@@ -32,10 +43,21 @@
   <PageHero
     eyebrow="Field notes"
     title={$t('Updates from the archive')}
-    sub="Research notes and updates, written when there is something worth reporting rather than on a schedule — so the gaps are real. No newsletter; everything lives here."
+    sub="Notes on the research built on the archive, written when there is something to report. Build notes are in the version history."
   />
 
   <main class="main">
+    <div class="topic-chips" role="group" aria-label={$t('Research')}>
+      <button type="button" aria-pressed={topic === ''} on:click={() => (topic = '')}>
+        {$t('All')}
+      </button>
+      {#each chips as c (c.key)}
+        <button type="button" aria-pressed={topic === c.key} on:click={() => (topic = c.key)}>
+          {c.label}
+        </button>
+      {/each}
+    </div>
+
     <!-- FEATURED / LATEST POST -->
     {#if latestPost}
       <a href="/blog/{latestPost.slug}" class="featured-post">
@@ -87,3 +109,28 @@
     </div>
   </main>
 </div>
+
+<style>
+  .topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .topic-chips button {
+    font: inherit;
+    font-size: var(--text-sm);
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .topic-chips button[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    font-weight: var(--font-semibold);
+  }
+</style>

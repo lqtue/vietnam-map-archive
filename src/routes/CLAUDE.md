@@ -13,8 +13,8 @@ read-only viewer merged into `/catalog/[id]`, so a request with no mode — or a
 `/vi/<path>` is the Vietnamese address of `<path>`
 (`src/hooks.ts` reroute). Retired paths 301 from `src/hooks.server.ts`.
 
-**The top bar is two tiers**: `Catalog · About · Blog` in the bar, every tool behind one `Tools ▾`
-menu with the staff rows and `All pages → /directory`. Nav and footer come once from
+**The top bar is two tiers**: `Maps ▾ · Research · Tools ▾ · Blog · About` in the bar (Maps holds All maps, Institutions and the
+map viewer; every tool is behind `Tools ▾`) with the staff rows and `All pages → /directory`. Nav and footer come once from
 `(editorial)/+layout.svelte`; a new page needs a row in `NavBar.svelte`, `EditorialFooter.svelte`
 and `paletteDestinations.ts`.
 

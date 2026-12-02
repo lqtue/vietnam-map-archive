@@ -57,7 +57,7 @@
 
 <div class="page-wrap">
   <p class="crumb">
-    <a href="/catalog/series/{encodeURIComponent(series.key)}">← All sheets in this survey</a>
+    <a href="/catalog/series/{encodeURIComponent(series.key)}">All sheets in this survey</a>
   </p>
 
   <section class="section-card">

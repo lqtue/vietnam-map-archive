@@ -37,8 +37,12 @@ body {
 
 .blog-post-page .back-link {
   display: inline-block;
+  /* the shared .back-link is a 40px round icon button; this one holds words */
+  width: auto;
+  height: auto;
+  white-space: nowrap;
   font-family: var(--font-family-display);
-  font-weight: 700;
+  font-weight: var(--font-bold);
   font-size: 0.875rem;
   text-decoration: none;
   color: var(--color-text);
@@ -64,7 +68,7 @@ body {
 
 .blog-post-page .cat-chip {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -77,14 +81,14 @@ body {
 
 .blog-post-page .post-date {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   color: color-mix(in srgb, var(--color-text) 57%, var(--color-white));
 }
 
 .blog-post-page .article-title {
   font-family: var(--font-family-display);
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   letter-spacing: -0.025em;
   line-height: 1.2;
   margin: 0 0 1rem 0;
@@ -115,7 +119,7 @@ body {
 .blog-post-page .article-body h2 {
   font-family: var(--font-family-display);
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   margin: 2.5rem 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: var(--border-thick);
@@ -126,7 +130,7 @@ body {
 }
 
 .blog-post-page .article-body strong {
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   color: var(--color-text);
 }
 
@@ -136,7 +140,7 @@ body {
 
 .blog-post-page .article-body a {
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: var(--font-bold);
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
@@ -158,7 +162,7 @@ body {
 
 .blog-post-page .footer-cta h3 {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 1.1rem;
   margin: 0 0 0.5rem 0;
 }
@@ -194,7 +198,7 @@ body {
 
 .blog-post-page .sidebar-title {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 1rem;
   margin: 0 0 0.75rem 0;
 }
@@ -209,7 +213,7 @@ body {
 
 .blog-post-page .sidebar-link {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 0.875rem;
   color: var(--color-primary);
   text-decoration: none;
@@ -256,7 +260,7 @@ body {
 }
 
 .blog-post-page .other-post-title {
-  font-weight: 700;
+  font-weight: var(--font-bold);
   font-size: 0.875rem;
   line-height: 1.35;
 }
@@ -307,7 +311,7 @@ body {
 .blog-post-page .footer a {
   color: var(--color-yellow);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   font-family: var(--font-family-display);
 }
 
@@ -354,7 +358,7 @@ body {
   display: block;
   font-family: var(--font-family-display);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -427,7 +431,7 @@ body {
 
 .blog-post-page .article-body figcaption strong {
   color: var(--color-text);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
 }
 
 /* SVG drawing vocabulary */
@@ -451,7 +455,7 @@ body {
 }
 .blog-post-page .article-body .f-title {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: var(--font-bold);
 }
 .blog-post-page .article-body .f-sub {
   font-size: 10.5px;
@@ -466,14 +470,14 @@ body {
 .blog-post-page .article-body .f-lane {
   font-family: var(--font-family-display);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   letter-spacing: 0.1em;
   fill: var(--color-gray-500);
 }
 .blog-post-page .article-body .f-num {
   font-family: var(--font-family-display);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   fill: currentColor;
 }
 .blog-post-page .article-body .f-line {
@@ -530,7 +534,7 @@ body {
 .blog-post-page .article-body th {
   font-family: var(--font-family-display);
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-gray-500);

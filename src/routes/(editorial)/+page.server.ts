@@ -14,7 +14,8 @@
 import type { PageServerLoad } from './$types';
 import { adminClient } from '$lib/server/supabaseAdmin';
 import { cached } from '$lib/server/edgeCache';
-import { fetchPublishedMapCount, fetchPlaceSpread, SAIGON_PLACE } from '$lib/data/maps/service';
+import { fetchPlaceSpread, SAIGON_PLACE } from '$lib/data/maps/service';
+import { getSiteStats } from '$lib/server/siteStats';
 import { fetchSeriesIndex } from '$lib/data/maps/seriesIndex';
 import type { FeaturedSeries } from '$lib/features/catalog/homeCatalog';
 
@@ -71,23 +72,23 @@ export const load: PageServerLoad = async ({ platform, setHeaders }) => {
   // degraded to zeros and empty lists after a failed query.
   return cached(
     platform,
-    'home-v1',
+    'home-v2',
     async () => {
       // The service key, so no row-level policy applies — every query here filters
       // by status itself, and a draft must never reach the front page.
       const supabase = adminClient();
 
-      const [mapCount, series, ...spreads] = await Promise.all([
-        fetchPublishedMapCount(supabase),
+      const [stats, series, ...spreads] = await Promise.all([
+        getSiteStats(platform),
         loadFeaturedSeries(supabase),
         ...PLACES.map((p) => fetchPlaceSpread(supabase, p.spec)),
       ]);
       const places = PLACES.map(({ key, area }, i) => ({ key, area, ...spreads[i] }));
 
-      return { mapCount, series, places };
+      return { stats, series, places };
     },
     {
-      ok: (d) => d.mapCount > 0 && d.series.length > 0 && d.places.every((p) => p.total > 0),
+      ok: (d) => d.stats.published > 0 && d.series.length > 0 && d.places.every((p) => p.total > 0),
       setHeaders,
     }
   );

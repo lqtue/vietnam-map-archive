@@ -4,10 +4,14 @@
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
   import PageHero from '$lib/ui/PageHero.svelte';
+  import type { PageData } from './$types';
 
   $: heroTitle = splitHighlight($t('Build the archive **together.**'));
 
   const { session, supabase } = getSupabaseContext();
+
+  export let data: PageData;
+  $: stats = data.stats;
 
   let role = 'user';
 
@@ -27,7 +31,7 @@
 <div class="page">
   <PageHero
     eyebrow="Open contribution"
-    sub="Trace a building, anchor a scan, or check what the OCR read. Anyone with an account can contribute; an admin reviews before anything is published. There are only a handful of us, so a single afternoon's work is a visible share of the whole."
+    sub="Trace a building, anchor a scan, or check what the OCR read. Anyone with an account can contribute; an admin reviews before anything is published."
   >
     <svelte:fragment slot="title">
       {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
@@ -43,7 +47,11 @@
             <h2 class="section-title-sm">{$t('Prepare a sheet')}</h2>
             <p class="section-desc">
               {$t(
-                "Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. Around 950 distinct names are waiting; 43 have been checked."
+                "Crop a map's neatline, set tile priorities, and check the place names the OCR pass read off the sheet. {N} readings so far; {M} have been checked.",
+                {
+                  N: stats.labels.toLocaleString('en-US'),
+                  M: stats.labelsChecked.toLocaleString('en-US'),
+                }
               )}
             </p>
           </div>
@@ -57,7 +65,8 @@
             <h2 class="section-title-sm">{$t('Trace buildings')}</h2>
             <p class="section-desc">
               {$t(
-                'Outline buildings, roads, and waterways on a georeferenced map. 46 shapes have been traced so far, all on the 1882 cadastral survey.'
+                'Outline buildings, roads, and waterways on a georeferenced map. {N} shapes have been traced by hand so far; {M} are approved.',
+                { N: stats.shapesTraced, M: stats.shapesApproved }
               )}
             </p>
           </div>
@@ -100,7 +109,7 @@
               <h2 class="section-title-sm">{$t('Review footprints')}</h2>
               <p class="section-desc">
                 {$t(
-                  'Approve or reject building traces from volunteers and the SAM2 pipeline. Nothing is approved yet. Mods and admins only.'
+                  'Approve or reject building traces from contributors and the SAM2 pipeline. Mods and admins only.'
                 )}
               </p>
             </div>

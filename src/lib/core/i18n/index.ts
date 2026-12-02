@@ -99,6 +99,7 @@ export const LOCALIZED_PATHS = [
   '/',
   '/catalog',
   '/about',
+  '/research',
   '/blog',
   '/changelog',
   '/contribute',

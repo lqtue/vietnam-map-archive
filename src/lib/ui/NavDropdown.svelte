@@ -92,6 +92,9 @@
     gap: 0.3rem;
   }
 
+  /* `background: none` above outranks the `.nav-link:hover` fill, and the hover text
+     colour is dark ink, so without `:hover` here the label went dark on a dark bar. */
+  .nav-dropdown-trigger:hover,
   .nav-dropdown-trigger.open,
   .nav-dropdown-trigger.active {
     background: var(--color-yellow);

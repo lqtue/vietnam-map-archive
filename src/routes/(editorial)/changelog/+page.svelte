@@ -43,7 +43,11 @@
   <main class="editorial-main">
     <ol class="releases">
       {#each current as release (release.version)}
-        <li class="release" class:is-current={release.current}>
+        <li
+          class="release"
+          id="v{release.version.replace('.', '-')}"
+          class:is-current={release.current}
+        >
           <div class="release-mark">
             <span class="release-version">{release.version}</span>
             <time class="release-date" datetime={release.date}>{formatDate(release.date)}</time>
@@ -94,7 +98,7 @@
       </p>
       <ol class="releases is-legacy">
         {#each legacy as release (release.version)}
-          <li class="release">
+          <li class="release" id="v{release.version.replace('.', '-')}">
             <div class="release-mark">
               <span class="release-version">{release.version}</span>
               <time class="release-date" datetime={release.date}>{formatDate(release.date)}</time>

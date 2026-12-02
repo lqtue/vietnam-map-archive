@@ -1,0 +1,70 @@
+/*
+  The Swiss editorial style for the reader pages (home, about, blog, research,
+  changelog). Plan: docs/plans/research-pages-plan.md §2.
+
+  It works by re-defining tokens under `.swiss` and nothing else, so every
+  component that already reads `--radius-*`, `--border-*`, `--shadow-*` or
+  `--font-family-display` changes with it. The map and the tools never sit
+  under `.swiss` and keep the plate style. To change the look of the reader
+  pages, edit this file; to take it off a page, drop the class (the editorial
+  layout decides, from the route).
+
+  Rules: square corners, 1px hairlines, no shadows, one typeface, one weight
+  for every heading, no hover lift. Colour and the type scale stay as they are.
+*/
+.swiss {
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+
+  --border-thick: 1px solid var(--color-border);
+  --border-thin: 1px solid var(--color-border);
+
+  /* Literal `2px 2px 0 var(--shadow-ink)` shadows in the page sheets vanish too. */
+  --shadow-ink: transparent;
+  --shadow-solid: none;
+  --shadow-solid-sm: none;
+  --shadow-solid-xs: none;
+  --shadow-solid-hover: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  --font-family-display: var(--font-family-base);
+  --font-extrabold: var(--font-bold);
+}
+
+/* A card that is a link shows it with its edge, not by moving. */
+.swiss .section-card.is-link:hover,
+.swiss .featured-post:hover {
+  transform: none;
+  border-color: var(--color-primary);
+}
+
+/* Hero titles lose the outline and offset shadow. Ink on the page's own
+   colour carries them; on the home photograph the paper fill stays. */
+.swiss .text-highlight,
+.swiss .home-page .text-highlight,
+.swiss .home-page .hero-content .text-highlight,
+.swiss .blog-page .hero-title {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.swiss .text-highlight,
+.swiss .blog-page .hero-title {
+  color: var(--color-text);
+}
+.swiss .home-page .text-highlight {
+  color: var(--light-paper);
+}
+
+/* The dark and hero plates in editorial.css set their own `--shadow-ink`. */
+.swiss .on-light-plate,
+.swiss .editorial-hero,
+.swiss .hero,
+.swiss .footer,
+.swiss .sidebar-contact,
+.swiss .script {
+  --shadow-ink: transparent;
+}

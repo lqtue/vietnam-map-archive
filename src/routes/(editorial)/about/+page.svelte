@@ -33,14 +33,14 @@
   <title>About — Vietnam Map Archive</title>
   <meta
     name="description"
-    content="A small volunteer project putting old maps of Vietnam back in place, reading what is printed on them and linking them to the city today. {s.published} sheets are placed so far; this page says what is done and what is not."
+    content="A research project putting old maps of Vietnam back in place, reading what is printed on them and linking them to the city today. {s.published} sheets are placed so far; this page says what is done and what is not."
   />
 </svelte:head>
 
 <div class="page about-page">
   <PageHero
     eyebrow="About"
-    sub="A small volunteer project. We put old maps of Vietnam back on the ground they drew, read what is printed on them, and link each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides; we record who checked it and how often they were right. Saigon is where the work goes deepest: it is the city we live in and the one with the best archives."
+    sub="A research project. It puts old maps of Vietnam back on the ground they drew, reads what is printed on them, and links each one to other maps, to its sources and to the city today. A machine proposes each link and a person decides. Saigon is where the work goes deepest."
   >
     <svelte:fragment slot="title">
       {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
@@ -64,8 +64,8 @@
           source for free.
         </li>
         <li>
-          <strong>The places are going.</strong> The 2025 merge put old names on new ground, and a building
-          that comes down leaves only what recorded it.
+          <strong>The places are going.</strong> In 2025 Vietnam's 63 provinces became 34, so old names
+          now sit on new ground, and a building that comes down leaves only what recorded it.
         </li>
       </ul>
       <p class="section-desc flow-lead">
@@ -83,7 +83,7 @@
       <h2 class="section-title-sm">How it works, and where it stands</h2>
       <p class="section-desc">
         Four steps make a link: place, read, link, check. Each needs the one before. The figures are
-        counted from the database when this page loaded.
+        counted from the database when the page loads.
       </p>
 
       <figure class="flow-fig">
@@ -122,10 +122,10 @@
                   >
                 </h3>
                 <p class="figure">
-                  <b>{num(s.labels)}</b> place names read, {num(s.labelsChecked)} checked
+                  <b>{num(s.labels)}</b> readings of printed names, {num(s.labelsChecked)} checked
                 </p>
                 <p class="figure">
-                  <b>{num(s.shapes)}</b> shapes traced by hand, {num(s.shapesApproved)} approved
+                  <b>{num(s.shapesTraced)}</b> shapes traced by hand, {num(s.shapesApproved)} approved
                 </p>
                 <p>Names are read by a machine. Shapes are not yet.</p>
               </li>
@@ -138,7 +138,8 @@
                 <p class="figure"><b>None</b> published yet</p>
                 <p>
                   Which place today a name on an old sheet may mean, and how the two relate. Tested
-                  on the 1882 survey of Saigon.
+                  on the 1882 survey of Saigon, where 81% of street names fall within 15 m of a
+                  street today.
                 </p>
               </li>
             </ol>
@@ -150,7 +151,9 @@
                 >Offline only</span
               >
             </h3>
-            <p class="figure"><b>No</b> measured accuracy yet</p>
+            <p class="figure">
+              <b>216+ minutes</b> spent on 1,224 OCR checks; accuracy not yet measured
+            </p>
             <p>
               A person decides: same building, same site with a new building, moved, gone, none or
               unsure. Today every proposal goes to a person; sorting the sure from the unsure is not
@@ -210,7 +213,6 @@
             person’s machine, or for some maps</span
           >
           <span><span class="mark is-planned" aria-hidden="true"></span>Not yet: a design</span>
-          <span>Status as of October 2026.</span>
         </figcaption>
       </figure>
 
@@ -232,6 +234,31 @@
       </ul>
     </section>
 
+    <!-- RESEARCH AND RELATED WORK — the Research page holds the results; this is the short list. -->
+    <section class="section-card">
+      <h2 class="section-title-sm">Research and related work</h2>
+      <p class="section-desc">
+        Studies built on the archive are on the Research page, each with the files its numbers come
+        from. Studies that stopped are listed too.
+      </p>
+      <ul class="plain-list">
+        <li>
+          <a href="/research">The research built on the archive</a>: four topics, with the result of
+          each study.
+        </li>
+        <li>
+          <a href="/projects/fabric/">Temporal Fabric, Saigon</a>: a prototype that stacks seven
+          Saigon sheets, 1882 to 1968, by year.
+        </li>
+        <li>
+          <a href="https://lqtue.github.io/HACW/">HACW</a>: a map, check-in and passport app for Hội
+          An Creative Week. Related work, not part of VMA.
+        </li>
+        <li>
+          <a href="/blog/saigoneer-feature">Saigoneer wrote about the project</a> in January 2026.
+        </li>
+      </ul>
+    </section>
     <!-- ONE LABEL — a real item from the 1882 place-link set (work/image-processing/experiments/place-links,
          item 92c05a79). No person has judged it, and the page says so; do not add a verdict that does
          not exist. The crop is the offline review page's own screen. -->
@@ -260,10 +287,10 @@
           where it sits on the ground.
         </li>
         <li>
-          <strong>The machine proposes three places today.</strong> Marker 1: Thảo Cầm Viên Sài Gòn, the
-          Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2: Vườn bướm, a
-          butterfly garden, 147 m away. Marker 3: Cây Di Sản Việt Nam – Cây Tung, a heritage tree, 54
-          m away. Each comes with its distance and its source.
+          <strong>The machine proposes three places today.</strong> Marker 1 is Thảo Cầm Viên Sài Gòn,
+          the Saigon Zoo and Botanical Gardens, with the label inside its outline. Marker 2 is a butterfly
+          garden 147 m away, and marker 3 a heritage tree 54 m away. Each comes with its distance and
+          its source.
         </li>
         <li>
           <strong>A person chooses.</strong> A candidate, or search for another place, and then how the
@@ -319,7 +346,7 @@
           <a href="/explore">the viewer</a>.
         </li>
         <li>
-          Put a whole survey on the map in one tap — the
+          Put a whole survey on the map in one tap: the
           <a href="/explore?series=l7014#@16.1,107.2,5.7z,0r">US Army 1:50,000 of Vietnam</a>
           or the
           <a href="/explore?series=indochine-1-25-000-tonkin-thanh-hoa#@20.65,106.10,8.2z,0r"
@@ -328,7 +355,8 @@
           <a href="/catalog/series/series-l7014-vietnam-1-50-000">which sheets are missing</a>.
         </li>
         <li>
-          <a href="/scan?mode=shapes">Trace a building</a> — the same skill as tracing on OpenStreetMap.
+          <a href="/scan?mode=shapes">Trace a building</a>, the same skill as tracing on
+          OpenStreetMap.
         </li>
         <li><a href="/scan?mode=text">Check what the OCR read</a>, one label at a time.</li>
         <li>
@@ -393,9 +421,9 @@
       <h2 class="section-title-sm">{$t('Get in touch')}</h2>
       <p class="section-desc">
         Tracing, checking labels, reading French or older Vietnamese romanization, or a grant that
-        might fit — all welcome, and a slow reply is likelier than a fast one. Saigoneer wrote about
-        the project in January 2026. The <a href="/blog">blog</a> has the working notes, including the
-        posts that turned out to be wrong.
+        might fit are all welcome. A slow reply is likelier than a fast one. The
+        <a href="/blog">blog</a> has notes on the research, including the posts that turned out to
+        be wrong, and the <a href="/changelog">version history</a> has the build notes.
       </p>
       <a href="mailto:vietnamma.project@gmail.com" class="btn is-lg">vietnamma.project@gmail.com</a>
     </section>

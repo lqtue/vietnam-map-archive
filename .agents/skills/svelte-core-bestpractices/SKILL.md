@@ -6,7 +6,7 @@ description: How Svelte is written in this repo. Load before creating, editing o
 # Svelte in VMA
 
 **Project fork.** Installed from `sveltejs/ai-tools`, then rewritten: upstream
-assumes runes, this repo is Svelte 5.39 in **legacy mode**. `skills-lock.json`
+assumes runes, this repo is Svelte 5 (5.56 installed, Dec 2026) in **legacy mode**. `skills-lock.json`
 still holds the upstream hash, so a reinstall would revert this file.
 
 Sources merged here: the framework-agnostic half of
@@ -57,8 +57,8 @@ Never reach into the DOM to do what the template can do. `bind:this` +
 
 ## Template
 
-- **Every `{#each}` is keyed** by a stable id, never the index. All 90 in the
-  tree are; keep it that way.
+- **Every `{#each}` is keyed** by a stable id, never the index. All 173 in the
+  tree are (Dec 2026); keep it that way.
 - **`bind:` over an event handler** when it is plain two-way state — less
   boilerplate and one fewer place to forget. Use a handler when the write needs
   validation, ordering, or must not fire on every keystroke.
@@ -73,7 +73,7 @@ Never reach into the DOM to do what the template can do. `bind:this` +
 
 ## CSS
 
-- **Scoped to the component.** 11 files reach for `:global`; each new one needs
+- **Scoped to the component.** 18 files reach for `:global`; each new one needs
   a reason in a comment.
 - **JS values reach CSS as custom properties** — `style:--foo={x}`, then
   `var(--foo)` in the `<style>` block. Style a child through a custom property
@@ -83,17 +83,19 @@ Never reach into the DOM to do what the template can do. `bind:this` +
 
 ## Size and cleanup
 
-- **A component should fit on one screen.** Average here is ~210 lines (146
-  components, 30.5k lines); **nine** are over 500: `screens/+page.svelte` 647,
-  `DigitalizePage` 629, `CreateMode` 591, `OcrSidebar` 588,
-  `MapEditHostingTab` 574, `(editorial)/+page.svelte` 571, `ExplorePage` 560,
-  `CommandPalette` 554, `NavBar` 536. Do not add to that list — extract the
+- **A component should fit on one screen.** Average here is ~230 lines (189
+  components, 43k lines, Dec 2026); **fourteen** are over 500, led by
+  `screens/+page.svelte` 923, `catalog/series/[key]/+page.svelte` 757 and
+  `ExplorePage` 738. The counts drift; re-measure before quoting them:
+  `find src -name '*.svelte' -exec wc -l {} + | sort -rn | awk '$1>500'`.
+  Do not add to that list, and do not grow a file already on it — extract the
   panel, the table, the controller. (`TriageSidebar` was the worst at 833 and
   came off the list in Sept 2026: five files, 221 + four steps. It is the
   worked example of the cut this bullet is asking for.)
 - **Every subscription, listener, timer and observer is torn down** in
-  `onDestroy` or by the action's return. The tree currently has **zero**
-  unpaired `addEventListener` and **zero** uncleared `setInterval`; that is a
+  `onDestroy` or by the action's return. The tree has 37 `addEventListener`
+  against 38 `removeEventListener` and one `setInterval` with its `clearInterval`
+  (Dec 2026); that is a
   property worth keeping, not a coincidence.
 - **Descriptive English names.** `mapsAwaitingReview`, not `data2`.
 

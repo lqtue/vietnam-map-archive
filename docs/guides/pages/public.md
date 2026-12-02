@@ -5,10 +5,10 @@ Scope: `(editorial)` non-catalog pages plus shared chrome. Source: code read 202
 ---
 
 ### `/` — Home
-Files: `src/routes/(editorial)/+page.svelte` (748), `+page.server.ts` (94), `+page.ts` (10, comment only), `src/styles/layouts/home.css` (733); components `features/catalog/FeaturedSheet.svelte` (532), `features/explore/HeroDemo.svelte` (390), `ui/PaletteSearchField.svelte` (61), `ui/Tabs.svelte` (113), helpers `features/catalog/homeCatalog`.
+Files: `src/routes/(editorial)/+page.svelte` (748), `+page.server.ts` (94), `+page.ts` (10, comment only), `src/styles/layouts/home.css` (733); components `features/catalog/FeaturedSheet.svelte` (532), `features/explore/HowItWorks.svelte` (258), `ui/PaletteSearchField.svelte` (61), `ui/Tabs.svelte` (113), helpers `features/catalog/homeCatalog`.
 - **For / job:** first-time reader and search-engine landing; they come to see what the archive is, search it, and open the map.
 - **Access:** public. Signed-out sees everything but the Favorites tab and the heart buttons. `/vi` is the Vietnamese address (in `LOCALIZED_PATHS`).
-- **Data:** server load via `cached(platform, 'home-v1', …, { ttl: 300, ok })` → published map count, featured series (+ one thumbnail each), four place sets (Saigon, Hà Nội, Huế, Vietnam; 12 rows each) through `adminClient()`. `ok` refuses zero counts so an outage is not cached. Header `x-edge-cache`. SSR on. Favorites + thumbnails load client-side in `onMount` through the browser Supabase client.
+- **Data:** server load via `cached(platform, 'home-v2', …, { ttl: 300, ok })` → the shared counts from `$lib/server/siteStats` (also /about and /contribute), featured series (+ one thumbnail each), four place sets (Saigon, Hà Nội, Huế, Vietnam; 12 rows each) through `adminClient()`. `ok` refuses zero counts so an outage is not cached. Header `x-edge-cache`. SSR on. Favorites + thumbnails load client-side in `onMount` through the browser Supabase client.
 - **Requirements:**
   - Server-render the masthead, sheet count, series and place lists so a crawler sees them.
   - Hero is two stills cross-faded by a range slider; a sweep animation runs until the first pointer/key, never under reduced motion.
@@ -16,13 +16,13 @@ Files: `src/routes/(editorial)/+page.svelte` (748), `+page.server.ts` (94), `+pa
   - Catalog block has 3 tabs (Maps / Surveys / Favorites if signed in) and place chips that switch with no round trip.
   - Favorite toggle is optimistic and rolls back on failure.
   - Emit title, description, OG/Twitter card and WebSite JSON-LD; canonical and hreflang come from the root layout.
-- **Layout:** `header.hero` (stills, scrim, credit line, title, subtitle, search field, "Try" links, fade slider) → `main`: Catalog section (head + Tabs, place chips, `FeaturedSheet`, "See all N", footer links + "Open the map") → `HeroDemo` (live map/video "how it works") → 4-column band (Tools, Contribute, About, Where things stand) → CTA section with second search field.
+- **Layout:** `header.hero` (stills, scrim, credit line, title, subtitle, search field, "Try" links, fade slider) → `main`: Catalog section (head + Tabs, place chips, `FeaturedSheet`, "See all N", footer links + "Open the map") → `HowItWorks` (four steps, three screenshots) → 4-column band (Tools, Contribute, About, Where things stand) → CTA section with second search field.
 - **Interaction:** `⌘K`/`Ctrl K` caption set in `onMount`; the "Try Hanoi, Khánh Hội or 1882" buttons call `openPaletteWith`. Slider is a native range with `aria-label`. States: loading (only Favorites: "Opening the archive…"), empty (Favorites: "No favorites yet."; other: "Nothing here yet."), error (favorites failure is `console.error` only, shows empty), signed-out (no Favorites tab), mobile (stack at 640/768; band rule only ≥720).
 - **i18n · a11y · mobile:** Most copy goes through `$t`. Not translated: "Try" and its joiners, "Beta", "Studio", Tabs labels ("Maps", "Surveys", "Favorites"), `Hà Nội`/`Huế` (proper names, fine). Hero stills have `role="img"` + `aria-label`; chips use `aria-pressed`. Srcset gives phones the 800px cut.
 - **Findings:**
   - `+page.svelte:539-541`: Tabs labels are raw English; `Tabs.svelte` does not call `$t` — so the tab strip stays English on `/vi`.
   - `+page.svelte:492` "Try …" is hardcoded English, and the `, ` / ` or ` joiners are English-only grammar.
-  - `+page.svelte:699-722` "Where things stand" copy is a hand-kept snapshot ("this week", "a week ago", `STATS.snapshot = 'September 2026'`, `:229`) — stale now (Oct 2026) and not tied to data.
+  - ~~"Where things stand" was a hand-kept September 2026 snapshot~~ — fixed Dec 2026: every figure comes from `siteStats`.
   - `+page.svelte:267` `MAP_COUNT_FALLBACK = 39` is a hardcoded number that drifts from real counts.
   - `+page.ts` exports nothing; its comment is wrong ("catalog loads in onMount … server-renders as 'Opening the archive…'") — the catalog is server data now. Dead file.
   - Page does not use `PageHero` nor `.editorial-main` (own `.hero`, `.main` in `home.css`) — deliberate exception, but design-system.md says PageHero "is not optional"; the doc should name `/` as the exception.
