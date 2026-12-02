@@ -47,4 +47,6 @@ The page shows the **expected** value, never a reader's output. Tuệ presses y 
 
 Planted wrong values (about 1 crop in 6, ±0.2 or ±1 grade) check the y answers. If the y answers fail on them, the gate falls back to typed labels.
 
-Rule and draw to be written before any fetch.
+Pre-registered as `tick-blind-gate-325c.md` (box bar 4.0, 300 fresh crops). **It closed before any read:** the y/n
+labels failed their plant check (5 of 36 planted values taken), so the reader is still untested on fresh crops. The 300
+crops are unread and can carry a later gate with blind typed labels.

@@ -127,3 +127,30 @@ answers are not trusted. Typing was anchored too (#7, #205), so the typed answer
 
 **Lesson:** showing a value draws the eye to it. Gates A and B, typed blind, had no such check, but nothing showed them
 the expected value.
+
+**Why the misses happened.** Tuệ caught 31 of the 36 planted values. Each of the 5 misses was one digit off the print:
+- #82: print 112G,60', shown 113;
+- #84: print 17G,60, shown 17.4;
+- #253: print 116G,60', shown 116.8;
+- #7: print 11G,80', shown 12.8;
+- #205: print 117G,80', shown 117.6.
+
+A y took a median 1.3 s, against 3.5 s for a typed label and 2.1 s for gate B's blind typing. A y checks that the print
+looks like the shown value. The misses came from every kind of plant (+1 grade 2 of 10, −0.2 2 of 11, +0.2 1 of 7,
+−1 grade 0 of 8), so the cause is attention, not one kind of plant.
+
+## Closed (2026-12-02, Tuệ: option C)
+
+Gate C closes before any read. The rule allows no verdict on the stack-join reader.
+
+**What stays true:**
+- **No reader has run on these 300 crops.** They are still fresh for a later gate with blind typed labels. That gate
+  would keep this draw and this reader, frozen as above, with new labels typed on `label_page.py`.
+- **The finding is about labelling, not reading.** A page that shows the expected value takes 14% of planted wrong
+  values (5 of 36). The blind design of gates 1–3, A and B is what keeps their labels free of the catalogue.
+
+**Seen in the check by eye, before any read:**
+- #35 is a handwritten `109°25` (to be scored as none);
+- #98, #115 and #161 print values that differ from the catalogue (115G,60'; 113G,20'; 25G,20' against 23.2, the same
+  pattern as gate B's #240);
+- #150 prints a bare `25G`.
