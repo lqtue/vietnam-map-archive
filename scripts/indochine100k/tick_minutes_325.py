@@ -2,7 +2,7 @@
 
 Run from the main checkout's work/indochine-100k (PYTHONPATH=<worktree>/scripts/indochine100k):
   ../ocr/.venv-train/bin/python <this> read  <set dir>      -> <set dir>/minutes-reads.json
-  python3                       <this> count <set dir>      -> prints the sheet count, writes <set dir>/placed-cand-min.json
+  python3                       <this> count <set dir> [all|even|even-lat]  -> prints the sheet count, writes <set dir>/placed-cand-min-<variant>.json
 
 Read: v3 (tick-nn3, enhance, candidates_v2) on the full crop, with the lexicon widened by ten minute forms "00".."90".
 A crop accepts minutes m when one chain gives "m0" a margin >= TAU over every other entry (the other nine minutes, every full
@@ -25,6 +25,8 @@ from pathlib import Path
 TAU, G, TB = 3.0, -1.0, 4.0
 MIN = [f"{m}0" for m in range(10)]
 step, S = sys.argv[1], Path(sys.argv[2])
+VAR = sys.argv[3] if len(sys.argv) > 3 else "all"  # count variants, tuned after the kill (exploratory): all | even | even-lat
+EVEN = {"20", "40", "60", "80"}  # series 325 ticks step 0.2 grade: an odd minute is never printed, so it is ignored, not accepted
 draw = json.loads((S / "draw.json").read_text())
 
 if step == "read":
@@ -98,6 +100,10 @@ elif step == "count":
             continue
         t = round(float(o["target"]), 2); k = (o["sheet"], o["axis"]); a = cand(e)
         macc = {x for x, sc in m.items() if sc >= TAU}
+        if VAR != "all":
+            macc &= EVEN
+        if VAR == "even-lat" and o["axis"] != "latitude":
+            macc = set()
         whole = mins(t) == "00"
         if a == {t}:
             ax[k]["full"].add(t)
@@ -140,5 +146,5 @@ elif step == "count":
                 print("   ", x)
     print("lost:", sorted(s[:8] for s in lost))
     print("gained:", sorted(s[:8] for s in gained))
-    json.dump(sorted(placed), open(S / "placed-cand-min.json", "w"))
+    json.dump(sorted(placed), open(S / f"placed-cand-min-{VAR}.json", "w"))
     json.dump([[o["src"], o["crop"], o["sheet"], o["axis"], o["target"], sorted(m)] for o, m in minacc], open(S / "minutes-accepts.json", "w"))

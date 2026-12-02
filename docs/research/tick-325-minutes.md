@@ -46,3 +46,21 @@ No dev labels were made: the held labels fired the kill first. Raw output (untra
 ## Fresh crops for a second version? (checked 2026-12-02, nothing fetched)
 
 A second version (even minutes only) was to be judged on crops cut at ticks we don't hold yet. There are almost none. On the 195 graticule sheets (probe and fault sheets left out), `label_boxes_v2` gives a box for 751 of 841 ticks. Of the 90 without one (40 longitude, 50 latitude), only 3 sit on an axis with at least 2 traced lines, so few can be placed from the sheet's own lines. **None of the 90 is on the 26 minutes-only sheets.** Gate C's 300 crops are the only unread series-325 crops left on those sheets.
+
+## Even minutes only, tuned after the kill (Tuệ: B; exploratory, held crops only)
+
+Series 325 ticks step 0.2 grade, so `10`, `30`, `50`, `70`, `90` are never printed. Variant `even`: an odd-minute read is ignored, neither accepted nor counted as off-target. Variant `even-lat`: the same, latitude only. Same crops, reads and thresholds (`tick_minutes_325.py count tick-325-sheet2 <variant>`).
+
+| Variant | Sheets placed (cand alone 55) | Gained / lost | Gained of the 26 | Minutes accepts vs held labels | Fault sheets placed |
+|---|---|---|---|---|---|
+| all (killed) | 63 | 13 / 5 | 9 | 14 right, 2 wrong | 0 |
+| **even** | **66** | 13 / 2 | 9 | **14 right, 0 wrong** | 0 |
+| even-lat | 64 | 11 / 2 | 9 | 10 right, 0 wrong | 0 |
+
+Both wrong reads were odd minutes, so `even` removes them. That fix was found by looking at them, so the 0 is not evidence. Still lost: 88670b1a, fe62430e (an even off-target minutes read on latitude).
+
+**Why 17 of the 26 still fail** (latitude, `even`):
+- **6 sheets read the minutes, but no tick on the axis is read in full** (14d25f66, 3d8d5d6c, 58bb9367, 5ba27947, 6bc2c66d, a5e4cf58). The rule needs a full read to pin the grade. It must stay: a5e4cf58 prints `15ᴳ` where 13.0 is expected, and its `20'` and `40'` read cleanly. Minutes alone would place it, possibly two grades out.
+- **11 sheets: the minutes are not read**, or no crop holds them (1cc1b0aa, 2bb8c8a2, 3c89705e, 427427a1, 74b3514d, 85cce041, a73229cf, bd2fc4d2, c92d6c6c, d51c7031, f6dad58d).
+
+So the minutes rule's ceiling on held crops is close to 9. Raising it needs either a better minutes read (11 sheets) or a safe way to get the grade without a full read (6 sheets; none found).
