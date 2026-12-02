@@ -379,8 +379,10 @@ design gives that, whether the scoring of a known value or the training.
 catalogue tells us which value to expect, so a crop is labelled when a reader finds exactly that
 value, and synthetic lines fill the rest. People were needed only for the test sets (about 50
 minutes for three gates) and to confirm 103 hard training crops (2 minutes). Work on map text
-cuts annotation the same ways, with synthetic maps (Li et al. 2021) and gazetteer
-alignment (Weinman **[CHECK]**). Test labels are different: a page that shows a proposed answer
+also trains on synthetic maps (Li et al. 2021), and uses outside knowledge to check a reading:
+Weinman (2013) aligns recognised words to a gazetteer and reranks them, removing 9% of word
+errors (nearly 19% among words the gazetteer holds). Our catalogue plays the gazetteer's part,
+but it proposes one value per tick instead of reranking many. Test labels are different: a page that shows a proposed answer
 invites agreement, so ours were typed blind. Fewer can be used without losing exact bounds. A
 zero-wrong-accept result needs 149 scored crops at 95% (183 if one interim look is allowed), and
 the series-325 gate stops at that point if it can (§9).
@@ -493,7 +495,7 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - **Literature.** A Claude subagent read the sampling papers in §8 and drafted
   `tick-few-label-evaluation.md`; it marks which sources were read in full.
 - **References.** Every reference was checked against the source; pages are given where cited.
-  **[CHECK: Weinman, Poms and the Geifman venue still open, see `claim-ledger.md`]**
+  **[CHECK: Poms and the Geifman venue still open, see `claim-ledger.md`]**
 - **Record.** The commit history keeps the order of rule, labels and scores, and each commit
   carries a co-author line naming the assisting model.
 
@@ -530,7 +532,7 @@ named, uses stated, the author responsible. **[CHECK]** wording against the venu
 - Poms, F., et al. (2021). Low-shot validation: active importance sampling for estimating
   classifier performance on rare categories. ICCV. https://arxiv.org/abs/2109.05720 (read in full
   by the subagent; **[CHECK]** by the author)
-- Weinman, J. Historical maps research (toponym and gazetteer alignment).
-  https://weinman.cs.grinnell.edu/research/maps.shtml **[CHECK: cite the paper, not the page]**
+- Weinman, J. (2013). Toponym recognition in historical maps by gazetteer alignment. *ICDAR*.
+  https://doi.org/10.1109/ICDAR.2013.209
 - Uhl, J. H., Duan, W. (2021). Automating information extraction from large historical
   topographic map archives. In *Using Historical Maps in Scientific Studies*, ch. 20, §20.3.1.
