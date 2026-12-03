@@ -327,3 +327,35 @@ Margin images are not committed (third-party scans); they are in the session scr
   (not measured here).
 - Sheets of different survey years (1908, 1923, 1943–44) carry the same note. I did not test whether the shift differs by
   survey year; the check has too few clicks per sheet for that.
+
+### Source search, option B (2026-12-04): a lead, not yet read
+
+**Where it came from:** a web-search summary of *Survey of India Technical Report 1947, Part III, Geodetic Work*
+(pahar.in). **I have not read the text.** The site returns 403 to scripts and to the fetch agent; I did not work around it.
+Treat every line below as unverified until someone reads the PDF.
+
+What the summary said the report states about the French Indo-China triangulation:
+- Origin: Hanoi (Belvedere or citadel mirador), latitude and azimuth observed astronomically in 1902 (a French source
+  says Capt. Massenet, September 1902).
+- Longitude: first obtained roughly, from rapid triangulation of 1886–87 linking Hanoi to Haiphong, "whose longitude had
+  been fixed in 1874".
+- **Phù Liễn observatory longitude observed with wireless time signals in 1930.**
+- Primary triangulation on the Clarke 1880 spheroid. Bonne projection, origin 115 grades east of Paris (also on the
+  sheet records at Nakala and ANU).
+
+**What this does to the Phù Liễn idea:**
+- It names a **different origin** (Hanoi, with a rough longitude carried from Haiphong 1874). Under the kill rule this
+  kills "the network took its longitude from the 1906 Phù Liễn decree value". It does **not** kill the broader shape:
+  a rough network longitude, later compared with a 1930 radio fix at Phù Liễn, which the printed sheets may not have
+  absorbed.
+- New form of the hypothesis (unproven): the printed longitudes carry the early rough longitude. The 1930 radio fix would
+  show the size of the error. If that error is about +16–18″ (west on the sheets), it explains the shift.
+- The 1906 decree figure (104°17′17″ E of Paris) is unaffected as a number, but is no longer the leading explanation.
+
+**Test (decisive, cheap once the text is in hand):** the 1930 value for Phù Liễn and what it was compared with.
+The shift is explained if (1930 radio longitude − network longitude) is within 14–20″ east (placement is west of OSM).
+It is dropped if the difference is under 5″ or has the opposite sign.
+
+Other leads from the same search: *BEFEO* carries the Service géographique's annual reports on Persée (1925: vol. 26,
+pp. 385–389; 1926: vol. 27, pp. 299–300). The 1930 and 1931 volumes are the likeliest place for the radio longitude.
+Not read.
