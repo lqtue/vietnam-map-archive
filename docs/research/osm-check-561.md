@@ -302,3 +302,28 @@ Three searches (French, English, Vietnamese) and one paper read. **Nothing decis
 **Status:** Phù Liễn stays the leading candidate. It is not confirmed, and not killed by the kill rule, because no source names another origin.
 The sources that could settle it are not on the open web: *Bulletin* or *Annales* of the Service géographique de l'Indochine,
 the Service's triangulation catalogue, and the 1906 *Journal officiel* itself (Gallica, ANOM).
+
+### What the sheets print about their own system (2026-12-04, margins read)
+
+Top and bottom margins of three sheets read by eye: Pursat (W) no. 187 W, Qui Nhon (E) no. 166 E, Muong Het (W) (bottom only).
+Margin images are not committed (third-party scans); they are in the session scratchpad.
+
+| Item | What is printed |
+|---|---|
+| Projection and ellipsoid | **"Les amorces chiffrées en noir correspondent aux méridiens et parallèles de la projection de Bonne · Ellipsoïde de Clarke"** (Pursat, Qui Nhon; top right) |
+| Longitude reference | "E. Paris", in grades (e.g. 112°80′, 113°00′) |
+| Scale | Échelle 1:100.000, with a bar in km |
+| Contours and heights | Altitudes in metres; contour interval 25 m (Pursat) |
+| Survey history | Pursat: "levé au 80.000e en 1943–44", part updated 1952 from air photos. Qui Nhon: 1:20,000 in 1908–09 and 1:80,000 in 1923, updated 1952. Publisher: Service Géographique de l'Indochine, 1949–55 |
+| Legend | Standard French colonial legend (roads, rail, forest, marsh, boundaries, geodetic points) |
+| **Datum name, origin point ("point fondamental"), Greenwich offset** | **Not printed on any of the three** |
+
+**What this does for the cause:**
+- The sheets name an ellipsoid (Clarke) but no datum. A Clarke ellipsoid on a local origin is the usual setup for a constant
+  offset against WGS 84, so it fits a flat shift. It does not give the offset, and does not say which origin.
+- The code converts grades with `GRADE = 0.9` and `PARIS = 2.3372291667°` (2°20′14.025″, today's value), see
+  `indochine100k_georef.py:66`. Nothing printed gives a different Paris–Greenwich figure.
+- The sheets are Bonne projections. We fit an affine to four corners. Over half a degree that costs metres, not 500 m
+  (not measured here).
+- Sheets of different survey years (1908, 1923, 1943–44) carry the same note and the same shift sign, which agrees with
+  one joined network.
