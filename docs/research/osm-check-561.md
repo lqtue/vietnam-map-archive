@@ -72,3 +72,40 @@ Tuệ clicks the same feature on the old sheet, so the old position is read by a
 - Crops: 77 of 77 fetched from tiles.maparchive.vn, none clamped. The crop files stay untracked (`work/indochine-100k/osm-check-561/crops/`).
 - OSM features were read with Overpass (maps.mail.ru mirror; overpass-api.de was over capacity). The answers are cached
   locally, untracked.
+
+## Result (2026-12-03, scored once)
+
+Tuệ answered all 77 items: 41 clicked, 36 can't tell, 0 gone. The median time was 9.3 s per item. 41 clicked is over the
+30 needed, so this is a result. `osm_check_561.py score` gives `osm-check-561-score.json`.
+
+| | Value |
+|---|---|
+| Shared shift | **480 m west**, 30 m north (median east −480.2 m, north +30.0 m) |
+| Items within 45° of it | 87.8% (36 of 41) |
+| Raw offset, median / p90 / max | 488 / 778 / 2,288 m |
+| After removing the shift, median / p90 / max | 209 / 708 / 2,046 m |
+
+**Verdicts:**
+- **Datum shift: found.** 481 m, with 88% of items pointing within 45° of it. Predicted 100–500 m: right, near the top.
+- **Good to 50 m after the shift: no.** p90 is 708 m. Predicted 30–80 m: wrong by an order of magnitude.
+
+**Looked at after scoring (exploratory):**
+- **The shift is on nearly every sheet.** 20 of 21 sheets with a click have a median offset 170–1,100 m west.
+  - The only exception is Quan-Ba (23.0° N, two items, −37 m).
+  - The shift barely changes with latitude: slope +34 m per degree, r = 0.43.
+  - This looks like one constant offset in longitude, about 0.0045° (16″), not a projection error that grows across the
+    series. The cause isn't known. The Paris constant used (2.337229°) is the modern Paris–Greenwich difference; the
+    shift could sit in the series' own longitude origin.
+- **The spread is too big to be the corners.** Corner error is about 30 m (`edge-finder-561.md`), and items on one sheet
+  share the same corners.
+  - Spread within a sheet runs from 32 m (Lao-Bao) to about 1,000 m (Krau Chmar).
+  - So most of the 708 m p90 is the witness itself: the wrong junction or confluence picked, roads rebuilt, rivers moved
+    since the 1950s.
+  - 36 of 77 items were "can't tell", so the features were often hard to match.
+  - This check can find a shift of hundreds of metres. It can't judge placement to 50 m.
+
+**So what:**
+- **Series 561 sits about 480 m east of where it should.** Every sheet is affected, so the published preprint
+  placement claims must state it, or apply the shift.
+- **A shift found on this draw and applied to the same items isn't tested.** A fixed shift (−480 m E, +30 m N) needs a
+  fresh draw to confirm, with a firmer witness: town junctions, or Tuệ's block-drag method.
