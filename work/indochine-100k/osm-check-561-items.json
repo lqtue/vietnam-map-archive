@@ -1,0 +1,1084 @@
+[
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "kind": "confluence",
+  "osm_node": 5295178696,
+  "lon": 103.8939805,
+  "lat": 19.6808759,
+  "names": [
+   "Nam Neun River",
+   "ນຳ້ເມັດ"
+  ],
+  "i": 0,
+  "x0": 2613,
+  "y0": 1809
+ },
+ {
+  "sheet": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
+  "kind": "junction",
+  "osm_node": 6585486846,
+  "lon": 104.2132269,
+  "lat": 11.2775929,
+  "names": [
+   "National Road 46",
+   "ផ្លូវជាតិលេខ៤"
+  ],
+  "i": 1,
+  "x0": 1328,
+  "y0": 5529
+ },
+ {
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "kind": "junction",
+  "osm_node": 653299892,
+  "lon": 106.3801245,
+  "lat": 15.4287925,
+  "names": [
+   "16",
+   "1H"
+  ],
+  "i": 2,
+  "x0": 2522,
+  "y0": 4580
+ },
+ {
+  "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+  "kind": "junction",
+  "osm_node": 5651845054,
+  "lon": 106.3329606,
+  "lat": 21.9184308,
+  "names": [
+   "241",
+   "Quốc lộ 1B",
+   "Đường Khởi Nghĩa Bắc Sơn"
+  ],
+  "i": 3,
+  "x0": 1702,
+  "y0": 2287
+ },
+ {
+  "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+  "kind": "confluence",
+  "osm_node": 669662370,
+  "lon": 107.875854,
+  "lat": 15.8830547,
+  "names": [
+   "Sông Kôn",
+   "Sông Vàng"
+  ],
+  "i": 4,
+  "x0": 3659,
+  "y0": 4370
+ },
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "kind": "confluence",
+  "osm_node": 4668341361,
+  "lon": 103.9903297,
+  "lat": 19.6763316,
+  "names": [
+   "Nam Neun River",
+   "ນຳ້ເມັດ"
+  ],
+  "i": 5,
+  "x0": 3807,
+  "y0": 1926
+ },
+ {
+  "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+  "kind": "confluence",
+  "osm_node": 2128068447,
+  "lon": 105.6777429,
+  "lat": 22.8541023,
+  "names": [
+   "Sông Neo",
+   "Sông Nhi A"
+  ],
+  "i": 6,
+  "x0": 2572,
+  "y0": 2044
+ },
+ {
+  "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+  "kind": "junction",
+  "osm_node": 2118182993,
+  "lon": 107.7921138,
+  "lat": 15.9606241,
+  "names": [
+   "Quốc Lộ 14G",
+   "Quốc lộ 14G"
+  ],
+  "i": 7,
+  "x0": 2607,
+  "y0": 3252
+ },
+ {
+  "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+  "kind": "junction",
+  "osm_node": 5819360285,
+  "lon": 106.6666433,
+  "lat": 16.5876974,
+  "names": [
+   "Cầu La La",
+   "Đường tỉnh 586"
+  ],
+  "i": 8,
+  "x0": 1627,
+  "y0": 1101
+ },
+ {
+  "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+  "kind": "junction",
+  "osm_node": 10809238666,
+  "lon": 103.192323,
+  "lat": 13.0471241,
+  "names": [
+   "Street 154",
+   "ផ្លូវជាតិលេខ៥"
+  ],
+  "i": 9,
+  "x0": 1627,
+  "y0": 5799
+ },
+ {
+  "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+  "kind": "junction",
+  "osm_node": 5122042685,
+  "lon": 107.1809201,
+  "lat": 21.7094256,
+  "names": [
+   "Quốc lộ 31",
+   "Đường tỉnh 237"
+  ],
+  "i": 10,
+  "x0": 3196,
+  "y0": 5297
+ },
+ {
+  "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+  "kind": "confluence",
+  "osm_node": 4720768685,
+  "lon": 106.6357815,
+  "lat": 17.3502957,
+  "names": [
+   "Sông Kiến Giang",
+   "Sông Long Đại",
+   "Sông Nhật Lệ"
+  ],
+  "i": 11,
+  "x0": 1301,
+  "y0": 2876
+ },
+ {
+  "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+  "kind": "junction",
+  "osm_node": 13304836832,
+  "lon": 103.8966027,
+  "lat": 12.4638877,
+  "names": [
+   "Road 146",
+   "Road 155"
+  ],
+  "i": 12,
+  "x0": 1749,
+  "y0": 1839
+ },
+ {
+  "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+  "kind": "junction",
+  "osm_node": 7848460162,
+  "lon": 106.8390061,
+  "lat": 16.5750266,
+  "names": [
+   "Đường tỉnh 586",
+   "Đường tỉnh 587"
+  ],
+  "i": 13,
+  "x0": 3657,
+  "y0": 1397
+ },
+ {
+  "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+  "kind": "junction",
+  "osm_node": 8213607598,
+  "lon": 105.5482113,
+  "lat": 12.2716541,
+  "names": [
+   "71C",
+   "NR 71C"
+  ],
+  "i": 14,
+  "x0": 739,
+  "y0": 4444
+ },
+ {
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "kind": "junction",
+  "osm_node": 2188344135,
+  "lon": 109.0704652,
+  "lat": 13.8541589,
+  "names": [
+   "Quốc lộ 19",
+   "Đường Võ Nguyên Giáp"
+  ],
+  "i": 15,
+  "x0": 1416,
+  "y0": 1156
+ },
+ {
+  "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+  "kind": "confluence",
+  "osm_node": 669649986,
+  "lon": 107.8492786,
+  "lat": 15.817042,
+  "names": [
+   "Sông Bung",
+   "Sông Cái",
+   "Sông Vu Gia"
+  ],
+  "i": 16,
+  "x0": 3425,
+  "y0": 5098
+ },
+ {
+  "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+  "kind": "junction",
+  "osm_node": 1275688113,
+  "lon": 106.6097448,
+  "lat": 16.609875,
+  "names": [
+   "Cầu A Trùm",
+   "Quốc lộ 9"
+  ],
+  "i": 17,
+  "x0": 910,
+  "y0": 819
+ },
+ {
+  "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+  "kind": "junction",
+  "osm_node": 8451503135,
+  "lon": 106.2410317,
+  "lat": 21.5284161,
+  "names": [
+   "ĐT.242",
+   "Đường tỉnh 242"
+  ],
+  "i": 18,
+  "x0": 431,
+  "y0": 1493
+ },
+ {
+  "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+  "kind": "junction",
+  "osm_node": 3300569908,
+  "lon": 103.1450752,
+  "lat": 13.0552851,
+  "names": [
+   "National Road 57",
+   "ផ្លូវជាតិលេខ៥"
+  ],
+  "i": 19,
+  "x0": 1126,
+  "y0": 5659
+ },
+ {
+  "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+  "kind": "junction",
+  "osm_node": 1015102769,
+  "lon": 106.8448935,
+  "lat": 17.2233768,
+  "names": [
+   "Cầu Phú Chánh",
+   "Quốc lộ 1"
+  ],
+  "i": 20,
+  "x0": 3702,
+  "y0": 4471
+ },
+ {
+  "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+  "kind": "junction",
+  "osm_node": 4229753823,
+  "lon": 104.8843379,
+  "lat": 23.2416508,
+  "names": [
+   "S209",
+   "XH35"
+  ],
+  "i": 21,
+  "x0": 1813,
+  "y0": 2686
+ },
+ {
+  "sheet": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
+  "kind": "confluence",
+  "osm_node": 5935983720,
+  "lon": 104.3471995,
+  "lat": 11.4598289,
+  "names": [
+   "Stung Srear Thlong",
+   "ព្រែកត្នោត"
+  ],
+  "i": 22,
+  "x0": 3132,
+  "y0": 3228
+ },
+ {
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "kind": "confluence",
+  "osm_node": 4646824338,
+  "lon": 103.8156831,
+  "lat": 20.9794824,
+  "names": [
+   "Nậm Sọi",
+   "Sông Mã"
+  ],
+  "i": 23,
+  "x0": 1627,
+  "y0": 2647
+ },
+ {
+  "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+  "kind": "junction",
+  "osm_node": 8050739113,
+  "lon": 103.8501339,
+  "lat": 12.5060606,
+  "names": [
+   "55",
+   "National Road 55"
+  ],
+  "i": 24,
+  "x0": 1098,
+  "y0": 1209
+ },
+ {
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "kind": "confluence",
+  "osm_node": 1918814349,
+  "lon": 106.2168887,
+  "lat": 15.7060962,
+  "names": [
+   "Se Set",
+   "ເຊເັຊດ"
+  ],
+  "i": 25,
+  "x0": 380,
+  "y0": 915
+ },
+ {
+  "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+  "kind": "confluence",
+  "osm_node": 4753934074,
+  "lon": 106.4930222,
+  "lat": 21.5609146,
+  "names": [
+   "Sông Hóa",
+   "Sông Thương"
+  ],
+  "i": 26,
+  "x0": 3534,
+  "y0": 1136
+ },
+ {
+  "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+  "kind": "junction",
+  "osm_node": 8059393609,
+  "lon": 103.8143259,
+  "lat": 12.4079451,
+  "names": [
+   "Road 146",
+   "Road 155"
+  ],
+  "i": 27,
+  "x0": 589,
+  "y0": 2452
+ },
+ {
+  "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+  "kind": "junction",
+  "osm_node": 4756035637,
+  "lon": 105.7257878,
+  "lat": 22.7806244,
+  "names": [
+   "Quốc lộ 34",
+   "Quốc lộ 3C"
+  ],
+  "i": 28,
+  "x0": 2998,
+  "y0": 3028
+ },
+ {
+  "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+  "kind": "confluence",
+  "osm_node": 2588950262,
+  "lon": 106.6268665,
+  "lat": 17.4782053,
+  "names": [
+   "Sông Cầu Rào",
+   "Sông Nhật Lệ"
+  ],
+  "i": 29,
+  "x0": 1139,
+  "y0": 1163
+ },
+ {
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "kind": "confluence",
+  "osm_node": 4012539376,
+  "lon": 103.9785245,
+  "lat": 20.8388443,
+  "names": [
+   "Nam Ma",
+   "Sông Mã"
+  ],
+  "i": 30,
+  "x0": 3594,
+  "y0": 4671
+ },
+ {
+  "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+  "kind": "junction",
+  "osm_node": 1923655650,
+  "lon": 105.0096042,
+  "lat": 11.7465853,
+  "names": [
+   "Prek Tamak Roundabout",
+   "ផ្លូវជាតិលេខ៨"
+  ],
+  "i": 31,
+  "x0": 1525,
+  "y0": 3144
+ },
+ {
+  "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+  "kind": "junction",
+  "osm_node": 4943408674,
+  "lon": 105.7344146,
+  "lat": 12.1889101,
+  "names": [
+   "71C",
+   "NR71C"
+  ],
+  "i": 32,
+  "x0": 3016,
+  "y0": 5526
+ },
+ {
+  "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+  "kind": "confluence",
+  "osm_node": 4672067526,
+  "lon": 101.9310051,
+  "lat": 21.2623318,
+  "names": [
+   "Nam Ban",
+   "Nam Niem"
+  ],
+  "i": 33,
+  "x0": 1138,
+  "y0": 4566
+ },
+ {
+  "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+  "kind": "confluence",
+  "osm_node": 2861501035,
+  "lon": 103.8468974,
+  "lat": 11.07279,
+  "names": [
+   "Stung Samraong",
+   "Stung Srei Ambel"
+  ],
+  "i": 34,
+  "x0": 963,
+  "y0": 2235
+ },
+ {
+  "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+  "kind": "junction",
+  "osm_node": 6314671576,
+  "lon": 104.9803408,
+  "lat": 11.835267,
+  "names": [
+   "270",
+   "ផ្លូវជាតិលេខ៦"
+  ],
+  "i": 35,
+  "x0": 1159,
+  "y0": 2277
+ },
+ {
+  "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+  "kind": "junction",
+  "osm_node": 5926218432,
+  "lon": 106.2659138,
+  "lat": 21.3522655,
+  "names": [
+   "ĐT.295",
+   "Đường Nguyễn Trãi"
+  ],
+  "i": 36,
+  "x0": 928,
+  "y0": 3819
+ },
+ {
+  "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+  "kind": "junction",
+  "osm_node": 1741485439,
+  "lon": 103.9189891,
+  "lat": 12.5328312,
+  "names": [
+   "Road 154",
+   "Road 155A1",
+   "ស្ពានថ្ម"
+  ],
+  "i": 37,
+  "x0": 1873,
+  "y0": 972
+ },
+ {
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "kind": "junction",
+  "osm_node": 6602198251,
+  "lon": 109.1796621,
+  "lat": 13.6549948,
+  "names": [
+   "Quốc lộ 1",
+   "Đèo Cù Mông"
+  ],
+  "i": 38,
+  "x0": 2869,
+  "y0": 3794
+ },
+ {
+  "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+  "kind": "junction",
+  "osm_node": 2884004020,
+  "lon": 107.0389277,
+  "lat": 22.01095,
+  "names": [
+   "S215",
+   "X552"
+  ],
+  "i": 39,
+  "x0": 1666,
+  "y0": 1254
+ },
+ {
+  "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+  "kind": "confluence",
+  "osm_node": 2802199713,
+  "lon": 106.3626552,
+  "lat": 21.4929728,
+  "names": [
+   "Sông Thương",
+   "Sông Trung"
+  ],
+  "i": 40,
+  "x0": 1870,
+  "y0": 2104
+ },
+ {
+  "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+  "kind": "junction",
+  "osm_node": 325587564,
+  "lon": 104.9436621,
+  "lat": 12.8315464,
+  "names": [
+   "219",
+   "62"
+  ],
+  "i": 41,
+  "x0": 1964,
+  "y0": 3013
+ },
+ {
+  "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+  "kind": "confluence",
+  "osm_node": 4229751287,
+  "lon": 105.0660736,
+  "lat": 22.9995093,
+  "names": [
+   "Babu River",
+   "Sông Miện"
+  ],
+  "i": 42,
+  "x0": 3897,
+  "y0": 6060
+ },
+ {
+  "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+  "kind": "confluence",
+  "osm_node": 1620141658,
+  "lon": 108.5518335,
+  "lat": 14.6852437,
+  "names": [
+   "Suối Đăk Re",
+   "Sông Re"
+  ],
+  "i": 43,
+  "x0": 3431,
+  "y0": 2208
+ },
+ {
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "kind": "confluence",
+  "osm_node": 3916712901,
+  "lon": 106.2719902,
+  "lat": 15.5323952,
+  "names": [
+   "Se Set",
+   "ເຊເັຊດ"
+  ],
+  "i": 44,
+  "x0": 926,
+  "y0": 3081
+ },
+ {
+  "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+  "kind": "junction",
+  "osm_node": 4729042061,
+  "lon": 108.5077249,
+  "lat": 14.7552676,
+  "names": [
+   "Cầu Vi Ô Lắk",
+   "Đèo Vi Ô Lăk"
+  ],
+  "i": 45,
+  "x0": 2945,
+  "y0": 1245
+ },
+ {
+  "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+  "kind": "junction",
+  "osm_node": 125368510,
+  "lon": 102.0528756,
+  "lat": 21.3318331,
+  "names": [
+   "1201",
+   "1B"
+  ],
+  "i": 46,
+  "x0": 2512,
+  "y0": 3581
+ },
+ {
+  "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+  "kind": "junction",
+  "osm_node": 7738474526,
+  "lon": 107.6846491,
+  "lat": 16.1307386,
+  "names": [
+   "Cầu Nam Đông",
+   "Đường tỉnh 14B"
+  ],
+  "i": 47,
+  "x0": 1397,
+  "y0": 1129
+ },
+ {
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "kind": "junction",
+  "osm_node": 7478221892,
+  "lon": 103.9947125,
+  "lat": 21.0464902,
+  "names": [
+   "Cầu Nậm Lẹ",
+   "Quốc lộ 37"
+  ],
+  "i": 48,
+  "x0": 4017,
+  "y0": 1844
+ },
+ {
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "kind": "junction",
+  "osm_node": 2953670390,
+  "lon": 109.2105957,
+  "lat": 13.7519728,
+  "names": [
+   "Nguyễn Thị Định",
+   "Tây Sơn"
+  ],
+  "i": 49,
+  "x0": 3342,
+  "y0": 2379
+ },
+ {
+  "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+  "kind": "junction",
+  "osm_node": 3282296732,
+  "lon": 104.9912967,
+  "lat": 23.0621236,
+  "names": [
+   "Quốc lộ 4C",
+   "Đường Trần Phú"
+  ],
+  "i": 50,
+  "x0": 3047,
+  "y0": 5107
+ },
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "kind": "confluence",
+  "osm_node": 4668341529,
+  "lon": 103.8528295,
+  "lat": 19.6580351,
+  "names": [
+   "Nam Neun River",
+   "ນຳ້ເມັດ"
+  ],
+  "i": 51,
+  "x0": 2173,
+  "y0": 2069
+ },
+ {
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "kind": "junction",
+  "osm_node": 8144302435,
+  "lon": 103.7509432,
+  "lat": 21.0466951,
+  "names": [
+   "Đường Cách Mạng Tháng Tám",
+   "Đường Lê Hồng Phong"
+  ],
+  "i": 52,
+  "x0": 1032,
+  "y0": 1635
+ },
+ {
+  "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+  "kind": "confluence",
+  "osm_node": 4229751834,
+  "lon": 104.9591404,
+  "lat": 23.1927452,
+  "names": [
+   "Sông Miện",
+   "八布河"
+  ],
+  "i": 53,
+  "x0": 2637,
+  "y0": 3413
+ },
+ {
+  "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+  "kind": "junction",
+  "osm_node": 479749619,
+  "lon": 108.3062732,
+  "lat": 14.6035231,
+  "names": [
+   "Cầu Nước Long",
+   "Quốc lộ 24"
+  ],
+  "i": 54,
+  "x0": 569,
+  "y0": 3278
+ },
+ {
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "kind": "junction",
+  "osm_node": 132736738,
+  "lon": 106.3323696,
+  "lat": 15.7113569,
+  "names": [
+   "15",
+   "1G"
+  ],
+  "i": 55,
+  "x0": 1854,
+  "y0": 674
+ },
+ {
+  "sheet": "634d132b-6b8e-47b2-87e2-37a3e3495c63",
+  "kind": "confluence",
+  "osm_node": 428735476,
+  "lon": 103.9961167,
+  "lat": 18.3092453,
+  "names": [
+   "แม่น้ำโขง / ແມ່ນ້ຳຂອງ",
+   "ນຳ້ກະດີງ"
+  ],
+  "i": 56,
+  "x0": 3685,
+  "y0": 2030
+ },
+ {
+  "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+  "kind": "junction",
+  "osm_node": 4887403827,
+  "lon": 106.3745471,
+  "lat": 21.7461402,
+  "names": [
+   "DT 243, Trấn Yên",
+   "DT.243"
+  ],
+  "i": 57,
+  "x0": 2204,
+  "y0": 4616
+ },
+ {
+  "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
+  "kind": "confluence",
+  "osm_node": 619744444,
+  "lon": 104.9739862,
+  "lat": 19.0364946,
+  "names": [
+   "Sông Hiếu",
+   "Sông Lam"
+  ],
+  "i": 58,
+  "x0": 2510,
+  "y0": 4408
+ },
+ {
+  "sheet": "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a",
+  "kind": "junction",
+  "osm_node": 13058289435,
+  "lon": 105.7653084,
+  "lat": 17.67191,
+  "names": [
+   "12",
+   "12A"
+  ],
+  "i": 59,
+  "x0": 3720,
+  "y0": 4947
+ },
+ {
+  "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+  "kind": "junction",
+  "osm_node": 7549270744,
+  "lon": 103.2009498,
+  "lat": 13.0920763,
+  "names": [
+   "Hun Sen Bridge",
+   "Street 211"
+  ],
+  "i": 60,
+  "x0": 1733,
+  "y0": 5318
+ },
+ {
+  "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+  "kind": "junction",
+  "osm_node": 9796811093,
+  "lon": 106.6422659,
+  "lat": 17.3963335,
+  "names": [
+   "Cầu Quán Hàu 2",
+   "Quốc lộ 1"
+  ],
+  "i": 61,
+  "x0": 1211,
+  "y0": 2489
+ },
+ {
+  "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+  "kind": "confluence",
+  "osm_node": 493914665,
+  "lon": 106.7790409,
+  "lat": 16.4617854,
+  "names": [
+   "Sông Xê Pôn",
+   "ເຊໂປນ"
+  ],
+  "i": 62,
+  "x0": 3128,
+  "y0": 2790
+ },
+ {
+  "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+  "kind": "confluence",
+  "osm_node": 676113420,
+  "lon": 106.9947188,
+  "lat": 21.7543084,
+  "names": [
+   "Ky Cung River",
+   "Sông Kỳ Cùng"
+  ],
+  "i": 63,
+  "x0": 1005,
+  "y0": 4457
+ },
+ {
+  "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+  "kind": "junction",
+  "osm_node": 5097564170,
+  "lon": 105.7770203,
+  "lat": 22.9274587,
+  "names": [
+   "Quốc lộ 4A",
+   "Đèo Khau Cốc Chà"
+  ],
+  "i": 64,
+  "x0": 3664,
+  "y0": 1126
+ },
+ {
+  "sheet": "8b5306bd-a96a-4fd3-8f2e-f84dea6362d7",
+  "kind": "junction",
+  "osm_node": 4148231784,
+  "lon": 104.7107438,
+  "lat": 13.8197695,
+  "names": [
+   "64",
+   "MRD-010-T1-42.26km(Kulen-SKT)"
+  ],
+  "i": 65,
+  "x0": 3307,
+  "y0": 1828
+ },
+ {
+  "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+  "kind": "junction",
+  "osm_node": 4973935171,
+  "lon": 104.9015137,
+  "lat": 12.6820469,
+  "names": [
+   "6",
+   "ផ្លូវជាតិលេខ៦"
+  ],
+  "i": 66,
+  "x0": 1169,
+  "y0": 4813
+ },
+ {
+  "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+  "kind": "junction",
+  "osm_node": 88129092,
+  "lon": 104.9058564,
+  "lat": 12.7506496,
+  "names": [
+   "62",
+   "ផ្លូវជាតិលេខ៦"
+  ],
+  "i": 67,
+  "x0": 1406,
+  "y0": 3857
+ },
+ {
+  "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+  "kind": "junction",
+  "osm_node": 4608281404,
+  "lon": 106.5218551,
+  "lat": 21.6748039,
+  "names": [
+   "DT 238A, Hòa Bình",
+   "DT.238B"
+  ],
+  "i": 68,
+  "x0": 3824,
+  "y0": 5596
+ },
+ {
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "kind": "junction",
+  "osm_node": 6516617458,
+  "lon": 109.1754158,
+  "lat": 13.8316048,
+  "names": [
+   "Quốc lộ 19",
+   "Đường tỉnh 640"
+  ],
+  "i": 69,
+  "x0": 2819,
+  "y0": 1397
+ },
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "kind": "confluence",
+  "osm_node": 5295179534,
+  "lon": 103.9424756,
+  "lat": 19.6621441,
+  "names": [
+   "Nam Neun River",
+   "ນຳ້ເມັດ"
+  ],
+  "i": 70,
+  "x0": 3189,
+  "y0": 1977
+ },
+ {
+  "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+  "kind": "junction",
+  "osm_node": 479749938,
+  "lon": 108.4094354,
+  "lat": 14.6477381,
+  "names": [
+   "Quốc lộ 24",
+   "Đường Trường Sơn Đông"
+  ],
+  "i": 71,
+  "x0": 1846,
+  "y0": 2719
+ },
+ {
+  "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+  "kind": "junction",
+  "osm_node": 5122044831,
+  "lon": 107.2094419,
+  "lat": 21.7528824,
+  "names": [
+   "S219",
+   "沿边公路"
+  ],
+  "i": 72,
+  "x0": 3581,
+  "y0": 4465
+ },
+ {
+  "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+  "kind": "junction",
+  "osm_node": 3751664800,
+  "lon": 104.922437,
+  "lat": 11.8910732,
+  "names": [
+   "6",
+   "ផ្លូវជាតិលេខ៦"
+  ],
+  "i": 73,
+  "x0": 829,
+  "y0": 2042
+ },
+ {
+  "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+  "kind": "junction",
+  "osm_node": 4751041293,
+  "lon": 105.5468395,
+  "lat": 22.9364378,
+  "names": [
+   "Quốc lộ 34",
+   "Quốc lộ 4C"
+  ],
+  "i": 74,
+  "x0": 851,
+  "y0": 857
+ },
+ {
+  "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+  "kind": "junction",
+  "osm_node": 8436926830,
+  "lon": 106.2696737,
+  "lat": 21.9097162,
+  "names": [
+   "QL.1B",
+   "Quốc lộ 1B"
+  ],
+  "i": 75,
+  "x0": 1005,
+  "y0": 2533
+ },
+ {
+  "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+  "kind": "junction",
+  "osm_node": 3897822958,
+  "lon": 104.0312839,
+  "lat": 11.1853267,
+  "names": [
+   "4",
+   "ផ្លូវជាតិលេខ៤"
+  ],
+  "i": 76,
+  "x0": 3291,
+  "y0": 839
+ }
+]
