@@ -359,3 +359,20 @@ It is dropped if the difference is under 5″ or has the opposite sign.
 Other leads from the same search: *BEFEO* carries the Service géographique's annual reports on Persée (1925: vol. 26,
 pp. 385–389; 1926: vol. 27, pp. 299–300). The 1930 and 1931 volumes are the likeliest place for the radio longitude.
 Not read.
+
+### Source search, option B result (2026-12-04): decree confirmed, survey link still not
+
+- **The decree figure is now in a period source.** *L'Avenir du Tonkin*, 21 June 1906 (reprinted in the
+  `Observatoire_meteorologique_Phu-Lien.pdf` file on entreprises-coloniales.fr): from 1 July 1906 the official time for
+  all Indochina is "celle du méridien de l'observatoire central de Phu-Liên (104°,17'17 E. de Paris)". The observatory
+  was to phone the time "à une demi minute près" to the Hanoi telegraph office.
+  **That is a legal-time meridian, set by a time service good to half a minute. It is not a survey origin.**
+- **The tz thread (Parenti, Eggert, 2014)** adds: Paris at 2°20′14″ gives 106°37′31″ E, UT+7:06:30. Eggert, using a map,
+  puts the observatory "a bit east of both values, at roughly 07:06:31", about 1 second of time = 15″ of arc east of
+  the decree. This agrees in size with our 16.9″ gap, but it is the same comparison (decree against today's position),
+  not an independent one.
+- **Not found:** the Service géographique's own longitude for Phù Liễn, any 1930 or 1933 radio value, or any statement
+  that the triangulation used Phù Liễn. The 1930 radio fix remains only in the unread Survey of India summary.
+  The 1930–31 *BEFEO* volumes on Persée show no Service géographique report in the search snippets.
+- **Status:** unresolved. A 1906 time meridian that sits about 15–17″ west of the station's true position is a fair
+  hint that Indochina's early longitudes ran west. Whether the survey sheets inherit that is untested.
