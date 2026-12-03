@@ -80,7 +80,7 @@ Tuệ answered all 77 items: 41 clicked, 36 can't tell, 0 gone. The median time 
 
 | | Value |
 |---|---|
-| Shared shift | **480 m west**, 30 m north (median east −480.2 m, north +30.0 m) |
+| Shared shift (placement minus OSM) | **480 m west**, 30 m north (median east −480.2 m, north +30.0 m) |
 | Items within 45° of it | 87.8% (36 of 41) |
 | Raw offset, median / p90 / max | 488 / 778 / 2,288 m |
 | After removing the shift, median / p90 / max | 209 / 708 / 2,046 m |
@@ -105,7 +105,8 @@ Tuệ answered all 77 items: 41 clicked, 36 can't tell, 0 gone. The median time 
   - This check can find a shift of hundreds of metres. It can't judge placement to 50 m.
 
 **So what:**
-- **Series 561 sits about 480 m east of where it should.** Every sheet is affected, so the published preprint
+- **Series 561 is placed about 480 m too far west.** The placement puts each old feature about 480 m west of its OSM
+  position, so the sheets need to move east. Every sheet is affected, so the published preprint
   placement claims must state it, or apply the shift.
 - **A shift found on this draw and applied to the same items isn't tested.** A fixed shift (−480 m E, +30 m N) needs a
   fresh draw to confirm, with a firmer witness: town junctions, or Tuệ's block-drag method.
