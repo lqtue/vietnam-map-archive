@@ -168,3 +168,30 @@ distance 100–250 m. Verdict: likely confirmed.
 - 50 sheets drawn, 28 with a town junction: 46 items. Crops 46 of 46 from tiles.maparchive.vn. The round-1 shift is frozen
   at (−480.2 m E, +30.0 m N) in the script.
 - `osm_check_561.py` `9e0cfda0…`; round-2 draw `5a2b4e30…`; items `15a35497…`.
+
+### Round 2 result (2026-12-03, scored once)
+
+Tuệ answered all 46 items: 18 clicked, 28 can't tell, 0 gone. 18 is over the 15 needed. `OSM_ROUND=2 osm_check_561.py score`
+gives `osm-check-561-r2-score.json`.
+
+| | Value |
+|---|---|
+| Raw shift (placement minus OSM) | **523 m west**, 8 m north; 78% of items within 45° of it |
+| Raw offset, median / p90 / max | 582 / 1,475 / 1,493 m |
+| After the frozen round-1 correction (−480.2 E, +30.0 N): median east / north | **−43 m / −22 m** |
+| After the correction, distance median / p90 / max | 305 / 1,050 / 1,972 m |
+| Share of items west of OSM | 94% (17 of 18) |
+
+**Verdict: the correction is confirmed** by the rule fixed beforehand: at least 15 clicks (18), both corrected medians
+within ±150 m (−43, −22), and the corrected median distance below the raw one (305 against 582). Predicted: raw median
+450–500 m west, corrected medians within ±100 m, corrected median distance 100–250 m. The first two were right; the third
+was wrong (305 m).
+
+**What this does and doesn't say:**
+- **The direction and size hold on 50 fresh sheets.** Round 1 gave 480 m west, round 2 gives 523 m west, and the two
+  differ by 43 m, less than either run's noise.
+- **Not shown:** that corrected sheets are good to 50 m. The spread after correction is still large (p90 about 1 km). With
+  18 clicks and 28 "can't tell", most of the spread is more likely the witness (wrong junction, changed roads) than the
+  placement, but this check cannot tell the two apart.
+- **A correction is not yet applied to any sheet.** Applying it to the 303 placed sheets would be a production change
+  (re-placing sheets) and needs Tuệ's yes.
