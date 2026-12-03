@@ -21,11 +21,17 @@ import numpy as np
 
 HERE = Path(__file__).resolve()
 TRACKED = HERE.parents[2] / "work/indochine-100k"
-DRAW, ITEMS = TRACKED / "osm-check-561-draw.json", TRACKED / "osm-check-561-items.json"
-ANSWERS, SCORE = TRACKED / "osm-check-561-answers.json", TRACKED / "osm-check-561-score.json"
+ROUND = int(os.environ.get("OSM_ROUND", "1"))
+SFX = "" if ROUND == 1 else f"-r{ROUND}"
+DRAW, ITEMS = TRACKED / f"osm-check-561{SFX}-draw.json", TRACKED / f"osm-check-561{SFX}-items.json"
+ANSWERS, SCORE = TRACKED / f"osm-check-561{SFX}-answers.json", TRACKED / f"osm-check-561{SFX}-score.json"
 SHEETS = Path("work/indochine-100k")
-CROPS = SHEETS / "osm-check-561/crops"
+CROPS = SHEETS / f"osm-check-561/crops{SFX}"
 SEED, N_SHEETS, PER_SHEET, S, JIT = 20261207, 15, 4, 600, 150
+if ROUND == 2:  # confirm a fixed shift on fresh sheets, town junctions only (osm-check-561.md, round 2)
+    SEED, N_SHEETS, PER_SHEET = 20261208, 10, 3
+# round-1 shift, frozen before round 2 (placement minus OSM, metres east and north)
+SHIFT_E, SHIFT_N = -480.2, 30.0
 EXCLUDE_NAMES = ("phu di", "ban khana", "kralanh")
 CORNERS = ("NW", "NE", "SE", "SW")
 R = 6378137.0
@@ -72,13 +78,19 @@ def draw():
             continue
         lat = sum(d["wgs84"][c][1] for c in CORNERS) / 4
         pool.append((lat, f.stem))
+    if ROUND == 2:
+        used = set(json.loads((TRACKED / "osm-check-561-draw.json").read_text())["sheets"])
+        pool = [p for p in pool if p[1] not in used]
     pool.sort()
     rng = random.Random(SEED)
     k = len(pool) / N_SHEETS
     bands = [pool[int(i * k):int((i + 1) * k)] for i in range(N_SHEETS)]
     pick = [rng.choice(b)[1] for b in bands]  # one per latitude band
     # a second sheet per band (added before any click: the first 15 gave only 38 items, two southern sheets none)
-    pick += [rng.choice([x for x in b if x[1] not in pick])[1] for b in bands]
+    pick = pick +  [rng.choice([x for x in b if x[1] not in pick])[1] for b in bands]
+    if ROUND == 2:  # 3 more per band (added before any click: 2 per band gave only 14 town junctions)
+        for _ in range(3):
+            pick = pick + [rng.choice([x for x in b if x[1] not in pick])[1] for b in bands]
     DRAW.write_text(json.dumps({"seed": SEED, "pool": len(pool), "sheets": pick,
                                 "sheet_json_sha256": {s: __import__("hashlib").sha256((SHEETS / f"{s}.json").read_bytes()).hexdigest() for s in pick}}, indent=1))
     print(len(pool), "placed sheets; drew", len(pick))
@@ -139,6 +151,9 @@ def items():
         ins = 0.03  # degrees, about 3 km in from the edge
         s, w, n, e = min(lats) + ins, min(lons) + ins, max(lats) - ins, max(lons) - ins
         bb = f"({s},{w},{n},{e})"
+        if ROUND == 2:
+            out += town_items(sid, d, bb, (s, w, n, e), rng)
+            continue
         riv = overpass(f'[out:json][timeout:120];way["waterway"="river"]{bb};out body;>;out skel qt;')
         road = overpass(f'[out:json][timeout:120];way["highway"~"^(trunk|primary|secondary)$"]{bb};out body;>;out skel qt;')
         cand = [("confluence", *c) for c in shared_nodes(riv, "name")] + [("junction", *c) for c in shared_nodes(road, "name")]
@@ -160,12 +175,32 @@ def items():
     rng.shuffle(out)
     for i, o in enumerate(out):
         d = json.loads((SHEETS / f"{o['sheet']}.json").read_text())
+        # centred on the live (uncorrected) prediction in both rounds, so any pull toward the crop centre works
+        # against the correction, not for it
         x, y = ll_to_px(d, o["lon"], o["lat"])
         o["i"] = i
         o["x0"] = round(x) - S // 2 + rng.randint(-JIT, JIT)
         o["y0"] = round(y) - S // 2 + rng.randint(-JIT, JIT)
     ITEMS.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(len(out), "items ->", ITEMS)
+
+
+def town_items(sid, d, bb, box, rng):
+    """Round 2: road junctions (two differently named or numbered roads, tertiary and up) within 1.5 km of a town."""
+    s, w, n, e = box
+    js = overpass(f'[out:json][timeout:120];(node["place"~"^(city|town)$"]{bb};way["highway"~"^(trunk|primary|secondary|tertiary)$"]{bb};);out body;>;out skel qt;')
+    towns = [(el["lon"], el["lat"]) for el in js["elements"] if el["type"] == "node" and el.get("tags", {}).get("place") in ("city", "town")]
+    near = lambda c: any(math.hypot((c[1] - t[0]) * 109000, (c[2] - t[1]) * 110000) <= 1500 for t in towns)
+    cand = [c for c in shared_nodes(js, "name") if s <= c[2] <= n and w <= c[1] <= e and near(c)]
+    rng.shuffle(cand)
+    chosen = []
+    for c in cand:
+        if len(chosen) >= PER_SHEET:
+            break
+        if all(math.hypot((c[1] - o[1]) * 109000, (c[2] - o[2]) * 110000) > 3000 for o in chosen):
+            chosen.append(c)
+    print(sid[:8], d.get("name"), "towns", len(towns), "candidates", len(cand), "chosen", len(chosen), flush=True)
+    return [{"sheet": sid, "kind": "junction", "osm_node": c[0], "lon": c[1], "lat": c[2], "names": c[3]} for c in chosen]
 
 
 def fetch():
@@ -286,6 +321,14 @@ def score():
            "after_shift_m": {"median": round(statistics.median(res), 1), "p90": round(q(res, .9), 1), "max": round(max(res), 1)},
            "datum_shift_found": mag > 50 and within >= 0.7, "good_to_50m_after_shift": q(res, .9) <= 50,
            "rows": rows}
+    if ROUND == 2:  # the round-1 shift, applied unchanged
+        ce = [r["de"] - SHIFT_E for r in rows]; cn = [r["dn"] - SHIFT_N for r in rows]
+        cor = sorted(math.hypot(x, y) for x, y in zip(ce, cn))
+        out["corrected_m"] = {"median_east": round(statistics.median(ce), 1), "median_north": round(statistics.median(cn), 1),
+                              "median": round(statistics.median(cor), 1), "p90": round(q(cor, .9), 1), "max": round(max(cor), 1)}
+        out["share_west"] = round(sum(r["de"] < 0 for r in rows) / len(rows), 3)
+        out["shift_confirmed"] = (len(rows) >= 15 and abs(statistics.median(ce)) <= 150 and abs(statistics.median(cn)) <= 150
+                                  and statistics.median(cor) < statistics.median(raw))
     SCORE.write_text(json.dumps(out, indent=1)); print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 
 

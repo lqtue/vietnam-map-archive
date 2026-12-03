@@ -110,3 +110,61 @@ Tuệ answered all 77 items: 41 clicked, 36 can't tell, 0 gone. The median time 
   placement claims must state it, or apply the shift.
 - **A shift found on this draw and applied to the same items isn't tested.** A fixed shift (−480 m E, +30 m N) needs a
   fresh draw to confirm, with a firmer witness: town junctions, or Tuệ's block-drag method.
+
+## Round 2: does a fixed eastward correction hold? (written before the round-2 items are seen)
+
+**Question.** Round 1 found the placement about 480 m west of OSM. If that is one fixed error, the same correction
+(−480.2 m east, +30.0 m north, frozen from round 1) should cancel it on sheets round 1 never saw.
+
+**Draw** (`OSM_ROUND=2 osm_check_561.py`, seed 20261208):
+- **Pool:** the 303 placed sheets not drawn in round 1, sorted by latitude and cut into 10 bands, 5 sheets per band
+  (50 sheets). The first draw took 2 per band (20 sheets) and found only 14 town junctions, under the 15-click minimum.
+  So 3 more sheets per band were added from the same seed, and up to 3 junctions per sheet allowed (was 2). This was
+  done before any crop was fetched or clicked, and the first 20 sheets are unchanged.
+- **Witness:** town road junctions only, which are firmer than river confluences or rural roads. That means OSM nodes
+  shared by two differently named or numbered roads (tertiary and up), within 1.5 km of a `place=town|city` node, at
+  least 3 km in from the sheet edge. Up to 2 per sheet, at least 3 km apart.
+- **Crops:** 600 px, centred on the live (uncorrected) prediction as in round 1, moved by up to 150 px. A reader's pull
+  toward the centre therefore works against the correction. Same page, same keys.
+
+**Scoring, once:**
+- raw offsets, as in round 1;
+- then the round-1 shift subtracted, unchanged.
+
+**Rule:** the correction is **confirmed** if all of these hold:
+- at least 15 items are clicked;
+- the corrected median east and median north are each within ±150 m of zero;
+- the corrected median distance is below the raw median distance.
+
+Otherwise it is **not confirmed**, and the sheets are not shifted.
+
+**Prediction, written first:** raw median about 450–500 m west again; corrected medians within ±100 m; corrected median
+distance 100–250 m. Verdict: likely confirmed.
+
+## Round 1 shift: a possible cause (hypothesis, read after scoring)
+
+- **The old value.** An Indochina decree of 9 June 1906 (Official Gazette, 18 June 1906) fixed legal time on the meridian
+  of the Phù Liễn observatory, "104°17'17" east of Paris". Source: the tz database discussion, 4 Oct 2014
+  (mm.icann.org/pipermail/tz/2014-October/021668.html), quoting a translation of the decree. Adding Paris at
+  2°20'14.025" gives 106°37'31.0" E (106.6253°).
+- **The modern position.** OSM has the Phù Liễn weather station (way, `monitoring_station`) at 20.8058° N,
+  106.6300° E. That is 0.0047° (about 17") east of the decree's value, about **490 m** at that latitude. The tz
+  discussion noted the same: "the observatory is a bit east of both values".
+- **Why it fits:**
+  - the measured shift is 480 m, with the placement west of OSM;
+  - it barely changes from north to south.
+
+  Both are what one wrong origin longitude, carried through the whole survey, would give.
+- **Not shown:**
+  - that the Service géographique de l'Indochine took its map longitudes from Phù Liễn's value;
+  - that the 1906 station and today's station are the same spot;
+  - how much deflection of the vertical (several arc-seconds is common) adds.
+
+  Needed: an SGI geodesy source (the origin of the Indochina triangulation) and a better fix on the 1906 pier.
+- Round 2 tests the size of the shift, not this cause.
+
+### Round 2 frozen (2026-12-03, before any round-2 click)
+
+- 50 sheets drawn, 28 with a town junction: 46 items. Crops 46 of 46 from tiles.maparchive.vn. The round-1 shift is frozen
+  at (−480.2 m E, +30.0 m N) in the script.
+- `osm_check_561.py` `9e0cfda0…`; round-2 draw `5a2b4e30…`; items `15a35497…`.
