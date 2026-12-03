@@ -225,3 +225,22 @@ the shift. (Not shown: that no other constant, for example a different grade con
 **State:** a fixed offset of about 480–520 m is confirmed (round 2). Its cause is open. Next, if it matters: a
 printed coordinate on a sheet that is also printed in a source with a known longitude (a triangulation point or
 an astronomical station), or a published Indochina datum paper.
+
+### Datum check (2026-12-03, computed, no clicks)
+
+The L7014 fault (US Army sheets in Indian 1960 read as WGS84, 395–528 m, median 455 m) had a similar size, so I asked
+whether 561 shows the same family. With the PROJ string `scripts/l7014/l7014_mosaic.py` uses
+(`+a=6377276.345 +rf=300.8017 +towgs84=198,881,317`), true minus naive reading, in metres east / north:
+
+| Place | Indian 1960 | Hanoi 1972 (EPSG:4147) |
+|---|---|---|
+| 105.8°E 21.0°N | −430 / +134 | +46 / −21 |
+| 108.2°E 16.0°N | −463 / +188 | |
+| 106.7°E 10.8°N | −443 / +231 | +48 / −42 |
+
+Measured on 561, truth minus placement: **+480 / −30** (round 1) and **+523 / −8** (round 2).
+
+**Result: no match.** Indian 1960 has about the right size in east but the **opposite sign** (it would move sheets
+further west), and it adds 130–230 m north that 561 does not show. Hanoi 1972 gives only about 50 m. So neither
+standard datum explains the 480–520 m east shift. The cause stays open; the fixed empirical correction
+(+480 m E, −30 m N) remains the only supported fix, and only as an empirical one.
