@@ -195,3 +195,33 @@ was wrong (305 m).
   placement, but this check cannot tell the two apart.
 - **A correction is not yet applied to any sheet.** Applying it to the 303 placed sheets would be a production change
   (re-placing sheets) and needs Tuệ's yes.
+
+## The cause, looked at again (2026-12-03, after round 2)
+
+**Read:** a history of the Service géographique de l'Indochine (La Dépêche coloniale, 1909, in
+`entreprises-coloniales.fr/inde-indochine/Service_geographique_Indochine.pdf`; the 1926 annual report note in BEFEO says
+nothing on origin or longitude).
+
+**It says:**
+- Saigon's longitude was fixed in 1869 by Hatt from lunar culminations.
+- Haiphong's longitude was fixed in 1873 by the naval hydrographers Héraud and Douillet, who began the Tonkin
+  triangulation.
+- The 1902–1905 chains were built from several bases (Son Tay, Thanh Hoa, Cap Saint-Jacques) and joined later.
+- The Cochinchina cadastre mapped separately from the rest of Indochina.
+
+**What it does to the Phù Liễn idea:**
+- **Weakened, not killed.** The 1906 decree fixed *legal time* on Phù Liễn. Nothing read says the survey took its map
+  longitude from there. The network's longitudes came from separate astronomical fixes (Saigon 1869, Haiphong 1873),
+  so one wrong origin would not obviously give the same 480–520 m everywhere.
+- **The offset is flat from the north (Hanoi) to Cambodia in the south** (slope +34 m per degree, r = 0.43; round 2: 523 m).
+  That fits a single constant used for every sheet better than the history of the survey. A constant of ours is
+  therefore also a candidate.
+
+**Checked: the Paris–Greenwich constant.** The placement uses 2°20′14.025″ (2.337229°). A 1:500,000 sheet notice gives
+Paris as 2°20′ east of Greenwich. That difference is 0.0039°, about 400–420 m at these latitudes, **but in the wrong
+direction**: using 2°20′ would move sheets *west*, and the placement is already too far west. So it does not explain
+the shift. (Not shown: that no other constant, for example a different grade conversion, does.)
+
+**State:** a fixed offset of about 480–520 m is confirmed (round 2). Its cause is open. Next, if it matters: a
+printed coordinate on a sheet that is also printed in a source with a known longitude (a triangulation point or
+an astronomical station), or a published Indochina datum paper.

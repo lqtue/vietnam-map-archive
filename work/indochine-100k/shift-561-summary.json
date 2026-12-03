@@ -1,0 +1,368 @@
+{
+ "shift": {
+  "east_m": 480.2,
+  "north_m": -30.0
+ },
+ "sheets": [
+  {
+   "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+   "name": "Pursat (W)",
+   "n": 4,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 652,
+   "corrected_median_m": 260
+  },
+  {
+   "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+   "name": "Nong-Het (W)",
+   "n": 3,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 278,
+   "corrected_median_m": 336
+  },
+  {
+   "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+   "name": "Saravane (E)",
+   "n": 3,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 481,
+   "corrected_median_m": 21
+  },
+  {
+   "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+   "name": "An Di\u00eam (E)",
+   "n": 3,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 302,
+   "corrected_median_m": 233
+  },
+  {
+   "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+   "name": "Muong Het (W)",
+   "n": 3,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 492,
+   "corrected_median_m": 73
+  },
+  {
+   "sheet": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
+   "name": "Trapeang Kraleng (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 647,
+   "corrected_median_m": 181
+  },
+  {
+   "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+   "name": "Lao-Bao (W)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 438,
+   "corrected_median_m": 55
+  },
+  {
+   "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+   "name": "Dong-Hoi (W)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 402,
+   "corrected_median_m": 181
+  },
+  {
+   "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+   "name": "Krau Chmar (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 1403,
+   "corrected_median_m": 1042
+  },
+  {
+   "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+   "name": "Qui Nhon (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 1114,
+   "corrected_median_m": 643
+  },
+  {
+   "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+   "name": "Bac-Ninh (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 466,
+   "corrected_median_m": 255
+  },
+  {
+   "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+   "name": "Chhuk (W)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 569,
+   "corrected_median_m": 169
+  },
+  {
+   "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+   "name": "Kompong Thom (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 969,
+   "corrected_median_m": 639
+  },
+  {
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "name": "Quan-Ba (E)",
+   "n": 2,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 281,
+   "corrected_median_m": 459
+  },
+  {
+   "sheet": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
+   "name": "Ban Tur (W)",
+   "n": 2,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 465,
+   "corrected_median_m": 276
+  },
+  {
+   "sheet": "ba67ffe5-1eb4-45fa-b7df-bea82197d78a",
+   "name": "Hanoi (W)",
+   "n": 2,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 492,
+   "corrected_median_m": 81
+  },
+  {
+   "sheet": "48584dae-d4e3-4821-82a1-bab588ec3dd2",
+   "name": "Quang Ngai",
+   "n": 2,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 1374,
+   "corrected_median_m": 976
+  },
+  {
+   "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+   "name": "Pho B\u00ecnh Gia (E)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 472,
+   "corrected_median_m": 99
+  },
+  {
+   "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+   "name": "Kon Plong (E)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 312,
+   "corrected_median_m": 382
+  },
+  {
+   "sheet": "634d132b-6b8e-47b2-87e2-37a3e3495c63",
+   "name": "Ban Sot (W)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 413,
+   "corrected_median_m": 190
+  },
+  {
+   "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
+   "name": "Cua Rao E (E)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 596,
+   "corrected_median_m": 301
+  },
+  {
+   "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+   "name": "Battambang (W)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 508,
+   "corrected_median_m": 216
+  },
+  {
+   "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+   "name": "Lang Son (E)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 1211,
+   "corrected_median_m": 933
+  },
+  {
+   "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+   "name": "Phsar Oudong (E)",
+   "n": 1,
+   "rounds": [
+    1
+   ],
+   "raw_median_m": 569,
+   "corrected_median_m": 200
+  },
+  {
+   "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
+   "name": "S\u00f3n La (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 1475,
+   "corrected_median_m": 1050
+  },
+  {
+   "sheet": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a",
+   "name": "Mimot (E)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 540,
+   "corrected_median_m": 84
+  },
+  {
+   "sheet": "00270fcf-9db6-47a3-ab4b-a012a811cbc0",
+   "name": "Phnom Tabeng (E)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 1493,
+   "corrected_median_m": 1972
+  },
+  {
+   "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
+   "name": "Luang Prabang (E)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 593,
+   "corrected_median_m": 731
+  },
+  {
+   "sheet": "46d9171d-1447-4465-a315-89d8671a1462",
+   "name": "Siem R\u00e9ap (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 306,
+   "corrected_median_m": 360
+  },
+  {
+   "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
+   "name": "Kompong Chhnang (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 976,
+   "corrected_median_m": 503
+  },
+  {
+   "sheet": "3f740ce8-2041-4f54-a556-4edebc2a1f45",
+   "name": "Ninh Binh (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 512,
+   "corrected_median_m": 41
+  },
+  {
+   "sheet": "0215f697-358e-4649-959a-5e1da59921a0",
+   "name": "Kampot (E)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 690,
+   "corrected_median_m": 249
+  },
+  {
+   "sheet": "4d75074e-7c2e-4bd6-8014-4c3ee5a2f463",
+   "name": "Pailin (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 850,
+   "corrected_median_m": 409
+  },
+  {
+   "sheet": "fadb82f8-32f1-4c82-93d2-2cffac7a3168",
+   "name": "Mon-Cay (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 459,
+   "corrected_median_m": 97
+  },
+  {
+   "sheet": "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+   "name": "Haut-Donna\u00ef (W)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 725,
+   "corrected_median_m": 244
+  },
+  {
+   "sheet": "0423bba3-e5ee-4e4b-b4a2-7a10079698a1",
+   "name": "Pailin (E)",
+   "n": 1,
+   "rounds": [
+    2
+   ],
+   "raw_median_m": 255,
+   "corrected_median_m": 227
+  }
+ ]
+}
