@@ -244,3 +244,45 @@ Measured on 561, truth minus placement: **+480 / −30** (round 1) and **+523 / 
 further west), and it adds 130–230 m north that 561 does not show. Hanoi 1972 gives only about 50 m. So neither
 standard datum explains the 480–520 m east shift. The cause stays open; the fixed empirical correction
 (+480 m E, −30 m N) remains the only supported fix, and only as an empirical one.
+
+### Second opinion on the cause (2026-12-03, advisor review after the datum check)
+
+**Correction to the entries above.** "Neither standard datum explains it" only excludes Indian 1960 (US, 1960s) and Hanoi
+1972 (Soviet-era). They are later systems than the French survey. The French survey's own system was **not tested**:
+no parameters were found. The Paris–Greenwich check stands only for the one alternative it tested.
+
+**The Phù Liễn idea is back as the leading candidate.**
+- **Numbers (arc-seconds of longitude):**
+
+  | Quantity | Value |
+  |---|---|
+  | Decree longitude (104°17′17″ E of Paris, plus 2°20′14.025″) against the OSM station (106.62997° E) | 16.9″ |
+  | Measured shift, round 1 (41 clicks) | 16.3″ |
+  | Measured shift, round 2 (18 clicks) | 17.7″ |
+
+  Same sign: the placement is west of OSM, so the sheets put the origin about 17″ too far west. A fixed angle is about
+  490 m at 21°N and about 510 m at 11°N, which matches a shift that is flat from north to south.
+- **The earlier "weakened" argument was wrong.** The 1869 Saigon and 1873 Haiphong fixes came before the 1902–05
+  chains, which the 1909 text calls "un tout parfaitement homogène". A joined network has one longitude origin, so one
+  wrong origin gives a constant shift in longitude.
+- **Still unshown:**
+  - that the survey took its longitude origin from Phù Liễn;
+  - that the 1906 observatory and today's station are on the same spot;
+  - that a longitude fix of about 1.1 seconds of time in error is plausible for c. 1900. This last one is a guess.
+
+**Checked, no help:**
+- The calibration is not the cause. The placement sits on the printed frame (fit residual about 76 m). The uncalibrated
+  catalogue box is still 323 m west and 130 m north of OSM, with a median distance of 408 m (live: 510 m; live plus
+  the 480 m shift: 227 m).
+- The bottom margin of one sheet (Muong Het W, 1955) prints only grade labels ("E. Paris"), the publisher and the scale.
+  No origin point, projection or ellipsoid. Other sheets' margins were not read.
+
+**Kill rule for Phù Liễn:** a source that names a different origin, or a redetermination of Phù Liễn that is not about
++17″, drops it.
+
+**Next checks, in order:**
+1. A targeted search: the Service géographique "point fondamental" and its adopted longitude, and any later redetermination
+   of Phù Liễn (the 1920s–30s radio longitude campaigns).
+2. A second series: the Tonkin 1950 public sheets. If they converted their printed grades the same naive way, they are
+   a ready-made second series for the same OSM check. (Series 325 has no placed sheets with corners, so it first needs
+   placement work.)
