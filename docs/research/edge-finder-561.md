@@ -118,3 +118,29 @@ unfound and click noise below 3 px. The stored corners on the same windows are r
 config, private) is also scored on these clicks if it is run and committed before the clicks; otherwise it is left out.
 
 **Prediction, written first:** refined p90 4–6 px; stored p90 about 8 px, as in round 1. Verdict: about even odds.
+
+### Round 2: the fix, frozen (2026-12-03, before any round-2 click)
+
+`refine_corner_561.py` `a4ac196e…`; its corners for the 20 test sheets are in `corner-refined-561.json` `fe579497…`.
+
+**What it does, per corner:** reads a 600 px window around the stored corner. Candidate lines are the strong peaks (at
+least half the strongest) in a darkness profile taken inward of the corner. Each candidate is scored by "content" just
+inside it minus just outside it, over 10 px. Content is the tint (chroma distance from the paper) plus 15 × ink (L < 60).
+A candidate is taken when it scores at least 3 and leads the next by 3; otherwise the line nearest the stored one is
+taken. Each line's centre is the darkness-weighted mean within ±3 px.
+
+**Development (the round-1 sheets and clicks, so not a claim):**
+
+| | Median | p90 | Max |
+|---|---|---|---|
+| Stored | 3.6 px | 8.0 px | 31.2 px |
+| Refined | 1.1 px | 2.5 px | 3.2 px |
+
+**How it was tuned:**
+- Colour alone left 559ba082 SW (black hachures, no tint) and d53fd730 SE (a dashed boundary 8 px inside the frame).
+  Adding ink fixed both.
+- Ink weight: 10 and 20 give the same result; 15 is taken, and 40 breaks a joint variant.
+- A joint corner choice was tried and dropped, since it added nothing.
+
+**On the test sheets, before clicks:** refined minus stored has a median of 3.2 px and a max of 16.8 px; 5 corners move
+more than 12 px. Clicks will say which is right.
