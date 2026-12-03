@@ -423,3 +423,29 @@ spherical approximation for metres per arc-second):
   This agrees with the flat shift we measured from 10°N to 24°N and across Vietnam, Cambodia and Laos.
 - Next test that could fail: Tonkin 1950 sheets or any other series printed from the same network should show the same
   west shift, if their graticule came from the same coordinates.
+
+### Option C chosen (2026-12-04, Tuệ): sourced part plus a measured residual
+
+Parameters (`scripts/indochine100k/origin_shift_561.py` → `work/indochine-100k/origin-shift-561.json`, both rounds pooled, n = 59):
+
+| Part | Value | Basis |
+|---|---|---|
+| Sourced | **+11.25″ of longitude east** (about +325 m at 21°N, +341 m at 11°N) | Survey of India 1947, Part III, ch. II §4 |
+| Residual, east | **+153 m** (the clicks say −152.6 m left; 95% interval 121–182 m) | **Measured, not sourced** |
+| Residual, north | **−26 m** (clicks say +25.7 m) | Measured, not sourced; no sourced latitude correction is used |
+
+The source also says the 1902 astronomical latitude at the Thanh Hoa base was in error by 41 centesimal seconds (about 13″)
+and was redone in 1924. It does not say this moved the network origin, so I used no sourced latitude correction.
+
+| Median / p90 distance to OSM (m) | Raw | Sourced only | Sourced + residual |
+|---|---|---|---|
+| Median | 510 | 240 | 232 |
+| p90 | 1,378 | 1,130 | 1,026 |
+
+- **In-sample.** The residual is fitted on the clicks it is scored on. No held-out number exists yet.
+- **The residual barely moves the distance.** The median distance falls from 240 to 232 m. What is left (about 230 m
+  median, about 1 km at p90) looks like witness noise (wrong junction, changed roads), which this check cannot separate from placement
+  error. So the 153 m residual is real on the east axis (its interval excludes 0) but small beside the noise.
+- **Correction to an earlier line:** "empirical +480 m leaves about 40 m" meant the per-axis medians. The median distance is
+  about 230 m whichever correction is used.
+- **Not applied anywhere.** Applying it to the live sheets is a production change and needs Tuệ's separate yes.

@@ -23,5 +23,26 @@
    -12.58
   ],
   "left_after_source_correction_arcsec": -6.41
+ },
+ "option_c": {
+  "n": 59,
+  "sourced_east_arcsec": 11.25,
+  "residual_east_m_median": -152.6,
+  "residual_east_m_ci95": [
+   -181.6,
+   -120.6
+  ],
+  "residual_north_m_median": 25.7,
+  "median_distance_m": {
+   "raw": 510,
+   "after_sourced_only": 240,
+   "after_sourced_plus_residual": 232
+  },
+  "p90_distance_m": {
+   "raw": 1378,
+   "after_sourced_only": 1130,
+   "after_sourced_plus_residual": 1026
+  },
+  "note": "in-sample: the residual is fitted on the same clicks it is scored on"
  }
 }

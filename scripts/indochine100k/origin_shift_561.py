@@ -36,3 +36,28 @@ for tag, f in (("round1", "osm-check-561-score.json"), ("round2", "osm-check-561
                 "left_after_source_correction_arcsec": round(med + CORR, 2)}
 (D / "origin-shift-561.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
+
+# ---- Option C: sourced part + measured residual (pooled rounds 1 and 2) ----
+rows = []
+for f in ("osm-check-561-score.json", "osm-check-561-r2-score.json"):
+    rows += [r for r in json.load(open(D / f))["rows"] if r.get("de") is not None]
+src_e = [CORR * M_PER_ARCSEC_EQ * math.cos(math.radians(r["lat"])) for r in rows]   # sourced part, metres east
+res_e = [r["de"] + s for r, s in zip(rows, src_e)]                                    # what is left after it
+res_n = [r["dn"] for r in rows]
+dist_raw = [math.hypot(r["de"], r["dn"]) for r in rows]
+dist_src = [math.hypot(e, n) for e, n in zip(res_e, res_n)]
+me, mn = statistics.median(res_e), statistics.median(res_n)
+dist_c = [math.hypot(e - me, n - mn) for e, n in zip(res_e, res_n)]
+bs = sorted((statistics.median(rnd.choices(res_e, k=len(res_e))) for _ in range(5000)))
+out["option_c"] = {
+    "n": len(rows),
+    "sourced_east_arcsec": round(CORR, 2),
+    "residual_east_m_median": round(me, 1), "residual_east_m_ci95": [round(bs[125], 1), round(bs[4874], 1)],
+    "residual_north_m_median": round(mn, 1),
+    "median_distance_m": {"raw": round(statistics.median(dist_raw)), "after_sourced_only": round(statistics.median(dist_src)),
+                          "after_sourced_plus_residual": round(statistics.median(dist_c))},
+    "p90_distance_m": {"raw": round(sorted(dist_raw)[int(.9 * len(rows))]), "after_sourced_only": round(sorted(dist_src)[int(.9 * len(rows))]),
+                       "after_sourced_plus_residual": round(sorted(dist_c)[int(.9 * len(rows))])},
+    "note": "in-sample: the residual is fitted on the same clicks it is scored on"}
+(D / "origin-shift-561.json").write_text(json.dumps(out, indent=1))
+print(json.dumps(out["option_c"], indent=1))
