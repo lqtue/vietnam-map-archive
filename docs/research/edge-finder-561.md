@@ -58,3 +58,35 @@ only on gates with a relaxed rim. Verdict: likely pass.
 - **Where the corner sits on the earth.** That comes from the catalogue grades and the calibration, and it is checked
   against OSM in the next step.
 - **The edge finder on series 325.**
+
+## Result (2026-12-03, scored once)
+
+Tuệ clicked 88 of 90 windows and marked 2 unfound. `corner_clicks_561.py score` gives `corner-clicks-561-score.json`.
+
+| | px | m |
+|---|---|---|
+| Median, 78 corners | 3.6 | 31 |
+| p90 | 8.0 | 68 |
+| Max | 31.2 | 268 |
+| Click noise, 10 repeats (median / max) | 0.9 / 2.5 | |
+
+**Verdict: fail.** p90 is 8.0 px against a limit of 6, and one corner is 31 px off against 12. Click noise is small, and
+only 2 corners are unfound, so this is a result, not a no-result.
+
+**Why, looked at after scoring (exploratory):**
+- **One sheet carries the worst error: 559ba082, detector v39.** Its frame has an extra kilometre band (`1500ᴷ`,
+  `887ᴷ,5`) between the thick border and the map. Checked by eye on window 24:
+  - Tuệ's click sits on the map's own corner;
+  - the detection sits about 30 px away, inside the band.
+
+  This is a detector fault. Two of its windows were too ambiguous to click (`u`), and two are 29–31 px off. On that
+  sheet the placement is off by about 250 m.
+- **Without that sheet the rule still fails:** 76 corners, median 3.6 px (31 m), p90 7.6 px (64 m), max 9.9 px (85 m);
+  18 corners over 6 px.
+- **The error is spread, not one-sided.** Median inward offsets are −0.05 px (x) and −1.8 px (y), so there is no single
+  bias to subtract.
+
+**So what.** The reading paper can report the edge finder as measured: median about 30 m, p90 about 65 m, one sheet about
+250 m off. It can't claim the finder is good to 50 m. Before any placement claim:
+- fix the finder on sheets with a kilometre band;
+- then measure again, on fresh sheets.
