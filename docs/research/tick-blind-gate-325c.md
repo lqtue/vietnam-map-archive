@@ -186,3 +186,5 @@ blind**. Rules, crops, scoring and the pass rule are as written above. Only the 
   - The typed text is now saved as typed (it was trimmed).
   - Nothing about what the page shows changes: still no value, target, sheet or reader output.
   - The 4 answers before the change stand.
+- **Second page change after 114 answers (2026-12-03, Tuệ's request):** `label_page.py` `d1b95047…`. A leading space then 1–2
+  digits (` 4`, ` 40`) also marks minutes only; one digit means tens of minutes (` 4` = 40'). It was an error before.

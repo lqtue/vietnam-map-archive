@@ -12,7 +12,7 @@ Answers: the printed label beside the tick nearest the middle of the crop, typed
 15 10 or 15.1; 15g is a whole grade. The page sets the note "whole grade only, no minutes printed"
 ONLY when you mark it: tick the box (or press Shift+Enter) when the label shows a grade with no
 minutes at all (not even ,00'). A label printed 24G,00' is typed 24g00 or 24g with the box clear.
-Minutes only (no grade printed): type 40' or '40. A trailing space after the grade alone ("14 ") also marks a bare grade
+Minutes only (no grade printed): type " 4" or " 40" (leading space), 40' or '40. A trailing space after the grade alone ("14 ") also marks a bare grade
 (added 2026-12-03, gate C addendum); 14 0 is 14G,00'. The typed text is now kept as typed.
 Keys: n = no label there, c = label cut by the crop edge, u = can't read it.
 """
@@ -46,7 +46,7 @@ input{font:22px ui-monospace,monospace;width:9em;padding:4px}
 <input id="t" autocomplete="off" placeholder="15 10">
 <span><span class="k">Enter</span> save (space = g; "23 " = whole grade)</span>
 <label><input type="checkbox" id="bare" style="width:auto"> bare grade, no minutes printed (<span class="k">Shift+Enter</span>)</label><span><span class="k">n</span> no label</span>
-<span><span class="k">c</span> cut</span><span>40' = minutes only</span><span>"14 " (space) = bare grade; 14 0 = 14G,00'</span><span><span class="k">u</span> can't read</span>
+<span><span class="k">c</span> cut</span><span>" 4" (leading space) or 40' = minutes only</span><span>"14 " (space) = bare grade; 14 0 = 14G,00'</span><span><span class="k">u</span> can't read</span>
 <span><span class="k">←</span><span class="k">→</span> move</span><span><span class="k">m</span> centre lines</span>
 <span id="prev"></span><span id="msg"></span></div>
 <p style="max-width:60em;font-size:14px;color:#444">Type the printed label beside the tick nearest the
@@ -65,8 +65,8 @@ if(m=s.match(/^(\d+)g$/))return{w:+m[1],mm:null};
 if(m=s.match(/^(\d+)\s*[g. ,]\s*(\d{1,2})$/)){let mm=m[2].length==1?m[2]+'0':m[2];return{w:+m[1],mm:+mm,nd};}
 return null;}
 async function save(status,text,bare){const o=S[k];let body={i:o.i,status,secs:(performance.now()-t0)/1000};
-const mo=status=='label'&&text.match(/^\s*['`’′]\s*(\d{2})\s*$|^\s*(\d{2})\s*['`’′]+\s*$/);
-if(mo){status='minutes';body.status='minutes';body.minutes=+(mo[1]||mo[2]);body.text=text;}
+const mo=status=='label'&&text.match(/^\s*['`’′]\s*(\d{2})\s*$|^\s*(\d{2})\s*['`’′]+\s*$|^ +(\d{1,2})\s*$/);
+if(mo){status='minutes';body.status='minutes';let mn=mo[1]||mo[2]||mo[3];if(mn.length==1)mn+='0';body.minutes=+mn;body.text=text;}
 else{if(status=='label'&&/^\s*\d+\s+$/.test(text))bare=true;
 if(status=='label'){const p=parse(text,o.axis);if(!p){$('msg').textContent='not a label: type 15g10, 15.1 or 15g';return;}
 const nd=o.axis=='longitude'?3:2;if(String(p.w).length!=nd){$('msg').textContent='whole grade should have '+nd+' digits';return;}
