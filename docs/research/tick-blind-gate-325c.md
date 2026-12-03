@@ -210,3 +210,29 @@ Check by eye (Claude), covering every label that differs from the expected tick 
 
 Result: 229 labelled, 22 none, 11 cut, 38 minutes only. **251 crops to score.** Minutes-only labels are 38 of 300
 (12.7%), outside the score.
+
+## Result (scored once, 2026-12-03)
+
+```
+tick-325c tau_box 4.0: correct 192/229 (83.8%, 95% CI 78.4%-88.4%), false accepts 0/251 [], bound 1.19%;
+each sheet once: 0/164, bound 1.81%; PASS=False
+```
+
+| Part | Result | Rule | |
+|---|---|---|---|
+| False accepts | **0 of 251** (bound 1.19%; each sheet once 0 of 164, bound 1.81%) | ≤ 2.0% | holds |
+| Read correctly | **192 of 229, 83.8%** (95% CI 78.4–88.4%) | ≥ 85% | **fails, by 1.2 points** |
+
+**Verdict: fail, on coverage.** This is within the prediction (0–1 false accepts, 80–89% read). Nothing is tuned on these
+crops.
+
+- **The finding.** On series 325, the frozen stack-join reader reads about 84% of printed labels blind, with no wrong
+  accept in 251. Unlike gate B, the bound holds even when each sheet is counted once.
+- **#50 (draw #161) does not move the result.** The reader accepted nothing on it, so it is a miss whether the print is
+  `23` or `25`. Tuệ typed 25.2 on the y/n pass and 23.2 blind today: the print really is ambiguous.
+- **Minutes-only crops (38):** the reader accepted nothing on any of them.
+- **The y/n labels, compared after scoring.** On crops labelled in both passes they agree on 211 and differ on 6:
+  - 5 are the planted values taken on 2 Dec, now typed right (#7, #82, #84, #205, #253 in the draw);
+  - 1 is #161.
+
+  Typing blind removed the anchoring error.
