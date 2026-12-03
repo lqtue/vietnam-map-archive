@@ -56,7 +56,7 @@ let S=[],k=0,t0=0;
 const $=id=>document.getElementById(id);
 async function load(){S=await (await fetch('/state')).json();k=S.findIndex(o=>!o.status);if(k<0)k=0;show();}
 function show(){const o=S[k];$('img').src='/img/'+o.i;$('pos').textContent=(k+1)+' / '+S.length;
-$('axis').textContent=o.axis;$('done').textContent=S.filter(o=>o.status).length+' answered';
+$('axis').textContent=o.axis=='longitude'?'LONGITUDE · 3 digits (1xx) · label on the top or bottom edge':'LATITUDE · 2 digits · label on the left or right edge';$('axis').style.cssText='font-size:20px;font-weight:bold;padding:2px 10px;border-radius:4px;color:#fff;background:'+(o.axis=='longitude'?'#1d4ed8':'#b45309');$('done').textContent=S.filter(o=>o.status).length+' answered';
 $('prev').textContent=o.status?('saved: '+(o.status=='label'||o.status=='minutes'?o.text:o.status)):'';$('t').value='';$('bare').checked=false;$('msg').textContent='';
 $('t').focus();t0=performance.now();}
 function parse(s,axis){if(/^\s*\d+\s+$/.test(s))s=s.trim()+'g';s=s.trim().toLowerCase().replace(/['`’′"]+$/,'').replace(/g\s*[;,]/,'g').trim();let m;
