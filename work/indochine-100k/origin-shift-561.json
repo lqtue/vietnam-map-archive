@@ -1,0 +1,27 @@
+{
+ "corr_arcsec": 11.25,
+ "hanoi_belvedere_lon_greenwich_deg": 105.835076,
+ "metres_of_corr": {
+  "11": 341,
+  "16": 334,
+  "21": 325
+ },
+ "round1": {
+  "n": 41,
+  "median_arcsec_east": -16.29,
+  "ci95": [
+   -17.15,
+   -14.95
+  ],
+  "left_after_source_correction_arcsec": -5.04
+ },
+ "round2": {
+  "n": 18,
+  "median_arcsec_east": -17.66,
+  "ci95": [
+   -25.26,
+   -12.58
+  ],
+  "left_after_source_correction_arcsec": -6.41
+ }
+}

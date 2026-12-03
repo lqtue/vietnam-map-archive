@@ -376,3 +376,50 @@ Not read.
   The 1930–31 *BEFEO* volumes on Persée show no Service géographique report in the search snippets.
 - **Status:** unresolved. A 1906 time meridian that sits about 15–17″ west of the station's true position is a fair
   hint that Indochina's early longitudes ran west. Whether the survey sheets inherit that is untested.
+
+### Source found (2026-12-04): the survey's own longitude error — explains about two-thirds of the shift
+
+**This supersedes the Phù Liễn-decree idea above.** The 1906 decree was a time meridian, not the survey origin.
+
+**Source (read in full from a local download, not committed):** Survey of India, *Technical Report 1947, Part III, Geodetic
+Work*, ch. II §4 "French Indo-China Triangulation" (pp. 11–14). What it says:
+- The primary network is on Clarke 1880. **The origin is Hanoi Belvedere**, latitude 21°01′58.414″ and azimuth observed in
+  1902; longitude 114.997608 grades (E of Paris) = 105°50′06.1″ E of Greenwich as printed.
+- The longitude was **rough**: carried by a rapid 1886–87 triangulation from Haiphong, whose longitude was fixed in 1874 by
+  telegraph from Cape St Jacques, which came from Singapore.
+- **1930, repeated 1933:** Phù Liễn's longitude was observed with wireless time signals. The pillar was tied to the origin by
+  triangulation. "It was discovered that the longitude adopted for Hanoi Belvedere in 1902 was in error by 34.72 seconds
+  (centesimal) = 11″.25. All triangulation in Indo-China is, however, based on the 1902 value of the longitude of the
+  datum; consequently all map meridians have to be shifted to the west by 11″.25."
+- Later in the same chapter: "the F.I.C. values are in terms of a rough value of longitude at Hanoi Belvedere which needs
+  **increasing by 11″**." (This second line fixes the sign: the printed longitudes are too small, so a sheet placed from
+  them lands west of the truth. That is the sign we measure.)
+- The network was never adjusted. "Good enough for mapping on 1/100,000 scale." Discrepancies of up to 1/6,000 in scale and
+  30″ in azimuth remain at chain junctions. This is a British report, a secondary source on the French work; the OCR text
+  of the digits agrees with itself (34.72 cs × 0.324 = 11.25″).
+
+**Comparison with our measurements** (`scripts/indochine100k/origin_shift_561.py` → `work/indochine-100k/origin-shift-561.json`;
+spherical approximation for metres per arc-second):
+
+| | Median east error (arc-seconds, + = east of OSM) | 95% interval (bootstrap, 5,000, seed 20261204) | Left after the source's +11.25″ |
+|---|---|---|---|
+| Round 1 (n = 41) | −16.29 | −17.15 to −14.95 | −5.04 (about 150 m) |
+| Round 2 (n = 18) | −17.66 | −25.26 to −12.58 | −6.41 (about 190 m) |
+
+- The source's correction is about 325–341 m (11.25″ at 21°N to 11°N). That is roughly two-thirds of the measured 480–520 m.
+  The sign is right and the size is the right order. The size does not match: 11.25″ lies outside both intervals.
+- **Pre-set test** (written above: explained if 14–20″, dropped if under 5″ or opposite sign): the source gives 11.25″.
+  That is outside the window, but far from the drop zone. Verdict: **partly explained, about 5–6″ (150–190 m) left over.**
+- The leftover is unexplained. Candidates (none tested): the origin's deflection of the vertical (the origin was set
+  to astronomical values, which puts that error into the whole datum); the Paris–Greenwich value the surveyors used; our own
+  click bias; the OSM witness. Each is a guess.
+
+**What this means:**
+- The cause is now a documented one: a rough 1902 longitude at the origin, found wrong by 11.25″ in 1930–33 and never put
+  into the sheets. The shift is a datum offset of the French network, not a fault of our reader or our placement.
+- A source-based correction (+11.25″, about +330 m east) leaves about 150–190 m. The empirical +480 m leaves about 40 m
+  at the median but cannot say why. Both are for Tuệ to choose; neither is applied.
+- The same report says the origin is Hanoi, so the shift should hold wherever the French network was used (Indochina-wide).
+  This agrees with the flat shift we measured from 10°N to 24°N and across Vietnam, Cambodia and Laos.
+- Next test that could fail: Tonkin 1950 sheets or any other series printed from the same network should show the same
+  west shift, if their graticule came from the same coordinates.
