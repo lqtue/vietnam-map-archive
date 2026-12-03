@@ -190,3 +190,23 @@ blind**. Rules, crops, scoring and the pass rule are as written above. Only the 
   digits (` 4`, ` 40`) also marks minutes only; one digit means tens of minutes (` 4` = 40'). It was an error before.
 - **Third page change after 138 answers (2026-12-03, display only):** `label_page.py` `6af35094…`. The axis the page already
   named is now a large coloured badge with its digit count and which edges carry its labels. Nothing new is shown.
+
+## Blind typed labels and label check (2026-12-03, committed before any read)
+
+Typed blind by Tuệ: 230 labelled, 38 minutes only, 19 none, 13 cut. 30.9 minutes in all, median 2.1 s per crop.
+
+Check by eye (Claude), covering every label that differs from the expected tick and every none and cut crop:
+- **4 labels differ from the expected tick.**
+  - Three match the print, so they stay: #1 `113G,20'` (draw #115), #96 `115G,60'` (draw #98), and #84 a bare `25G`
+    (draw #150).
+  - #257 (draw #35) is a handwritten `109°25`, in degrees not grades. It becomes none, as set above.
+- **19 none: all stay.** They show map interior, kilometre numbers or spot heights. #7 and #113 show part of a figure at
+  the crop edge; they are kept as none, the stricter choice.
+- **13 cut.** 11 stay. #207 and #293 show no longitude label at all, only a latitude label and kilometre numbers, so
+  they change from cut to none, the stricter choice (as gate B did for #69 and #170).
+- **Flag, not changed: #50 (draw #161).** Tuệ typed `23G,20`, which is the expected value. At 6× the second digit could
+  be a 3 or a 5. Claude read `25G,20'` on 2 Dec, the same pattern as gate B's #240, sheet 51 W. The rule checks only
+  labels that differ from the expected tick, so this one stands as typed. The result is also given with it as 25.2.
+
+Result: 229 labelled, 22 none, 11 cut, 38 minutes only. **251 crops to score.** Minutes-only labels are 38 of 300
+(12.7%), outside the score.
