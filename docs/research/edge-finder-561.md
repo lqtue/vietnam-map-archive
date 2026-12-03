@@ -144,3 +144,26 @@ taken. Each line's centre is the darkness-weighted mean within ±3 px.
 
 **On the test sheets, before clicks:** refined minus stored has a median of 3.2 px and a max of 16.8 px; 5 corners move
 more than 12 px. Clicks will say which is right.
+
+### Round 2: result (2026-12-03, scored once)
+
+Tuệ clicked 87 of 90 windows. The 3 unfound are all on sheet 6bdd9ab8. Click noise: median 0.9 px, max 1.8 px.
+
+| | Median | p90 | Max | Sheets over 100 m |
+|---|---|---|---|---|
+| Stored (old finder) | 3.4 px (29 m) | 11.1 px (96 m) | 17.2 px (148 m) | 3 |
+| **Refined** | **1.0 px (9 m)** | **2.2 px (19 m)** | **13.5 px (112 m)** | 1 |
+
+**Verdict: fail, on the max alone.** p90 is 2.2 px against a limit of 6, but one corner is 13.5 px off against 12. The old
+finder on the same windows fails on both counts. The refined finder cuts the typical error by about 3×, and the p90 by
+about 5×.
+
+**The one corner, looked at after scoring: a14c47f9 SE.**
+- A dashed boundary runs 12 px inside the solid frame line, and the map tint stops at the dashes.
+- The content score preferred the solid line, 8.6 against 6.2, but by less than the 3-point gap needed. So the finder
+  fell back to the line nearest the stored one, which is the dashed line.
+- This is the same case as round-1 d53fd730 SE. Ink fixed that one, but not this one.
+
+**So what.** On fresh sheets the refined finder is good to about 10 m typical and 20 m at p90. One corner in 77 is about
+110 m off, on a sheet where a boundary line hugs the frame. A rule for "prefer the solid line over a dashed one" would be
+the next fix, and it would need a third round on fresh sheets (167 left).
