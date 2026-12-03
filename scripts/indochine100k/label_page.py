@@ -12,6 +12,8 @@ Answers: the printed label beside the tick nearest the middle of the crop, typed
 15 10 or 15.1; 15g is a whole grade. The page sets the note "whole grade only, no minutes printed"
 ONLY when you mark it: tick the box (or press Shift+Enter) when the label shows a grade with no
 minutes at all (not even ,00'). A label printed 24G,00' is typed 24g00 or 24g with the box clear.
+Minutes only (no grade printed): type 40' or '40. A trailing space after the grade alone ("14 ") also marks a bare grade
+(added 2026-12-03, gate C addendum); 14 0 is 14G,00'. The typed text is now kept as typed.
 Keys: n = no label there, c = label cut by the crop edge, u = can't read it.
 """
 import json
@@ -44,7 +46,7 @@ input{font:22px ui-monospace,monospace;width:9em;padding:4px}
 <input id="t" autocomplete="off" placeholder="15 10">
 <span><span class="k">Enter</span> save (space = g; "23 " = whole grade)</span>
 <label><input type="checkbox" id="bare" style="width:auto"> bare grade, no minutes printed (<span class="k">Shift+Enter</span>)</label><span><span class="k">n</span> no label</span>
-<span><span class="k">c</span> cut</span><span><span class="k">u</span> can't read</span>
+<span><span class="k">c</span> cut</span><span>40' = minutes only</span><span>"14 " (space) = bare grade; 14 0 = 14G,00'</span><span><span class="k">u</span> can't read</span>
 <span><span class="k">←</span><span class="k">→</span> move</span><span><span class="k">m</span> centre lines</span>
 <span id="prev"></span><span id="msg"></span></div>
 <p style="max-width:60em;font-size:14px;color:#444">Type the printed label beside the tick nearest the
@@ -55,7 +57,7 @@ const $=id=>document.getElementById(id);
 async function load(){S=await (await fetch('/state')).json();k=S.findIndex(o=>!o.status);if(k<0)k=0;show();}
 function show(){const o=S[k];$('img').src='/img/'+o.i;$('pos').textContent=(k+1)+' / '+S.length;
 $('axis').textContent=o.axis;$('done').textContent=S.filter(o=>o.status).length+' answered';
-$('prev').textContent=o.status?('saved: '+(o.status=='label'?o.text:o.status)):'';$('t').value='';$('bare').checked=false;$('msg').textContent='';
+$('prev').textContent=o.status?('saved: '+(o.status=='label'||o.status=='minutes'?o.text:o.status)):'';$('t').value='';$('bare').checked=false;$('msg').textContent='';
 $('t').focus();t0=performance.now();}
 function parse(s,axis){if(/^\s*\d+\s+$/.test(s))s=s.trim()+'g';s=s.trim().toLowerCase().replace(/['`’′"]+$/,'').replace(/g\s*[;,]/,'g').trim();let m;
 const nd=axis=='longitude'?3:2;
@@ -63,9 +65,12 @@ if(m=s.match(/^(\d+)g$/))return{w:+m[1],mm:null};
 if(m=s.match(/^(\d+)\s*[g. ,]\s*(\d{1,2})$/)){let mm=m[2].length==1?m[2]+'0':m[2];return{w:+m[1],mm:+mm,nd};}
 return null;}
 async function save(status,text,bare){const o=S[k];let body={i:o.i,status,secs:(performance.now()-t0)/1000};
+const mo=status=='label'&&text.match(/^\s*['`’′]\s*(\d{2})\s*$|^\s*(\d{2})\s*['`’′]+\s*$/);
+if(mo){status='minutes';body.status='minutes';body.minutes=+(mo[1]||mo[2]);body.text=text;}
+else{if(status=='label'&&/^\s*\d+\s+$/.test(text))bare=true;
 if(status=='label'){const p=parse(text,o.axis);if(!p){$('msg').textContent='not a label: type 15g10, 15.1 or 15g';return;}
 const nd=o.axis=='longitude'?3:2;if(String(p.w).length!=nd){$('msg').textContent='whole grade should have '+nd+' digits';return;}
-body.whole=p.w;body.mm=p.mm;body.text=text.trim();body.bare=!!bare&&p.mm===null;}
+body.whole=p.w;body.mm=p.mm;body.text=text;body.bare=!!bare&&p.mm===null;}}
 const r=await fetch('/save',{method:'POST',body:JSON.stringify(body)});if(!r.ok){$('msg').textContent='save failed';return;}
 Object.assign(o,{status,text:body.text});if(k<S.length-1)k++;show();}
 $('t').addEventListener('keydown',e=>{const v=$('t').value;
@@ -108,11 +113,14 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(LABELS.read_text())
         o = data[int(b["i"])]
         st = b["status"]
-        if st not in ("label", *NOTES):
+        if st not in ("label", "minutes", *NOTES):
             return self.send(400, b"", "text/plain")
         o["status"], o["secs"], o["at"] = st, round(float(b["secs"]), 1), time.strftime("%Y-%m-%dT%H:%M:%S")
         o.pop("note", None)
-        if st == "label":
+        if st == "minutes":  # minutes printed with no grade (e.g. 40'): kept, but not scored (as cut in gates A and B)
+            o["text"], o["label"], o["minutes"] = b["text"], None, int(b["minutes"])
+            o["note"] = "minutes only, no grade printed"
+        elif st == "label":
             o["text"] = b["text"]
             if b["mm"] is None:
                 o["label"] = float(b["whole"])
@@ -122,6 +130,7 @@ class H(BaseHTTPRequestHandler):
                 o["label"] = round(b["whole"] + b["mm"] / 100, 2)
         else:
             o["label"], o["text"] = None, None
+            o.pop("minutes", None)
             if NOTES[st]:
                 o["note"] = NOTES[st]
         tmp = LABELS.with_suffix(".tmp")

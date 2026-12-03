@@ -179,3 +179,10 @@ blind**. Rules, crops, scoring and the pass rule are as written above. Only the 
     come from memory, not reading. That seems unlikely after one quick look at 300 crops, but it can't be ruled out.
   - Claude looked at the 36 planted crops and at #35, #98, #115, #150 and #161, before any read.
 - **Prediction, unchanged:** 0–1 false accepts, 80–89% read, about even odds of passing on coverage.
+- **Page change after 4 of 300 answers (2026-12-03, Tuệ's request):** `label_page.py` `885bd8e0…`.
+  - A minutes-only label can now be typed (`40'` or `'40`). It is saved with status `minutes` and is not scored,
+    exactly as `c` was for minutes-only labels.
+  - The grade alone with a trailing space (`14 `) now marks a bare grade, as Shift+Enter did; `14 0` stays 14ᴳ,00'.
+  - The typed text is now saved as typed (it was trimmed).
+  - Nothing about what the page shows changes: still no value, target, sheet or reader output.
+  - The 4 answers before the change stand.
