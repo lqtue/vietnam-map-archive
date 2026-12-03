@@ -286,3 +286,19 @@ no parameters were found. The Paris–Greenwich check stands only for the one al
 2. A second series: the Tonkin 1950 public sheets. If they converted their printed grades the same naive way, they are
    a ready-made second series for the same OSM check. (Series 325 has no placed sheets with corners, so it first needs
    placement work.)
+
+### Source search for the origin (2026-12-03, option A, web, no clicks)
+
+Three searches (French, English, Vietnamese) and one paper read. **Nothing decisive either way.**
+
+| Looked for | Found |
+|---|---|
+| The Service géographique's "point fondamental" and its longitude | Nothing. No source names the survey's longitude origin. |
+| A later redetermination of Phù Liễn's longitude (1926 and 1933 world campaigns, radio) | Nothing. The 1926 and 1933 campaigns exist (Hidayat et al., Bosscha, Java); no source ties them to Phù Liễn. |
+| The French system's parameters in Vietnamese sources | Only HN-72 and VN-2000 (later systems). |
+| Phù Liễn Observatory history (Nguyen Thi Hoai Phuong, *JAHH*, 2023, pp. 80 ff.) | No longitude, no geodetic role, no move of the pier. It does show a time service: a time ball on the hill from 1888, a transit telescope, radio time signals by 1937. That makes it plausible as a longitude station but proves nothing about the survey. |
+| The 1906 decree value (104°17′17″ E of Paris) | Only on a tz mailing-list post; the tz list itself says the figure had no citation. **The 16.9″ gap rests on a second-hand figure.** |
+
+**Status:** Phù Liễn stays the leading candidate. It is not confirmed, and not killed by the kill rule, because no source names another origin.
+The sources that could settle it are not on the open web: *Bulletin* or *Annales* of the Service géographique de l'Indochine,
+the Service's triangulation catalogue, and the 1906 *Journal officiel* itself (Gallica, ANOM).
