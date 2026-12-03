@@ -325,5 +325,5 @@ Margin images are not committed (third-party scans); they are in the session scr
   `indochine100k_georef.py:66`. Nothing printed gives a different Paris–Greenwich figure.
 - The sheets are Bonne projections. We fit an affine to four corners. Over half a degree that costs metres, not 500 m
   (not measured here).
-- Sheets of different survey years (1908, 1923, 1943–44) carry the same note and the same shift sign, which agrees with
-  one joined network.
+- Sheets of different survey years (1908, 1923, 1943–44) carry the same note. I did not test whether the shift differs by
+  survey year; the check has too few clicks per sheet for that.
