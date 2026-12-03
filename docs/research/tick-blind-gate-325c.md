@@ -154,3 +154,28 @@ Gate C closes before any read. The rule allows no verdict on the stack-join read
 - #98, #115 and #161 print values that differ from the catalogue (115G,60'; 113G,20'; 25G,20' against 23.2, the same
   pattern as gate B's #240);
 - #150 prints a bare `25G`.
+
+## Addendum, 2026-12-03: blind typed labels (written before any typing)
+
+Tuệ chose (3 Dec) to run gate C as "the later gate" named above: **the same draw, the same frozen reader, new labels typed
+blind**. Rules, crops, scoring and the pass rule are as written above. Only the labels change.
+
+- **Frozen hashes checked on 2026-12-03 on main (`a37f2499`):** all match. That covers `tick_stack_join.py` `595b121b…`,
+  `tick_stack_score.py` `8c211d0b…`, `tick_v3.py`, `tick_nn.py`, `tick_score_v2.py`, `blind_sample_325c.py`,
+  `fetch_325c.py`, and `tick-nn3/weights.pt` `cf91f5f5…`.
+- **Label file:** `tick-labels-325c-typed.json` `3d2d029d…`, built by `make_325c_typed.py` `225a3d2f…`.
+  - It copies only the draw's fields: sheet, axis, side, target, box, crop.
+  - Nothing comes from the y/n pass, so the page cannot show an old answer.
+  - New order, seed 20261205; `orig` keeps the draw index.
+- **Page:** `label_page.py` `6e1d28f2…`, key `325c`. This is the blind page of gates A and B: no value shown, no target,
+  sheet, file name or reader output sent to the browser.
+- **Label check:** as in gate B.
+  - Claude checks by eye every label that differs from the expected tick, and every none, cut and unreadable crop.
+  - Claude never changes a label because a reader disagrees, since no reader has run.
+  - The checked file `tick-labels-325c-checked.json` is committed before `det` or `read` runs.
+  - The y/n answers are not used, except to report how often they agree with the typed labels, after scoring.
+- **Residual risks, reported with the result:**
+  - Tuệ saw these 300 crops on 2 Dec, each beside a shown value, 3 of them planted wrong and taken. A typed label could
+    come from memory, not reading. That seems unlikely after one quick look at 300 crops, but it can't be ruled out.
+  - Claude looked at the 36 planted crops and at #35, #98, #115, #150 and #161, before any read.
+- **Prediction, unchanged:** 0–1 false accepts, 80–89% read, about even odds of passing on coverage.
