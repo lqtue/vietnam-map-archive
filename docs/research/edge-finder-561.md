@@ -90,3 +90,31 @@ only 2 corners are unfound, so this is a result, not a no-result.
 250 m off. It can't claim the finder is good to 50 m. Before any placement claim:
 - fix the finder on sheets with a kilometre band;
 - then measure again, on fresh sheets.
+
+## Round 2: a fixed finder, measured again on fresh sheets (written before the fix is built)
+
+**Development set.** The 20 round-1 sheets and Tuệ's clicks on them. The fix is built and tuned only there.
+
+**Fix to try** (`refine_corner`, new code; the detector itself is not changed):
+- **Choose the right line.** Near each detected corner, the true inner frame line is the one that borders the map's
+  colour. Margin bands, such as the kilometre band on 559ba082, are plain paper.
+- **Find its centre.** Locate the line's centre locally from the ink profile on both sides of the corner, and intersect
+  the two. This targets the 2 px inward bias on the top and bottom edges, and the twist along each side.
+
+**Test set.** `CORNER_ROUND=2 corner_clicks_561.py draw`, seed 20261206, from the 187 eligible sheets that remain (the
+round-1 sheets are left out): 20 sheets, 90 windows (10 repeats), centred off the stored corner as in round 1. Tile and
+info.json reads go to tiles.maparchive.vn only.
+- `corner_clicks_561.py` `5e08c365…`
+- the round-2 draw `68c5fe6f…`
+
+**Order:**
+1. The fix is built and frozen first. Its corners for the 20 test sheets are written to `corner-refined-561.json`, and
+   that file and the code's sha256 are committed.
+2. **Only then** does Tuệ click the round-2 windows.
+3. The score runs once and reports both the stored corners and the refined ones, against the same clicks.
+
+**Rule (the same as round 1):** the refined finder passes when p90 ≤ 6 px and no corner is over 12 px, with fewer than 6
+unfound and click noise below 3 px. The stored corners on the same windows are reported beside it. MapEdge (the October
+config, private) is also scored on these clicks if it is run and committed before the clicks; otherwise it is left out.
+
+**Prediction, written first:** refined p90 4–6 px; stored p90 about 8 px, as in round 1. Verdict: about even odds.

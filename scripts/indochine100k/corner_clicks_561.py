@@ -20,14 +20,30 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 TRACKED = Path(__file__).resolve().parents[2] / "work/indochine-100k"
-DRAW = TRACKED / "corner-clicks-561-draw.json"
-ANSWERS = TRACKED / "corner-clicks-561-answers.json"
-SCORE = TRACKED / "corner-clicks-561-score.json"
+ROUND = os.environ.get("CORNER_ROUND", "1")  # 2 = the re-test on fresh sheets (edge-finder-561.md, round 2)
+SUF = "" if ROUND == "1" else f"-r{ROUND}"
+DRAW = TRACKED / f"corner-clicks-561{SUF}-draw.json"
+ANSWERS = TRACKED / f"corner-clicks-561{SUF}-answers.json"
+SCORE = TRACKED / f"corner-clicks-561{SUF}-score.json"
+REFINED = TRACKED / "corner-refined-561.json"  # round 2 also scores the refined finder's corners from this file
 SHEETS = Path("work/indochine-100k")
-CROPS = SHEETS / "corner-clicks-561/crops"
-SEED, N_SHEETS, N_REPEAT, S, JIT = 20261203, 20, 10, 480, 140
+CROPS = SHEETS / f"corner-clicks-561{SUF}/crops"
+SEED = 20261203 if ROUND == "1" else 20261206
+N_SHEETS, N_REPEAT, S, JIT = 20, 10, 480, 140
+USED = set()
+if ROUND != "1":  # sheets of earlier rounds are development sheets now
+    for r in range(1, int(ROUND)):
+        f = TRACKED / ("corner-clicks-561-draw.json" if r == 1 else f"corner-clicks-561-r{r}-draw.json")
+        USED |= set(json.loads(f.read_text())["sheet_json_sha256"])
 EXCLUDE_NAMES = ("phu di", "ban khana", "kralanh")  # misplaced or suspect (tick-sheet-gate.md); both halves left out
 CORNERS = ("NW", "NE", "SE", "SW")
+
+
+def ipv4_only():
+    """This network stalls on IPv6 for ~60 s per request (2026-12-03); requests then falls back. Force IPv4."""
+    import socket
+    import urllib3.util.connection as c
+    c.allowed_gai_family = lambda: socket.AF_INET
 
 
 def sha(p):
@@ -43,6 +59,8 @@ def eligible():
         if d.get("source_review") or d.get("printed_quad_review") or d.get("boundary_verified"):
             continue
         if any(k in (d.get("name") or "").casefold() for k in EXCLUDE_NAMES):
+            continue
+        if f.stem in USED:
             continue
         out.append(f)
     return out
@@ -61,9 +79,10 @@ def draw():
             win.append({"sheet": f.stem, "corner": c})
     for w in rng.sample(win, N_REPEAT):
         win.append({**w, "repeat": True})
-    sys.path.insert(0, "work/ocr/scripts")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "work/ocr/scripts"))  # this worktree's iiif (info.json via R2)
     if not os.environ.get("VMA_TILES_R2"):
         sys.exit("set VMA_TILES_R2=1: read tiles from tiles.maparchive.vn only")
+    ipv4_only()
     import iiif_tiles as T
     size = {f.stem: T.get_image_info("https://iiif.maparchive.vn/iiif/" + f.stem) for f in sheets}
     for w in win:  # the window is kept inside the scan (clamped), so the corner may sit off-centre by more than JIT
@@ -82,9 +101,10 @@ def draw():
 
 
 def fetch():
-    sys.path.insert(0, "work/ocr/scripts")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "work/ocr/scripts"))  # this worktree's iiif (info.json via R2)
     if not os.environ.get("VMA_TILES_R2"):
         sys.exit("set VMA_TILES_R2=1: read tiles from tiles.maparchive.vn only")
+    ipv4_only()
     import iiif_tiles as T
     CROPS.mkdir(parents=True, exist_ok=True)
     bad = []
@@ -166,6 +186,17 @@ def score():
     for sid, h in meta["sheet_json_sha256"].items():
         if sha(SHEETS / f"{sid}.json") != h:
             sys.exit(f"sheet JSON changed since the draw: {sid}")
+    sources = {"stored": None}
+    if ROUND != "1":
+        sources["refined"] = json.loads(REFINED.read_text())
+    out = {}
+    for name, src in sources.items():
+        out[name] = score_one(meta, ans, src)
+    out = out["stored"] if ROUND == "1" else out
+    SCORE.write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+
+
+def score_one(meta, ans, src):
     first, rep, unfound = {}, {}, 0
     for w in meta["windows"]:
         a = ans.get(str(w["i"]))
@@ -174,7 +205,7 @@ def score():
         if a["status"] != "click":
             unfound += 1; continue
         d = json.loads((SHEETS / f"{w['sheet']}.json").read_text())
-        dx, dy = d["corners"][w["corner"]]
+        dx, dy = (src[w["sheet"]][w["corner"]] if src is not None else d["corners"][w["corner"]])
         cx, cy = w["x0"] + a["x"], w["y0"] + a["y"]
         key = (w["sheet"], w["corner"])
         (rep if w.get("repeat") else first)[key] = (cx, cy, dx, dy, d["m_per_px"])
@@ -190,7 +221,7 @@ def score():
            "click_noise_px": {"n": len(noise), "median": statistics.median(noise) if noise else None,
                               "max": max(noise) if noise else None},
            "sheets_over_100m": sorted(s for s, m in per_sheet.items() if m > 100)}
-    SCORE.write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+    return out
 
 
 if __name__ == "__main__":
