@@ -87,7 +87,8 @@ def fetch():
 
 
 # ---- fit --------------------------------------------------------------------------------------------------------
-F, SEARCH = 3, 80
+F = 3
+SEARCH = int(os.environ.get("SEARCH_PX", 80))     # +-80 px (about 2 km) for the pool; wider for the follow-up on the outliers
 SIG_DENS, SIG_FINE, SIG_COARSE = 2.0, 4.0, 12.0
 INK_BLANK = 6.0           # percent of inside pixels with colour difference > 20; blank (7 sheets: blank <= 3.4, drawn >= 9.2)
 NULL_M = (6000, 9000, 12000)
@@ -208,10 +209,10 @@ def fit_sheet(sid):
 
 
 def fit(ids):
-    outp = W / "terrain-pool-561.json"
+    outp = W / f"terrain-pool-561{os.environ.get('TAG', '')}.json"
     shard = os.environ.get("SHARD")
     if shard:
-        outp = W / f"terrain-pool-561.part{shard}.json"
+        outp = W / f"terrain-pool-561{os.environ.get('TAG', '')}.part{shard}.json"
     done = {r["sheet"]: r for r in json.load(open(outp))} if outp.exists() else {}
     todo = ids or [x["sheet"] for x in chosen() if (S / "terrain-561" / f"{x['sheet']}.png").exists()]
     if shard:

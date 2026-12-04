@@ -1,0 +1,1077 @@
+[
+ {
+  "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+  "name": "Dak Sut (W)",
+  "centre_lat": 15.0605,
+  "centre_lon": 107.4069,
+  "m_per_px": 25.64,
+  "east_m": 1064.4,
+  "north_m": -779.1,
+  "ncc": 0.138,
+  "null_max": 0.024,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 14.86,
+  "blank": false,
+  "top_half": [
+   1056.1,
+   -808.3,
+   0.194
+  ],
+  "bottom_half": [
+   894.0,
+   -170.9,
+   0.134
+  ]
+ },
+ {
+  "sheet": "0549534c-7354-412e-a940-0932e765932f",
+  "name": "An Kh\u00ea (W)",
+  "centre_lat": 14.141,
+  "centre_lon": 108.7897,
+  "m_per_px": 25.8,
+  "east_m": 588.5,
+  "north_m": -295.0,
+  "ncc": 0.124,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 15.49,
+  "blank": false,
+  "top_half": [
+   616.1,
+   -327.6,
+   0.201
+  ],
+  "bottom_half": [
+   273.6,
+   28.4,
+   0.082
+  ]
+ },
+ {
+  "sheet": "0d026129-f521-48eb-8cd9-b86a1a256fa3",
+  "name": "Muong Hun Xieng Hung (E)",
+  "centre_lat": 21.8202,
+  "centre_lon": 102.7543,
+  "m_per_px": 25.46,
+  "east_m": 457.4,
+  "north_m": -114.6,
+  "ncc": 0.337,
+  "null_max": 0.016,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 18.41,
+  "blank": false,
+  "top_half": [
+   487.8,
+   -146.1,
+   0.356
+  ],
+  "bottom_half": [
+   414.3,
+   -77.3,
+   0.343
+  ]
+ },
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "name": "Nong-Het (W)",
+  "centre_lat": 19.5755,
+  "centre_lon": 103.872,
+  "m_per_px": 25.72,
+  "east_m": 404.3,
+  "north_m": -56.0,
+  "ncc": 0.158,
+  "null_max": 0.016,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 11.03,
+  "blank": false,
+  "top_half": [
+   279.9,
+   -114.5,
+   0.24
+  ],
+  "bottom_half": [
+   571.7,
+   44.9,
+   0.162
+  ]
+ },
+ {
+  "sheet": "1422e188-1841-4c32-9061-7a43b835ccb5",
+  "name": "Phu Nho Quan (W)",
+  "centre_lat": 20.4874,
+  "centre_lon": 105.2985,
+  "m_per_px": 25.53,
+  "east_m": 438.3,
+  "north_m": -54.8,
+  "ncc": 0.154,
+  "null_max": 0.019,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 14.08,
+  "blank": false,
+  "top_half": [
+   391.7,
+   -57.8,
+   0.161
+  ],
+  "bottom_half": [
+   530.1,
+   -71.3,
+   0.16
+  ]
+ },
+ {
+  "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+  "name": "Muong-T\u00e8 (E)",
+  "centre_lat": 22.2718,
+  "centre_lon": 102.7452,
+  "m_per_px": 26.16,
+  "east_m": 213.3,
+  "north_m": -76.3,
+  "ncc": 0.047,
+  "null_max": 0.016,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 12.62,
+  "blank": false,
+  "top_half": [
+   130.4,
+   -106.4,
+   0.07
+  ],
+  "bottom_half": [
+   871.0,
+   11.0,
+   0.045
+  ]
+ },
+ {
+  "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
+  "name": "Luang Prabang (E)",
+  "centre_lat": 20.002,
+  "centre_lon": 102.0744,
+  "m_per_px": 25.42,
+  "east_m": 544.9,
+  "north_m": -10.3,
+  "ncc": 0.274,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 20.83,
+  "blank": false,
+  "top_half": [
+   543.3,
+   19.7,
+   0.324
+  ],
+  "bottom_half": [
+   537.9,
+   -64.5,
+   0.229
+  ]
+ },
+ {
+  "sheet": "3b18064c-ed8d-4a6c-9a23-b32d720a3361",
+  "name": "Lao-Kay (E)",
+  "centre_lat": 22.2882,
+  "centre_lon": 104.2006,
+  "m_per_px": 25.76,
+  "east_m": 294.4,
+  "north_m": -71.7,
+  "ncc": 0.105,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 4.87,
+  "blank": true,
+  "top_half": [
+   195.0,
+   -83.5,
+   0.148
+  ],
+  "bottom_half": [
+   436.6,
+   -34.6,
+   0.098
+  ]
+ },
+ {
+  "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
+  "name": "Phan Rang (W)",
+  "centre_lat": 11.4103,
+  "centre_lon": 108.7575,
+  "m_per_px": 25.92,
+  "east_m": 828.1,
+  "north_m": 37.8,
+  "ncc": 0.058,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 7.48,
+  "blank": false,
+  "top_half": [
+   894.8,
+   26.4,
+   0.068
+  ],
+  "bottom_half": [
+   650.0,
+   39.3,
+   0.053
+  ]
+ },
+ {
+  "sheet": "42ac774a-ec13-4f0a-a9dc-0f6f72783d31",
+  "name": "H\u00f4i Xu\u00e2n (W)",
+  "centre_lat": 20.4843,
+  "centre_lon": 104.5797,
+  "m_per_px": 25.7,
+  "east_m": 505.2,
+  "north_m": -64.2,
+  "ncc": 0.245,
+  "null_max": 0.016,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 16.76,
+  "blank": false,
+  "top_half": [
+   432.6,
+   -98.1,
+   0.257
+  ],
+  "bottom_half": [
+   612.8,
+   -31.6,
+   0.272
+  ]
+ },
+ {
+  "sheet": "45e9e857-f40a-494e-904a-3b2ef0bc0d7d",
+  "name": "Pa-Kha (E)",
+  "centre_lat": 22.7398,
+  "centre_lon": 104.1952,
+  "m_per_px": 25.79,
+  "east_m": 449.1,
+  "north_m": 14.2,
+  "ncc": 0.13,
+  "null_max": 0.019,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 6.84,
+  "blank": false,
+  "top_half": [
+   350.5,
+   -88.1,
+   0.078
+  ],
+  "bottom_half": [
+   484.7,
+   35.0,
+   0.172
+  ]
+ },
+ {
+  "sheet": "4e70153f-d765-4966-a794-e5d86c8fa6d8",
+  "name": "Muong Soui (W)",
+  "centre_lat": 19.5566,
+  "centre_lon": 102.4419,
+  "m_per_px": 25.44,
+  "east_m": 530.2,
+  "north_m": -96.7,
+  "ncc": 0.091,
+  "null_max": 0.019,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 9.99,
+  "blank": false,
+  "top_half": [
+   531.6,
+   -84.7,
+   0.1
+  ],
+  "bottom_half": [
+   528.9,
+   -111.9,
+   0.081
+  ]
+ },
+ {
+  "sheet": "511cc2da-8cf7-40de-8fb9-abca8adb8388",
+  "name": "Cam Ranh (W)",
+  "centre_lat": 11.8814,
+  "centre_lon": 108.7627,
+  "m_per_px": 25.84,
+  "east_m": 679.9,
+  "north_m": -155.4,
+  "ncc": 0.083,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 10.17,
+  "blank": false,
+  "top_half": [
+   686.0,
+   -191.6,
+   0.123
+  ],
+  "bottom_half": [
+   515.8,
+   180.2,
+   0.042
+  ]
+ },
+ {
+  "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
+  "name": "B\u00ean Giang (W)",
+  "centre_lat": 15.5125,
+  "centre_lon": 107.4104,
+  "m_per_px": 25.65,
+  "east_m": 877.1,
+  "north_m": 364.0,
+  "ncc": 0.066,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 18.03,
+  "blank": false,
+  "top_half": [
+   886.3,
+   362.0,
+   0.125
+  ],
+  "bottom_half": [
+   529.6,
+   -895.7,
+   0.049
+  ]
+ },
+ {
+  "sheet": "5dfc24fb-b2c5-43fe-b74a-6d5abb564f62",
+  "name": "Muong Son (W)",
+  "centre_lat": 20.4705,
+  "centre_lon": 103.1414,
+  "m_per_px": 25.43,
+  "east_m": 467.5,
+  "north_m": -68.5,
+  "ncc": 0.426,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 15.34,
+  "blank": false,
+  "top_half": [
+   489.1,
+   -62.5,
+   0.446
+  ],
+  "bottom_half": [
+   440.8,
+   -76.5,
+   0.412
+  ]
+ },
+ {
+  "sheet": "60b8180d-71de-4402-b994-d44b6e4a2c85",
+  "name": "Poste du Lac",
+  "centre_lat": 12.34,
+  "centre_lon": 108.2507,
+  "m_per_px": 25.63,
+  "east_m": 455.6,
+  "north_m": 182.5,
+  "ncc": 0.04,
+  "null_max": 0.012,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 5.46,
+  "blank": true,
+  "top_half": [
+   732.4,
+   -348.9,
+   0.04
+  ],
+  "bottom_half": [
+   426.5,
+   223.6,
+   0.063
+  ]
+ },
+ {
+  "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
+  "name": "S\u00f3n La (W)",
+  "centre_lat": 21.382,
+  "centre_lon": 103.8491,
+  "m_per_px": 25.88,
+  "east_m": 419.8,
+  "north_m": -111.5,
+  "ncc": 0.094,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 9.08,
+  "blank": false,
+  "top_half": [
+   331.8,
+   -172.6,
+   0.131
+  ],
+  "bottom_half": [
+   636.7,
+   -51.2,
+   0.099
+  ]
+ },
+ {
+  "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+  "name": "Bun-Tai (E)",
+  "centre_lat": 21.3569,
+  "centre_lon": 102.0416,
+  "m_per_px": 26.27,
+  "east_m": -15.6,
+  "north_m": -255.1,
+  "ncc": 0.043,
+  "null_max": 0.02,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 5.54,
+  "blank": true,
+  "top_half": [
+   -33.2,
+   -280.6,
+   0.058
+  ],
+  "bottom_half": [
+   -2101.5,
+   1805.6,
+   0.027
+  ]
+ },
+ {
+  "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
+  "name": "Cua Rao W (W)",
+  "centre_lat": 19.1293,
+  "centre_lon": 104.5902,
+  "m_per_px": 25.58,
+  "east_m": 489.6,
+  "north_m": -35.9,
+  "ncc": 0.104,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 8.84,
+  "blank": false,
+  "top_half": [
+   450.3,
+   -72.0,
+   0.134
+  ],
+  "bottom_half": [
+   604.9,
+   83.2,
+   0.089
+  ]
+ },
+ {
+  "sheet": "730b9c0f-734f-471c-93d3-319768a89930",
+  "name": "Sam Neua (W)",
+  "centre_lat": 20.4786,
+  "centre_lon": 103.8609,
+  "m_per_px": 25.84,
+  "east_m": 430.0,
+  "north_m": -113.1,
+  "ncc": 0.177,
+  "null_max": 0.02,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 10.95,
+  "blank": false,
+  "top_half": [
+   357.2,
+   -184.4,
+   0.266
+  ],
+  "bottom_half": [
+   645.0,
+   18.5,
+   0.208
+  ]
+ },
+ {
+  "sheet": "83501380-a456-4687-a6b7-76f798925a7e",
+  "name": "Muong-V\u00e8ne (W)",
+  "centre_lat": 20.0272,
+  "centre_lon": 103.8665,
+  "m_per_px": 25.9,
+  "east_m": 430.6,
+  "north_m": -1.7,
+  "ncc": 0.056,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 7.81,
+  "blank": false,
+  "top_half": [
+   330.7,
+   -172.9,
+   0.077
+  ],
+  "bottom_half": [
+   594.6,
+   86.3,
+   0.074
+  ]
+ },
+ {
+  "sheet": "8a876d4c-7193-461b-b60d-851df9542a1f",
+  "name": "Di\u00ean Bi\u00ean Phu (E)",
+  "centre_lat": 21.3782,
+  "centre_lon": 103.4868,
+  "m_per_px": 25.45,
+  "east_m": 508.7,
+  "north_m": -44.3,
+  "ncc": 0.347,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 9.28,
+  "blank": false,
+  "top_half": [
+   504.4,
+   -33.6,
+   0.35
+  ],
+  "bottom_half": [
+   515.5,
+   -56.2,
+   0.344
+  ]
+ },
+ {
+  "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+  "name": "Cam Ranh (E)",
+  "centre_lat": 11.8761,
+  "centre_lon": 109.1069,
+  "m_per_px": 25.95,
+  "east_m": 966.7,
+  "north_m": -135.1,
+  "ncc": 0.031,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 7.01,
+  "blank": false,
+  "top_half": [
+   857.6,
+   -114.6,
+   0.051
+  ],
+  "bottom_half": [
+   179.2,
+   -45.7,
+   0.051
+  ]
+ },
+ {
+  "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
+  "name": "Pak-Seng (W)",
+  "centre_lat": 20.0081,
+  "centre_lon": 102.4322,
+  "m_per_px": 25.54,
+  "east_m": 488.9,
+  "north_m": -20.4,
+  "ncc": 0.122,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 5.33,
+  "blank": true,
+  "top_half": [
+   492.9,
+   0.2,
+   0.141
+  ],
+  "bottom_half": [
+   485.0,
+   -49.6,
+   0.105
+  ]
+ },
+ {
+  "sheet": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370",
+  "name": "Dalat (E)",
+  "centre_lat": 11.8861,
+  "centre_lon": 108.4185,
+  "m_per_px": 25.74,
+  "east_m": 643.9,
+  "north_m": -27.4,
+  "ncc": 0.082,
+  "null_max": 0.014,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 15.47,
+  "blank": false,
+  "top_half": [
+   696.8,
+   -63.2,
+   0.105
+  ],
+  "bottom_half": [
+   418.2,
+   20.9,
+   0.083
+  ]
+ },
+ {
+  "sheet": "a387ff3f-05c4-4d46-8470-079323555c40",
+  "name": "Lai Ch\u00e2u (E)",
+  "centre_lat": 22.2813,
+  "centre_lon": 103.4728,
+  "m_per_px": 25.95,
+  "east_m": 704.4,
+  "north_m": -66.6,
+  "ncc": 0.047,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 14.4,
+  "blank": false,
+  "top_half": [
+   176.2,
+   -184.7,
+   0.081
+  ],
+  "bottom_half": [
+   745.1,
+   -36.1,
+   0.088
+  ]
+ },
+ {
+  "sheet": "a6664e2e-d9ae-4061-b290-a2685a1dea45",
+  "name": "Tang Phloch (E)",
+  "centre_lat": 11.8969,
+  "centre_lon": 104.2877,
+  "m_per_px": 43.18,
+  "east_m": 536.0,
+  "north_m": -74.4,
+  "ncc": 0.147,
+  "null_max": 0.034,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 2.23,
+  "blank": true,
+  "top_half": [
+   534.3,
+   -88.6,
+   0.166
+  ],
+  "bottom_half": [
+   555.8,
+   24.9,
+   0.124
+  ]
+ },
+ {
+  "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
+  "name": "Luc-An-Chau (W)",
+  "centre_lat": 22.2907,
+  "centre_lon": 104.5643,
+  "m_per_px": 25.8,
+  "east_m": 456.7,
+  "north_m": -119.4,
+  "ncc": 0.098,
+  "null_max": 0.02,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 7.46,
+  "blank": false,
+  "top_half": [
+   379.7,
+   -185.3,
+   0.109
+  ],
+  "bottom_half": [
+   484.8,
+   -38.3,
+   0.106
+  ]
+ },
+ {
+  "sheet": "ae657f84-69bf-497a-8fac-0ecb0e95cea5",
+  "name": "Blao (E)",
+  "centre_lat": 11.4419,
+  "centre_lon": 107.7271,
+  "m_per_px": 25.68,
+  "east_m": 473.1,
+  "north_m": 60.2,
+  "ncc": 0.152,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 12.4,
+  "blank": false,
+  "top_half": [
+   530.8,
+   33.2,
+   0.181
+  ],
+  "bottom_half": [
+   414.4,
+   70.9,
+   0.147
+  ]
+ },
+ {
+  "sheet": "b3b427b3-26d3-4646-9159-f6d09f6a54b1",
+  "name": "Mu Gia (W)",
+  "centre_lat": 17.7771,
+  "centre_lon": 105.3071,
+  "m_per_px": 24.71,
+  "east_m": 263.2,
+  "north_m": -87.7,
+  "ncc": 0.176,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 18.07,
+  "blank": false,
+  "top_half": [
+   236.1,
+   -139.7,
+   0.249
+  ],
+  "bottom_half": [
+   367.8,
+   76.3,
+   0.158
+  ]
+ },
+ {
+  "sheet": "b88f996a-4c14-4a61-b753-71a8b1a341b6",
+  "name": "Muong Het (E)",
+  "centre_lat": 20.9334,
+  "centre_lon": 104.2154,
+  "m_per_px": 25.77,
+  "east_m": 448.3,
+  "north_m": -163.9,
+  "ncc": 0.095,
+  "null_max": 0.014,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 5.56,
+  "blank": true,
+  "top_half": [
+   366.5,
+   -190.4,
+   0.095
+  ],
+  "bottom_half": [
+   566.5,
+   -143.0,
+   0.109
+  ]
+ },
+ {
+  "sheet": "bce71023-a522-4b30-91ea-d01602e1c50d",
+  "name": "Dak Sut (E)",
+  "centre_lat": 15.0575,
+  "centre_lon": 107.7556,
+  "m_per_px": 25.72,
+  "east_m": 448.8,
+  "north_m": -82.0,
+  "ncc": 0.167,
+  "null_max": 0.021,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 18.09,
+  "blank": false,
+  "top_half": [
+   489.6,
+   -154.8,
+   0.244
+  ],
+  "bottom_half": [
+   316.5,
+   183.2,
+   0.147
+  ]
+ },
+ {
+  "sheet": "c18b8494-09c5-43e6-bd9b-18f40696b32e",
+  "name": "Muong Soui (E)",
+  "centre_lat": 19.5619,
+  "centre_lon": 102.7996,
+  "m_per_px": 25.39,
+  "east_m": 456.2,
+  "north_m": -27.8,
+  "ncc": 0.066,
+  "null_max": 0.017,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 10.25,
+  "blank": false,
+  "top_half": [
+   437.9,
+   -43.7,
+   0.073
+  ],
+  "bottom_half": [
+   627.4,
+   330.0,
+   0.066
+  ]
+ },
+ {
+  "sheet": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
+  "name": "Lu\u00e2n Ch\u00e2u",
+  "centre_lat": 21.8275,
+  "centre_lon": 103.2987,
+  "m_per_px": 25.72,
+  "east_m": 606.0,
+  "north_m": -5.9,
+  "ncc": 0.011,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 8.56,
+  "blank": false,
+  "top_half": [
+   1523.4,
+   698.1,
+   0.017
+  ],
+  "bottom_half": [
+   618.9,
+   -122.1,
+   0.017
+  ]
+ },
+ {
+  "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
+  "name": "Haute-S\u00e9 Kong (W)",
+  "centre_lat": 15.9685,
+  "centre_lon": 106.7132,
+  "m_per_px": 25.62,
+  "east_m": 1808.2,
+  "north_m": -575.5,
+  "ncc": 0.098,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 8.99,
+  "blank": false,
+  "top_half": [
+   1120.9,
+   -434.4,
+   0.105
+  ],
+  "bottom_half": [
+   1791.9,
+   -560.6,
+   0.122
+  ]
+ },
+ {
+  "sheet": "da274467-2985-43b4-a0ae-dc6f2b64ef4a",
+  "name": "Qui Nhon (W)",
+  "centre_lat": 13.6892,
+  "centre_lon": 108.7838,
+  "m_per_px": 25.85,
+  "east_m": 359.3,
+  "north_m": 146.8,
+  "ncc": 0.101,
+  "null_max": 0.019,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 16.92,
+  "blank": false,
+  "top_half": [
+   832.9,
+   148.7,
+   0.098
+  ],
+  "bottom_half": [
+   321.7,
+   170.7,
+   0.15
+  ]
+ },
+ {
+  "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
+  "name": "Tu L\u00ea (E)",
+  "centre_lat": 21.8367,
+  "centre_lon": 104.2057,
+  "m_per_px": 25.75,
+  "east_m": 386.5,
+  "north_m": -92.8,
+  "ncc": 0.13,
+  "null_max": 0.015,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 10.71,
+  "blank": false,
+  "top_half": [
+   255.1,
+   -216.6,
+   0.147
+  ],
+  "bottom_half": [
+   511.3,
+   -18.4,
+   0.156
+  ]
+ },
+ {
+  "sheet": "df533792-d419-4d30-bb4a-3db7f2778992",
+  "name": "Kon Plong (W)",
+  "centre_lat": 14.602,
+  "centre_lon": 108.0997,
+  "m_per_px": 25.81,
+  "east_m": 156.9,
+  "north_m": -175.6,
+  "ncc": 0.084,
+  "null_max": 0.019,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 20.14,
+  "blank": false,
+  "top_half": [
+   394.4,
+   -263.3,
+   0.107
+  ],
+  "bottom_half": [
+   44.2,
+   -70.5,
+   0.098
+  ]
+ },
+ {
+  "sheet": "e89efc64-76cd-4eff-84c3-d92b12819c60",
+  "name": "Muong May (E)",
+  "centre_lat": 18.6683,
+  "centre_lon": 103.5271,
+  "m_per_px": 25.8,
+  "east_m": 574.4,
+  "north_m": -129.3,
+  "ncc": 0.156,
+  "null_max": 0.02,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 18.27,
+  "blank": false,
+  "top_half": [
+   253.5,
+   -162.0,
+   0.205
+  ],
+  "bottom_half": [
+   723.4,
+   -36.6,
+   0.26
+  ]
+ },
+ {
+  "sheet": "efee6216-8b35-4068-9d60-3a822ce1c649",
+  "name": "Ya Li (E)",
+  "centre_lat": 14.1538,
+  "centre_lon": 107.7477,
+  "m_per_px": 24.87,
+  "east_m": -93.0,
+  "north_m": 615.1,
+  "ncc": 0.016,
+  "null_max": 0.026,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 15.47,
+  "blank": false,
+  "top_half": [
+   -34.7,
+   634.5,
+   0.022
+  ],
+  "bottom_half": [
+   -1933.6,
+   670.2,
+   0.02
+  ]
+ },
+ {
+  "sheet": "f69076ab-fb15-4497-a411-d60d6cbb6b05",
+  "name": "S\u00f3n-La (E)",
+  "centre_lat": 21.3851,
+  "centre_lon": 104.2106,
+  "m_per_px": 25.82,
+  "east_m": 409.6,
+  "north_m": -69.4,
+  "ncc": 0.097,
+  "null_max": 0.022,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 6.02,
+  "blank": false,
+  "top_half": [
+   274.0,
+   -132.5,
+   0.108
+  ],
+  "bottom_half": [
+   523.6,
+   4.3,
+   0.112
+  ]
+ },
+ {
+  "sheet": "fa43ed0f-d887-4564-a23e-9550cd87d25b",
+  "name": "Phong Th\u00f4 (W)",
+  "centre_lat": 22.728,
+  "centre_lon": 103.0993,
+  "m_per_px": 25.41,
+  "east_m": 497.0,
+  "north_m": -66.0,
+  "ncc": 0.053,
+  "null_max": 0.018,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 1.46,
+  "blank": true,
+  "top_half": [
+   811.7,
+   -638.3,
+   0.018
+  ],
+  "bottom_half": [
+   489.9,
+   -63.9,
+   0.085
+  ]
+ },
+ {
+  "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
+  "name": "Pa-Kha (W)",
+  "centre_lat": 22.7366,
+  "centre_lon": 103.8302,
+  "m_per_px": 25.74,
+  "east_m": 736.0,
+  "north_m": -129.1,
+  "ncc": 0.056,
+  "null_max": 0.022,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 5.78,
+  "blank": true,
+  "top_half": [
+   654.1,
+   -301.7,
+   0.021
+  ],
+  "bottom_half": [
+   757.6,
+   -86.9,
+   0.092
+  ]
+ }
+]

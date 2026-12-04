@@ -1,0 +1,352 @@
+[
+ {
+  "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+  "name": "Chhuk (W)",
+  "centre_lat": 10.9899,
+  "centre_lon": 103.9494,
+  "m_per_px": 25.61,
+  "east_m": 608.6,
+  "north_m": 241.5,
+  "ncc": 0.17,
+  "null_max": 0.17,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 16.47,
+  "blank": false,
+  "top_half": [
+   526.7,
+   47.5,
+   0.2
+  ],
+  "bottom_half": [
+   636.4,
+   311.1,
+   0.213
+  ]
+ },
+ {
+  "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+  "name": "Attopeu (W)",
+  "centre_lat": 14.6129,
+  "centre_lon": 106.7075,
+  "m_per_px": 25.61,
+  "east_m": 1606.4,
+  "north_m": 31.5,
+  "ncc": 0.127,
+  "null_max": 0.127,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 7.2,
+  "blank": false,
+  "top_half": [
+   1629.1,
+   433.3,
+   0.094
+  ],
+  "bottom_half": [
+   1601.3,
+   -20.8,
+   0.185
+  ]
+ },
+ {
+  "sheet": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009",
+  "name": "Haute S\u00e9 Kong (E)",
+  "centre_lat": 15.9669,
+  "centre_lon": 107.0637,
+  "m_per_px": 25.66,
+  "east_m": 1521.3,
+  "north_m": -337.2,
+  "ncc": 0.106,
+  "null_max": 0.106,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 11.4,
+  "blank": false,
+  "top_half": [
+   1520.1,
+   -344.3,
+   0.176
+  ],
+  "bottom_half": [
+   1897.7,
+   -104.3,
+   0.061
+  ]
+ },
+ {
+  "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
+  "name": "Phan Rang (W)",
+  "centre_lat": 11.4103,
+  "centre_lon": 108.7575,
+  "m_per_px": 25.92,
+  "east_m": 828.1,
+  "north_m": 37.8,
+  "ncc": 0.058,
+  "null_max": 0.058,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 7.48,
+  "blank": false,
+  "top_half": [
+   894.8,
+   26.4,
+   0.068
+  ],
+  "bottom_half": [
+   650.0,
+   39.3,
+   0.053
+  ]
+ },
+ {
+  "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
+  "name": "Haute-S\u00e9 Kong (W)",
+  "centre_lat": 15.9685,
+  "centre_lon": 106.7132,
+  "m_per_px": 25.62,
+  "east_m": 1808.2,
+  "north_m": -575.5,
+  "ncc": 0.098,
+  "null_max": 0.098,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 8.99,
+  "blank": false,
+  "top_half": [
+   1120.9,
+   -434.4,
+   0.105
+  ],
+  "bottom_half": [
+   1791.9,
+   -560.6,
+   0.122
+  ]
+ },
+ {
+  "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+  "name": "Sam-Neua (E)",
+  "centre_lat": 20.482,
+  "centre_lon": 104.2204,
+  "m_per_px": 25.81,
+  "east_m": 525.1,
+  "north_m": -1338.4,
+  "ncc": 0.029,
+  "null_max": 0.029,
+  "n_nulls": 24,
+  "accepted": true,
+  "ink_pct": 12.75,
+  "blank": false,
+  "top_half": [
+   282.7,
+   -435.1,
+   0.064
+  ],
+  "bottom_half": [
+   525.2,
+   -1294.2,
+   0.064
+  ]
+ },
+ {
+  "sheet": "543d4a4b-49f2-4648-80a8-1464284136cb",
+  "name": "Ban Keng Say (E)",
+  "centre_lat": 15.063,
+  "centre_lon": 107.0583,
+  "m_per_px": 25.61,
+  "east_m": 1914.6,
+  "north_m": -829.0,
+  "ncc": 0.137,
+  "null_max": 0.137,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 5.06,
+  "blank": true,
+  "top_half": [
+   1902.5,
+   -834.5,
+   0.183
+  ],
+  "bottom_half": [
+   1525.5,
+   -2.0,
+   0.226
+  ]
+ },
+ {
+  "sheet": "ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc",
+  "name": "Phong Th\u00f4 (E)",
+  "centre_lat": 22.7327,
+  "centre_lon": 103.4652,
+  "m_per_px": 25.93,
+  "east_m": 767.2,
+  "north_m": -35.3,
+  "ncc": 0.072,
+  "null_max": 0.072,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 5.47,
+  "blank": true,
+  "top_half": [
+   495.4,
+   280.2,
+   0.032
+  ],
+  "bottom_half": [
+   775.8,
+   -24.9,
+   0.097
+  ]
+ },
+ {
+  "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
+  "name": "B\u00ean Giang (W)",
+  "centre_lat": 15.5125,
+  "centre_lon": 107.4104,
+  "m_per_px": 25.65,
+  "east_m": 877.1,
+  "north_m": 364.0,
+  "ncc": 0.066,
+  "null_max": 0.066,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 18.03,
+  "blank": false,
+  "top_half": [
+   886.3,
+   362.0,
+   0.125
+  ],
+  "bottom_half": [
+   529.6,
+   -895.7,
+   0.049
+  ]
+ },
+ {
+  "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
+  "name": "Pa-Kha (W)",
+  "centre_lat": 22.7366,
+  "centre_lon": 103.8302,
+  "m_per_px": 25.74,
+  "east_m": 736.0,
+  "north_m": -129.1,
+  "ncc": 0.056,
+  "null_max": 0.056,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 5.78,
+  "blank": true,
+  "top_half": [
+   -830.8,
+   2340.1,
+   0.026
+  ],
+  "bottom_half": [
+   757.6,
+   -86.9,
+   0.092
+  ]
+ },
+ {
+  "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
+  "name": "Attopeu (E)",
+  "centre_lat": 14.6112,
+  "centre_lon": 107.0556,
+  "m_per_px": 25.68,
+  "east_m": 1610.8,
+  "north_m": 488.0,
+  "ncc": 0.121,
+  "null_max": 0.121,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 6.76,
+  "blank": false,
+  "top_half": [
+   1305.2,
+   156.0,
+   0.114
+  ],
+  "bottom_half": [
+   1556.4,
+   505.5,
+   0.146
+  ]
+ },
+ {
+  "sheet": "6daf5d5b-f23f-4b55-8e35-5296a07cf9a9",
+  "name": "Ban Phone (E)",
+  "centre_lat": 15.5149,
+  "centre_lon": 107.061,
+  "m_per_px": 25.65,
+  "east_m": 1725.2,
+  "north_m": -314.5,
+  "ncc": 0.081,
+  "null_max": 0.081,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 15.08,
+  "blank": false,
+  "top_half": [
+   1650.5,
+   -458.1,
+   0.085
+  ],
+  "bottom_half": [
+   1793.0,
+   -302.7,
+   0.091
+  ]
+ },
+ {
+  "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+  "name": "Dak Sut (W)",
+  "centre_lat": 15.0605,
+  "centre_lon": 107.4069,
+  "m_per_px": 25.64,
+  "east_m": 1064.4,
+  "north_m": -779.1,
+  "ncc": 0.138,
+  "null_max": 0.138,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 14.86,
+  "blank": false,
+  "top_half": [
+   1056.1,
+   -808.3,
+   0.194
+  ],
+  "bottom_half": [
+   894.0,
+   -170.9,
+   0.134
+  ]
+ },
+ {
+  "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+  "name": "Cam Ranh (E)",
+  "centre_lat": 11.8761,
+  "centre_lon": 109.1069,
+  "m_per_px": 25.95,
+  "east_m": 966.7,
+  "north_m": -135.1,
+  "ncc": 0.031,
+  "null_max": 0.031,
+  "n_nulls": 24,
+  "accepted": false,
+  "ink_pct": 7.01,
+  "blank": false,
+  "top_half": [
+   857.6,
+   -114.6,
+   0.051
+  ],
+  "bottom_half": [
+   179.2,
+   -45.7,
+   0.051
+  ]
+ }
+]

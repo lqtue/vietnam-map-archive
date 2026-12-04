@@ -178,3 +178,64 @@ sheets that are not catalogue faults: 214 reach 300 m, 175 reach 500 m, 130 reac
 about twice the scan fetch Tue was told (about 100 sheets). **The pool is the 130 sheets at 700 m or more** (strongest
 terrain signal, and the fetch stays near what was approved). The other 84 sheets between 300 and 700 m can follow later.
 The three design sheets and Cua Rao E, Kon Plong (E) are in it if they pass this cut.
+
+### Pooled terrain result (4 Dec 2026): 131 sheets fitted, 127 accepted
+Files: `terrain-pool-561.part*.json` (rows), `terrain-pool-read-561.json` (the pre-set reads), `terrain-pool-wide-561.json`
+(follow-up). Script: `terrain_pool_561.py` (`fit`, `read`). Pool: the 130 placed sheets with coarse relief of 700 m or more
+(plus Quan-Ba (E), fitted earlier). East/north = how far the sheet must move.
+
+**Accepted.** 127 of 131 beat all 24 nulls (Dien Bien Phu (W), Luan Chau, Vang Vieng (W), Ya Li (E) did not). The kill
+rule (under 30 accepted) is not met. The null test passes nearly everything, blank-flagged sheets included (20 flagged;
+a blank sheet still draws rivers), so acceptance says "there is terrain signal", not "the fit is right".
+
+**Pooled shift (median, 95% bootstrap, 5000 resamples, seed 20261204).**
+
+| Set | n | East m | North m | East, arc-seconds |
+|---|---|---|---|---|
+| All accepted | 127 | 471 (455 to 498) | -56 (-69 to -39) | 16.0 (15.6 to 17.0) |
+| Without the 3 design sheets | 124 | 472 (455 to 498) | -55 (-71 to -36) | 16.0 (15.6 to 17.0) |
+| Drawn terrain only (not blank-flagged) | 107 | 471 (455 to 498) | -52 (-66 to -35) | 16.0 (15.6 to 17.0) |
+
+- **East agrees with the OSM check without sharing a witness.** OSM round 1: 16.29" (95% 14.95 to 17.15), n = 41. Terrain: 16.0".
+  So the leftover of about 5" after the sourced 11.25" is not a click or OSM bias. It is in the sheets, or in the shared frame.
+- **Option C (+480 east, -26 north) is within 10 m of terrain in the east.** North differs by 30 m (terrain -56, interval
+  -69 to -39 excludes -26). About one height-map pixel and the half-pixel convention; not resolved.
+- **Only upland sheets** (relief 700 m or more) were tested: southern Cambodia, the deltas and the coastal plains are not in the pool.
+
+**Region verdict by the pre-set rule: no regional variation found.** East in arc-seconds on distance and bearing from the
+Hanoi origin: the cos(bearing) term is -2.5" (-5.0 to -0.4) and the north term rises 12 m per 100 km (1.3 to 24.4), so two
+intervals exclude zero; but the between-sheet spread (robust, MAD) is 100 m against a one-sheet noise of 189 m, ratio 0.53,
+under the 1.5 needed. The rule needs both, so no region verdict. The noise figure comes from half-sheet fits, which are
+poorer than whole-sheet fits, so it is an over-estimate. Better read: whole-sheet fits repeat within about 100 m.
+Style (contour or form line) was **not** flagged, so the "holds within one style" condition was not tested.
+
+**A coherent cluster the rule does not see.** 104 of 127 sheets sit within 250 m of the pool median in both axes. 23 do not.
+Eight in southern Laos and the Annamite border (about 14.6 to 16.0 N, 106.7 to 107.4 E) sit 1.0 to 1.9 km east:
+
+| Sheet | East m | North m | Correlation |
+|---|---|---|---|
+| Attopeu (W) | 1606 | 32 | 0.13 |
+| Attopeu (E) | 1611 | 488 | 0.12 |
+| Haute-Se Kong (W) | 1808 | -576 | 0.10 |
+| Haute Se Kong (E) | 1521 | -337 | 0.11 |
+| Ban Phone (E) | 1725 | -314 | 0.08 |
+| Ban Keng Say (E) | 1915 | -829 | 0.14 |
+| Dak Sut (W) | 1064 | -779 | 0.14 |
+
+A search of +-5 km (instead of +-2 km) gave the same peaks, so these are not clipped by the search window. (The null test
+is not valid in that wide run: a null at 6 km now falls on the real peak. The positions are what is compared.) Other
+outliers: Kon Plong (W) and (E) (+157 and +180 east), Son Ha (W) and (E), Quan-Ba (E) (-31), Sam-Neua (E) (north -1338, correlation 0.03).
+For Kon Plong (E) and Quan-Ba (E) the OSM clicks independently agree with the terrain fit (within 90 m and 80 m). The
+cluster has no OSM clicks. Cause not known: a different survey network, a placement fault on those sheets, or a different
+printed-longitude convention. Not tested.
+
+**Clicks.** 12 accepted sheets have clicks: 9 agree with terrain inside tolerance; terrain is closer to the clicks than the
+shared shift on 4 of 12. The three misses are one-click sheets (Luang Prabang (E), Son La (W), and Chhuk (W) at 330 m against 325).
+
+**What this does and does not say.**
+- Does: one shared shift of about +471 m east / -56 m north holds for 82% of the upland sheets (within 250 m), and it is
+  confirmed by a second witness that does not use OSM. The OSM check's 230 m per-sheet scatter is mostly noise in the
+  witness, not sheet error, because terrain fits repeat within about 100 m.
+- Does not: say anything about lowland sheets; explain the 5" leftover; explain the southern Laos cluster.
+- Per-sheet correction by terrain is not worth building for most sheets: the shared shift is as good as the per-sheet fit
+  within the noise. It is worth building for the 23 outliers, as a flag and a check.
