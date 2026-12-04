@@ -12,7 +12,7 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
 <div id="head"><span id="name"></span><span id="pos"></span><span id="done"></span><span id="msg"></span></div>
 <div id="do"></div>
 <div id="row">
- <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
+ <div class="pane" id="pl"><b>OLD SHEET<span id="shape"></span></b><div class="map" id="old"></div></div>
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
 <div id="keys"><b>TODAY shows the wrong place? Drag the right map until it matches.</b><br>Towns: crossroads, stations, bridges, temples, forts. Hills: stream forks, tops (the right side shows the height under your mouse), bends of a border. Not river bends. Scroll to zoom, drag to move.<br>
@@ -48,6 +48,11 @@ const tip=L.tooltip({direction:'top',offset:[0,-12]});let asking=false;
 esri.addTo(B);A.setView([16,106],6);B.setView([16,106],6);
 const ga=L.layerGroup().addTo(A), gb=L.layerGroup().addTo(B), sheet=L.layerGroup().addTo(A);
 let S=[], PT={}, k=0, spot=0, half=null, loading=false, turn=0, lock=false, base=0, off=[0,0];   // off: today minus old sheet, degrees
+// Some sheets are stored in a box of the wrong shape and would show squeezed. Draw those in their true shape;
+// points are still saved as positions on the live placement, so nothing else changes.
+const CRS=L.CRS.EPSG3857; let K=[1,1], MID=null;
+const resize=(ll,fx,fy)=>{const p=CRS.project(L.latLng(ll)),q=CRS.unproject(L.point(MID.x+(p.x-MID.x)*fx,MID.y+(p.y-MID.y)*fy));return [q.lat,q.lng]};
+const toDisp=ll=>MID?resize(ll,1/K[0],1/K[1]):ll, toLive=ll=>MID?resize(ll,K[0],K[1]):ll;
 // moving the old sheet moves both; moving TODAY only changes how far apart they are
 const locked=f=>{if(lock)return;lock=true;f();lock=false};
 const follow=()=>{const c=A.getCenter();B.setView([c.lat+off[0],c.lng+off[1]],A.getZoom(),{animate:false})};
@@ -59,8 +64,8 @@ const pairs=()=>mine(S[k].id);
 const full=o=>mine(o.id).length>=NEED;
 const LEFT='left561', left=()=>JSON.parse(localStorage.getItem(LEFT)||'[]'), leave=id=>localStorage.setItem(LEFT,JSON.stringify([...new Set([...left(),id])]));
 function aim(at){          // open TODAY by the offset of the nearest point already placed on this sheet
- const near=pairs().map(p=>[A.distance(at,p.old_live),p]).sort((a,b)=>a[0]-b[0])[0];
- if(near){const p=near[1];off=[p.modern[0]-p.old_live[0],p.modern[1]-p.old_live[1]]}
+ const near=pairs().map(p=>[A.distance(at,toDisp(p.old_live)),p]).sort((a,b)=>a[0]-b[0])[0];
+ if(near){const p=near[1],o=toDisp(p.old_live);off=[p.modern[0]-o[0],p.modern[1]-o[1]]}
 }
 function go(){if(!VIEW.length)return;aim(VIEW[spot%4]);A.setView(VIEW[spot%4],13,{animate:false});locked(follow)}
 function say(){
@@ -73,8 +78,8 @@ function say(){
 function draw(){
  ga.clearLayers();gb.clearLayers();
  const dot=(g,ll,i,c)=>L.circleMarker(ll,{radius:6,color:c,weight:2,fill:false,interactive:false}).bindTooltip(String(i),{permanent:true,className:'num',direction:'right'}).addTo(g);
- pairs().forEach((p,i)=>{dot(ga,p.old_live,i+1,'#c00');dot(gb,p.modern,i+1,'#00c8ff')});
- if(half)dot(ga,half,pairs().length+1,'#c00');
+ pairs().forEach((p,i)=>{dot(ga,toDisp(p.old_live),i+1,'#c00');dot(gb,p.modern,i+1,'#00c8ff')});
+ if(half)dot(ga,toDisp(half),pairs().length+1,'#c00');
  say();
 }
 B.on('mousemove',async e=>{
@@ -84,17 +89,20 @@ B.on('mousemove',async e=>{
 });
 B.on('mouseout',()=>tip.remove());
 async function show(){
- const my=++turn, x=S[k];half=null;VIEW=[];off=[0,0];loading=true;spot=pairs().length;sheet.clearLayers();$('msg').textContent='';draw();
+ const my=++turn, x=S[k];half=null;VIEW=[];off=[0,0];MID=null;
+ K=(x.stretch||[1,1]).map(v=>Math.abs(v-1)>.02?v:1);$('shape').textContent=K[0]!=1||K[1]!=1?' (shown in its true shape)':'';loading=true;spot=pairs().length;sheet.clearLayers();$('msg').textContent='';draw();
  const r=await fetch(`/ov/live/${x.id}.json?sharp`);if(my!=turn)return;
  if(!r.ok){loading=false;$('msg').textContent='this sheet did not load: press x to skip it';return}
  const j=await r.json();if(my!=turn)return;
- const img=L.imageOverlay(`/ov/live/${x.id}.webp?sharp`,j.bounds).addTo(sheet);
- A.fitBounds(j.bounds,{animate:false});
- img.on('load',()=>{if(my!=turn)return;VIEW=busiest(img.getElement(),j.bounds);loading=false;go();say()});say();
+ const sw=CRS.project(L.latLng(j.bounds[0])),ne=CRS.project(L.latLng(j.bounds[1]));MID=L.point((sw.x+ne.x)/2,(sw.y+ne.y)/2);
+ const box=j.bounds.map(toDisp);
+ const img=L.imageOverlay(`/ov/live/${x.id}.webp?sharp`,box).addTo(sheet);
+ A.fitBounds(box,{animate:false});draw();
+ img.on('load',()=>{if(my!=turn)return;VIEW=busiest(img.getElement(),box);loading=false;go();say()});say();
  const nx=S[k+1];if(nx)fetch(`/ov/live/${nx.id}.json?sharp`);
 }
 function save(){return fetch('/api/points',{method:'POST',body:JSON.stringify({id:S[k].id,name:S[k].name,pairs:(PT[S[k].id]||{}).pairs||[]})})}   // all rounds, so nothing is lost
-A.on('click',e=>{if(loading||pairs().length>=NEED)return;half=[e.latlng.lat,e.latlng.lng];$('msg').textContent='';draw()});
+A.on('click',e=>{if(loading||pairs().length>=NEED)return;half=toLive([e.latlng.lat,e.latlng.lng]);$('msg').textContent='';draw()});
 B.on('click',e=>{
  if(loading)return;if(!half){$('msg').textContent=pairs().length<NEED?'click the old sheet first':'';return}
  const a=half, c=[e.latlng.lat,e.latlng.lng], P=PT[S[k].id]||(PT[S[k].id]={name:S[k].name,pairs:[]});

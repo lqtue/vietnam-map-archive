@@ -128,9 +128,11 @@ def order():
             if not x["outlier"]: x["group"], x["note"], x["_s"] = "0 terrain outlier", "other half of an outlier", 1
             x["_r"] = lead[k]
     A = anchors()                                   # flat sheets to measure by hand come first
-    aside = [r["sheet"] for r in json.loads((HERE.parents[2] / "work/indochine-100k/aside-561.json").read_text())["click"]]
+    AS = json.loads((HERE.parents[2] / "work/indochine-100k/aside-561.json").read_text()); aside = [r["sheet"] for r in AS["click"]]
     for x in out:
         x["aside"] = aside.index(x["id"]) if x["id"] in aside else None       # second hand round: the measure page
+        if x["aside"] is not None:       # stored ground size per pixel over the scan's own: under 1 = drawn squeezed
+            x["stretch"] = [a / b for a, b in zip(json.loads((D / f"{x['id']}.json").read_text())["m_per_px"], AS["scan_m_per_px"])]
         x["anchor"] = x["id"] in A
         if x["anchor"]:
             i = A.index(x["id"]); x["group"], x["_r"], x["_s"], x["note"] = f"0 MEASURE {i + 1:02d} of {len(A)}: press p, 4 points, top and bottom", i, 0, ""

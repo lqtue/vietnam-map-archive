@@ -502,3 +502,13 @@ Tuệ found these while measuring round two. Each works by hand; each could late
 Limits: the height clues use the same height data as the terrain fit, and the name and border clues use OpenStreetMap,
 as the OSM check does. A machine version of either is therefore not an independent check of that witness. Today's
 border may differ in places from the old one.
+
+## Squeezed sheets on the measure page, and two things noticed with them (5 Dec 2026)
+
+* The page drew shape-gap sheets squeezed (Tourakom (W) at two thirds of its width). It now draws them in their true
+  shape. Points are still stored as live-placement positions and scan pixels, so the fit rule is unaffected.
+* Six sheets are 3.2 to 3.4% off the usual scan scale **in both directions equally** (Mu Gia, Ron, Mahaxay, both
+  halves): not stretched, probably scanned at a slightly different size. They were not on the shape list (it compared
+  east with north).
+* **Noted before Savannakhet is clicked:** its stored north scale is also 0.966 of usual. If its fit fails check 1 with
+  both scales near 0.967, that is the likely reason. The rule is not changed; the verdict would stay "needs a look".
