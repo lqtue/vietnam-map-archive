@@ -10,7 +10,7 @@ Open http://127.0.0.1:8797/ and pick a sheet, or http://127.0.0.1:8797/approve f
 work/indochine-100k/approve-561-marks.json in the main checkout). Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
-import csv, html, json, sys, socket
+import csv, html, json, re, sys, socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote
@@ -77,16 +77,26 @@ def order():
         sid = f.stem; placed = sid in sheets; o = OUTLIER.get(sid); note = "; ".join(d.get("verdict") or [])[:80]
         if o:
             bad = "DISAGREE" in o["click_check"]
-            g, r = "0 terrain outlier", (-1e6 if bad else 0) - max(int(o["seam_m"] or 0), int(o["half_gap_m"]))
+            g, r = "0 terrain outlier", (-1e6 if bad else 0) - max(int(o["move_diff_m"] or 0), int(o["half_gap_m"]))
             note = (f"terrain moves {o['east_m']} E / {o['north_m']} N m; halves of this sheet differ {o['half_gap_m']} m"
-                    + (f"; seam with other half {o['seam_m']} m" if o["seam_m"] else "") + ("; CLICKS DISAGREE" if bad else ""))
+                    + (f"; edge to other half {o['edge_east_live_m']} -> {o['edge_east_after_m']} m (+ gap, - overlap)" if o["move_diff_m"] else "") + ("; CLICKS DISAGREE" if bad else ""))
         elif not placed: g, r = "1 unplaced", 0
         elif d["name"] in KNOWN_BAD: g, r = "2 known fault", 0
         elif d.get("verdict"): g, r = "3 flagged", 0
         else: g, r = "4 rest (proxy order)", -(d.get("scale_gap") or 0) - (d.get("aspect_err") or 0)
         out.append({"id": sid, "name": d.get("name"), "group": g, "placed": placed, "note": note, "outlier": bool(o), "_r": r})
-    out.sort(key=lambda x: (x["group"], x["_r"], x["name"] or ""))
-    for x in out: x.pop("_r")
+    # put each outlier's other half straight after it, so the pair is judged together
+    half = lambda n: re.sub(r" \([WE]\)$", "", n or "").replace("-", " ")
+    lead = {}
+    for x in sorted((x for x in out if x["outlier"]), key=lambda x: x["_r"]): lead.setdefault(half(x["name"]), x["_r"])
+    for x in out:
+        x["_s"] = 0
+        k = half(x["name"])
+        if k in lead and re.search(r" \([WE]\)$", x["name"] or ""):
+            if not x["outlier"]: x["group"], x["note"], x["_s"] = "0 terrain outlier", "other half of an outlier", 1
+            x["_r"] = lead[k]
+    out.sort(key=lambda x: (x["group"], x["_r"], half(x["name"]), x["_s"], x["name"] or ""))
+    for x in out: x.pop("_r"); x.pop("_s")
     return out
 def marks():
     return json.loads(MARKS.read_text()) if MARKS.exists() else {}

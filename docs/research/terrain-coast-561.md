@@ -248,5 +248,10 @@ Files: `correction_561_d.py`, `correction-561-d-table.csv`. Copies only; nothing
   to look at; it is not a test.
 - Chhuk (W) is the one outlier whose clicks disagree with terrain (option C is closer to its clicks).
 - 10 of the 23 have top-half and bottom-half fits more than 600 m apart, so their own shift is shaky.
-- Moving one half-sheet and not the other opens a seam: up to 1.3 km (Sam-Neua (E), Ban Phone (E)). Column `seam_m`.
-- Approve page: outliers come first (Chhuk first), shown in the terrain placement; key `c` switches to option C and live.
+- Moving one half-sheet and not the other changes how the pair meets (`move_diff_m`, `edge_east_live_m`,
+  `edge_east_after_m`). Live halves already overlap by about 280 m (median of 150 pairs). After D, Ban Phone (E) leaves
+  a 1.0 km strip with no map, the Dak Sut pair overlaps by 1.0 km (live 0.4), and Sam-Neua (E) moves 1.3 km north of its
+  other half. In such a pair, one move is wrong or the other half has the same error and was not moved.
+- Ban Ko Kieng is an artefact of the cut: the two halves' own terrain fits agree within 166 m, but only the W half passes
+  250 m, so W moves by terrain and E by option C.
+- Approve page: outliers come first (Chhuk first), each with its other half, shown in the terrain placement; key `c` switches to option C and live.
