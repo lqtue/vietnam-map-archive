@@ -1,0 +1,410 @@
+{
+ "fitted": 131,
+ "errors": [],
+ "set": 119,
+ "live": {
+  "pooled_m": [
+   471,
+   -56
+  ],
+  "spread_m": 103,
+  "over_250": 20
+ },
+ "grid": {
+  "pooled_m": [
+   514,
+   -27
+  ],
+  "spread_m": 66,
+  "over_250": 11
+ },
+ "verdict": "pass",
+ "ncc_median_change": 0.03,
+ "ncc_higher_on": 91,
+ "accepted_all": {
+  "live": 127,
+  "grid": 125
+ },
+ "vang_vieng_w": [
+  true
+ ],
+ "old_outliers": {
+  "n": 23,
+  "turned_or_odd": 16,
+  "still_out": 11,
+  "rows": [
+   {
+    "name": "Dak Sut (W)",
+    "turn_deg": 0.41,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1097.1,
+     -566.8
+    ],
+    "live_m": [
+     1064.4,
+     -779.1
+    ]
+   },
+   {
+    "name": "Attopeu (W)",
+    "turn_deg": 0.22,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1724.4,
+     76.0
+    ],
+    "live_m": [
+     1606.4,
+     31.5
+    ]
+   },
+   {
+    "name": "Muong-Tè (E)",
+    "turn_deg": -1.17,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     531.5,
+     -18.0
+    ],
+    "live_m": [
+     213.3,
+     -76.3
+    ]
+   },
+   {
+    "name": "Son Ha (W)",
+    "turn_deg": 0.59,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     219.3,
+     6.2
+    ],
+    "live_m": [
+     185.8,
+     -6.2
+    ]
+   },
+   {
+    "name": "Phan Rang (W)",
+    "turn_deg": 0.58,
+    "odd_frame": true,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     550.8,
+     166.8
+    ],
+    "live_m": [
+     828.1,
+     37.8
+    ]
+   },
+   {
+    "name": "Chhuk (W)",
+    "turn_deg": -0.36,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     541.6,
+     144.0
+    ],
+    "live_m": [
+     608.6,
+     241.5
+    ]
+   },
+   {
+    "name": "Ban Keng Say (E)",
+    "turn_deg": 0.32,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1922.7,
+     -681.1
+    ],
+    "live_m": [
+     1914.6,
+     -829.0
+    ]
+   },
+   {
+    "name": "Bên Giang (W)",
+    "turn_deg": 0.42,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     817.7,
+     426.3
+    ],
+    "live_m": [
+     877.1,
+     364.0
+    ]
+   },
+   {
+    "name": "Bun-Tai (E)",
+    "turn_deg": -1.38,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     524.5,
+     -102.8
+    ],
+    "live_m": [
+     -15.6,
+     -255.1
+    ]
+   },
+   {
+    "name": "Ban Phone (E)",
+    "turn_deg": 0.33,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1694.0,
+     -401.4
+    ],
+    "live_m": [
+     1725.2,
+     -314.5
+    ]
+   },
+   {
+    "name": "Kon Plong (E)",
+    "turn_deg": 0.66,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     127.2,
+     -50.6
+    ],
+    "live_m": [
+     180.2,
+     -169.0
+    ]
+   },
+   {
+    "name": "Sam-Neua (E)",
+    "turn_deg": -0.56,
+    "odd_frame": true,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     498.7,
+     82.8
+    ],
+    "live_m": [
+     525.1,
+     -1338.4
+    ]
+   },
+   {
+    "name": "Cam Ranh (E)",
+    "turn_deg": 0.67,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     495.9,
+     -11.6
+    ],
+    "live_m": [
+     966.7,
+     -135.1
+    ]
+   },
+   {
+    "name": "Son Ha (E)",
+    "turn_deg": 0.68,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     438.8,
+     -187.0
+    ],
+    "live_m": [
+     369.0,
+     -350.1
+    ]
+   },
+   {
+    "name": "Than-Poun (E)",
+    "turn_deg": 0.74,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     510.6,
+     -147.8
+    ],
+    "live_m": [
+     97.9,
+     35.5
+    ]
+   },
+   {
+    "name": "Haute Sé Kong (E)",
+    "turn_deg": 0.34,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1450.8,
+     -278.1
+    ],
+    "live_m": [
+     1521.3,
+     -337.2
+    ]
+   },
+   {
+    "name": "Haute-Sé Kong (W)",
+    "turn_deg": 0.24,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1874.1,
+     -537.8
+    ],
+    "live_m": [
+     1808.2,
+     -575.5
+    ]
+   },
+   {
+    "name": "Kon Plong (W)",
+    "turn_deg": 0.57,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     233.7,
+     -145.6
+    ],
+    "live_m": [
+     156.9,
+     -175.6
+    ]
+   },
+   {
+    "name": "Attopeu (E)",
+    "turn_deg": 0.31,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": true,
+    "grid_m": [
+     1540.9,
+     435.5
+    ],
+    "live_m": [
+     1610.8,
+     488.0
+    ]
+   },
+   {
+    "name": "Phong Thô (E)",
+    "turn_deg": -0.92,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     538.6,
+     -72.1
+    ],
+    "live_m": [
+     767.2,
+     -35.3
+    ]
+   },
+   {
+    "name": "Ban Ko Kieng (W)",
+    "turn_deg": -0.92,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     362.5,
+     -28.6
+    ],
+    "live_m": [
+     156.5,
+     -276.3
+    ]
+   },
+   {
+    "name": "Quan-Ba (E)",
+    "turn_deg": -0.36,
+    "odd_frame": true,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     447.1,
+     -43.4
+    ],
+    "live_m": [
+     -30.6,
+     -2.3
+    ]
+   },
+   {
+    "name": "Pa-Kha (W)",
+    "turn_deg": -0.78,
+    "odd_frame": false,
+    "accepted": true,
+    "still_out": false,
+    "grid_m": [
+     521.3,
+     -80.9
+    ],
+    "live_m": [
+     736.0,
+     -129.1
+    ]
+   }
+  ]
+ },
+ "turn_slope_live": [
+  254,
+  166,
+  331
+ ],
+ "half_diff_sd_m_live": 282,
+ "turn_slope_grid": [
+  10,
+  -13,
+  35
+ ],
+ "half_diff_sd_m_grid": 60,
+ "north_slope_m_per_deg": [
+  -10.0,
+  -13.4,
+  -6.7
+ ],
+ "datum": {
+  "loo_median_flat_m": 67,
+  "loo_median_datum_m": 61,
+  "keep": false,
+  "translation_m": [
+   -482.3,
+   -188.9,
+   173.9
+  ]
+ }
+}

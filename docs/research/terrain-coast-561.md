@@ -650,3 +650,23 @@ touched. Check first: its `live` mode must reproduce stored rows.
   one-sheet noise figure (188.6 m, from half differences) was partly the turn.
 * **North drift:** Theil-Sen slope of the grid north shift on latitude. Only if its interval excludes 0, fit a
   3-parameter datum shift; keep it only if its leave-one-out median miss is at least 10% below a flat shift's.
+
+### Step 3 result: **pass** (`grid_terrain_read_561.py` -> `terrain-grid-read-561.json`, 5 Dec 2026)
+
+131 sheets fitted, no errors; the set has 119. The `live` mode reproduced three stored rows to within 1.5 m (north up to 5 m).
+
+| | Live box | Grid |
+|---|---|---|
+| Spread of sheet shifts about their median | 103 m | **66 m** |
+| Sheets over 250 m east or north of it | 20 | **11** |
+| Pooled shift (east, north) | +471, -56 m | +514, -27 m |
+
+* Correlation peak higher under grid on 91 of 119 sheets (median +0.03). Vang Vieng (W) now passes the null test.
+* **One prediction failed:** 125 of 131 pass the null test under grid, 127 under live.
+* Turn test: top-minus-bottom east against predicted turn, live +254 m per degree (166 to 331), grid +10 (-13 to 35).
+  Live excludes 0 as predicted but is below the 436 expected; the frame is sheared as well as turned. Scatter of the
+  half difference falls from 282 to 60 m, so the old "one-sheet noise 188.6 m" was largely this fault.
+* 23 old outliers: 16 turned 0.4 degrees or more or odd-framed; **11 still out, all in one region** (south Laos and the
+  central highlands next to it). Sam-Neua (E), marked "off to the north" by eye, moves from -1,338 to +83 m north.
+* North drift: -10 m per degree of latitude (-13 to -7). The 3-parameter datum lowers the leave-one-out miss from 67 to
+  61 m, 9%: under the 10% bar, so **the flat shift is kept**.
