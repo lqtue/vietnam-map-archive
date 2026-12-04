@@ -171,3 +171,10 @@ Soft field, 5 sheets, signed target (ridges positive, valleys negative); expecte
 - Four of five land within about 100 m of +480 east. Kon Plong is 300 m off, with no sign yet whether that is noise or real.
 - Still needed before a pooled run: a style flag that works (blank sheets excluded by a measured rule, not by eye), the
   null test, and the sub-pixel peak. The height-map download to disk is slow (about 15 MB a minute, 96 tiles).
+
+### Pool selection, fixed 4 Dec 2026 before any pooled fit
+Coarse relief (8x overview of the height map, p95 - p5 inside the quad; `terrain-relief-561.json`) for the 343 placed
+sheets that are not catalogue faults: 214 reach 300 m, 175 reach 500 m, 130 reach 700 m. The plan said 300 m; that is
+about twice the scan fetch Tue was told (about 100 sheets). **The pool is the 130 sheets at 700 m or more** (strongest
+terrain signal, and the fetch stays near what was approved). The other 84 sheets between 300 and 700 m can follow later.
+The three design sheets and Cua Rao E, Kon Plong (E) are in it if they pass this cut.
