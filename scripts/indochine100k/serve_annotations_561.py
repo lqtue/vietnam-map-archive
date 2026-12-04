@@ -90,7 +90,14 @@ FIT = {r["sheet"]: [r["east_m"], r["north_m"]] for r in json.loads((HERE.parents
 def points():
     return json.loads(POINTS.read_text()) if POINTS.exists() else {}
 KNOWN_BAD = ("Phu Diên Châu (W)", "Ban Khana (W)", "Kralanh (W)")
-LAOS = ["Attopeu (W)", "Attopeu (E)", "Haute-Sé Kong (W)", "Haute Sé Kong (E)", "Ban Phone (E)", "Ban Keng Say (E)", "Dak Sut (W)"]
+PICK = json.loads((HERE.parents[2] / "work/indochine-100k/anchor-pick-561.json").read_text())
+def anchors():
+    """One sheet per area; if it was marked flag/place since the pick and has under 3 points, the next one in that area."""
+    m, P = marks(), points()
+    def unusable(i):
+        k = m.get(i)
+        return bool(k) and k["mark"] != "ok" and k["t"] > PICK["picked_at"][:19] and len(P.get(i, {}).get("pairs", [])) < 3
+    return [next((s["id"] for s in area if not unusable(s["id"])), area[0]["id"]) for area in PICK["areas"]]
 def order():
     """Risk order: unplaced, flagged (verdict), known faults, then the rest by a geometry proxy (scale_gap + aspect_err, high first).
     The proxy is NOT the label-confirmed / unconfirmed split of the preprint."""
@@ -119,8 +126,11 @@ def order():
         if k in lead and re.search(r" \([WE]\)$", x["name"] or ""):
             if not x["outlier"]: x["group"], x["note"], x["_s"] = "0 terrain outlier", "other half of an outlier", 1
             x["_r"] = lead[k]
-    for x in out:                                   # the southern Laos sheets first, for the hand check
-        if x["name"] in LAOS: x["group"], x["_r"], x["_s"] = "0 Laos check", LAOS.index(x["name"]), 0
+    A = anchors()                                   # flat sheets to measure by hand come first
+    for x in out:
+        x["anchor"] = x["id"] in A
+        if x["anchor"]:
+            i = A.index(x["id"]); x["group"], x["_r"], x["_s"], x["note"] = f"0 MEASURE {i + 1:02d} of {len(A)}: press p, 4 points, top and bottom", i, 0, ""
     out.sort(key=lambda x: (x["group"], x["_r"], half(x["name"]), x["_s"], x["name"] or ""))
     for x in out: x.pop("_r"); x.pop("_s")
     for x in out:
@@ -190,8 +200,9 @@ function nbMove(x){const S=(x.nb||[]).map(source).filter(Boolean);if(!S.length)r
   clash:!!t&&Math.max(Math.abs(t[0]-mv[0]),Math.abs(t[1]-mv[1]))>250,agree:!!t&&Math.max(Math.abs(t[0]-mv[0]),Math.abs(t[1]-mv[1]))<=250}}
 const moveFor=(w,x)=>w=='mine'?med(pairs()):w=='kept'?MK[x.id].move_m:nbMove(x).move;
 const kept=x=>MK[x.id]&&MK[x.id].mark=='ok'&&MK[x.id].move_m;
-const waiting=x=>x.placed&&!MK[x.id]&&!((PT[x.id]||{}).pairs||[]).length&&nbMove(x)!=null&&!nbMove(x).clash;
-function first(x){if(ME)return 'live';if(!x.placed)return 'corr';if(kept(x))return 'kept';
+const todo=x=>x.anchor&&((PT[x.id]||{}).pairs||[]).length<3;      // to measure: shown live, no answer, no borrowing
+const waiting=x=>x.placed&&!x.anchor&&!MK[x.id]&&!((PT[x.id]||{}).pairs||[]).length&&nbMove(x)!=null&&!nbMove(x).clash;
+function first(x){if(ME||(x.placed&&todo(x)))return 'live';if(!x.placed)return 'corr';if(kept(x))return 'kept';
  if(((PT[x.id]||{}).pairs||[]).length>=3)return 'mine';if(waiting(x))return 'nb';return x.outlier?'terr':'corr'}
 const pairs=()=>(PT[LST[ix].id]||{}).pairs||[];
 const mid=a=>{a=[...a].sort((p,q)=>p-q);const k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
@@ -200,7 +211,7 @@ const fmt=(e,n)=>`${Math.abs(Math.round(e))} m ${e<0?'W':'E'}, ${Math.abs(Math.r
 function drawPts(){pg.clearLayers();const x=LST[ix],P=x.placed?pairs():[];$('mb').className=ME?'np':'';
  $('pts').style.display=ME||P.length?'block':'none';const hide=ME&&P.length<3;
  $('grp').textContent=x.group.slice(2)+(x.note&&!hide?' — '+x.note:'');if(!x.placed)return;
- const n=!ME&&!MK[x.id]&&!P.length?nbMove(x):null;
+ const n=!ME&&!MK[x.id]&&!P.length&&!x.anchor?nbMove(x):null;
  if(n&&n.clash)$('grp').textContent=`CHECK: neighbour ${n.from.join(', ')} says ${fmt(...n.move)}, but this sheet's own terrain says ${fmt(...x.terrain)} (c to compare)`;
  else if(W2=='nb'&&!ME){const q=nbMove(x);if(q)$('grp').textContent=`from neighbour: ${fmt(...q.move)} — as ${q.from.join(', ')}`+
   (q.steps>1?` (${q.steps} sheets from your points)`:'')+(q.far>150?` (the points it comes from disagree by up to ${q.far} m)`:'')+(q.agree?' — its own terrain agrees':' — no terrain check')}
@@ -225,7 +236,7 @@ m.on('click',e=>{if(!ME||!io)return;const x=LST[ix],c=[e.latlng.lat,e.latlng.lng
  HALF=null;peek(false);savePts();if(W2=='mine')draw();else drawPts()});
 function undo(){const x=LST[ix];if(HALF){HALF=null;peek(false)}else if(pairs().length){PT[x.id].pairs.pop();savePts()}
  if(W2=='mine'&&!pairs().length)setw(first(LST[ix]));else if(W2=='mine')draw();else drawPts()}
-function cycle(){if(ME)return;const x=LST[ix],o=x.outlier?['terr','corr','live']:['corr','live'];if(!x.placed)return;
+function cycle(){if(ME||todo(LST[ix]))return;const x=LST[ix],o=x.outlier?['terr','corr','live']:['corr','live'];if(!x.placed)return;
  if(nbMove(x))o.unshift('nb');if(pairs().length)o.unshift('mine');if(kept(x))o.unshift('kept');setw(o[(o.indexOf(W2)+1)%o.length])}
 function lst(){list.innerHTML=LST.map((x,k)=>`<div class="${k==ix?'cur':''}" onclick="ix=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${MK[x.id]?'['+MK[x.id].mark+']':''}</div>`).join('')}
 function show(){const x=LST[ix];$('nm').textContent=(ix+1)+'/'+LST.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
@@ -250,7 +261,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.t
  else if(k=='s')bm();else if(k=='m'){$('mul').checked=!$('mul').checked;blend()}else if(k=='ArrowRight')go(1);else if(k=='ArrowLeft')go(-1)});
 (async()=>{LST=await (await fetch('/api/order')).json();MK=await (await fetch('/api/marks')).json();PT=await (await fetch('/api/points')).json();
  for(const x of LST)BYID[x.id]=x;
- let f=LST.findIndex(waiting);if(f<0)f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
+ let f=LST.findIndex(todo);if(f<0)f=LST.findIndex(waiting);if(f<0)f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
 </script>"""
 def ann(sid, which):
     d = placement(sid, which)

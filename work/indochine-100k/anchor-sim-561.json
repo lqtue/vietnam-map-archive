@@ -1,0 +1,110 @@
+{
+ "10": {
+  "median of the picks": {
+   "median_miss_m": 117.785,
+   "share_over_250": 0.206,
+   "share_over_500": 0.092
+  },
+  "nearest pick": {
+   "median_miss_m": 174.528,
+   "share_over_250": 0.349,
+   "share_over_500": 0.109
+  },
+  "distance-weighted": {
+   "median_miss_m": 153.468,
+   "share_over_250": 0.298,
+   "share_over_500": 0.102
+  },
+  "plane": {
+   "median_miss_m": 144.879,
+   "share_over_250": 0.285,
+   "share_over_500": 0.087
+  },
+  "one shift from all 127": {
+   "median_miss_m": 102.625,
+   "share_over_250": 0.198,
+   "share_over_500": 0.098
+  }
+ },
+ "20": {
+  "median of the picks": {
+   "median_miss_m": 105.164,
+   "share_over_250": 0.191,
+   "share_over_500": 0.089
+  },
+  "nearest pick": {
+   "median_miss_m": 170.17,
+   "share_over_250": 0.341,
+   "share_over_500": 0.11
+  },
+  "distance-weighted": {
+   "median_miss_m": 149.189,
+   "share_over_250": 0.286,
+   "share_over_500": 0.101
+  },
+  "plane": {
+   "median_miss_m": 145.564,
+   "share_over_250": 0.263,
+   "share_over_500": 0.084
+  },
+  "one shift from all 127": {
+   "median_miss_m": 101.354,
+   "share_over_250": 0.188,
+   "share_over_500": 0.093
+  }
+ },
+ "30": {
+  "median of the picks": {
+   "median_miss_m": 103.248,
+   "share_over_250": 0.193,
+   "share_over_500": 0.09
+  },
+  "nearest pick": {
+   "median_miss_m": 157.091,
+   "share_over_250": 0.302,
+   "share_over_500": 0.091
+  },
+  "distance-weighted": {
+   "median_miss_m": 131.29,
+   "share_over_250": 0.264,
+   "share_over_500": 0.092
+  },
+  "plane": {
+   "median_miss_m": 130.411,
+   "share_over_250": 0.23,
+   "share_over_500": 0.079
+  },
+  "one shift from all 127": {
+   "median_miss_m": 100.584,
+   "share_over_250": 0.191,
+   "share_over_500": 0.093
+  }
+ },
+ "50": {
+  "median of the picks": {
+   "median_miss_m": 102.876,
+   "share_over_250": 0.2,
+   "share_over_500": 0.095
+  },
+  "nearest pick": {
+   "median_miss_m": 149.858,
+   "share_over_250": 0.301,
+   "share_over_500": 0.09
+  },
+  "distance-weighted": {
+   "median_miss_m": 124.099,
+   "share_over_250": 0.259,
+   "share_over_500": 0.106
+  },
+  "plane": {
+   "median_miss_m": 127.425,
+   "share_over_250": 0.229,
+   "share_over_500": 0.087
+  },
+  "one shift from all 127": {
+   "median_miss_m": 102.842,
+   "share_over_250": 0.201,
+   "share_over_500": 0.1
+  }
+ }
+}

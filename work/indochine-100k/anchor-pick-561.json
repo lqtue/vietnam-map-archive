@@ -1,0 +1,1363 @@
+{
+ "picked_at": "2026-12-04T11:03:31+00:00",
+ "seed": 20261210,
+ "population": 218,
+ "areas": [
+  [
+   {
+    "id": "753b93ac-e569-4a49-8018-e089354e2be2",
+    "name": "Phong-Saly (W)",
+    "lat": 21.8013,
+    "lon": 101.6661
+   },
+   {
+    "id": "6eca3a2a-3c32-4a95-8fc6-21934716ac48",
+    "name": "M?ong Sai (E)",
+    "lat": 20.9058,
+    "lon": 102.0524
+   },
+   {
+    "id": "7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17",
+    "name": "Sop Cop (W)",
+    "lat": 20.922,
+    "lon": 103.1335
+   },
+   {
+    "id": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+    "name": "Vang Vieng (W)",
+    "lat": 19.1053,
+    "lon": 102.452
+   },
+   {
+    "id": "ae3c2983-9710-416b-82e6-7448c1414c78",
+    "name": "Diên Biên Phu (W)",
+    "lat": 21.3737,
+    "lon": 103.1251
+   },
+   {
+    "id": "97d155e5-ebb5-4402-8c4d-4fdb5fe8ccd6",
+    "name": "Ban Nam Bac (E)",
+    "lat": 20.4655,
+    "lon": 102.7821
+   },
+   {
+    "id": "44176367-f159-472d-a9bd-6bd334a5737a",
+    "name": "Ban Nam Bac (W)",
+    "lat": 20.4599,
+    "lon": 102.4227
+   },
+   {
+    "id": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+    "name": "Tourakom (W)",
+    "lat": 18.6536,
+    "lon": 102.4609
+   },
+   {
+    "id": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
+    "name": "Luân Châu",
+    "lat": 21.8275,
+    "lon": 103.2987
+   },
+   {
+    "id": "38d8877f-64e9-42cf-bb98-8ac90c5d3c8f",
+    "name": "Khang Khai (W)",
+    "lat": 19.5672,
+    "lon": 103.1569
+   },
+   {
+    "id": "7a5fc271-21ee-4053-9438-40a66873e691",
+    "name": "Phong-Saly (E)",
+    "lat": 21.8084,
+    "lon": 102.0293
+   }
+  ],
+  [
+   {
+    "id": "9d1d3a7d-0d52-4120-9e37-e375ade1581f",
+    "name": "Dinh-Lâp (E)",
+    "lat": 21.3876,
+    "lon": 107.1041
+   },
+   {
+    "id": "f7aeeae2-162a-4f1f-96f7-ba6a62b82d44",
+    "name": "Son Tây (W)",
+    "lat": 20.9391,
+    "lon": 105.2969
+   },
+   {
+    "id": "8fcd3ac5-7661-4284-9e43-d9dbcd5213fc",
+    "name": "Bac-Ninh (W)",
+    "lat": 21.3913,
+    "lon": 106.0192
+   },
+   {
+    "id": "8777bf20-9e4e-4afb-8813-54a400c0c6c3",
+    "name": "Tuyên-Quang (E)",
+    "lat": 21.8429,
+    "lon": 105.6565
+   },
+   {
+    "id": "44aae444-8403-49a7-b5b6-e9657f90f7ad",
+    "name": "Cam Pha est (E)",
+    "lat": 20.9303,
+    "lon": 107.8212
+   },
+   {
+    "id": "b4c0df32-632c-48d6-ba19-42e4f49aa409",
+    "name": "Pho Bình Gia (W)",
+    "lat": 21.8429,
+    "lon": 106.0198
+   },
+   {
+    "id": "2af5a166-10ab-4aad-88c2-6a173e358be9",
+    "name": "Tuyên-Quang (W)",
+    "lat": 21.8422,
+    "lon": 105.2937
+   },
+   {
+    "id": "7e292f27-1cd0-404a-ae59-5258900d5d54",
+    "name": "Thanh-Ba (E)",
+    "lat": 21.3894,
+    "lon": 104.9338
+   },
+   {
+    "id": "f819c248-7cf7-4fb8-9c70-eecce06b1e2e",
+    "name": "Hanoi (E)",
+    "lat": 20.9391,
+    "lon": 106.3792
+   },
+   {
+    "id": "59b7ab12-6586-4aec-9e3a-55b5fb6624de",
+    "name": "Hai Phong (E)",
+    "lat": 20.9359,
+    "lon": 107.1001
+   },
+   {
+    "id": "ad354af4-724c-4ddf-86a0-3357c4c6a635",
+    "name": "Dinh-Lâp (W)",
+    "lat": 21.3894,
+    "lon": 106.7426
+   },
+   {
+    "id": "bccf5524-8214-4088-8453-2395a08927a4",
+    "name": "Thât Khê (E)",
+    "lat": 22.2939,
+    "lon": 106.3845
+   },
+   {
+    "id": "e7c9b604-d451-484b-af6d-10cbc3a95f9c",
+    "name": "Viêt Trì (W)",
+    "lat": 21.3908,
+    "lon": 105.2955
+   },
+   {
+    "id": "3b2b62bb-5557-477e-888f-bed1fa477fe2",
+    "name": "Than-Poun (W)",
+    "lat": 21.8365,
+    "lon": 107.4696
+   },
+   {
+    "id": "9c3b2401-66f9-4d0c-a86f-8101faa0fc40",
+    "name": "Thât Khê (W)",
+    "lat": 22.2945,
+    "lon": 106.0205
+   },
+   {
+    "id": "dfe53d27-d8d1-4410-b107-941e5fa19061",
+    "name": "Hai Phong (W)",
+    "lat": 20.9378,
+    "lon": 106.7397
+   },
+   {
+    "id": "ff489df1-78c9-40cd-a0b9-bbb5ac956310",
+    "name": "Lang Son (W)",
+    "lat": 21.8411,
+    "lon": 106.7454
+   },
+   {
+    "id": "435063e2-5b8d-4a42-a8cd-d2b1e176592c",
+    "name": "Bi-Nhi (W)",
+    "lat": 22.2925,
+    "lon": 106.7484
+   },
+   {
+    "id": "559ba082-a861-45a8-bbff-e0285f727bd9",
+    "name": "Mon-Cay (E)",
+    "lat": 21.382,
+    "lon": 107.8273
+   },
+   {
+    "id": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+    "name": "Bac-Ninh (E)",
+    "lat": 21.3908,
+    "lon": 106.3809
+   },
+   {
+    "id": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+    "name": "Pho Bình Gia (E)",
+    "lat": 21.8422,
+    "lon": 106.3826
+   },
+   {
+    "id": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+    "name": "Lang Son (E)",
+    "lat": 21.8392,
+    "lon": 107.1082
+   },
+   {
+    "id": "55394603-825c-4d62-b8ff-15a2d6bb0291",
+    "name": "Viêt Trì (E)",
+    "lat": 21.3913,
+    "lon": 105.657
+   },
+   {
+    "id": "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e",
+    "name": "Cam Pha ouest (W)",
+    "lat": 20.9334,
+    "lon": 107.4607
+   },
+   {
+    "id": "ba67ffe5-1eb4-45fa-b7df-bea82197d78a",
+    "name": "Hanoi (W)",
+    "lat": 20.9396,
+    "lon": 106.0186
+   },
+   {
+    "id": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+    "name": "Ha-Lang (W)",
+    "lat": 22.7442,
+    "lon": 106.7515
+   },
+   {
+    "id": "f0c155b7-7fb0-46c9-8224-70260a45e494",
+    "name": "Son Tây (E)",
+    "lat": 20.9396,
+    "lon": 105.6575
+   }
+  ],
+  [
+   {
+    "id": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
+    "name": "Vinh (W)",
+    "lat": 18.6807,
+    "lon": 105.3043
+   },
+   {
+    "id": "7597af1f-8154-4e68-bb65-6ca187412857",
+    "name": "Phu Nho Quan (E)",
+    "lat": 20.4882,
+    "lon": 105.658
+   },
+   {
+    "id": "8f06c5b2-807b-4501-9f5c-c2bedcde85c1",
+    "name": "Bai-Thuong (W)",
+    "lat": 20.0358,
+    "lon": 105.3002
+   },
+   {
+    "id": "8be2ff16-7f75-4f7c-aa18-56da5f04f88b",
+    "name": "Bai-Thuong (E)",
+    "lat": 20.0365,
+    "lon": 105.6585
+   },
+   {
+    "id": "3f740ce8-2041-4f54-a556-4edebc2a1f45",
+    "name": "Ninh Binh (W)",
+    "lat": 20.0365,
+    "lon": 106.0174
+   },
+   {
+    "id": "65366fa5-092a-4225-a576-69e83bf4c647",
+    "name": "Phu Diên Châu (E)",
+    "lat": 19.1331,
+    "lon": 105.7186
+   },
+   {
+    "id": "edb34855-cc39-4b9b-83cd-113f5aafb505",
+    "name": "Vientiane Ban Keun (E)",
+    "lat": 18.117,
+    "lon": 102.8255
+   },
+   {
+    "id": "d8d61cd1-216a-4d0c-a3d2-7461eca8741e",
+    "name": "Nam Dinh (E)",
+    "lat": 20.4874,
+    "lon": 106.3774
+   },
+   {
+    "id": "634d132b-6b8e-47b2-87e2-37a3e3495c63",
+    "name": "Ban Sot (W)",
+    "lat": 18.2204,
+    "lon": 103.8876
+   },
+   {
+    "id": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
+    "name": "Thanh Hoa (E)",
+    "lat": 19.5848,
+    "lon": 105.7306
+   },
+   {
+    "id": "5a859801-db39-4998-969a-d86e3ea5c63e",
+    "name": "Thanh Hoa (W)",
+    "lat": 19.5841,
+    "lon": 105.3015
+   },
+   {
+    "id": "e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f",
+    "name": "Dô-Son (W)",
+    "lat": 20.4863,
+    "lon": 106.7369
+   },
+   {
+    "id": "c2e4834c-c81d-4666-a264-42587589851a",
+    "name": "Paksane (E)",
+    "lat": 18.2166,
+    "lon": 103.533
+   },
+   {
+    "id": "ea1c8a7d-775c-49bc-9896-5040f07ac4c6",
+    "name": "Paksane (W)",
+    "lat": 18.2123,
+    "lon": 103.1785
+   },
+   {
+    "id": "d7a35019-ec33-4418-8733-334ee1e4d313",
+    "name": "Ninh Binh (E)",
+    "lat": 20.0358,
+    "lon": 106.3758
+   },
+   {
+    "id": "7530d40e-cbb0-4521-b12a-c99acffec27d",
+    "name": "Nam Dinh (W)",
+    "lat": 20.4882,
+    "lon": 106.018
+   }
+  ],
+  [
+   {
+    "id": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
+    "name": "Ha Tinh (W)",
+    "lat": 18.2295,
+    "lon": 106.0152
+   },
+   {
+    "id": "cf74a1ab-79c2-4c98-9007-20225ffa35f9",
+    "name": "Pak Hin Boun (E)",
+    "lat": 17.7759,
+    "lon": 104.9533
+   },
+   {
+    "id": "a14c47f9-37a0-4118-955a-b5adea93cb4e",
+    "name": "Pak Hin Boun (W)",
+    "lat": 17.774,
+    "lon": 104.5997
+   },
+   {
+    "id": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
+    "name": "Vinh (E)",
+    "lat": 18.6813,
+    "lon": 105.7311
+   },
+   {
+    "id": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+    "name": "Keng Kabao",
+    "lat": 16.8722,
+    "lon": 104.9457
+   },
+   {
+    "id": "bb385758-17f8-41bf-b5a9-1ca706a1966b",
+    "name": "Ban-Poung (E)",
+    "lat": 17.7716,
+    "lon": 104.2461
+   },
+   {
+    "id": "cba8286c-239d-44cb-85f7-a2cbc24abb61",
+    "name": "Muong Phalane (W)",
+    "lat": 16.8736,
+    "lon": 105.3095
+   },
+   {
+    "id": "61272041-c511-4384-91af-f4694954f79c",
+    "name": "Ron (E)",
+    "lat": 17.7769,
+    "lon": 106.4392
+   },
+   {
+    "id": "09a93bb7-56f4-4e0a-99df-8bcc69a9a64a",
+    "name": "Muong Phalane (E)",
+    "lat": 16.8742,
+    "lon": 105.6614
+   },
+   {
+    "id": "a2115438-ffb3-4251-9bf7-5e71ff8a14bd",
+    "name": "Ron (W)",
+    "lat": 17.7777,
+    "lon": 106.0147
+   },
+   {
+    "id": "ef0c22d1-720b-4f0e-9f42-814b700131c3",
+    "name": "Mahaxay (E)",
+    "lat": 17.326,
+    "lon": 105.661
+   },
+   {
+    "id": "51288411-20dc-4e5c-b0a0-db91ed754018",
+    "name": "Napé (E)",
+    "lat": 18.2276,
+    "lon": 104.9512
+   },
+   {
+    "id": "6a4b42da-c26d-4370-9d62-45e766777ca9",
+    "name": "Mahaxay (W)",
+    "lat": 17.3253,
+    "lon": 105.3083
+   },
+   {
+    "id": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+    "name": "Savannakhet",
+    "lat": 16.4204,
+    "lon": 104.9477
+   }
+  ],
+  [
+   {
+    "id": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
+    "name": "Tchépone (W)",
+    "lat": 16.8742,
+    "lon": 106.0136
+   },
+   {
+    "id": "59ccd22b-c179-467c-8e60-619554a72c13",
+    "name": "Ban Song Kon (E)",
+    "lat": 15.9699,
+    "lon": 106.3631
+   },
+   {
+    "id": "e6ee3683-83a9-4497-b95e-7b38a0dc5c12",
+    "name": "Muong Phine (W)",
+    "lat": 16.4223,
+    "lon": 106.0132
+   },
+   {
+    "id": "2705faf5-537d-4786-90a6-c278779d03ac",
+    "name": "Ban Song Kon (W)",
+    "lat": 15.9705,
+    "lon": 106.0128
+   },
+   {
+    "id": "3fd3527b-a79b-4556-aba3-6aba93d0cc0d",
+    "name": "Tchépone (E)",
+    "lat": 16.8736,
+    "lon": 106.3656
+   },
+   {
+    "id": "826a2182-bc32-4fa7-babe-59c784ec1440",
+    "name": "Muong-Phine (E)",
+    "lat": 16.4216,
+    "lon": 106.3644
+   },
+   {
+    "id": "07d62603-5fe6-4c34-82eb-c7d5161eae4b",
+    "name": "Ban Phone (W)",
+    "lat": 15.5168,
+    "lon": 106.7114
+   },
+   {
+    "id": "fbb1f2cc-31e8-4d10-926a-d5de49d105ad",
+    "name": "Quang Tri (E)",
+    "lat": 16.8705,
+    "lon": 107.0695
+   },
+   {
+    "id": "be1b968e-262c-412b-93c7-098c4f8d0555",
+    "name": "Hué (W)",
+    "lat": 16.4162,
+    "lon": 107.4176
+   },
+   {
+    "id": "5f804e82-2ad6-4924-bf00-fee91291cc60",
+    "name": "Dong-Hoi (E)",
+    "lat": 17.3222,
+    "lon": 107.0724
+   },
+   {
+    "id": "5d96a9d6-db2c-4ce7-a759-acc458718712",
+    "name": "Ban Taphane (E)",
+    "lat": 15.9705,
+    "lon": 105.6621
+   },
+   {
+    "id": "1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f",
+    "name": "Van Trinh",
+    "lat": 16.868,
+    "lon": 107.4214
+   },
+   {
+    "id": "b5bdbead-dd62-4a7c-b935-9e237211fcc6",
+    "name": "Hué (E)",
+    "lat": 16.4131,
+    "lon": 107.7686
+   },
+   {
+    "id": "e19e7743-f209-4947-a2d1-d40c3a11948d",
+    "name": "Muong Song Khone (W)",
+    "lat": 16.4216,
+    "lon": 105.3107
+   },
+   {
+    "id": "96bb8a0d-67c0-4762-9eb6-85c9be8df23c",
+    "name": "Muong-Song-Khone (E)",
+    "lat": 16.4223,
+    "lon": 105.6618
+   },
+   {
+    "id": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+    "name": "Dong-Hoi (W)",
+    "lat": 17.3242,
+    "lon": 106.7198
+   }
+  ],
+  [
+   {
+    "id": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+    "name": "Tri Binh (W)",
+    "lat": 15.4991,
+    "lon": 108.8107
+   },
+   {
+    "id": "40901d43-3ba9-40c5-92e9-e571fae47016",
+    "name": "Tourane (E)",
+    "lat": 15.9534,
+    "lon": 108.4646
+   },
+   {
+    "id": "87ea4c9f-fb7a-4d9f-9540-1a62f103624e",
+    "name": "Dak To (W)",
+    "lat": 14.6087,
+    "lon": 107.4036
+   },
+   {
+    "id": "611af307-111a-4198-b954-ed364ea4df57",
+    "name": "Tri Binh (E)",
+    "lat": 15.4911,
+    "lon": 109.1576
+   },
+   {
+    "id": "661ad123-b536-4d20-bd9d-ed80508a6670",
+    "name": "Phu Gia",
+    "lat": 16.4095,
+    "lon": 108.1197
+   },
+   {
+    "id": "48584dae-d4e3-4821-82a1-bab588ec3dd2",
+    "name": "Quang Ngai",
+    "lat": 15.0439,
+    "lon": 108.8172
+   },
+   {
+    "id": "334fd258-a37e-4a9f-af6b-3b949ca91f7a",
+    "name": "Tam Ky (E)",
+    "lat": 15.5014,
+    "lon": 108.4589
+   }
+  ],
+  [
+   {
+    "id": "5621306f-dcbe-4580-a51f-54c9cbcb30f3",
+    "name": "Kompong Sralao (E)",
+    "lat": 14.1628,
+    "lon": 105.6633
+   },
+   {
+    "id": "00270fcf-9db6-47a3-ab4b-a012a811cbc0",
+    "name": "Phnom Tabeng (E)",
+    "lat": 13.7092,
+    "lon": 104.9702
+   },
+   {
+    "id": "13b11b89-ced4-4eaf-907a-19d7806a3dca",
+    "name": "Kompong Sralao (W)",
+    "lat": 14.1623,
+    "lon": 105.3161
+   },
+   {
+    "id": "39c8bc64-df4e-4231-b2d0-343f818b5442",
+    "name": "Mélouprey (W)",
+    "lat": 13.7103,
+    "lon": 105.3168
+   },
+   {
+    "id": "3a5be1b2-b181-47f7-85f2-179b72954f78",
+    "name": "Cheom Ksan (E)",
+    "lat": 14.2061,
+    "lon": 104.9683
+   },
+   {
+    "id": "83de267b-a570-4534-b7ae-407998aea3e3",
+    "name": "Phiafay (W)",
+    "lat": 14.6148,
+    "lon": 106.0114
+   },
+   {
+    "id": "5923ac6c-4ca8-4256-8f7a-72405403b80b",
+    "name": "Khong (W)",
+    "lat": 14.1623,
+    "lon": 105.3161
+   },
+   {
+    "id": "38305a6d-b86f-41af-8f5d-b4b8f7f6d9df",
+    "name": "Cheom Ksan (W)",
+    "lat": 14.2045,
+    "lon": 104.6209
+   }
+  ],
+  [
+   {
+    "id": "269eb049-dbfa-4679-b1af-a2fe58bdffa0",
+    "name": "Thmar Puok",
+    "lat": 14.141,
+    "lon": 102.8847
+   },
+   {
+    "id": "9038fcc1-e05b-4217-92a5-1942e2b0da80",
+    "name": "Lovéa (E)",
+    "lat": 13.2373,
+    "lon": 102.8958
+   },
+   {
+    "id": "4d75074e-7c2e-4bd6-8014-4c3ee5a2f463",
+    "name": "Pailin (W)",
+    "lat": 12.7801,
+    "lon": 102.5556
+   },
+   {
+    "id": "bf9b52c4-b626-4171-87c0-c1e538fdccbe",
+    "name": "Sisophon (E)",
+    "lat": 13.6893,
+    "lon": 102.8903
+   },
+   {
+    "id": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
+    "name": "Banteai Srei (W)",
+    "lat": 13.694,
+    "lon": 103.237
+   },
+   {
+    "id": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+    "name": "Battambang (W)",
+    "lat": 13.242,
+    "lon": 103.2418
+   },
+   {
+    "id": "43cc3dd1-6e1a-4419-9602-8271d589b47a",
+    "name": "Chong Kal (E)",
+    "lat": 14.1953,
+    "lon": 103.5788
+   },
+   {
+    "id": "f8c55f03-0aa0-47ef-8c68-badf98156649",
+    "name": "Chong Kal (W)",
+    "lat": 14.1911,
+    "lon": 103.2315
+   },
+   {
+    "id": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+    "name": "Banteai Srei (E)",
+    "lat": 13.6982,
+    "lon": 103.5836
+   }
+  ],
+  [
+   {
+    "id": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
+    "name": "Ban Tur (W)",
+    "lat": 13.6982,
+    "lon": 108.0906
+   },
+   {
+    "id": "4020fa6b-0087-4512-8cae-862d95070785",
+    "name": "Ko Mayol (E)",
+    "lat": 13.2498,
+    "lon": 107.7404
+   },
+   {
+    "id": "557c1b72-ecbf-4113-8c29-4efb16cea25e",
+    "name": "Bô Kham (E)",
+    "lat": 13.7018,
+    "lon": 107.7439
+   },
+   {
+    "id": "bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4",
+    "name": "Poste Deshayes (E)",
+    "lat": 12.8034,
+    "lon": 107.046
+   },
+   {
+    "id": "14279ec8-c75b-449c-ab35-913754fdf5d0",
+    "name": "Ko Mayol (W)",
+    "lat": 13.2529,
+    "lon": 107.3943
+   },
+   {
+    "id": "9fc52532-7c6f-4367-bb74-b520e08f45bd",
+    "name": "Srépok (E)",
+    "lat": 13.2552,
+    "lon": 107.0483
+   },
+   {
+    "id": "efee6216-8b35-4068-9d60-3a822ce1c649",
+    "name": "Ya Li (E)",
+    "lat": 14.1538,
+    "lon": 107.7477
+   },
+   {
+    "id": "d968da88-9c90-46bb-8376-b410f1bfc9fd",
+    "name": "Cheo Reo (W)",
+    "lat": 13.2462,
+    "lon": 108.0864
+   },
+   {
+    "id": "6c598535-81ad-4fe9-8da6-61aa0ba7fe70",
+    "name": "Ban Don (W)",
+    "lat": 12.8009,
+    "lon": 107.3914
+   },
+   {
+    "id": "639ea798-7042-4b9a-8594-a8f9a6887b15",
+    "name": "Bô Kheo (E)",
+    "lat": 13.7072,
+    "lon": 107.0506
+   },
+   {
+    "id": "2d35666c-53d0-43a2-b34c-3e4135e71587",
+    "name": "Bô Kham (W)",
+    "lat": 13.7049,
+    "lon": 107.3973
+   }
+  ],
+  [
+   {
+    "id": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+    "name": "Qui Nhon (E)",
+    "lat": 13.6825,
+    "lon": 109.1784
+   },
+   {
+    "id": "f889bb60-3c3c-4b0e-b14b-69754e1afa15",
+    "name": "An Khê (E)",
+    "lat": 14.1357,
+    "lon": 109.1369
+   },
+   {
+    "id": "9ac129b4-5037-407d-9f21-293766435fd4",
+    "name": "Plei Ku (W)",
+    "lat": 14.1502,
+    "lon": 108.0951
+   },
+   {
+    "id": "f615ed7e-c125-4768-9820-9ec44dccddec",
+    "name": "Ban Tur (E)",
+    "lat": 13.694,
+    "lon": 108.4372
+   },
+   {
+    "id": "cbc3475a-6518-49a6-a930-867fdacc6ca0",
+    "name": "Bong Son (E)",
+    "lat": 14.5874,
+    "lon": 109.1438
+   }
+  ],
+  [
+   {
+    "id": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
+    "name": "Phnom Deck (E)",
+    "lat": 13.2572,
+    "lon": 104.9718
+   },
+   {
+    "id": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
+    "name": "Kralanh (E)",
+    "lat": 13.7049,
+    "lon": 104.277
+   },
+   {
+    "id": "8b5306bd-a96a-4fd3-8f2e-f84dea6362d7",
+    "name": "Phnom Tabeng (W)",
+    "lat": 13.7072,
+    "lon": 104.6235
+   },
+   {
+    "id": "fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9",
+    "name": "Siem Réap (E)",
+    "lat": 13.2529,
+    "lon": 104.2798
+   },
+   {
+    "id": "261c851c-4c2c-4243-8155-9a2dc201dd25",
+    "name": "Anlong Veng (E)",
+    "lat": 14.202,
+    "lon": 104.2736
+   },
+   {
+    "id": "302ad01e-78c3-4fd4-98e4-552b85e0b570",
+    "name": "Phnom Deck (W)",
+    "lat": 13.2554,
+    "lon": 104.6258
+   },
+   {
+    "id": "46d9171d-1447-4465-a315-89d8671a1462",
+    "name": "Siem Réap (W)",
+    "lat": 13.2498,
+    "lon": 103.9337
+   }
+  ],
+  [
+   {
+    "id": "6ef896bf-d4cf-4202-b402-7693d70154bc",
+    "name": "Beng Lovéa (W)",
+    "lat": 12.8063,
+    "lon": 105.3188
+   },
+   {
+    "id": "e0aee830-25aa-4530-bf11-a8b8528f9b02",
+    "name": "Kompong Trabeck (W)",
+    "lat": 13.2583,
+    "lon": 105.3177
+   },
+   {
+    "id": "b7195d8d-37e0-43ed-bbf0-bbae860080d5",
+    "name": "Prek Preas (W)",
+    "lat": 13.2588,
+    "lon": 106.0102
+   },
+   {
+    "id": "99bfdd1e-a6c2-48f7-bee4-6af18dfc860d",
+    "name": "Kompong Trabeck (E)",
+    "lat": 13.2588,
+    "lon": 105.6639
+   },
+   {
+    "id": "27325a7c-b4b1-46aa-9361-249a7a383ce4",
+    "name": "Bô Kheo (W)",
+    "lat": 13.709,
+    "lon": 106.7041
+   },
+   {
+    "id": "7b61f45a-fca6-4244-b4f2-5a9cf79e556c",
+    "name": "Stung Treng (E)",
+    "lat": 13.7103,
+    "lon": 106.3573
+   },
+   {
+    "id": "22209777-98cc-4da9-9f40-68760cdf9870",
+    "name": "Mélouprey (E)",
+    "lat": 13.7108,
+    "lon": 105.6636
+   },
+   {
+    "id": "aa3c4bcb-9070-40dc-8ce0-9bd098429f28",
+    "name": "Beng Lovéa (E)",
+    "lat": 12.8069,
+    "lon": 105.6641
+   },
+   {
+    "id": "7525950b-3475-4a08-a33e-db09654e4e25",
+    "name": "Prek Preas (E)",
+    "lat": 13.2583,
+    "lon": 106.3562
+   },
+   {
+    "id": "59b5f224-ca82-426e-b0f0-14eb09e9d91f",
+    "name": "Stung Treng (W)",
+    "lat": 13.7108,
+    "lon": 106.0106
+   }
+  ],
+  [
+   {
+    "id": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+    "name": "Krau Chmar (E)",
+    "lat": 12.3549,
+    "lon": 105.6644
+   },
+   {
+    "id": "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360",
+    "name": "Sambor (E)",
+    "lat": 12.8063,
+    "lon": 106.3552
+   },
+   {
+    "id": "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9",
+    "name": "Sambor (W)",
+    "lat": 12.8069,
+    "lon": 106.0098
+   },
+   {
+    "id": "756df82a-ee3b-40c9-9e33-7973830c8f85",
+    "name": "Srépok (W)",
+    "lat": 13.2572,
+    "lon": 106.7022
+   },
+   {
+    "id": "3f10ed47-25e7-47e0-b831-58f284ec6c1f",
+    "name": "Sré Khtum (W)",
+    "lat": 12.3531,
+    "lon": 106.699
+   },
+   {
+    "id": "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802",
+    "name": "Kratié (W)",
+    "lat": 12.3549,
+    "lon": 106.0094
+   },
+   {
+    "id": "5e1ca3a9-4e94-4ec4-976a-86c13ad12b27",
+    "name": "Kratié (E)",
+    "lat": 12.3543,
+    "lon": 106.3543
+   },
+   {
+    "id": "5185e960-ddb1-4f98-9cba-f9198e91840e",
+    "name": "Poste Deshayes (W)",
+    "lat": 12.8052,
+    "lon": 106.7007
+   }
+  ],
+  [
+   {
+    "id": "03e339a6-e196-41df-a7bc-5f77491634f1",
+    "name": "Kompong Chhnang (W)",
+    "lat": 12.3514,
+    "lon": 104.63
+   },
+   {
+    "id": "d5139795-2c78-4159-a376-0ef11f1c0f46",
+    "name": "Trapéang Chong (E)",
+    "lat": 12.8009,
+    "lon": 104.2826
+   },
+   {
+    "id": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+    "name": "Kompong Thom (E)",
+    "lat": 12.8052,
+    "lon": 104.9732
+   },
+   {
+    "id": "84fd3f51-4dda-4e87-8b5f-925b47c7c4a3",
+    "name": "Kompong Chhnang (E)",
+    "lat": 12.3532,
+    "lon": 104.9747
+   },
+   {
+    "id": "7d1e6918-25a0-481b-b798-04b8df15aa57",
+    "name": "Pursat (E)",
+    "lat": 12.3489,
+    "lon": 104.2851
+   },
+   {
+    "id": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+    "name": "Pursat (W)",
+    "lat": 12.346,
+    "lon": 103.9404
+   },
+   {
+    "id": "f4201ba5-30de-46e8-8ae6-b109b9dc6f41",
+    "name": "Kompong Thom (W)",
+    "lat": 12.8034,
+    "lon": 104.628
+   }
+  ],
+  [
+   {
+    "id": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c",
+    "name": "Phnom Leach (E)",
+    "lat": 12.3425,
+    "lon": 103.5957
+   },
+   {
+    "id": "bee1af1a-b48f-4db1-9243-59772c86f86e",
+    "name": "Moung (E)",
+    "lat": 12.7944,
+    "lon": 103.5917
+   },
+   {
+    "id": "0423bba3-e5ee-4e4b-b4a2-7a10079698a1",
+    "name": "Pailin (E)",
+    "lat": 12.7853,
+    "lon": 102.9012
+   },
+   {
+    "id": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3",
+    "name": "Battambang (E)",
+    "lat": 13.2462,
+    "lon": 103.5877
+   },
+   {
+    "id": "1eda9df3-4ee3-4555-92a8-47c50b447fc3",
+    "name": "Phnom Leach",
+    "lat": 12.3402,
+    "lon": 103.4232
+   },
+   {
+    "id": "1369db8c-1c56-420f-8e8b-ba8b43b166f3",
+    "name": "Moung (W)",
+    "lat": 12.7901,
+    "lon": 103.2464
+   },
+   {
+    "id": "d4d4bb88-f2ac-42c8-856a-c048c781b1b6",
+    "name": "Phnom Leach (W)",
+    "lat": 12.3382,
+    "lon": 103.251
+   },
+   {
+    "id": "5769c604-08a4-4fe6-8a36-983af5053e5a",
+    "name": "Trapéang Chong (W)",
+    "lat": 12.798,
+    "lon": 103.9371
+   }
+  ],
+  [
+   {
+    "id": "190264be-7e68-4c88-97be-e6287e832a3f",
+    "name": "Haut-Donnaï (E)",
+    "lat": 11.8939,
+    "lon": 107.7302
+   },
+   {
+    "id": "2199b9d8-0d32-4852-913a-9872372d94e7",
+    "name": "Sré Khtum (E)",
+    "lat": 12.3514,
+    "lon": 107.0439
+   },
+   {
+    "id": "01809df2-d722-42d6-aa62-5c9095b33679",
+    "name": "Poste du Lac (W)",
+    "lat": 12.3422,
+    "lon": 108.0782
+   },
+   {
+    "id": "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+    "name": "Haut-Donnaï (W)",
+    "lat": 11.8969,
+    "lon": 107.3861
+   },
+   {
+    "id": "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5",
+    "name": "Poste Maître (E)",
+    "lat": 12.3459,
+    "lon": 107.7335
+   },
+   {
+    "id": "60a3de16-8bb6-4827-9b1b-d51a50320689",
+    "name": "Lôc Ninh (E)",
+    "lat": 11.8993,
+    "lon": 107.0417
+   },
+   {
+    "id": "a7902329-39c0-4ce2-939b-fda7dd57f9b8",
+    "name": "Ban Don (E)",
+    "lat": 12.7978,
+    "lon": 107.7369
+   },
+   {
+    "id": "5c36fcb3-3161-40b7-b3e5-d9762d5a485a",
+    "name": "Poste Maître (W)",
+    "lat": 12.3489,
+    "lon": 107.3887
+   },
+   {
+    "id": "7dd84a36-b79a-4d9f-a5c4-c1aa2ffb7a6d",
+    "name": "Ban Mé Thuot (W)",
+    "lat": 12.7942,
+    "lon": 108.0823
+   }
+  ],
+  [
+   {
+    "id": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+    "name": "Russey Chrum (W)",
+    "lat": 11.8862,
+    "lon": 103.2552
+   },
+   {
+    "id": "15645cbe-4ab5-49bd-b349-0e4914828941",
+    "name": "Trapeang Kraleng (W)",
+    "lat": 11.4419,
+    "lon": 103.9465
+   },
+   {
+    "id": "34d187dc-8046-4d01-998c-1276f54697bc",
+    "name": "Kas Moul",
+    "lat": 11.4294,
+    "lon": 102.9157
+   },
+   {
+    "id": "f96d1436-5762-4120-8c52-c41234dc3ddc",
+    "name": "Chamnop (W)",
+    "lat": 11.4342,
+    "lon": 103.2593
+   },
+   {
+    "id": "d53fd730-3d18-413d-b711-c1a21bb74e32",
+    "name": "Chamnop (E)",
+    "lat": 11.4383,
+    "lon": 103.6029
+   }
+  ],
+  [
+   {
+    "id": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
+    "name": "Phnom Penh (E)",
+    "lat": 11.4491,
+    "lon": 104.9775
+   },
+   {
+    "id": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+    "name": "Phsar Oudong (E)",
+    "lat": 11.9011,
+    "lon": 104.9762
+   },
+   {
+    "id": "22def28f-cd1b-4f6a-9019-63e703ab22d9",
+    "name": "Takeo (W)",
+    "lat": 10.9953,
+    "lon": 104.6357
+   },
+   {
+    "id": "461cd1aa-41a7-4731-a51d-97bdd11cd2ae",
+    "name": "Phsar Oudong (W)",
+    "lat": 11.8994,
+    "lon": 104.6319
+   },
+   {
+    "id": "0c592559-86c5-4c4e-994a-6c255a614f60",
+    "name": "Takeo (E)",
+    "lat": 10.9971,
+    "lon": 104.9787
+   },
+   {
+    "id": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+    "name": "Phnom Penh (W)",
+    "lat": 11.4473,
+    "lon": 104.6338
+   },
+   {
+    "id": "49004e34-a1fe-4d74-bf82-d14c6ee8311b",
+    "name": "Chhuk (E)",
+    "lat": 10.993,
+    "lon": 104.2926
+   },
+   {
+    "id": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
+    "name": "Trapeang Kraleng (E)",
+    "lat": 11.4449,
+    "lon": 104.2902
+   }
+  ],
+  [
+   {
+    "id": "d1db5882-a158-43d8-8ae8-420b57f13919",
+    "name": "Blao (W)",
+    "lat": 11.4449,
+    "lon": 107.3835
+   },
+   {
+    "id": "4981483e-68b0-485a-a7d5-d319b15b3147",
+    "name": "Gia Ray (E)",
+    "lat": 10.9899,
+    "lon": 107.724
+   },
+   {
+    "id": "3a6fb0d4-3f91-4977-acd7-7f9889c840fe",
+    "name": "Gia Ray (W)",
+    "lat": 10.993,
+    "lon": 107.3809
+   },
+   {
+    "id": "e0555f42-2f14-4075-b0d5-b0e68ce81a1e",
+    "name": "Saigon (E)",
+    "lat": 10.9953,
+    "lon": 107.0379
+   },
+   {
+    "id": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+    "name": "Phan Thiet (E)",
+    "lat": 10.937,
+    "lon": 108.4098
+   },
+   {
+    "id": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
+    "name": "Phan Thiet (W)",
+    "lat": 10.9411,
+    "lon": 108.0668
+   }
+  ],
+  [
+   {
+    "id": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+    "name": "Phan Rang (E)",
+    "lat": 11.4267,
+    "lon": 109.1011
+   },
+   {
+    "id": "e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2",
+    "name": "Nha Trang (E)",
+    "lat": 12.3268,
+    "lon": 109.1593
+   },
+   {
+    "id": "c8846603-1059-4d7f-be78-75708191e447",
+    "name": "Tô Bông",
+    "lat": 12.7739,
+    "lon": 109.4637
+   },
+   {
+    "id": "69914af7-ac7d-41d4-b1ed-517f3a33fee9",
+    "name": "Ban Mé Thuot (E)",
+    "lat": 12.7901,
+    "lon": 108.4276
+   },
+   {
+    "id": "f3406ea3-521d-4bb9-a252-d2b2d18b2315",
+    "name": "Van Gia (W)",
+    "lat": 12.7853,
+    "lon": 108.7728
+   },
+   {
+    "id": "7bf1330c-2cf2-4974-9daa-dded9ed72d00",
+    "name": "Söng Cau (E)",
+    "lat": 13.2305,
+    "lon": 109.1843
+   }
+  ],
+  [
+   {
+    "id": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
+    "name": "Svay-Rieng (W)",
+    "lat": 10.9982,
+    "lon": 105.322
+   },
+   {
+    "id": "9a1808b9-be9c-4323-9574-9d56bec7b5ca",
+    "name": "Prey Veng (E)",
+    "lat": 11.4509,
+    "lon": 105.6649
+   },
+   {
+    "id": "16ab1934-7b4f-4d4a-8ba3-98b07e679ee9",
+    "name": "Kompong-Cham (W)",
+    "lat": 11.9023,
+    "lon": 105.3204
+   },
+   {
+    "id": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f",
+    "name": "Mimot (W)",
+    "lat": 11.9029,
+    "lon": 106.0091
+   },
+   {
+    "id": "2b6b8fad-f328-4f42-8fe2-21a8bc09d947",
+    "name": "Phnom Penh (W)",
+    "lat": 11.4504,
+    "lon": 105.3213
+   },
+   {
+    "id": "6b089c23-934a-46c1-b78e-c327543fa11d",
+    "name": "Kompong-Cham (E)",
+    "lat": 11.9029,
+    "lon": 105.6647
+   }
+  ],
+  [
+   {
+    "id": "9e32a541-d9e6-4515-ab83-2976881acd06",
+    "name": "Trang Bang (E)",
+    "lat": 10.9982,
+    "lon": 106.3515
+   },
+   {
+    "id": "8714ef04-fd0b-44be-a324-1fefd2db9976",
+    "name": "Trang Bang (W)",
+    "lat": 10.9989,
+    "lon": 106.0084
+   },
+   {
+    "id": "a38bfb69-ab45-455b-abe8-9368598edf0e",
+    "name": "Lôc Ninh (W)",
+    "lat": 11.9011,
+    "lon": 106.6976
+   },
+   {
+    "id": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+    "name": "Svay-Rieng (E)",
+    "lat": 10.9989,
+    "lon": 105.6651
+   },
+   {
+    "id": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a",
+    "name": "Mimot (E)",
+    "lat": 11.9023,
+    "lon": 106.3533
+   },
+   {
+    "id": "9839a452-f7f8-4a10-a865-4e900eaa0788",
+    "name": "Saigon (W)",
+    "lat": 10.9971,
+    "lon": 106.6947
+   },
+   {
+    "id": "3658780c-ef1b-401a-8447-6dd4b9e8aab1",
+    "name": "Hon Quan (W)",
+    "lat": 11.4491,
+    "lon": 106.696
+   },
+   {
+    "id": "69c78109-7163-4434-bd24-1662e7b15a49",
+    "name": "Tây Ninh (E)",
+    "lat": 11.4504,
+    "lon": 106.3524
+   },
+   {
+    "id": "04fb7b4c-13ed-456f-b4cc-63b5f36db22e",
+    "name": "Hon Quan (E)",
+    "lat": 11.4473,
+    "lon": 107.0397
+   },
+   {
+    "id": "968508c9-868f-4610-bb24-0ad49e9913a9",
+    "name": "Tây Ninh (W)",
+    "lat": 11.4509,
+    "lon": 106.0088
+   }
+  ],
+  [
+   {
+    "id": "f00e68db-12b5-4005-85ab-055a8973e066",
+    "name": "Kompong Som (W)",
+    "lat": 10.9821,
+    "lon": 103.2633
+   },
+   {
+    "id": "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05",
+    "name": "Kompong Som (E)",
+    "lat": 10.9863,
+    "lon": 103.6064
+   },
+   {
+    "id": "f19d7c4c-c0f5-4974-999a-78a1769ab739",
+    "name": "Ream (W)",
+    "lat": 10.5301,
+    "lon": 103.267
+   }
+  ],
+  [
+   {
+    "id": "0215f697-358e-4649-959a-5e1da59921a0",
+    "name": "Kampot (E)",
+    "lat": 10.541,
+    "lon": 104.2948
+   }
+  ]
+ ]
+}

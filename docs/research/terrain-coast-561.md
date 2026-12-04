@@ -306,3 +306,26 @@ A sheet with no points and no mark opens moved like the sheet(s) beside it that 
 - A sheet on the hand-check list counts only if measured with `p` (live view, answer hidden); a borrowed `o` is not one.
 - A borrowed `o` is an **eyeball confirmation, not a measurement**. It cannot show a stretch inside a sheet, and on the
   221 sheets with no terrain fit nothing else checks it. Do not quote it as accuracy.
+
+### Spread-out hand set: why, which sheets, and the rule (4 Dec 2026, before any of them is measured)
+**Can a few spread-out sheets stand in for the rest?** `anchor_sim_561.py` -> `anchor-sim-561.json` (terrain fits, upland).
+No better than one shared shift: with 20 picks the median miss is 105 m using the picks' median against 101 m with the one
+shift from all 127; nearest pick 170 m, distance-weighted 149 m, plane 146 m. So no regional fitting from neighbours, and
+nothing to gain in the hills. About 1 sheet in 10 is over 500 m off whatever the method: those are individual.
+
+**Where it does pay: the sheets terrain never checked** (218, mostly flat). `anchor_pick_561.py` -> `anchor-pick-561.json`:
+24 areas, one sheet drawn at random from each, with replacements. The reader measures them on the live placement (`p`),
+4 points, top and bottom, answer hidden.
+
+**Rule** (`refit_561.py`, committed before any of them is measured):
+1. A sheet counts with 3 or more live pairs; its value is the median of its pairs. Spread is reported, not used to drop
+   sheets (all four sheets measured so far fail the 150 m rule, so such a filter would likely leave nothing).
+2. Fewer than 18 of the 24 areas measured: no verdict.
+3. Option C **stands** for the unchecked sheets if the median of the sheet values is within 150 m of option C in both east
+   and north, and at least 4 sheets in 5 are within 500 m of option C.
+4. If the median is further than 150 m but 4 in 5 sheets are within 500 m of the new median: **refit**, one shift = that
+   median, for these sheets only, as a dry run.
+5. If fewer than 4 in 5 are within 500 m: **no single shift** fits these sheets. Apply nothing blanket.
+6. A plane in latitude and longitude is used instead of one shift only if its leave-one-out median miss is at least 50 m lower.
+7. Any measured sheet over 500 m from the chosen shift keeps its own hand value and is listed.
+These are correction points by one reader, not a blind accuracy test.
