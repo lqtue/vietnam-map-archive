@@ -122,3 +122,25 @@ null bests. (Chance of passing with no signal: 1 in 9.) Also kept per sheet: top
 spread is at least 1.5 times the measurement noise. Otherwise: one shared shift is enough, and the per-sheet scatter
 (about 230 m) is not terrain-visible.
 Nothing is applied to any sheet from this step. It tells us which correction is worth building.
+
+### Amendments before any pooled run (after the advisor read the plan; nothing pooled has run yet)
+1. **Height-map sampling uses the real geotransform.** The first three fits assumed the stitched array spans the box exactly,
+   which is wrong by up to 1 or 2 height-map pixels (30 to 60 m) and worse where a sheet crosses a 1-degree tile line.
+   Tiles go local and are read through a VRT with `ds.index`. The three fitted sheets are rerun; if any moves by more
+   than one pixel (about 26 m), the numbers above were biased and are marked so.
+2. **Drawing style is recorded per sheet and the region verdict must hold within one style.** Some sheets print 25 m
+   contours (the Qui Nhon legend says so), others form lines. A contour sheet's brown density follows slope size, not
+   ridge sign. Each pooled sheet gets a style flag; the target for contour sheets is slope magnitude, for form-line
+   sheets the signed band-pass. If both targets are tried on a sheet, the null takes the best of both.
+3. **The three known catalogue faults are excluded** (Phu Dien Chau W, Ban Khana W, Kralanh W): they are tens of
+   kilometres out and a 2 km search cannot find them.
+4. **Null strengthened:** 24 nulls (8 directions x 6, 9 and 12 km), skipping any null window that is mostly sea or flat
+   (relief under 50 m), refilled from the next ring. Accept = real best correlation above all of them (1 in 25 by chance).
+5. **Sub-pixel peak** by a parabola through the correlation peak, east and north separately.
+6. **Region test in the physical frame.** East in arc-seconds of longitude (the sourced error is a constant in
+   arc-seconds; in metres it shrinks about 7% from 10 to 23 degrees). Regressors: distance and bearing from the Hanoi
+   origin (21.033 N, 105.835 E), instead of country boxes.
+7. **Per-sheet log:** brown share and blue share of the mask, so a sheet that is not accepted is labelled "mask failed",
+   "terrain disagrees" or "flat", not left ambiguous. The list of non-accepted sheets is kept as a risk order for the
+   approve page.
+8. **Report pooled numbers with and without the three design sheets** (Nong-Het W, Saravane E, Muong Het W).
