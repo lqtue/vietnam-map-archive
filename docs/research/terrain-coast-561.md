@@ -423,3 +423,24 @@ Only the two Attopeu halves had been read when this was written.
   against 303 m and 504 m from the stored boxes. The rule is not met, so **no corner
   offsets are quoted and nothing is built on these reads.** The threshold stays as written.
 * A better tick finder would be tuned on these same sheets, so its pair test would no longer be a fresh one.
+
+## Set-aside sheets: hand round and fit rule, written before the clicks (4 Dec 2026)
+
+`work/indochine-100k/aside-561.json`: 22 sheets to click (4 far from the hand points, 19 shape-gap, one in both).
+The three catalogue faults are not clicked; their fix is the record, read from the print.
+
+Why a new rule: the scan's ground scale is steady on clean sheets (262 sheets, median 8.539 m/px east, 8.487 m/px
+north), so a sheet needs only a shift in scan pixels. Where the stored box is the wrong shape, the box is at fault.
+
+* Points: the new ones only (tagged `round: 2`), 4 or more per sheet, none dropped. Earlier points are kept, not used.
+* Positions in metres; scan pixels as stored with each point. No rotation fitted.
+* **Check that can fail, 1:** fit shift plus separate east and north scale. Both scales within 3% of the clean-sheet
+  values (click noise alone gives about 1.3%).
+* **Check 2:** shift only, at the clean-sheet scale: each point against the median of the others. Median miss at most
+  500 m and largest at most 1000 m.
+* Both pass: the proposed placement is shift only at the clean-sheet scale. Otherwise "no verdict, needs a look".
+* Report only. Nothing is applied.
+* Script: `aside_fit_561.py` -> `aside-fit-561.json`, written before the clicks. On made-up points (2,000 trials each):
+  a good sheet passes 100% at 100 m click noise per axis, 96% at 200 m, 66% at 300 m; a 2 km stray point or a 6%
+  scale error passes at most 2%.
+* 15 of the 19 shape-gap sheets have a frame more than 3% off the normal pixel size (41 of all 348 do).

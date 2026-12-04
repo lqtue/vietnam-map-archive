@@ -1,0 +1,155 @@
+{
+ "scan_m_per_px": [
+  8.539,
+  8.487
+ ],
+ "clean_sheets": 262,
+ "click": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "why": "far from the hand points",
+   "odd_frame": false
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "why": "far from the hand points",
+   "odd_frame": false
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "why": "far from the hand points",
+   "odd_frame": false
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "why": "far from the hand points; shape gap 11.3%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "why": "shape gap 2.0%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+   "name": "Mon-Cay (E)",
+   "why": "shape gap 2.1%",
+   "odd_frame": false
+  },
+  {
+   "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+   "name": "Bun-Tai (E)",
+   "why": "shape gap 2.1%",
+   "odd_frame": false
+  },
+  {
+   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+   "name": "Muong-Tè (E)",
+   "why": "shape gap 2.2%",
+   "odd_frame": false
+  },
+  {
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "why": "shape gap 2.2%",
+   "odd_frame": false
+  },
+  {
+   "sheet": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
+   "name": "Phan Thiet (W)",
+   "why": "shape gap 2.2%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "edb34855-cc39-4b9b-83cd-113f5aafb505",
+   "name": "Vientiane Ban Keun (E)",
+   "why": "shape gap 2.5%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "name": "Quan-Ba (E)",
+   "why": "shape gap 2.8%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "name": "Ha-Lang (W)",
+   "why": "shape gap 3.4%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "name": "Phu Diên Châu (E)",
+   "why": "shape gap 3.5%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
+   "name": "Thanh Hoa (E)",
+   "why": "shape gap 4.1%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
+   "name": "Vinh (E)",
+   "why": "shape gap 4.4%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "name": "Sam-Neua (E)",
+   "why": "shape gap 4.4%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "why": "shape gap 6.4%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "why": "shape gap 8.6%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "why": "shape gap 10.4%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "why": "shape gap 19.1%",
+   "odd_frame": true
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "why": "shape gap 33.6%",
+   "odd_frame": true
+  }
+ ],
+ "no_click_catalogue_fault": [
+  {
+   "sheet": "329da7e0-8e4e-4b24-8928-ccac16a1e345",
+   "name": "Phu Diên Châu (W)"
+  },
+  {
+   "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
+   "name": "Kralanh (W)"
+  },
+  {
+   "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
+   "name": "Ban Khana (W)"
+  }
+ ]
+}
