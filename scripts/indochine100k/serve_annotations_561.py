@@ -21,7 +21,7 @@ stretch inside a sheet. A sheet whose own terrain fit differs from the borrowed 
 does not borrow by default: it opens in its own placement with a warning. Borrowing stops 2 sheets from your points. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
-import csv, html, json, os, re, sys, socket
+import csv, html, json, math, os, re, sys, socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote
