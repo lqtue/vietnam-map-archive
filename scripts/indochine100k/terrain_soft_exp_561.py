@@ -1,3 +1,5 @@
+"""Check before the pooled run: soft line field (colour difference from the local background) against two height-map
+targets, on 5 sheets. Run from the main checkout root with sheet ids as arguments (scans from terrain_fit_561.py fetch)."""
 import sys, json, math, numpy as np
 sys.path.insert(0,'/Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k')
 import terrain_fit_561 as T, osm_check_561 as O, terrain_pick_561 as P

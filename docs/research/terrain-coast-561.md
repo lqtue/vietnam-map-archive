@@ -144,3 +144,30 @@ Nothing is applied to any sheet from this step. It tells us which correction is 
    "terrain disagrees" or "flat", not left ambiguous. The list of non-accepted sheets is kept as a risk order for the
    approve page.
 8. **Report pooled numbers with and without the three design sheets** (Nong-Het W, Saravane E, Muong Het W).
+
+### Before the pooled run: what four more sheets showed (4 Dec 2026, `terrain_soft_exp_561.py`)
+Looked at full-resolution pieces of four Vietnam-side hilly sheets. There are **four drawing styles**, not two:
+- Cua Rao E (E): fine brown contours at 10 to 25 m, blue streams (a contour sheet).
+- Kon Plong (E) and Nong-Het (W): thick brown ridge lines, dashed blue drainage (form lines).
+- Quan-Ba (E) and Lang Son (E): almost blank paper, a few streams and trails, no terrain drawn (unsurveyed). Nothing to fit.
+
+**The hard colour masks are nearly empty at 1/3 scale** (blue under 0.1% of pixels even on the three sheets that fitted;
+brown 0.3 to 1.2%), because thin lines blur into the paper. The first three fits therefore rest on few pixels. Mask
+shares do not separate the styles (Nong-Het 0.54% brown, Lang Son blank 0.29%), so they cannot be the style flag.
+A soft field (colour difference from the local background, signed brown minus blue) replaces the hard masks.
+
+Soft field, 5 sheets, signed target (ridges positive, valleys negative); expected about +480 east, -26 north:
+
+| Sheet | Style | East m | North m | Correlation |
+|---|---|---|---|---|
+| Nong-Het (W) | form line | 412 | -51 | 0.16 |
+| Saravane (E) | form line | 409 | -77 | 0.07 |
+| Muong Het (W) | form line | 508 | -76 | 0.37 |
+| Cua Rao E (E) | contour | 512 | -26 | 0.09 |
+| Kon Plong (E) | form line | 181 | -155 | 0.16 |
+
+- The signed target works on the contour sheet too (512 east). The slope-magnitude target the advisor suggested for
+  contour sheets never found anything (every sheet hit the edge of the search window), so it is dropped.
+- Four of five land within about 100 m of +480 east. Kon Plong is 300 m off, with no sign yet whether that is noise or real.
+- Still needed before a pooled run: a style flag that works (blank sheets excluded by a measured rule, not by eye), the
+  null test, and the sub-pixel peak. The height-map download to disk is slow (about 15 MB a minute, 96 tiles).
