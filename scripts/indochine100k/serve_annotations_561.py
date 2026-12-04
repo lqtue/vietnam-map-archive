@@ -12,10 +12,15 @@ Key p = measure: click a feature on the old sheet, then the same feature on the 
 work/indochine-100k/approve-561-points.json as "how far the sheet must move from the LIVE placement" (east_m, north_m),
 with the scan pixel, so they survive a re-placement. While measuring, the sheet is shown in its LIVE placement and the
 terrain, shared-shift and median figures stay hidden until the sheet has 3 pairs. The reader sees the placement, so these are correction points,
-NOT a blind accuracy test. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
+NOT a blind accuracy test.
+View "from neighbour": a sheet with no points and no mark opens moved like the sheet(s) beside it that have 3+ points or
+that you marked ok. Pressing o records that move (move_m, from, steps = how many sheets away from your points) and jumps
+to the next sheet beside it. This is an eyeball confirmation of a borrowed shift, not a measurement, and it cannot show a
+stretch inside a sheet. A sheet whose own terrain fit differs from the borrowed move by more than 250 m (east or north)
+does not borrow by default: it opens in its own placement with a warning. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
-import csv, html, json, re, sys, socket
+import csv, html, json, os, re, sys, socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote
@@ -72,8 +77,15 @@ def warped(sid, which, width=OVW):
             rgb.putalpha(mask); rgb.save(out, "WEBP", quality=85)
         sw, ne = osm.unmerc(x0, y0), osm.unmerc(x1, y1)
         return out, {"bounds": [[sw[1], sw[0]], [ne[1], ne[0]]], "corners": [[d["wgs84"][c][1], d["wgs84"][c][0]] for c in CORNERS]}
-MARKS = D / "approve-561-marks.json"
-POINTS = D / "approve-561-points.json"
+STATE = Path(os.environ.get("APPROVE_STATE", D))          # set it to try the page without touching your marks
+MARKS = STATE / "approve-561-marks.json"
+POINTS = STATE / "approve-561-points.json"
+def box(d):
+    lo, la = zip(*(d["wgs84"][c] for c in CORNERS))
+    return min(lo), max(lo), min(la), max(la)
+def beside(a, b):      # the two sheets share an edge (same test as neighbour_test_561.py)
+    x0, x1, y0, y1 = box(a); u0, u1, v0, v1 = box(b); ox, oy = min(x1, u1) - max(x0, u0), min(y1, v1) - max(y0, v0)
+    return (abs(ox) < 0.03 and oy > 0.5 * min(y1 - y0, v1 - v0)) or (abs(oy) < 0.03 and ox > 0.5 * min(x1 - x0, u1 - u0))
 FIT = {r["sheet"]: [r["east_m"], r["north_m"]] for r in json.loads((HERE.parents[2] / "work/indochine-100k/terrain-pool-read-561.json").read_text())["rows"] if r["accepted"]}
 def points():
     return json.loads(POINTS.read_text()) if POINTS.exists() else {}
@@ -114,6 +126,7 @@ def order():
     for x in out:
         if x["placed"]:
             lon, lat = sheets[x["id"]]["wgs84"]["NW"]; x["nw"] = [lat, lon]; x["terrain"] = FIT.get(x["id"])
+            x["nb"] = [t for t in sheets if t != x["id"] and beside(sheets[x["id"]], sheets[t])]
     return out
 def marks():
     return json.loads(MARKS.read_text()) if MARKS.exists() else {}
@@ -147,22 +160,38 @@ bases[0][1].addTo(m);const grp=LL.layerGroup().addTo(m),pg=LL.layerGroup().addTo
 function bm(){bases[B][1].remove();B=1-B;bases[B][1].addTo(m);bases[B][1].bringToBack();$('bl').textContent=bases[B][0]}
 function blend(){if(io){io.setOpacity($('op').value/100);io.getElement().style.mixBlendMode=$('mul').checked?'multiply':'normal'}}
 let busy=0;
-async function draw(){grp.clearLayers();io=null;HALF=null;const x=LST[ix];$('msg').style.display='none';$('wl').textContent=NM[W2];drawPts();
+async function draw(){grp.clearLayers();io=null;LOADED=null;HALF=null;const x=LST[ix];$('msg').style.display='none';$('wl').textContent=NM[W2];drawPts();
  if(!x.placed){$('msg').innerHTML='<b>No placement for this sheet.</b><br>Press <b>n</b> or the right arrow.';$('msg').style.display='block';return}
  const my=++busy;$('msg').textContent='loading the sheet (first time takes a few seconds)…';$('msg').style.display='block';
- const V=W2=='mine'?'live':W2,Q=ME?'?sharp':'';
+ const V=SHIFTED.includes(W2)?'live':W2,Q=ME?'?sharp':'';
  const r=await fetch('/ov/'+V+'/'+x.id+'.json'+Q);if(my!=busy)return;if(!r.ok){$('msg').textContent='could not load: '+(await r.text());return}
  const j=await r.json();if(my!=busy)return;$('msg').style.display='none';
  VS=[j.corners[0][0]-x.nw[0],j.corners[0][1]-x.nw[1]];
- if(W2=='mine'){const s=med(pairs());VS=[s[1]/110574,s[0]/(111320*Math.cos(x.nw[0]*Math.PI/180))];
+ if(SHIFTED.includes(W2)){const s=moveFor(W2,x);VS=[s[1]/110574,s[0]/(111320*Math.cos(x.nw[0]*Math.PI/180))];
   const mv=c=>[c[0]+VS[0],c[1]+VS[1]];j.bounds=j.bounds.map(mv);j.corners=j.corners.map(mv)}
- io=LL.imageOverlay('/ov/'+V+'/'+x.id+'.webp'+Q,j.bounds,{opacity:$('op').value/100,className:'sheet-img'}).addTo(grp);
+ LOADED=x.id;io=LL.imageOverlay('/ov/'+V+'/'+x.id+'.webp'+Q,j.bounds,{opacity:$('op').value/100,className:'sheet-img'}).addTo(grp);
  io.on('load',blend);LL.polygon(j.corners,{color:COL[W2],weight:2,fill:false,interactive:false}).addTo(grp);
  j.corners.forEach(c=>LL.circleMarker(c,{radius:4,interactive:false,color:'#000',weight:1,fillColor:COL[W2],fillOpacity:1}).addTo(grp));
- if(!x.fit){m.fitBounds(j.bounds);x.fit=1}
- const nx=LST[ix+1];if(!ME&&nx&&nx.placed)fetch('/ov/'+(nx.outlier?'terr':'corr')+'/'+nx.id+'.json')}
+ if(!x.fit){m.fitBounds(j.bounds);x.fit=1}}
 function setw(w){W2=w;draw()}
-const NM={terr:'terrain',corr:'shared (option C)',live:'live',mine:'your points'},COL={terr:'#1565d8',corr:'#18a028',live:'#d81e1e',mine:'#e69500'};
+const NM={terr:'terrain',corr:'shared (option C)',live:'live',mine:'your points',nb:'from neighbour',kept:'the one you ok\'d'},
+ COL={terr:'#1565d8',corr:'#18a028',live:'#d81e1e',mine:'#e69500',nb:'#8e24aa',kept:'#000'},SHIFTED=['mine','nb','kept'];
+let LOADED=null,HIST=[],BYID={};
+// a sheet can lend its position if it has 3+ points, or you marked it ok with a shifted placement showing
+function source(id){const P=((PT[id]||{}).pairs||[]).filter(p=>p.view=='live'),k=MK[id];
+ if(P.length>=3){const s=med(P);return {id,move:s,pts:true,steps:0,far:Math.round(Math.max(...P.map(p=>Math.hypot(p.east_m-s[0],p.north_m-s[1]))))}}
+ if(k&&k.mark=='ok'&&k.view!='live'&&k.move_m)return {id,move:k.move_m,pts:false,steps:k.steps||0};
+ return null}
+function nbMove(x){const S=(x.nb||[]).map(source).filter(Boolean);if(!S.length)return null;
+ const P=S.filter(s=>s.pts),U=P.length?P:S;       // sheets you measured beat sheets you only ok'd
+ const mv=[mid(U.map(s=>s.move[0])),mid(U.map(s=>s.move[1]))],t=x.terrain;
+ return {move:mv,from:U.map(s=>BYID[s.id].name),steps:1+Math.min(...U.map(s=>s.steps)),far:Math.max(0,...U.map(s=>s.far||0)),
+  clash:!!t&&Math.max(Math.abs(t[0]-mv[0]),Math.abs(t[1]-mv[1]))>250,agree:!!t&&Math.max(Math.abs(t[0]-mv[0]),Math.abs(t[1]-mv[1]))<=250}}
+const moveFor=(w,x)=>w=='mine'?med(pairs()):w=='kept'?MK[x.id].move_m:nbMove(x).move;
+const kept=x=>MK[x.id]&&MK[x.id].mark=='ok'&&MK[x.id].move_m;
+const waiting=x=>x.placed&&!MK[x.id]&&!((PT[x.id]||{}).pairs||[]).length&&nbMove(x)!=null&&!nbMove(x).clash;
+function first(x){if(ME)return 'live';if(!x.placed)return 'corr';if(kept(x))return 'kept';
+ if(((PT[x.id]||{}).pairs||[]).length>=3)return 'mine';if(waiting(x))return 'nb';return x.outlier?'terr':'corr'}
 const pairs=()=>(PT[LST[ix].id]||{}).pairs||[];
 const mid=a=>{a=[...a].sort((p,q)=>p-q);const k=a.length>>1;return a.length%2?a[k]:(a[k-1]+a[k])/2};
 const med=P=>[mid(P.map(p=>p.east_m)),mid(P.map(p=>p.north_m))];
@@ -170,6 +199,10 @@ const fmt=(e,n)=>`${Math.abs(Math.round(e))} m ${e<0?'W':'E'}, ${Math.abs(Math.r
 function drawPts(){pg.clearLayers();const x=LST[ix],P=x.placed?pairs():[];$('mb').className=ME?'np':'';
  $('pts').style.display=ME||P.length?'block':'none';const hide=ME&&P.length<3;
  $('grp').textContent=x.group.slice(2)+(x.note&&!hide?' — '+x.note:'');if(!x.placed)return;
+ const n=!ME&&!MK[x.id]&&!P.length?nbMove(x):null;
+ if(n&&n.clash)$('grp').textContent=`CHECK: neighbour ${n.from.join(', ')} says ${fmt(...n.move)}, but this sheet's own terrain says ${fmt(...x.terrain)} (c to compare)`;
+ else if(W2=='nb'&&!ME){const q=nbMove(x);if(q)$('grp').textContent=`from neighbour: ${fmt(...q.move)} — as ${q.from.join(', ')}`+
+  (q.steps>1?` (${q.steps} sheets from your points)`:'')+(q.far>150?` (its points disagree by up to ${q.far} m)`:'')+(q.agree?' — its own terrain agrees':' — no terrain check')}
  for(const [k,p] of P.entries()){const a=p.old_live,b=p.modern;
   LL.polyline([a,b],{color:'#ffd400',weight:2,interactive:false}).addTo(pg);
   LL.circleMarker(a,{radius:5,color:'#d81e1e',fill:false,interactive:false}).bindTooltip(String(k+1),{permanent:true}).addTo(pg);
@@ -181,7 +214,7 @@ function drawPts(){pg.clearLayers();const x=LST[ix],P=x.placed?pairs():[];$('mb'
  if(hide)t+=`\n\n${3-P.length} more before the comparison shows`;
  else{t+=`\nshared shift: about ${fmt(480,-26)}`;if(x.terrain)t+=`\nterrain:      ${fmt(...x.terrain)}`}
  t+='\n\np measure on/off · u undo last · Esc drop half pair';$('pts').textContent=t}
-function measure(){ME=!ME;if(!ME)HALF=null;W2=ME?'live':LST[ix].outlier?'terr':'corr';$('map').style.cursor=ME?'crosshair':'';m.doubleClickZoom[ME?'disable':'enable']();draw()}
+function measure(){ME=!ME;if(!ME)HALF=null;W2=first(LST[ix]);$('map').style.cursor=ME?'crosshair':'';m.doubleClickZoom[ME?'disable':'enable']();draw()}
 function savePts(){const x=LST[ix];return fetch('/api/points',{method:'POST',body:JSON.stringify({id:x.id,name:x.name,pairs:pairs()})})}
 function peek(on){if(io)io.setOpacity(on?0.08:$('op').value/100)}
 m.on('click',e=>{if(!ME||!io)return;const x=LST[ix],c=[e.latlng.lat,e.latlng.lng];
@@ -190,20 +223,33 @@ m.on('click',e=>{if(!ME||!io)return;const x=LST[ix],c=[e.latlng.lat,e.latlng.lng
  P.pairs.push({...HALF,modern:c,east_m:Math.round((c[1]-a[1])*111320*Math.cos(a[0]*Math.PI/180)),north_m:Math.round((c[0]-a[0])*110574),t:new Date().toISOString()});
  HALF=null;peek(false);savePts();if(W2=='mine')draw();else drawPts()});
 function undo(){const x=LST[ix];if(HALF){HALF=null;peek(false)}else if(pairs().length){PT[x.id].pairs.pop();savePts()}
- if(W2=='mine'&&!pairs().length)setw('live');else if(W2=='mine')draw();else drawPts()}
-function cycle(){if(ME)return;const o=LST[ix].outlier?['terr','corr','live']:['corr','live'];if(LST[ix].placed&&pairs().length)o.unshift('mine');setw(o[(o.indexOf(W2)+1)%o.length])}
+ if(W2=='mine'&&!pairs().length)setw(first(LST[ix]));else if(W2=='mine')draw();else drawPts()}
+function cycle(){if(ME)return;const x=LST[ix],o=x.outlier?['terr','corr','live']:['corr','live'];if(!x.placed)return;
+ if(nbMove(x))o.unshift('nb');if(pairs().length)o.unshift('mine');if(kept(x))o.unshift('kept');setw(o[(o.indexOf(W2)+1)%o.length])}
 function lst(){list.innerHTML=LST.map((x,k)=>`<div class="${k==ix?'cur':''}" onclick="ix=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${MK[x.id]?'['+MK[x.id].mark+']':''}</div>`).join('')}
 function show(){const x=LST[ix];$('nm').textContent=(ix+1)+'/'+LST.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
  $('st').textContent=MK[x.id]?'marked: '+MK[x.id].mark:'';$('note').value=MK[x.id]?MK[x.id].note||'':'';$('prog').textContent=Object.keys(MK).length+' marked';
- for(const y of LST)y.fit=0;W2=ME?'live':x.outlier?'terr':'corr';lst();draw()}
-function go(d){ix=Math.max(0,Math.min(LST.length-1,ix+d));show()}
-async function mark(k){const x=LST[ix];MK[x.id]={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()};
- await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...MK[x.id]})});go(1)}
+ for(const y of LST)y.fit=0;W2=first(x);lst();draw()}
+function go(d){if(d<0&&HIST.length)ix=HIST.pop();else ix=Math.max(0,Math.min(LST.length-1,ix+d));show()}
+// after a mark on a borrowed or lending sheet, walk to the next sheet beside it that is waiting for a position
+function onward(from){const W=LST.map((y,k)=>[y,k]).filter(([y])=>y.id!=from.id&&waiting(y));if(!W.length)return null;
+ const d=y=>Math.hypot(y.nw[0]-from.nw[0],y.nw[1]-from.nw[1])-((from.nb||[]).includes(y.id)?100:0);
+ return W.sort((a,b)=>d(a[0])-d(b[0]))[0][1]}
+async function mark(k){const x=LST[ix];
+ if(k=='ok'&&ME){measure();return}                        // look at the moved sheet first, then press o again
+ if(k=='ok'&&x.placed&&LOADED!=x.id)return;               // not on screen yet
+ const rec={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()},was=W2;
+ if(x.placed){rec.move_m=[Math.round(VS[1]*111320*Math.cos(x.nw[0]*Math.PI/180)),Math.round(VS[0]*110574)];
+  const n=was=='nb'?nbMove(x):null;if(n){rec.from=n.from;rec.steps=n.steps}else if(was=='kept'){rec.from=MK[x.id].from;rec.steps=MK[x.id].steps}}
+ MK[x.id]=rec;await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...rec})});
+ const j=x.placed&&(was=='nb'||k=='ok')?onward(x):null;
+ if(j==null)go(1);else{HIST.push(ix);ix=j;show()}}
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='checkbox'&&e.target.type!='range')return;
  const k=e.key;if(k=='o')mark('ok');else if(k=='f')mark('flag');else if(k=='n')mark('place');else if(k=='c')cycle();else if(k=='p')measure();else if(k=='u'||k=='Backspace')undo();else if(k=='Escape'&&HALF){HALF=null;peek(false);drawPts()}
  else if(k=='s')bm();else if(k=='m'){$('mul').checked=!$('mul').checked;blend()}else if(k=='ArrowRight')go(1);else if(k=='ArrowLeft')go(-1)});
 (async()=>{LST=await (await fetch('/api/order')).json();MK=await (await fetch('/api/marks')).json();PT=await (await fetch('/api/points')).json();
- const f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
+ for(const x of LST)BYID[x.id]=x;
+ let f=LST.findIndex(waiting);if(f<0)f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
 </script>"""
 def ann(sid, which):
     d = placement(sid, which)
@@ -244,7 +290,7 @@ class H(BaseHTTPRequestHandler):
                 else: P.pop(sid, None)
                 POINTS.write_text(json.dumps(P, indent=1))
             return self._send(200, "{}", "application/json")
-        m = marks(); m[b["id"]] = {k: b[k] for k in ("mark", "note", "name", "view", "t")}
+        m = marks(); m[b["id"]] = {k: b[k] for k in ("mark", "note", "name", "view", "t", "move_m", "from", "steps") if k in b}
         MARKS.write_text(json.dumps(m, indent=1)); self._send(200, "{}", "application/json")
     def do_OPTIONS(self): self._send(204, "", "text/plain")
     def do_GET(self):

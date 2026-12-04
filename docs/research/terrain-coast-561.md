@@ -294,3 +294,12 @@ fit, which is where borrowing would matter.
 
 One pair, hand points (exploratory): Attopeu (W) and (E) medians are about 370 m apart, against about 1,390 m from (E) to
 option C. That supports borrowing inside the Laos cluster, on one pair. All six Attopeu points lie in the top half.
+
+### "From neighbour" view on the approve page (4 Dec 2026, added before any use)
+A sheet with no points and no mark opens moved like the sheet(s) beside it that have 3+ points, or that were marked ok.
+`o` saves the move with `from` and `steps` (sheets away from hand points) and jumps to the next one beside it.
+- A sheet whose own terrain fit differs from the borrowed move by more than 250 m (east or north) does not borrow by
+  default. Found on a test with copied state: three `o` presses carried a shaky 1107 m two sheets on, to Saravane (E),
+  whose terrain says about 409 m.
+- A borrowed `o` is an **eyeball confirmation, not a measurement**. It cannot show a stretch inside a sheet, and on the
+  221 sheets with no terrain fit nothing else checks it. Do not quote it as accuracy.
