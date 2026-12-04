@@ -601,3 +601,25 @@ labels read on Phong-Saly (W) (250 to 287.5, 1500 to 1550).
   (exploratory; odd frames there are held at their east and north edges, a pattern found after round two).
 * These 24 already confirmed the turn, so this is a fresh test of the whole grid placement (position, size, shear),
   not of the turn. Phong-Saly (W) had a reviewed slanted quad already in the live placement.
+
+### Step 2 result: **pass** (`grid_place_561.py` -> `grid-place-561.json`, 5 Dec 2026)
+
+72 points, 24 sheets, one shared shift each, left-one-sheet-out.
+
+| | Grid | Live box |
+|---|---|---|
+| Median point miss | **173 m** | 266 m |
+| 75th percentile | 360 m | 536 m |
+| Sheets where it is closer | **22 of 24** | |
+| Shared shift (east, north) | +453, +34 m | +454, -7 m |
+
+* Bar was 25% lower and 16 of 24; got 35% lower and 22.
+* **Round two (exploratory; frames held east and north, no points of their own used):** median miss, live -> grid:
+  Tourakom (W) 9,213 -> 435 m, Vang Vieng (W) 5,308 -> 495, Kompong Som (W) 3,406 -> 1,545, Svay-Rieng (E) 3,031 -> 215,
+  Keng Kabao 2,605 -> 313, Savannakhet 2,074 -> 282, Tri Binh (W) 550 -> 97, Phan Thiet (E) 541 -> 179.
+* **South Laos (4 sheets) is not explained:** still 1.1 to 1.3 km from the shared shift. A separate cause.
+* Limits: one reader's points; the shared shift is fitted to the same clicks (left one sheet out); no datum is named on
+  the sheets, so one shift for the whole series is an assumption; the north shift moved from -7 to +34 m, so the
+  north value is still not settled. Frame residual is zero because the stored pixel corners form a parallelogram: it
+  is not a check.
+* Nothing applied. Next: grid corners for all 348 as a dry run, with odd frames settled from the print.
