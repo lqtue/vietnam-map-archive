@@ -562,3 +562,17 @@ north by an angle that grows with distance from the central meridian. The round-
 * **So what:** the live placement draws each frame as a north-up latitude/longitude box. That cannot hold a frame that
   sits on the grid. Option C alone leaves this error in. Next: place frames from the grid itself. Datum, ellipsoid and
   the grid numbers of each sheet are still to be settled.
+
+## Grid placement, step 1: predictions written before the run (5 Dec 2026)
+
+Correction to the "lead" above: the projection was already on record (`osm-check-561.md`: Bonne, Clarke ellipsoid,
+origin 115 G east of Paris; `indochine100k_georef.py` notes the slanted graticule and fixes a few sheets). What is new
+is that the other sheets are still drawn as north-up boxes, and the test showing the turn in the hand points.
+
+Setup: stored grades (Paris) -> degrees Greenwich; Bonne, Clarke 1880 IGN, `lat_1` 17.1, `lon_0` 115 G Paris,
+`x_0` 700 km, `y_0` 1000 km. Sheet cells: x from 25 + 37.5k km (37.5 wide), y from 50m km (50 tall), anchored on the
+labels read on Phong-Saly (W) (250 to 287.5, 1500 to 1550).
+
+* **Prediction 1:** stored width in grades is within 2% of 37.5 km at the sheet's latitude, height within 2% of 50 km.
+* **Prediction 2:** for those sheets, the stored box centre projects to within 1 km of a cell centre.
+* Sheets failing either are odd sizes, catalogue faults, or evidence against the idea. Counted and listed.
