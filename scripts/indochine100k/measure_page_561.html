@@ -15,9 +15,9 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
  <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
-<div id="keys"><b>TODAY shows the wrong place? Drag the right map until it matches.</b><br>Towns: crossroads, stations, bridges, temples, forts. Hills: tops, ridge bends, stream forks. Not river bends. Scroll to zoom, drag to move.<br>
+<div id="keys"><b>TODAY shows the wrong place? Drag the right map until it matches.</b><br>Towns: crossroads, stations, bridges, temples, forts. Hills: stream forks, tops (the right side shows the height under your mouse), bends of a border. Not river bends. Scroll to zoom, drag to move.<br>
 <span class="k">u</span> undo · <span class="k">n</span> nothing to click here · <span class="k">Enter</span> next sheet ·
-<span class="k">x</span> leave this sheet · <span class="k">←</span><span class="k">→</span> other sheets · <span class="k">s</span> satellite / street map / relief</div>
+<span class="k">x</span> leave this sheet · <span class="k">←</span><span class="k">→</span> other sheets · <span class="k">s</span> satellite / contour map / borders / relief</div>
 <script>
 const $=id=>document.getElementById(id), NEED=4;
 // the four quarters the page takes you to (across, down); inside each it frames the busiest part, not blank paper
@@ -40,7 +40,11 @@ const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false,scrollWh
 const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const relief=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:15,attribution:'Esri World Hillshade'});
-const BASES=[['satellite',esri],['street map',osm],['relief (hill shapes)',relief]];
+const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'});
+const BASES=[['satellite',esri],['contour map',topo],['street map and borders',osm],['relief (hill shapes)',relief]];
+// the height under the pointer on TODAY, to match the numbers printed beside peaks on the old sheet
+const tip=L.tooltip({direction:'top',offset:[0,-12]});let asking=false;
+
 esri.addTo(B);A.setView([16,106],6);B.setView([16,106],6);
 const ga=L.layerGroup().addTo(A), gb=L.layerGroup().addTo(B), sheet=L.layerGroup().addTo(A);
 let S=[], PT={}, k=0, spot=0, half=null, loading=false, turn=0, lock=false, base=0, off=[0,0];   // off: today minus old sheet, degrees
@@ -73,6 +77,12 @@ function draw(){
  if(half)dot(ga,half,pairs().length+1,'#c00');
  say();
 }
+B.on('mousemove',async e=>{
+ if(asking)return;asking=true;
+ try{const j=await (await fetch(`/api/height?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)).json();
+  if(j.m==null)tip.remove();else tip.setLatLng(e.latlng).setContent(`${j.m} m`).addTo(B)}finally{asking=false}
+});
+B.on('mouseout',()=>tip.remove());
 async function show(){
  const my=++turn, x=S[k];half=null;VIEW=[];off=[0,0];loading=true;spot=pairs().length;sheet.clearLayers();$('msg').textContent='';draw();
  const r=await fetch(`/ov/live/${x.id}.json?sharp`);if(my!=turn)return;

@@ -266,6 +266,17 @@ document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.t
  for(const x of LST)BYID[x.id]=x;
  let f=LST.findIndex(todo);if(f<0)f=LST.findIndex(waiting);if(f<0)f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
 </script>"""
+_DEM = None
+def height(lat, lon):
+    """Height today at a point, metres (Copernicus GLO-30 tiles on disk; a surface model, so tree tops count). None off the tiles."""
+    global _DEM
+    import rasterio
+    tile = f"Copernicus_DSM_COG_10_N{math.floor(lat):02d}_00_E{math.floor(lon):03d}_00_DEM.tif"
+    if not (D / "dem-glo30" / tile).exists(): return None
+    with LOCK:
+        if _DEM is None: _DEM = rasterio.open(D / "dem-glo30/all.vrt")
+        h = float(next(_DEM.sample([(lon, lat)]))[0])
+    return round(h) if h > -1000 else None
 def ann(sid, which):
     d = placement(sid, which)
     iiif = f"https://iiif.maparchive.vn/iiif/{sid}"
@@ -322,6 +333,9 @@ class H(BaseHTTPRequestHandler):
                 b = path.read_bytes(); self.send_response(200)
                 for k, v in (("Content-Type", "image/webp"), ("Content-Length", str(len(b))), ("Cache-Control", "max-age=600")): self.send_header(k, v)
                 self.end_headers(); self.wfile.write(b); return
+            if p == "api/height":
+                q = dict(kv.split("=") for kv in self.path.split("?")[1].split("&"))
+                return self._send(200, json.dumps({"m": height(float(q["lat"]), float(q["lon"]))}), "application/json")
             if p == "api/order": return self._send(200, json.dumps(order()), "application/json")
             if p == "api/points": return self._send(200, json.dumps(points()), "application/json")
             if p == "api/marks": return self._send(200, json.dumps(marks()), "application/json")

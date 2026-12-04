@@ -471,3 +471,9 @@ Check 1 cannot reject a stored scale that is itself close to 3%. Cut written bef
   toward the stored box, which works against the idea under test.
 * **Correction:** only 6 of the shape-gap sheets are clearly wider or taller than their box allows (10% and over); it
   is not "most of them".
+
+### Heights on the measure page (added during round two, 4 Dec 2026)
+
+The right pane now shows the Copernicus GLO-30 height under the pointer and offers a contour map (OpenTopoMap), so
+a printed spot height can be matched to a summit. It is a surface model (tree tops count). Round-two points picked
+this way lean on the same height data as the terrain fit, so they are not independent of it.
