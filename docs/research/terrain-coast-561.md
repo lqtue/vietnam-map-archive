@@ -94,3 +94,31 @@ sea mask against height-map sea)
 **Verdict by the pre-set rules:** terrain meets the location rule on all three sheets and misses the peak rule on all
 three because of how the rule is scaled; coast is killed. Neither corrects a single sheet better than the shared shift
 yet.
+
+## Step 2 (4 Dec 2026, option A): pool the terrain fit over every hilly sheet. Rules fixed before the run
+Question: does the east/north shift vary across the edition (region, latitude, longitude)? If it does, a regional
+correction beats one number. If not, the shared shift stays.
+
+**Sheets.** All 348 stored placements; relief (p95 - p5 of height inside the rim quad) at least 300 m; the 3 sheets
+already fitted are included. Height map: Copernicus GLO-30 tiles downloaded once to `work/indochine-100k/dem-glo30/`
+(untracked, free, no account), so the null below is cheap.
+
+**A proper peak test replaces the mis-scaled ratio.** For each sheet, besides the real fit (best correlation within +-2 km),
+fit the same sheet field against the height-map feature map taken from 8 other places: offsets of 8 km in the 8 compass
+directions (the terrain next door, the same search). A sheet is **accepted** if its real best correlation is higher than all 8
+null bests. (Chance of passing with no signal: 1 in 9.) Also kept per sheet: top-half and bottom-half fits.
+
+**Reads.** On the accepted sheets only:
+1. Pooled median and 95% bootstrap interval of east and north (5000 resamples, seed 20261204). Compare with the shared
+   +480 / -26.
+2. Does it vary? Per-sheet east (and north) against latitude and longitude of the sheet centre (least squares slope with a
+   bootstrap interval) and between the groups Laos, Cambodia, Vietnam (centre in the country's box, listed in the script).
+   Between-sheet spread against measurement noise, from the half-to-half differences (noise of one sheet's fit is the
+   standard deviation of half differences over 2).
+3. Sheets that also have clicks: fit against clicks, as before (k clicks, tolerance 2 x 230 / sqrt k).
+
+**Kill.** Fewer than 30 sheets accepted: the pool is too thin to say anything regional; stop and keep the shared shift.
+**Region verdict.** A slope or group difference counts only if its 95% interval excludes zero AND the between-sheet
+spread is at least 1.5 times the measurement noise. Otherwise: one shared shift is enough, and the per-sheet scatter
+(about 230 m) is not terrain-visible.
+Nothing is applied to any sheet from this step. It tells us which correction is worth building.
