@@ -28,6 +28,16 @@ Terrain: blurred brown-line density on the scan against slope magnitude of the h
 match of the contour mask near the peak, with a vertical offset of 0 to 20 m free (canopy bias in the surface model).
 Peak sharpness = best cost against the best cost at least 200 m away.
 
+## What the scan actually shows (looked at one full-resolution piece of Nong-Het (W) before building the matcher)
+The upland sheets are not printed with 25 m contours. They carry brown branching ridge and spur lines, blue dashed
+drainage lines, printed spot heights and green height tints. So the terrain witness matches **brown ridge-line density
+and blue drainage-line density** to the height map, not contour lines at printed levels. This changes the method, not
+the pass rules. Implementation: field = blur(brown mask) - blur(blue mask) at 1/3 scan size (about 26 m per pixel);
+height-map feature = band-pass of the elevation (sigma 4 px minus sigma 12 px: ridges positive, valleys negative);
+normalised correlation over +-80 px (about 2 km) of translation; peak cost = 1 - correlation; "cost ratio" = best cost
+over best cost at least 200 m from it (clear peak: at most 0.85). Also fitted on the top and bottom halves separately,
+as a stability check (not a pass rule).
+
 ## Pass rules
 **Primary (large compared with the noise): recover the shared offset.** A sheet passes if its fit lands within 300 m of
 (+480, -26) and the peak is clear (best cost at most 0.85 of the best cost 200 m or more away).
