@@ -385,3 +385,23 @@ the printed frame by more than 2% (`work/indochine-100k/shape-gap-561.json`; cut
 values): Tourakom (W) 34%, Vang Vieng (W) 19%, Kompong Som (W) 11%, Keng Kabao 10%, Svay-Rieng (E) 9%,
 Savannakhet 6%, Sam-Neua (E) 4% and 12 more under 4.5%. Sam-Neua (E) was marked "map off to the north" by eye.
 These should be left out of any blanket shift until each is looked at. The cause is not yet checked sheet by sheet.
+
+## Tick check on all sheets: rule, written before the run (4 Dec 2026)
+
+Report only. East-west only (top and bottom longitude ticks). Population: the 348 sheets of `correction-561-d-table.csv`.
+Only the two Attopeu halves had been read when this was written.
+
+* **Edge accepted:** 3 or more ticks, largest fit residual at most 5 px (as before); a window with any missing tile is
+  ignored. **Sheet read:** both edges accepted.
+* **The check that can fail:** two sheets side by side print the same meridian at their shared corners. Partners are
+  found from the stored grades (top latitude and shared longitude each within 0.02 grade). A pair agrees if the
+  tick values differ by at most 100 m at the top and at the bottom.
+* **Method trusted** only if at least 4 in 5 pairs with both sheets read agree. If not, report that and nothing else.
+* **A sheet's read counts** if it agrees with at least one partner. Read sheets with no read partner, and read sheets
+  that agree with none, are listed apart.
+* **Reported:** read, rejected and failed counts; at the four corners, stored minus ticks: the mean (a shift could
+  absorb it) and the largest departure from the mean (no shift can); median and 90th percentile of both; the 19
+  shape-gap sheets as their own group.
+* **Limits:** the search window is about 460 m either side, so a sheet further out comes back "not read", never
+  "fine". No label is read, so a sheet wrong by a whole 0.1 grade looks right (Ban Khana (W), Kralanh (W) in
+  longitude). Latitude is not checked.
