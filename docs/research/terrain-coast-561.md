@@ -329,3 +329,22 @@ nothing to gain in the hills. About 1 sheet in 10 is over 500 m off whatever the
 6. A plane in latitude and longitude is used instead of one shift only if its leave-one-out median miss is at least 50 m lower.
 7. Any measured sheet over 500 m from the chosen shift keeps its own hand value and is listed.
 These are correction points by one reader, not a blind accuracy test.
+
+### What gap should halves show? Printed longitude ticks, ONE pair so far (4 Dec 2026)
+`tick_edges_561.py` -> `tick-edges-561.json`, Attopeu (W) and (E). Fit residuals 0.8 to 2.7 px.
+
+| Longitude of the neatline, grades | W half, left | W half, right | E half, left | E half, right |
+|---|---|---|---|---|
+| Top edge, from ticks | 115.77388 | 116.16147 | 116.16136 | 116.54836 |
+| Bottom edge, from ticks | 115.77233 | 116.15831 | 116.15884 | 116.54472 |
+| Stored (one value, top and bottom) | 115.7725 | 116.1614 | 116.1589 | 116.5485 |
+
+- **The halves meet.** The shared edge agrees to about 10 m at the top and 50 m at the bottom, so the expected gap is 0
+  and the live overlap (about 230 m on this pair) is a placement error.
+- **The stored box is the wrong shape.** It gives the top and bottom of a side one longitude. The printed meridians lean
+  against the frame (150 to 310 m between top and bottom), as on a conic projection, and the stored width is also off.
+  Stored minus ticks: -234 m to +363 m at the corners. No single shift fixes that.
+- The mean over the four corners is small (about +40 m), so this does **not** explain the 5" left in the shared shift.
+- Not done: latitude (side ticks), any other pair, the whole series.
+- It also means careful hand points on one sheet can disagree by a few hundred metres, so the failed 150 m spread rule
+  does not by itself mean bad clicking.

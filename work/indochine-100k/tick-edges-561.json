@@ -1,0 +1,46 @@
+{
+ "03d7e00d-4057-4585-a0da-dedccbb0a5cc": {
+  "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+  "name": "Attopeu (W)",
+  "top": {
+   "ok": true,
+   "ticks": 4,
+   "max_residual_px": 2.7,
+   "left_grade": 115.77388,
+   "right_grade": 116.16147,
+   "stored_minus_ticks_left_m": -131,
+   "stored_minus_ticks_right_m": -5
+  },
+  "bottom": {
+   "ok": true,
+   "ticks": 4,
+   "max_residual_px": 1.9,
+   "left_grade": 115.77233,
+   "right_grade": 116.15831,
+   "stored_minus_ticks_left_m": 19,
+   "stored_minus_ticks_right_m": 301
+  }
+ },
+ "e4bde047-eb08-4db5-a7b2-c91464f63073": {
+  "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
+  "name": "Attopeu (E)",
+  "top": {
+   "ok": true,
+   "ticks": 4,
+   "max_residual_px": 0.8,
+   "left_grade": 116.16136,
+   "right_grade": 116.54836,
+   "stored_minus_ticks_left_m": -234,
+   "stored_minus_ticks_right_m": 9
+  },
+  "bottom": {
+   "ok": true,
+   "ticks": 4,
+   "max_residual_px": 1.0,
+   "left_grade": 116.15884,
+   "right_grade": 116.54472,
+   "stored_minus_ticks_left_m": 11,
+   "stored_minus_ticks_right_m": 363
+  }
+ }
+}
