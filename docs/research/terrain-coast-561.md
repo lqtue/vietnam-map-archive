@@ -430,7 +430,8 @@ Only the two Attopeu halves had been read when this was written.
 The three catalogue faults are not clicked; their fix is the record, read from the print.
 
 Why a new rule: the scan's ground scale is steady on clean sheets (262 sheets, median 8.539 m/px east, 8.487 m/px
-north), so a sheet needs only a shift in scan pixels. Where the stored box is the wrong shape, the box is at fault.
+north), so where a stored box is the wrong shape, a shift in scan pixels may serve. This holds only where the box is
+shown to be wrong; for several sheets an earlier review found real print distortion and the box right.
 
 * Points: the new ones only (tagged `round: 2`), 4 or more per sheet, none dropped. Earlier points are kept, not used.
 * Positions in metres; scan pixels as stored with each point. No rotation fitted.
@@ -455,3 +456,18 @@ Check 1 cannot reject a stored scale that is itself close to 3%. Cut written bef
 * A sheet stays on the click list only if check 1 rejects its stored scale in **at least 80%** of trials.
   Phong-Saly (W), Tri Binh (W) and Russey Chrum (W) stay whatever the number: their question is the shift (check 2).
 * A dropped sheet goes to the approve list on option C, labelled "shape gap below what 4 clicks can resolve".
+
+**Result** (`aside_power_561.py` -> `aside-power-561.json`; 60 residuals, median 241 m, 6.7% over 1 km):
+
+* **10 sheets stay on the click list:** Phong-Saly (W), Tri Binh (W), Russey Chrum (W) (shift question); Kompong Som (W),
+  Savannakhet, Svay-Rieng (E), Keng Kabao, Vang Vieng (W), Tourakom (W) (stored scale 10% to 34% off, rejected in every
+  trial); Phan Thiet (E) (3.7%, at the 80% cut).
+* **12 go back to the approve list** on option C, labelled "shape gap below what 4 clicks can resolve"
+  (`aside-561.json`, `to_approve_below_resolution`). Most of them are in `SOURCE_REVIEWED_AXES_DISAGREE`: real print
+  distortion, box confirmed. Sam-Neua (E) keeps its "map off to the north" mark.
+* **Expect strays:** check 2 fails about 28% of good sheets from noise alone, so about 3 of the 10 may come back
+  "needs a look".
+* **Bias:** the right pane opens at the live placement and then carries the first pair's offset. Both pull a click
+  toward the stored box, which works against the idea under test.
+* **Correction:** only 6 of the shape-gap sheets are clearly wider or taller than their box allows (10% and over); it
+  is not "most of them".

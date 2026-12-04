@@ -36,7 +36,7 @@ function busiest(img,bounds){          // coloured pixels = water, contours, veg
   return best.ll});
 }
 const A=L.map('old',{zoomSnap:1,doubleClickZoom:false,attributionControl:false});
-const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false});
+const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false,scrollWheelZoom:'center',touchZoom:'center'});   // or zooming would shift the offset
 const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const relief=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:15,attribution:'Esri World Hillshade'});
@@ -53,6 +53,7 @@ B.on('moveend',()=>locked(()=>{A.setZoom(B.getZoom(),{animate:false});const a=A.
 const mine=id=>((PT[id]||{}).pairs||[]).filter(p=>p.round==2);
 const pairs=()=>mine(S[k].id);
 const full=o=>mine(o.id).length>=NEED;
+const LEFT='left561', left=()=>JSON.parse(localStorage.getItem(LEFT)||'[]'), leave=id=>localStorage.setItem(LEFT,JSON.stringify([...new Set([...left(),id])]));
 function aim(at){          // open TODAY by the offset of the nearest point already placed on this sheet
  const near=pairs().map(p=>[A.distance(at,p.old_live),p]).sort((a,b)=>a[0]-b[0])[0];
  if(near){const p=near[1];off=[p.modern[0]-p.old_live[0],p.modern[1]-p.old_live[1]]}
@@ -99,9 +100,9 @@ document.addEventListener('keydown',e=>{
  if(e.key=='u'||e.key=='Backspace'){if(half)half=null;else if(pairs().length){const P=PT[S[k].id].pairs;P.splice(P.lastIndexOf(pairs().at(-1)),1);spot=pairs().length;save();go()}draw()}
  else if(e.key=='n'&&!loading&&pairs().length<NEED){half=null;spot++;go();draw()}
  else if(e.key=='Enter'){if(pairs().length>=NEED)step(1);else $('msg').textContent='a sheet needs 4 points, or press x to skip it'}
- else if(e.key=='x'){if(pairs().length>=NEED)$('msg').textContent='this sheet already has its points: press Enter';else step(1)}
+ else if(e.key=='x'){if(pairs().length>=NEED)$('msg').textContent='this sheet already has its points: press Enter';else{leave(S[k].id);step(1)}}
  else if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1);
  else if(e.key=='s'){B.removeLayer(BASES[base][1]);base=(base+1)%BASES.length;BASES[base][1].addTo(B);$('which').textContent=BASES[base][0]}
 },true);
-(async()=>{A.keyboard.disable();B.keyboard.disable();await list();k=S.findIndex(x=>!full(x));if(k<0)k=0;show()})();
+(async()=>{A.keyboard.disable();B.keyboard.disable();await list();k=S.findIndex(x=>!full(x)&&!left().includes(x.id));if(k<0)k=0;show()})();
 </script></body></html>

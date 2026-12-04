@@ -1,0 +1,207 @@
+{
+ "residuals": 60,
+ "residual_sd_m": [
+  336,
+  401
+ ],
+ "rows": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "stored_scale_off": 0.0049,
+   "check1_rejects_stored": 0.151,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "stored_scale_off": 0.0028,
+   "check1_rejects_stored": 0.145,
+   "check2_fails_by_noise": 0.286,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "stored_scale_off": 0.0057,
+   "check1_rejects_stored": 0.16,
+   "check2_fails_by_noise": 0.289,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "stored_scale_off": 0.1139,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.285,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "stored_scale_off": 0.0372,
+   "check1_rejects_stored": 0.804,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": true,
+   "click": true
+  },
+  {
+   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+   "name": "Mon-Cay (E)",
+   "stored_scale_off": 0.0185,
+   "check1_rejects_stored": 0.256,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+   "name": "Bun-Tai (E)",
+   "stored_scale_off": 0.0275,
+   "check1_rejects_stored": 0.487,
+   "check2_fails_by_noise": 0.286,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+   "name": "Muong-Tè (E)",
+   "stored_scale_off": 0.0234,
+   "check1_rejects_stored": 0.363,
+   "check2_fails_by_noise": 0.288,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "stored_scale_off": 0.0138,
+   "check1_rejects_stored": 0.194,
+   "check2_fails_by_noise": 0.285,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
+   "name": "Phan Thiet (W)",
+   "stored_scale_off": 0.0355,
+   "check1_rejects_stored": 0.759,
+   "check2_fails_by_noise": 0.284,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "edb34855-cc39-4b9b-83cd-113f5aafb505",
+   "name": "Vientiane Ban Keun (E)",
+   "stored_scale_off": 0.0252,
+   "check1_rejects_stored": 0.373,
+   "check2_fails_by_noise": 0.284,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "name": "Quan-Ba (E)",
+   "stored_scale_off": 0.0338,
+   "check1_rejects_stored": 0.66,
+   "check2_fails_by_noise": 0.288,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "name": "Ha-Lang (W)",
+   "stored_scale_off": 0.0392,
+   "check1_rejects_stored": 0.794,
+   "check2_fails_by_noise": 0.287,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "name": "Phu Diên Châu (E)",
+   "stored_scale_off": 0.0365,
+   "check1_rejects_stored": 0.749,
+   "check2_fails_by_noise": 0.292,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
+   "name": "Thanh Hoa (E)",
+   "stored_scale_off": 0.0323,
+   "check1_rejects_stored": 0.637,
+   "check2_fails_by_noise": 0.285,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
+   "name": "Vinh (E)",
+   "stored_scale_off": 0.0356,
+   "check1_rejects_stored": 0.758,
+   "check2_fails_by_noise": 0.288,
+   "reviewed_real_distortion": true,
+   "click": false
+  },
+  {
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "name": "Sam-Neua (E)",
+   "stored_scale_off": 0.0294,
+   "check1_rejects_stored": 0.544,
+   "check2_fails_by_noise": 0.291,
+   "reviewed_real_distortion": false,
+   "click": false
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "stored_scale_off": 0.1006,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "stored_scale_off": 0.1103,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.282,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "stored_scale_off": 0.1103,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "stored_scale_off": 0.1885,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.279,
+   "reviewed_real_distortion": false,
+   "click": true
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "stored_scale_off": 0.3345,
+   "check1_rejects_stored": 1.0,
+   "check2_fails_by_noise": 0.283,
+   "reviewed_real_distortion": false,
+   "click": true
+  }
+ ]
+}
