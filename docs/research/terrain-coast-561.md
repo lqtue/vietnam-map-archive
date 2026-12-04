@@ -547,3 +547,18 @@ north by an angle that grows with distance from the central meridian. The round-
   95% interval from 5,000 bootstrap draws of sheets (seed 20261212).
 * **Pass:** the interval excludes 0 and includes 1. Otherwise the idea is dropped for rotation.
 * Round two, exploratory only: the same fitted angles, and its verdicts stand whatever comes out.
+
+### Result: the turn is real (`grid_turn_561.py` -> `grid-turn-561.json`, 5 Dec 2026)
+
+* **Passes.** Slope of fitted on predicted over the 24 round-one sheets: 1.13, 95% 0.99 to 1.78. 22 of 24 turn the
+  predicted way. Predicted turns run from -1.5 degrees (Phong-Saly) to +0.8 (Qui Nhon).
+* Per-point scatter about each round-one sheet's own shift: median 213 m without the turn, 169 m with it (not part of
+  the pre-set test).
+* **Round two, second reading** (made after the test passed, same rule, no free parameter): **6 of 10 pass**, first
+  reading 4. Gained: Phan Thiet (E), Tourakom (W). Still no verdict: Phong-Saly (W) (east scale, map covers only the
+  east third), Russey Chrum (W), Vang Vieng (W), Kompong Som (W) (stray points). The first reading stays on record.
+* The Bonne grid is not conformal, so a frame is sheared as well as turned; one angle is an approximation (on made-up
+  grid points, predicted and rigid-fit angles differ by 4 to 8%).
+* **So what:** the live placement draws each frame as a north-up latitude/longitude box. That cannot hold a frame that
+  sits on the grid. Option C alone leaves this error in. Next: place frames from the grid itself. Datum, ellipsoid and
+  the grid numbers of each sheet are still to be settled.

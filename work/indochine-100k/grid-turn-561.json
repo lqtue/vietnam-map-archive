@@ -1,0 +1,473 @@
+{
+ "confirming_slope": 1.128,
+ "slope_95": [
+  0.985,
+  1.777
+ ],
+ "pass": true,
+ "same_sign_sheets": 22,
+ "round_one": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "predicted_deg": -1.526,
+   "fitted_deg": -1.503,
+   "spread_m": 24710
+  },
+  {
+   "sheet": "9d1d3a7d-0d52-4120-9e37-e375ade1581f",
+   "name": "Dinh-Lâp (E)",
+   "predicted_deg": 0.462,
+   "fitted_deg": 0.521,
+   "spread_m": 32669
+  },
+  {
+   "sheet": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
+   "name": "Vinh (W)",
+   "predicted_deg": -0.148,
+   "fitted_deg": -0.474,
+   "spread_m": 30448
+  },
+  {
+   "sheet": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
+   "name": "Ha Tinh (W)",
+   "predicted_deg": 0.07,
+   "fitted_deg": 0.315,
+   "spread_m": 38306
+  },
+  {
+   "sheet": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
+   "name": "Tchépone (W)",
+   "predicted_deg": 0.073,
+   "fitted_deg": 0.449,
+   "spread_m": 20404
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "predicted_deg": 0.763,
+   "fitted_deg": 1.01,
+   "spread_m": 12556
+  },
+  {
+   "sheet": "5621306f-dcbe-4580-a51f-54c9cbcb30f3",
+   "name": "Kompong Sralao (E)",
+   "predicted_deg": -0.031,
+   "fitted_deg": -0.878,
+   "spread_m": 22908
+  },
+  {
+   "sheet": "9038fcc1-e05b-4217-92a5-1942e2b0da80",
+   "name": "Lovéa (E)",
+   "predicted_deg": -0.651,
+   "fitted_deg": -0.912,
+   "spread_m": 31869
+  },
+  {
+   "sheet": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
+   "name": "Ban Tur (W)",
+   "predicted_deg": 0.543,
+   "fitted_deg": 0.965,
+   "spread_m": 36212
+  },
+  {
+   "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+   "name": "Qui Nhon (E)",
+   "predicted_deg": 0.803,
+   "fitted_deg": 0.852,
+   "spread_m": 21663
+  },
+  {
+   "sheet": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
+   "name": "Phnom Deck (E)",
+   "predicted_deg": -0.195,
+   "fitted_deg": -0.079,
+   "spread_m": 16140
+  },
+  {
+   "sheet": "6ef896bf-d4cf-4202-b402-7693d70154bc",
+   "name": "Beng Lovéa (W)",
+   "predicted_deg": -0.121,
+   "fitted_deg": -0.03,
+   "spread_m": 39539
+  },
+  {
+   "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+   "name": "Krau Chmar (E)",
+   "predicted_deg": -0.045,
+   "fitted_deg": 0.021,
+   "spread_m": 36876
+  },
+  {
+   "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
+   "name": "Kompong Chhnang (W)",
+   "predicted_deg": -0.242,
+   "fitted_deg": -0.728,
+   "spread_m": 16507
+  },
+  {
+   "sheet": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c",
+   "name": "Phnom Leach (E)",
+   "predicted_deg": -0.461,
+   "fitted_deg": -2.968,
+   "spread_m": 19810
+  },
+  {
+   "sheet": "190264be-7e68-4c88-97be-e6287e832a3f",
+   "name": "Haut-Donnaï (E)",
+   "predicted_deg": 0.394,
+   "fitted_deg": 0.075,
+   "spread_m": 28897
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "predicted_deg": -0.533,
+   "fitted_deg": -2.013,
+   "spread_m": 28403
+  },
+  {
+   "sheet": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
+   "name": "Phnom Penh (E)",
+   "predicted_deg": -0.161,
+   "fitted_deg": -0.678,
+   "spread_m": 31414
+  },
+  {
+   "sheet": "d1db5882-a158-43d8-8ae8-420b57f13919",
+   "name": "Blao (W)",
+   "predicted_deg": 0.303,
+   "fitted_deg": 0.25,
+   "spread_m": 27472
+  },
+  {
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "predicted_deg": 0.641,
+   "fitted_deg": 0.692,
+   "spread_m": 24623
+  },
+  {
+   "sheet": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
+   "name": "Svay-Rieng (W)",
+   "predicted_deg": -0.101,
+   "fitted_deg": -0.093,
+   "spread_m": 32606
+  },
+  {
+   "sheet": "9e32a541-d9e6-4515-ab83-2976881acd06",
+   "name": "Trang Bang (E)",
+   "predicted_deg": 0.093,
+   "fitted_deg": -0.205,
+   "spread_m": 24428
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "predicted_deg": -0.498,
+   "fitted_deg": -0.977,
+   "spread_m": 33716
+  },
+  {
+   "sheet": "0215f697-358e-4649-959a-5e1da59921a0",
+   "name": "Kampot (E)",
+   "predicted_deg": -0.279,
+   "fitted_deg": -0.306,
+   "spread_m": 36658
+  }
+ ],
+ "round_two_exploratory": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "predicted_deg": -1.518,
+   "fitted_deg": -2.175,
+   "spread_m": 25999
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "predicted_deg": 0.782,
+   "fitted_deg": 1.169,
+   "spread_m": 24802
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "predicted_deg": -0.526,
+   "fitted_deg": -0.416,
+   "spread_m": 37693
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "predicted_deg": 0.494,
+   "fitted_deg": 1.259,
+   "spread_m": 36376
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "predicted_deg": -0.248,
+   "fitted_deg": -0.514,
+   "spread_m": 32376
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "predicted_deg": -0.025,
+   "fitted_deg": 0.05,
+   "spread_m": 31595
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "predicted_deg": -0.271,
+   "fitted_deg": 0.05,
+   "spread_m": 39024
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "predicted_deg": -0.49,
+   "fitted_deg": -0.646,
+   "spread_m": 42921
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "predicted_deg": -1.13,
+   "fitted_deg": -0.867,
+   "spread_m": 33354
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "predicted_deg": -1.113,
+   "fitted_deg": -0.875,
+   "spread_m": 37997
+  }
+ ],
+ "round_two_turned": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "ok": false,
+   "first_ok": false,
+   "miss_m": [
+    512,
+    279,
+    159,
+    100
+   ],
+   "first_miss_m": [
+    1110,
+    619,
+    271,
+    271
+   ],
+   "fitted_m_per_px": [
+    8.904,
+    8.441
+   ]
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "ok": true,
+   "first_ok": true,
+   "miss_m": [
+    11,
+    81,
+    273,
+    171
+   ],
+   "first_miss_m": [
+    296,
+    460,
+    546,
+    337
+   ],
+   "fitted_m_per_px": [
+    8.425,
+    8.456
+   ]
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "ok": false,
+   "first_ok": false,
+   "miss_m": [
+    165,
+    833,
+    165,
+    1825
+   ],
+   "first_miss_m": [
+    152,
+    1153,
+    152,
+    1625
+   ],
+   "fitted_m_per_px": [
+    9.154,
+    8.574
+   ]
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "ok": true,
+   "first_ok": false,
+   "miss_m": [
+    418,
+    259,
+    487,
+    259
+   ],
+   "first_miss_m": [
+    705,
+    471,
+    795,
+    471
+   ],
+   "fitted_m_per_px": [
+    8.603,
+    8.404
+   ]
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "ok": true,
+   "first_ok": true,
+   "miss_m": [
+    233,
+    185,
+    161,
+    248
+   ],
+   "first_miss_m": [
+    357,
+    276,
+    269,
+    351
+   ],
+   "fitted_m_per_px": [
+    8.595,
+    8.512
+   ]
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "ok": true,
+   "first_ok": true,
+   "miss_m": [
+    183,
+    137,
+    158,
+    137
+   ],
+   "first_miss_m": [
+    178,
+    145,
+    153,
+    143
+   ],
+   "fitted_m_per_px": [
+    8.513,
+    8.478
+   ]
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "ok": true,
+   "first_ok": true,
+   "miss_m": [
+    225,
+    263,
+    196,
+    91
+   ],
+   "first_miss_m": [
+    81,
+    222,
+    217,
+    47
+   ],
+   "fitted_m_per_px": [
+    8.566,
+    8.46
+   ]
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "ok": false,
+   "first_ok": false,
+   "miss_m": [
+    1377,
+    357,
+    2886,
+    1050
+   ],
+   "first_miss_m": [
+    1355,
+    340,
+    2841,
+    1049
+   ],
+   "fitted_m_per_px": [
+    8.234,
+    8.324
+   ]
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "ok": false,
+   "first_ok": false,
+   "miss_m": [
+    712,
+    333,
+    1321,
+    333
+   ],
+   "first_miss_m": [
+    220,
+    326,
+    1563,
+    220
+   ],
+   "fitted_m_per_px": [
+    8.706,
+    8.487
+   ]
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "ok": true,
+   "first_ok": false,
+   "miss_m": [
+    734,
+    315,
+    262,
+    338
+   ],
+   "first_miss_m": [
+    458,
+    347,
+    581,
+    746
+   ],
+   "fitted_m_per_px": [
+    8.556,
+    8.453
+   ]
+  }
+ ]
+}
