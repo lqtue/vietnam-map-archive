@@ -31,9 +31,14 @@ CACHE_DIR = TILE_CACHE
 def _r2_tile_url(url: str) -> str:
     """Our tiles also sit on an R2 custom domain that does not go through the
     Worker, so it does not count against the Worker's daily request quota.
-    Opt in with VMA_TILES_R2=1; the cache key stays the original URL."""
+
+    On by default. The free plan's 100k requests a day is shared by this Worker
+    and the site's Pages Functions; on 2026-12-04 local crop runs used it up
+    and maparchive.vn served 404 on every page until the reset. Set
+    VMA_TILES_R2=0 only to test the Worker itself. The cache key stays the
+    original URL."""
     pre = "https://iiif.maparchive.vn/iiif/"
-    if os.environ.get("VMA_TILES_R2") and url.startswith(pre):
+    if os.environ.get("VMA_TILES_R2", "1") != "0" and url.startswith(pre):
         return "https://tiles.maparchive.vn/tiles/" + url[len(pre):]
     return url
 
