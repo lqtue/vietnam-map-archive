@@ -629,3 +629,24 @@ standard box (Kompong Som (W), Svay-Rieng (E)) passes it. The frame test is the 
 
 * Frame check on the 24 (more than 2.5% from the scan scale after mapping to the cell): Kompong Som (W) (7.48, 8.45 m/px).
   They were scored as mapped, as the rule said.
+
+## Grid placement, step 3: the height witness (rule written before any grid terrain fit, 5 Dec 2026)
+
+The terrain witness uses no hand clicks. `grid_terrain_561.py` runs the same fit as `terrain_pool_561.py` with one
+change: a scan pixel's latitude/longitude comes from the grid mapping instead of the live box. Old result files are not
+touched. Check first: its `live` mode must reproduce stored rows.
+
+* **Set:** sheets accepted by the stored live fit AND by the grid fit AND whose frame fits its cell (grid ground size
+  per pixel within 2.5% of the scan scale). Each sheet is compared with itself. Odd frames are exploratory (held at
+  east and north edges).
+* **Primary:** spread = median over sheets of the distance of the sheet's shift from the pooled median shift.
+  **Pass:** the spread is lower under grid AND fewer sheets lie over 250 m east or north of the pooled median.
+  **Kill:** the spread is not lower (then no 348 dry run).
+* **Secondary, with the expected direction:** median paired change in correlation peak is above 0; no fewer sheets pass
+  the null test; Vang Vieng (W) passes; of the 23 old terrain outliers, at least 12 are turned 0.4 degrees or more or
+  have an odd frame, and at most half stay outliers.
+* **Turn test:** slope (Theil-Sen) of top-half minus bottom-half east shift on the predicted turn. Expected: under
+  live, about +436 m per degree with the 95% interval excluding 0; under grid, the interval contains 0. If so, the old
+  one-sheet noise figure (188.6 m, from half differences) was partly the turn.
+* **North drift:** Theil-Sen slope of the grid north shift on latitude. Only if its interval excludes 0, fit a
+  3-parameter datum shift; keep it only if its leave-one-out median miss is at least 10% below a flat shift's.
