@@ -272,7 +272,9 @@ fail, **not a blind test**.
 ### First hand points: three southern Laos sheets, 3 pairs each (4 Dec 2026)
 `score_hand_points_561.py` -> `hand-points-score-561.json`. All three: **correction points only** (farthest point 301, 354
 and 832 m from the sheet's median; the rule needs 150). No verdict on terrain or option C.
-Seen after scoring, not part of the rule: all 9 points move east by 638 to 1939 m, more than option C (about 490).
+Seen after scoring, not part of the rule: all 13 points move east by 638 to 1939 m, more than option C (about 490).
+A fourth sheet came in later, Haute Sé Kong (E), 4 pairs: median 1580 E / -312 N (terrain 1521 / -337), farthest 378 m, so
+also correction points only.
 East changes with position inside a sheet (Attopeu (W) 1354 m in the west to 1876 m in the east), so one shift may not fit
 these sheets; 3 points cannot tell a stretch from click error.
 
