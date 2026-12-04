@@ -477,3 +477,13 @@ Check 1 cannot reject a stored scale that is itself close to 3%. Cut written bef
 The right pane now shows the Copernicus GLO-30 height under the pointer and offers a contour map (OpenTopoMap), so
 a printed spot height can be matched to a summit. It is a surface model (tree tops count). Round-two points picked
 this way lean on the same height data as the terrain fit, so they are not independent of it.
+
+## Lead, NOT tested: the sheets print a kilometre grid, and the frame sits on it (5 Dec 2026)
+
+Seen on one scan, Phong-Saly (W): header "Projection Bonne (Mo: 115 G, Lo: 19 G)", "Quadrillage kilométrique Bonne,
+origine de la chiffraison 700 km Ouest, 1000 km Sud"; frame corners labelled 250 K to 287 K 5 and 1500 K to 1550 K
+(37.5 by 50 km, which at 8.54 m per pixel is the usual 4,400 by 5,900 px frame). Meridians cross the frame at a lean.
+So the frame is a rectangle in the grid, not a latitude/longitude box, which is what the stored placement assumes.
+Smallest test: place the 24 hand sheets from their grid values (inverse Bonne) and see whether the hand points then
+scatter less around one shift than they do now. Kill: no smaller. Not run; the datum, the ellipsoid and whether every
+sheet follows this index are all unchecked.
