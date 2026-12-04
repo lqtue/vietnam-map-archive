@@ -10,7 +10,8 @@ Open http://127.0.0.1:8797/ and pick a sheet, or http://127.0.0.1:8797/approve f
 work/indochine-100k/approve-561-marks.json in the main checkout).
 Key p = measure: click a feature on the old sheet, then the same feature on the satellite. Pairs are saved to
 work/indochine-100k/approve-561-points.json as "how far the sheet must move from the LIVE placement" (east_m, north_m),
-with the scan pixel, so they survive a re-placement. The reader sees the placement, so these are correction points,
+with the scan pixel, so they survive a re-placement. While measuring, the sheet is shown in its LIVE placement and the
+terrain, shared-shift and median figures stay hidden until the sheet has 3 pairs. The reader sees the placement, so these are correction points,
 NOT a blind accuracy test. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
@@ -164,18 +165,20 @@ const mid=a=>{a=[...a].sort((p,q)=>p-q);const k=a.length>>1;return a.length%2?a[
 const med=P=>[mid(P.map(p=>p.east_m)),mid(P.map(p=>p.north_m))];
 const fmt=(e,n)=>`${Math.abs(Math.round(e))} m ${e<0?'W':'E'}, ${Math.abs(Math.round(n))} m ${n<0?'S':'N'}`;
 function drawPts(){pg.clearLayers();const x=LST[ix],P=x.placed?pairs():[];$('mb').className=ME?'np':'';
- $('pts').style.display=ME||P.length?'block':'none';if(!x.placed)return;
+ $('pts').style.display=ME||P.length?'block':'none';const hide=ME&&P.length<3;
+ $('grp').textContent=x.group.slice(2)+(x.note&&!hide?' — '+x.note:'');if(!x.placed)return;
  for(const [k,p] of P.entries()){const a=p.old_live,b=p.modern;
   LL.polyline([a,b],{color:'#ffd400',weight:2,interactive:false}).addTo(pg);
   LL.circleMarker(a,{radius:5,color:'#d81e1e',fill:false,interactive:false}).bindTooltip(String(k+1),{permanent:true}).addTo(pg);
   LL.circleMarker(b,{radius:5,color:'#00c8ff',fill:false,interactive:false}).addTo(pg)}
  let t=ME?(HALF?'now click the SAME feature on the SATELLITE (Esc cancels)':'click a feature on the OLD SHEET'):'';
  t+='\nmove the sheet needs (from live):';P.forEach((p,k)=>t+=`\n ${k+1}. ${fmt(p.east_m,p.north_m)}`);
- if(P.length){const s=med(P);t+=`\nyour median: ${fmt(...s)}`;
+ if(P.length&&!hide){const s=med(P);t+=`\nyour median: ${fmt(...s)}`;
   if(P.length>1)t+=`\nfarthest point from median: ${Math.round(Math.max(...P.map(p=>Math.hypot(p.east_m-s[0],p.north_m-s[1]))))} m`}
- t+=`\nshared shift: about ${fmt(480,-26)}`;if(x.terrain)t+=`\nterrain:      ${fmt(...x.terrain)}`;
- t+='\n\np measure on/off · u undo last · c view';$('pts').textContent=t}
-function measure(){ME=!ME;if(!ME)HALF=null;$('map').style.cursor=ME?'crosshair':'';m.doubleClickZoom[ME?'disable':'enable']();draw()}
+ if(hide)t+=`\n\n${3-P.length} more before the comparison shows`;
+ else{t+=`\nshared shift: about ${fmt(480,-26)}`;if(x.terrain)t+=`\nterrain:      ${fmt(...x.terrain)}`}
+ t+='\n\np measure on/off · u undo last · Esc drop half pair';$('pts').textContent=t}
+function measure(){ME=!ME;if(!ME)HALF=null;W2=ME?'live':LST[ix].outlier?'terr':'corr';$('map').style.cursor=ME?'crosshair':'';m.doubleClickZoom[ME?'disable':'enable']();draw()}
 function savePts(){const x=LST[ix];return fetch('/api/points',{method:'POST',body:JSON.stringify({id:x.id,name:x.name,pairs:pairs()})})}
 function peek(on){if(io)io.setOpacity(on?0.08:$('op').value/100)}
 m.on('click',e=>{if(!ME||!io)return;const x=LST[ix],c=[e.latlng.lat,e.latlng.lng];
@@ -185,11 +188,11 @@ m.on('click',e=>{if(!ME||!io)return;const x=LST[ix],c=[e.latlng.lat,e.latlng.lng
  HALF=null;peek(false);savePts();if(W2=='mine')draw();else drawPts()});
 function undo(){const x=LST[ix];if(HALF){HALF=null;peek(false)}else if(pairs().length){PT[x.id].pairs.pop();savePts()}
  if(W2=='mine'&&!pairs().length)setw('live');else if(W2=='mine')draw();else drawPts()}
-function cycle(){const o=LST[ix].outlier?['terr','corr','live']:['corr','live'];if(LST[ix].placed&&pairs().length)o.unshift('mine');setw(o[(o.indexOf(W2)+1)%o.length])}
+function cycle(){if(ME)return;const o=LST[ix].outlier?['terr','corr','live']:['corr','live'];if(LST[ix].placed&&pairs().length)o.unshift('mine');setw(o[(o.indexOf(W2)+1)%o.length])}
 function lst(){list.innerHTML=LST.map((x,k)=>`<div class="${k==ix?'cur':''}" onclick="ix=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${MK[x.id]?'['+MK[x.id].mark+']':''}</div>`).join('')}
 function show(){const x=LST[ix];$('nm').textContent=(ix+1)+'/'+LST.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
  $('st').textContent=MK[x.id]?'marked: '+MK[x.id].mark:'';$('note').value=MK[x.id]?MK[x.id].note||'':'';$('prog').textContent=Object.keys(MK).length+' marked';
- for(const y of LST)y.fit=0;W2=x.outlier?'terr':'corr';lst();draw()}
+ for(const y of LST)y.fit=0;W2=ME?'live':x.outlier?'terr':'corr';lst();draw()}
 function go(d){ix=Math.max(0,Math.min(LST.length-1,ix+d));show()}
 async function mark(k){const x=LST[ix];MK[x.id]={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()};
  await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...MK[x.id]})});go(1)}

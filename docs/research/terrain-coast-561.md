@@ -210,7 +210,7 @@ poorer than whole-sheet fits, so it is an over-estimate. Better read: whole-shee
 Style (contour or form line) was **not** flagged, so the "holds within one style" condition was not tested.
 
 **A coherent cluster the rule does not see.** 104 of 127 sheets sit within 250 m of the pool median in both axes. 23 do not.
-Eight in southern Laos and the Annamite border (about 14.6 to 16.0 N, 106.7 to 107.4 E) sit 1.0 to 1.9 km east:
+Seven in southern Laos and the Annamite border (about 14.6 to 16.0 N, 106.7 to 107.4 E) sit 1.0 to 1.9 km east:
 
 | Sheet | East m | North m | Correlation |
 |---|---|---|---|
@@ -260,5 +260,11 @@ Files: `correction_561_d.py`, `correction-561-d-table.csv`. Copies only; nothing
 `serve_annotations_561.py`, key `p`: click a feature on the old sheet, then the same feature on the satellite. Saved to
 `approve-561-points.json` as the move from the LIVE placement (`east_m`, `north_m`, same sign as the terrain fit and the
 shared shift), with the scan pixel, so the pairs survive a re-placement. The page shows the sheet's median and can show
-the sheet moved by it. The reader sees the placement, the terrain figure and the shared shift while clicking, so these
-are **correction points, not an accuracy test**; they cannot be quoted as a check on option C or on terrain.
+the sheet moved by it. While measuring, the sheet is shown in its LIVE placement and the terrain, shared-shift and
+median figures are hidden until 3 pairs.
+
+**Rule, written before any point was clicked.** A sheet is a hand check if it has 3 or more pairs and all lie within
+150 m of their median. Its median supports terrain if within 250 m of the terrain fit in both east and north, supports
+option C if within 250 m of option C in both; if both or neither, no verdict. Otherwise the pairs are correction points
+only. The reader has already been told the cluster's terrain figures (1.0 to 1.9 km east), so this is a check that could
+fail, **not a blind test**.
