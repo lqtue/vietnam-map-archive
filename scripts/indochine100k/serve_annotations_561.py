@@ -25,7 +25,42 @@ for f in sorted(D.glob("*-*-*-*-*.json")):
     d = json.loads(f.read_text())
     if isinstance(d, dict) and "wgs84" in d and "corners" in d and (D / "correction-561-c" / f.name).exists():
         sheets[f.stem] = d
-import time
+sizes = {}
+import time, threading, importlib.util, io
+import numpy as np
+from PIL import Image, ImageDraw
+_spec = importlib.util.spec_from_file_location("osm", HERE.parent / "osm_check_561.py"); osm = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(osm)
+CACHE = D / "approve-cache"; CACHE.mkdir(exist_ok=True); LOCK = threading.Lock(); OVW = 1400
+def placement(sid, which):
+    return sheets[sid] if which == "live" else json.loads((D / "correction-561-c" / f"{sid}.json").read_text())
+def overview(sid):
+    """The whole sheet at about 1400 px wide, from the R2 tile pyramid (cached on disk)."""
+    f = CACHE / f"{sid}.jpg"
+    if not f.exists():
+        base = f"https://iiif.maparchive.vn/iiif/{sid}"; info = T.get_image_info(base); sizes[sid] = (info["width"], info["height"])
+        im = T.fetch_crop_level0(base, 0, 0, info["width"], info["height"], OVW, max_workers=6).convert("RGB"); im.save(f, quality=88)
+        (CACHE / f"{sid}.size").write_text(f"{info['width']} {info['height']}")
+    w, h = map(int, (CACHE / f"{sid}.size").read_text().split()); sizes[sid] = (w, h)
+    return Image.open(f), w, h
+def warped(sid, which):
+    """PNG warped to Web-Mercator-aligned axes, transparent outside the rim quad, and its lat/lon bounds."""
+    d = placement(sid, which); out = CACHE / f"{sid}.{which}.webp"
+    with LOCK:
+        im, w, h = overview(sid); k = im.width / w
+        M, Mi = osm.fit(d)
+        mx = [osm.merc(*d["wgs84"][c]) for c in CORNERS]
+        x0, x1 = min(a for a, b in mx), max(a for a, b in mx); y0, y1 = min(b for a, b in mx), max(b for a, b in mx)
+        ow = OVW; oh = max(2, round(ow * (y1 - y0) / (x1 - x0))); sx = (x1 - x0) / ow; sy = (y1 - y0) / oh
+        # output (u,v) -> mercator (x0+u*sx, y1-v*sy) -> source px (Mi) -> overview px (k)
+        A = Mi[:2] * k; a, b, c = A[0][0] * sx, -A[0][1] * sy, A[0][0] * x0 + A[0][1] * y1 + A[0][2] * 1
+        dd, e, f = A[1][0] * sx, -A[1][1] * sy, A[1][0] * x0 + A[1][1] * y1 + A[1][2] * 1
+        if not out.exists():
+            rgb = im.transform((ow, oh), Image.AFFINE, (a, b, c, dd, e, f), resample=Image.BILINEAR)
+            mask = Image.new("L", (ow, oh), 0)
+            ImageDraw.Draw(mask).polygon([((m[0] - x0) / sx, (y1 - m[1]) / sy) for m in mx], fill=255)
+            rgb.putalpha(mask); rgb.save(out, "WEBP", quality=85)
+        sw, ne = osm.unmerc(x0, y0), osm.unmerc(x1, y1)
+        return out, {"bounds": [[sw[1], sw[0]], [ne[1], ne[0]]], "corners": [[d["wgs84"][c][1], d["wgs84"][c][0]] for c in CORNERS]}
 MARKS = D / "approve-561-marks.json"
 KNOWN_BAD = ("Phu Diên Châu (W)", "Ban Khana (W)", "Kralanh (W)")
 def order():
@@ -47,38 +82,57 @@ def order():
 def marks():
     return json.loads(MARKS.read_text()) if MARKS.exists() else {}
 APPROVE = r"""<!doctype html><meta charset=utf-8><title>Approve 561</title>
+<link rel=stylesheet href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>body{margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100vh}
 #bar{padding:6px 10px;background:#f4f1ea;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 button{font:14px system-ui;padding:5px 10px;cursor:pointer}.ok{background:#b8e6b8}.fl{background:#f5b5b5}.np{background:#f5dd9a}
-#f{flex:1;border:0}#note{width:260px}#list{max-height:30vh;overflow:auto;font-size:12px;background:#fff;border-bottom:1px solid #ccc;display:none}
-#list div{padding:2px 8px;cursor:pointer}#list div.cur{background:#dde}</style>
+#map{flex:1}#note{width:200px}#list{max-height:30vh;overflow:auto;font-size:12px;background:#fff;border-bottom:1px solid #ccc;display:none}
+#list div{padding:2px 8px;cursor:pointer}#list div.cur{background:#dde}#msg{position:absolute;z-index:999;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffc;padding:20px;font-size:18px;display:none}
+.sheet-img{transition:none}</style>
 <div id=bar><b id=nm></b> <span id=grp></span> <span id=st></span>
 <button onclick="go(-1)">&larr;</button><button onclick="go(1)">&rarr;</button>
 <button class=ok onclick="mark('ok')">ok (o)</button><button class=fl onclick="mark('flag')">flag (f)</button><button class=np onclick="mark('place')">needs hand placement (n)</button>
-<input id=note placeholder="note (optional)"> view: <select id=view onchange="show()"><option value=both>both (corrected on top)<option value=corr>corrected<option value=live>live</select>
-<button onclick="list.style.display=list.style.display=='block'?'none':'block'">list</button> <span id=prog></span> <a id=ext target=_blank style="display:none">open in new tab</a></div>
-<div id=list></div><iframe id=f allow="local-network-access *; local-network *; loopback-network *"></iframe>
+<input id=note placeholder="note">
+<button onclick="setw(W=='corr'?'live':'corr')">placement: <b id=wl>corrected</b> (c)</button>
+<button onclick="bm(1)">basemap: <b id=bl>satellite</b> (s)</button>
+<label><input type=checkbox id=mul checked onchange="blend()"> see-through paper (m)</label>
+opacity <input type=range id=op min=0 max=100 value=80 oninput="blend()" style="width:90px">
+<button onclick="list.style.display=list.style.display=='block'?'none':'block'">list</button> <span id=prog></span></div>
+<div id=list></div><div style="position:relative;flex:1;display:flex"><div id=map></div><div id=msg></div></div>
 <script>
-let L=[],M={},i=0;const $=id=>document.getElementById(id),list=$('list');
-async function init(){L=await (await fetch('/api/order')).json();M=await (await fetch('/api/marks')).json();
- const first=L.findIndex(x=>!M[x.id]);i=first<0?0:first;draw();show()}
-function draw(){list.innerHTML=L.map((x,k)=>`<div class="${k==i?'cur':''}" onclick="i=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${M[x.id]?'['+M[x.id].mark+']':''}</div>`).join('')}
-function show(){const x=L[i];$('nm').textContent=(i+1)+'/'+L.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
- $('st').textContent=M[x.id]?'marked: '+M[x.id].mark:'';$('note').value=M[x.id]?M[x.id].note||'':'';
- $('prog').textContent=Object.keys(M).length+' marked';
- if(x.placed){const u='https://viewer.allmaps.org/?url='+encodeURIComponent(location.origin.replace('localhost','127.0.0.1')+'/'+$('view').value+'/'+x.id+'.json');
-  $('f').removeAttribute('srcdoc');$('f').src=u;$('ext').href=u;$('ext').style.display='inline'}
- else{$('ext').style.display='none';$('f').srcdoc='<body style="font:20px system-ui;padding:40px"><b>No placement for this sheet.</b><br><br>The pipeline stopped (nothing stored), so there is no map to show.<br>Press <b>n</b> (needs hand placement) or the right arrow.</body>'}
- draw()}
-function go(d){i=Math.max(0,Math.min(L.length-1,i+d));show()}
-async function mark(m){const x=L[i];M[x.id]={mark:m,note:$('note').value,name:x.name,view:$('view').value,t:new Date().toISOString()};
- await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...M[x.id]})});go(1)}
-document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
- if(e.key=='o')mark('ok');else if(e.key=='f')mark('flag');else if(e.key=='n')mark('place');
- else if(e.key=='ArrowRight')go(1);else if(e.key=='ArrowLeft')go(-1)});
-init();
+const $=id=>document.getElementById(id),list=$('list');
+let LST=[],MK={},ix=0,W2='corr',B=0;
+const LL=window.L;const m=LL.map('map',{zoomSnap:0.25}).setView([16,106],6);
+const bases=[['satellite',LL.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'})],
+ ['OSM',LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'})]];
+bases[0][1].addTo(m);const grp=LL.layerGroup().addTo(m);let io=null;
+function bm(){bases[B][1].remove();B=1-B;bases[B][1].addTo(m);bases[B][1].bringToBack();$('bl').textContent=bases[B][0]}
+function blend(){if(io){io.setOpacity($('op').value/100);io.getElement().style.mixBlendMode=$('mul').checked?'multiply':'normal'}}
+let busy=0;
+async function draw(){grp.clearLayers();io=null;const x=LST[ix];$('msg').style.display='none';$('wl').textContent=W2=='corr'?'corrected':'live';
+ if(!x.placed){$('msg').innerHTML='<b>No placement for this sheet.</b><br>Press <b>n</b> or the right arrow.';$('msg').style.display='block';return}
+ const my=++busy;$('msg').textContent='loading the sheet (first time takes a few seconds)…';$('msg').style.display='block';
+ const r=await fetch('/ov/'+W2+'/'+x.id+'.json');if(my!=busy)return;if(!r.ok){$('msg').textContent='could not load: '+(await r.text());return}
+ const j=await r.json();$('msg').style.display='none';
+ io=LL.imageOverlay('/ov/'+W2+'/'+x.id+'.webp',j.bounds,{opacity:$('op').value/100,className:'sheet-img'}).addTo(grp);
+ io.on('load',blend);LL.polygon(j.corners,{color:W2=='corr'?'#18a028':'#d81e1e',weight:2,fill:false}).addTo(grp);
+ j.corners.forEach(c=>LL.circleMarker(c,{radius:4,color:'#000',weight:1,fillColor:W2=='corr'?'#18a028':'#d81e1e',fillOpacity:1}).addTo(grp));
+ if(!x.fit){m.fitBounds(j.bounds);x.fit=1}
+ const nx=LST[ix+1];if(nx&&nx.placed)fetch('/ov/'+W2+'/'+nx.id+'.json')}
+function setw(w){W2=w;draw()}
+function lst(){list.innerHTML=LST.map((x,k)=>`<div class="${k==ix?'cur':''}" onclick="ix=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${MK[x.id]?'['+MK[x.id].mark+']':''}</div>`).join('')}
+function show(){const x=LST[ix];$('nm').textContent=(ix+1)+'/'+LST.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
+ $('st').textContent=MK[x.id]?'marked: '+MK[x.id].mark:'';$('note').value=MK[x.id]?MK[x.id].note||'':'';$('prog').textContent=Object.keys(MK).length+' marked';
+ for(const y of LST)y.fit=0;lst();draw()}
+function go(d){ix=Math.max(0,Math.min(LST.length-1,ix+d));show()}
+async function mark(k){const x=LST[ix];MK[x.id]={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()};
+ await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...MK[x.id]})});go(1)}
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='checkbox'&&e.target.type!='range')return;
+ const k=e.key;if(k=='o')mark('ok');else if(k=='f')mark('flag');else if(k=='n')mark('place');else if(k=='c')setw(W2=='corr'?'live':'corr');
+ else if(k=='s')bm();else if(k=='m'){$('mul').checked=!$('mul').checked;blend()}else if(k=='ArrowRight')go(1);else if(k=='ArrowLeft')go(-1)});
+(async()=>{LST=await (await fetch('/api/order')).json();MK=await (await fetch('/api/marks')).json();
+ const f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
 </script>"""
-sizes = {}
 def ann(sid, which):
     d = sheets[sid] if which == "live" else json.loads((D / "correction-561-c" / f"{sid}.json").read_text())
     iiif = f"https://iiif.maparchive.vn/iiif/{sid}"
@@ -114,6 +168,14 @@ class H(BaseHTTPRequestHandler):
         try:
             if p == "": return self._send(200, index(), "text/html; charset=utf-8")
             if p == "approve": return self._send(200, APPROVE, "text/html; charset=utf-8")
+            if p.startswith("ov/"):
+                _, which, name = p.split("/", 2); sid, ext = name.rsplit(".", 1)
+                if sid not in sheets or which not in ("live", "corr"): return self._send(404, "unknown", "text/plain")
+                path, meta = warped(sid, which)
+                if ext == "json": return self._send(200, json.dumps(meta), "application/json")
+                b = path.read_bytes(); self.send_response(200)
+                for k, v in (("Content-Type", "image/webp"), ("Content-Length", str(len(b))), ("Cache-Control", "max-age=600")): self.send_header(k, v)
+                self.end_headers(); self.wfile.write(b); return
             if p == "api/order": return self._send(200, json.dumps(order()), "application/json")
             if p == "api/marks": return self._send(200, json.dumps(marks()), "application/json")
             if p == "favicon.ico": return self._send(204, "", "image/x-icon")
