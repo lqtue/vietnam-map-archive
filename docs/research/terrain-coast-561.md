@@ -444,3 +444,14 @@ north), so a sheet needs only a shift in scan pixels. Where the stored box is th
   a good sheet passes 100% at 100 m click noise per axis, 96% at 200 m, 66% at 300 m; a 2 km stray point or a 6%
   scale error passes at most 2%.
 * 15 of the 19 shape-gap sheets have a frame more than 3% off the normal pixel size (41 of all 348 do).
+
+### Amendment, before any round-two click (4 Dec 2026): which sheets 4 clicks can resolve
+
+Check 1 cannot reject a stored scale that is itself close to 3%. Cut written before this simulation was run:
+
+* For each of the 22 sheets, take its **stored** scale as the truth. Points: one per quarter of its frame. Noise: drawn
+  from the round-one residuals (point minus sheet mean, times sqrt(n/(n-1)), the sheets within 500 m of option C;
+  strays included as they fell). 20,000 trials, seed 20261211.
+* A sheet stays on the click list only if check 1 rejects its stored scale in **at least 80%** of trials.
+  Phong-Saly (W), Tri Binh (W) and Russey Chrum (W) stay whatever the number: their question is the shift (check 2).
+* A dropped sheet goes to the approve list on option C, labelled "shape gap below what 4 clicks can resolve".
