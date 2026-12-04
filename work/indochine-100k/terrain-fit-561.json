@@ -1,0 +1,71 @@
+[
+ {
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "name": "Nong-Het (W)",
+  "m_per_px_reduced": 25.7,
+  "full": {
+   "east_m": 360.1,
+   "north_m": -25.7,
+   "ncc": 0.083,
+   "cost_ratio": 0.99
+  },
+  "top_half": {
+   "east_m": 282.9,
+   "north_m": -51.4,
+   "ncc": 0.126,
+   "cost_ratio": 0.974
+  },
+  "bottom_half": {
+   "east_m": 797.3,
+   "north_m": -51.4,
+   "ncc": 0.069,
+   "cost_ratio": 0.994
+  }
+ },
+ {
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "name": "Saravane (E)",
+  "m_per_px_reduced": 25.5,
+  "full": {
+   "east_m": 536.4,
+   "north_m": -51.1,
+   "ncc": 0.115,
+   "cost_ratio": 0.988
+  },
+  "top_half": {
+   "east_m": 587.5,
+   "north_m": -102.2,
+   "ncc": 0.154,
+   "cost_ratio": 0.993
+  },
+  "bottom_half": {
+   "east_m": 408.7,
+   "north_m": 25.5,
+   "ncc": 0.089,
+   "cost_ratio": 0.989
+  }
+ },
+ {
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "name": "Muong Het (W)",
+  "m_per_px_reduced": 25.4,
+  "full": {
+   "east_m": 508.4,
+   "north_m": -50.8,
+   "ncc": 0.225,
+   "cost_ratio": 0.923
+  },
+  "top_half": {
+   "east_m": 533.8,
+   "north_m": -50.8,
+   "ncc": 0.264,
+   "cost_ratio": 0.906
+  },
+  "bottom_half": {
+   "east_m": 483.0,
+   "north_m": -76.3,
+   "ncc": 0.182,
+   "cost_ratio": 0.939
+  }
+ }
+]

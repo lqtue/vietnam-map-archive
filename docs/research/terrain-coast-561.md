@@ -52,5 +52,45 @@ that of the mean click offset. Also reported, not a pass rule: is the fit closer
 The offer said "within about 150 m of the clicks". With 1 to 4 clicks per sheet, click noise alone is 130 to 230 m, so a
 correct fit would fail that test about half the time. Recovering the known shared offset is the cleaner test.
 
-## Results
-(none yet)
+## Results (4 Dec 2026)
+All numbers are in `work/indochine-100k/terrain-fit-561.json` and `coast-fit-561.json`; the script is `scripts/indochine100k/terrain_fit_561.py`.
+"East / north" is how far the sheet must move; the shared shift is +480 / -26.
+
+**Terrain, 3 sheets** (fit on the raw placement; no OSM used)
+
+| Sheet | East m | North m | Within 300 m of shared | Peak ratio (rule: <= 0.85) | Clicks say (k) | Fit vs clicks (tolerance) |
+|---|---|---|---|---|---|---|
+| Nong-Het (W) | 360 | -26 | yes (120 m) | 0.99 | 222 / -130 (3) | 173 m (266) |
+| Saravane (E) | 536 | -51 | yes (62 m) | 0.99 | 465 / -10 (3) | 83 m (266) |
+| Muong Het (W) | 508 | -51 | yes (38 m) | 0.92 | 474 / -36 (3) | 37 m (266) |
+
+- Location rule: 3 of 3 within 300 m. Mean of the three: +468 east, -43 north. This is a second witness, independent of
+  OSM and of the clicks, that the sheets sit about 480 m west of the ground.
+- Peak-clarity rule as written: **0 of 3 pass**. The rule is badly scaled: cost = 1 - correlation, and a correlation of
+  0.08 to 0.23 leaves the ratio near 1 whatever the peak looks like. By the letter, the terrain fit fails the primary rule.
+  I did not change the rule. A better one would test the peak against a null (a fit to the wrong place), and that has not been run.
+- Agreement with clicks: 3 of 3 inside tolerance. The fit is closer to the clicks than the shared shift only for Nong-Het (W)
+  (173 m against 278 m); for the other two the shared shift is closer (22 m and 12 m against 83 m and 37 m).
+- Stability: top and bottom halves of the same sheet differ by 515 m (Nong-Het), 179 m (Saravane), 51 m (Muong Het).
+  So one sheet's terrain fit is good to about 100 to 250 m. That is the size of the error we want to remove, so terrain
+  confirms the shared shift but does not yet correct a single sheet.
+
+**Coast, 3 sheets** (sheet sea colour taken from the scan where the height map says open sea 1.5 km or more from land;
+sea mask against height-map sea)
+
+| Sheet | East m | North m | Within 300 m of shared | Clicks say (k) | Note |
+|---|---|---|---|---|---|
+| Qui Nhon (E) | 281 | -102 | yes (213 m) | 1100 / 136 (2) | fit and clicks 853 m apart |
+| Quang Ngai | 514 | -437 | no (412 m) | 1190 / -376 (2) | fit and clicks 679 m apart |
+| Mon-Cay (W) | 2064 | -2064 | no (edge of search) | 454 / 63 (1) | sea is 6% of the sheet, islands; the fit failed |
+
+- Location rule: **1 of 3**. Peak-clarity rule: 0 of 3 (same scaling problem). By the pre-set rule, **coast is dropped**.
+- Two of the three sheets have clicks about 1.1 to 1.2 km east of where the shared shift is. Either the clicks are bad
+  there (two each) or the coast is. These sheets need a look before any conclusion about coast in general.
+- Method changes made while running, both listed here: the sea colour first came from fixed thresholds (found empty on two
+  sheets, since the printed tint differs by sheet), then from the per-sheet rule above; the open-sea distance was 3 km, then
+  1.5 km so that Mon-Cay could run. Mon-Cay still failed.
+
+**Verdict by the pre-set rules:** terrain meets the location rule on all three sheets and misses the peak rule on all
+three because of how the rule is scaled; coast is killed. Neither corrects a single sheet better than the shared shift
+yet.

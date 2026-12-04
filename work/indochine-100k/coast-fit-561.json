@@ -1,0 +1,38 @@
+[
+ {
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "name": "Qui Nhon (E)",
+  "m_per_px_reduced": 25.6,
+  "sea_share_scan": 0.325,
+  "full": {
+   "east_m": 281.2,
+   "north_m": -102.2,
+   "ncc": 0.688,
+   "cost_ratio": 0.997
+  }
+ },
+ {
+  "sheet": "48584dae-d4e3-4821-82a1-bab588ec3dd2",
+  "name": "Quang Ngai",
+  "m_per_px_reduced": 25.7,
+  "sea_share_scan": 0.211,
+  "full": {
+   "east_m": 513.8,
+   "north_m": -436.7,
+   "ncc": 0.694,
+   "cost_ratio": 0.995
+  }
+ },
+ {
+  "sheet": "fadb82f8-32f1-4c82-93d2-2cffac7a3168",
+  "name": "Mon-Cay (W)",
+  "m_per_px_reduced": 25.8,
+  "sea_share_scan": 0.059,
+  "full": {
+   "east_m": 2064.4,
+   "north_m": -2064.4,
+   "ncc": 0.14,
+   "cost_ratio": 0.998
+  }
+ }
+]
