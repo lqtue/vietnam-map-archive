@@ -487,3 +487,18 @@ So the frame is a rectangle in the grid, not a latitude/longitude box, which is 
 Smallest test: place the 24 hand sheets from their grid values (inverse Bonne) and see whether the hand points then
 scatter less around one shift than they do now. Kill: no smaller. Not run; the datum, the ellipsoid and whether every
 sheet follows this index are all unchecked.
+
+## Ways to improve placement, from Tuệ's clicking (5 Dec 2026). Ideas, none tested as a method
+
+Tuệ found these while measuring round two. Each works by hand; each could later be tried by machine.
+
+| Clue on the old sheet | What matches it today | Possible machine version | Smallest test | Kill |
+|---|---|---|---|---|
+| Named hill with a spot height (Núi Rễ 247, seen as Núi Rễ 244 m) | OpenStreetMap peak: same name, near height. Best clue seen | Read hill names and heights off the sheet, match to OSM peaks | One sheet: how many named hills have an OSM peak with the same name | Fewer than 4 spread over the sheet |
+| Spot height with no name | Height under the pointer; contour map | Find the summit near that height in the height tiles | One sheet: does the nearest summit match the hand pick | Several summits fit equally well |
+| International border (crosses) | Border on the street map | Fit the printed border line to the OSM border | One border sheet against its hand points | Misses by more than the hand points scatter |
+| Rivers and streams | Relief shading shows the valleys | Match printed streams to valleys from the height tiles | One hill sheet against its hand points | No clear best fit |
+
+Limits: the height clues use the same height data as the terrain fit, and the name and border clues use OpenStreetMap,
+as the OSM check does. A machine version of either is therefore not an independent check of that witness. Today's
+border may differ in places from the old one.
