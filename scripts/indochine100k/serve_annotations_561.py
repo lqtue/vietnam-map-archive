@@ -57,7 +57,7 @@ button{font:14px system-ui;padding:5px 10px;cursor:pointer}.ok{background:#b8e6b
 <button class=ok onclick="mark('ok')">ok (o)</button><button class=fl onclick="mark('flag')">flag (f)</button><button class=np onclick="mark('place')">needs hand placement (n)</button>
 <input id=note placeholder="note (optional)"> view: <select id=view onchange="show()"><option value=both>both (corrected on top)<option value=corr>corrected<option value=live>live</select>
 <button onclick="list.style.display=list.style.display=='block'?'none':'block'">list</button> <span id=prog></span> <a id=ext target=_blank style="display:none">open in new tab</a></div>
-<div id=list></div><iframe id=f></iframe>
+<div id=list></div><iframe id=f allow="local-network-access *; local-network *; loopback-network *"></iframe>
 <script>
 let L=[],M={},i=0;const $=id=>document.getElementById(id),list=$('list');
 async function init(){L=await (await fetch('/api/order')).json();M=await (await fetch('/api/marks')).json();
