@@ -301,5 +301,8 @@ A sheet with no points and no mark opens moved like the sheet(s) beside it that 
 - A sheet whose own terrain fit differs from the borrowed move by more than 250 m (east or north) does not borrow by
   default. Found on a test with copied state: three `o` presses carried a shaky 1107 m two sheets on, to Saravane (E),
   whose terrain says about 409 m.
+- Borrowing stops 2 sheets from hand points, and the source's disagreement figure is carried with each borrowed move.
+  Any sheet with 3+ points lends, however far apart they are; on 4 Dec all four measured sheets fail the 150 m rule.
+- A sheet on the hand-check list counts only if measured with `p` (live view, answer hidden); a borrowed `o` is not one.
 - A borrowed `o` is an **eyeball confirmation, not a measurement**. It cannot show a stretch inside a sheet, and on the
   221 sheets with no terrain fit nothing else checks it. Do not quote it as accuracy.

@@ -17,7 +17,7 @@ View "from neighbour": a sheet with no points and no mark opens moved like the s
 that you marked ok. Pressing o records that move (move_m, from, steps = how many sheets away from your points) and jumps
 to the next sheet beside it. This is an eyeball confirmation of a borrowed shift, not a measurement, and it cannot show a
 stretch inside a sheet. A sheet whose own terrain fit differs from the borrowed move by more than 250 m (east or north)
-does not borrow by default: it opens in its own placement with a warning. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
+does not borrow by default: it opens in its own placement with a warning. Borrowing stops 2 sheets from your points. Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
 import csv, html, json, os, re, sys, socket
@@ -177,10 +177,11 @@ function setw(w){W2=w;draw()}
 const NM={terr:'terrain',corr:'shared (option C)',live:'live',mine:'your points',nb:'from neighbour',kept:'the one you ok\'d'},
  COL={terr:'#1565d8',corr:'#18a028',live:'#d81e1e',mine:'#e69500',nb:'#8e24aa',kept:'#000'},SHIFTED=['mine','nb','kept'];
 let LOADED=null,HIST=[],BYID={};
+const MAXSTEPS=2;      // a sheet this many steps from your points lends no further
 // a sheet can lend its position if it has 3+ points, or you marked it ok with a shifted placement showing
 function source(id){const P=((PT[id]||{}).pairs||[]).filter(p=>p.view=='live'),k=MK[id];
  if(P.length>=3){const s=med(P);return {id,move:s,pts:true,steps:0,far:Math.round(Math.max(...P.map(p=>Math.hypot(p.east_m-s[0],p.north_m-s[1]))))}}
- if(k&&k.mark=='ok'&&k.view!='live'&&k.move_m)return {id,move:k.move_m,pts:false,steps:k.steps||0};
+ if(k&&k.mark=='ok'&&k.view!='live'&&k.move_m&&(k.steps||0)<MAXSTEPS)return {id,move:k.move_m,pts:false,steps:k.steps||0,far:k.far||0};
  return null}
 function nbMove(x){const S=(x.nb||[]).map(source).filter(Boolean);if(!S.length)return null;
  const P=S.filter(s=>s.pts),U=P.length?P:S;       // sheets you measured beat sheets you only ok'd
@@ -202,7 +203,7 @@ function drawPts(){pg.clearLayers();const x=LST[ix],P=x.placed?pairs():[];$('mb'
  const n=!ME&&!MK[x.id]&&!P.length?nbMove(x):null;
  if(n&&n.clash)$('grp').textContent=`CHECK: neighbour ${n.from.join(', ')} says ${fmt(...n.move)}, but this sheet's own terrain says ${fmt(...x.terrain)} (c to compare)`;
  else if(W2=='nb'&&!ME){const q=nbMove(x);if(q)$('grp').textContent=`from neighbour: ${fmt(...q.move)} — as ${q.from.join(', ')}`+
-  (q.steps>1?` (${q.steps} sheets from your points)`:'')+(q.far>150?` (its points disagree by up to ${q.far} m)`:'')+(q.agree?' — its own terrain agrees':' — no terrain check')}
+  (q.steps>1?` (${q.steps} sheets from your points)`:'')+(q.far>150?` (the points it comes from disagree by up to ${q.far} m)`:'')+(q.agree?' — its own terrain agrees':' — no terrain check')}
  for(const [k,p] of P.entries()){const a=p.old_live,b=p.modern;
   LL.polyline([a,b],{color:'#ffd400',weight:2,interactive:false}).addTo(pg);
   LL.circleMarker(a,{radius:5,color:'#d81e1e',fill:false,interactive:false}).bindTooltip(String(k+1),{permanent:true}).addTo(pg);
@@ -240,7 +241,7 @@ async function mark(k){const x=LST[ix];
  if(k=='ok'&&x.placed&&LOADED!=x.id)return;               // not on screen yet
  const rec={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()},was=W2;
  if(x.placed){rec.move_m=[Math.round(VS[1]*111320*Math.cos(x.nw[0]*Math.PI/180)),Math.round(VS[0]*110574)];
-  const n=was=='nb'?nbMove(x):null;if(n){rec.from=n.from;rec.steps=n.steps}else if(was=='kept'){rec.from=MK[x.id].from;rec.steps=MK[x.id].steps}}
+  const n=was=='nb'?nbMove(x):null;if(n){rec.from=n.from;rec.steps=n.steps;rec.far=n.far}else if(was=='kept'){const o=MK[x.id];rec.from=o.from;rec.steps=o.steps;rec.far=o.far}}
  MK[x.id]=rec;await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...rec})});
  const j=x.placed&&(was=='nb'||k=='ok')?onward(x):null;
  if(j==null)go(1);else{HIST.push(ix);ix=j;show()}}
@@ -290,7 +291,7 @@ class H(BaseHTTPRequestHandler):
                 else: P.pop(sid, None)
                 POINTS.write_text(json.dumps(P, indent=1))
             return self._send(200, "{}", "application/json")
-        m = marks(); m[b["id"]] = {k: b[k] for k in ("mark", "note", "name", "view", "t", "move_m", "from", "steps") if k in b}
+        m = marks(); m[b["id"]] = {k: b[k] for k in ("mark", "note", "name", "view", "t", "move_m", "from", "steps", "far") if k in b}
         MARKS.write_text(json.dumps(m, indent=1)); self._send(200, "{}", "application/json")
     def do_OPTIONS(self): self._send(204, "", "text/plain")
     def do_GET(self):
