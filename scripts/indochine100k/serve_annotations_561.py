@@ -56,7 +56,7 @@ button{font:14px system-ui;padding:5px 10px;cursor:pointer}.ok{background:#b8e6b
 <button onclick="go(-1)">&larr;</button><button onclick="go(1)">&rarr;</button>
 <button class=ok onclick="mark('ok')">ok (o)</button><button class=fl onclick="mark('flag')">flag (f)</button><button class=np onclick="mark('place')">needs hand placement (n)</button>
 <input id=note placeholder="note (optional)"> view: <select id=view onchange="show()"><option value=both>both (corrected on top)<option value=corr>corrected<option value=live>live</select>
-<button onclick="list.style.display=list.style.display=='block'?'none':'block'">list</button> <span id=prog></span></div>
+<button onclick="list.style.display=list.style.display=='block'?'none':'block'">list</button> <span id=prog></span> <a id=ext target=_blank style="display:none">open in new tab</a></div>
 <div id=list></div><iframe id=f></iframe>
 <script>
 let L=[],M={},i=0;const $=id=>document.getElementById(id),list=$('list');
@@ -66,7 +66,10 @@ function draw(){list.innerHTML=L.map((x,k)=>`<div class="${k==i?'cur':''}" oncli
 function show(){const x=L[i];$('nm').textContent=(i+1)+'/'+L.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
  $('st').textContent=M[x.id]?'marked: '+M[x.id].mark:'';$('note').value=M[x.id]?M[x.id].note||'':'';
  $('prog').textContent=Object.keys(M).length+' marked';
- $('f').src=x.placed?'https://viewer.allmaps.org/?url='+encodeURIComponent(location.origin.replace('localhost','127.0.0.1')+'/'+$('view').value+'/'+x.id+'.json'):'about:blank';draw()}
+ if(x.placed){const u='https://viewer.allmaps.org/?url='+encodeURIComponent(location.origin.replace('localhost','127.0.0.1')+'/'+$('view').value+'/'+x.id+'.json');
+  $('f').removeAttribute('srcdoc');$('f').src=u;$('ext').href=u;$('ext').style.display='inline'}
+ else{$('ext').style.display='none';$('f').srcdoc='<body style="font:20px system-ui;padding:40px"><b>No placement for this sheet.</b><br><br>The pipeline stopped (nothing stored), so there is no map to show.<br>Press <b>n</b> (needs hand placement) or the right arrow.</body>'}
+ draw()}
 function go(d){i=Math.max(0,Math.min(L.length-1,i+d));show()}
 async function mark(m){const x=L[i];M[x.id]={mark:m,note:$('note').value,name:x.name,view:$('view').value,t:new Date().toISOString()};
  await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...M[x.id]})});go(1)}
