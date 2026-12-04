@@ -719,3 +719,28 @@ Scale for held sheets is taken from the 303 standard sheets (median sides 37.692
 **Printed grid lines against the cell** (no clicks, no heights): on 156 standard sheets the frame edge computed from the
 printed grade ticks lies within a median -5 m of the cell edge (MAD 12 m), none over 400 m. The four south-Laos sheets
 are among them (-29 to -2 m) and their corners are correct, so their 1-1.4 km error is in the map content.
+
+### Trial placement result: **pass** (`grid_trial_561.py` -> `grid-trial-561.json`, `grid-trial-test-561.json`, 5 Dec)
+
+348 sheets; no two halves share a cell. Rules used: 296 standard cell, 15 scan size, 14 long frame from the record,
+9 corner-finder errors, 7 printed kilometres, 6 moved (the seventh, "Ya Li (E)", counts under scan size), 1 printed ticks.
+
+| 126 hand points, 35 sheets | Live | Correction D | Grid trial |
+|---|---|---|---|
+| Median miss | 654 m | 415 m | **231 m** |
+| 75th percentile | 1,715 m | 1,273 m | **540 m** |
+
+The trial beats correction D on the sheet median for 25 of 35 sheets. No hand point entered the trial; the shift is the
+height witness's. The point sets were seen before the frame rules were amended, so this is not blind: the amendment
+rests on printed labels only.
+
+**Warp form.** Four corners with an order-1 warp drift up to 59 m (median 22 m, over the 20 m bar) because web mercator
+stretches across 50 km. Nine points with an order-2 warp: at most 0.3 m. The trial file uses nine.
+
+**Where it is still far out.** South Laos (Attopeu W/E, Haute Se Kong W/E, Ban Phone E): 1.0-1.4 km; correction D does
+better there because it fitted each of them to the heights. Kompong Som (W): its seven points disagree by up to 4 km, so
+no single placement fits (its legend says it is compiled from two sources). Russey Chrum (W): one point of seven pulls
+the other way.
+
+**Not done.** Nothing is applied. Allmaps masks are not built. The eight corner-finder sheets keep their stored (wrong)
+corners; the placement allows for them, a mask must not use them.

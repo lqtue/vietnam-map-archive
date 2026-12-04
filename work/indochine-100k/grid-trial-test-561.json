@@ -1,0 +1,263 @@
+{
+ "sheets": 35,
+ "points": 126,
+ "median_miss_m": {
+  "trial": 231,
+  "live": 654,
+  "d": 415
+ },
+ "p75_miss_m": {
+  "trial": 540,
+  "live": 1715,
+  "d": 1273
+ },
+ "sheet_median_better_than_d": 25,
+ "verdict": "pass",
+ "rows": [
+  {
+   "name": "Attopeu (W)",
+   "points": 3,
+   "trial": 1280,
+   "live": 1740,
+   "d": 507
+  },
+  {
+   "name": "Attopeu (E)",
+   "points": 3,
+   "trial": 1235,
+   "live": 1862,
+   "d": 318
+  },
+  {
+   "name": "Haute-Sé Kong (W)",
+   "points": 3,
+   "trial": 1195,
+   "live": 1467,
+   "d": 802
+  },
+  {
+   "name": "Haute Sé Kong (E)",
+   "points": 4,
+   "trial": 1042,
+   "live": 1623,
+   "d": 219
+  },
+  {
+   "name": "Ban Phone (E)",
+   "points": 1,
+   "trial": 1367,
+   "live": 1795,
+   "d": 852
+  },
+  {
+   "name": "Phong-Saly (W)",
+   "points": 7,
+   "trial": 247,
+   "live": 531,
+   "d": 188
+  },
+  {
+   "name": "Dinh-Lâp (E)",
+   "points": 3,
+   "trial": 127,
+   "live": 449,
+   "d": 207
+  },
+  {
+   "name": "Vinh (W)",
+   "points": 3,
+   "trial": 63,
+   "live": 421,
+   "d": 112
+  },
+  {
+   "name": "Ha Tinh (W)",
+   "points": 3,
+   "trial": 91,
+   "live": 342,
+   "d": 152
+  },
+  {
+   "name": "Tchépone (W)",
+   "points": 3,
+   "trial": 315,
+   "live": 404,
+   "d": 302
+  },
+  {
+   "name": "Tri Binh (W)",
+   "points": 7,
+   "trial": 89,
+   "live": 276,
+   "d": 605
+  },
+  {
+   "name": "Kompong Sralao (E)",
+   "points": 3,
+   "trial": 231,
+   "live": 591,
+   "d": 259
+  },
+  {
+   "name": "Lovéa (E)",
+   "points": 3,
+   "trial": 195,
+   "live": 612,
+   "d": 632
+  },
+  {
+   "name": "Ban Tur (W)",
+   "points": 3,
+   "trial": 132,
+   "live": 752,
+   "d": 261
+  },
+  {
+   "name": "Qui Nhon (E)",
+   "points": 3,
+   "trial": 91,
+   "live": 335,
+   "d": 362
+  },
+  {
+   "name": "Phnom Deck (E)",
+   "points": 3,
+   "trial": 94,
+   "live": 621,
+   "d": 151
+  },
+  {
+   "name": "Beng Lovéa (W)",
+   "points": 3,
+   "trial": 177,
+   "live": 546,
+   "d": 262
+  },
+  {
+   "name": "Krau Chmar (E)",
+   "points": 3,
+   "trial": 262,
+   "live": 479,
+   "d": 269
+  },
+  {
+   "name": "Kompong Chhnang (W)",
+   "points": 3,
+   "trial": 120,
+   "live": 494,
+   "d": 175
+  },
+  {
+   "name": "Phnom Leach (E)",
+   "points": 3,
+   "trial": 783,
+   "live": 859,
+   "d": 951
+  },
+  {
+   "name": "Haut-Donnaï (E)",
+   "points": 3,
+   "trial": 237,
+   "live": 530,
+   "d": 209
+  },
+  {
+   "name": "Russey Chrum (W)",
+   "points": 7,
+   "trial": 547,
+   "live": 903,
+   "d": 914
+  },
+  {
+   "name": "Phnom Penh (E)",
+   "points": 3,
+   "trial": 218,
+   "live": 520,
+   "d": 194
+  },
+  {
+   "name": "Blao (W)",
+   "points": 3,
+   "trial": 252,
+   "live": 367,
+   "d": 310
+  },
+  {
+   "name": "Phan Rang (E)",
+   "points": 3,
+   "trial": 21,
+   "live": 865,
+   "d": 418
+  },
+  {
+   "name": "Svay-Rieng (W)",
+   "points": 3,
+   "trial": 356,
+   "live": 625,
+   "d": 348
+  },
+  {
+   "name": "Trang Bang (E)",
+   "points": 3,
+   "trial": 85,
+   "live": 574,
+   "d": 139
+  },
+  {
+   "name": "Kompong Som (W)",
+   "points": 7,
+   "trial": 1847,
+   "live": 3160,
+   "d": 3625
+  },
+  {
+   "name": "Kampot (E)",
+   "points": 3,
+   "trial": 82,
+   "live": 578,
+   "d": 205
+  },
+  {
+   "name": "Phan Thiet (E)",
+   "points": 4,
+   "trial": 173,
+   "live": 912,
+   "d": 511
+  },
+  {
+   "name": "Savannakhet",
+   "points": 4,
+   "trial": 190,
+   "live": 1789,
+   "d": 2084
+  },
+  {
+   "name": "Svay-Rieng (E)",
+   "points": 4,
+   "trial": 83,
+   "live": 3124,
+   "d": 3044
+  },
+  {
+   "name": "Keng Kabao",
+   "points": 4,
+   "trial": 188,
+   "live": 2151,
+   "d": 2637
+  },
+  {
+   "name": "Vang Vieng (W)",
+   "points": 4,
+   "trial": 400,
+   "live": 4854,
+   "d": 5335
+  },
+  {
+   "name": "Tourakom (W)",
+   "points": 4,
+   "trial": 319,
+   "live": 8758,
+   "d": 9240
+  }
+ ]
+}
