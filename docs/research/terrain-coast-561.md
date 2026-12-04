@@ -405,3 +405,16 @@ Only the two Attopeu halves had been read when this was written.
 * **Limits:** the search window is about 460 m either side, so a sheet further out comes back "not read", never
   "fine". No label is read, so a sheet wrong by a whole 0.1 grade looks right (Ban Khana (W), Kralanh (W) in
   longitude). Latitude is not checked.
+
+### Tick check on all sheets: result (4 Dec 2026). The method fails its own check
+
+`tick_edges_561.py --all` then `tick_report_561.py` -> `tick-edges-561.json`, `tick-report-561.json`.
+2,919 tile requests (53 MB) from tiles.maparchive.vn in the full run.
+
+* Sheets: 348. Read (both edges) 167, rejected 180, one failed to fit (Hà Giang (W), `LinAlgError`).
+* Edges of the 347 fitted: 380 accepted, 176 with fewer than 3 ticks, 138 with a residual over 5 px.
+* Pairs side by side: 301; both read 112; **agree 86 (76.8%)**. The bar was 80% (90 pairs). **Not trusted.**
+* The checker's own numbers: gap at the shared meridian, median 44 m and 90th percentile 114 m from ticks,
+  against 303 m and 504 m from the stored boxes. This is encouraging but does not pass the rule, so **no corner
+  offsets are quoted and nothing is built on these reads.** The threshold stays as written.
+* A better tick finder would be tuned on these same sheets, so its pair test would no longer be a fresh one.

@@ -4,8 +4,9 @@ corners and grades, read a small window of the scan, find the tick (the short st
 grade = k * x + b per edge and evaluate it at the corner pixels. No label is read: the stored placement is far closer
 than 0.1 grade. An edge is rejected with fewer than 3 ticks or any fit residual over 5 px.
 Run from the main checkout root:  VMA_TILES_R2=1 work/ocr/.venv/bin/python <worktree>/scripts/indochine100k/tick_edges_561.py "Name" ...
-Writes <worktree>/work/indochine-100k/tick-edges-561.json (merged by sheet)."""
-import glob, json, math, os, socket, sys
+Or --all: every sheet of correction-561-d-table.csv not yet in the output (resumes). A window with any missing tile is ignored.
+Writes <worktree>/work/indochine-100k/tick-edges-561.json (merged by sheet id)."""
+import csv, glob, json, math, os, socket, sys
 from pathlib import Path
 import numpy as np
 W = Path(__file__).resolve().parents[2]
@@ -14,14 +15,23 @@ import urllib3.util.connection as _c; _c.allowed_gai_family = lambda: socket.AF_
 from vma_core import iiif as T
 assert os.environ.get("VMA_TILES_R2"), "set VMA_TILES_R2=1: read tiles.maparchive.vn, not the Worker host"
 HALF, OUTW, INW, MAXRES = 60, 30, 20, 5.0
-S = {}
+S, BYID = {}, {}
+TILES = {"asked": 0, "bytes": 0}
+_get = T._vma_get
+def _count(url, *a, **k):
+    assert url.startswith("https://tiles.maparchive.vn/"), url
+    r = _get(url, *a, **k); TILES["asked"] += 1; TILES["bytes"] += len(r.content); return r
+T._vma_get = _count
 for f in glob.glob("work/indochine-100k/*-*-*-*-*.json"):
     d = json.load(open(f))
-    if isinstance(d, dict) and "corners" in d and "grades" in d and "wgs84" in d: S[d["name"]] = d
+    if isinstance(d, dict) and "corners" in d and "grades" in d and "wgs84" in d: S[d["name"]] = BYID[d["id"]] = d
 def tick_x(base, x, y, up):
     """Pixel x of the tick near (x, y); up=True: the tick sits above the neatline (top edge), else below."""
     x0, y0 = int(x) - HALF, int(y) - OUTW
-    g = np.array(T.fetch_crop_level0(base, x0, y0, 2 * HALF, OUTW + INW, 2 * HALF, max_workers=4).convert("L"), float)
+    st = {}
+    img = T.fetch_crop_level0(base, x0, y0, 2 * HALF, OUTW + INW, 2 * HALF, max_workers=4, stats=st)
+    if st.get("coverage", 0) < 1.0: return None
+    g = np.array(img.convert("L"), float)
     lo, hi = (OUTW - 15, OUTW + 16) if up else (OUTW - 15, OUTW + 16)
     ny = int(np.median([np.argmin(g[lo:hi, j]) + lo for j in range(g.shape[1])]))
     band = 255 - (g[ny - 14:ny - 4] if up else g[ny + 5:ny + 15])
@@ -54,7 +64,14 @@ def sheet(d):
 if __name__ == "__main__":
     path = W / "work/indochine-100k/tick-edges-561.json"
     done = json.loads(path.read_text()) if path.exists() else {}
-    for name in sys.argv[1:]:
-        r = sheet(S[name]); done[r["sheet"]] = r
+    if sys.argv[1:] == ["--all"]:
+        todo = [r["sheet"] for r in csv.DictReader((W / "work/indochine-100k/correction-561-d-table.csv").open())]
+        todo = [i for i in todo if i not in done or "error" in done[i]]
+    else:
+        todo = [S[n]["id"] for n in sys.argv[1:]]
+    for n, sid in enumerate(todo, 1):
+        try: r = sheet(BYID[sid])
+        except Exception as e: r = {"sheet": sid, "name": BYID.get(sid, {}).get("name"), "error": f"{type(e).__name__}: {e}"[:200]}
+        done[sid] = r
         path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
-        print(name, {e: r[e] for e in ("top", "bottom")})
+        print(n, "of", len(todo), r["name"], r.get("error") or {e: (r[e]["ok"], r[e]["ticks"]) for e in ("top", "bottom")}, TILES, flush=True)
