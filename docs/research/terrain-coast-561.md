@@ -353,3 +353,5 @@ These are correction points by one reader, not a blind accuracy test.
 (`measure_page_561.html`). One job: old sheet left, today right, both at the live placement, no offsets shown. It takes the
 reader to the busiest part of each quarter (4 points). Same pair records as `p` on the approve page. `x` skips a sheet
 (saved as a `place` mark with note "skipped on the measure page": a skip, not a judgement of the placement).
+The two panes always show the same place, so a click at the same screen spot records no move: any pull is toward the live
+placement, that is, against option C and terrain.
