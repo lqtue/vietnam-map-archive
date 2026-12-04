@@ -670,3 +670,22 @@ touched. Check first: its `live` mode must reproduce stored rows.
   central highlands next to it). Sam-Neua (E), marked "off to the north" by eye, moves from -1,338 to +83 m north.
 * North drift: -10 m per degree of latitude (-13 to -7). The 3-parameter datum lowers the leave-one-out miss from 67 to
   61 m, 9%: under the 10% bar, so **the flat shift is kept**.
+
+## Trial placement of all 348 (dry run): rules written before it is built (5 Dec 2026)
+
+**Frames.** 45 sheets have a frame more than 2.5% off a standard cell. The step-3 height fits of those among them
+(exploratory) show two kinds, so the anchoring used there is replaced. These rules are made after seeing those fits.
+
+1. Width and height off by the same ratio (within 1.5%): a different scan size, not an odd sheet. Whole cell.
+2. A sheet about 75 km wide is a whole sheet: two cells, centred on the stored record.
+3. If one half of a pair is case 1, its factor is applied to the other half before rule 4.
+4. An axis longer or shorter than the cell: if the stored record's centre is moved by half the difference (within
+   1.5 km, and more than 1 km), anchor as the record says. Otherwise hold the east or north edge, **provisional**.
+5. The three catalogue faults and any cell claimed by two sheets are read off the printed corners or listed as open.
+
+**Shift.** One flat shift, the pooled grid shift of the height witness: **+514 m east, -27 m north** (119 sheets). No
+hand point enters it.
+
+**Test that can fail.** On every hand point (round one, round two, south Laos), median miss of the trial placement
+against the live box and against the last dry run (correction D). **Pass** if the trial's median is below correction
+D's. Sheets with provisional anchors are also reported apart.
