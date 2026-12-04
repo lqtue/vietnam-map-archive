@@ -57,6 +57,13 @@ def rectangle(sid, name):
         else: y0 = y1 - h                       # holds the north edge
     return (x0, x1, y0, y1), "long frame: side from the stored record"
 
+def frame(sid, name, rect):
+    """The printed map frame (x0, x1, y0, y1) km. Differs from `rect` only where the stored corners miss the frame."""
+    if name not in CORNER_ERROR: return rect
+    x0, y0 = G.CELLS[sid]["x_left"], G.CELLS[sid]["y_bottom"]
+    a, b = PRINTED_X.get(name, (x0, x0 + 37.5))
+    return a, b, y0, y0 + 50.0
+
 def placement(sid, name):
     rect, why = rectangle(sid, name)
     M, res, scale = G.mapping(sid, rect)
@@ -86,7 +93,7 @@ def overlaps(sheets):
     out = []
     for i, a in enumerate(sheets):
         for b in sheets[i + 1:]:
-            ax0, ax1, ay0, ay1 = a["rect_km"]; bx0, bx1, by0, by1 = b["rect_km"]
+            ax0, ax1, ay0, ay1 = a["frame_km"]; bx0, bx1, by0, by1 = b["frame_km"]
             w, h = min(ax1, bx1) - max(ax0, bx0), min(ay1, by1) - max(ay0, by0)
             if w > 0.5 and h > 0.5: out.append([a["name"], b["name"], round(w, 1), round(h, 1)])
     return out
@@ -111,6 +118,7 @@ if __name__ == "__main__":
         q = G.sheet(sid)["corners"]
         gap, nine, ll = warp_gap(f, q)
         sheets.append({"sheet": sid, "name": name, "rule": why, "provisional": why == "long frame: side from the stored record", "rect_km": [round(float(v), 2) for v in rect],
+                       "frame_km": [round(float(v), 2) for v in frame(sid, name, rect)],
                        "transformation": {"type": "polynomial", "options": {"order": 2}},
                        "gcps": [{"pixel": [round(float(v)) for v in px], "lonlat": [round(float(a), 6) for a in p]}
                                 for px, p in zip(nine, ll)], "warp_gap_m": round(gap, 1)})

@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf-8><title>Check the new placement</title>
+<link rel=stylesheet href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{margin:0;font:15px system-ui;display:flex;flex-direction:column;height:100vh;background:#f4f1ea}
+#top{padding:8px 14px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+#say{font-weight:700;font-size:17px}#sub{color:#555}#count{margin-left:auto;color:#555}
+kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 6px;font:12px ui-monospace,monospace}
+#keys{padding:0 14px 8px;color:#333;font-size:13px}
+#map{flex:1}
+.sheet{mix-blend-mode:multiply}
+</style>
+<div id=top><span id=say>Loading…</span><span id=sub></span><span id=count></span></div>
+<div id=keys><kbd>o</kbd> yes &nbsp; <kbd>f</kbd> no &nbsp; <kbd>space</kbd> hold to hide the old sheets &nbsp; <kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>s</kbd> map underneath: <b id=bn>street map</b> &nbsp; scroll to zoom &nbsp;·&nbsp; red = this sheet, grey dashes = where it is placed now</div>
+<div id=map></div>
+<script>
+const $=id=>document.getElementById(id);
+const m=L.map('map',{zoomSnap:0.25,keyboard:false}).setView([16,106],6);
+const BASES=[['street map','https://tile.openstreetmap.org/{z}/{x}/{y}.png',17,'&copy; OpenStreetMap'],
+ ['satellite','https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',17,'Esri World Imagery'],
+ ['contour map','https://tile.opentopomap.org/{z}/{x}/{y}.png',15,'&copy; OpenStreetMap, SRTM | OpenTopoMap (CC-BY-SA)']]
+ .map(([n,u,z,a])=>[n,L.tileLayer(u,{maxZoom:17,maxNativeZoom:z,attribution:a})]);
+let B=0;BASES[0][1].addTo(m);
+function base(){BASES[B][1].remove();B=(B+1)%BASES.length;BASES[B][1].addTo(m);BASES[B][1].bringToBack();$('bn').textContent=BASES[B][0]}
+m.createPane('sheets').style.zIndex=350;
+const pics=L.layerGroup().addTo(m),lines=L.layerGroup().addTo(m);
+let Q=[],S={},MK={},ix=0,turn=0,peek=false;
+const BATCH=()=>Q.filter(i=>S[i].group<5).length;
+async function picture(id,mine){
+  const r=await fetch('/img/'+id+'/bounds');if(!r.ok)return;const b=await r.json();if(mine!==turn)return;
+  const o=L.imageOverlay('/img/'+id,b,{pane:'sheets',opacity:peek?0:0.85,className:'sheet'});o.addTo(pics)}
+function draw(){
+  const mine=++turn,x=S[Q[ix]];pics.clearLayers();lines.clearLayers();
+  for(const id of x.near){const n=S[id];if(n.picture)picture(id,mine);
+    L.polygon(n.frame,{color:'#222',weight:1,fill:false,interactive:false}).addTo(lines);
+    L.marker(centre(n.frame),{interactive:false,icon:L.divIcon({className:'',html:'<span style="background:#fffb;padding:0 4px;font:11px system-ui;white-space:nowrap">'+n.name+(n.picture?'':' (no picture)')+'</span>',iconSize:[0,0]})}).addTo(lines)}
+  if(x.picture)picture(x.id,mine);
+  L.polygon(x.today,{color:'#666',weight:1.5,dashArray:'5 5',fill:false,interactive:false}).addTo(lines);
+  L.polygon(x.frame,{color:'#d81e1e',weight:2,fill:false,interactive:false}).addTo(lines);
+  m.fitBounds(L.latLngBounds(x.frame).pad(0.15),{animate:false});
+  const k=MK[x.id],n=BATCH();
+  $('say').textContent=x.picture?'Do rivers and roads carry across the edges, and match the map underneath?':'No picture of this sheet yet. Press → to go on.';
+  $('sub').innerHTML='<b>'+x.name+'</b>'+(k?' · you said '+(k.mark==='ok'?'yes':'no')+' · '+x.reason:'');
+  const done=Q.filter(i=>MK[i]).length;
+  $('count').textContent=(ix<n?'check '+(ix+1)+' of '+n+' that need your eye':'ordinary sheets, '+(ix-n+1)+' of '+(Q.length-n)+' (you can stop)')+' · '+done+' marked'}
+const centre=f=>[f.reduce((a,p)=>a+p[0],0)/f.length,f.reduce((a,p)=>a+p[1],0)/f.length];
+function go(d){ix=Math.max(0,Math.min(Q.length-1,ix+d));draw()}
+let saving=false;
+async function mark(v){
+  const x=S[Q[ix]];if(saving||!x.picture)return;saving=true;
+  const r=await fetch('/api/mark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id,mark:v})});
+  saving=false;if(!r.ok){$('say').textContent='Could not save. Tell Claude.';return}
+  MK[x.id]={mark:v};go(1)}
+function show(on){peek=!on;pics.eachLayer(o=>o.setOpacity(on?0.85:0))}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='Space'){e.preventDefault();if(!peek)show(false)}
+  else if(e.repeat)return;
+  else if(e.key==='o')mark('ok');else if(e.key==='s')base();else if(e.key==='f')mark('flag');
+  else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+addEventListener('keyup',e=>{if(e.code==='Space')show(true)});
+fetch('/api/queue').then(r=>r.json()).then(j=>{Q=j.queue;S=j.sheets;MK=Object.fromEntries(Object.entries(j.marks).filter(([i,k])=>k.trial_sha===j.sha));
+  const i=Q.findIndex(i=>!MK[i]&&S[i].picture);ix=Math.max(0,i);draw()});
+</script>

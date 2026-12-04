@@ -788,3 +788,10 @@ Correlation peak (best null) and shift east, north. The usual shift is +514, -27
 | Khong (W) | 0.011 (0.017) | 0.012 (0.017), +436, +111 | no verdict |
 
 No stored cell passes its null. The two with no verdict rest on the print alone.
+
+### Look-over page for the trial (not a test)
+
+`serve_trial_561.py` (127.0.0.1:8799) draws each sheet from the trial file's nine points over a modern map, clipped to
+the printed frame (`frame_km`, added to the file so that the nine corner-finder sheets do not draw their margins).
+With `frame_km` the only neighbour overlaps left are the six whole-sheet-over-halves pairs. Order: moved, corner-finder,
+provisional, south Laos, two disagreeing sheets (37), then the rest. Marks: `trial-check-561.json`, with the file's sha.
