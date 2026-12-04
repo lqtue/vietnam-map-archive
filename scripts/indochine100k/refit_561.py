@@ -1,7 +1,7 @@
 """Apply the rule in docs/research/terrain-coast-561.md ('Spread-out hand set') to the hand points. Writes a report only:
 <worktree>/work/indochine-100k/refit-561.json. Changes no sheet file.
-Run from the main checkout root:  python3 <worktree>/scripts/indochine100k/refit_561.py [points.json]"""
-import csv, json, math, sys
+Run from anywhere:  python3 scripts/indochine100k/refit_561.py work/indochine-100k/hand-points-561-2026-12-04-spread.json"""
+import csv, hashlib, json, math, sys
 from pathlib import Path
 import numpy as np
 W = Path(__file__).resolve().parents[2] / "work/indochine-100k"
@@ -19,7 +19,7 @@ for i, area in enumerate(areas):
                          "east_m": float(m[0]), "north_m": float(m[1]), "option_c": optc[s["id"]],
                          "farthest_m": round(max(math.dist((p["east_m"], p["north_m"]), m) for p in q))})
             break
-out = {"areas_measured": len(rows), "rows": rows}
+out = {"points_file": src.name, "points_sha256": hashlib.sha256(src.read_bytes()).hexdigest(), "areas_measured": len(rows), "rows": rows}
 if len(rows) < 18:
     out["verdict"] = f"no verdict: {len(rows)} of {len(areas)} areas measured, 18 needed"
 else:
@@ -44,5 +44,5 @@ else:
     if T is not None:
         far = np.linalg.norm(Y - T, axis=1) > 500
         out["keep_own_hand_value"] = [r["name"] for r, f in zip(rows, far) if f]
-if len(sys.argv) < 2: (W / "refit-561.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+(W / "refit-561.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps({k: v for k, v in out.items() if k != "rows"}, ensure_ascii=False, indent=1))

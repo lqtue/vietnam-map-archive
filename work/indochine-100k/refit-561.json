@@ -1,0 +1,397 @@
+{
+ "points_file": "hand-points-561-2026-12-04-spread.json",
+ "points_sha256": "fff1345a97ced05d8676988ce22a6bfe311efc6cf354d3a4085872c384f9aa9b",
+ "areas_measured": 24,
+ "rows": [
+  {
+   "area": 0,
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "lat": 21.8013,
+   "lon": 101.6661,
+   "pairs": 3,
+   "east_m": -328.0,
+   "north_m": -187.0,
+   "option_c": [
+    476.0,
+    -26.0
+   ],
+   "farthest_m": 690
+  },
+  {
+   "area": 1,
+   "sheet": "9d1d3a7d-0d52-4120-9e37-e375ade1581f",
+   "name": "Dinh-Lâp (E)",
+   "lat": 21.3876,
+   "lon": 107.1041,
+   "pairs": 3,
+   "east_m": 447.0,
+   "north_m": -40.0,
+   "option_c": [
+    477.0,
+    -26.0
+   ],
+   "farthest_m": 415
+  },
+  {
+   "area": 2,
+   "sheet": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
+   "name": "Vinh (W)",
+   "lat": 18.6807,
+   "lon": 105.3043,
+   "pairs": 3,
+   "east_m": 419.0,
+   "north_m": 54.0,
+   "option_c": [
+    482.0,
+    -26.0
+   ],
+   "farthest_m": 184
+  },
+  {
+   "area": 3,
+   "sheet": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
+   "name": "Ha Tinh (W)",
+   "lat": 18.2295,
+   "lon": 106.0152,
+   "pairs": 3,
+   "east_m": 341.0,
+   "north_m": 27.0,
+   "option_c": [
+    483.0,
+    -26.0
+   ],
+   "farthest_m": 154
+  },
+  {
+   "area": 4,
+   "sheet": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
+   "name": "Tchépone (W)",
+   "lat": 16.8742,
+   "lon": 106.0136,
+   "pairs": 3,
+   "east_m": 314.0,
+   "north_m": -64.0,
+   "option_c": [
+    486.0,
+    -26.0
+   ],
+   "farthest_m": 306
+  },
+  {
+   "area": 5,
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "lat": 15.4991,
+   "lon": 108.8107,
+   "pairs": 3,
+   "east_m": -100.0,
+   "north_m": -114.0,
+   "option_c": [
+    488.0,
+    -26.0
+   ],
+   "farthest_m": 417
+  },
+  {
+   "area": 6,
+   "sheet": "5621306f-dcbe-4580-a51f-54c9cbcb30f3",
+   "name": "Kompong Sralao (E)",
+   "lat": 14.1628,
+   "lon": 105.6633,
+   "pairs": 3,
+   "east_m": 570.0,
+   "north_m": 110.0,
+   "option_c": [
+    490.0,
+    -26.0
+   ],
+   "farthest_m": 362
+  },
+  {
+   "area": 7,
+   "sheet": "9038fcc1-e05b-4217-92a5-1942e2b0da80",
+   "name": "Lovéa (E)",
+   "lat": 13.2373,
+   "lon": 102.8958,
+   "pairs": 3,
+   "east_m": 466.0,
+   "north_m": 462.0,
+   "option_c": [
+    491.0,
+    -26.0
+   ],
+   "farthest_m": 519
+  },
+  {
+   "area": 8,
+   "sheet": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
+   "name": "Ban Tur (W)",
+   "lat": 13.6982,
+   "lon": 108.0906,
+   "pairs": 3,
+   "east_m": 594.0,
+   "north_m": -23.0,
+   "option_c": [
+    491.0,
+    -26.0
+   ],
+   "farthest_m": 689
+  },
+  {
+   "area": 9,
+   "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+   "name": "Qui Nhon (E)",
+   "lat": 13.6825,
+   "lon": 109.1784,
+   "pairs": 3,
+   "east_m": 139.0,
+   "north_m": 37.0,
+   "option_c": [
+    491.0,
+    -26.0
+   ],
+   "farthest_m": 401
+  },
+  {
+   "area": 10,
+   "sheet": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
+   "name": "Phnom Deck (E)",
+   "lat": 13.2572,
+   "lon": 104.9718,
+   "pairs": 3,
+   "east_m": 609.0,
+   "north_m": -120.0,
+   "option_c": [
+    491.0,
+    -26.0
+   ],
+   "farthest_m": 217
+  },
+  {
+   "area": 11,
+   "sheet": "6ef896bf-d4cf-4202-b402-7693d70154bc",
+   "name": "Beng Lovéa (W)",
+   "lat": 12.8063,
+   "lon": 105.3188,
+   "pairs": 3,
+   "east_m": 472.0,
+   "north_m": 60.0,
+   "option_c": [
+    492.0,
+    -26.0
+   ],
+   "farthest_m": 432
+  },
+  {
+   "area": 12,
+   "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+   "name": "Krau Chmar (E)",
+   "lat": 12.3549,
+   "lon": 105.6644,
+   "pairs": 3,
+   "east_m": 369.0,
+   "north_m": -260.0,
+   "option_c": [
+    493.0,
+    -26.0
+   ],
+   "farthest_m": 59
+  },
+  {
+   "area": 13,
+   "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
+   "name": "Kompong Chhnang (W)",
+   "lat": 12.3514,
+   "lon": 104.63,
+   "pairs": 3,
+   "east_m": 462.0,
+   "north_m": 125.0,
+   "option_c": [
+    493.0,
+    -26.0
+   ],
+   "farthest_m": 219
+  },
+  {
+   "area": 14,
+   "sheet": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c",
+   "name": "Phnom Leach (E)",
+   "lat": 12.3425,
+   "lon": 103.5957,
+   "pairs": 3,
+   "east_m": 124.0,
+   "north_m": -56.0,
+   "option_c": [
+    493.0,
+    -26.0
+   ],
+   "farthest_m": 2363
+  },
+  {
+   "area": 15,
+   "sheet": "190264be-7e68-4c88-97be-e6287e832a3f",
+   "name": "Haut-Donnaï (E)",
+   "lat": 11.8939,
+   "lon": 107.7302,
+   "pairs": 3,
+   "east_m": 520.0,
+   "north_m": -100.0,
+   "option_c": [
+    493.0,
+    -26.0
+   ],
+   "farthest_m": 418
+  },
+  {
+   "area": 16,
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "lat": 11.8862,
+   "lon": 103.2552,
+   "pairs": 3,
+   "east_m": 1083.0,
+   "north_m": 70.0,
+   "option_c": [
+    493.0,
+    -26.0
+   ],
+   "farthest_m": 1000
+  },
+  {
+   "area": 17,
+   "sheet": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
+   "name": "Phnom Penh (E)",
+   "lat": 11.4491,
+   "lon": 104.9775,
+   "pairs": 3,
+   "east_m": 519.0,
+   "north_m": 130.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 518
+  },
+  {
+   "area": 18,
+   "sheet": "d1db5882-a158-43d8-8ae8-420b57f13919",
+   "name": "Blao (W)",
+   "lat": 11.4449,
+   "lon": 107.3835,
+   "pairs": 3,
+   "east_m": 277.0,
+   "north_m": 195.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 273
+  },
+  {
+   "area": 19,
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "lat": 11.4267,
+   "lon": 109.1011,
+   "pairs": 3,
+   "east_m": 812.0,
+   "north_m": -205.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 245
+  },
+  {
+   "area": 20,
+   "sheet": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
+   "name": "Svay-Rieng (W)",
+   "lat": 10.9982,
+   "lon": 105.322,
+   "pairs": 3,
+   "east_m": 438.0,
+   "north_m": 9.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 1612
+  },
+  {
+   "area": 21,
+   "sheet": "9e32a541-d9e6-4515-ab83-2976881acd06",
+   "name": "Trang Bang (E)",
+   "lat": 10.9982,
+   "lon": 106.3515,
+   "pairs": 3,
+   "east_m": 570.0,
+   "north_m": -37.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 149
+  },
+  {
+   "area": 22,
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "lat": 10.9821,
+   "lon": 103.2633,
+   "pairs": 3,
+   "east_m": -2836.0,
+   "north_m": 1266.0,
+   "option_c": [
+    494.0,
+    -26.0
+   ],
+   "farthest_m": 3111
+  },
+  {
+   "area": 23,
+   "sheet": "0215f697-358e-4649-959a-5e1da59921a0",
+   "name": "Kampot (E)",
+   "lat": 10.541,
+   "lon": 104.2948,
+   "pairs": 3,
+   "east_m": 547.0,
+   "north_m": -69.0,
+   "option_c": [
+    495.0,
+    -26.0
+   ],
+   "farthest_m": 256
+  }
+ ],
+ "median_m": [
+  454.5,
+  -7.0
+ ],
+ "median_95": [
+  [
+   341.0,
+   -64.0
+  ],
+  [
+   520.0,
+   60.0
+  ]
+ ],
+ "option_c_m": [
+  492.5,
+  -26.0
+ ],
+ "share_within_500_of_c": 0.8333333333333334,
+ "share_within_500_of_median": 0.8333333333333334,
+ "loo_median_miss_one": 175.12601909302776,
+ "loo_median_miss_plane": 300.3457214608161,
+ "verdict": "option C stands",
+ "use_plane": false,
+ "keep_own_hand_value": [
+  "Phong-Saly (W)",
+  "Tri Binh (W)",
+  "Russey Chrum (W)",
+  "Kompong Som (W)"
+ ]
+}

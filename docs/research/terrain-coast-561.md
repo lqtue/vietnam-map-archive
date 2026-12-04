@@ -355,3 +355,33 @@ reader to the busiest part of each quarter (4 points). Same pair records as `p` 
 (saved as a `place` mark with note "skipped on the measure page": a skip, not a judgement of the placement).
 The two panes always show the same place, so a click at the same screen spot records no move: any pull is toward the live
 placement, that is, against option C and terrain.
+
+## Spread-out hand set: result (4 Dec 2026)
+
+All 24 areas measured (Thmar Puok skipped on the page; Lovéa (E) took its place). Rule as written above, unchanged.
+Points: `work/indochine-100k/hand-points-561-2026-12-04-spread.json`. Score:
+`python3 scripts/indochine100k/refit_561.py work/indochine-100k/hand-points-561-2026-12-04-spread.json` → `refit-561.json`.
+
+**Verdict: option C stands.** No plane (leave-one-out median miss 300 m against 175 m for one shift).
+
+| | east | north |
+|---|---|---|
+| Median of the 24 sheet values | +455 m (95% 341 to 520) | −7 m (95% −64 to +60) |
+| Option C, median of the same sheets | +492 m | −26 m |
+
+* 20 of 24 sheets lie within 500 m of option C. The bar is 4 in 5 (19.2), so **it passes by one sheet**.
+* North stays open: the hand range holds both option C (−26 m) and terrain (−56 m).
+* Over 500 m from option C: Phong-Saly (W) 820 m, Tri Binh (W) 595 m, Russey Chrum (W) 598 m, Kompong Som (W) 3.6 km.
+  The rule says they keep their own hand value. **Kompong Som (W)'s value is not a usable correction**: its three pairs
+  disagree by up to 3.1 km, and the georef run had already flagged the sheet ("shape off by 11.3%"). It needs
+  placing again, not shifting.
+* Wide spreads that still count (rule: spread reported, not used to filter), each from one stray pair:
+  Phnom Leach (E) 2.4 km, Svay-Rieng (W) 1.6 km.
+* Limits: one reader; correction points, not a blind accuracy test; the page's locked panes pull a click toward the
+  live placement, which works against option C.
+
+**Shape faults a shift cannot fix.** 19 of the 348 sheets in correction D have a stored box whose shape differs from
+the printed frame by more than 2% (`work/indochine-100k/shape-gap-561.json`; cut at 2% chosen after seeing the
+values): Tourakom (W) 34%, Vang Vieng (W) 19%, Kompong Som (W) 11%, Keng Kabao 10%, Svay-Rieng (E) 9%,
+Savannakhet 6%, Sam-Neua (E) 4% and 12 more under 4.5%. Sam-Neua (E) was marked "map off to the north" by eye.
+These should be left out of any blanket shift until each is looked at. The cause is not yet checked sheet by sheet.

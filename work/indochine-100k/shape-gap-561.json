@@ -1,0 +1,164 @@
+{
+ "rule": "|scale_gap| > 0.02 in work/indochine-100k/<sheet>.json, sheets of correction-561-d-table.csv",
+ "n": 19,
+ "of": 348,
+ "sheets": [
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "scale_gap": 0.3363,
+   "verdict": [
+    "shape off by 33.6%",
+    "axes disagree 33.6%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "scale_gap": 0.191,
+   "verdict": [
+    "shape off by 19.1%",
+    "axes disagree 19.1%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "scale_gap": 0.113,
+   "verdict": [
+    "shape off by 11.3%",
+    "axes disagree 11.3%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "scale_gap": 0.1043,
+   "verdict": [
+    "shape off by 10.4%",
+    "rim offsets spread 22%",
+    "axes disagree 10.4%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "scale_gap": 0.0858,
+   "verdict": [
+    "shape off by 8.6%",
+    "rim offsets spread 35%",
+    "axes disagree 8.6%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "scale_gap": 0.0636,
+   "verdict": [
+    "shape off by 6.4%",
+    "rim offsets spread 16%",
+    "axes disagree 6.4%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "name": "Sam-Neua (E)",
+   "scale_gap": 0.0443,
+   "verdict": [
+    "shape off by 4.6%",
+    "axes disagree 4.4%"
+   ],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
+   "name": "Vinh (E)",
+   "scale_gap": 0.0441,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
+   "name": "Thanh Hoa (E)",
+   "scale_gap": 0.0412,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "name": "Phu Diên Châu (E)",
+   "scale_gap": 0.0352,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "name": "Ha-Lang (W)",
+   "scale_gap": 0.034,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "name": "Quan-Ba (E)",
+   "scale_gap": 0.0278,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "edb34855-cc39-4b9b-83cd-113f5aafb505",
+   "name": "Vientiane Ban Keun (E)",
+   "scale_gap": 0.0255,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
+   "name": "Phan Thiet (W)",
+   "scale_gap": 0.0223,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "scale_gap": 0.0221,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+   "name": "Muong-Tè (E)",
+   "scale_gap": 0.0216,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+   "name": "Bun-Tai (E)",
+   "scale_gap": 0.021,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+   "name": "Mon-Cay (E)",
+   "scale_gap": 0.0209,
+   "verdict": [],
+   "flag_in_d": ""
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "scale_gap": 0.0204,
+   "verdict": [],
+   "flag_in_d": ""
+  }
+ ]
+}
