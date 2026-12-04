@@ -576,3 +576,28 @@ labels read on Phong-Saly (W) (250 to 287.5, 1500 to 1550).
 * **Prediction 1:** stored width in grades is within 2% of 37.5 km at the sheet's latitude, height within 2% of 50 km.
 * **Prediction 2:** for those sheets, the stored box centre projects to within 1 km of a cell centre.
 * Sheets failing either are odd sizes, catalogue faults, or evidence against the idea. Counted and listed.
+
+### Step 1 result, and the printed check (5 Dec 2026)
+
+* `grid_cells_561.py` -> `grid-cells-561.json`: **all 291 standard-size sheets sit on the one lattice** (centre off by
+  15 m median, 0.31 km at most). 57 are odd-size or slanted-corner records.
+* Printed corner km read by eye: Kampot (E) 512.5 to 550, 250 to 300; Dinh-Lâp (E) 812.5 to 850, 1450 to 1500;
+  Phong-Saly (W) 250 to 287.5, 1500 to 1550. All three match exactly. Ban Tur (W) and Ha Tinh (W) print no km figures
+  (grade ticks only); Ha Tinh's left edge, grid x 700 km, is labelled 115 G, the central meridian.
+
+## Grid placement, step 2: comparison test, written before any grid position was compared with a hand point
+
+* **Set:** the 24 round-one sheets, their live pairs, none dropped.
+* **Grid placement:** the four stored frame pixel corners -> the sheet's grid rectangle (least-squares affine; its
+  largest residual and ground size per pixel are reported) -> inverse Bonne, Clarke 1880 IGN -> latitude/longitude.
+  Rectangle: the lattice cell of `grid-cells-561.json`. One exception fixed from the stored record, not from points:
+  Qui Nhon (E) runs wider than a cell: left edge 1037.5, top 650, size = frame pixels x scan scale.
+* **Live placement:** today's stored box (the offsets saved with each pair).
+* **Shift:** each placement gets its own shared shift = median over the OTHER 23 sheets of each sheet's median offset
+  (leave one sheet out). Option C's numbers are not reused.
+* **Pass:** median per-point miss (all points pooled) at least 25% lower with the grid than with the live box, AND the
+  grid's median miss lower on at least 16 of the 24 sheets. **Kill:** pooled median not lower. In between: no verdict.
+* Reported, not tested: the grid placement's shared shift; round two and the four south Laos hand sheets
+  (exploratory; odd frames there are held at their east and north edges, a pattern found after round two).
+* These 24 already confirmed the turn, so this is a fresh test of the whole grid placement (position, size, shear),
+  not of the turn. Phong-Saly (W) had a reviewed slanted quad already in the live placement.
