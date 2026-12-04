@@ -449,3 +449,19 @@ and was redone in 1924. It does not say this moved the network origin, so I used
 - **Correction to an earlier line:** "empirical +480 m leaves about 40 m" meant the per-axis medians. The median distance is
   about 230 m whichever correction is used.
 - **Not applied anywhere.** Applying it to the live sheets is a production change and needs Tuệ's separate yes.
+
+### Look at five corrected placements (2026-12-04, one reader, not blind)
+
+`scripts/indochine100k/overlay_561_c.py` draws OSM roads and rivers over a 600 px crop of the old sheet at the live placement
+(red) and the option-C placement (green). Images stay local (third-party scans):
+`work/indochine-100k/correction-561-c-overlays/` in the main checkout, untracked.
+
+**Choice rule, fixed before viewing:** per latitude band, the scored item whose raw error was closest to the median
+(−480 m east): r1:76 Chhuk W (11.2°N), r2:2 Mimot E (12.1°N), r1:44 Saravane E (15.5°N), r1:29 Dong-Hoi W (17.5°N),
+r2:32 Hanoi W (21.0°N).
+
+What I saw (my reading, no measurement):
+- **Chhuk, Mimot, Saravane:** green lies on the printed road and river, red is clearly off to one side. Clear gain.
+- **Dong-Hoi:** green follows the shore and river better than red; the town streets are cluttered. Moderate gain.
+- **Hanoi (W):** dense lines; green sits on the road and rail junction, red is beside it. Gain, harder to judge.
+- No case where red looked better. Five cases are a look, not a test. These items were also used to fit the residual.
