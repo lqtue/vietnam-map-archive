@@ -801,3 +801,14 @@ provisional, south Laos, two disagreeing sheets (37), then the rest. Marks: `tri
 33 sheets marked: 32 yes, 1 no (**Kompong Som (W)**). Of the 37 listed first, 29 were marked (28 yes, 1 no) and 8 had
 no picture. All 7 moved sheets: yes. The 5 south-Laos sheets: yes, although hand points put them about 1 km off.
 So a yes means nothing grossly wrong; it is not a check of accuracy to a few hundred metres, and the page is not blind.
+
+### Kompong Som (W): "maybe stretched" (Tue, 5 Dec). Exploratory
+
+The frame is not. Its printed graticule, read off the whole-sheet picture (to about 0.5 km), puts the frame at
+x 394.5-437.4, y 299.4-350.1 km; the trial uses 395-437.5, 300-350. It is a wide special cut ("Coupure speciale",
+"Edition provisoire").
+
+The content is uneven. The legend shows it compiled in north-south bands: air-photo sketches (a) on both sides, a staff
+document (b) in the middle, which is mostly blank. The four hand points on the western band fit within 140-210 m with
+their own shift, turn (-2.3 deg) and scale (+3.5%); that is fitted to those same points, with no independent check. The
+two distinct points on the eastern band differ by 2.6 km north over 36 km. One placement cannot fit the sheet.
