@@ -1,0 +1,373 @@
+{
+ "points_file": "hand-points-561-2026-12-05-round2.json",
+ "points_sha256": "fe17fb58ea14b515eca5d31de8ad1ef1467e33ead2cb87daa2ad99f66b04253c",
+ "counts": {
+  "fitted": 4,
+  "no verdict, needs a look": 6,
+  "not enough points": 0
+ },
+ "rows": [
+  {
+   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+   "name": "Phong-Saly (W)",
+   "why": "far from the hand points",
+   "odd_frame": false,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    9.359,
+    8.381
+   ],
+   "scale_ok": false,
+   "miss_m": [
+    1110,
+    619,
+    271,
+    271
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    10489180.437111061,
+    2441822.9295013277
+   ],
+   "m_per_deg": [
+    103373.14912207752,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  },
+  {
+   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+   "name": "Tri Binh (W)",
+   "why": "far from the hand points",
+   "odd_frame": false,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.352,
+    8.514
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    296,
+    460,
+    546,
+    337
+   ],
+   "miss_ok": true,
+   "ok": true,
+   "offset_m": [
+    11656666.344732128,
+    1744700.1684378749
+   ],
+   "m_per_deg": [
+    107328.92782785972,
+    110574
+   ],
+   "wgs84": {
+    "NW": [
+     108.633913,
+     15.723153
+    ],
+    "NE": [
+     108.985878,
+     15.723757
+    ],
+    "SE": [
+     108.986712,
+     15.270934
+    ],
+    "SW": [
+     108.634747,
+     15.270331
+    ]
+   },
+   "result": "fitted"
+  },
+  {
+   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+   "name": "Russey Chrum (W)",
+   "why": "far from the hand points",
+   "odd_frame": false,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    9.074,
+    8.588
+   ],
+   "scale_ok": false,
+   "miss_m": [
+    152,
+    1153,
+    152,
+    1625
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    11228521.23463896,
+    1344635.6712123165
+   ],
+   "m_per_deg": [
+    108948.78349405553,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  },
+  {
+   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+   "name": "Phan Thiet (E)",
+   "why": "shape gap 2.0%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.633,
+    8.367
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    705,
+    471,
+    795,
+    471
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    11821809.196706502,
+    1244437.717320818
+   ],
+   "m_per_deg": [
+    109244.7715384545,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "why": "shape gap 6.4%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.626,
+    8.501
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    357,
+    276,
+    269,
+    351
+   ],
+   "miss_ok": true,
+   "ok": true,
+   "offset_m": [
+    11181133.793402534,
+    1846575.0198867074
+   ],
+   "m_per_deg": [
+    106792.46783704143,
+    110574
+   ],
+   "wgs84": {
+    "NW": [
+     104.723008,
+     16.647994
+    ],
+    "NE": [
+     105.141879,
+     16.647657
+    ],
+    "SE": [
+     105.141469,
+     16.177848
+    ],
+    "SW": [
+     104.722598,
+     16.178185
+    ]
+   },
+   "result": "fitted"
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "why": "shape gap 8.6%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.512,
+    8.48
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    178,
+    145,
+    153,
+    143
+   ],
+   "miss_ok": true,
+   "ok": true,
+   "offset_m": [
+    11526440.765760846,
+    1246803.57033078
+   ],
+   "m_per_deg": [
+    109283.05701460388,
+    110574
+   ],
+   "wgs84": {
+    "NW": [
+     105.501676,
+     11.225063
+    ],
+    "NE": [
+     105.842035,
+     11.225849
+    ],
+    "SE": [
+     105.84301,
+     10.81839
+    ],
+    "SW": [
+     105.502652,
+     10.817604
+    ]
+   },
+   "result": "fitted"
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "why": "shape gap 10.4%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.603,
+    8.455
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    81,
+    222,
+    217,
+    47
+   ],
+   "miss_ok": true,
+   "ok": true,
+   "offset_m": [
+    11148123.271633562,
+    1896178.7541605686
+   ],
+   "m_per_deg": [
+    106488.50266257659,
+    110574
+   ],
+   "wgs84": {
+    "NW": [
+     104.715101,
+     17.099941
+    ],
+    "NE": [
+     105.139684,
+     17.100559
+    ],
+    "SE": [
+     105.140404,
+     16.646576
+    ],
+    "SW": [
+     104.715822,
+     16.645959
+    ]
+   },
+   "result": "fitted"
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)",
+   "why": "far from the hand points; shape gap 11.3%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.227,
+    8.328
+   ],
+   "scale_ok": false,
+   "miss_m": [
+    1355,
+    340,
+    2841,
+    1049
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    11258092.407731846,
+    1246248.0102357846
+   ],
+   "m_per_deg": [
+    109279.68165381618,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  },
+  {
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "name": "Vang Vieng (W)",
+   "why": "shape gap 19.1%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.923,
+    8.411
+   ],
+   "scale_ok": false,
+   "miss_m": [
+    220,
+    326,
+    1563,
+    220
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    10746125.420407146,
+    2142727.299505305
+   ],
+   "m_per_deg": [
+    105187.8786008705,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)",
+   "why": "shape gap 33.6%",
+   "odd_frame": true,
+   "pairs": 4,
+   "fitted_m_per_px": [
+    8.582,
+    8.398
+   ],
+   "scale_ok": true,
+   "miss_m": [
+    458,
+    347,
+    581,
+    746
+   ],
+   "miss_ok": false,
+   "ok": false,
+   "offset_m": [
+    10764650.10786556,
+    2092821.633794126
+   ],
+   "m_per_deg": [
+    105464.64859357166,
+    110574
+   ],
+   "result": "no verdict, needs a look"
+  }
+ ]
+}

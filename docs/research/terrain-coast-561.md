@@ -512,3 +512,21 @@ border may differ in places from the old one.
   east with north).
 * **Noted before Savannakhet is clicked:** its stored north scale is also 0.966 of usual. If its fit fails check 1 with
   both scales near 0.967, that is the likely reason. The rule is not changed; the verdict would stay "needs a look".
+
+## Round two: result (5 Dec 2026)
+
+Points `work/indochine-100k/hand-points-561-2026-12-05-round2.json`; `aside_fit_561.py` on that file ->
+`aside-fit-561.json`. Rule as written before the clicks.
+
+* **Fitted (4):** Tri Binh (W), Savannakhet, Svay-Rieng (E), Keng Kabao.
+* **No verdict, needs a look (6):** Phong-Saly (W), Russey Chrum (W), Phan Thiet (E), Kompong Som (W), Vang Vieng (W),
+  Tourakom (W). About 3 were expected from noise; 6 came. Tourakom (W) misses check 2 by 20 m (median 520 m, bar 500);
+  its scales are within 1% of the scan scale. It stays "no verdict".
+* Nothing applied.
+
+**Seen after the result, not tested (exploratory).** In the five over-wide sheets (Savannakhet, Keng Kabao, Tourakom,
+Vang Vieng, Kompong Som; only the first two passed) the proposed east edge is 25 to 630 m east of the live one, as an
+ordinary sheet would be, while the west edge moves 3.9 to 19.3 km further west: the extra width is all on the west.
+Svay-Rieng (E) keeps its north edge and its south edge comes 5 km north. So these look like sheets of another size,
+placed in a standard box held at the east or north edge. The printed grid numbers (see the lead above) could settle
+each frame without clicks.
