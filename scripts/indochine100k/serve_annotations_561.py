@@ -113,6 +113,8 @@ class H(BaseHTTPRequestHandler):
             if p == "approve": return self._send(200, APPROVE, "text/html; charset=utf-8")
             if p == "api/order": return self._send(200, json.dumps(order()), "application/json")
             if p == "api/marks": return self._send(200, json.dumps(marks()), "application/json")
+            if p == "favicon.ico": return self._send(204, "", "image/x-icon")
+            if "/" not in p: return self._send(404, "not found", "text/plain")
             which, name = p.split("/", 1); sid = name.removesuffix(".json")
             if sid not in sheets: return self._send(404, "unknown sheet", "text/plain")
             if which == "live": a = ann(sid, "live")
