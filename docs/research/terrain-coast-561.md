@@ -268,3 +268,21 @@ median figures are hidden until 3 pairs.
 option C if within 250 m of option C in both; if both or neither, no verdict. Otherwise the pairs are correction points
 only. The reader has already been told the cluster's terrain figures (1.0 to 1.9 km east), so this is a check that could
 fail, **not a blind test**.
+
+### First hand points: three southern Laos sheets, 3 pairs each (4 Dec 2026)
+`score_hand_points_561.py` -> `hand-points-score-561.json`. All three: **correction points only** (farthest point 301, 354
+and 832 m from the sheet's median; the rule needs 150). No verdict on terrain or option C.
+Seen after scoring, not part of the rule: all 9 points move east by 638 to 1939 m, more than option C (about 490).
+East changes with position inside a sheet (Attopeu (W) 1354 m in the west to 1876 m in the east), so one shift may not fit
+these sheets; 3 points cannot tell a stretch from click error.
+
+### Can a neighbour's offset stand in for a sheet's own? (exploratory, 4 Dec 2026)
+`neighbour_test_561.py` -> `neighbour-test-561.json`. Terrain fits only, median miss:
+
+| Sheets | n | Shared shift | Neighbours' median |
+|---|---|---|---|
+| Near the shared shift | 101 | 83 m | 89 m |
+| Outliers | 20 | 504 m | 349 m (better on 17) |
+
+So: borrow from a neighbour only where a sheet is already off the shared shift, and treat it as a starting guess.
+The 221 sheets with no terrain fit are not covered by this test.

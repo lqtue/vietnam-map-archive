@@ -1,0 +1,992 @@
+{
+ "summary": {
+  "all": {
+   "n": 121,
+   "shared_median": 102.0,
+   "neighbour_median": 99.0,
+   "neighbour_better": 62
+  },
+  "near_shared": {
+   "n": 101,
+   "shared_median": 83.0,
+   "neighbour_median": 89.0,
+   "neighbour_better": 45
+  },
+  "outliers": {
+   "n": 20,
+   "shared_median": 503.5,
+   "neighbour_median": 348.5,
+   "neighbour_better": 17
+  }
+ },
+ "rows": [
+  {
+   "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+   "name": "Nong-Het (W)",
+   "neighbours": 4,
+   "shared_miss_m": 67,
+   "neighbour_miss_m": 40,
+   "outlier": false
+  },
+  {
+   "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+   "name": "Saravane (E)",
+   "neighbours": 1,
+   "shared_miss_m": 63,
+   "neighbour_miss_m": 97,
+   "outlier": false
+  },
+  {
+   "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+   "name": "Muong Het (W)",
+   "neighbours": 4,
+   "shared_miss_m": 27,
+   "neighbour_miss_m": 87,
+   "outlier": false
+  },
+  {
+   "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
+   "name": "Cua Rao E (E)",
+   "neighbours": 3,
+   "shared_miss_m": 43,
+   "neighbour_miss_m": 63,
+   "outlier": false
+  },
+  {
+   "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+   "name": "Kon Plong (E)",
+   "neighbours": 3,
+   "shared_miss_m": 312,
+   "neighbour_miss_m": 189,
+   "outlier": true
+  },
+  {
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "name": "Quan-Ba (E)",
+   "neighbours": 2,
+   "shared_miss_m": 505,
+   "neighbour_miss_m": 411,
+   "outlier": true
+  },
+  {
+   "sheet": "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a",
+   "name": "Mu Gia (E)",
+   "neighbours": 2,
+   "shared_miss_m": 6,
+   "neighbour_miss_m": 87,
+   "outlier": false
+  },
+  {
+   "sheet": "03973ced-e945-4fa1-923b-b66a526eabf8",
+   "name": "Pak Seng (E)",
+   "neighbours": 3,
+   "shared_miss_m": 21,
+   "neighbour_miss_m": 30,
+   "outlier": false
+  },
+  {
+   "sheet": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
+   "name": "Muong May (W)",
+   "neighbours": 2,
+   "shared_miss_m": 146,
+   "neighbour_miss_m": 28,
+   "outlier": false
+  },
+  {
+   "sheet": "0d2bc33e-f09b-4a3f-8263-075611bd265b",
+   "name": "Tam Ky (W)",
+   "neighbours": 3,
+   "shared_miss_m": 100,
+   "neighbour_miss_m": 123,
+   "outlier": false
+  },
+  {
+   "sheet": "10c5ebee-97b0-4dd8-a7f1-482442a60b9f",
+   "name": "Ban Sot (E)",
+   "neighbours": 2,
+   "shared_miss_m": 61,
+   "neighbour_miss_m": 68,
+   "outlier": false
+  },
+  {
+   "sheet": "16e9af6c-2c30-450e-8aaf-3dac8be15f62",
+   "name": "Qui Chäu (E)",
+   "neighbours": 2,
+   "shared_miss_m": 134,
+   "neighbour_miss_m": 142,
+   "outlier": false
+  },
+  {
+   "sheet": "2293e554-3ee6-456f-a841-fde1d2a9580d",
+   "name": "Son Ha (W)",
+   "neighbours": 4,
+   "shared_miss_m": 290,
+   "neighbour_miss_m": 255,
+   "outlier": true
+  },
+  {
+   "sheet": "338188ee-186e-49c7-9857-338c7bd2c9fa",
+   "name": "Nong Het (E)",
+   "neighbours": 4,
+   "shared_miss_m": 54,
+   "neighbour_miss_m": 54,
+   "outlier": false
+  },
+  {
+   "sheet": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb",
+   "name": "Luân Châu (W)",
+   "neighbours": 3,
+   "shared_miss_m": 47,
+   "neighbour_miss_m": 74,
+   "outlier": false
+  },
+  {
+   "sheet": "435e35c6-d44e-446e-8999-a165ed0cbfcb",
+   "name": "Xieng Khouang est (E)",
+   "neighbours": 4,
+   "shared_miss_m": 22,
+   "neighbour_miss_m": 73,
+   "outlier": false
+  },
+  {
+   "sheet": "488d9453-88ba-4c6d-ade4-b221e95d735e",
+   "name": "Luc-An-Chau (E)",
+   "neighbours": 3,
+   "shared_miss_m": 75,
+   "neighbour_miss_m": 88,
+   "outlier": false
+  },
+  {
+   "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+   "name": "Bao-Lac (E)",
+   "neighbours": 3,
+   "shared_miss_m": 105,
+   "neighbour_miss_m": 26,
+   "outlier": false
+  },
+  {
+   "sheet": "52c814cf-0256-4369-8be6-30e3ba225468",
+   "name": "Dong-Van (E)",
+   "neighbours": 2,
+   "shared_miss_m": 151,
+   "neighbour_miss_m": 198,
+   "outlier": false
+  },
+  {
+   "sheet": "562fd87b-b04a-4d17-a06b-6f5f6b9e68d2",
+   "name": "Vang Vieng (E)",
+   "neighbours": 2,
+   "shared_miss_m": 115,
+   "neighbour_miss_m": 158,
+   "outlier": false
+  },
+  {
+   "sheet": "5e57bfba-6492-454e-ba58-54cb26dbd3e7",
+   "name": "Söng Cau (W)",
+   "neighbours": 2,
+   "shared_miss_m": 43,
+   "neighbour_miss_m": 176,
+   "outlier": false
+  },
+  {
+   "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+   "name": "An Diêm (E)",
+   "neighbours": 3,
+   "shared_miss_m": 69,
+   "neighbour_miss_m": 26,
+   "outlier": false
+  },
+  {
+   "sheet": "6b40af90-88e3-444c-b8c8-1757809bbdc7",
+   "name": "Khê Kiên (E)",
+   "neighbours": 4,
+   "shared_miss_m": 29,
+   "neighbour_miss_m": 54,
+   "outlier": false
+  },
+  {
+   "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+   "name": "Lao-Bao (W)",
+   "neighbours": 2,
+   "shared_miss_m": 42,
+   "neighbour_miss_m": 715,
+   "outlier": false
+  },
+  {
+   "sheet": "6e9b839f-2294-4307-b8f3-e38544e21907",
+   "name": "Xieng Khouang ouest (W)",
+   "neighbours": 3,
+   "shared_miss_m": 187,
+   "neighbour_miss_m": 208,
+   "outlier": false
+  },
+  {
+   "sheet": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1",
+   "name": "Poste du Lac (E)",
+   "neighbours": 2,
+   "shared_miss_m": 163,
+   "neighbour_miss_m": 119,
+   "outlier": false
+  },
+  {
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "name": "Sam-Neua (E)",
+   "neighbours": 4,
+   "shared_miss_m": 1284,
+   "neighbour_miss_m": 1253,
+   "outlier": true
+  },
+  {
+   "sheet": "8e4520ca-5fd9-457b-9647-8a1f374d68ea",
+   "name": "Sam Teu (W)",
+   "neighbours": 3,
+   "shared_miss_m": 27,
+   "neighbour_miss_m": 25,
+   "outlier": false
+  },
+  {
+   "sheet": "9b67946f-3053-440b-9f05-ac07a1fb236b",
+   "name": "Hôi Xuân (E)",
+   "neighbours": 2,
+   "shared_miss_m": 77,
+   "neighbour_miss_m": 75,
+   "outlier": false
+  },
+  {
+   "sheet": "ab99db79-58e1-4535-928e-49fe6c7723e8",
+   "name": "Lai Châu (W)",
+   "neighbours": 4,
+   "shared_miss_m": 121,
+   "neighbour_miss_m": 104,
+   "outlier": false
+  },
+  {
+   "sheet": "af1c3c1f-23e3-42ed-b1e7-817294de015e",
+   "name": "Ha Tinh (E)",
+   "neighbours": 2,
+   "shared_miss_m": 36,
+   "neighbour_miss_m": 38,
+   "outlier": false
+  },
+  {
+   "sheet": "b4943ce2-14f7-40f4-a375-f9f0f5b4da5a",
+   "name": "Dong-Van (W)",
+   "neighbours": 3,
+   "shared_miss_m": 72,
+   "neighbour_miss_m": 97,
+   "outlier": false
+  },
+  {
+   "sheet": "b90ff4e3-f256-43f0-9316-52163827f955",
+   "name": "Luân Châu (E)",
+   "neighbours": 3,
+   "shared_miss_m": 150,
+   "neighbour_miss_m": 196,
+   "outlier": false
+  },
+  {
+   "sheet": "c2e76617-25b2-46c9-ad2c-6944de3bfee9",
+   "name": "Djiring (W)",
+   "neighbours": 3,
+   "shared_miss_m": 105,
+   "neighbour_miss_m": 33,
+   "outlier": false
+  },
+  {
+   "sheet": "c6e8df0d-5d66-4675-a9a0-c89c00ea87b2",
+   "name": "Thanh-Ba (W)",
+   "neighbours": 1,
+   "shared_miss_m": 116,
+   "neighbour_miss_m": 103,
+   "outlier": false
+  },
+  {
+   "sheet": "d381f1c3-5d92-4b25-8e36-0106480d525e",
+   "name": "Tourane (W)",
+   "neighbours": 2,
+   "shared_miss_m": 214,
+   "neighbour_miss_m": 181,
+   "outlier": false
+  },
+  {
+   "sheet": "db0171f6-564e-4d7c-94a6-cde0f8b4198f",
+   "name": "Ban-Calan (E)",
+   "neighbours": 3,
+   "shared_miss_m": 49,
+   "neighbour_miss_m": 22,
+   "outlier": false
+  },
+  {
+   "sheet": "dd424aed-fd34-4882-a2b7-6953ec6d82d9",
+   "name": "Ban-Calan (W)",
+   "neighbours": 2,
+   "shared_miss_m": 134,
+   "neighbour_miss_m": 95,
+   "outlier": false
+  },
+  {
+   "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
+   "name": "Attopeu (E)",
+   "neighbours": 2,
+   "shared_miss_m": 1263,
+   "neighbour_miss_m": 899,
+   "outlier": true
+  },
+  {
+   "sheet": "ec38e660-4e32-4a88-abc8-aaf4d591b34f",
+   "name": "Khê Kiên (W)",
+   "neighbours": 4,
+   "shared_miss_m": 222,
+   "neighbour_miss_m": 239,
+   "outlier": false
+  },
+  {
+   "sheet": "f1730eb8-f52f-483d-a00c-dc1d9e29e648",
+   "name": "Bong Son (W)",
+   "neighbours": 2,
+   "shared_miss_m": 66,
+   "neighbour_miss_m": 246,
+   "outlier": false
+  },
+  {
+   "sheet": "f9dd1cd4-018d-4b59-acfa-7d5536ceb55c",
+   "name": "Ban Ko Kieng (W)",
+   "neighbours": 3,
+   "shared_miss_m": 384,
+   "neighbour_miss_m": 374,
+   "outlier": true
+  },
+  {
+   "sheet": "facf1520-9fbd-481c-914a-a7f55428972c",
+   "name": "Borikhane (E)",
+   "neighbours": 4,
+   "shared_miss_m": 35,
+   "neighbour_miss_m": 84,
+   "outlier": false
+  },
+  {
+   "sheet": "fcc45374-c84d-4901-89c8-bd7cc938791d",
+   "name": "Djiring (E)",
+   "neighbours": 3,
+   "shared_miss_m": 100,
+   "neighbour_miss_m": 138,
+   "outlier": false
+  },
+  {
+   "sheet": "01d5110b-9f84-4e80-9d29-d92ec940db38",
+   "name": "Russey Chrum (E)",
+   "neighbours": 1,
+   "shared_miss_m": 238,
+   "neighbour_miss_m": 186,
+   "outlier": false
+  },
+  {
+   "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+   "name": "Attopeu (W)",
+   "neighbours": 1,
+   "shared_miss_m": 1138,
+   "neighbour_miss_m": 457,
+   "outlier": true
+  },
+  {
+   "sheet": "0c79071c-f21a-42cd-aeb6-f316bbae0779",
+   "name": "An Diêm (W)",
+   "neighbours": 3,
+   "shared_miss_m": 68,
+   "neighbour_miss_m": 463,
+   "outlier": false
+  },
+  {
+   "sheet": "0e8e7be8-6d77-43f7-96a4-a53fc1c65368",
+   "name": "Qui Chäu (W)",
+   "neighbours": 4,
+   "shared_miss_m": 27,
+   "neighbour_miss_m": 6,
+   "outlier": false
+  },
+  {
+   "sheet": "10e6a00f-2aea-42d1-8c41-370fc0993099",
+   "name": "Muong-Tè (W)",
+   "neighbours": 4,
+   "shared_miss_m": 83,
+   "neighbour_miss_m": 72,
+   "outlier": false
+  },
+  {
+   "sheet": "18cf8ecc-5dc4-410f-8507-14c2dd08151e",
+   "name": "Huong Khé (W)",
+   "neighbours": 2,
+   "shared_miss_m": 5,
+   "neighbour_miss_m": 89,
+   "outlier": false
+  },
+  {
+   "sheet": "287d7a08-d14e-4186-a0e3-e31c1456a4e2",
+   "name": "Bac-Kan (W)",
+   "neighbours": 3,
+   "shared_miss_m": 180,
+   "neighbour_miss_m": 90,
+   "outlier": false
+  },
+  {
+   "sheet": "38518ffe-3e88-4469-a162-abd10c4a4b32",
+   "name": "Napé (W)",
+   "neighbours": 2,
+   "shared_miss_m": 111,
+   "neighbour_miss_m": 87,
+   "outlier": false
+  },
+  {
+   "sheet": "40648c8e-4104-499b-ab19-1d03882a316a",
+   "name": "Lao-Kay (W)",
+   "neighbours": 3,
+   "shared_miss_m": 94,
+   "neighbour_miss_m": 317,
+   "outlier": false
+  },
+  {
+   "sheet": "452e84c2-e679-4075-b281-bbe4aea41154",
+   "name": "Dak To (E)",
+   "neighbours": 2,
+   "shared_miss_m": 32,
+   "neighbour_miss_m": 159,
+   "outlier": false
+  },
+  {
+   "sheet": "4da1d33d-6b29-4fd7-a846-7e8473a449e4",
+   "name": "Pha Bo (E)",
+   "neighbours": 2,
+   "shared_miss_m": 87,
+   "neighbour_miss_m": 24,
+   "outlier": false
+  },
+  {
+   "sheet": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0",
+   "name": "Saravane (W)",
+   "neighbours": 2,
+   "shared_miss_m": 97,
+   "neighbour_miss_m": 26,
+   "outlier": false
+  },
+  {
+   "sheet": "543d4a4b-49f2-4648-80a8-1464284136cb",
+   "name": "Ban Keng Say (E)",
+   "neighbours": 3,
+   "shared_miss_m": 1637,
+   "neighbour_miss_m": 597,
+   "outlier": true
+  },
+  {
+   "sheet": "57f24746-d879-45ae-9ce0-0b69b5e087a4",
+   "name": "Pha Bo (W)",
+   "neighbours": 4,
+   "shared_miss_m": 111,
+   "neighbour_miss_m": 72,
+   "outlier": false
+  },
+  {
+   "sheet": "5f5e9dde-4267-4b10-bd05-b8a55ab4c470",
+   "name": "Hà Giang (W)",
+   "neighbours": 3,
+   "shared_miss_m": 42,
+   "neighbour_miss_m": 95,
+   "outlier": false
+  },
+  {
+   "sheet": "65559440-3d12-4cfe-9d52-9e872564f3bd",
+   "name": "Muong Ou Tay (W)",
+   "neighbours": 1,
+   "shared_miss_m": 224,
+   "neighbour_miss_m": 243,
+   "outlier": false
+  },
+  {
+   "sheet": "6bd7a6dd-5863-44d0-9cf1-21940df72f24",
+   "name": "Bên Giang (E)",
+   "neighbours": 4,
+   "shared_miss_m": 129,
+   "neighbour_miss_m": 102,
+   "outlier": false
+  },
+  {
+   "sheet": "6daf5d5b-f23f-4b55-8e35-5296a07cf9a9",
+   "name": "Ban Phone (E)",
+   "neighbours": 3,
+   "shared_miss_m": 1280,
+   "neighbour_miss_m": 205,
+   "outlier": true
+  },
+  {
+   "sheet": "70951e24-876e-4b5f-8a7b-1a440ec2fd37",
+   "name": "Sop Cop (E)",
+   "neighbours": 3,
+   "shared_miss_m": 104,
+   "neighbour_miss_m": 99,
+   "outlier": false
+  },
+  {
+   "sheet": "8a518936-b23a-4f7d-983e-a12288fd2ffa",
+   "name": "Muong Hùn Xiêng Hung (W)",
+   "neighbours": 2,
+   "shared_miss_m": 109,
+   "neighbour_miss_m": 72,
+   "outlier": false
+  },
+  {
+   "sheet": "8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7",
+   "name": "Tang Phloch (W)",
+   "neighbours": 2,
+   "shared_miss_m": 52,
+   "neighbour_miss_m": 100,
+   "outlier": false
+  },
+  {
+   "sheet": "8fa327fe-fb39-4258-835f-5a2e8ecd635b",
+   "name": "Son Ha (E)",
+   "neighbours": 2,
+   "shared_miss_m": 311,
+   "neighbour_miss_m": 322,
+   "outlier": true
+  },
+  {
+   "sheet": "99aa654e-9c50-48b9-86d1-d246ac8520c4",
+   "name": "Nha Trang (W)",
+   "neighbours": 3,
+   "shared_miss_m": 78,
+   "neighbour_miss_m": 86,
+   "outlier": false
+  },
+  {
+   "sheet": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6",
+   "name": "Bassac (W)",
+   "neighbours": 1,
+   "shared_miss_m": 158,
+   "neighbour_miss_m": 61,
+   "outlier": false
+  },
+  {
+   "sheet": "a4851907-0882-4ab2-9e72-6009ac35f1be",
+   "name": "Dalat (W)",
+   "neighbours": 3,
+   "shared_miss_m": 115,
+   "neighbour_miss_m": 17,
+   "outlier": false
+  },
+  {
+   "sheet": "ab1d3f59-f24f-4462-a398-24f53e7a0e66",
+   "name": "Muong Vène (E)",
+   "neighbours": 4,
+   "shared_miss_m": 41,
+   "neighbour_miss_m": 31,
+   "outlier": false
+  },
+  {
+   "sheet": "b0cc3cba-df54-42d8-80f0-5d9be95560ef",
+   "name": "Ban Ko Kieng (E)",
+   "neighbours": 4,
+   "shared_miss_m": 252,
+   "neighbour_miss_m": 205,
+   "outlier": false
+  },
+  {
+   "sheet": "b6db55fe-1f0d-444e-b06f-ebb883e56286",
+   "name": "Hà Giang (E)",
+   "neighbours": 4,
+   "shared_miss_m": 152,
+   "neighbour_miss_m": 88,
+   "outlier": false
+  },
+  {
+   "sheet": "b99455b8-0b70-4dee-9457-071f7cf6e73d",
+   "name": "Lao-Bao (E)",
+   "neighbours": 2,
+   "shared_miss_m": 40,
+   "neighbour_miss_m": 564,
+   "outlier": false
+  },
+  {
+   "sheet": "bd52c73f-56ac-4115-a562-cbe7ec3544be",
+   "name": "Muong Son (E)",
+   "neighbours": 4,
+   "shared_miss_m": 102,
+   "neighbour_miss_m": 118,
+   "outlier": false
+  },
+  {
+   "sheet": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009",
+   "name": "Haute Sé Kong (E)",
+   "neighbours": 4,
+   "shared_miss_m": 1087,
+   "neighbour_miss_m": 462,
+   "outlier": true
+  },
+  {
+   "sheet": "c7b7949d-de54-4341-8616-a256dddd5771",
+   "name": "Khang Khai (E)",
+   "neighbours": 3,
+   "shared_miss_m": 88,
+   "neighbour_miss_m": 143,
+   "outlier": false
+  },
+  {
+   "sheet": "d7561735-d521-4aa7-ba74-de5b3e992789",
+   "name": "Bac-Kan (E)",
+   "neighbours": 2,
+   "shared_miss_m": 101,
+   "neighbour_miss_m": 43,
+   "outlier": false
+  },
+  {
+   "sheet": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b",
+   "name": "Borikhane (W)",
+   "neighbours": 3,
+   "shared_miss_m": 136,
+   "neighbour_miss_m": 167,
+   "outlier": false
+  },
+  {
+   "sheet": "dd513b9b-d4de-439e-9a49-694827a647f6",
+   "name": "Bao-Lac (W)",
+   "neighbours": 4,
+   "shared_miss_m": 122,
+   "neighbour_miss_m": 47,
+   "outlier": false
+  },
+  {
+   "sheet": "e7cc411f-63a5-46c8-81da-719ec613014b",
+   "name": "Muong Ou Tay (E)",
+   "neighbours": 2,
+   "shared_miss_m": 38,
+   "neighbour_miss_m": 106,
+   "outlier": false
+  },
+  {
+   "sheet": "ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc",
+   "name": "Phong Thô (E)",
+   "neighbours": 3,
+   "shared_miss_m": 297,
+   "neighbour_miss_m": 70,
+   "outlier": true
+  },
+  {
+   "sheet": "f5f8e3ca-c814-4385-a0db-56fec17db2b0",
+   "name": "Cheo Reo (E)",
+   "neighbours": 1,
+   "shared_miss_m": 289,
+   "neighbour_miss_m": 256,
+   "outlier": false
+  },
+  {
+   "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+   "name": "Dak Sut (W)",
+   "neighbours": 3,
+   "shared_miss_m": 935,
+   "neighbour_miss_m": 722,
+   "outlier": true
+  },
+  {
+   "sheet": "0549534c-7354-412e-a940-0932e765932f",
+   "name": "An Khê (W)",
+   "neighbours": 2,
+   "shared_miss_m": 266,
+   "neighbour_miss_m": 415,
+   "outlier": false
+  },
+  {
+   "sheet": "0d026129-f521-48eb-8cd9-b86a1a256fa3",
+   "name": "Muong Hun Xieng Hung (E)",
+   "neighbours": 3,
+   "shared_miss_m": 60,
+   "neighbour_miss_m": 56,
+   "outlier": false
+  },
+  {
+   "sheet": "1422e188-1841-4c32-9061-7a43b835ccb5",
+   "name": "Phu Nho Quan (W)",
+   "neighbours": 1,
+   "shared_miss_m": 33,
+   "neighbour_miss_m": 58,
+   "outlier": false
+  },
+  {
+   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+   "name": "Muong-Tè (E)",
+   "neighbours": 4,
+   "shared_miss_m": 259,
+   "neighbour_miss_m": 323,
+   "outlier": true
+  },
+  {
+   "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
+   "name": "Luang Prabang (E)",
+   "neighbours": 1,
+   "shared_miss_m": 87,
+   "neighbour_miss_m": 57,
+   "outlier": false
+  },
+  {
+   "sheet": "3b18064c-ed8d-4a6c-9a23-b32d720a3361",
+   "name": "Lao-Kay (E)",
+   "neighbours": 4,
+   "shared_miss_m": 178,
+   "neighbour_miss_m": 127,
+   "outlier": false
+  },
+  {
+   "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
+   "name": "Phan Rang (W)",
+   "neighbours": 2,
+   "shared_miss_m": 369,
+   "neighbour_miss_m": 279,
+   "outlier": true
+  },
+  {
+   "sheet": "42ac774a-ec13-4f0a-a9dc-0f6f72783d31",
+   "name": "Hôi Xuân (W)",
+   "neighbours": 3,
+   "shared_miss_m": 35,
+   "neighbour_miss_m": 71,
+   "outlier": false
+  },
+  {
+   "sheet": "45e9e857-f40a-494e-904a-3b2ef0bc0d7d",
+   "name": "Pa-Kha (E)",
+   "neighbours": 3,
+   "shared_miss_m": 74,
+   "neighbour_miss_m": 86,
+   "outlier": false
+  },
+  {
+   "sheet": "4e70153f-d765-4966-a794-e5d86c8fa6d8",
+   "name": "Muong Soui (W)",
+   "neighbours": 2,
+   "shared_miss_m": 72,
+   "neighbour_miss_m": 93,
+   "outlier": false
+  },
+  {
+   "sheet": "511cc2da-8cf7-40de-8fb9-abca8adb8388",
+   "name": "Cam Ranh (W)",
+   "neighbours": 4,
+   "shared_miss_m": 231,
+   "neighbour_miss_m": 163,
+   "outlier": false
+  },
+  {
+   "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
+   "name": "Bên Giang (W)",
+   "neighbours": 4,
+   "shared_miss_m": 584,
+   "neighbour_miss_m": 549,
+   "outlier": true
+  },
+  {
+   "sheet": "5dfc24fb-b2c5-43fe-b74a-6d5abb564f62",
+   "name": "Muong Son (W)",
+   "neighbours": 2,
+   "shared_miss_m": 13,
+   "neighbour_miss_m": 220,
+   "outlier": false
+  },
+  {
+   "sheet": "60b8180d-71de-4402-b994-d44b6e4a2c85",
+   "name": "Poste du Lac",
+   "neighbours": 3,
+   "shared_miss_m": 239,
+   "neighbour_miss_m": 229,
+   "outlier": false
+  },
+  {
+   "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
+   "name": "Són La (W)",
+   "neighbours": 3,
+   "shared_miss_m": 76,
+   "neighbour_miss_m": 93,
+   "outlier": false
+  },
+  {
+   "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
+   "name": "Cua Rao W (W)",
+   "neighbours": 4,
+   "shared_miss_m": 27,
+   "neighbour_miss_m": 29,
+   "outlier": false
+  },
+  {
+   "sheet": "730b9c0f-734f-471c-93d3-319768a89930",
+   "name": "Sam Neua (W)",
+   "neighbours": 4,
+   "shared_miss_m": 71,
+   "neighbour_miss_m": 76,
+   "outlier": false
+  },
+  {
+   "sheet": "83501380-a456-4687-a6b7-76f798925a7e",
+   "name": "Muong-Vène (W)",
+   "neighbours": 4,
+   "shared_miss_m": 68,
+   "neighbour_miss_m": 84,
+   "outlier": false
+  },
+  {
+   "sheet": "8a876d4c-7193-461b-b60d-851df9542a1f",
+   "name": "Diên Biên Phu (E)",
+   "neighbours": 3,
+   "shared_miss_m": 39,
+   "neighbour_miss_m": 111,
+   "outlier": false
+  },
+  {
+   "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+   "name": "Cam Ranh (E)",
+   "neighbours": 1,
+   "shared_miss_m": 502,
+   "neighbour_miss_m": 288,
+   "outlier": true
+  },
+  {
+   "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
+   "name": "Pak-Seng (W)",
+   "neighbours": 3,
+   "shared_miss_m": 40,
+   "neighbour_miss_m": 45,
+   "outlier": false
+  },
+  {
+   "sheet": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370",
+   "name": "Dalat (E)",
+   "neighbours": 5,
+   "shared_miss_m": 175,
+   "neighbour_miss_m": 100,
+   "outlier": false
+  },
+  {
+   "sheet": "a387ff3f-05c4-4d46-8470-079323555c40",
+   "name": "Lai Châu (E)",
+   "neighbours": 4,
+   "shared_miss_m": 233,
+   "neighbour_miss_m": 226,
+   "outlier": false
+  },
+  {
+   "sheet": "a6664e2e-d9ae-4061-b290-a2685a1dea45",
+   "name": "Tang Phloch (E)",
+   "neighbours": 1,
+   "shared_miss_m": 67,
+   "neighbour_miss_m": 16,
+   "outlier": false
+  },
+  {
+   "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
+   "name": "Luc-An-Chau (W)",
+   "neighbours": 3,
+   "shared_miss_m": 65,
+   "neighbour_miss_m": 86,
+   "outlier": false
+  },
+  {
+   "sheet": "ae657f84-69bf-497a-8fac-0ecb0e95cea5",
+   "name": "Blao (E)",
+   "neighbours": 1,
+   "shared_miss_m": 116,
+   "neighbour_miss_m": 133,
+   "outlier": false
+  },
+  {
+   "sheet": "b3b427b3-26d3-4646-9159-f6d09f6a54b1",
+   "name": "Mu Gia (W)",
+   "neighbours": 2,
+   "shared_miss_m": 211,
+   "neighbour_miss_m": 208,
+   "outlier": false
+  },
+  {
+   "sheet": "b88f996a-4c14-4a61-b753-71a8b1a341b6",
+   "name": "Muong Het (E)",
+   "neighbours": 3,
+   "shared_miss_m": 110,
+   "neighbour_miss_m": 107,
+   "outlier": false
+  },
+  {
+   "sheet": "bce71023-a522-4b30-91ea-d01602e1c50d",
+   "name": "Dak Sut (E)",
+   "neighbours": 4,
+   "shared_miss_m": 34,
+   "neighbour_miss_m": 53,
+   "outlier": false
+  },
+  {
+   "sheet": "c18b8494-09c5-43e6-bd9b-18f40696b32e",
+   "name": "Muong Soui (E)",
+   "neighbours": 3,
+   "shared_miss_m": 32,
+   "neighbour_miss_m": 30,
+   "outlier": false
+  },
+  {
+   "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
+   "name": "Haute-Sé Kong (W)",
+   "neighbours": 2,
+   "shared_miss_m": 1434,
+   "neighbour_miss_m": 903,
+   "outlier": true
+  },
+  {
+   "sheet": "da274467-2985-43b4-a0ae-dc6f2b64ef4a",
+   "name": "Qui Nhon (W)",
+   "neighbours": 2,
+   "shared_miss_m": 232,
+   "neighbour_miss_m": 346,
+   "outlier": false
+  },
+  {
+   "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
+   "name": "Tu Lê (E)",
+   "neighbours": 2,
+   "shared_miss_m": 93,
+   "neighbour_miss_m": 41,
+   "outlier": false
+  },
+  {
+   "sheet": "df533792-d419-4d30-bb4a-3db7f2778992",
+   "name": "Kon Plong (W)",
+   "neighbours": 3,
+   "shared_miss_m": 336,
+   "neighbour_miss_m": 96,
+   "outlier": true
+  },
+  {
+   "sheet": "e89efc64-76cd-4eff-84c3-d92b12819c60",
+   "name": "Muong May (E)",
+   "neighbours": 3,
+   "shared_miss_m": 126,
+   "neighbour_miss_m": 101,
+   "outlier": false
+  },
+  {
+   "sheet": "f69076ab-fb15-4497-a411-d60d6cbb6b05",
+   "name": "Són-La (E)",
+   "neighbours": 4,
+   "shared_miss_m": 63,
+   "neighbour_miss_m": 71,
+   "outlier": false
+  },
+  {
+   "sheet": "fa43ed0f-d887-4564-a23e-9550cd87d25b",
+   "name": "Phong Thô (W)",
+   "neighbours": 3,
+   "shared_miss_m": 27,
+   "neighbour_miss_m": 78,
+   "outlier": false
+  },
+  {
+   "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
+   "name": "Pa-Kha (W)",
+   "neighbours": 3,
+   "shared_miss_m": 275,
+   "neighbour_miss_m": 302,
+   "outlier": true
+  }
+ ]
+}
