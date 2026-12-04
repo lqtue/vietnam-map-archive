@@ -530,3 +530,20 @@ ordinary sheet would be, while the west edge moves 3.9 to 19.3 km further west: 
 Svay-Rieng (E) keeps its north edge and its south edge comes 5 km north. So these look like sheets of another size,
 placed in a standard box held at the east or north edge. The printed grid numbers (see the lead above) could settle
 each frame without clicks.
+
+## Does the printed grid turn the sheets? Test written before any rotation was computed (5 Dec 2026)
+
+A frame that is a rectangle on the Bonne grid (Mo 115 G Paris, Lo 19 G, read off one header) is turned against true
+north by an angle that grows with distance from the central meridian. The round-two fit had no rotation.
+
+* **Predicted angle** per sheet: bearing of grid north from the spherical Bonne formulas at the sheet's centre.
+  No ellipsoid or datum needed.
+* **Confirming set:** the 24 round-one sheets of `hand-points-561-2026-12-04-spread.json` (live pairs, none dropped).
+  Their rotation has never been computed.
+* **Fitted angle** per sheet: least-squares rigid fit (rotation and shift, scale fixed at the scan scale) from scan
+  pixels to modern positions.
+* **Slope** of fitted on predicted, through the origin, by weighted least absolute deviations: the weighted median of
+  fitted/predicted, weight = |predicted| x root of the sum of squared point distances from their centre.
+  95% interval from 5,000 bootstrap draws of sheets (seed 20261212).
+* **Pass:** the interval excludes 0 and includes 1. Otherwise the idea is dropped for rotation.
+* Round two, exploratory only: the same fitted angles, and its verdicts stand whatever comes out.
