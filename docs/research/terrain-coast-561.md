@@ -255,3 +255,10 @@ Files: `correction_561_d.py`, `correction-561-d-table.csv`. Copies only; nothing
 - Ban Ko Kieng is an artefact of the cut: the two halves' own terrain fits agree within 166 m, but only the W half passes
   250 m, so W moves by terrain and E by option C.
 - Approve page: outliers come first (Chhuk first), each with its other half, shown in the terrain placement; key `c` switches to option C and live.
+
+### Hand points on the approve page (added 4 Dec 2026, before any were clicked)
+`serve_annotations_561.py`, key `p`: click a feature on the old sheet, then the same feature on the satellite. Saved to
+`approve-561-points.json` as the move from the LIVE placement (`east_m`, `north_m`, same sign as the terrain fit and the
+shared shift), with the scan pixel, so the pairs survive a re-placement. The page shows the sheet's median and can show
+the sheet moved by it. The reader sees the placement, the terrain figure and the shared shift while clicking, so these
+are **correction points, not an accuracy test**; they cannot be quoted as a check on option C or on terrain.
