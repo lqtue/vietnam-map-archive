@@ -78,6 +78,7 @@ FIT = {r["sheet"]: [r["east_m"], r["north_m"]] for r in json.loads((HERE.parents
 def points():
     return json.loads(POINTS.read_text()) if POINTS.exists() else {}
 KNOWN_BAD = ("Phu Diên Châu (W)", "Ban Khana (W)", "Kralanh (W)")
+LAOS = ["Attopeu (W)", "Attopeu (E)", "Haute-Sé Kong (W)", "Haute Sé Kong (E)", "Ban Phone (E)", "Ban Keng Say (E)", "Dak Sut (W)"]
 def order():
     """Risk order: unplaced, flagged (verdict), known faults, then the rest by a geometry proxy (scale_gap + aspect_err, high first).
     The proxy is NOT the label-confirmed / unconfirmed split of the preprint."""
@@ -106,6 +107,8 @@ def order():
         if k in lead and re.search(r" \([WE]\)$", x["name"] or ""):
             if not x["outlier"]: x["group"], x["note"], x["_s"] = "0 terrain outlier", "other half of an outlier", 1
             x["_r"] = lead[k]
+    for x in out:                                   # the southern Laos sheets first, for the hand check
+        if x["name"] in LAOS: x["group"], x["_r"], x["_s"] = "0 Laos check", LAOS.index(x["name"]), 0
     out.sort(key=lambda x: (x["group"], x["_r"], half(x["name"]), x["_s"], x["name"] or ""))
     for x in out: x.pop("_r"); x.pop("_s")
     for x in out:
