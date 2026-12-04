@@ -2,6 +2,7 @@
 (mask, placement) WITHOUT pushing anything to Allmaps or production.
   live      = the stored corners of the sheet file (what our pipeline holds)
   corrected = the option-C dry-run copy (work/indochine-100k/correction-561-c/)
+  terrain   = the correction-D dry-run copy (correction_561_d.py): differs from C only on the terrain outliers
   both      = one annotation page with the two, the corrected one on top
 Run from the main checkout root:  python3 <worktree>/scripts/indochine100k/serve_annotations_561.py [--port 8797]
 Open http://127.0.0.1:8797/ and pick a sheet, or http://127.0.0.1:8797/approve for the approve page
@@ -9,7 +10,7 @@ Open http://127.0.0.1:8797/ and pick a sheet, or http://127.0.0.1:8797/approve f
 work/indochine-100k/approve-561-marks.json in the main checkout). Binds to 127.0.0.1 only. The viewer page (viewer.allmaps.org) fetches
 the annotation from your browser, and the scan tiles from iiif.maparchive.vn (one sheet at a time, interactive).
 Safari blocks https pages from reading http://127.0.0.1: use Chrome or Firefox."""
-import html, json, sys, socket
+import csv, html, json, sys, socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote
@@ -31,8 +32,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 _spec = importlib.util.spec_from_file_location("osm", HERE.parent / "osm_check_561.py"); osm = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(osm)
 CACHE = D / "approve-cache"; CACHE.mkdir(exist_ok=True); LOCK = threading.Lock(); OVW = 1400
+DIRS = {"corr": "correction-561-c", "terr": "correction-561-d"}
+TABLE = HERE.parents[2] / "work/indochine-100k/correction-561-d-table.csv"
+OUTLIER = {r["sheet"]: r for r in csv.DictReader(TABLE.open()) if r["kind"] == "terrain outlier"}
 def placement(sid, which):
-    return sheets[sid] if which == "live" else json.loads((D / "correction-561-c" / f"{sid}.json").read_text())
+    return sheets[sid] if which == "live" else json.loads((D / DIRS[which] / f"{sid}.json").read_text())
 def overview(sid):
     """The whole sheet at about 1400 px wide, from the R2 tile pyramid (cached on disk)."""
     f = CACHE / f"{sid}.jpg"
@@ -70,12 +74,17 @@ def order():
     for f in sorted(D.glob("*-*-*-*-*.json")):
         d = json.loads(f.read_text())
         if not isinstance(d, dict): continue
-        sid = f.stem; placed = sid in sheets
-        if not placed: g, r = "0 unplaced", 0
-        elif d["name"] in KNOWN_BAD: g, r = "1 known fault", 0
-        elif d.get("verdict"): g, r = "2 flagged", 0
-        else: g, r = "3 rest (proxy order)", -(d.get("scale_gap") or 0) - (d.get("aspect_err") or 0)
-        out.append({"id": sid, "name": d.get("name"), "group": g, "placed": placed, "note": "; ".join(d.get("verdict") or [])[:80], "_r": r})
+        sid = f.stem; placed = sid in sheets; o = OUTLIER.get(sid); note = "; ".join(d.get("verdict") or [])[:80]
+        if o:
+            bad = "DISAGREE" in o["click_check"]
+            g, r = "0 terrain outlier", (-1e6 if bad else 0) - max(int(o["seam_m"] or 0), int(o["half_gap_m"]))
+            note = (f"terrain moves {o['east_m']} E / {o['north_m']} N m; halves of this sheet differ {o['half_gap_m']} m"
+                    + (f"; seam with other half {o['seam_m']} m" if o["seam_m"] else "") + ("; CLICKS DISAGREE" if bad else ""))
+        elif not placed: g, r = "1 unplaced", 0
+        elif d["name"] in KNOWN_BAD: g, r = "2 known fault", 0
+        elif d.get("verdict"): g, r = "3 flagged", 0
+        else: g, r = "4 rest (proxy order)", -(d.get("scale_gap") or 0) - (d.get("aspect_err") or 0)
+        out.append({"id": sid, "name": d.get("name"), "group": g, "placed": placed, "note": note, "outlier": bool(o), "_r": r})
     out.sort(key=lambda x: (x["group"], x["_r"], x["name"] or ""))
     for x in out: x.pop("_r")
     return out
@@ -93,7 +102,7 @@ button{font:14px system-ui;padding:5px 10px;cursor:pointer}.ok{background:#b8e6b
 <button onclick="go(-1)">&larr;</button><button onclick="go(1)">&rarr;</button>
 <button class=ok onclick="mark('ok')">ok (o)</button><button class=fl onclick="mark('flag')">flag (f)</button><button class=np onclick="mark('place')">needs hand placement (n)</button>
 <input id=note placeholder="note">
-<button onclick="setw(W=='corr'?'live':'corr')">placement: <b id=wl>corrected</b> (c)</button>
+<button onclick="cycle()">placement: <b id=wl></b> (c)</button>
 <button onclick="bm(1)">basemap: <b id=bl>satellite</b> (s)</button>
 <label><input type=checkbox id=mul checked onchange="blend()"> see-through paper (m)</label>
 opacity <input type=range id=op min=0 max=100 value=80 oninput="blend()" style="width:90px">
@@ -109,32 +118,34 @@ bases[0][1].addTo(m);const grp=LL.layerGroup().addTo(m);let io=null;
 function bm(){bases[B][1].remove();B=1-B;bases[B][1].addTo(m);bases[B][1].bringToBack();$('bl').textContent=bases[B][0]}
 function blend(){if(io){io.setOpacity($('op').value/100);io.getElement().style.mixBlendMode=$('mul').checked?'multiply':'normal'}}
 let busy=0;
-async function draw(){grp.clearLayers();io=null;const x=LST[ix];$('msg').style.display='none';$('wl').textContent=W2=='corr'?'corrected':'live';
+async function draw(){grp.clearLayers();io=null;const x=LST[ix];$('msg').style.display='none';$('wl').textContent=NM[W2];
  if(!x.placed){$('msg').innerHTML='<b>No placement for this sheet.</b><br>Press <b>n</b> or the right arrow.';$('msg').style.display='block';return}
  const my=++busy;$('msg').textContent='loading the sheet (first time takes a few seconds)…';$('msg').style.display='block';
  const r=await fetch('/ov/'+W2+'/'+x.id+'.json');if(my!=busy)return;if(!r.ok){$('msg').textContent='could not load: '+(await r.text());return}
  const j=await r.json();$('msg').style.display='none';
  io=LL.imageOverlay('/ov/'+W2+'/'+x.id+'.webp',j.bounds,{opacity:$('op').value/100,className:'sheet-img'}).addTo(grp);
- io.on('load',blend);LL.polygon(j.corners,{color:W2=='corr'?'#18a028':'#d81e1e',weight:2,fill:false}).addTo(grp);
- j.corners.forEach(c=>LL.circleMarker(c,{radius:4,color:'#000',weight:1,fillColor:W2=='corr'?'#18a028':'#d81e1e',fillOpacity:1}).addTo(grp));
+ io.on('load',blend);LL.polygon(j.corners,{color:COL[W2],weight:2,fill:false}).addTo(grp);
+ j.corners.forEach(c=>LL.circleMarker(c,{radius:4,color:'#000',weight:1,fillColor:COL[W2],fillOpacity:1}).addTo(grp));
  if(!x.fit){m.fitBounds(j.bounds);x.fit=1}
- const nx=LST[ix+1];if(nx&&nx.placed)fetch('/ov/'+W2+'/'+nx.id+'.json')}
+ const nx=LST[ix+1];if(nx&&nx.placed)fetch('/ov/'+(nx.outlier?'terr':'corr')+'/'+nx.id+'.json')}
 function setw(w){W2=w;draw()}
+const NM={terr:'terrain',corr:'shared (option C)',live:'live'},COL={terr:'#1565d8',corr:'#18a028',live:'#d81e1e'};
+function cycle(){const o=LST[ix].outlier?['terr','corr','live']:['corr','live'];setw(o[(o.indexOf(W2)+1)%o.length])}
 function lst(){list.innerHTML=LST.map((x,k)=>`<div class="${k==ix?'cur':''}" onclick="ix=${k};show()">${k+1}. ${x.name} <i>${x.group.slice(2)}</i> ${MK[x.id]?'['+MK[x.id].mark+']':''}</div>`).join('')}
 function show(){const x=LST[ix];$('nm').textContent=(ix+1)+'/'+LST.length+'  '+x.name;$('grp').textContent=x.group.slice(2)+(x.note?' — '+x.note:'');
  $('st').textContent=MK[x.id]?'marked: '+MK[x.id].mark:'';$('note').value=MK[x.id]?MK[x.id].note||'':'';$('prog').textContent=Object.keys(MK).length+' marked';
- for(const y of LST)y.fit=0;lst();draw()}
+ for(const y of LST)y.fit=0;W2=x.outlier?'terr':'corr';lst();draw()}
 function go(d){ix=Math.max(0,Math.min(LST.length-1,ix+d));show()}
 async function mark(k){const x=LST[ix];MK[x.id]={mark:k,note:$('note').value,name:x.name,view:W2,t:new Date().toISOString()};
  await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:x.id,...MK[x.id]})});go(1)}
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='checkbox'&&e.target.type!='range')return;
- const k=e.key;if(k=='o')mark('ok');else if(k=='f')mark('flag');else if(k=='n')mark('place');else if(k=='c')setw(W2=='corr'?'live':'corr');
+ const k=e.key;if(k=='o')mark('ok');else if(k=='f')mark('flag');else if(k=='n')mark('place');else if(k=='c')cycle();
  else if(k=='s')bm();else if(k=='m'){$('mul').checked=!$('mul').checked;blend()}else if(k=='ArrowRight')go(1);else if(k=='ArrowLeft')go(-1)});
 (async()=>{LST=await (await fetch('/api/order')).json();MK=await (await fetch('/api/marks')).json();
  const f=LST.findIndex(x=>!MK[x.id]);ix=f<0?0:f;show()})();
 </script>"""
 def ann(sid, which):
-    d = sheets[sid] if which == "live" else json.loads((D / "correction-561-c" / f"{sid}.json").read_text())
+    d = placement(sid, which)
     iiif = f"https://iiif.maparchive.vn/iiif/{sid}"
     if sid not in sizes:
         i = T.get_image_info(iiif); sizes[sid] = (i["width"], i["height"])
@@ -170,7 +181,7 @@ class H(BaseHTTPRequestHandler):
             if p == "approve": return self._send(200, APPROVE, "text/html; charset=utf-8")
             if p.startswith("ov/"):
                 _, which, name = p.split("/", 2); sid, ext = name.rsplit(".", 1)
-                if sid not in sheets or which not in ("live", "corr"): return self._send(404, "unknown", "text/plain")
+                if sid not in sheets or which not in ("live", "corr", "terr"): return self._send(404, "unknown", "text/plain")
                 path, meta = warped(sid, which)
                 if ext == "json": return self._send(200, json.dumps(meta), "application/json")
                 b = path.read_bytes(); self.send_response(200)
@@ -183,7 +194,7 @@ class H(BaseHTTPRequestHandler):
             which, name = p.split("/", 1); sid = name.removesuffix(".json")
             if sid not in sheets: return self._send(404, "unknown sheet", "text/plain")
             if which == "live": a = ann(sid, "live")
-            elif which == "corr": a = ann(sid, "corr")
+            elif which in DIRS: a = ann(sid, which)
             elif which == "both":
                 a = ann(sid, "live"); b = ann(sid, "corr"); a["items"] += b["items"]; a["items"][0]["id"] += "-live"; a["items"][1]["id"] += "-corr"
             else: return self._send(404, "?", "text/plain")

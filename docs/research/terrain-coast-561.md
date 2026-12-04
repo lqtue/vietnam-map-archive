@@ -239,3 +239,14 @@ shared shift on 4 of 12. The three misses are one-click sheets (Luang Prabang (E
 - Does not: say anything about lowland sheets; explain the 5" leftover; explain the southern Laos cluster.
 - Per-sheet correction by terrain is not worth building for most sheets: the shared shift is as good as the per-sheet fit
   within the noise. It is worth building for the 23 outliers, as a flag and a check.
+
+### Correction D, dry run (4 Dec 2026): terrain for the outliers, option C for the rest
+Files: `correction_561_d.py`, `correction-561-d-table.csv`. Copies only; nothing in production or Allmaps changed.
+- 348 sheets: 23 take their own terrain shift, 104 take option C with a terrain check behind them, 221 take option C with
+  **no terrain check** (outside the pool, or not accepted).
+- The outlier cut (more than 250 m east or north from the pool median) was chosen after seeing the results. It picks what
+  to look at; it is not a test.
+- Chhuk (W) is the one outlier whose clicks disagree with terrain (option C is closer to its clicks).
+- 10 of the 23 have top-half and bottom-half fits more than 600 m apart, so their own shift is shaky.
+- Moving one half-sheet and not the other opens a seam: up to 1.3 km (Sam-Neua (E), Ban Phone (E)). Column `seam_m`.
+- Approve page: outliers come first (Chhuk first), shown in the terrain placement; key `c` switches to option C and live.
