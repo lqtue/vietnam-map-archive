@@ -795,3 +795,9 @@ No stored cell passes its null. The two with no verdict rest on the print alone.
 the printed frame (`frame_km`, added to the file so that the nine corner-finder sheets do not draw their margins).
 With `frame_km` the only neighbour overlaps left are the six whole-sheet-over-halves pairs. Order: moved, corner-finder,
 provisional, south Laos, two disagreeing sheets (37), then the rest. Marks: `trial-check-561.json`, with the file's sha.
+
+### Tue's look-over, first round (`trial-check-561.json`, 5 Dec; trial file sha256 7caf774e3dd5)
+
+33 sheets marked: 32 yes, 1 no (**Kompong Som (W)**). Of the 37 listed first, 29 were marked (28 yes, 1 no) and 8 had
+no picture. All 7 moved sheets: yes. The 5 south-Laos sheets: yes, although hand points put them about 1 km off.
+So a yes means nothing grossly wrong; it is not a check of accuracy to a few hundred metres, and the page is not blind.
