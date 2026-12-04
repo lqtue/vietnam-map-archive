@@ -284,5 +284,11 @@ these sheets; 3 points cannot tell a stretch from click error.
 | Near the shared shift | 101 | 83 m | 89 m |
 | Outliers | 20 | 504 m | 349 m (better on 17) |
 
-So: borrow from a neighbour only where a sheet is already off the shared shift, and treat it as a starting guess.
-The 221 sheets with no terrain fit are not covered by this test.
+**The split rows are not fair and show nothing.** Outliers were picked because their terrain value is more than 250 m
+from the shared shift, then the shared shift is scored against that same value, so it must lose there (and the other row
+leans the other way). The only fair row is all 121 sheets: median miss 102 m shared, 99 m neighbour, better on 62.
+So on average a neighbour is no better than the shared shift. This test cannot speak to the 221 sheets with no terrain
+fit, which is where borrowing would matter.
+
+One pair, hand points (exploratory): Attopeu (W) and (E) medians are about 370 m apart, against about 1,390 m from (E) to
+option C. That supports borrowing inside the Laos cluster, on one pair. All six Attopeu points lie in the top half.
