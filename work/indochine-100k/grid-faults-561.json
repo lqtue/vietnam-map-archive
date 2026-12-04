@@ -1,0 +1,114 @@
+[
+ {
+  "name": "Phu Diên Châu (W)",
+  "sheet": "329da7e0-8e4e-4b24-8928-ccac16a1e345",
+  "cell": [
+   625.0,
+   1200.0
+  ],
+  "from": "stored record",
+  "ncc": 0.113,
+  "null_max": 0.014,
+  "accepted": true,
+  "east_m": 463.5,
+  "north_m": 28.1
+ },
+ {
+  "name": "Phu Diên Châu (W)",
+  "sheet": "329da7e0-8e4e-4b24-8928-ccac16a1e345",
+  "cell": [
+   625.0,
+   1100.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.013,
+  "null_max": 0.02,
+  "accepted": false,
+  "east_m": -1670.4,
+  "north_m": -172.7
+ },
+ {
+  "name": "Ban Khana (W)",
+  "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
+  "cell": [
+   362.5,
+   1450.0
+  ],
+  "from": "stored record",
+  "ncc": 0.011,
+  "null_max": 0.017,
+  "accepted": false,
+  "east_m": -1581.7,
+  "north_m": 1271.0
+ },
+ {
+  "name": "Ban Khana (W)",
+  "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
+  "cell": [
+   325.0,
+   1450.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.406,
+  "null_max": 0.019,
+  "accepted": true,
+  "east_m": 507.7,
+  "north_m": -117.7
+ },
+ {
+  "name": "Kralanh (W)",
+  "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
+  "cell": [
+   475.0,
+   600.0
+  ],
+  "from": "stored record",
+  "ncc": 0.017,
+  "null_max": 0.025,
+  "accepted": false,
+  "east_m": 1658.1,
+  "north_m": -1034.5
+ },
+ {
+  "name": "Kralanh (W)",
+  "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
+  "cell": [
+   400.0,
+   600.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.024,
+  "null_max": 0.011,
+  "accepted": true,
+  "east_m": 534.2,
+  "north_m": 32.0
+ },
+ {
+  "name": "Khong (W)",
+  "sheet": "5923ac6c-4ca8-4256-8f7a-72405403b80b",
+  "cell": [
+   625.0,
+   650.0
+  ],
+  "from": "stored record",
+  "ncc": 0.011,
+  "null_max": 0.017,
+  "accepted": false,
+  "east_m": -1769.3,
+  "north_m": 391.6
+ },
+ {
+  "name": "Khong (W)",
+  "sheet": "5923ac6c-4ca8-4256-8f7a-72405403b80b",
+  "cell": [
+   700.0,
+   650.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.012,
+  "null_max": 0.017,
+  "accepted": false,
+  "east_m": 436.4,
+  "north_m": 111.4
+ }
+]

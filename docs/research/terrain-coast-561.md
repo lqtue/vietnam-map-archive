@@ -689,3 +689,33 @@ hand point enters it.
 **Test that can fail.** On every hand point (round one, round two, south Laos), median miss of the trial placement
 against the live box and against the last dry run (correction D). **Pass** if the trial's median is below correction
 D's. Sheets with provisional anchors are also reported apart.
+
+### Amendment before the build, after reading the print (5 Dec; no hand point was used)
+
+Reading the printed corners showed that frame rules 1-4 rested partly on wrong premises. Replaced by, in order:
+
+**Faults found** (title strips of every sheet that neither heights nor the tick reader confirmed, `grid_unwitnessed_561.py`,
+52 sheets; read by eye):
+
+| Sheet as filed | Stored cell x, y (km) | Printed cell | Evidence |
+|---|---|---|---|
+| Ban Khana (W) | 362.5, 1450 | 325, 1450 | ticks; heights 0.41 against 0.01 |
+| Khong (W) | 625, 650 | 700, 650 | ticks, north neighbour, sheet 154 W; heights too weak |
+| Kralanh (W), (E) | 475 and 512.5, 600 | 400 and 437.5 | ticks, north neighbour, sheet 159 |
+| Banteai Srei (W), (E) | 400 and 437.5, 600 | 475 and 512.5 | ticks, sheet 159b |
+| "Ya Li (E)" | 887.5, 650 | 962.5, 650 | title reads Plei Ku Est; ticks; north neighbour |
+
+So seven sheets are 37.5-77 km wrong. **Phu Dien Chau (W) is not one of them:** its side latitudes print 20.x, but its
+north and west neighbour names, sheet number and heights (0.11 against 0.01) all put it at 21.x. The map is misprinted.
+This contradicts `tick-sheet-gate.md` and the tick preprint, which call it a sheet placed one grade wrong.
+Name faults, position right: "Ha Tinh (E)" is Huong Khe (E); one of two "Phnom Penh (W)" is Prey Veng (W).
+
+**Frames.** The printed kilometre labels or corner lines decide. (a) On eight sheets the corner finder took a border
+line 1-2 km (or more) outside the map frame: keep the scan scale and hold the correct corner. (b) Sheets longer or wider in
+print (corner labels): use the printed kilometres. (c) Width and height both about 3% over with correct corners: a
+different scan size, whole cell. (d) Grade-tick sheets with a long frame: the stored record's side, as before.
+Scale for held sheets is taken from the 303 standard sheets (median sides 37.692 x 50.196 km at the old scale).
+
+**Printed grid lines against the cell** (no clicks, no heights): on 156 standard sheets the frame edge computed from the
+printed grade ticks lies within a median -5 m of the cell edge (MAD 12 m), none over 400 m. The four south-Laos sheets
+are among them (-29 to -2 m) and their corners are correct, so their 1-1.4 km error is in the map content.

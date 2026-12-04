@@ -1,0 +1,217 @@
+{
+ "sheets": 348,
+ "hill_witness": 112,
+ "tick_witness": 261,
+ "either": 296,
+ "none": 52,
+ "none_rows": [
+  {
+   "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
+   "name": "Kompong Chhnang (W)"
+  },
+  {
+   "sheet": "09a93bb7-56f4-4e0a-99df-8bcc69a9a64a",
+   "name": "Muong Phalane (E)"
+  },
+  {
+   "sheet": "0c592559-86c5-4c4e-994a-6c255a614f60",
+   "name": "Takeo (E)"
+  },
+  {
+   "sheet": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
+   "name": "Tchépone (W)"
+  },
+  {
+   "sheet": "2af5a166-10ab-4aad-88c2-6a173e358be9",
+   "name": "Tuyên-Quang (W)"
+  },
+  {
+   "sheet": "329da7e0-8e4e-4b24-8928-ccac16a1e345",
+   "name": "Phu Diên Châu (W)"
+  },
+  {
+   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
+   "name": "Tourakom (W)"
+  },
+  {
+   "sheet": "4981483e-68b0-485a-a7d5-d319b15b3147",
+   "name": "Gia Ray (E)"
+  },
+  {
+   "sheet": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
+   "name": "Kralanh (E)"
+  },
+  {
+   "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+   "name": "Dong-Hoi (W)"
+  },
+  {
+   "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+   "name": "Lang Son (E)"
+  },
+  {
+   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+   "name": "Mon-Cay (E)"
+  },
+  {
+   "sheet": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
+   "name": "Svay-Rieng (W)"
+  },
+  {
+   "sheet": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
+   "name": "Banteai Srei (W)"
+  },
+  {
+   "sheet": "5923ac6c-4ca8-4256-8f7a-72405403b80b",
+   "name": "Khong (W)"
+  },
+  {
+   "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
+   "name": "Kralanh (W)"
+  },
+  {
+   "sheet": "5e1ca3a9-4e94-4ec4-976a-86c13ad12b27",
+   "name": "Kratié (E)"
+  },
+  {
+   "sheet": "5f804e82-2ad6-4924-bf00-fee91291cc60",
+   "name": "Dong-Hoi (E)"
+  },
+  {
+   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "name": "Phu Diên Châu (E)"
+  },
+  {
+   "sheet": "6a4b42da-c26d-4370-9d62-45e766777ca9",
+   "name": "Mahaxay (W)"
+  },
+  {
+   "sheet": "6b089c23-934a-46c1-b78e-c327543fa11d",
+   "name": "Kompong-Cham (E)"
+  },
+  {
+   "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+   "name": "Kompong Thom (E)"
+  },
+  {
+   "sheet": "6ef896bf-d4cf-4202-b402-7693d70154bc",
+   "name": "Beng Lovéa (W)"
+  },
+  {
+   "sheet": "7597af1f-8154-4e68-bb65-6ca187412857",
+   "name": "Phu Nho Quan (E)"
+  },
+  {
+   "sheet": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+   "name": "Banteai Srei (E)"
+  },
+  {
+   "sheet": "7a5fc271-21ee-4053-9438-40a66873e691",
+   "name": "Phong-Saly (E)"
+  },
+  {
+   "sheet": "7e292f27-1cd0-404a-ae59-5258900d5d54",
+   "name": "Thanh-Ba (E)"
+  },
+  {
+   "sheet": "826a2182-bc32-4fa7-babe-59c784ec1440",
+   "name": "Muong-Phine (E)"
+  },
+  {
+   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "name": "Ha-Lang (W)"
+  },
+  {
+   "sheet": "84fd3f51-4dda-4e87-8b5f-925b47c7c4a3",
+   "name": "Kompong Chhnang (E)"
+  },
+  {
+   "sheet": "8777bf20-9e4e-4afb-8813-54a400c0c6c3",
+   "name": "Tuyên-Quang (E)"
+  },
+  {
+   "sheet": "8be2ff16-7f75-4f7c-aa18-56da5f04f88b",
+   "name": "Bai-Thuong (E)"
+  },
+  {
+   "sheet": "8f06c5b2-807b-4501-9f5c-c2bedcde85c1",
+   "name": "Bai-Thuong (W)"
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet"
+  },
+  {
+   "sheet": "96bb8a0d-67c0-4762-9eb6-85c9be8df23c",
+   "name": "Muong-Song-Khone (E)"
+  },
+  {
+   "sheet": "a2115438-ffb3-4251-9bf7-5e71ff8a14bd",
+   "name": "Ron (W)"
+  },
+  {
+   "sheet": "a6664e2e-d9ae-4061-b290-a2685a1dea45",
+   "name": "Tang Phloch (E)"
+  },
+  {
+   "sheet": "aa3c4bcb-9070-40dc-8ce0-9bd098429f28",
+   "name": "Beng Lovéa (E)"
+  },
+  {
+   "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+   "name": "Krau Chmar (E)"
+  },
+  {
+   "sheet": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f",
+   "name": "Mimot (W)"
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)"
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao"
+  },
+  {
+   "sheet": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
+   "name": "Phnom Penh (E)"
+  },
+  {
+   "sheet": "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e",
+   "name": "Cam Pha ouest (W)"
+  },
+  {
+   "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
+   "name": "Ban Khana (W)"
+  },
+  {
+   "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+   "name": "Bac-Ninh (E)"
+  },
+  {
+   "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
+   "name": "Phsar Oudong (E)"
+  },
+  {
+   "sheet": "e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f",
+   "name": "Dô-Son (W)"
+  },
+  {
+   "sheet": "e6ee3683-83a9-4497-b95e-7b38a0dc5c12",
+   "name": "Muong Phine (W)"
+  },
+  {
+   "sheet": "efee6216-8b35-4068-9d60-3a822ce1c649",
+   "name": "Ya Li (E)"
+  },
+  {
+   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
+   "name": "Kompong Som (W)"
+  },
+  {
+   "sheet": "ff489df1-78c9-40cd-a0b9-bbb5ac956310",
+   "name": "Lang Son (W)"
+  }
+ ]
+}
