@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Measure sheets</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+#head{display:flex;gap:16px;align-items:baseline}#name{font-weight:bold;font-size:18px}#msg{color:#a00}
+#do{font-size:20px;font-weight:bold}#row{flex:1;display:flex;gap:12px;min-height:0}
+.pane{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.map{flex:1;border:2px solid #999;background:#fff;cursor:crosshair}
+.pane.on .map{border-color:#c00}.pane.on b{color:#c00}.leaflet-container{cursor:crosshair}
+.k{font:12px ui-monospace,monospace;background:#ddd;padding:1px 5px;border-radius:3px}#keys{color:#444}
+.num{background:none;border:0;box-shadow:none;font:bold 14px system-ui;color:#c00;text-shadow:0 0 3px #fff,0 0 3px #fff}
+</style></head><body>
+<div id="head"><span id="name"></span><span id="pos"></span><span id="done"></span><span id="msg"></span></div>
+<div id="do"></div>
+<div id="row">
+ <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
+ <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
+</div>
+<div id="keys">Pick hill tops, ridge bends, stream forks, bridges, forts. Not river bends. Scroll to zoom, drag to move.<br>
+<span class="k">u</span> undo · <span class="k">n</span> nothing to click here · <span class="k">Enter</span> next sheet ·
+<span class="k">x</span> skip this sheet · <span class="k">←</span><span class="k">→</span> other sheets · <span class="k">s</span> satellite / street map / relief</div>
+<script>
+const $=id=>document.getElementById(id), NEED=4;
+// the four quarters the page takes you to (across, down); inside each it frames the busiest part, not blank paper
+const SPOTS=[['top left',0,0],['top right',1,0],['bottom right',1,1],['bottom left',0,1]];
+let VIEW=[];
+function busiest(img,bounds){          // coloured pixels = water, contours, vegetation; blank paper and grid lines are grey
+ const w=400,h=Math.round(400*img.naturalHeight/img.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;
+ const [[s0,w0],[n0,e0]]=bounds, N=4;
+ return SPOTS.map(([_,qx,qy])=>{let best=null;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+   const x0=Math.round((qx+(i)/N)*w/2),x1=Math.round((qx+(i+1)/N)*w/2),y0=Math.round((qy+j/N)*h/2),y1=Math.round((qy+(j+1)/N)*h/2);let n=0,all=0;
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=4*(y*w+x);all++;if(d[o+3]>200&&Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])>40)n++}
+   const edge=(qx==0?i==0:i==N-1)||(qy==0?j==0:j==N-1), score=n/all*(edge?.7:1);     // keep off the very edge of the sheet
+   if(!best||score>best.score)best={score,ll:[n0-(y0+y1)/2/h*(n0-s0), w0+(x0+x1)/2/w*(e0-w0)]}}
+  return best.ll});
+}
+const A=L.map('old',{zoomSnap:1,doubleClickZoom:false,attributionControl:false});
+const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false});
+const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'});
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+const relief=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:15,attribution:'Esri World Hillshade'});
+const BASES=[['satellite',esri],['street map',osm],['relief (hill shapes)',relief]];
+esri.addTo(B);A.setView([16,106],6);B.setView([16,106],6);
+const ga=L.layerGroup().addTo(A), gb=L.layerGroup().addTo(B), sheet=L.layerGroup().addTo(A);
+let S=[], PT={}, k=0, spot=0, half=null, loading=false, turn=0, lock=false, base=0;
+// both panes always show the same place
+for(const [x,y] of [[A,B],[B,A]]) x.on('move',()=>{if(lock)return;lock=true;y.setView(x.getCenter(),x.getZoom(),{animate:false});lock=false});
+const pairs=()=>(PT[S[k].id]||{}).pairs||[];
+const full=o=>((PT[o.id]||{}).pairs||[]).length>=3;
+function go(){if(VIEW.length)A.setView(VIEW[spot%4],13,{animate:false})}
+function say(){
+ const n=pairs().length;
+ $('name').textContent=S[k].name;$('pos').textContent=`sheet ${k+1} of ${S.length}`;$('done').textContent=`${S.filter(full).length} done`;
+ $('pl').className='pane'+(!loading&&!half&&n<NEED?' on':'');$('pr').className='pane'+(half?' on':'');
+ $('do').textContent=loading?'Loading the sheet…':half?'Now click the SAME thing on TODAY (right)':
+   n>=NEED?'4 points saved. Press Enter for the next sheet':`Point ${n+1} of ${NEED} (${SPOTS[spot%4][0]}): click something on the OLD SHEET (left)`;
+}
+function draw(){
+ ga.clearLayers();gb.clearLayers();
+ const dot=(g,ll,i,c)=>L.circleMarker(ll,{radius:6,color:c,weight:2,fill:false,interactive:false}).bindTooltip(String(i),{permanent:true,className:'num',direction:'right'}).addTo(g);
+ pairs().forEach((p,i)=>{dot(ga,p.old_live,i+1,'#c00');dot(gb,p.modern,i+1,'#00c8ff')});
+ if(half)dot(ga,half,pairs().length+1,'#c00');
+ say();
+}
+async function show(){
+ const my=++turn, x=S[k];half=null;VIEW=[];loading=true;spot=pairs().length;sheet.clearLayers();$('msg').textContent='';draw();
+ const r=await fetch(`/ov/live/${x.id}.json?sharp`);if(my!=turn)return;
+ if(!r.ok){loading=false;$('msg').textContent='this sheet did not load: press x to skip it';return}
+ const j=await r.json();if(my!=turn)return;
+ const img=L.imageOverlay(`/ov/live/${x.id}.webp?sharp`,j.bounds).addTo(sheet);
+ A.fitBounds(j.bounds,{animate:false});
+ img.on('load',()=>{if(my!=turn)return;VIEW=busiest(img.getElement(),j.bounds);loading=false;go();say()});say();
+ const nx=S[k+1];if(nx)fetch(`/ov/live/${nx.id}.json?sharp`);
+}
+function save(){return fetch('/api/points',{method:'POST',body:JSON.stringify({id:S[k].id,name:S[k].name,pairs:pairs()})})}
+A.on('click',e=>{if(loading||pairs().length>=NEED)return;half=[e.latlng.lat,e.latlng.lng];$('msg').textContent='';draw()});
+B.on('click',e=>{
+ if(loading)return;if(!half){$('msg').textContent=pairs().length<NEED?'click the old sheet first':'';return}
+ const a=half, c=[e.latlng.lat,e.latlng.lng], P=PT[S[k].id]||(PT[S[k].id]={name:S[k].name,pairs:[]});
+ P.pairs.push({old_live:a,modern:c,view:'live',east_m:Math.round((c[1]-a[1])*111320*Math.cos(a[0]*Math.PI/180)),
+   north_m:Math.round((c[0]-a[0])*110574),t:new Date().toISOString()});
+ half=null;spot++;save();draw();if(P.pairs.length<NEED)go();
+});
+async function list(){S=(await (await fetch('/api/order')).json()).filter(x=>x.anchor);PT=await (await fetch('/api/points')).json()}
+function step(d){const j=k+d;if(j<0||j>=S.length){$('msg').textContent=j<0?'this is the first sheet':
+   `that was the last sheet: ${S.filter(full).length} of ${S.length} done`;return}k=j;show()}
+async function skip(){
+ await fetch('/api/mark',{method:'POST',body:JSON.stringify({id:S[k].id,mark:'place',note:'skipped on the measure page',name:S[k].name,view:'live',t:new Date().toISOString()})});
+ const old=S[k].id;await list();await show();
+ $('msg').textContent=S[k].id==old?'no other sheet left in this area: press → ':'skipped. Here is another sheet from the same area';
+}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||!S.length)return;
+ if(e.key=='u'||e.key=='Backspace'){if(half)half=null;else if(pairs().length){PT[S[k].id].pairs.pop();spot=pairs().length;save();go()}draw()}
+ else if(e.key=='n'&&!loading&&pairs().length<NEED){half=null;spot++;go();draw()}
+ else if(e.key=='Enter'){if(pairs().length>=3)step(1);else $('msg').textContent='a sheet needs at least 3 points, or press x to skip it'}
+ else if(e.key=='x'){if(pairs().length>=3)$('msg').textContent='this sheet already has its points: press Enter';else skip()}
+ else if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1);
+ else if(e.key=='s'){B.removeLayer(BASES[base][1]);base=(base+1)%BASES.length;BASES[base][1].addTo(B);$('which').textContent=BASES[base][0]}
+},true);
+(async()=>{A.keyboard.disable();B.keyboard.disable();await list();k=S.findIndex(x=>!full(x));if(k<0)k=0;show()})();
+</script></body></html>

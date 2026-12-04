@@ -8,6 +8,7 @@ Run from the main checkout root:  python3 <worktree>/scripts/indochine100k/serve
 Open http://127.0.0.1:8797/ and pick a sheet, or http://127.0.0.1:8797/approve for the approve page
 (risk-ordered; keys o = ok, f = flag, n = needs hand placement, arrows = next/previous; saved to
 work/indochine-100k/approve-561-marks.json in the main checkout).
+http://127.0.0.1:8797/measure is the page for measuring the picked sheets (one job, no buttons).
 Key p = measure: click a feature on the old sheet, then the same feature on the satellite. Pairs are saved to
 work/indochine-100k/approve-561-points.json as "how far the sheet must move from the LIVE placement" (east_m, north_m),
 with the scan pixel, so they survive a re-placement. While measuring, the sheet is shown in its LIVE placement and the
@@ -310,6 +311,7 @@ class H(BaseHTTPRequestHandler):
         try:
             if p == "": return self._send(200, index(), "text/html; charset=utf-8")
             if p == "approve": return self._send(200, APPROVE, "text/html; charset=utf-8")
+            if p == "measure": return self._send(200, HERE.with_name("measure_page_561.html").read_text(), "text/html; charset=utf-8")
             if p.startswith("ov/"):
                 _, which, name = p.split("/", 2); sid, ext = name.rsplit(".", 1)
                 if sid not in sheets or which not in ("live", "corr", "terr"): return self._send(404, "unknown", "text/plain")

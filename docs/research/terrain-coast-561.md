@@ -348,3 +348,8 @@ These are correction points by one reader, not a blind accuracy test.
 - Not done: latitude (side ticks), any other pair, the whole series.
 - It also means careful hand points on one sheet can disagree by a few hundred metres, so the failed 150 m spread rule
   does not by itself mean bad clicking.
+
+**Measuring page (4 Dec, before any of the 24 was measured):** `http://127.0.0.1:8797/measure`
+(`measure_page_561.html`). One job: old sheet left, today right, both at the live placement, no offsets shown. It takes the
+reader to the busiest part of each quarter (4 points). Same pair records as `p` on the approve page. `x` skips a sheet
+(saved as a `place` mark with note "skipped on the measure page": a skip, not a judgement of the placement).
