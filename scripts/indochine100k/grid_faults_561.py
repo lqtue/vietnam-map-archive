@@ -6,7 +6,9 @@ HERE = Path(__file__).resolve(); sys.path.insert(0, str(HERE.parent))
 import grid_terrain_561 as R
 G = R.G
 CASES = {"329da7e0": ("Phu Diên Châu (W)", (625.0, 1200.0), (625.0, 1100.0)), "cd980a1a": ("Ban Khana (W)", (362.5, 1450.0), (325.0, 1450.0)),
-         "5c06d0d8": ("Kralanh (W)", (475.0, 600.0), (400.0, 600.0)), "5923ac6c": ("Khong (W)", (625.0, 650.0), (700.0, 650.0))}
+         "5c06d0d8": ("Kralanh (W)", (475.0, 600.0), (400.0, 600.0)), "5923ac6c": ("Khong (W)", (625.0, 650.0), (700.0, 650.0)),
+         "4d762955": ("Kralanh (E)", (512.5, 600.0), (437.5, 600.0)), "583fa8fd": ("Banteai Srei (W)", (400.0, 600.0), (475.0, 600.0)),
+         "79ee184d": ("Banteai Srei (E)", (437.5, 600.0), (512.5, 600.0)), "efee6216": ("Plei Ku (E), filed Ya Li (E)", (887.5, 650.0), (962.5, 650.0))}
 out = []
 for short, (name, stored, printed) in CASES.items():
     sid = Path(glob.glob(f"work/indochine-100k/{short}*.json")[0]).stem

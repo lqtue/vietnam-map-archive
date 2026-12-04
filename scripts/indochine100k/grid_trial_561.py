@@ -81,6 +81,16 @@ def warp_gap(f, q):
     fit = basis(g) @ A
     return float((np.hypot(fit[:, 0] - ex, fit[:, 1] - ey) * np.cos(np.radians(e[:, 1]))).max()), nine, ll
 
+def overlaps(sheets):
+    """Pairs of trial rectangles that cover each other by more than 0.5 km on both axes."""
+    out = []
+    for i, a in enumerate(sheets):
+        for b in sheets[i + 1:]:
+            ax0, ax1, ay0, ay1 = a["rect_km"]; bx0, bx1, by0, by1 = b["rect_km"]
+            w, h = min(ax1, bx1) - max(ax0, bx0), min(ay1, by1) - max(ay0, by0)
+            if w > 0.5 and h > 0.5: out.append([a["name"], b["name"], round(w, 1), round(h, 1)])
+    return out
+
 def hand_points():
     out, seen = {}, set()
     for f, keep in (("hand-points-561-2026-12-04-spread.json", lambda p: p.get("view") == "live"),
@@ -100,7 +110,7 @@ if __name__ == "__main__":
         f, rect, why, res = placement(sid, name)
         q = G.sheet(sid)["corners"]
         gap, nine, ll = warp_gap(f, q)
-        sheets.append({"sheet": sid, "name": name, "rule": why, "rect_km": [round(float(v), 2) for v in rect],
+        sheets.append({"sheet": sid, "name": name, "rule": why, "provisional": why == "long frame: side from the stored record", "rect_km": [round(float(v), 2) for v in rect],
                        "transformation": {"type": "polynomial", "options": {"order": 2}},
                        "gcps": [{"pixel": [round(float(v)) for v in px], "lonlat": [round(float(a), 6) for a in p]}
                                 for px, p in zip(nine, ll)], "warp_gap_m": round(gap, 1)})
@@ -119,14 +129,20 @@ if __name__ == "__main__":
         trial = np.hypot((m[:, 1] - pred[:, 0]) * 111320 * np.cos(np.radians(m[:, 0])), (m[:, 0] - pred[:, 1]) * 110574)
         live = np.array([math.hypot(p["east_m"], p["north_m"]) for p in pairs])
         cd = np.array([math.hypot(p["east_m"] - D[sid][0], p["north_m"] - D[sid][1]) for p in pairs])
-        rows.append({"sheet": sid, "name": name, "points": len(pairs), "trial": trial, "live": live, "d": cd})
+        rows.append({"sheet": sid, "name": name, "rule": placement(sid, name)[2], "points": len(pairs), "trial": trial, "live": live, "d": cd})
     pool = {k: np.concatenate([r[k] for r in rows]) for k in ("trial", "live", "d")}
     med = {k: round(float(np.median(v))) for k, v in pool.items()}
     test = {"sheets": len(rows), "points": int(len(pool["trial"])), "median_miss_m": med,
             "p75_miss_m": {k: round(float(np.percentile(v, 75))) for k, v in pool.items()},
             "sheet_median_better_than_d": int(sum(np.median(r["trial"]) < np.median(r["d"]) for r in rows)),
             "verdict": "pass" if med["trial"] < med["d"] else "fail",
-            "rows": [{"name": r["name"], "points": r["points"], **{k: round(float(np.median(r[k]))) for k in ("trial", "live", "d")}} for r in rows]}
+            "by_set": {k: {"sheets": len(sel), "points": int(sum(r["points"] for r in sel)),
+                           **{c: round(float(np.median(np.concatenate([r[c] for r in sel])))) for c in ("trial", "d", "live") if sel}}
+                       for k, sel in (("standard_cell", [r for r in rows if r["rule"] == "standard cell"]),
+                                      ("adjusted", [r for r in rows if r["rule"] != "standard cell"]),
+                                      ("provisional", [r for r in rows if r["rule"] == "long frame: side from the stored record"]))},
+            "neighbour_overlaps": overlaps(sheets),
+            "rows": [{"name": r["name"], "rule": r["rule"], "points": r["points"], **{k: round(float(np.median(r[k]))) for k in ("trial", "live", "d")}} for r in rows]}
     (W / "grid-trial-test-561.json").write_text(json.dumps(test, ensure_ascii=False, indent=1))
     print("sheets", len(sheets), "warp gap m: median", round(float(np.median(gaps)), 1), "max", gaps.max(), "over 20 m", int((gaps > 20).sum()))
     print("rules", rules)

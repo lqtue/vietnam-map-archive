@@ -13,9 +13,107 @@
  },
  "sheet_median_better_than_d": 25,
  "verdict": "pass",
+ "by_set": {
+  "standard_cell": {
+   "sheets": 27,
+   "points": 92,
+   "trial": 231,
+   "d": 267,
+   "live": 563
+  },
+  "adjusted": {
+   "sheets": 8,
+   "points": 34,
+   "trial": 218,
+   "d": 3280,
+   "live": 2790
+  },
+  "provisional": {
+   "sheets": 1,
+   "points": 4,
+   "trial": 173,
+   "d": 511,
+   "live": 912
+  }
+ },
+ "neighbour_overlaps": [
+  [
+   "Poste du Lac (W)",
+   "Poste du Lac",
+   37.5,
+   50.0
+  ],
+  [
+   "Phnom Leach",
+   "Phnom Leach (E)",
+   37.5,
+   50.0
+  ],
+  [
+   "Phnom Leach",
+   "Phnom Leach (W)",
+   37.5,
+   50.0
+  ],
+  [
+   "Than-Poun (W)",
+   "Lang Son (E)",
+   1.2,
+   50.0
+  ],
+  [
+   "Luân Châu (W)",
+   "Luân Châu",
+   37.5,
+   50.0
+  ],
+  [
+   "Cam Pha est (E)",
+   "Cam Pha ouest (W)",
+   0.6,
+   50.0
+  ],
+  [
+   "Lang Son (E)",
+   "Dinh-Lâp (E)",
+   37.5,
+   1.4
+  ],
+  [
+   "Lang Son (E)",
+   "Mon-Cay (W)",
+   1.2,
+   1.4
+  ],
+  [
+   "Poste du Lac",
+   "Poste du Lac (E)",
+   37.5,
+   50.0
+  ],
+  [
+   "Phu Diên Châu (E)",
+   "Vinh (E)",
+   47.8,
+   1.7
+  ],
+  [
+   "Sam-Neua (E)",
+   "Muong Vène (E)",
+   37.5,
+   1.6
+  ],
+  [
+   "Luân Châu (E)",
+   "Luân Châu",
+   37.5,
+   50.0
+  ]
+ ],
  "rows": [
   {
    "name": "Attopeu (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 1280,
    "live": 1740,
@@ -23,6 +121,7 @@
   },
   {
    "name": "Attopeu (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 1235,
    "live": 1862,
@@ -30,6 +129,7 @@
   },
   {
    "name": "Haute-Sé Kong (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 1195,
    "live": 1467,
@@ -37,6 +137,7 @@
   },
   {
    "name": "Haute Sé Kong (E)",
+   "rule": "standard cell",
    "points": 4,
    "trial": 1042,
    "live": 1623,
@@ -44,6 +145,7 @@
   },
   {
    "name": "Ban Phone (E)",
+   "rule": "standard cell",
    "points": 1,
    "trial": 1367,
    "live": 1795,
@@ -51,6 +153,7 @@
   },
   {
    "name": "Phong-Saly (W)",
+   "rule": "standard cell",
    "points": 7,
    "trial": 247,
    "live": 531,
@@ -58,6 +161,7 @@
   },
   {
    "name": "Dinh-Lâp (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 127,
    "live": 449,
@@ -65,6 +169,7 @@
   },
   {
    "name": "Vinh (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 63,
    "live": 421,
@@ -72,6 +177,7 @@
   },
   {
    "name": "Ha Tinh (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 91,
    "live": 342,
@@ -79,6 +185,7 @@
   },
   {
    "name": "Tchépone (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 315,
    "live": 404,
@@ -86,6 +193,7 @@
   },
   {
    "name": "Tri Binh (W)",
+   "rule": "standard cell",
    "points": 7,
    "trial": 89,
    "live": 276,
@@ -93,6 +201,7 @@
   },
   {
    "name": "Kompong Sralao (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 231,
    "live": 591,
@@ -100,6 +209,7 @@
   },
   {
    "name": "Lovéa (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 195,
    "live": 612,
@@ -107,6 +217,7 @@
   },
   {
    "name": "Ban Tur (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 132,
    "live": 752,
@@ -114,6 +225,7 @@
   },
   {
    "name": "Qui Nhon (E)",
+   "rule": "printed ticks",
    "points": 3,
    "trial": 91,
    "live": 335,
@@ -121,6 +233,7 @@
   },
   {
    "name": "Phnom Deck (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 94,
    "live": 621,
@@ -128,6 +241,7 @@
   },
   {
    "name": "Beng Lovéa (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 177,
    "live": 546,
@@ -135,6 +249,7 @@
   },
   {
    "name": "Krau Chmar (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 262,
    "live": 479,
@@ -142,6 +257,7 @@
   },
   {
    "name": "Kompong Chhnang (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 120,
    "live": 494,
@@ -149,6 +265,7 @@
   },
   {
    "name": "Phnom Leach (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 783,
    "live": 859,
@@ -156,6 +273,7 @@
   },
   {
    "name": "Haut-Donnaï (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 237,
    "live": 530,
@@ -163,6 +281,7 @@
   },
   {
    "name": "Russey Chrum (W)",
+   "rule": "standard cell",
    "points": 7,
    "trial": 547,
    "live": 903,
@@ -170,6 +289,7 @@
   },
   {
    "name": "Phnom Penh (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 218,
    "live": 520,
@@ -177,6 +297,7 @@
   },
   {
    "name": "Blao (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 252,
    "live": 367,
@@ -184,6 +305,7 @@
   },
   {
    "name": "Phan Rang (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 21,
    "live": 865,
@@ -191,6 +313,7 @@
   },
   {
    "name": "Svay-Rieng (W)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 356,
    "live": 625,
@@ -198,6 +321,7 @@
   },
   {
    "name": "Trang Bang (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 85,
    "live": 574,
@@ -205,6 +329,7 @@
   },
   {
    "name": "Kompong Som (W)",
+   "rule": "printed kilometres",
    "points": 7,
    "trial": 1847,
    "live": 3160,
@@ -212,6 +337,7 @@
   },
   {
    "name": "Kampot (E)",
+   "rule": "standard cell",
    "points": 3,
    "trial": 82,
    "live": 578,
@@ -219,6 +345,7 @@
   },
   {
    "name": "Phan Thiet (E)",
+   "rule": "long frame: side from the stored record",
    "points": 4,
    "trial": 173,
    "live": 912,
@@ -226,6 +353,7 @@
   },
   {
    "name": "Savannakhet",
+   "rule": "corner finder off the frame: scale kept",
    "points": 4,
    "trial": 190,
    "live": 1789,
@@ -233,6 +361,7 @@
   },
   {
    "name": "Svay-Rieng (E)",
+   "rule": "corner finder off the frame: scale kept",
    "points": 4,
    "trial": 83,
    "live": 3124,
@@ -240,6 +369,7 @@
   },
   {
    "name": "Keng Kabao",
+   "rule": "printed kilometres",
    "points": 4,
    "trial": 188,
    "live": 2151,
@@ -247,6 +377,7 @@
   },
   {
    "name": "Vang Vieng (W)",
+   "rule": "corner finder off the frame: scale kept",
    "points": 4,
    "trial": 400,
    "live": 4854,
@@ -254,6 +385,7 @@
   },
   {
    "name": "Tourakom (W)",
+   "rule": "printed kilometres",
    "points": 4,
    "trial": 319,
    "live": 8758,

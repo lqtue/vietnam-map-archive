@@ -710,7 +710,7 @@ north and west neighbour names, sheet number and heights (0.11 against 0.01) all
 This contradicts `tick-sheet-gate.md` and the tick preprint, which call it a sheet placed one grade wrong.
 Name faults, position right: "Ha Tinh (E)" is Huong Khe (E); one of two "Phnom Penh (W)" is Prey Veng (W).
 
-**Frames.** The printed kilometre labels or corner lines decide. (a) On eight sheets the corner finder took a border
+**Frames.** The printed kilometre labels or corner lines decide. (a) On nine sheets (eight read on the corners, plus Cam Pha (W), found by its width) the corner finder took a border
 line 1-2 km (or more) outside the map frame: keep the scan scale and hold the correct corner. (b) Sheets longer or wider in
 print (corner labels): use the printed kilometres. (c) Width and height both about 3% over with correct corners: a
 different scan size, whole cell. (d) Grade-tick sheets with a long frame: the stored record's side, as before.
@@ -718,7 +718,9 @@ Scale for held sheets is taken from the 303 standard sheets (median sides 37.692
 
 **Printed grid lines against the cell** (no clicks, no heights): on 156 standard sheets the frame edge computed from the
 printed grade ticks lies within a median -5 m of the cell edge (MAD 12 m), none over 400 m. The four south-Laos sheets
-are among them (-29 to -2 m) and their corners are correct, so their 1-1.4 km error is in the map content.
+are among them (-29 to -2 m). **Exploratory:** this reuses the tick reader that failed its own pair test at 100 m, here
+only at a loose tolerance. The south-Laos corners were also checked by eye and are right, so their 1-1.4 km error is
+in the map content (my reading, not a measured result).
 
 ### Trial placement result: **pass** (`grid_trial_561.py` -> `grid-trial-561.json`, `grid-trial-test-561.json`, 5 Dec)
 
@@ -742,5 +744,47 @@ better there because it fitted each of them to the heights. Kompong Som (W): its
 no single placement fits (its legend says it is compiled from two sources). Russey Chrum (W): one point of seven pulls
 the other way.
 
-**Not done.** Nothing is applied. Allmaps masks are not built. The eight corner-finder sheets keep their stored (wrong)
+**Not done.** Nothing is applied. Allmaps masks are not built. The nine corner-finder sheets keep their stored (wrong)
 corners; the placement allows for them, a mask must not use them.
+
+### Splits and checks asked after the result
+
+| Hand points | Sheets | Points | Trial | Correction D | Live |
+|---|---|---|---|---|---|
+| Standard cell (nothing adjusted by eye) | 27 | 92 | **231 m** | 267 m | 563 m |
+| Moved, odd or corner-error sheets | 8 | 34 | 218 m | 3,280 m | 2,790 m |
+| of which provisional | 1 | 4 | 173 m | 511 m | 912 m |
+
+So most of the gain over correction D comes from the frame fixes. On ordinary sheets the trial is still ahead, by a little.
+
+**Provisional (14; side of the long frame taken from the stored record, no printed kilometres):** Phan Thiet (W) and (E),
+Anlong Veng (E), Thanh Hoa (E), Cheom Ksan (W) and (E), Phan Rang (W), Chong Kal (W) and (E), Quang Ngai, Vinh (E),
+Luan Chau, Nha Trang (E), Vientiane Ban Keun (E). Quang Ngai and Nha Trang (E) agree with their printed ticks.
+
+**Overlaps between neighbours over 0.5 km (12):** six are a whole sheet over its two halves; six are corner-finder sheets,
+where the rectangle reaches into the margin by 0.6-1.7 km. No other pair overlaps.
+
+### Correction owed to the tick preprint (draft; not applied)
+
+`tick-sheet-gate.md` and `docs/paper-ticks/draft.md` read Phu Dien Chau (W) as filed one grade wrong. If its printed side
+latitudes were right it would sit in the cell Huong Khe (W) holds. Its neighbours' names, sheet number and the heights
+put it where the record has it. Proposed wording: "On Phu Dien Chau (W) the reader accepted a latitude one grade below
+the expected one on all ten crops. The reader read the print correctly; the print is wrong (the sheet's neighbours,
+number and relief place it at the expected latitude)." The stop test stays failed. Of the three 2nd-edition finds, two
+were real misfilings and one a misprint, and five other misfiled sheets were missed.
+
+### Heights at the old and new cell of each moved sheet (`grid_faults_561.py` -> `grid-faults-561.json`)
+
+Correlation peak (best null) and shift east, north. The usual shift is +514, -27 m.
+
+| Sheet | Stored cell | Printed cell | Reading |
+|---|---|---|---|
+| Ban Khana (W) | 0.011 (0.017) | **0.406** (0.019), +508, -118 | agrees |
+| Banteai Srei (W) | 0.010 (0.014) | **0.040** (0.021), +631, +67 | agrees |
+| Banteai Srei (E) | 0.009 (0.014) | **0.029** (0.018), +462, +92 | agrees |
+| Plei Ku (E) | 0.015 (0.022) | **0.224** (0.022), +69, +94 | agrees on the cell; 450 m off the usual shift |
+| Kralanh (W) | 0.017 (0.025) | 0.024 (0.011), +534, +32 | agrees, weakly |
+| Kralanh (E) | 0.018 (0.020) | 0.018 (0.012), -57, +810 | no verdict |
+| Khong (W) | 0.011 (0.017) | 0.012 (0.017), +436, +111 | no verdict |
+
+No stored cell passes its null. The two with no verdict rest on the print alone.

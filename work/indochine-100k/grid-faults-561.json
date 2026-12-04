@@ -110,5 +110,117 @@
   "accepted": false,
   "east_m": 436.4,
   "north_m": 111.4
+ },
+ {
+  "name": "Kralanh (E)",
+  "sheet": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
+  "cell": [
+   512.5,
+   600.0
+  ],
+  "from": "stored record",
+  "ncc": 0.018,
+  "null_max": 0.02,
+  "accepted": false,
+  "east_m": -1711.6,
+  "north_m": -1101.9
+ },
+ {
+  "name": "Kralanh (E)",
+  "sheet": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
+  "cell": [
+   437.5,
+   600.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.018,
+  "null_max": 0.012,
+  "accepted": true,
+  "east_m": -56.9,
+  "north_m": 810.1
+ },
+ {
+  "name": "Banteai Srei (W)",
+  "sheet": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
+  "cell": [
+   400.0,
+   600.0
+  ],
+  "from": "stored record",
+  "ncc": 0.01,
+  "null_max": 0.014,
+  "accepted": false,
+  "east_m": 529.6,
+  "north_m": 1750.1
+ },
+ {
+  "name": "Banteai Srei (W)",
+  "sheet": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
+  "cell": [
+   475.0,
+   600.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.04,
+  "null_max": 0.021,
+  "accepted": true,
+  "east_m": 631.4,
+  "north_m": 66.5
+ },
+ {
+  "name": "Banteai Srei (E)",
+  "sheet": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+  "cell": [
+   437.5,
+   600.0
+  ],
+  "from": "stored record",
+  "ncc": 0.009,
+  "null_max": 0.014,
+  "accepted": false,
+  "east_m": 327.1,
+  "north_m": 895.4
+ },
+ {
+  "name": "Banteai Srei (E)",
+  "sheet": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+  "cell": [
+   512.5,
+   600.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.029,
+  "null_max": 0.018,
+  "accepted": true,
+  "east_m": 461.7,
+  "north_m": 92.3
+ },
+ {
+  "name": "Plei Ku (E), filed Ya Li (E)",
+  "sheet": "efee6216-8b35-4068-9d60-3a822ce1c649",
+  "cell": [
+   887.5,
+   650.0
+  ],
+  "from": "stored record",
+  "ncc": 0.015,
+  "null_max": 0.022,
+  "accepted": false,
+  "east_m": -76.7,
+  "north_m": 594.6
+ },
+ {
+  "name": "Plei Ku (E), filed Ya Li (E)",
+  "sheet": "efee6216-8b35-4068-9d60-3a822ce1c649",
+  "cell": [
+   962.5,
+   650.0
+  ],
+  "from": "printed ticks",
+  "ncc": 0.224,
+  "null_max": 0.022,
+  "accepted": true,
+  "east_m": 68.7,
+  "north_m": 93.7
  }
 ]
