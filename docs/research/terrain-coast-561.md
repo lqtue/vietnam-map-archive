@@ -579,6 +579,9 @@ labels read on Phong-Saly (W) (250 to 287.5, 1500 to 1550).
 
 ### Step 1 result, and the printed check (5 Dec 2026)
 
+Step 1 reads the stored catalogue boxes, not the frames on the scans: a sheet whose odd frame was forced into a
+standard box (Kompong Som (W), Svay-Rieng (E)) passes it. The frame test is the grid mapping's ground size per pixel.
+
 * `grid_cells_561.py` -> `grid-cells-561.json`: **all 291 standard-size sheets sit on the one lattice** (centre off by
   15 m median, 0.31 km at most). 57 are odd-size or slanted-corner records.
 * Printed corner km read by eye: Kampot (E) 512.5 to 550, 250 to 300; Dinh-Lâp (E) 812.5 to 850, 1450 to 1500;
@@ -623,3 +626,6 @@ labels read on Phong-Saly (W) (250 to 287.5, 1500 to 1550).
   north value is still not settled. Frame residual is zero because the stored pixel corners form a parallelogram: it
   is not a check.
 * Nothing applied. Next: grid corners for all 348 as a dry run, with odd frames settled from the print.
+
+* Frame check on the 24 (more than 2.5% from the scan scale after mapping to the cell): Kompong Som (W) (7.48, 8.45 m/px).
+  They were scored as mapped, as the rule said.
