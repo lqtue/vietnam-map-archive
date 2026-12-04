@@ -356,6 +356,9 @@ reader to the busiest part of each quarter (4 points). Same pair records as `p` 
 The two panes always show the same place, so a click at the same screen spot records no move: any pull is toward the live
 placement, that is, against option C and terrain.
 
+**Later the same day:** the same method, run on all 348 sheets, failed its own pair test (see below). Read this one
+pair as an example from a method not trusted, not as a finding.
+
 ## Spread-out hand set: result (4 Dec 2026)
 
 All 24 areas measured (Thmar Puok skipped on the page; Lovéa (E) took its place). Rule as written above, unchanged.
@@ -384,6 +387,7 @@ Points: `work/indochine-100k/hand-points-561-2026-12-04-spread.json`. Score:
 the printed frame by more than 2% (`work/indochine-100k/shape-gap-561.json`; cut at 2% chosen after seeing the
 values): Tourakom (W) 34%, Vang Vieng (W) 19%, Kompong Som (W) 11%, Keng Kabao 10%, Svay-Rieng (E) 9%,
 Savannakhet 6%, Sam-Neua (E) 4% and 12 more under 4.5%. Sam-Neua (E) was marked "map off to the north" by eye.
+The list comes from the georef run's own `scale_gap` value, not from the tick reads.
 These should be left out of any blanket shift until each is looked at. The cause is not yet checked sheet by sheet.
 
 ## Tick check on all sheets: rule, written before the run (4 Dec 2026)
@@ -411,10 +415,11 @@ Only the two Attopeu halves had been read when this was written.
 `tick_edges_561.py --all` then `tick_report_561.py` -> `tick-edges-561.json`, `tick-report-561.json`.
 2,919 tile requests (53 MB) from tiles.maparchive.vn in the full run.
 
-* Sheets: 348. Read (both edges) 167, rejected 180, one failed to fit (Hà Giang (W), `LinAlgError`).
+* Sheets: 348. Read (both edges) 167, rejected 180, one failed to fit (Hà Giang (W), `LinAlgError`; the
+  JSON counts it under `failed_to_load`).
 * Edges of the 347 fitted: 380 accepted, 176 with fewer than 3 ticks, 138 with a residual over 5 px.
 * Pairs side by side: 301; both read 112; **agree 86 (76.8%)**. The bar was 80% (90 pairs). **Not trusted.**
 * The checker's own numbers: gap at the shared meridian, median 44 m and 90th percentile 114 m from ticks,
-  against 303 m and 504 m from the stored boxes. This is encouraging but does not pass the rule, so **no corner
+  against 303 m and 504 m from the stored boxes. The rule is not met, so **no corner
   offsets are quoted and nothing is built on these reads.** The threshold stays as written.
 * A better tick finder would be tuned on these same sheets, so its pair test would no longer be a fresh one.
