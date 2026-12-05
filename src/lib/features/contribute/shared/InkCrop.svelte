@@ -4,7 +4,7 @@
 
   The IIIF server here is Image API 3, profile level0: there is no region
   endpoint, only tile-aligned full-resolution requests. So this fetches the
-  256px tiles that cover the (padded) bbox and composites them into a canvas,
+  full-resolution tiles (256 or 512 px, from the sheet's info.json) that cover the (padded) bbox and composites them into a canvas,
   clipped and scaled to fit. Tiles are cached module-wide by URL — adjacent
   rows on a sheet share tiles, and a j/k walk re-visits the same row's tiles
   constantly.
@@ -15,6 +15,7 @@
 -->
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { level0TileUrl } from '$lib/core/iiif/level0';
 
   /** IIIF image base, e.g. https://iiif.maparchive.vn/iiif/<id> — no /info.json. */
   export let iiifBase: string | null | undefined;
@@ -26,27 +27,35 @@
   /** The source image's own dimensions — needed to size the edge tiles correctly. */
   export let imageWidth: number;
   export let imageHeight: number;
+  /** Full-resolution tile width from the sheet's `info.json`. Maps tiled since
+   *  2026-10-29 use 512; a 256 grid there asks for tiles that do not exist, so
+   *  every one misses R2 and goes to the Worker's proxy path. */
+  export let tileWidth = 256;
   /** Target height for the common (squarish/landscape) case. A tall, narrow crop
    *  floats past this rather than collapse to a sliver — see fitDims. */
   export let displayHeight = 40;
 
-  const TILE = 256;
   const PAD = 6; // source px of headroom, so ink isn't cropped flush to the glyphs
   const MAX_TILES = 9;
   const MAX_SPAN = 1024; // source px, either axis
   const MAX_DISPLAY_W = 220; // cap a short-but-wide junk box from blowing out the row
   const MAX_DISPLAY_H = 96; // ditto for a tall one: 1024px of span must not own the row
   const MIN_DIM = 16; // floor so a tall/narrow crop never collapses to a sliver
-  /** A decoded 256×256 tile costs ~256 kB of bitmap, and one sheet's review
+  /** A decoded 256×256 tile costs ~256 kB of bitmap (1 MB at 512), and one sheet's review
    *  queue runs to ~900 rows, so an unbounded cache is a session-long leak.
    *  Insertion-ordered eviction — plain FIFO, not LRU; a reviewer walks the
    *  list in order, so the oldest entry is also the furthest from the eye. */
-  const MAX_CACHED_TILES = 300;
+  const MAX_CACHED_TILES = 300; // at 256 px; scaled down for bigger tiles, see cacheLimit
 
   /** Tile image cache, module-wide: many rows on one sheet share tiles. */
   const tileCache = new Map<string, Promise<HTMLImageElement | null>>();
 
-  function loadTile(url: string): Promise<HTMLImageElement | null> {
+  /** Same bitmap budget at any tile size: 300 tiles at 256 px, 75 at 512. */
+  function cacheLimit(tile: number): number {
+    return Math.max(MAX_TILES, Math.round(MAX_CACHED_TILES * (256 / tile) ** 2));
+  }
+
+  function loadTile(url: string, limit: number): Promise<HTMLImageElement | null> {
     let p = tileCache.get(url);
     if (p) return p;
     p = new Promise((resolve) => {
@@ -56,7 +65,7 @@
       img.src = url;
     });
     tileCache.set(url, p);
-    if (tileCache.size > MAX_CACHED_TILES) {
+    if (tileCache.size > limit) {
       const oldest = tileCache.keys().next().value;
       if (oldest) tileCache.delete(oldest);
     }
@@ -96,11 +105,12 @@
     bw: number,
     bh: number,
     imgW: number,
-    imgH: number
+    imgH: number,
+    tile: number
   ) {
     const mySeq = ++seq;
     note = '';
-    if (!base || !imgW || !imgH || !(bw > 0) || !(bh > 0)) return;
+    if (!base || !imgW || !imgH || !(bw > 0) || !(bh > 0) || !(tile > 0)) return;
 
     const x0 = Math.max(0, bx - PAD);
     const y0 = Math.max(0, by - PAD);
@@ -112,10 +122,10 @@
 
     label = `Crop of the sheet at (${Math.round(bx)}, ${Math.round(by)}), ${Math.round(bw)}×${Math.round(bh)} px`;
 
-    const tx0 = Math.floor(x0 / TILE);
-    const ty0 = Math.floor(y0 / TILE);
-    const tx1 = Math.floor((x1 - 1) / TILE);
-    const ty1 = Math.floor((y1 - 1) / TILE);
+    const tx0 = Math.floor(x0 / tile);
+    const ty0 = Math.floor(y0 / tile);
+    const tx1 = Math.floor((x1 - 1) / tile);
+    const ty1 = Math.floor((y1 - 1) / tile);
     const tileCount = (tx1 - tx0 + 1) * (ty1 - ty0 + 1);
 
     if (spanW > MAX_SPAN || spanH > MAX_SPAN || tileCount > MAX_TILES) {
@@ -128,19 +138,16 @@
     const tiles: { tx: number; ty: number; url: string }[] = [];
     for (let ty = ty0; ty <= ty1; ty++) {
       for (let tx = tx0; tx <= tx1; tx++) {
-        const tileX = tx * TILE;
-        const tileY = ty * TILE;
-        const tw = Math.min(TILE, imgW - tileX);
-        const th = Math.min(TILE, imgH - tileY);
-        tiles.push({
-          tx: tileX,
-          ty: tileY,
-          url: `${base}/${tileX},${tileY},${tw},${th}/${tw},/0/default.jpg`,
-        });
+        const tileX = tx * tile;
+        const tileY = ty * tile;
+        const tw = Math.min(tile, imgW - tileX);
+        const th = Math.min(tile, imgH - tileY);
+        // The `w,h` spelling dzsave writes, so the Worker finds it in R2 first try.
+        tiles.push({ tx: tileX, ty: tileY, url: level0TileUrl(base, tileX, tileY, tw, th, 1) });
       }
     }
 
-    const images = await Promise.all(tiles.map((t) => loadTile(t.url)));
+    const images = await Promise.all(tiles.map((t) => loadTile(t.url, cacheLimit(tile))));
     if (mySeq !== seq || !canvasEl) return; // superseded, or torn down mid-flight
 
     canvasEl.width = outW;
@@ -184,7 +191,7 @@
     return () => io.disconnect();
   });
 
-  $: if (inView) void refresh(iiifBase, x, y, w, h, imageWidth, imageHeight);
+  $: if (inView) void refresh(iiifBase, x, y, w, h, imageWidth, imageHeight, tileWidth);
 
   onDestroy(() => {
     seq++; // invalidate any load still in flight

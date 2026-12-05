@@ -381,6 +381,7 @@
               iiifBase={$queue.iiifBase}
               imageWidth={$queue.imageWidth}
               imageHeight={$queue.imageHeight}
+              tileWidth={$queue.tileWidth}
               on:select={(e) => queue.select(e.detail.id, e.detail.mode)}
               on:approve={(e) => decideFootprint(e.detail.id, 'approved')}
               on:reject={(e) => decideFootprint(e.detail.id, 'rejected')}

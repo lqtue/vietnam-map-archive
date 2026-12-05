@@ -18,8 +18,8 @@
  * arbitrary width works for any sheet whose `sources/` entry exists, and that is
  * almost all of them.
  *
- * `eca788e5-…-20260911` has **no `sources/` entry** — `?force_proxy=1` returns
- * `{"error":"Source not found"}` — so its R2 misses are hard 404s with nothing
+ * `eca788e5-…-20260911` has **no `sources/` entry** — `?force_proxy=1` returned
+ * `{"error":"Source not found"}` (the switch was removed 2026-12-05) — so its R2 misses are hard 404s with nothing
  * behind them. It serves the two derivatives it was mirrored with, 400 and 800,
  * and 404s every other width including the three its own `info.json` lists. That
  * is a gap in the bucket's data, not a second kind of service.

@@ -159,11 +159,18 @@ export default {
     // live, either wait the hour or purge that URL from the dashboard.
     //
     // HEAD is excluded because cache.match keys on GET.
-    const cacheable = request.method === 'GET' && !url.searchParams.has('force_proxy');
+    //
+    // The key is the URL without its query string. No IIIF request carries
+    // one, so a query only ever split one image into many cache entries — and
+    // anyone could skip the cache by adding `?1`, `?2`, … to every tile.
+    const cacheable = request.method === 'GET';
     const cache = caches.default;
+    const cacheUrl = new URL(url.href);
+    cacheUrl.search = '';
+    const cacheKey = new Request(cacheUrl.href, { method: 'GET' });
 
     if (cacheable) {
-      const hit = await cache.match(request);
+      const hit = await cache.match(cacheKey);
       if (hit) return safeResponse(hit);
     }
 
@@ -174,7 +181,7 @@ export default {
     // Only success: a 404 here means the tile is missing from R2 *and* the
     // origin refused it, and both of those can stop being true.
     if (cacheable && response.ok) {
-      ctx.waitUntil(cache.put(request, response.clone()));
+      ctx.waitUntil(cache.put(cacheKey, response.clone()));
     }
     return response;
   },
@@ -194,66 +201,67 @@ export default {
     // each rewrite keeps working on the bare path it was written against.
     const get = (path: string) => env.TILES.get(iiifR2Key(mapId, version, path));
 
-    let obj = null;
-    if (!url.searchParams.has('force_proxy')) {
-      obj = await env.TILES.get(key);
-      // The mirrored copy under the spelling dzsave used. See
-      // `widthOnlySizeToExplicit`: without this, a width-only request misses R2
-      // for every map in the bucket and either proxies to the origin or 404s.
-      const explicit = widthOnlySizeToExplicit(rest);
-      if (!obj && explicit) {
-        obj = await get(explicit);
-      }
-      // The whole-image overview, which dzsave files under `full/`. Costs one
-      // extra read of a small JSON, and only on a miss — but it is the request
-      // the renderer makes before it can draw anything, so without it a map
-      // with a complete tile pyramid still comes up blank.
-      //
-      // It looks up the *normalised* spelling, not the request: `full/` keys
-      // carry an explicit `w,h` like every other derivative, so the overview
-      // asked for width-only — `/0,0,2652,3753/166,/` — resolved to `full/166,`
-      // and missed. The two rewrites have to compose, because the one request
-      // that needs both is the first one the renderer makes.
-      if (!obj && /^\/0,0,\d+,\d+\//.test(rest)) {
-        const infoObj = await get('/info.json');
-        if (infoObj) {
-          try {
-            const info = JSON.parse(await infoObj.text());
-            const full = wholeRegionToFull(explicit ?? rest, info.width, info.height);
-            if (full) {
-              obj = await get(full);
-              // …and `full/` has a second spelling of its own, see below.
-              const widthOnly = obj ? null : explicitFullSizeToWidthOnly(full);
-              if (widthOnly) obj = await get(widthOnly);
-            }
-          } catch {
-            // A malformed info.json is the proxy path's problem, not ours.
+    // There used to be a `?force_proxy` switch here that skipped both caches
+    // and R2 and went straight to the source library. Any visitor could use
+    // it, on every tile, against libraries that rate-limit us. To see what a
+    // source serves, read `sources/<mapId>` from R2 and ask it directly.
+    let obj = await env.TILES.get(key);
+    // The mirrored copy under the spelling dzsave used. See
+    // `widthOnlySizeToExplicit`: without this, a width-only request misses R2
+    // for every map in the bucket and either proxies to the origin or 404s.
+    const explicit = widthOnlySizeToExplicit(rest);
+    if (!obj && explicit) {
+      obj = await get(explicit);
+    }
+    // The whole-image overview, which dzsave files under `full/`. Costs one
+    // extra read of a small JSON, and only on a miss — but it is the request
+    // the renderer makes before it can draw anything, so without it a map
+    // with a complete tile pyramid still comes up blank.
+    //
+    // It looks up the *normalised* spelling, not the request: `full/` keys
+    // carry an explicit `w,h` like every other derivative, so the overview
+    // asked for width-only — `/0,0,2652,3753/166,/` — resolved to `full/166,`
+    // and missed. The two rewrites have to compose, because the one request
+    // that needs both is the first one the renderer makes.
+    if (!obj && /^\/0,0,\d+,\d+\//.test(rest)) {
+      const infoObj = await get('/info.json');
+      if (infoObj) {
+        try {
+          const info = JSON.parse(await infoObj.text());
+          const full = wholeRegionToFull(explicit ?? rest, info.width, info.height);
+          if (full) {
+            obj = await get(full);
+            // …and `full/` has a second spelling of its own, see below.
+            const widthOnly = obj ? null : explicitFullSizeToWidthOnly(full);
+            if (widthOnly) obj = await get(widthOnly);
           }
+        } catch {
+          // A malformed info.json is the proxy path's problem, not ours.
         }
       }
-      // A `full/w,h` whose directory is really named `w,`. `info.json` now
-      // advertises every `full/` derivative in the `w,h` syntax the spec asks
-      // the `sizes` array to use, but three of the four directories a map
-      // carries were written by `vips thumbnail` under a width-only name. This
-      // is what keeps the advertisement honest: a client that requests a size
-      // off the list gets the picture rather than the proxy.
-      if (!obj) {
-        const widthOnly = explicitFullSizeToWidthOnly(rest);
-        if (widthOnly) obj = await get(widthOnly);
-      }
-      // `full/max` — the one request level0 requires, and the one nothing ever
-      // wrote a key for. It resolves to the widest derivative in the bucket,
-      // which is the same one `maxWidth` in info.json declares.
-      if (!obj && /^\/full\/max\//.test(rest)) {
-        const dirs = await listFullSizeDirs(env, mapId, version);
-        const widest = dirs?.[dirs.length - 1];
-        const path = widest ? fullMaxToSize(rest, widest.name) : null;
-        if (path) {
-          obj = await get(path);
-          // v2 clients ask for native.jpg; dzsave writes only default.jpg.
-          if (!obj && path.endsWith('/native.jpg')) {
-            obj = await get(path.replace(/\/native\.jpg$/, '/default.jpg'));
-          }
+    }
+    // A `full/w,h` whose directory is really named `w,`. `info.json` now
+    // advertises every `full/` derivative in the `w,h` syntax the spec asks
+    // the `sizes` array to use, but three of the four directories a map
+    // carries were written by `vips thumbnail` under a width-only name. This
+    // is what keeps the advertisement honest: a client that requests a size
+    // off the list gets the picture rather than the proxy.
+    if (!obj) {
+      const widthOnly = explicitFullSizeToWidthOnly(rest);
+      if (widthOnly) obj = await get(widthOnly);
+    }
+    // `full/max` — the one request level0 requires, and the one nothing ever
+    // wrote a key for. It resolves to the widest derivative in the bucket,
+    // which is the same one `maxWidth` in info.json declares.
+    if (!obj && /^\/full\/max\//.test(rest)) {
+      const dirs = await listFullSizeDirs(env, mapId, version);
+      const widest = dirs?.[dirs.length - 1];
+      const path = widest ? fullMaxToSize(rest, widest.name) : null;
+      if (path) {
+        obj = await get(path);
+        // v2 clients ask for native.jpg; dzsave writes only default.jpg.
+        if (!obj && path.endsWith('/native.jpg')) {
+          obj = await get(path.replace(/\/native\.jpg$/, '/default.jpg'));
         }
       }
     }
@@ -392,14 +400,17 @@ export default {
       if (rest.endsWith('info.json')) {
         try {
           const info = JSON.parse(text);
-          const isR2 = text.includes('ImageService3') || !info['@context'];
-          if (isR2) {
+          const isV3 = text.includes('ImageService3') || !info['@context'];
+          if (isV3) {
             info['id'] = infoServiceUrl;
             info['@context'] = 'http://iiif.io/api/image/3/context.json';
             info['type'] = 'ImageService3';
             info['protocol'] = 'http://iiif.io/api/image';
-            info['profile'] = 'level2';
-            info['extraFeatures'] = ['mirroring'];
+            // Pass on what the source says it can do. This used to overwrite
+            // it with `level2` + `mirroring` for every source, which claimed
+            // features the source may not have. A source that says nothing
+            // gets level0, the one level every IIIF image service meets.
+            if (typeof info['profile'] !== 'string') info['profile'] = 'level0';
           } else {
             // Proxied v2 source (e.g. Gallica) — preserve version, just rewrite @id
             info['@id'] = infoServiceUrl;
