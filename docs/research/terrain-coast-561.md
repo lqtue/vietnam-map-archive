@@ -1064,3 +1064,9 @@ Mu Gia and Bên Giang look shaky (halves differ by over 1 km, weak correlation).
   sheet: no verdict. If it fails, no sheet takes its own shift without a new decision.
 - **If it passes:** sheets whose height fit passes the null test, sits over 250 m from the shared shift and whose
   halves differ by under 1 km take their own shift. That leaves out Bên Giang (W) and Mu Gia (W) and (E).
+
+**Result: pass** (`laos-forward-561.json`; copy of the points beside it). Own shift closer on 3 of 3; median over the 12
+points 1062 -> 440 m. Per sheet: Dak Sut (W) 1103 -> 388, Ban Keng Say (E) 1683 -> 1170, Kon Plong (E) 461 -> 303.
+Two points are 6-7 km from both placements (the fourth on Dak Sut (W) and on Ban Keng Say (E)) and look like pairs that
+are not the same feature. Both are kept; the medians barely feel them. Ban Keng Say (E) stays poor in the north-south
+direction (its halves differ by 759 m).

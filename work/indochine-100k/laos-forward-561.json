@@ -1,0 +1,58 @@
+{
+ "sheets": [
+  {
+   "name": "Dak Sut (W)",
+   "points": 4,
+   "miss_shared_m": 1103,
+   "miss_own_m": 388,
+   "left_over_after_own_east_north_m": [
+    358,
+    113
+   ],
+   "each_point_own_m": [
+    511,
+    223,
+    265,
+    7436
+   ]
+  },
+  {
+   "name": "Ban Keng Say (E)",
+   "points": 4,
+   "miss_shared_m": 1683,
+   "miss_own_m": 1170,
+   "left_over_after_own_east_north_m": [
+    91,
+    1137
+   ],
+   "each_point_own_m": [
+    855,
+    54,
+    1486,
+    6345
+   ]
+  },
+  {
+   "name": "Kon Plong (E)",
+   "points": 4,
+   "miss_shared_m": 461,
+   "miss_own_m": 303,
+   "left_over_after_own_east_north_m": [
+    203,
+    44
+   ],
+   "each_point_own_m": [
+    368,
+    143,
+    935,
+    238
+   ]
+  }
+ ],
+ "closer_on": 3,
+ "pooled_median_m_shared_own": [
+  1062,
+  440
+ ],
+ "passes": true
+}
