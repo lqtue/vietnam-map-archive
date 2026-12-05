@@ -1,6 +1,6 @@
 """Apply the frozen refined corner finder (refine_corner_561.py) to all 348 second-edition sheets and rebuild the
 trial placement with those corners. Rule: docs/research/terrain-coast-561.md ('Refined corners for all 348').
-Run from the main checkout root with the system python3 (it has pyproj):  python3 <this> fetch | refine | trial | carry
+Run from the main checkout root with the system python3 (it has pyproj):  python3 <this> fetch | refine | trial | carry <previous trial file>
 fetch: corner windows from the R2 tile host only. refine: -> corners-refined-all-561.json.
 trial: -> grid-trial-561-refined.json and corners-all-check-561.json. The sheet JSONs and grid-trial-561.json are not edited."""
 import json, math, os, sys
@@ -107,19 +107,25 @@ def trial():
     print("sheets with a corner moved over 12 px:", len(moved), [(m["name"], m["worst_px"]) for m in rep["moved_over_12px"][:12]])
 
 def carry():
-    """Keep Tue's marks on sheets whose trim did not move (no corner over 12 px); the moved ones go back unmarked."""
+    """carry <previous trial file>: re-key today's marks from that trial to the one served now. A sheet with a corner
+    moved over 12 px, or a changed frame, goes back unmarked. The marks file is copied first, never read from a copy."""
+    import hashlib, time
     import serve_trial_561 as S
-    old = __import__("hashlib").sha256((W / "grid-trial-561.json").read_bytes()).hexdigest()[:12]
-    assert S.TRIAL.name != "grid-trial-561.json", "no new trial adopted"
-    keep = S.MARKS.with_name("trial-check-561.before-refined.json")
-    if not keep.exists(): keep.write_bytes(S.MARKS.read_bytes())
-    M = json.loads(keep.read_text()); carried, dropped = 0, []
+    raw = Path(sys.argv[2]).read_bytes(); old = hashlib.sha256(raw).hexdigest()[:12]
+    assert old != S.SHA, "that is the trial being served"
+    P = {t["sheet"]: t for t in json.loads(raw)["sheets"]}
+    def moved(sid):
+        was = P[sid].get("corners") or R.G.sheet(sid)["corners"]
+        step = max(math.hypot(*np.subtract(S.SHEETS[sid]["corners"][c], was[c])) for c in C4)
+        return step > 12 or max(abs(np.subtract(S.SHEETS[sid]["frame_km"], P[sid]["frame_km"]))) > 0.05
+    M = json.loads(S.MARKS.read_text()); carried, dropped = 0, []
+    S.MARKS.with_name(f"trial-check-561.{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(M, indent=1))
     for sid, m in M.items():
         if m["trial_sha"] != old: continue
-        if sid in S.MOVED_CORNERS: dropped.append(S.SHEETS[sid]["name"]); continue
+        if moved(sid): dropped.append(S.SHEETS[sid]["name"]); continue
         m.update(trial_sha=S.SHA, carried_from=old); carried += 1
     S.MARKS.write_text(json.dumps(M, indent=1))
-    print("marks carried", carried, "| to look at again:", dropped, "| copy of the old file:", keep)
+    print("marks carried", carried, "| to look at again:", dropped)
 
 if __name__ == "__main__":
     {"fetch": fetch, "refine": refine, "trial": trial, "carry": carry}[sys.argv[1]]()

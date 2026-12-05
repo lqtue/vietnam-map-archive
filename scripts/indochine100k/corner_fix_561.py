@@ -143,6 +143,10 @@ def trial():
                        "warp_gap_m": round(gap, 1)})
         step = {c: float(np.hypot(*np.subtract(new[sid][c], stored[sid][c]))) for c in C4}
         if sid in on_frame or max(step.values()) > 12: moved.append({"sheet": sid, "name": name, "worst_px": round(max(step.values()), 1)})
+    prev = W / "grid-trial-561-hand.json"
+    if prev.exists():                       # keep the trial being replaced: 'corners_all_561.py carry' needs it
+        import hashlib
+        prev.with_name(f"grid-trial-561-hand.{hashlib.sha256(prev.read_bytes()).hexdigest()[:12]}.json").write_bytes(prev.read_bytes())
     (W / "grid-trial-561-hand.json").write_text(json.dumps({"shift_m": list(R.SHIFT), "corners": "hand over refined", "on_frame": on_frame,
         "scale_median_px": [[float(w0), float(h0)], [float(w1), float(h1)]], "sheets": sheets}, ensure_ascii=False, indent=1))
     rep = {"standard_sheets": len(std), "sides_off_12px_stored_then_new": [count(stored, 12), count(new, 12)],
