@@ -52,3 +52,8 @@ fails on this sheet, because the crop does not show the expected value, so the s
 stays 1 of 179. The shift search finds a disagreement between print and catalogue, not which one is wrong. Of the three
 series-561 finds, Ban Khana (W) is misfiled, and so is Kralanh (W) (printed ticks, northern neighbour and sheet
 number; relief only weakly).
+
+The search also misses faults: of seven series-561 sheets since found to be filed 37.5-77 km wrong
+(`terrain-coast-561.md`), it flagged two. On the other five (Khong W, Kralanh E, Banteai Srei W and E, "Ya Li E" =
+Plei Ku E) none of the 17 longitude crops holds a label (viewed by Claude). No expected longitude was accepted on any
+of the seven.

@@ -46,7 +46,7 @@ it read 71% of labels, with 1 wrong accept in 265 (bound 1.8%). That still fails
 report series 325 as a measured coverage limit, not a pass. Refused labels
 also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
 off by a sheet, one misprinted label, and, in the main series, one misplaced sheet (a second
-suspected) and one sheet whose side latitudes are misprinted. In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
+suspected from one label and later confirmed) and one sheet whose side latitudes are misprinted. In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
 be released.
 
 ## 1 Introduction
@@ -487,6 +487,13 @@ below the rule. None of the three is placed by the two-ticks rule, since v3 refu
 values. Searching over shifts thus finds sheets where print and catalogue disagree, and by how much,
 but not which of the two is wrong. We report this as found, not as tested: the three were seen after
 scoring, and the relief check came later still.
+
+The search also misses faults. Later work outside the reader, which placed every sheet on the map's
+printed grid, found seven sheets of this series filed 37.5 to 77 km wrong. The search had flagged two,
+Ban Khana (W) and Kralanh (W). On the other five, none of the 17 longitude crops holds a label: each
+box is cut where the catalogue expects the tick, and on a misfiled sheet the label can fall outside
+it. So the search finds a fault only when a label still lands in the crop. The reader accepted no
+expected longitude on any of the seven, so the two-ticks rule placed none of them.
 
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
