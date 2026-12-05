@@ -1084,3 +1084,17 @@ Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement
 - Marks: 56 carried, the ten wait for Tuệ. Publish files: 338 ready, 10 held; the ten will go to `ready-own/`, which
   needs its own `--datum` text.
 - Corners moved since the height fit was made (largest per sheet): Dak Sut (W) 5.8 px, Son Ha (W) 4.8 px, Ban Keng Say (E) 5.9 px, Kon Plong (E) 4.4 px, Kon Plong (W) 6.0 px (the south Laos five: 4-8 px).
+
+## What the south Laos sheets are, from their own headers (5 Dec, found after Tuệ asked why they look wrong)
+
+- All ten own-shift sheets print **"Edition Provisoire"** and were compiled from **1950 R.A.F. air photos at 1:50,000**:
+  a planimetric sketch ("esquisse planimétrique") or a photo mosaic; Kon Plong (W) is part ground survey (1935-38), part
+  sketch. They show general ridge lines. The pale tilted bands across Haute-Sé Kong (W), (E) and their neighbours are on
+  the paper (I looked at the scans): ground left blank, which I read as gaps between photo strips.
+- Neighbours read: Lao-Bao (W) (ground survey 1911-13) and Saravane (E) (survey 1929-31, part updated) sit within 70 m
+  of the shared shift. But photo-based sheets are not all off: An Diêm (W), a mosaic, sits within 120 m too.
+- **Ban Song Kon (E)** is a mosaic from the same missions (68 and 69) as Haute-Sé Kong, and **Ban Phone (W)** is a sketch.
+  Neither has a height fit or a hand point. They stay on the shared shift, so their seams with the moved sheets may be
+  our doing rather than the map's. Untested.
+- Reading (exploratory): this fits the earlier finding that the error is in the map content. A sketch laid down from
+  photo strips need not share one offset, which would explain halves of a sheet disagreeing.
