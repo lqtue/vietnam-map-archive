@@ -45,12 +45,17 @@
    *  queue runs to ~900 rows, so an unbounded cache is a session-long leak.
    *  Insertion-ordered eviction — plain FIFO, not LRU; a reviewer walks the
    *  list in order, so the oldest entry is also the furthest from the eye. */
-  const MAX_CACHED_TILES = 300;
+  const MAX_CACHED_TILES = 300; // at 256 px; scaled down for bigger tiles, see cacheLimit
 
   /** Tile image cache, module-wide: many rows on one sheet share tiles. */
   const tileCache = new Map<string, Promise<HTMLImageElement | null>>();
 
-  function loadTile(url: string): Promise<HTMLImageElement | null> {
+  /** Same bitmap budget at any tile size: 300 tiles at 256 px, 75 at 512. */
+  function cacheLimit(tile: number): number {
+    return Math.max(MAX_TILES, Math.round(MAX_CACHED_TILES * (256 / tile) ** 2));
+  }
+
+  function loadTile(url: string, limit: number): Promise<HTMLImageElement | null> {
     let p = tileCache.get(url);
     if (p) return p;
     p = new Promise((resolve) => {
@@ -60,7 +65,7 @@
       img.src = url;
     });
     tileCache.set(url, p);
-    if (tileCache.size > MAX_CACHED_TILES) {
+    if (tileCache.size > limit) {
       const oldest = tileCache.keys().next().value;
       if (oldest) tileCache.delete(oldest);
     }
@@ -142,7 +147,7 @@
       }
     }
 
-    const images = await Promise.all(tiles.map((t) => loadTile(t.url)));
+    const images = await Promise.all(tiles.map((t) => loadTile(t.url, cacheLimit(tile))));
     if (mySeq !== seq || !canvasEl) return; // superseded, or torn down mid-flight
 
     canvasEl.width = outW;
