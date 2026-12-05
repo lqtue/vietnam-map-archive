@@ -901,3 +901,24 @@ Bac-Kan (W) W, Muong-Tè (W) S and W (inside the map), Lao-Bao (E) E (smaller). 
 line inside the map. Of the 296 standard sheets, 80 have a side length 100 m or more off the median and 24 170 m or more;
 some of that is paper, some this fault. 207 sheets are unchecked. The six public sheets filed about 75 km wrong were not
 flagged. **Nothing is changed yet; the publish files still carry these errors.**
+
+### Refined corners for all 348: rule written before the finder runs on them (Tue chose this, 5 Dec)
+
+**What was missed.** `edge-finder-561.md` round 2 (3 Dec) froze a better corner finder (`refine_corner_561.py`,
+`a4ac196e`): on 20 fresh sheets of Tue's blind clicks, median 1.0 px, p90 2.2, max 13.5, against 3.4 / 11.1 / 17.2 for
+the stored corners. It failed its own bar on the max (13.5 > 12). The trial placement and the publish files used the
+stored corners anyway.
+
+**Application.** The frozen finder, unchanged, on all four corners of all 348 (it only looks within 60 px of the stored
+corner). The trial rules are unchanged except that corners are the refined ones; the two scale constants are re-derived
+the same way (median standard sheet); the shift stays (514, -27). The sheet JSONs are not edited.
+
+**Checks that can fail** (`corners_all_561.py`):
+1. Over the 296 standard sheets, the number with a side 12 px or more off the median must fall (now 80), and so must the
+   count 20 px or more (24). The finder works corner by corner, so equal sides are not built in. If either does not
+   fall, the refined set is not adopted.
+2. The median miss on the 126 hand points must not rise by more than 10 m.
+
+**Not decided by the machine.** A sheet where any side ends up 12 px further from the median than before is listed for a
+look. Every sheet with a corner moving more than 12 px (about 100 m) is listed too. Pa-Kha (W) is the case that started
+this, so it is not a test of it.
