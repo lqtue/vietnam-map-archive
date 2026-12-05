@@ -1040,3 +1040,13 @@ exist but I have not compared them with the points.
   Otherwise no sheet takes its own height shift.
 - **Reported:** the top-half and bottom-half fits (how shaky the shift is), and how far the corners moved since the
   height fit was made (it used the stored corners).
+
+**Result: pass** (`laos-height-561.json`). Own shift closer on 5 of 5; median over the 14 points 1157 -> 370 m.
+Haute Sé Kong (E) 1050 -> 174, Attopeu (E) 1242 -> 200, Attopeu (W) 1293 -> 544, Haute-Sé Kong (W) 1180 -> 797,
+Ban Phone (E) 1364 -> 986 (one point). Where the miss stays high, the top and bottom halves also disagree (500-770 m on
+Attopeu (W) and Haute-Sé Kong (W)): one shift cannot fix uneven drawing. Not blind. **Nothing applied.**
+
+Thirteen of the 125 passing height fits sit more than 250 m from the shared shift. Eight without hand points: Kon Plong
+(W) and (E), Son Ha (W), Dak Sut (W), Ban Keng Say (E), Bên Giang (W), Mu Gia (W) and (E). Their height values are on
+record (`terrain-grid-561.part*.json`) before any point is clicked on them, so points there would be a forward test.
+Mu Gia and Bên Giang look shaky (halves differ by over 1 km, weak correlation).

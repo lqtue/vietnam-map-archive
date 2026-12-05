@@ -1,0 +1,111 @@
+{
+ "sheets": [
+  {
+   "name": "Attopeu (W)",
+   "points": 3,
+   "own_shift_m": [
+    1724.4,
+    76.0
+   ],
+   "passes_null": true,
+   "miss_shared_m": 1293,
+   "miss_own_m": 544,
+   "top_half_m": [
+    1662.0,
+    518.8
+   ],
+   "bottom_half_m": [
+    1724.0,
+    10.6
+   ],
+   "corner_step_px": 6.3
+  },
+  {
+   "name": "Attopeu (E)",
+   "points": 3,
+   "own_shift_m": [
+    1540.9,
+    435.5
+   ],
+   "passes_null": true,
+   "miss_shared_m": 1242,
+   "miss_own_m": 200,
+   "top_half_m": [
+    1473.8,
+    286.8
+   ],
+   "bottom_half_m": [
+    1588.2,
+    469.3
+   ],
+   "corner_step_px": 8.0
+  },
+  {
+   "name": "Haute-Sé Kong (W)",
+   "points": 3,
+   "own_shift_m": [
+    1874.1,
+    -537.8
+   ],
+   "passes_null": true,
+   "miss_shared_m": 1180,
+   "miss_own_m": 797,
+   "top_half_m": [
+    1101.6,
+    -329.2
+   ],
+   "bottom_half_m": [
+    1834.1,
+    -560.5
+   ],
+   "corner_step_px": 3.7
+  },
+  {
+   "name": "Haute Sé Kong (E)",
+   "points": 4,
+   "own_shift_m": [
+    1450.8,
+    -278.1
+   ],
+   "passes_null": true,
+   "miss_shared_m": 1050,
+   "miss_own_m": 174,
+   "top_half_m": [
+    1451.3,
+    -278.0
+   ],
+   "bottom_half_m": [
+    1229.7,
+    112.8
+   ],
+   "corner_step_px": 5.3
+  },
+  {
+   "name": "Ban Phone (E)",
+   "points": 1,
+   "own_shift_m": [
+    1694.0,
+    -401.4
+   ],
+   "passes_null": true,
+   "miss_shared_m": 1364,
+   "miss_own_m": 986,
+   "top_half_m": [
+    1556.5,
+    -409.4
+   ],
+   "bottom_half_m": [
+    1870.8,
+    -429.6
+   ],
+   "corner_step_px": 4.1
+  }
+ ],
+ "closer_on": 5,
+ "points": 14,
+ "pooled_median_m_shared_own": [
+  1157,
+  370
+ ],
+ "passes": true
+}
