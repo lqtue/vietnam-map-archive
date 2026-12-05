@@ -280,5 +280,38 @@ def check_file():
     print(len(base["sheets"]), "sheets in the check file")
 
 
+def annotations():
+    """One annotation file a sheet for scripts/georef_write.mjs: the 9 points, thin-plate spline (the site draws a
+    second-order polynomial as first order), the frame corners as the mask. Writes publish-new12/<map id>.json."""
+    sys.path.insert(0, str(HERE.parents[1] / "lib"))
+    import numpy as np
+    from scipy.interpolate import RBFInterpolator
+    import georef_annotation as A
+    rows = {r["id"]: r for r in sheets()}
+    out = W / "publish-new12"
+    out.mkdir(exist_ok=True)
+    trial = json.loads((W / "new12-trial.json").read_text())["sheets"]
+    assert len(trial) == 12 == len(rows)
+    for t in trial:
+        sid = t["sheet"]
+        w, h = map(int, (OUT / f"{sid}.size").read_text().split())
+        mask = np.array([t["corners"][c] for c in ("NW", "NE", "SE", "SW")], float)
+        assert (mask >= 0).all() and (mask[:, 0] <= w).all() and (mask[:, 1] <= h).all(), t["name"]
+        px = np.array([g["pixel"] for g in t["gcps"]], float)
+        ll = np.array([g["lonlat"] for g in t["gcps"]], float)
+        assert 97 < ll[:, 0].min() and ll[:, 0].max() < 111 and 7 < ll[:, 1].min() and ll[:, 1].max() < 24, t["name"]
+        # the spline through the 9 points against a fit of the same points that is linear, at the frame corners and sides
+        spline = RBFInterpolator(px, ll, kernel="thin_plate_spline", degree=1)
+        lin = np.linalg.lstsq(np.c_[px, np.ones(len(px))], ll, rcond=None)[0]
+        probe = np.vstack([mask, (mask + np.roll(mask, 1, 0)) / 2, mask.mean(0)])
+        d = spline(probe) - np.c_[probe, np.ones(len(probe))] @ lin
+        gap = float(np.hypot(d[:, 0] * 107000, d[:, 1] * 110574).max())
+        assert gap < 100, (t["name"], gap)
+        ann = A.annotation(rows[sid]["iiif_image"].rstrip("/"), w, h, [(g["pixel"], g["lonlat"]) for g in t["gcps"]], mask, {"type": "thinPlateSpline"})
+        (out / f"{sid}.json").write_text(json.dumps(ann, ensure_ascii=False))
+        print(f"{t['name'][:24]:24s} {w}x{h}  spline within {gap:5.1f} m of a straight fit")
+    print(len(trial), "files ->", out)
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "corners": corners, "place": place, "check-file": check_file}[sys.argv[1]]()
+    {"fetch": fetch, "corners": corners, "place": place, "check-file": check_file, "annotations": annotations}[sys.argv[1]]()
