@@ -94,3 +94,32 @@ Run once, `blind_561.py score`; output `work/indochine-100k/blind-561/score.txt`
 - Part 3 includes two sheets that were filed about 75 km off before (Ya Li (E), Khong (W)). Without them: 23 of 25 (92%).
 - Placement unchanged: the 348 `publish-561/ready` files (not tracked) are dated 5 December 18:40:07, before the draw
   (055a5704, 23:27). `annotations.json` holds what was scored.
+
+## After the result: the four sheets over 600 m (exploratory, not part of the test)
+Looked at on 6 December, with the misses known. Nothing in the placement changed; no point relabelled or re-scored.
+
+**What each sheet prints about its sources** (top left margin). All four are "Édition provisoire" with no ground survey:
+Chamnop (W) and Pha Bo (E) are sketches from air photos (R.A.F. 1945; I.G.N. 1953); Kratié (E) and Srépok (W) are photo
+mosaics (R.A.F. 1945, 1950). The 27 scored sheets, grouped by that note (read from the header strips by Claude):
+
+| Source printed on the sheet | Sheets | Median miss | Worst | Over 600 m |
+|---|---|---|---|---|
+| Ground survey (some updated from photos or maps) | 11 | 217 m | 321 m | 0 |
+| Part survey, part air-photo sketch | 6 | 109 m | 199 m | 0 |
+| Air-photo sketch, no survey | 7 | 316 m | 2,112 m | 2 |
+| Photo mosaic | 3 | 1,380 m | 1,760 m | 2 |
+
+Groups: survey = Thanh Hoa (E), An Khê (E), Phan Rang (W), Son Tây (W), Prek Preas (W), Trapéang Chong (W), Khong (W),
+Hai Phong (W), Dong-Van (W), Saravane (W), Ban-Calan (W); part = Kompong Trabeck (W), Luang Prabang (E), Cheo Reo (W),
+Bô Kham (E), Borikhane (E), An Khê (W); sketch = Mahaxay (E), Sam Teu (W), Chhuk (W), Russey Chrum (E), Ya Li (E),
+Chamnop (W), Pha Bo (E); mosaic = Ban Song Kon (W), Kratié (E), Srépok (W). The grouping was made after seeing which
+sheets were far off, so it is a lead to test on fresh sheets, not a result.
+
+**Point by point** (click minus published, east and north):
+- Chamnop (W): +566 +523, +913 +520, +795 +1096. All three off to the north-east: the drawing, or this sheet's frame.
+- Srépok (W): +1736 -288, +3453 -648, +1236 +771. Kratié (E): -1290 +490, -98 -293, -1382 -112. The points of one sheet
+  disagree by 1-2 km or more, which no single shift of a rigid frame gives: uneven drawing (a mosaic), or wrong matches.
+- Pha Bo (E): +127 +283, -3841 -753. The elevation fit (no clicks, `terrain-grid-561.part1.json`) puts this sheet's own
+  shift at +600, -59 against the shared +514, -27, so its frame is within about 90 m: the 3.9 km point is a wrong match
+  or a badly drawn spot. Which of the two was not checked.
+- No elevation fit exists for the other three.
