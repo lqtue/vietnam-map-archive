@@ -217,14 +217,38 @@ def quarters(sid):
     return out
 
 
-def view_for(sid, pixel_scan, key, P):
-    """Where TODAY opens: the placement's guess moved 0.8-2.0 km in a random direction. A new shift every time; all kept."""
+def view_for(sid, quarter_or_spot, k, key, P):
+    """How TODAY follows the old sheet around one place: a straight-line fit of the placement there (picture pixel ->
+    lat, lon), moved 0.8-2.0 km in a random direction. A new shift every time a point is shown; all kept. The page never
+    gets the unmoved fit."""
+    pts = np.asarray(quarter_or_spot, float)
+    lo, hi = pts.min(0), pts.max(0)
+    gx, gy = np.meshgrid(np.linspace(lo[0], hi[0], 5), np.linspace(lo[1], hi[1], 5))
+    grid = np.c_[gx.ravel(), gy.ravel()]
+    ll = warp(published(sid))(grid / k)
     r = random.SystemRandom()
     d, a = r.uniform(800, 2000), r.uniform(0, 2 * math.pi)
     e, n = round(d * math.sin(a)), round(d * math.cos(a))
     P["shifts"].append([key, e, n])
-    lon, lat = warp(published(sid))(pixel_scan)[0]
-    return [float(lat + n / 110574), float(lon + e / (111320 * math.cos(math.radians(lat))))]
+    lat = ll[:, 1] + n / 110574
+    lon = ll[:, 0] + e / (111320 * np.cos(np.radians(ll[:, 1])))
+    X = np.c_[grid, np.ones(len(grid))]
+    return [np.linalg.lstsq(X, v, rcond=None)[0].tolist() for v in (lat, lon)]
+
+
+DEM = M / "dem-glo30"
+_dem = []
+
+
+def height(lat, lon):
+    """Height today, metres (Copernicus GLO-30 tiles already on disk; tree tops count). None off the tiles."""
+    if not (DEM / f"Copernicus_DSM_COG_10_N{math.floor(lat):02d}_00_E{math.floor(lon):03d}_00_DEM.tif").exists():
+        return None
+    if not _dem:
+        import rasterio
+        _dem.append(rasterio.open(DEM / "all.vrt"))
+    h = float(next(_dem[0].sample([(lon, lat)]))[0])
+    return round(h) if h > -1000 else None
 
 
 def load_points():
@@ -256,7 +280,10 @@ def serve():
             slot = next(i for i in range(3) if i not in used)
             spare = P["sheets"].get(sid, {}).get("spare", [])
             quarter = cache[sid][3 if slot in spare else slot]
-            return {"stage": "click", "id": sid, "name": names[sid], "sheet": q.index(sid) + 1, "of": len(q), "point": len(got) + 1,
+            follow = view_for(sid, quarter["box"], k, f"{sid}:{slot}", P) if show else None
+            if show:
+                POINTS.write_text(json.dumps(P, indent=1))
+            return {"stage": "click", "map": follow, "id": sid, "name": names[sid], "sheet": q.index(sid) + 1, "of": len(q), "point": len(got) + 1,
                     "slot": slot, "quarter": quarter, "size": list(Image.open(PICS / f"{sid}.jpg").size),
                     "done": [[p["pixel"][0] * k, p["pixel"][1] * k] for p in got]}
         if not P["repeat"]:
@@ -270,10 +297,11 @@ def serve():
         p = P["sheets"][sid]["pairs"][i]
         k = scale(sid)
         xy = [p["pixel"][0] * k, p["pixel"][1] * k]
-        view = view_for(sid, p["pixel"], f"repeat:{n}", P) if show else None
+        around = [[xy[0] - 400, xy[1] - 400], [xy[0] + 400, xy[1] + 400]]
+        view = view_for(sid, around, k, f"repeat:{n}", P) if show else None
         POINTS.write_text(json.dumps(P, indent=1))
         return {"stage": "repeat", "id": sid, "name": names[sid], "n": n + 1, "of": len(P["repeat"]), "mark": xy,
-                "size": list(Image.open(PICS / f"{sid}.jpg").size), "view": view}
+                "size": list(Image.open(PICS / f"{sid}.jpg").size), "map": view}
 
     def act(a):
         P = load_points()
@@ -294,11 +322,6 @@ def serve():
             sid = st["id"]
             v = P["sheets"].setdefault(sid, {"name": names[sid], "pairs": [], "spare": [], "done": False})
             k = scale(sid)
-            if a["do"] == "view":
-                pix = [a["xy"][0] / k, a["xy"][1] / k]
-                view = view_for(sid, pix, f"{sid}:{st['slot']}", P)
-                POINTS.write_text(json.dumps(P, indent=1))
-                return {"view": view}
             if a["do"] == "point":
                 assert any(k == f"{sid}:{st['slot']}" for k, _, _ in P["shifts"])
                 v["pairs"].append({"slot": st["slot"], "pixel": [round(a["xy"][0] / k, 1), round(a["xy"][1] / k, 1)],
@@ -333,6 +356,10 @@ def serve():
             path = self.path.split("?")[0]
             if path == "/":
                 return self.send(page, "text/html; charset=utf-8")
+            if path == "/height":
+                q = dict(x.split("=") for x in self.path.split("?")[1].split("&"))
+                with lock:
+                    return self.send({"m": height(float(q["lat"]), float(q["lon"]))})
             if path == "/state":
                 with lock:
                     return self.send(state(show=True))

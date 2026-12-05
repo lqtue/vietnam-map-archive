@@ -14,13 +14,13 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
  <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
-<div>TODAY opens <b>near</b> the place, never on it: look around, up to 2 km. Towns: crossroads, bridges, temples, forts. Country: stream forks, hill tops, bends of a border. Not river bends that may have moved.<br>
+<div>TODAY moves with the old sheet but sits <b>0.8 to 2 km off</b>: drag TODAY until they match. The number under your mouse is today’s height. Towns: crossroads, bridges, temples, forts. Country: stream forks, hill tops, bends of a border. Not river bends that may have moved.<br>
 <span class="k">u</span> undo · <span class="k">n</span> show another spot · <span class="k">e</span> this whole red box is empty ·
 <span class="k">x</span> cannot find more on this sheet · <span class="k">s</span> satellite / contour map / street map / relief</div>
 <script>
 const $=id=>document.getElementById(id);
-const A=L.map('old',{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,zoomSnap:.5,doubleClickZoom:false,attributionControl:false});
-const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false});
+const A=L.map('old',{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,zoomSnap:1,doubleClickZoom:false,attributionControl:false});
+const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false,scrollWheelZoom:'center',touchZoom:'center'});   // or zooming would shift the two apart
 const BASES=[['satellite',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'})],
  ['contour map',L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'})],
  ['street map',L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})],
@@ -35,7 +35,21 @@ function picture(){
  if(shown==S.id)return;shown=S.id;if(sheet)sheet.remove();
  sheet=L.imageOverlay('/pic/'+S.id,[[-S.size[1],0],[0,S.size[0]]]).addTo(A);
 }
-function lookOld(){A.setView(ll(S.quarter.spots[spot%S.quarter.spots.length]),1,{animate:false})}
+// TODAY follows the old sheet, from a mapping the server has already moved 0.8-2 km. Dragging TODAY lines them up.
+let off=[0,0], lock=false;
+const under=c=>{const [x,y]=xy(c);return S.map.map(([a,b,k])=>a*x+b*y+k)};
+const locked=f=>{if(lock)return;lock=true;f();lock=false};
+const follow=()=>{if(!S||!S.map)return;const u=under(A.getCenter());B.setView([u[0]+off[0],u[1]+off[1]],A.getZoom()+13,{animate:false})};
+A.on('move',()=>locked(follow));
+B.on('moveend',()=>locked(()=>{if(!S||!S.map)return;A.setZoom(B.getZoom()-13,{animate:false});const u=under(A.getCenter()),c=B.getCenter();off=[c.lat-u[0],c.lng-u[1]]}));
+const tip=L.tooltip({direction:'top',offset:[0,-12]});let asking=false;
+B.on('mousemove',async e=>{
+ if(asking)return;asking=true;
+ try{const j=await (await fetch(`/height?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)).json();
+  if(j.m==null)tip.remove();else tip.setLatLng(e.latlng).setContent(`${j.m} m`).addTo(B)}finally{asking=false}
+});
+B.on('mouseout',()=>tip.remove());
+function lookOld(){off=[0,0];A.setView(ll(S.quarter.spots[spot%S.quarter.spots.length]),1,{animate:false});follow()}
 async function load(){
  S=null;$('do').textContent='Loading…';S=await (await fetch('/state')).json();pick=null;spot=0;ga.clearLayers();gb.clearLayers();$('msg').textContent='';
  if(S.stage=='end'){$('do').textContent='All done. Tell Claude you are done.';$('name').textContent='';$('pos').textContent='';return}
@@ -44,9 +58,9 @@ async function load(){
  if(S.stage=='click'){
   $('pos').textContent=`sheet ${S.sheet} of ${S.of} · point ${S.point} of 3`;
   L.polygon(S.quarter.box.map(ll),{color:'#c00',weight:1,dashArray:'6 6',fill:false,interactive:false}).addTo(ga);
-  S.done.forEach(p=>dot(ga,ll(p),'#777'));lookOld();B.setView([16,106],5,{animate:false});
+  S.done.forEach(p=>dot(ga,ll(p),'#777'));lookOld();
  }else{
-  $('pos').textContent=`second look ${S.n} of ${S.of}`;dot(ga,ll(S.mark),'#c00');A.setView(ll(S.mark),1,{animate:false});B.setView(S.view,14,{animate:false});
+  $('pos').textContent=`second look ${S.n} of ${S.of}`;dot(ga,ll(S.mark),'#c00');off=[0,0];A.setView(ll(S.mark),1,{animate:false});follow();
  }
  say();
 }
@@ -56,11 +70,10 @@ function say(){
  $('do').textContent=r?'Find the red circle’s spot on TODAY and click it':pick?'Now click the SAME thing on TODAY (right)':
    `Click something inside the red box (${S.quarter.quarter}) on the OLD SHEET`;
 }
-A.on('click',async e=>{
- if(!S||S.stage!='click')return;const p=xy(e.latlng);
- const q=S.quarter.box.map(ll);if(!L.polygon(q).getBounds().contains(e.latlng)){$('msg').textContent='that is outside the red box';return}
- const j=await post({do:'view',xy:p});if(!j.view)return load();
- $('msg').textContent='';pick=p;ga.eachLayer(l=>{if(l.options.color=='#c00'&&l.getRadius)ga.removeLayer(l)});dot(ga,e.latlng,'#c00');B.setView(j.view,14,{animate:false});say();
+A.on('click',e=>{
+ if(!S||S.stage!='click')return;
+ if(!L.polygon(S.quarter.box.map(ll)).getBounds().contains(e.latlng)){$('msg').textContent='that is outside the red box';return}
+ $('msg').textContent='';pick=xy(e.latlng);ga.eachLayer(l=>{if(l.options.color=='#c00'&&l.getRadius)ga.removeLayer(l)});dot(ga,e.latlng,'#c00');say();
 });
 B.on('click',async e=>{
  if(!S||S.stage=='end'||S.stage=='missing')return;

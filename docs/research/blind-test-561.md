@@ -47,8 +47,18 @@ and all 35 were closer than before (29 of 29 among those that had been on the si
 The reader has seen the placement on check pages and on the site, knows the method and wrote none of the code. The
 satellite picture itself is not checked against survey control. Click error is inside the miss.
 
+## Changed before any click (5 December): the page was too hard to use
+Tuệ could not find the area: TODAY showed the whole region until a point was picked on the old sheet. No point had been
+saved and no old-sheet pick made (no `points.json`). Changed, pass marks and draw unchanged:
+- TODAY now follows the old sheet from the start, through a straight-line fit of the placement around that spot, **moved
+  by the same hidden random 0.8-2.0 km as before**, new for every point. This replaces "the satellite view opens" after
+  the pick. The reader drags TODAY to line the two up, as on the earlier page.
+- A height readout under the mouse on TODAY (Copernicus GLO-30), to match the heights printed on the old sheet.
+
 ## Checked before the first click (5 December)
 - Scoring code: gives back 223 m on the earlier points, and matches the misses recorded at the click within 4 m.
 - Page: real clicks at four earlier points were stored within 0.2 scan pixel, and scored to the same miss (1 m).
 - Fixed before any real click: the satellite shift was reused on a re-pick; the page's maps kept a stale size.
 - Not checked: pictures still to be fetched (the fetch asserts each is half the scan's size).
+- After the change: re-run, same four points within 0.2 scan pixel; TODAY's centre sits off the placement by the drawn
+  shift (within 3 m).
