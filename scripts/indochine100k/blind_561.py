@@ -19,6 +19,7 @@ M = Path("work/indochine-100k")
 OUT = W / "blind-561"
 TRIAL = W / "grid-trial-561-hand.4f8a9adeaf0d.json"
 SEED, N = 561, 30
+LAOS = ["Attopeu (W)", "Attopeu (E)", "Haute-Sé Kong (W)", "Haute Sé Kong (E)", "Ban Phone (E)"]      # as serve_trial_561
 
 
 def clicked():
@@ -51,7 +52,7 @@ def draw():
 
 BEFORE = Path("/Users/airm1/Work/Projects/vma-snapshots/261205-561-live-before-publish.json")
 PICS, POINTS = OUT / "pics", OUT / "points.json"
-PORT, REPEATS, PER_SHEET = 8803, 8, 3
+PORT, REPEATS, PER_SHEET, SPARE = 8803, 8, 3, 5
 R_M = 6378137.0
 
 
@@ -151,7 +152,8 @@ def fetch():
 
     T._vma_get = only_tiles_session
     PICS.mkdir(parents=True, exist_ok=True)
-    for n, sid in enumerate(queue(), 1):
+    spare = json.loads((OUT / "draw.json").read_text())["reserve"][:SPARE]
+    for n, sid in enumerate(queue() + spare, 1):
         out = PICS / f"{sid}.jpg"
         if out.exists():
             continue
@@ -164,6 +166,8 @@ def fetch():
             info = T.get_image_info(base)
             assert [info["width"], info["height"]] == full, (sid, info["width"], full)
             T.fetch_crop_level0(base, 0, 0, full[0], full[1], full[0] // 2, max_workers=6).convert("RGB").save(out, quality=88)
+        got = Image.open(out).size
+        assert abs(got[0] - full[0] / 2) <= 2 and abs(got[1] - full[1] / 2) <= 2, (sid, got, full)
         print(f"{n} | requests to the tiles host so far: {count[0]}", flush=True)
 
 
@@ -212,18 +216,17 @@ def quarters(sid):
 
 
 def view_for(sid, pixel_scan, key, P):
-    """Where TODAY opens: the placement's guess moved 0.8-2.0 km in a random direction. One shift a point, kept in the file."""
-    if key not in P["shifts"]:
-        r = random.SystemRandom()
-        d, a = r.uniform(800, 2000), r.uniform(0, 2 * math.pi)
-        P["shifts"][key] = [round(d * math.sin(a)), round(d * math.cos(a))]       # east, north, metres
+    """Where TODAY opens: the placement's guess moved 0.8-2.0 km in a random direction. A new shift every time; all kept."""
+    r = random.SystemRandom()
+    d, a = r.uniform(800, 2000), r.uniform(0, 2 * math.pi)
+    e, n = round(d * math.sin(a)), round(d * math.cos(a))
+    P["shifts"].append([key, e, n])
     lon, lat = warp(published(sid))(pixel_scan)[0]
-    e, n = P["shifts"][key]
     return [float(lat + n / 110574), float(lon + e / (111320 * math.cos(math.radians(lat))))]
 
 
 def load_points():
-    return json.loads(POINTS.read_text()) if POINTS.exists() else {"sheets": {}, "shifts": {}, "repeat": [], "repeat_done": [], "log": []}
+    return json.loads(POINTS.read_text()) if POINTS.exists() else {"sheets": {}, "shifts": [], "repeat": [], "repeat_done": [], "log": []}
 
 
 def serve():
@@ -236,7 +239,7 @@ def serve():
     def scale(sid):
         return Image.open(PICS / f"{sid}.jpg").width / sizes[sid][0]
 
-    def state():
+    def state(show=False):
         P = load_points()
         q = queue(P)
         todo = [s for s in q if not P["sheets"].get(s, {}).get("done")]
@@ -265,7 +268,7 @@ def serve():
         p = P["sheets"][sid]["pairs"][i]
         k = scale(sid)
         xy = [p["pixel"][0] * k, p["pixel"][1] * k]
-        view = view_for(sid, p["pixel"], f"repeat:{n}", P)
+        view = view_for(sid, p["pixel"], f"repeat:{n}", P) if show else None
         POINTS.write_text(json.dumps(P, indent=1))
         return {"stage": "repeat", "id": sid, "name": names[sid], "n": n + 1, "of": len(P["repeat"]), "mark": xy,
                 "size": list(Image.open(PICS / f"{sid}.jpg").size), "view": view}
@@ -285,7 +288,6 @@ def serve():
                     v["pairs"].pop()
                 v["done"] = False
                 P["repeat"] = []               # the second look is drawn again, with new shifts
-                P["shifts"] = {k: s for k, s in P["shifts"].items() if not k.startswith("repeat:")}
         elif st["stage"] == "click" and a.get("id") == st["id"]:
             sid = st["id"]
             v = P["sheets"].setdefault(sid, {"name": names[sid], "pairs": [], "spare": [], "done": False})
@@ -296,7 +298,7 @@ def serve():
                 POINTS.write_text(json.dumps(P, indent=1))
                 return {"view": view}
             if a["do"] == "point":
-                assert f"{sid}:{st['slot']}" in P["shifts"]
+                assert any(k == f"{sid}:{st['slot']}" for k, _, _ in P["shifts"])
                 v["pairs"].append({"slot": st["slot"], "pixel": [round(a["xy"][0] / k, 1), round(a["xy"][1] / k, 1)],
                                    "modern": a["modern"], "t": now})
                 v["done"] = len(v["pairs"]) >= PER_SHEET
@@ -331,7 +333,7 @@ def serve():
                 return self.send(page, "text/html; charset=utf-8")
             if path == "/state":
                 with lock:
-                    return self.send(state())
+                    return self.send(state(show=True))
             sid = path[len("/pic/"):] if path.startswith("/pic/") else ""
             if sid in names and (PICS / f"{sid}.jpg").exists():
                 return self.send((PICS / f"{sid}.jpg").read_bytes(), "image/jpeg")
@@ -361,6 +363,21 @@ def score():
         print(f"{r[0][:24]:24s} {r[1]} points  published {r[2]:6.0f} m  before {'-' if r[3] is None else round(r[3])}")
     m = np.array([r[2] for r in rows])
     n = len(m)
+    trial = {t["sheet"]: t for t in json.loads(TRIAL.read_text())["sheets"]}
+    by_name = {t["name"]: t for t in trial.values()}
+    over = lambda a, b: min(a[1], b[1]) - max(a[0], b[0]) > 5 and min(a[3], b[3]) - max(a[2], b[2]) > 5
+    print("\nspecial cases among the scored (they stay in):")
+    for r in rows:
+        t, why = by_name[r[0]], []
+        if t.get("provisional"):
+            why.append("provisional frame")
+        if r[0] in LAOS:
+            why.append("south Laos sketch")
+        twins = [o["name"] for o in trial.values() if o["sheet"] != t["sheet"] and over(t["frame_km"], o["frame_km"])]
+        if twins:
+            why.append("same ground also on " + ", ".join(twins))
+        if why:
+            print(f"  {r[0]}: {'; '.join(why)}")
     print(f"\nscored sheets {n} | left (under 2 points): {left}")
     if n < 25:
         return print("fewer than 25 scored: no verdict")

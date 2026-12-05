@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
-#head{display:flex;gap:16px;align-items:baseline}#name{font-weight:bold;font-size:18px}#msg{color:#a00}
-#do{font-size:20px;font-weight:bold}#row{flex:1;display:flex;gap:12px;min-height:0}
+#head{display:flex;gap:16px;align-items:baseline;height:22px;white-space:nowrap}#name{font-weight:bold;font-size:18px}#msg{color:#a00}
+#do{font-size:20px;font-weight:bold;height:26px;white-space:nowrap;overflow:hidden}#row{flex:1;display:flex;gap:12px;min-height:0}
 .pane{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.map{flex:1;border:2px solid #999;background:#fff}
 .pane.on .map{border-color:#c00}.pane.on b{color:#c00}.leaflet-container{cursor:crosshair}
 .k{font:12px ui-monospace,monospace;background:#ddd;padding:1px 5px;border-radius:3px}
@@ -37,10 +37,10 @@ function picture(){
 }
 function lookOld(){A.setView(ll(S.quarter.spots[spot%S.quarter.spots.length]),1,{animate:false})}
 async function load(){
- S=await (await fetch('/state')).json();pick=null;spot=0;ga.clearLayers();gb.clearLayers();$('msg').textContent='';
+ S=null;$('do').textContent='Loading…';S=await (await fetch('/state')).json();pick=null;spot=0;ga.clearLayers();gb.clearLayers();$('msg').textContent='';
  if(S.stage=='end'){$('do').textContent='All done. Tell Claude you are done.';$('name').textContent='';$('pos').textContent='';return}
  if(S.stage=='missing'){$('do').textContent='The picture of '+S.name+' is not on disk. Tell Claude.';return}
- $('name').textContent=S.name;picture();
+ $('name').textContent=S.name;A.invalidateSize();B.invalidateSize();picture();
  if(S.stage=='click'){
   $('pos').textContent=`sheet ${S.sheet} of ${S.of} · point ${S.point} of 3`;
   L.polygon(S.quarter.box.map(ll),{color:'#c00',weight:1,dashArray:'6 6',fill:false,interactive:false}).addTo(ga);
