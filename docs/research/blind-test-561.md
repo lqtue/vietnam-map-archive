@@ -62,3 +62,14 @@ saved and no old-sheet pick made (no `points.json`). Changed, pass marks and dra
 - Not checked: pictures still to be fetched (the fetch asserts each is half the scan's size).
 - After the change: re-run, same four points within 0.2 scan pixel; TODAY's centre sits off the placement by the drawn
   shift (within 3 m).
+
+## Stopped at 27 scored sheets (6 December), before any miss was computed
+Tuệ chose to score without going on. Written before `score` was first run; no miss on these points had been computed or shown.
+- 35 sheets tried: the 30 drawn and reserves 1-5. 27 have 2 or more points (23 drawn, 4 reserve). 8 were left.
+- Left: Vang Vieng (E), Pak Hin Boun (E), Luân Châu (E), Phong Thô (W), Thmar Puok, Sop Cop (E), Than-Poun (W), Prek Preas (E).
+- **A departure from the rule.** The rule replaces every left sheet, which calls for reserves 6-8 (Siem Réap (E), Thanh-Ba (E),
+  Poste Deshayes (W)). Only 5 spare pictures had been fetched, so the page stopped at Siem Réap (E). They were never shown.
+- 27 is above the floor of 25, so there is a verdict; parts 2 and 3 use the shares (20%, 80%).
+- The 8 repeat spots were never reached (they come after the last sheet). The reader's repeatability is unmeasured.
+- **Reported beside the verdict, not part of it:** part 2 with every left sheet counted as over 600 m (out of 35). The view follows
+  the placement, so a sheet where nothing can be found may also be a badly placed one; the left sheets are not a random part.
