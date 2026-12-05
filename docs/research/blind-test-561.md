@@ -73,3 +73,21 @@ Tuệ chose to score without going on. Written before `score` was first run; no 
 - The 8 repeat spots were never reached (they come after the last sheet). The reader's repeatability is unmeasured.
 - **Reported beside the verdict, not part of it:** part 2 with every left sheet counted as over 600 m (out of 35). The view follows
   the placement, so a sheet where nothing can be found may also be a badly placed one; the left sheets are not a random part.
+
+## Result (6 December): pass
+Run once, `blind_561.py score`; output `work/indochine-100k/blind-561/score.txt`, clicks `points.json`, the annotations scored
+`annotations.json` (same folder). 27 sheets, 80 points, 35 sheets tried, 8 left.
+
+| Part | Result | Mark | |
+|---|---|---|---|
+| 1 median sheet miss (95% interval) | 201 m (123-304) | at most 300 (upper at most 400) | pass |
+| 2 sheets over 600 m | 4 of 27 (15%) | at most 20% | pass |
+| 3 closer than before | 25 of 27 (93%) | at least 80% | pass |
+| Beside the verdict: part 2 with the 8 left sheets counted as over 600 m | **12 of 35 (34%)** | 20% | **would fail** |
+
+- Old placement on the same 27 sheets: median sheet miss 586 m.
+- Per point (80): median 209 m, 75th percentile 410 m, 90th 1,061 m.
+- Over 600 m: Pha Bo (E) 2,112 m, Srépok (W) 1,760 m, Kratié (E) 1,380 m, Chamnop (W) 1,050 m. Further from the clicks
+  than the old placement: Pha Bo (E) (2,112 against 2,034) and Kratié (E) (1,380 against 916).
+- So the pass speaks for sheets where the reader could find at least two things, not for all sheets.
+- Repeatability of the reader: not measured.

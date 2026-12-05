@@ -1,0 +1,37 @@
+Pha Bo (E)               2 points  published   2112 m  before 2034
+Srépok (W)               3 points  published   1760 m  before 2405
+Kratié (E)               3 points  published   1380 m  before 916
+Chamnop (W)              3 points  published   1050 m  before 1345
+Ya Li (E)                3 points  published    559 m  before 75050
+Ban Song Kon (W)         3 points  published    480 m  before 503
+Ban-Calan (W)            3 points  published    321 m  before 619
+Russey Chrum (E)         3 points  published    316 m  before 1120
+Saravane (W)             3 points  published    304 m  before 485
+Dong-Van (W)             3 points  published    266 m  before 561
+Hai Phong (W)            3 points  published    263 m  before 323
+Khong (W)                3 points  published    259 m  before 75595
+Trapéang Chong (W)       3 points  published    217 m  before 750
+Chhuk (W)                3 points  published    201 m  before 539
+An Khê (W)               3 points  published    199 m  before 755
+Prek Preas (W)           3 points  published    187 m  before 462
+Borikhane (E)            3 points  published    131 m  before 587
+Son Tây (W)              3 points  published    124 m  before 422
+Phan Rang (W)            3 points  published    123 m  before 586
+Bô Kham (E)              3 points  published    110 m  before 503
+Cheo Reo (W)             3 points  published    108 m  before 528
+An Khê (E)               3 points  published     96 m  before 676
+Sam Teu (W)              3 points  published     89 m  before 467
+Thanh Hoa (E)            3 points  published     84 m  before 463
+Luang Prabang (E)        3 points  published     83 m  before 601
+Kompong Trabeck (W)      3 points  published     62 m  before 549
+Mahaxay (E)              3 points  published     38 m  before 556
+
+special cases among the scored (they stay in):
+  Thanh Hoa (E): provisional frame
+  Phan Rang (W): provisional frame
+
+scored sheets 27 | left (under 2 points): ['Vang Vieng (E)', 'Pak Hin Boun (E)', 'Luân Châu (E)', 'Phong Thô (W)', 'Thmar Puok', 'Sop Cop (E)', 'Than-Poun (W)', 'Prek Preas (E)']
+1 typical: median 201 m, 95% interval 123-304 (bars 300, 400): pass
+2 bad sheets over 600 m: 4 of 27 (bar 20%): pass
+3 closer than before: 25 of 27 (bar 80%): pass
+VERDICT: pass
