@@ -1024,3 +1024,19 @@ Answers replace earlier ones, whichever line is clicked. Nothing earlier is edit
   is the line into the 1500K box. The click is kept, as the rule says. Choosing the upper line would move that sheet's
   SE and NW corners by 173 m and leave the other two and the centre.
 - Marks: 32 carried, 11 sheets to look at again. Publish files rebuilt: 337 ready, 11 held, none applied.
+
+## South Laos with each sheet's own height shift: rule written before the comparison (Tuệ chose this, 5 Dec)
+
+**Not blind.** On 4 Dec, in the live placement, the height fits of these sheets and Tuệ's hand points roughly agreed
+(Haute Sé Kong (E): 1521 / -337 against 1580 / -312). The grid-placement height values (`terrain-grid-561.part*.json`)
+exist but I have not compared them with the points.
+
+- **Sheets:** the five with hand points: Attopeu (W) and (E), Haute-Sé Kong (W), Haute Sé Kong (E), Ban Phone (E)
+  (one point only).
+- **A:** the trial from the final corners (`grid-trial-561-hand.json`), shared shift +514 E, -27 N m.
+  **B:** the same, with each sheet's own height shift in place of the shared one, if it passes the null test.
+- **Measure:** median miss over each sheet's hand points.
+- **Pass:** B is closer than A on at least 4 of the 5 sheets, **and** the median over all their points is under 500 m.
+  Otherwise no sheet takes its own height shift.
+- **Reported:** the top-half and bottom-half fits (how shaky the shift is), and how far the corners moved since the
+  height fit was made (it used the stored corners).
