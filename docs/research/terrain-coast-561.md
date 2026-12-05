@@ -922,3 +922,42 @@ the same way (median standard sheet); the shift stays (514, -27). The sheet JSON
 **Not decided by the machine.** A sheet where any side ends up 12 px further from the median than before is listed for a
 look. Every sheet with a corner moving more than 12 px (about 100 m) is listed too. Pa-Kha (W) is the case that started
 this, so it is not a test of it.
+
+### Refined corners: result (5 Dec 2026; `corners_all_561.py refine | trial` -> `corners-all-check-561.json`)
+
+All 1,392 corner windows fetched from the tiles host (3,724 requests in the last run). The finder reproduced the 20
+frozen round-2 sheets to 0.0 px.
+
+| Check written beforehand | Stored | Refined | |
+|---|---|---|---|
+| Standard sheets (296) with a side 12 px or more off | 80 | 66 | pass |
+| ... 20 px or more off | 24 | 16 | pass |
+| Median miss, 126 hand points (m) | 231 | 223 | pass (not over +10) |
+
+So the rule adopts the refined set (`grid-trial-561-refined.json`). The median absolute side deviation rose, 4.42 to
+4.63 px (not part of the rule). 63 sheets have a corner moved more than 12 px (130 corners).
+
+**Look at all 130 moved corners (Claude, one reader, not blind).** Most land on the map's inner corner, where the stored
+corner did not. Not all:
+- **Made worse:** Phsar Oudong (E) and (W), Kompong-Cham (W): three corners each pushed 50-77 px into the margin; Pa-Kha
+  (E) NE moved off a good corner.
+- **Wrong before and after:** Savannakhet, Phu Dien Chau (E), Lang Son (E), Cam Pha ouest (W), Sam-Neua (E).
+- **Unclear:** Paksane (W), Ha-Lang (W), Luan Chau.
+- **Pa-Kha (W), the case that started this, is half fixed:** SE now on the inner line (x 4736), NE still on the outer
+  one (x 4756; blank paper at that corner, so the finder had no colour to choose by).
+- The other four known sheets (Cua Rao W, Bac-Kan W, Muong-Te W, Lao-Bao E): the moved corners are right, and one
+  unmoved corner of each, looked at, is right too.
+
+**Frame shape (exploratory, found after the checks passed; `corner_shape_561.py` -> `corner-shape-561.json`).** The
+stored corners are exact parallelograms on every sheet, so they cannot show a single wrong corner. |NW+SE-NE-SW|:
+
+| | sheets | median px | p90 px | max px |
+|---|---|---|---|---|
+| Tue's hand-clicked frames (rounds 1, 2) | 38 | 5.0 | 9.8 | 13.8 |
+| Refined | 348 | 5.8 | 11.7 | 117.0 |
+
+25 refined frames are further from a parallelogram than any hand-clicked one. The written checks counted side lengths
+over many sheets and did not see this. With the by-eye list and the standard sheets still 20 px off on a side, **37
+sheets need their corners looked at** (`to_click`).
+
+**Not done:** marks not carried, publish files not rebuilt, nothing applied.
