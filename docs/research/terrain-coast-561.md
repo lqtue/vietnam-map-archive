@@ -1098,3 +1098,15 @@ Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement
   our doing rather than the map's. Untested.
 - Reading (exploratory): this fits the earlier finding that the error is in the map content. A sketch laid down from
   photo strips need not share one offset, which would explain halves of a sheet disagreeing.
+
+## The own shifts tear sheets from their neighbours (Tuệ, 5 Dec: "this should meet")
+
+- On the scans, Haute-Sé Kong (W)'s north edge joins the ground-surveyed Lao-Bao (W): two river crossings and a path
+  carry straight across (read by me on 1/3 pictures, about +-30 m).
+- On the ground, with the lower sheet on the **shared** shift they meet within 12-105 m east and 26-32 m south. With its
+  **own** height shift it lands 1.26-1.35 km east and 540 m south of the join.
+- The hand points already showed it: the one point near that north edge (3% down) needs +34 E, +11 N beyond the shared
+  shift; the two lower down need +700 to +1,590 E. The sheet's median hid this.
+- So the error varies inside the sheet. Both own-shift tests scored points inside sheets and never looked at an edge:
+  their pass does not support moving a whole sheet. I should have checked the seams before applying it.
+- Not checked: the edges of the other nine. Nothing applied to the site.
