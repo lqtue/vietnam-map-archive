@@ -1050,3 +1050,17 @@ Thirteen of the 125 passing height fits sit more than 250 m from the shared shif
 (W) and (E), Son Ha (W), Dak Sut (W), Ban Keng Say (E), Bên Giang (W), Mu Gia (W) and (E). Their height values are on
 record (`terrain-grid-561.part*.json`) before any point is clicked on them, so points there would be a forward test.
 Mu Gia and Bên Giang look shaky (halves differ by over 1 km, weak correlation).
+
+## Forward test of the own height shift: rule written before any click (Tuệ chose this, 5 Dec)
+
+- **Sheets:** Dak Sut (W), Ban Keng Say (E), Kon Plong (E). No hand points exist on them.
+- **Predictions, frozen:** each sheet's `east_m`, `north_m` in `terrain-grid-561.part0.json` (sha256 18345b2b9ca6) and
+  `part1.json` (ad3db12008c1). They are not shown on the page.
+- **Points:** Tuệ clicks 4 per sheet, old sheet then satellite, one in each quarter (`/measure?set=fwd`, round 4 in
+  `approve-561-points.json`). The old sheet is shown in its live placement. A sheet needs at least 3.
+- **A:** trial from the final corners with the shared shift. **B:** the same with the sheet's own height shift.
+  Median miss per sheet.
+- **Pass:** B closer than A on all 3 sheets, **and** the median over all points under 500 m. Fewer than 3 points on a
+  sheet: no verdict. If it fails, no sheet takes its own shift without a new decision.
+- **If it passes:** sheets whose height fit passes the null test, sits over 250 m from the shared shift and whose
+  halves differ by under 1 km take their own shift. That leaves out Bên Giang (W) and Mu Gia (W) and (E).
