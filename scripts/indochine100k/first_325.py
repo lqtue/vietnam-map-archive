@@ -68,10 +68,17 @@ def prep():
 def fetch():
     assert os.environ.get("VMA_TILES_R2") == "1", "set VMA_TILES_R2=1: pictures come from the tiles host only"
     from vma_core import iiif as T
+    import requests
+    real, seen = requests.get, [0]
+    def only_tiles(url, **kw):                      # refuse anything but the tiles host (never the Worker)
+        assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"
+        seen[0] += 1
+        return real(url, **kw)
+    requests.get = only_tiles
     CACHE.mkdir(parents=True, exist_ok=True)
     d, plan = load(), json.loads((W / "plan.json").read_text())
     rows = {r["id"]: r for r in d["first"]}
-    for i, sid in enumerate(plan["sample"]):
+    for i, sid in enumerate(plan["sample"][:int(sys.argv[2]) if len(sys.argv) > 2 else None]):
         out = CACHE / f"{sid}.jpg"
         if out.exists():
             continue
@@ -81,7 +88,7 @@ def fetch():
         im = T.fetch_crop_level0(base, 0, 0, info["width"], info["height"], info["width"] // 2, max_workers=6)
         im.convert("RGB").save(out, quality=88)
         (CACHE / f"{sid}.size").write_text(f"{info['width']} {info['height']}")
-        print(f"{i + 1}/{len(plan['sample'])} {rows[sid]['name'][-30:]}", flush=True)
+        print(f"{i + 1}/{len(plan['sample'])} {rows[sid]['name'][-30:]} | requests to the tiles host so far: {seen[0]}", flush=True)
 
 
 R = 6378137.0
@@ -117,7 +124,10 @@ def serve():
     d, plan = load(), json.loads((W / "plan.json").read_text())
     rows = {r["id"]: r for r in d["first"]}
     points = W / "points.json"
-    page = (HERE.parent / "measure_page_561.html").read_bytes()
+    page = (HERE.parent / "measure_page_561.html").read_text()
+    hint = " (the right side shows the height under your mouse)"        # this server has no heights
+    assert hint in page
+    page = page.replace(hint, "").encode()
     made = {}
 
     class H(BaseHTTPRequestHandler):

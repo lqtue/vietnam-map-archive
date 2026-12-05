@@ -14,14 +14,15 @@ Written 5 December 2026, before any point on a 1st-edition sheet was clicked. Co
 
 ## Filing suspects (more than 20 km from the 2nd-edition twin)
 
-| Sheet | East of twin |
-|---|---|
-| 85 W Xieng-Khouang (W) | -35.9 km (read as wrong on 2 Dec) |
-| 88 W Phu-Dien (W) | -37.1 km (read as wrong on 2 Dec) |
-| 159 W Kralanh (W) | -77.4 km (new; the 2nd-edition twin was itself 75 km wrong until today) |
-| 159 bis E Pnom Koulen (E) | +78.3 km (new, not looked at; either row of the pair could be the wrong one) |
+| Sheet | Lies, from its twin | Same, against the twin's box from before 5 Dec |
+|---|---|---|
+| 85 W Xieng-Khouang (W) | 35.9 km east | (read as wrong on 2 Dec) |
+| 88 W Phu-Dien (W) | 37.1 km east | 37.6 km east (read as wrong on 2 Dec) |
+| 159 W Kralanh (W) | 77.4 km east | **2.9 km east**: both editions were filed alike; the 2nd was then moved from its print |
+| 159 bis E Pnom Koulen (E) | 78.3 km west | **2.8 km west**: the same |
 
-None is confirmed here: each needs its own print read. They are left out of the sample.
+The last two very likely carry the misfiling the 2nd-edition print confirmed. Each still needs its own print read.
+They are left out of the sample.
 
 ## The question
 
@@ -32,6 +33,8 @@ The older survey may use another origin, so this is not assumed.
 ## Sample and clicks
 
 - 20 sheets drawn at random (seed 325) from the 155 public placed sheets that are not suspects.
+- Pictures come from the tiles host only (the script refuses any other address). The page opens on the busiest part of
+  each quarter: coloured pixels, or dark ink on a grey scan.
 - 4 points a sheet, one in each quarter: the same feature on the old sheet and on today's satellite or street map.
   The page shows the sheet in its live placement only. Tuệ knows the direction of the shift under test, so this is not
   blind to the idea, but the page never draws the candidate.

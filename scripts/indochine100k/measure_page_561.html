@@ -31,14 +31,17 @@ const PLACES=[['EAST side: the big river bends',.80,.39],['EAST side: the east c
 // the four quarters the page takes you to (across, down); inside each it frames the busiest part, not blank paper
 const SPOTS=[['top left',0,0],['top right',1,0],['bottom right',1,1],['bottom left',0,1]];
 let VIEW=[];
-function busiest(img,bounds){          // coloured pixels = water, contours, vegetation; blank paper and grid lines are grey
+function busiest(img,bounds){          // coloured pixels = water, contours, vegetation; on a grey scan, dark ink instead
  const w=400,h=Math.round(400*img.naturalHeight/img.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;
  const [[s0,w0],[n0,e0]]=bounds, N=4;
+ const hue=o=>d[o+3]>200&&Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])>40, ink=o=>d[o+3]>200&&d[o]+d[o+1]+d[o+2]<330;
+ let coloured=0;for(let o=0;o<d.length;o+=4)if(hue(o))coloured++;
+ const mark=coloured>0.005*w*h?hue:ink;
  return SPOTS.map(([_,qx,qy])=>{let best=null;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
    const x0=Math.round((qx+(i)/N)*w/2),x1=Math.round((qx+(i+1)/N)*w/2),y0=Math.round((qy+j/N)*h/2),y1=Math.round((qy+(j+1)/N)*h/2);let n=0,all=0;
-   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=4*(y*w+x);all++;if(d[o+3]>200&&Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])>40)n++}
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const o=4*(y*w+x);all++;if(mark(o))n++}
    const edge=(qx==0?i==0:i==N-1)||(qy==0?j==0:j==N-1), score=n/all*(edge?.7:1);     // keep off the very edge of the sheet
    if(!best||score>best.score)best={score,ll:[n0-(y0+y1)/2/h*(n0-s0), w0+(x0+x1)/2/w*(e0-w0)]}}
   return best.ll});
