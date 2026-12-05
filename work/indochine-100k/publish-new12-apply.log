@@ -1,0 +1,15 @@
+  Thakhek                              draft   9 gcp  bbox [104.641887,17.096236,105.137317,17.550362]
+  Khong-Sédone (E)                     draft   9 gcp  bbox [105.459541,15.291949,105.842093,15.744208]
+  Lovéa (W)                            draft   9 gcp  bbox [102.332377,13.001654,102.730796,13.460089]
+  Cao-Bang (E)                         draft   9 gcp  bbox [106.206739,22.518754,106.573785,22.998327]
+  Vientiane Ban Keun (W)               draft   9 gcp  bbox [102.292464,17.791873,102.658776,18.429981]
+  Cao-Bang (W)                         draft   9 gcp  bbox [105.842194,22.519652,106.207987,22.998601]
+  Ban Taphane (W)                      draft   9 gcp  bbox [105.140642,15.743122,105.492106,16.19591]
+  Vientiane Ban Keun                   draft   9 gcp  bbox [102.404095,17.796849,103.012619,18.556394]
+  Paksé                                draft   9 gcp  bbox [105.460328,14.840022,105.842053,15.292299]
+  Sisophon (W)                         draft   9 gcp  bbox [102.325934,13.453753,102.725075,13.912182]
+  Ban Soukhouma                        draft   9 gcp  bbox [105.33093,14.388098,105.84205,14.84068]
+  Klong Klun                           draft   9 gcp  bbox [102.741684,11.652538,103.090675,12.109588]
+
+12 stored, 0 refused
+guard (writes ALLOWED), requests by host: {"trioykjhhwrruwjsklfo.supabase.co":72,"tiles.maparchive.vn":12}
