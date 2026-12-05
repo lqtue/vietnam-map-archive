@@ -1110,3 +1110,7 @@ Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement
 - So the error varies inside the sheet. Both own-shift tests scored points inside sheets and never looked at an edge:
   their pass does not support moving a whole sheet. I should have checked the seams before applying it.
 - Not checked: the edges of the other nine. Nothing applied to the site.
+
+**Withdrawn (5 Dec):** the whole-sheet own shift. The two point-test results stand as written, but nothing takes an own
+shift (`own-shift-withdrawn-561.json`); the ten sheets are back on the shared shift. The 211 m figure above no longer
+applies: the trial's hand-point median is 223 m again. No bend is fitted to these sheets after the fact.

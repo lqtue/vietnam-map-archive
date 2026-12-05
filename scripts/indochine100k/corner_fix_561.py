@@ -110,6 +110,7 @@ def make():
 def own_shifts():
     """Sheets that take their own height shift (rule: 'Forward test of the own height shift'), only if that test passed."""
     t = W / "laos-forward-561.json"
+    if (W / "own-shift-withdrawn-561.json").exists(): return {}      # an edge witness failed; see that file
     if not (t.exists() and json.loads(t.read_text())["passes"]): return {}
     rows = [r for p in (0, 1) for r in json.loads((W / f"terrain-grid-561.part{p}.json").read_text())]
     return {r["sheet"]: (r["east_m"], r["north_m"]) for r in rows

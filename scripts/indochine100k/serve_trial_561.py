@@ -43,7 +43,7 @@ NAMES = {"efee6216": "Plei Ku (E)", "af1c3c1f": "Huong Khé (E)", "2b6b8fad": "P
 MOVED = ["cd980a1a", "5923ac6c", "5c06d0d8", "4d762955", "583fa8fd", "79ee184d", "efee6216"]
 LAOS = ["Attopeu (W)", "Attopeu (E)", "Haute-Sé Kong (W)", "Haute Sé Kong (E)", "Ban Phone (E)"]
 REASON = ["moved to the cell its own print names", "the stored corners miss the frame", "long side taken from the old record",
-          "moved by its own height fit, away from the shared shift", "its points disagree", "ordinary sheet"]
+          "south Laos: known to sit about 1 km off", "its points disagree", "ordinary sheet"]
 
 def group(s):
     if s["sheet"][:8] in MOVED: return 0

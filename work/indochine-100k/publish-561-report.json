@@ -1,51 +1,20 @@
 {
  "summary": {
-  "trial_sha": "cbf6a4ba04f3",
+  "trial_sha": "4f8a9adeaf0d",
   "live_read_at": "2026-12-05T10:55:22.891Z",
   "sheets": 348,
-  "ready": 338,
-  "held": 10,
-  "ready_public": 327,
+  "ready": 348,
+  "held": 0,
+  "ready_public": 337,
   "ready_draft_not_on_site": 11,
-  "ready_never_looked_at": 282,
+  "ready_never_looked_at": 287,
   "centre_move_m": {
-   "sheets": 327,
-   "median": 514,
+   "sheets": 337,
+   "median": 512,
    "over_1km": 11,
    "over_10km": 6
   },
-  "held_sheets": {
-   "Dak Sut (W)": [
-    "not marked yes on the check page"
-   ],
-   "Attopeu (W)": [
-    "not marked yes on the check page"
-   ],
-   "Son Ha (W)": [
-    "not marked yes on the check page"
-   ],
-   "Ban Keng Say (E)": [
-    "not marked yes on the check page"
-   ],
-   "Ban Phone (E)": [
-    "not marked yes on the check page"
-   ],
-   "Kon Plong (E)": [
-    "not marked yes on the check page"
-   ],
-   "Haute Sé Kong (E)": [
-    "not marked yes on the check page"
-   ],
-   "Haute-Sé Kong (W)": [
-    "not marked yes on the check page"
-   ],
-   "Kon Plong (W)": [
-    "not marked yes on the check page"
-   ],
-   "Attopeu (E)": [
-    "not marked yes on the check page"
-   ]
-  },
+  "held_sheets": {},
   "draft_sheets": [
    "Ban Khana (W)",
    "Keng Kabao",
@@ -117,16 +86,14 @@
    "Phu Diên Châu (E)": 1009
   },
   "notes_proposed": {
-   "Dak Sut (W)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Attopeu (W)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Son Ha (W)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Ban Keng Say (E)": "Shifted to fit modern relief; still about 1 km off north to south in places.",
-   "Ban Phone (E)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Kon Plong (E)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Haute Sé Kong (E)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Haute-Sé Kong (W)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Kon Plong (W)": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "Attopeu (E)": "Shifted to fit modern relief; can still be several hundred metres off.",
+   "Dak Sut (W)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 1 km off.",
+   "Attopeu (W)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "Ban Keng Say (E)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 1.7 km off.",
+   "Ban Phone (E)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "Kon Plong (E)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 0.5 km off.",
+   "Haute Sé Kong (E)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "Haute-Sé Kong (W)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "Attopeu (E)": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
    "Kompong Som (W)": "Provisional sketch, placed on its printed grid. Content is off by about 1 km, up to 4 km on the south-east coast."
   }
  },
@@ -226,17 +193,15 @@
    "name": "Dak Sut (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
+   "held": [],
    "mark": null,
-   "group": 3,
+   "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1209,
-   "move_worst_corner_m": 1489
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 1 km off.",
+   "move_centre_m": 475,
+   "move_worst_corner_m": 779
   },
   {
    "sheet": "03973ced-e945-4fa1-923b-b66a526eabf8",
@@ -258,17 +223,15 @@
    "name": "Attopeu (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 3,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1683,
-   "move_worst_corner_m": 1868
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "move_centre_m": 475,
+   "move_worst_corner_m": 658
   },
   {
    "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
@@ -753,17 +716,15 @@
    "name": "Son Ha (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
+   "held": [],
    "mark": null,
-   "group": 3,
+   "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 191,
-   "move_worst_corner_m": 666
+   "note": null,
+   "move_centre_m": 487,
+   "move_worst_corner_m": 962
   },
   {
    "sheet": "22def28f-cd1b-4f6a-9019-63e703ab22d9",
@@ -1743,17 +1704,15 @@
    "name": "Ban Keng Say (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
+   "held": [],
    "mark": null,
-   "group": 3,
+   "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; still about 1 km off north to south in places.",
-   "move_centre_m": 2006,
-   "move_worst_corner_m": 2251
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 1.7 km off.",
+   "move_centre_m": 469,
+   "move_worst_corner_m": 729
   },
   {
    "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
@@ -2420,17 +2379,15 @@
    "name": "Ban Phone (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 3,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1716,
-   "move_worst_corner_m": 1952
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "move_centre_m": 483,
+   "move_worst_corner_m": 725
   },
   {
    "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
@@ -2763,17 +2720,15 @@
    "name": "Kon Plong (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
+   "held": [],
    "mark": null,
-   "group": 3,
+   "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 125,
-   "move_worst_corner_m": 684
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content measured about 0.5 km off.",
+   "move_centre_m": 489,
+   "move_worst_corner_m": 1066
   },
   {
    "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
@@ -4180,17 +4135,15 @@
    "name": "Haute Sé Kong (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 3,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1449,
-   "move_worst_corner_m": 1690
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "move_centre_m": 481,
+   "move_worst_corner_m": 727
   },
   {
    "sheet": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
@@ -4317,17 +4270,15 @@
    "name": "Haute-Sé Kong (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 3,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1933,
-   "move_worst_corner_m": 2088
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "move_centre_m": 490,
+   "move_worst_corner_m": 655
   },
   {
    "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
@@ -4662,17 +4613,15 @@
    "name": "Kon Plong (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
+   "held": [],
    "mark": null,
-   "group": 3,
+   "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 293,
-   "move_worst_corner_m": 746
+   "note": null,
+   "move_centre_m": 509,
+   "move_worst_corner_m": 1003
   },
   {
    "sheet": "dfe53d27-d8d1-4410-b107-941e5fa19061",
@@ -4784,17 +4733,15 @@
    "name": "Attopeu (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 3,
    "moved_to_other_cell": false,
    "provisional": false,
    "mask_outside_px": 0,
-   "note": "Shifted to fit modern relief; can still be several hundred metres off.",
-   "move_centre_m": 1560,
-   "move_worst_corner_m": 1833
+   "note": "Provisional sketch from 1950 air photos, placed on its printed grid. Content is off by up to about 1.5 km in places.",
+   "move_centre_m": 489,
+   "move_worst_corner_m": 766
   },
   {
    "sheet": "e6ee3683-83a9-4497-b95e-7b38a0dc5c12",

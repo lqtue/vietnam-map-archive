@@ -21,8 +21,10 @@ from vma_core import iiif as V
 W = R.W; OUT = W / "publish-561"; SIZES = W / "publish-561-sizes.json"
 KSO = "Kompong Som (W)"
 OWN = {i for i, t in S.SHEETS.items() if "shift_m" in t}          # their own height shift, not the shared one
-NOTES = {**{S.SHEETS[i]["name"]: "Shifted to fit modern relief; can still be several hundred metres off." for i in OWN},
-         "Ban Keng Say (E)": "Shifted to fit modern relief; still about 1 km off north to south in places.",
+SKETCH = "Provisional sketch from 1950 air photos, placed on its printed grid. "
+NOTES = {**{n: SKETCH + "Content is off by up to about 1.5 km in places." for n in S.LAOS},
+         "Dak Sut (W)": SKETCH + "Content measured about 1 km off.", "Ban Keng Say (E)": SKETCH + "Content measured about 1.7 km off.",
+         "Kon Plong (E)": SKETCH + "Content measured about 0.5 km off.",
          KSO: "Provisional sketch, placed on its printed grid. Content is off by about 1 km, up to 4 km on the south-east coast."}
 
 def sizes(rows):
