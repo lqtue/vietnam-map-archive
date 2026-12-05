@@ -1,6 +1,6 @@
 """Kompong Som (W): fit candidates to the hand points and apply the rule in docs/research/terrain-coast-561.md.
 Report only. Run from the main checkout root. Reads approve-561-points.json; writes <worktree>/work/indochine-100k/kso-fit-561.json."""
-import json, math, sys
+import json, math, os, sys
 from pathlib import Path
 import numpy as np
 from scipy.interpolate import RBFInterpolator
@@ -33,7 +33,8 @@ def spline(x, y):
 
 if __name__ == "__main__":
     old = R.hand_points()[SID]
-    now = json.loads(Path("work/indochine-100k/approve-561-points.json").read_text())[SID]["pairs"]
+    state = os.environ.get("APPROVE_STATE")                      # smoke tests read a copy and write beside it
+    now = json.loads(Path(state or "work/indochine-100k", "approve-561-points.json").read_text())[SID]["pairs"]
     new = [p for p in now if p.get("round") == 3]
     if len(new) < 6: sys.exit(f"{len(new)} of 6 new points")
     px, mod, rnd = places(old + new)
@@ -52,13 +53,16 @@ if __name__ == "__main__":
             e[i] = np.linalg.norm(fit(local[keep], miss[keep])(local[i:i + 1])[0] - miss[i])
         res[name] = e
     table = {n: {"median_m": round(float(np.median(e))), "max_m": round(float(e.max()))} for n, e in res.items()}
-    best = min((n for n in table if n != "printed grid"), key=lambda n: table[n]["median_m"])
+    best = min(("one shift-turn-scale", "one affine", "thin-plate spline"), key=lambda n: table[n]["median_m"])   # publishable
+    corners = np.array(list(R.G.sheet(SID)["corners"].values()), float)
+    drift = {n: [round(float(v)) for v in np.linalg.norm(f(local, miss)(corners * SCALE / 1000), axis=1)]
+             for n, f in (("one shift-turn-scale", similarity), ("one affine", affine), ("thin-plate spline", spline))}
     adopt = table[best]["median_m"] <= 500 and table[best]["max_m"] <= 1000
     new_place = np.array([r == 3 for r in rnd])
     fit = similarity(local[west & ~new_place], miss[west & ~new_place])
     clean = np.linalg.norm(fit(local[west & new_place]) - miss[west & new_place], axis=1)
-    out = {"places": len(px), "west": int(west.sum()), "east": int((~west).sum()), "left_out": table, "best": best, "adopt": bool(adopt),
+    out = {"places": len(px), "west": int(west.sum()), "east": int((~west).sum()), "left_out": table, "best": best, "adopt": bool(adopt), "corner_drift_m_NW_NE_SE_SW": drift,
            "clean_west_check_m": [round(float(v)) for v in clean],
            "rows": [{"pixel": [round(float(v)) for v in p], "band": "west" if w else "east", "new": bool(n)} for p, w, n in zip(px, west, new_place)]}
-    (R.W / "kso-fit-561.json").write_text(json.dumps(out, indent=1))
+    (Path(state or R.W) / "kso-fit-561.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))

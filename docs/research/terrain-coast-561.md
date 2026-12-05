@@ -816,7 +816,7 @@ two distinct points on the eastern band differ by 2.6 km north over 36 km. One p
 ### Kompong Som (W), bent to points: rule written before the new clicks (Tue chose this, 5 Dec)
 
 Six new points: four on the eastern band, two on the western, at places not clicked before. They join the seven old
-pairs (five places).
+pairs (six places).
 
 * **Candidates** (`kso_fit_561.py`): the printed grid as in the trial; one shift-turn-scale for the whole sheet; one
   affine; one thin-plate spline; one shift-turn-scale for each band.
@@ -824,3 +824,8 @@ pairs (five places).
 * **Adopt** the candidate with the lowest median, only if that median is 500 m or less and no place misses by more than
   1,000 m (the round-two bar). Otherwise the sheet goes out on its printed grid with a note.
 * **One clean check:** the western band fitted on the four old places predicts the two new western ones.
+* **Publish form** (added before any real new click, as are the next two lines): shift-turn-scale or affine = 9 control
+  points, order 1; thin-plate spline = the clicked places as control points with Allmaps `thinPlateSpline`. "Each band
+  its own" would need two masks on one image, so it is **reported only** and cannot be adopted.
+* **Reported, not a criterion:** how far each candidate moves the four frame corners from the printed grid.
+* The click page is not blind: TODAY opens aimed from the nearest earlier click.
