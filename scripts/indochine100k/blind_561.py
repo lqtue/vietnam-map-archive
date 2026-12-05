@@ -145,9 +145,8 @@ def fetch():
     requests.get = only_tiles
     get = T._vma_get
 
-    def only_tiles_session(url, *a, **k):
+    def only_tiles_session(url, *a, **k):             # goes on to requests.get, which counts
         assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"
-        count[0] += 1
         return get(url, *a, **k)
 
     T._vma_get = only_tiles_session
@@ -165,7 +164,10 @@ def fetch():
             base = f"https://iiif.maparchive.vn/iiif/{sid}"       # the tiles route reads this id from R2
             info = T.get_image_info(base)
             assert [info["width"], info["height"]] == full, (sid, info["width"], full)
-            T.fetch_crop_level0(base, 0, 0, full[0], full[1], full[0] // 2, max_workers=6).convert("RGB").save(out, quality=88)
+            stats = {}
+            im = T.fetch_crop_level0(base, 0, 0, full[0], full[1], full[0] // 2, stats=stats, max_workers=6)
+            assert stats.get("coverage") == 1.0, (sid, "tiles missing", stats)       # never keep a picture with a hole
+            im.convert("RGB").save(out, quality=88)
         got = Image.open(out).size
         assert abs(got[0] - full[0] / 2) <= 2 and abs(got[1] - full[1] / 2) <= 2, (sid, got, full)
         print(f"{n} | requests to the tiles host so far: {count[0]}", flush=True)
