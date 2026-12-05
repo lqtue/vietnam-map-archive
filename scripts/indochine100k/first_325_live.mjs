@@ -28,5 +28,5 @@ for (let i = 0; i < ids.length; i += 8)
     if (error) throw new Error(`${id}: ${error.message}`);
     ann[id] = JSON.parse(await data.text());
   }));
-writeFileSync(W + 'live.json', JSON.stringify({ read_at: new Date().toISOString(), first, second, ann }));
+writeFileSync(W + 'live.json', JSON.stringify({ read_at: new Date().toISOString(), first, second: second.filter((r) => r.status === 'public'), ann }));
 console.log({ first: first.length, second: second.length, annotations: ids.length });

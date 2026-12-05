@@ -3,20 +3,19 @@
 Rule: docs/research/first-edition-325.md, written before any point was clicked. Nothing is written to the site.
 
     python3 <wt>/scripts/indochine100k/first_325.py prep    # twins, suspects, the random sample (no network)
-    python3 <wt>/scripts/indochine100k/first_325.py fetch   # the 20 pictures from tiles.maparchive.vn
+    python3 <wt>/scripts/indochine100k/first_325.py setup   # draw.json: the 20 and the reserve order (no network)
+    VMA_TILES_R2=1 python3 <wt>/scripts/indochine100k/first_325.py fetch [SPARES]   # pictures from tiles.maparchive.vn
     python3 <wt>/scripts/indochine100k/first_325.py serve   # click page, http://127.0.0.1:8802
     python3 <wt>/scripts/indochine100k/first_325.py score
 Run from the main checkout root, after first_325_live.mjs."""
-import io, json, math, os, random, statistics as st, sys
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json, math, random, statistics as st, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve()
-sys.path.insert(0, str(HERE.parents[2] / "work/core"))
+sys.path.insert(0, str(HERE.parent))
+import blind_561 as B                                  # the page, picture fetch and click store of the 2nd-edition blind test
 W = HERE.parents[2] / "work/indochine-100k/first-325"
-CACHE = W / "pictures"
 SHIFT = (480.0, -26.0)          # east, north m: what the 2nd edition's grade-line placement needed (option C)
 SEED, N, PORT, FAR_KM = 325, 20, 8802, 20
 KNOWN_FAULTS = {("85", "W"), ("88", "W")}
@@ -29,13 +28,6 @@ def metres(a, b):
 
 def load():
     return json.loads((W / "live.json").read_text())
-
-
-def corners(ann):
-    """[(pixel, lonlat)] of the four printed corners, in the order NW NE SE SW."""
-    f = ann["items"][0]["body"]["features"]
-    assert len(f) == 4
-    return [(x["properties"]["resourceCoords"], x["geometry"]["coordinates"]) for x in f]
 
 
 def prep():
@@ -65,148 +57,78 @@ def prep():
         print("  suspect:", s["sheet"], s["name"].split(" — ")[-1], s["to_2nd_edition_km"])
 
 
-def fetch():
-    assert os.environ.get("VMA_TILES_R2") == "1", "set VMA_TILES_R2=1: pictures come from the tiles host only"
-    from vma_core import iiif as T
-    import requests
-    real, seen = requests.get, [0]
-    def only_tiles(url, **kw):                      # refuse anything but the tiles host (never the Worker)
-        assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"
-        seen[0] += 1
-        return real(url, **kw)
-    requests.get = only_tiles
-    CACHE.mkdir(parents=True, exist_ok=True)
+def setup():
     d, plan = load(), json.loads((W / "plan.json").read_text())
+    names = {r["id"]: r["name"].split(" — ")[-1] for r in d["first"]}
+    suspects = {s["id"] for s in plan["suspects"]}
+    eligible = sorted(r["id"] for r in d["first"] if r["status"] == "public" and r["id"] in d["ann"] and r["id"] not in suspects)
+    rest = [s for s in eligible if s not in set(plan["sample"])]
+    assert len(eligible) == plan["eligible"] and len(rest) == len(eligible) - N
+    assert not (W / "draw.json").exists(), "the draw is made once"
+    (W / "draw.json").write_text(json.dumps(
+        {"sheets": [{"sheet": s, "name": names[s]} for s in plan["sample"]],
+         "reserve": random.Random(f"{SEED}:reserve").sample(rest, len(rest))}, indent=1, ensure_ascii=False))
+    print(f"sheets {len(plan['sample'])} | reserve {len(rest)}")
+
+
+def adapt(spares=0):
+    """Point the blind-test page at the 1st edition: its live annotations, names, sizes and files."""
+    d = load()
     rows = {r["id"]: r for r in d["first"]}
-    for i, sid in enumerate(plan["sample"][:int(sys.argv[2]) if len(sys.argv) > 2 else None]):
-        out = CACHE / f"{sid}.jpg"
-        if out.exists():
-            continue
-        base = rows[sid]["iiif_image"]
-        assert base.startswith("https://iiif.maparchive.vn/iiif/"), base      # anything else would skip the R2 route
-        info = T.get_image_info(base)
-        im = T.fetch_crop_level0(base, 0, 0, info["width"], info["height"], info["width"] // 2, max_workers=6)
-        im.convert("RGB").save(out, quality=88)
-        (CACHE / f"{sid}.size").write_text(f"{info['width']} {info['height']}")
-        print(f"{i + 1}/{len(plan['sample'])} {rows[sid]['name'][-30:]} | requests to the tiles host so far: {seen[0]}", flush=True)
+    B.OUT, B.PICS, B.POINTS, B.PORT, B.SPARE = W, W / "pictures", W / "points.json", PORT, spares
+    B.published = lambda sid: d["ann"][sid]                       # "published" here = the live placement
+    B.sheet_names = lambda: {s: r["name"].split(" — ")[-1] for s, r in rows.items()}
+    B.sheet_sizes = lambda: {s: [a["items"][0]["target"]["source"][k] for k in ("width", "height")] for s, a in d["ann"].items()}
+    B.sheet_base = lambda sid: rows[sid]["iiif_image"]
 
 
-R = 6378137.0
-merc = lambda lon, lat: (R * math.radians(lon), R * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
-unmerc = lambda x, y: (math.degrees(x / R), math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2))
-
-
-def warped(sid, ann):
-    """(webp bytes, {bounds, corners}) of the sheet in its LIVE placement."""
-    src = Image.open(CACHE / f"{sid}.jpg").convert("RGB")
-    k = src.width / int((CACHE / f"{sid}.size").read_text().split()[0])
-    c = corners(ann)
-    mx = np.array([merc(*ll) for _, ll in c])
-    px = np.array([p for p, _ in c], float) * k
-    A = np.linalg.lstsq(np.c_[mx, np.ones(4)], px, rcond=None)[0].T          # mercator -> picture pixel
-    (x0, y0), (x1, y1) = mx.min(0), mx.max(0)
-    ow = src.width
-    oh = max(2, round(ow * (y1 - y0) / (x1 - x0)))
-    sx, sy = (x1 - x0) / ow, (y1 - y0) / oh
-    coef = (A[0, 0] * sx, -A[0, 1] * sy, A[0, 0] * x0 + A[0, 1] * y1 + A[0, 2],
-            A[1, 0] * sx, -A[1, 1] * sy, A[1, 0] * x0 + A[1, 1] * y1 + A[1, 2])
-    rgb = src.transform((ow, oh), Image.AFFINE, coef, resample=Image.BILINEAR)
-    mask = Image.new("L", (ow, oh), 0)
-    ImageDraw.Draw(mask).polygon([((x - x0) / sx, (y1 - y) / sy) for x, y in mx], fill=255)
-    rgb.putalpha(mask)
-    buf = io.BytesIO()
-    rgb.save(buf, "WEBP", quality=85)
-    sw, ne = unmerc(x0, y0), unmerc(x1, y1)
-    return buf.getvalue(), {"bounds": [[sw[1], sw[0]], [ne[1], ne[0]]], "corners": [[ll[1], ll[0]] for _, ll in c]}
+def fetch():
+    adapt(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
+    B.fetch()
 
 
 def serve():
-    d, plan = load(), json.loads((W / "plan.json").read_text())
-    rows = {r["id"]: r for r in d["first"]}
-    points = W / "points.json"
-    page = (HERE.parent / "measure_page_561.html").read_text()
-    hint = " (the right side shows the height under your mouse)"        # this server has no heights
-    assert hint in page
-    page = page.replace(hint, "").encode()
-    made = {}
-
-    class H(BaseHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-
-        def send(self, body, kind="application/json", code=200):
-            if not isinstance(body, bytes):
-                body = json.dumps(body).encode()
-            self.send_response(code)
-            self.send_header("Content-Type", kind)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def do_GET(self):
-            path = self.path.split("?")[0]
-            if path in ("/", "/measure"):
-                return self.send(page, "text/html; charset=utf-8")
-            if path == "/api/order":
-                return self.send([{"id": s, "name": rows[s]["name"].split(" — ")[-1], "aside": i}
-                                  for i, s in enumerate(plan["sample"])])
-            if path == "/api/points":
-                return self.send(json.loads(points.read_text()) if points.exists() else {})
-            if path == "/api/height":
-                return self.send({"m": None})
-            if path.startswith("/ov/live/"):
-                sid, ext = path.rsplit("/", 1)[1].split(".")
-                if sid not in plan["sample"] or not (CACHE / f"{sid}.jpg").exists():
-                    return self.send({"error": "no picture"}, code=404)
-                if sid not in made:
-                    made[sid] = warped(sid, d["ann"][sid])
-                return self.send(made[sid][0], "image/webp") if ext == "webp" else self.send(made[sid][1])
-            self.send({"error": "not found"}, code=404)
-
-        def do_POST(self):
-            if self.path != "/api/points":
-                return self.send({"error": "not found"}, code=404)
-            j = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            assert j["id"] in plan["sample"]
-            all_ = json.loads(points.read_text()) if points.exists() else {}
-            all_[j["id"]] = {"name": j["name"], "pairs": j["pairs"]}
-            points.write_text(json.dumps(all_, indent=1, ensure_ascii=False))
-            self.send({"ok": True})
-
-    print(f"http://127.0.0.1:{PORT}/measure", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+    adapt()
+    B.serve()
 
 
 def score():
-    plan = json.loads((W / "plan.json").read_text())
-    P = json.loads((W / "points.json").read_text())
+    adapt()
+    P = B.load_points()
     sheets, live, cand, moves = [], [], [], []
-    for sid in plan["sample"]:
-        pairs = P.get(sid, {}).get("pairs", [])
-        if len(pairs) < 4:
+    for sid in B.queue(P):
+        v = P["sheets"].get(sid)
+        if not v or len(v["pairs"]) < 2:
             continue
-        a, b = [], []
-        for p in pairs:                                   # page stores [lat, lon]
-            e, n = metres(p["old_live"][::-1], p["modern"][::-1])
-            moves.append((e, n))
-            a.append(math.hypot(e, n))
-            b.append(math.hypot(e - SHIFT[0], n - SHIFT[1]))
-        live += a
-        cand += b
-        sheets.append({"id": sid, "name": P[sid]["name"], "live_m": round(st.median(a)), "candidate_m": round(st.median(b))})
+        lat, lon = np.array([p["modern"] for p in v["pairs"]], float).T
+        at = B.warp(B.published(sid))([p["pixel"] for p in v["pairs"]])
+        e = (lon - at[:, 0]) * 111320 * np.cos(np.radians(lat))       # click minus live placement, metres
+        n = (lat - at[:, 1]) * 110574
+        a, b = np.hypot(e, n), np.hypot(e - SHIFT[0], n - SHIFT[1])
+        moves += list(zip(e, n))
+        live += list(a)
+        cand += list(b)
+        sheets.append({"id": sid, "name": v["name"], "points": len(a),
+                       "live_m": round(float(np.median(a))), "candidate_m": round(float(np.median(b)))})
     closer = sum(s["candidate_m"] < s["live_m"] for s in sheets)
+    left = [v["name"] for v in P["sheets"].values() if v.get("done") and len(v["pairs"]) < 2]
     p90 = lambda v: round(float(np.percentile(v, 90)))
-    out = {"scored_sheets": len(sheets), "points": len(live), "candidate_closer_on": closer}
+    out = {"scored_sheets": len(sheets), "points": len(live), "candidate_closer_on": closer, "left": left,
+           "closer_if_left_count_as_not": f"{closer} of {len(sheets) + len(left)}"}
     if sheets:
         out.update(median_live_m=round(st.median(live)), median_candidate_m=round(st.median(cand)),
                    p90_live_m=p90(live), p90_candidate_m=p90(cand),
                    best_median_shift_m=[round(st.median(e for e, _ in moves)), round(st.median(n for _, n in moves))])
     out["verdict"] = ("no verdict: fewer than 16 sheets" if len(sheets) < 16 else
                       "pass" if closer >= 0.75 * len(sheets) and out["median_live_m"] - out["median_candidate_m"] >= 150 else "fail")
+    if P["repeat_done"]:
+        rep = [float(B.metres(np.array([P["sheets"][s]["pairs"][i]["modern"][::-1]]), *r["modern"])[0])
+               for r in P["repeat_done"] for s, i in [r["of"]]]
+        out["reader_repeat_m"] = {"points": len(rep), "median": round(st.median(rep)), "worst": round(max(rep))}
     out["sheets"] = sheets
     (W / "score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    print(json.dumps({k: v for k, v in out.items() if k != "sheets"}))
+    print(json.dumps({k: v for k, v in out.items() if k != "sheets"}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    {"prep": prep, "fetch": fetch, "serve": serve, "score": score}[sys.argv[1]]()
+    {"prep": prep, "setup": setup, "fetch": fetch, "serve": serve, "score": score}[sys.argv[1]]()

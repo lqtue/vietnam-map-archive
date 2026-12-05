@@ -60,3 +60,17 @@ once and still tore sheets apart).
 - The 61 unplaced sheets. Next step for them: find their frame corners as on the 2nd edition (needs corner pictures from
   the tiles host, about 4 a sheet plus an overview).
 - The suspects: read each print.
+
+## Changed on 6 December, before any picture was fetched or any point clicked
+The 2nd-edition blind test showed two faults in the page planned above: it opens today's map where the live placement
+says and then reuses the first click's offset (pushing later clicks toward it), and a rule that needs 4 points on every
+sheet, with no replacement, would likely end with no verdict (8 of 35 sheets were left there at 2 points).
+- **Page:** the blind-test page (`blind_561.py`, run through `first_325.py`). Today's map follows the old sheet from a
+  fit of the live placement **moved 0.8-2.0 km in a random direction, new for every point**; height under the mouse
+  (one GLO-30 tile of the 35 needed is not on disk: no height there).
+- **Points:** 3 a sheet in 3 of its 4 quarters (the fourth if one is empty). A sheet counts with **2 or more** (was 4).
+- **Replacement:** a left sheet is replaced by the next in a reserve (the other 135, order from seed `325:reserve`,
+  `work/indochine-100k/first-325/draw.json`). The 20 drawn are unchanged. Spare pictures are fetched only on a yes.
+- **Repeats:** 8 points shown again at the end; reported, not part of the pass.
+- **Unchanged:** the candidate (+480, -26 m), never drawn; both pass marks; no verdict below 16 sheets.
+- **Added to the report, not the verdict:** the closer count with every left sheet counted as not closer.

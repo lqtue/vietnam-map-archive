@@ -100,6 +100,18 @@ def misses(sid, pairs, before):
     return new, was
 
 
+def sheet_names():
+    return {t["sheet"]: t["name"] for t in json.loads(TRIAL.read_text())["sheets"]}
+
+
+def sheet_sizes():
+    return json.loads((W / "publish-561-sizes.json").read_text())
+
+
+def sheet_base(sid):
+    return f"https://iiif.maparchive.vn/iiif/{sid}"       # the tiles route reads this id from R2
+
+
 def check_score():
     sys.path.insert(0, str(HERE.parent))
     seen, hand = set(), {}
@@ -157,11 +169,11 @@ def fetch():
         if out.exists():
             continue
         have = M / "approve-cache" / f"{sid}.sharp.jpg"
-        full = json.loads((W / "publish-561-sizes.json").read_text())[sid]
+        full = sheet_sizes()[sid]
         if have.exists() and abs(Image.open(have).width - full[0] / 2) <= 2:
             out.write_bytes(have.read_bytes())
         else:
-            base = f"https://iiif.maparchive.vn/iiif/{sid}"       # the tiles route reads this id from R2
+            base = sheet_base(sid)
             info = T.get_image_info(base)
             assert [info["width"], info["height"]] == full, (sid, info["width"], full)
             stats = {}
@@ -187,7 +199,7 @@ def quarters(sid):
     """This sheet's order of the four quarters (first three used, fourth spare), each with spots to look at, in picture pixels."""
     from PIL import Image
     im = np.asarray(Image.open(PICS / f"{sid}.jpg").convert("RGB"), float)
-    full = json.loads((W / "publish-561-sizes.json").read_text())[sid]
+    full = sheet_sizes()[sid]
     k = im.shape[1] / full[0]
     body = published(sid)
     sel = body.get("items", [body])[0]["target"]["selector"]["value"]        # the printed frame, scan pixels
@@ -257,8 +269,7 @@ def load_points():
 
 def serve():
     from PIL import Image
-    names = {t["sheet"]: t["name"] for t in json.loads(TRIAL.read_text())["sheets"]}
-    sizes = json.loads((W / "publish-561-sizes.json").read_text())
+    names, sizes = sheet_names(), sheet_sizes()
     page = (HERE.parent / "blind_page_561.html").read_bytes()
     lock, cache = threading.Lock(), {}
 
