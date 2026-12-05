@@ -45,8 +45,8 @@ detector that finds the label before v3 reads it did better: in a second blind g
 it read 71% of labels, with 1 wrong accept in 265 (bound 1.8%). That still fails the 85% bar, so we
 report series 325 as a measured coverage limit, not a pass. Refused labels
 also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
-off by a sheet, one misprinted label, and two misplaced sheets in the main series (a third
-suspected). In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
+off by a sheet, one misprinted label, and, in the main series, one misplaced sheet (a second
+suspected) and one sheet whose side latitudes are misprinted. In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
 be released.
 
 ## 1 Introduction
@@ -475,13 +475,18 @@ edge.
 
 The sheet-level test (§7) did the same on series 561. Its stop test failed on one test sheet: on
 Phu Diên Châu (W), v3 accepted the latitude shifted by −1.0 grade on all 10 crops and the expected
-value on none. The crop cut for 21.1 prints `20ᴳ,10'`: the reader was right and the placement one
-grade off. A training sheet shows the same pattern: Ban Khana (W), longitude −0.4 on all 7 crops
-(a half-sheet swap, as on series 325). On a second test sheet, Kralanh (W), one longitude crop
-cut for 113.0 is accepted at −0.8 and refused at its expected value, the same −0.8 as series-325
-sheet 159 of the same name; one value is below the rule. None of the three is placed by the
-two-ticks rule, since v3 refuses their expected values. Searching over shifts thus finds a misplaced sheet and the size of its
-error. We report this as found, not as tested: the three were seen after scoring.
+value on none. The crop cut for 21.1 prints `20ᴳ,10'`: the reader was right about the print. We
+first read this as a sheet placed one grade off, and that was wrong. The sheet's number (88 W), the
+name of its northern neighbour and its relief all put it where the catalogue does: its drawn ridges
+and streams match a modern elevation model there (correlation 0.11) and not one grade south (0.01).
+The side latitudes are misprinted. A training sheet shows a real fault: Ban Khana (W), longitude
+−0.4 on all 7 crops, a half-sheet west of where it is filed, which the relief confirms (0.41 against
+0.01). On a second test sheet, Kralanh (W), one longitude crop cut for 113.0 is accepted at −0.8 and
+refused at its expected value, the same −0.8 as series-325 sheet 159 of the same name; one value is
+below the rule. None of the three is placed by the two-ticks rule, since v3 refuses their expected
+values. Searching over shifts thus finds sheets where print and catalogue disagree, and by how much,
+but not which of the two is wrong. We report this as found, not as tested: the three were seen after
+scoring, and the relief check came later still.
 
 **The prompt leaked, once.** Three of Gemini 3.1 Flash-Lite's wrong accepts are the example value
 from its own prompt; 3.5 Flash-Lite did not do this. We measured one prompt and two small models,
@@ -516,9 +521,9 @@ gave the example value on 3 of 33 no-label crops, 3.5 Flash-Lite on none.
   over 2%, so the safety half holds per crop but not under the worst-case sheet count. Gate B also
   leaves out 26 minutes-only labels as cut, which flatters coverage. Only 6 sheets of the series are
   still unused, so a later gate could use new crops but not new sheets.
-- **The sheet gate's premise can be false.** It assumes the crop cut for a tick shows that tick.
-  On a sheet the catalogue misplaces, it does not, and the gate counts a correct read as a wrong
-  placement (§8). Its model-free bound is therefore 1 of 179 sheets (upper 2.6%), not 0.
+- **The sheet gate's premise can be false.** It assumes the crop cut for a tick shows that tick's
+  expected value. On a sheet the catalogue misplaces, or one whose labels are misprinted, it does
+  not, and the gate counts a correct read of the print as a wrong placement (§8). Its model-free bound is therefore 1 of 179 sheets (upper 2.6%), not 0.
 - **We changed a label because the reader disagreed, and were wrong.** After v3 flagged three
   crops, we set their labels to v3's values from a 2× view. At 6× one of them is a 3, not a 5. A
   label may change only after a full-zoom look and a check against the sheet's own geography.

@@ -42,3 +42,13 @@
 - We do not re-score with the three sheets removed; that would be tuning after the fact. A fresh check must first fix each sheet's true placement independently (by eye on the scan, or from neighbours) and then count.
 
 **So what.** The sheet rule gives no coverage gain on series 561, and its premise breaks on sheets whose catalogue placement is wrong. But the shift search finds those sheets and the size of their error: three in series 561 (−1.0 lat, −0.4 lon, −0.8 lon) and the four on series 325. That is a catalogue audit for free, and a way to place those sheets right.
+
+## Correction, 5 Dec 2026 (the result above stands as written)
+
+"The sheet's placement is one grade off" is wrong for Phu Diên Châu (W). The sheet is correctly placed and its side
+latitudes are misprinted: sheet number 88 W, northern neighbour Thanh Hóa Ouest (margin read by Claude), and relief 0.113 at the
+catalogue's cell against 0.013 one grade south (`grid-faults-561.json`; `terrain-coast-561.md`). The premise still
+fails on this sheet, because the crop does not show the expected value, so the stop test stays failed and the bound
+stays 1 of 179. The shift search finds a disagreement between print and catalogue, not which one is wrong. Of the three
+series-561 finds, Ban Khana (W) is misfiled, and so is Kralanh (W) (printed ticks, northern neighbour and sheet
+number; relief only weakly).

@@ -192,6 +192,9 @@ crops are like this after the typo fixes, both on sheet `329da7e0` (Phu Diên Ch
 accepted the expected value. If this sheet is among the published rows, it may be placed one
 grade off; that is a separate check.
 
+*5 Dec 2026: checked. The sheet is placed correctly; its side latitudes are misprinted
+(`tick-sheet-gate.md`, correction).*
+
 **Labelling rule added during the sitting.** At crop 118 the rule was made explicit: when the
 only grade label in the crop belongs to a nearby tick, type that label. The no-label check above
 found no uncut label among the earlier *no label* answers.
