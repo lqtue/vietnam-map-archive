@@ -1135,3 +1135,9 @@ applies: the trial's hand-point median is 223 m again. No bend is fitted to thes
   503 m; the six misfiled sheets moved 74.5-75.5 km and maparchive.vn serves their new placement.
 - Rollback: the live state from before is kept outside the repo (checked unchanged just before writing).
 - No warning notes were published.
+
+## Correction, 5 December: what "before" meant in the 654 m figure
+The "live" view the points were clicked on drew our pipeline's stored corners. 29 of the 35 sheets had that placement on
+the site. **Six were drafts that had never been placed on the site** (median miss of their stored corners 3,153 m).
+On the 29 sheets the site showed (99 points): **before 565 m, published 210 m, closer on 29 of 29**. The all-sheet pair
+(654 -> 223 m) mixes the two. Checked by `blind_561.py check-score` (backup file against the recorded misses: 4 m at worst).

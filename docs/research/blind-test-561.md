@@ -1,6 +1,6 @@
 # Blind test of the published second-edition placement
 
-Rule written 5 December 2026, before the sheets were drawn, any picture fetched or any point clicked. The pass marks are
+Rule written 5 December 2026, before the sheets were drawn, any picture fetched for this test or any point clicked. The pass marks are
 proposed; they are fixed once Tuệ accepts them, which must be before the first click.
 
 ## What is tested
@@ -11,6 +11,12 @@ another rule are not in it. Nothing in the placement may change between the draw
 - Eligible: sheets with **no** earlier ground click in any points file (310).
 - 30 sheets, simple random, seed 561; the rest of the eligible list in the same random order is the reserve.
 - A sheet where fewer than 2 points can be found is left, replaced by the next in reserve, and reported.
+
+## Added after the draw, before any picture was fetched for this test or any point clicked
+- The draw is final. No sheet is dropped for what it turns out to be (south Laos sketch, one of several printings of a
+  ground, provisional frame). The score lists which drawn sheets are such cases; they stay in.
+- If a chosen quarter has nothing to click, the fourth quarter takes its place.
+- Pass part 3 is counted over the scored sheets that had an old placement (some reserve sheets were drafts with none).
 
 ## Clicking
 - One reader (Tuệ). 3 points a sheet, in 3 of its 4 quarters (chosen at random per sheet).
@@ -35,7 +41,7 @@ With other than 30 scored sheets the counts in 2 and 3 become the same shares (2
 A failed part is reported as failed. These points are never used to change the placement and then re-score it.
 
 Where the marks come from: on the earlier, not-blind points the typical miss was 223 m, 8 of 35 sheets were over 500 m
-and all 35 were closer than before.
+and all 35 were closer than before (29 of 29 among those that had been on the site).
 
 ## What "blind" does not cover
 The reader has seen the placement on check pages and on the site, knows the method and wrote none of the code. The

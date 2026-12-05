@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Blind test</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+#head{display:flex;gap:16px;align-items:baseline}#name{font-weight:bold;font-size:18px}#msg{color:#a00}
+#do{font-size:20px;font-weight:bold}#row{flex:1;display:flex;gap:12px;min-height:0}
+.pane{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.map{flex:1;border:2px solid #999;background:#fff}
+.pane.on .map{border-color:#c00}.pane.on b{color:#c00}.leaflet-container{cursor:crosshair}
+.k{font:12px ui-monospace,monospace;background:#ddd;padding:1px 5px;border-radius:3px}
+</style></head><body>
+<div id="head"><span id="name"></span><span id="pos"></span><span id="msg"></span></div>
+<div id="do">Loading…</div>
+<div id="row">
+ <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
+ <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
+</div>
+<div>TODAY opens <b>near</b> the place, never on it: look around, up to 2 km. Towns: crossroads, bridges, temples, forts. Country: stream forks, hill tops, bends of a border. Not river bends that may have moved.<br>
+<span class="k">u</span> undo · <span class="k">n</span> show another spot · <span class="k">e</span> this whole red box is empty ·
+<span class="k">x</span> cannot find more on this sheet · <span class="k">s</span> satellite / contour map / street map / relief</div>
+<script>
+const $=id=>document.getElementById(id);
+const A=L.map('old',{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,zoomSnap:.5,doubleClickZoom:false,attributionControl:false});
+const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false});
+const BASES=[['satellite',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'})],
+ ['contour map',L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'})],
+ ['street map',L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})],
+ ['relief',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:15,attribution:'Esri World Hillshade'})]];
+BASES[0][1].addTo(B);B.setView([16,106],6);
+const ga=L.layerGroup().addTo(A), gb=L.layerGroup().addTo(B);
+const ll=xy=>L.latLng(-xy[1],xy[0]), xy=l=>[l.lng,-l.lat];          // picture pixels
+let S=null, pick=null, spot=0, base=0, sheet=null, shown='';
+const post=a=>fetch('/act',{method:'POST',body:JSON.stringify({id:S&&S.id,...a})}).then(r=>r.json());
+const dot=(g,at,c)=>L.circleMarker(at,{radius:8,color:c,weight:2,fill:false,interactive:false}).addTo(g);
+function picture(){
+ if(shown==S.id)return;shown=S.id;if(sheet)sheet.remove();
+ sheet=L.imageOverlay('/pic/'+S.id,[[-S.size[1],0],[0,S.size[0]]]).addTo(A);
+}
+function lookOld(){A.setView(ll(S.quarter.spots[spot%S.quarter.spots.length]),1,{animate:false})}
+async function load(){
+ S=await (await fetch('/state')).json();pick=null;spot=0;ga.clearLayers();gb.clearLayers();$('msg').textContent='';
+ if(S.stage=='end'){$('do').textContent='All done. Tell Claude you are done.';$('name').textContent='';$('pos').textContent='';return}
+ if(S.stage=='missing'){$('do').textContent='The picture of '+S.name+' is not on disk. Tell Claude.';return}
+ $('name').textContent=S.name;picture();
+ if(S.stage=='click'){
+  $('pos').textContent=`sheet ${S.sheet} of ${S.of} · point ${S.point} of 3`;
+  L.polygon(S.quarter.box.map(ll),{color:'#c00',weight:1,dashArray:'6 6',fill:false,interactive:false}).addTo(ga);
+  S.done.forEach(p=>dot(ga,ll(p),'#777'));lookOld();B.setView([16,106],5,{animate:false});
+ }else{
+  $('pos').textContent=`second look ${S.n} of ${S.of}`;dot(ga,ll(S.mark),'#c00');A.setView(ll(S.mark),1,{animate:false});B.setView(S.view,14,{animate:false});
+ }
+ say();
+}
+function say(){
+ const r=S.stage=='repeat';
+ $('pl').className='pane'+(!r&&!pick?' on':'');$('pr').className='pane'+(r||pick?' on':'');
+ $('do').textContent=r?'Find the red circle’s spot on TODAY and click it':pick?'Now click the SAME thing on TODAY (right)':
+   `Click something inside the red box (${S.quarter.quarter}) on the OLD SHEET`;
+}
+A.on('click',async e=>{
+ if(!S||S.stage!='click')return;const p=xy(e.latlng);
+ const q=S.quarter.box.map(ll);if(!L.polygon(q).getBounds().contains(e.latlng)){$('msg').textContent='that is outside the red box';return}
+ const j=await post({do:'view',xy:p});if(!j.view)return load();
+ $('msg').textContent='';pick=p;ga.eachLayer(l=>{if(l.options.color=='#c00'&&l.getRadius)ga.removeLayer(l)});dot(ga,e.latlng,'#c00');B.setView(j.view,14,{animate:false});say();
+});
+B.on('click',async e=>{
+ if(!S||S.stage=='end'||S.stage=='missing')return;
+ if(S.stage=='click'&&!pick){$('msg').textContent='click the old sheet first';return}
+ const modern=[e.latlng.lat,e.latlng.lng], a={do:'point',modern,xy:pick};S.stage=='click'&&(pick=null);
+ dot(gb,e.latlng,'#00c8ff');await post(a);setTimeout(load,350);
+});
+document.addEventListener('keydown',async e=>{
+ if(e.metaKey||e.ctrlKey||!S)return;
+ if(e.key=='s'){B.removeLayer(BASES[base][1]);base=(base+1)%BASES.length;BASES[base][1].addTo(B);$('which').textContent=BASES[base][0];return}
+ if(e.key=='u'||e.key=='Backspace'){if(pick)return load();await post({do:'undo'});return load()}
+ if(S.stage!='click')return;
+ if(e.key=='n'){spot++;lookOld()}
+ else if(e.key=='e'){await post({do:'nothing'});load()}
+ else if(e.key=='x'){await post({do:'leave'});load()}
+},true);
+A.setView([0,0],0);A.keyboard.disable();B.keyboard.disable();load();
+</script></body></html>
