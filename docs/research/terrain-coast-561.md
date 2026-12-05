@@ -875,3 +875,16 @@ sheets not yet marked. `--method catalogue+calibration` is the closest allowed v
 
 **Not done by the writer:** accuracy notes (no field the site shows; proposed texts are in the report), the name
 corrections, catalogue region fields of the moved sheets, any Allmaps push, publishing the drafts.
+
+**Checked before any apply (5 Dec, against `origin/main`).** The site prefers `annotation_url` over `allmaps_id`
+(`mapBounds.ts`, `annotationUrl.ts`), so the stored file is what is drawn. `package-lock.json` has the same
+`@allmaps` versions as the ones the warp test used. The site shows no note field the writer fills.
+
+**Apply command, only with Tue's yes** (from the main checkout root; the preload keeps the size check off the Worker):
+
+    VMA_ALLOW_WRITES=1 node --env-file=.env --import <wt>/scripts/indochine100k/guard_readonly_561.mjs \
+      scripts/georef_write.mjs --apply --replace-public --origin script --method catalogue+calibration \
+      --method-ref scripts/indochine100k/publish_561.py@<sha> --datum "<as in the dry run>" <files>
+
+Roll back by storing the old annotations from `vma-snapshots/261205-561-live-before-publish.json` with the same writer
+(each also has an identical history copy in storage).
