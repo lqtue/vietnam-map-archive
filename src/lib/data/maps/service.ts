@@ -473,7 +473,14 @@ export async function fetchSeriesSheets(
   supabase: SupabaseClient<Database>,
   seriesKey: string,
   legacyCollection?: string
-): Promise<{ id: string; source: string; bbox?: [number, number, number, number] }[]> {
+): Promise<
+  {
+    id: string;
+    source: string;
+    bbox?: [number, number, number, number];
+    outline?: [number, number][];
+  }[]
+> {
   let { data, error } = await readAll((from, to) =>
     supabase
       .from('maps')
@@ -534,8 +541,25 @@ export async function fetchSeriesSheets(
       id: row.id,
       source: row.annotation_url ?? row.allmaps_id ?? '',
       bbox: looksValidBbox(row.bbox) ? (row.bbox as [number, number, number, number]) : undefined,
+      outline: sheetOutline(row.extra_metadata, row.bbox),
     }))
     .filter((s) => s.source !== '');
+}
+
+/**
+ * `extra_metadata.outline`, written by `scripts/georef_write.mjs`. Used only while it still agrees
+ * with `bbox`: a sheet re-placed by another writer keeps a stale outline, and falls back to its box.
+ */
+function sheetOutline(meta: unknown, bbox: unknown): [number, number][] | undefined {
+  const ring = (meta as { outline?: unknown } | null)?.outline;
+  if (!Array.isArray(ring) || ring.length < 3 || !looksValidBbox(bbox)) return undefined;
+  if (!ring.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
+    return undefined;
+  const points = ring as [number, number][];
+  const lng = points.map((p) => p[0]);
+  const lat = points.map((p) => p[1]);
+  const extent = [Math.min(...lng), Math.min(...lat), Math.max(...lng), Math.max(...lat)];
+  return extent.every((v, i) => Math.abs(v - (bbox as number[])[i]) < 0.002) ? points : undefined;
 }
 
 /**

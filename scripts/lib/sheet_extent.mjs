@@ -44,7 +44,9 @@ function densify(ring, perEdge = 24) {
  * The ground a sheet covers: its resource mask warped through its own
  * transform. Falls back to the GCP hull when the annotation carries no usable
  * mask or the transform refuses it — an under-estimate, but better than null.
- * Returns `{ bbox, how, n }`, or null when there is nothing to bound.
+ * Returns `{ bbox, how, n, outline? }`, or null when there is nothing to bound.
+ * `outline` is the mask's own corners on the ground, [lng, lat]: a turned sheet's
+ * box overlaps its neighbours' boxes, its outline does not.
  */
 export function sheetExtent(annotation) {
   let maps = [];
@@ -69,7 +71,13 @@ export function sheetExtent(annotation) {
         (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])
       );
       const bbox = extentOf(usable);
-      if (bbox) return { bbox, how: 'mask', n: gcps.length };
+      if (bbox) {
+        const outline = mask
+          .map((p) => transformer.transformToGeo(p))
+          .map((p) => p.map((v) => +v.toFixed(6)));
+        const ok = outline.every((p) => p.every(Number.isFinite));
+        return { bbox, how: 'mask', n: gcps.length, ...(ok ? { outline } : {}) };
+      }
     } catch {
       // fall through to the hull
     }
