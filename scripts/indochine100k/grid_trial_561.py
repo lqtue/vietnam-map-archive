@@ -36,8 +36,11 @@ def use_corners(corners, w_old, h_old, w_new, h_new):
     G.sheet = lambda i: {**base(i), "corners": corners[i]}
     KX, KY = KX * w_old / w_new, KY * h_old / h_new
 
+ON_FRAME = set()                                 # sheets whose hand-clicked corners are on the printed frame
+
 def rectangle(sid, name):
     """(x0, x1, y0, y1) km and the rule that set it."""
+    if sid in ON_FRAME: return frame(sid, name, None), "corner finder off the frame: hand corners on the printed frame"
     d, c = G.sheet(sid), G.CELLS[sid]
     x0, y0 = MOVED.get(sid[:8], (c["x_left"], c["y_bottom"]))
     x1, y1 = x0 + 37.5, y0 + 50.0

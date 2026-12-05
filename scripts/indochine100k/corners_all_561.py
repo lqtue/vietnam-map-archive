@@ -110,7 +110,7 @@ def carry():
     """Keep Tue's marks on sheets whose trim did not move (no corner over 12 px); the moved ones go back unmarked."""
     import serve_trial_561 as S
     old = __import__("hashlib").sha256((W / "grid-trial-561.json").read_bytes()).hexdigest()[:12]
-    assert S.TRIAL.name == "grid-trial-561-refined.json", "refined trial not adopted"
+    assert S.TRIAL.name != "grid-trial-561.json", "no new trial adopted"
     keep = S.MARKS.with_name("trial-check-561.before-refined.json")
     if not keep.exists(): keep.write_bytes(S.MARKS.read_bytes())
     M = json.loads(keep.read_text()); carried, dropped = 0, []

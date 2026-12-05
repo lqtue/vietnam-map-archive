@@ -68,6 +68,7 @@ if __name__ == "__main__":
     L = live["sheets"]; trial = S.SHEETS
     marks = {i: m["mark"] for i, m in json.loads((Path("work/indochine-100k/trial-check-561.json")).read_text()).items() if m["trial_sha"] == S.SHA}
     NAME = {s: t["name"] for s, t in trial.items()}
+    R.ON_FRAME.update(S.T561.get("on_frame", []))
     if "scale_median_px" in S.T561:                 # the mask must come from the same corners as the control points
         R.use_corners({s: t["corners"] for s, t in trial.items()}, *S.T561["scale_median_px"][0], *S.T561["scale_median_px"][1])
     size = sizes({s: L[s]["row"] for s in trial})

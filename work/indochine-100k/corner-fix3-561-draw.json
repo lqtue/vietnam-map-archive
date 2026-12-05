@@ -1,0 +1,41 @@
+{
+ "size": 480,
+ "windows": [
+  {
+   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+   "corner": "SW",
+   "x0": 87,
+   "y0": 6340,
+   "i": 0
+  },
+  {
+   "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+   "corner": "SE",
+   "i": 1,
+   "x0": 4548,
+   "y0": 6456,
+   "was": 115
+  },
+  {
+   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+   "corner": "NW",
+   "x0": 108,
+   "y0": 509,
+   "i": 2
+  },
+  {
+   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+   "corner": "NE",
+   "x0": 4454,
+   "y0": 507,
+   "i": 3
+  },
+  {
+   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+   "corner": "SE",
+   "x0": 4467,
+   "y0": 6360,
+   "i": 4
+  }
+ ]
+}

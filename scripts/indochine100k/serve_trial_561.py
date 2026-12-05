@@ -21,7 +21,12 @@ D = Path("work/indochine-100k")
 TRIAL = HERE.parents[2] / "work/indochine-100k/grid-trial-561.json"
 CHECK = TRIAL.with_name("corners-all-check-561.json")
 MOVED_CORNERS = set()                            # sheets whose trim moved when the refined corners were adopted
-if CHECK.exists() and json.loads(CHECK.read_text())["adopt"]:
+HAND_CHECK = TRIAL.with_name("corners-hand-check-561.json")
+if HAND_CHECK.exists():                          # refined corners with the hand-clicked sheets on top
+    CHECK = HAND_CHECK
+    TRIAL = TRIAL.with_name("grid-trial-561-hand.json")
+    MOVED_CORNERS = {m["sheet"] for m in json.loads(CHECK.read_text())["moved_over_12px"]}
+elif CHECK.exists() and json.loads(CHECK.read_text())["adopt"]:
     TRIAL = TRIAL.with_name("grid-trial-561-refined.json")
     MOVED_CORNERS = {m["sheet"] for m in json.loads(CHECK.read_text())["moved_over_12px"]}
 RAW = TRIAL.read_bytes(); SHA = hashlib.sha256(RAW).hexdigest()[:12]

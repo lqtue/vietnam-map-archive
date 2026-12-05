@@ -2,9 +2,11 @@
 Rule: docs/research/terrain-coast-561.md ('Hand corners'). Run from the main checkout root with the system python3:
   python3 <this> make          -> corner-fix-561-draw.json (worktree) and corner-fix-561/crops/ (main checkout)
   python3 <this> page [port]   -> the blind click page of corner_clicks_561.py on these crops (default 8801)
+  python3 <this> trial         -> grid-trial-561-hand.json + corners-hand-check-561.json, after score
   python3 <this> score         -> corners-hand-561.json (refined corners, these sheets replaced) + corner-fix-561-score.json
   python3 <this> make2         -> round two: the corners not found, plus two clicks one line off
   python3 <this> page2 [port]  -> the same page for round two, with its own answers file
+  python3 <this> make3 / page3 -> round three: the namesake sheet round one missed, plus Lang Son (E) SE again
 Sheets: corner-shape-561.json 'to_click'. Windows are 480 px; their centre is moved off the expected corner (the
 trial's frame mapped back to pixels) by a random jitter, and the browser gets no sheet name and no machine corner."""
 import json, math, os, random, sys
@@ -31,6 +33,31 @@ def make2():
     CROPS2.mkdir(parents=True, exist_ok=True)
     for w in win: (CROPS2 / f"{w['i']}.png").write_bytes((C.CROPS / f"{w['was']}.png").read_bytes())
     DRAW2.write_text(json.dumps({"size": S, "windows": win}, indent=1))
+    print(len(win), "windows")
+
+DRAW3 = W / "corner-fix3-561-draw.json"; ANSWERS3 = W / "corner-fix3-561-answers.json"; CROPS3 = M / "corner-fix3-561/crops"
+MISSED = "00fecb6f"                        # the second sheet named Phnom Penh (W): flagged too, lost because the list went by name
+
+def make3():
+    if DRAW3.exists(): sys.exit(f"{DRAW3.name} exists; the draw is made once")
+    from PIL import Image
+    import grid_trial_561 as R
+    meta = json.loads(C.DRAW.read_text()); rng = random.Random(SEED + 2)
+    s = next(t for t in json.loads((W / "grid-trial-561.json").read_text())["sheets"] if t["sheet"].startswith(MISSED))
+    sid, win = s["sheet"], [{**meta["windows"][ONE_LINE_OFF[1]], "was": ONE_LINE_OFF[1]}]
+    for c, e in expected(R, s).items():
+        wx, wy = json.loads((M / "corner-refine-561" / f"{sid}_{c}.json").read_text())
+        pick = lambda v, o: rng.randint(max(o, round(float(v)) - S // 2 - JIT), min(o + 600 - S, round(float(v)) - S // 2 + JIT))
+        win.append({"sheet": sid, "corner": c, "x0": pick(e[0], wx), "y0": pick(e[1], wy)})
+    rng.shuffle(win)
+    CROPS3.mkdir(parents=True, exist_ok=True)
+    for i, w in enumerate(win):
+        w["i"] = i
+        if "was" in w: (CROPS3 / f"{i}.png").write_bytes((C.CROPS / f"{w['was']}.png").read_bytes()); continue
+        wx, wy = json.loads((M / "corner-refine-561" / f"{w['sheet']}_{w['corner']}.json").read_text())
+        Image.open(M / "corner-refine-561" / f"{w['sheet']}_{w['corner']}.png").crop(
+            (w["x0"] - wx, w["y0"] - wy, w["x0"] - wx + S, w["y0"] - wy + S)).convert("RGB").save(CROPS3 / f"{i}.png")
+    DRAW3.write_text(json.dumps({"size": S, "windows": win}, indent=1))
     print(len(win), "windows")
 
 def trial_sheets():
@@ -80,6 +107,52 @@ def make():
     C.DRAW.write_text(json.dumps({"seed": SEED, "size": S, "sheets": todo, "windows": win}, indent=1))
     print(len(todo), "sheets,", len(win), "windows;", fetched, "fetched with", count[0], "requests to the tiles host")
 
+def trial():
+    """The placement of all 348 from corners-hand-561.json. grid-trial-561.json and the refined files are not edited."""
+    import grid_trial_561 as R
+    import corners_all_561 as A
+    new = json.loads(HAND.read_text()); sc = json.loads(SCORE.read_text())
+    T = trial_sheets()
+    on_frame = sorted(T[n]["sheet"] for n in sc["fitted_to_printed_frame"])
+    stored = {s: R.G.sheet(s)["corners"] for s in A.IDS}
+    (w0, h0), _ = A.standard_medians(stored); (w1, h1), _ = A.standard_medians(new)
+    old = {t["sheet"]: t for t in json.loads((W / "grid-trial-561.json").read_text())["sheets"]}     # by id: two share a name
+    std = [s for s, t in old.items() if t["rule"] == "standard cell"]
+    def count(q, px):
+        v = np.array([[A.sides(q[s])[:2].mean(), A.sides(q[s])[2:].mean()] for s in std])
+        return int((np.abs(v - np.median(v, axis=0)) >= px).any(axis=1).sum())
+    def misses():
+        out = []
+        for sid, pairs in R.hand_points().items():
+            f = R.placement(sid, next(r["name"] for r in R.TABLE if r["sheet"] == sid))[0]
+            pred = f(np.array([p["pixel"] for p in pairs], float)); m = np.array([p["modern"] for p in pairs])
+            out.append(np.hypot((m[:, 1] - pred[:, 0]) * 111320 * np.cos(np.radians(m[:, 0])), (m[:, 0] - pred[:, 1]) * 110574))
+        v = np.concatenate(out); return [round(float(np.median(v))), round(float(np.percentile(v, 75)))], len(v)
+    before, n = misses()
+    R.use_corners(new, w0, h0, w1, h1); R.ON_FRAME.update(on_frame)
+    after, _ = misses()
+    sheets, moved = [], []
+    for r in R.TABLE:
+        sid, name = r["sheet"], r["name"]
+        f, rect, why, _ = R.placement(sid, name)
+        gap, nine, ll = R.warp_gap(f, new[sid])
+        sheets.append({"sheet": sid, "corners": new[sid], "name": name, "rule": why, "provisional": why == "long frame: side from the stored record",
+                       "rect_km": [round(float(v), 2) for v in rect], "frame_km": [round(float(v), 2) for v in R.frame(sid, name, rect)],
+                       "transformation": {"type": "polynomial", "options": {"order": 2}},
+                       "gcps": [{"pixel": [round(float(v)) for v in px], "lonlat": [round(float(a), 6) for a in p]} for px, p in zip(nine, ll)],
+                       "warp_gap_m": round(gap, 1)})
+        step = {c: float(np.hypot(*np.subtract(new[sid][c], stored[sid][c]))) for c in C4}
+        if sid in on_frame or max(step.values()) > 12: moved.append({"sheet": sid, "name": name, "worst_px": round(max(step.values()), 1)})
+    (W / "grid-trial-561-hand.json").write_text(json.dumps({"shift_m": list(R.SHIFT), "corners": "hand over refined", "on_frame": on_frame,
+        "scale_median_px": [[float(w0), float(h0)], [float(w1), float(h1)]], "sheets": sheets}, ensure_ascii=False, indent=1))
+    rep = {"standard_sheets": len(std), "sides_off_12px_stored_then_new": [count(stored, 12), count(new, 12)],
+           "sides_off_20px_stored_then_new": [count(stored, 20), count(new, 20)], "hand_points": n,
+           "median_p75_m_stored": before, "median_p75_m_new": after, "rules_changed": sorted(
+               s["name"] for s in sheets if s["rule"] != old[s["sheet"]]["rule"]), "moved_over_12px": moved}
+    (W / "corners-hand-check-561.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
+    print(json.dumps({k: v for k, v in rep.items() if k != "moved_over_12px"}, ensure_ascii=False))
+    print("sheets with a corner moved over 12 px:", len(moved))
+
 def score():
     import grid_trial_561 as R
     import corners_all_561 as A
@@ -95,18 +168,22 @@ def score():
             if not w.get("repeat"): unfound.append(key)
             continue
         (rep if w.get("repeat") else first)[key] = [round(w["x0"] + a["x"], 2), round(w["y0"] + a["y"], 2)]
-    if DRAW2.exists():                      # a round-two answer replaces the round-one answer for that corner
-        ans2 = json.loads(ANSWERS2.read_text())
-        for w in json.loads(DRAW2.read_text())["windows"]:
+    later = [w for d, _ in ((DRAW2, ANSWERS2), (DRAW3, ANSWERS3)) if d.exists() for w in json.loads(d.read_text())["windows"]]
+    for draw, answers in ((DRAW2, ANSWERS2), (DRAW3, ANSWERS3)):    # a later answer replaces the earlier one for that corner
+        if not draw.exists(): continue
+        ans2 = json.loads(answers.read_text())
+        for w in json.loads(draw.read_text())["windows"]:
             a = ans2.get(str(w["i"]))
-            if not a: sys.exit(f"round two window {w['i']} not answered")
+            if not a: sys.exit(f"{draw.name} window {w['i']} not answered")
             key = (w["sheet"], w["corner"])
             first.pop(key, None)
             if key in unfound: unfound.remove(key)
             if a["status"] == "click": first[key] = [round(w["x0"] + a["x"], 2), round(w["y0"] + a["y"], 2)]
             else: unfound.append(key)
-    T = trial_sheets(); name = {t["sheet"]: n for n, t in T.items()}
-    hand, filled, kept = {T[n]["sheet"] for n in meta["sheets"]}, [], []
+    T = trial_sheets()
+    name = {t["sheet"]: t["name"] for t in json.loads((W / "grid-trial-561.json").read_text())["sheets"]}
+    hand, filled, kept = {w["sheet"] for w in meta["windows"] + later}, [], []
+    asked = set(hand)
     for sid in sorted(hand):
         missing = [c for c in C4 if (sid, c) not in first]
         if len(missing) > 1: hand.discard(sid); kept.append(name[sid]); continue
@@ -117,14 +194,14 @@ def score():
             final[sid][c] = [round(float(v), 2) for v in np.subtract(np.add(first[sid, a], first[sid, b]), first[sid, OPPOSITE[c]])]
             filled.append([name[sid], c])
     skew = lambda q: float(np.linalg.norm(np.add(q["NW"], q["SE"]) - np.add(q["NE"], q["SW"])))
-    outside = {n: round(skew(final[T[n]["sheet"]]), 1) for n in meta["sheets"] if skew(final[T[n]["sheet"]]) > 13.8}
+    outside = {name[i] + (f" [{i[:8]}]" if i.startswith(MISSED) else ""): round(skew(final[i]), 1) for i in sorted(asked, key=name.get) if skew(final[i]) > 13.8}
     def misses(per=None):
         out = []
         for sid, pairs in R.hand_points().items():
             f = R.placement(sid, name[sid])[0]
             pred = f(np.array([p["pixel"] for p in pairs], float)); m = np.array([p["modern"] for p in pairs])
             out.append(np.hypot((m[:, 1] - pred[:, 0]) * 111320 * np.cos(np.radians(m[:, 0])), (m[:, 0] - pred[:, 1]) * 110574))
-            if per is not None and name[sid] in meta["sheets"]: per.setdefault(name[sid], []).append(round(float(np.median(out[-1]))))
+            if per is not None and sid in asked: per.setdefault(name[sid] + (f" [{sid[:8]}]" if sid.startswith(MISSED) else ""), []).append(round(float(np.median(out[-1]))))
         return float(np.median(np.concatenate(out)))
     stored = {s: R.G.sheet(s)["corners"] for s in A.IDS}
     (w0, h0), _ = A.standard_medians(stored); (w1, h1), _ = A.standard_medians(ref); (w2, h2), _ = A.standard_medians(final)
@@ -156,8 +233,16 @@ if __name__ == "__main__":
         C.PAGE = C.PAGE.replace(old, "<span><b>Click the corner of the small km-number box that points into the map</b> "
                                      "(blank paper is fine). No box: where the two thin lines meet.</span>")
         cmd = "page"
+    if cmd == "page3":
+        C.DRAW, C.ANSWERS, C.CROPS = DRAW3, ANSWERS3, CROPS3
+        old = ("<span>Click the corner of the <b>thin inner frame line</b> (the line the tick marks stand on), "
+               "not the thick outer border.</span>")
+        assert old in C.PAGE
+        C.PAGE = C.PAGE.replace(old, "<span><b>Click the corner of the small km-number box that points into the map.</b> "
+                                     "Two lines close together: take the one that runs on into the box.</span>")
+        cmd = "page"
     if cmd == "page":
         port = int(sys.argv[2]) if len(sys.argv) > 2 else 8801
         print(f"http://localhost:{port}", flush=True); ThreadingHTTPServer(("127.0.0.1", port), C.H).serve_forever()
     else:
-        {"make": make, "make2": make2, "score": score}[cmd]()
+        {"make": make, "make2": make2, "make3": make3, "score": score, "trial": trial}[cmd]()

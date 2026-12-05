@@ -993,3 +993,17 @@ choice of two is by eye, not blind. Round one's score (hand-point median 223 -> 
 - **Reported in addition:** hand-point median per sheet, before and after, for the 37 that have hand points.
 - **Check 1, second look at the 10 fully clicked sheets over 13.8 px:** every click is on its corner. Those frames are
   uneven by 14-24 px on the print or scan; the clicks are kept. The 13.8 px bar came from ordinary sheets.
+
+### Hand corners, round three: rule written before its clicks (5 Dec)
+
+After round two (147 of 148 corners; Lang Son (E) NW not found) I found two things.
+
+- **A sheet my list missed.** Two sheets are catalogued as Phnom Penh (W) (one prints Prey Veng (W)). Both had a side
+  over 20 px off, but `to_click` went by name and held one. The other (`00fecb6f`) gets its four corners now, so the
+  hand set is **38 sheets**, not 37.
+- **Lang Son (E) SE** was clicked, both rounds, on a second line 20 px below the one the SW click is on. Both bottom
+  corners must be on one line, and the line that runs on into the 1500K box is the cell edge the placement fits. It is
+  asked once more. This pick is by eye and by side length, not blind.
+
+One page of five pictures; the instruction adds: two lines close together, take the one that runs on into the box.
+Answers replace earlier ones, whichever line is clicked. Nothing earlier is edited.
