@@ -14,8 +14,29 @@
   540
  ],
  "median_p75_m_new": [
+  211,
+  388
+ ],
+ "median_p75_m_new_shared_shift_only": [
   223,
   525
+ ],
+ "median_p75_m_without_the_tested_sheets": [
+  201,
+  356
+ ],
+ "points_without_tested": 112,
+ "own_shift_sheets": [
+  "Attopeu (E)",
+  "Attopeu (W)",
+  "Ban Keng Say (E)",
+  "Ban Phone (E)",
+  "Dak Sut (W)",
+  "Haute Sé Kong (E)",
+  "Haute-Sé Kong (W)",
+  "Kon Plong (E)",
+  "Kon Plong (W)",
+  "Son Ha (W)"
  ],
  "rules_changed": [
   "Cam Pha ouest (W)",

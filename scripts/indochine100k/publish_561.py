@@ -20,7 +20,9 @@ import serve_trial_561 as S
 from vma_core import iiif as V
 W = R.W; OUT = W / "publish-561"; SIZES = W / "publish-561-sizes.json"
 KSO = "Kompong Som (W)"
-NOTES = {**{n: "Placed on its printed grid. Content sits about 1 km off." for n in S.LAOS},
+OWN = {i for i, t in S.SHEETS.items() if "shift_m" in t}          # their own height shift, not the shared one
+NOTES = {**{S.SHEETS[i]["name"]: "Shifted to fit modern relief; can still be several hundred metres off." for i in OWN},
+         "Ban Keng Say (E)": "Shifted to fit modern relief; still about 1 km off north to south in places.",
          KSO: "Provisional sketch, placed on its printed grid. Content is off by about 1 km, up to 4 km on the south-east coast."}
 
 def sizes(rows):
@@ -69,11 +71,12 @@ if __name__ == "__main__":
     marks = {i: m["mark"] for i, m in json.loads((Path("work/indochine-100k/trial-check-561.json")).read_text()).items() if m["trial_sha"] == S.SHA}
     NAME = {s: t["name"] for s, t in trial.items()}
     R.ON_FRAME.update(S.T561.get("on_frame", []))
+    R.OWN_SHIFT.update({i: tuple(S.SHEETS[i]["shift_m"]) for i in OWN})
     if "scale_median_px" in S.T561:                 # the mask must come from the same corners as the control points
         R.use_corners({s: t["corners"] for s, t in trial.items()}, *S.T561["scale_median_px"][0], *S.T561["scale_median_px"][1])
     size = sizes({s: L[s]["row"] for s in trial})
     if OUT.exists(): shutil.rmtree(OUT)
-    (OUT / "ready").mkdir(parents=True); (OUT / "held").mkdir()
+    for d in ("ready", "ready-own", "held"): (OUT / d).mkdir(parents=True)    # ready-own needs its own --datum text
     rows = []
     for sid, t in trial.items():
         name, row, old = NAME[sid], L[sid]["row"], L[sid]["annotation"]
@@ -87,7 +90,7 @@ if __name__ == "__main__":
         why = []
         if S.group(t) < 5 and marks.get(sid) != "ok" and name != KSO: why.append("not marked yes on the check page" if sid not in marks else "marked no")
         if outside > 25: why.append(f"frame runs {outside:.0f} px outside the scan")
-        (OUT / ("held" if why else "ready") / f"{sid}.json").write_text(json.dumps(ann, ensure_ascii=False))
+        (OUT / ("held" if why else "ready-own" if sid in OWN else "ready") / f"{sid}.json").write_text(json.dumps(ann, ensure_ascii=False))
         r = {"sheet": sid, "name": S.NAMES.get(sid[:8], name), "status": row["status"], "live": bool(old), "held": why, "mark": marks.get(sid),
              "group": S.group(t), "moved_to_other_cell": sid[:8] in S.MOVED, "provisional": t["provisional"], "mask_outside_px": round(outside),
              "note": NOTES.get(name)}

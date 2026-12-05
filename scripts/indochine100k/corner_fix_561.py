@@ -107,6 +107,15 @@ def make():
     C.DRAW.write_text(json.dumps({"seed": SEED, "size": S, "sheets": todo, "windows": win}, indent=1))
     print(len(todo), "sheets,", len(win), "windows;", fetched, "fetched with", count[0], "requests to the tiles host")
 
+def own_shifts():
+    """Sheets that take their own height shift (rule: 'Forward test of the own height shift'), only if that test passed."""
+    t = W / "laos-forward-561.json"
+    if not (t.exists() and json.loads(t.read_text())["passes"]): return {}
+    rows = [r for p in (0, 1) for r in json.loads((W / f"terrain-grid-561.part{p}.json").read_text())]
+    return {r["sheet"]: (r["east_m"], r["north_m"]) for r in rows
+            if r["accepted"] and (abs(r["east_m"] - 514) > 250 or abs(r["north_m"] + 27) > 250)
+            and math.dist(r["top_half"][:2], r["bottom_half"][:2]) < 1000}
+
 def trial():
     """The placement of all 348 from corners-hand-561.json. grid-trial-561.json and the refined files are not edited."""
     import grid_trial_561 as R
@@ -130,7 +139,13 @@ def trial():
         v = np.concatenate(out); return [round(float(np.median(v))), round(float(np.percentile(v, 75)))], len(v)
     before, n = misses()
     R.use_corners(new, w0, h0, w1, h1); R.ON_FRAME.update(on_frame)
+    shared_only, _ = misses()
+    own = own_shifts(); R.OWN_SHIFT.update(own)
     after, _ = misses()
+    tested = set(own) & set(R.hand_points())      # the sheets whose points helped choose the rule
+    keep = R.hand_points
+    R.hand_points = lambda: {s: v for s, v in keep().items() if s not in tested}
+    without, n_without = misses(); R.hand_points = keep
     sheets, moved = [], []
     for r in R.TABLE:
         sid, name = r["sheet"], r["name"]
@@ -140,7 +155,7 @@ def trial():
                        "rect_km": [round(float(v), 2) for v in rect], "frame_km": [round(float(v), 2) for v in R.frame(sid, name, rect)],
                        "transformation": {"type": "polynomial", "options": {"order": 2}},
                        "gcps": [{"pixel": [round(float(v)) for v in px], "lonlat": [round(float(a), 6) for a in p]} for px, p in zip(nine, ll)],
-                       "warp_gap_m": round(gap, 1)})
+                       "warp_gap_m": round(gap, 1), **({"shift_m": list(own[sid])} if sid in own else {})})
         step = {c: float(np.hypot(*np.subtract(new[sid][c], stored[sid][c]))) for c in C4}
         if sid in on_frame or max(step.values()) > 12: moved.append({"sheet": sid, "name": name, "worst_px": round(max(step.values()), 1)})
     prev = W / "grid-trial-561-hand.json"
@@ -151,7 +166,9 @@ def trial():
         "scale_median_px": [[float(w0), float(h0)], [float(w1), float(h1)]], "sheets": sheets}, ensure_ascii=False, indent=1))
     rep = {"standard_sheets": len(std), "sides_off_12px_stored_then_new": [count(stored, 12), count(new, 12)],
            "sides_off_20px_stored_then_new": [count(stored, 20), count(new, 20)], "hand_points": n,
-           "median_p75_m_stored": before, "median_p75_m_new": after, "rules_changed": sorted(
+           "median_p75_m_stored": before, "median_p75_m_new": after, "median_p75_m_new_shared_shift_only": shared_only,
+           "median_p75_m_without_the_tested_sheets": without, "points_without_tested": n_without,
+           "own_shift_sheets": sorted(old[s]["name"] for s in own), "rules_changed": sorted(
                s["name"] for s in sheets if s["rule"] != old[s["sheet"]]["rule"]), "moved_over_12px": moved}
     (W / "corners-hand-check-561.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in rep.items() if k != "moved_over_12px"}, ensure_ascii=False))

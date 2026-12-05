@@ -117,7 +117,10 @@ def carry():
     def moved(sid):
         was = P[sid].get("corners") or R.G.sheet(sid)["corners"]
         step = max(math.hypot(*np.subtract(S.SHEETS[sid]["corners"][c], was[c])) for c in C4)
-        return step > 12 or max(abs(np.subtract(S.SHEETS[sid]["frame_km"], P[sid]["frame_km"]))) > 0.05
+        ground = max((math.hypot((a["lonlat"][0] - b["lonlat"][0]) * 111320 * math.cos(math.radians(a["lonlat"][1])),
+                                 (a["lonlat"][1] - b["lonlat"][1]) * 110574)
+                      for a, b in zip(S.SHEETS[sid]["gcps"], P[sid]["gcps"])), default=0)      # a changed shift moves only these
+        return step > 12 or ground > 50 or max(abs(np.subtract(S.SHEETS[sid]["frame_km"], P[sid]["frame_km"]))) > 0.05
     M = json.loads(S.MARKS.read_text()); carried, dropped = 0, []
     S.MARKS.with_name(f"trial-check-561.{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(M, indent=1))
     for sid, m in M.items():

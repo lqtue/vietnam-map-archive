@@ -37,6 +37,7 @@ def use_corners(corners, w_old, h_old, w_new, h_new):
     KX, KY = KX * w_old / w_new, KY * h_old / h_new
 
 ON_FRAME = set()                                 # sheets whose hand-clicked corners are on the printed frame
+OWN_SHIFT = {}                                   # sheet -> (east, north) m, its own height fit instead of SHIFT
 
 def rectangle(sid, name):
     """(x0, x1, y0, y1) km and the rule that set it."""
@@ -81,7 +82,8 @@ def placement(sid, name):
     def f(px):
         km = np.c_[px, np.ones(len(px))] @ M
         lon, lat = G.INV.transform(km[:, 0], km[:, 1])
-        return np.c_[lon + SHIFT[0] / (111320 * np.cos(np.radians(lat))), lat + SHIFT[1] / 110574]
+        e, n = OWN_SHIFT.get(sid, SHIFT)
+        return np.c_[lon + e / (111320 * np.cos(np.radians(lat))), lat + n / 110574]
     return f, rect, why, res
 
 def warp_gap(f, q):

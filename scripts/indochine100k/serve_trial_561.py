@@ -43,13 +43,13 @@ NAMES = {"efee6216": "Plei Ku (E)", "af1c3c1f": "Huong Khé (E)", "2b6b8fad": "P
 MOVED = ["cd980a1a", "5923ac6c", "5c06d0d8", "4d762955", "583fa8fd", "79ee184d", "efee6216"]
 LAOS = ["Attopeu (W)", "Attopeu (E)", "Haute-Sé Kong (W)", "Haute Sé Kong (E)", "Ban Phone (E)"]
 REASON = ["moved to the cell its own print names", "the stored corners miss the frame", "long side taken from the old record",
-          "south Laos: known to sit about 1 km off", "its points disagree", "ordinary sheet"]
+          "moved by its own height fit, away from the shared shift", "its points disagree", "ordinary sheet"]
 
 def group(s):
     if s["sheet"][:8] in MOVED: return 0
     if s["rule"].startswith("corner"): return 1
     if s["provisional"]: return 2
-    if s["name"] in LAOS: return 3
+    if "shift_m" in s or s["name"] in LAOS: return 3
     if s["name"] in ("Kompong Som (W)", "Russey Chrum (W)"): return 4
     return 5
 
@@ -76,7 +76,8 @@ def outline(s, n=12):
     x = np.r_[x0 + (x1 - x0) * t, np.full(n, x1), x1 - (x1 - x0) * t, np.full(n, x0)]
     y = np.r_[np.full(n, y1), y1 - (y1 - y0) * t, np.full(n, y0), y0 + (y1 - y0) * t]
     lon, lat = INV.transform(x * 1000, y * 1000)
-    return np.c_[lat + SHIFT[1] / 110574, lon + SHIFT[0] / (111320 * np.cos(np.radians(lat)))]
+    e, n = s.get("shift_m", SHIFT)
+    return np.c_[lat + n / 110574, lon + e / (111320 * np.cos(np.radians(lat)))]
 
 def source(sid):
     """(path, full-scan pixels per picture pixel) of a scan already on this machine, or None."""

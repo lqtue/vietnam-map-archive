@@ -1070,3 +1070,16 @@ points 1062 -> 440 m. Per sheet: Dak Sut (W) 1103 -> 388, Ban Keng Say (E) 1683 
 Two points are 6-7 km from both placements (the fourth on Dak Sut (W) and on Ban Keng Say (E)) and look like pairs that
 are not the same feature. Both are kept; the medians barely feel them. Ban Keng Say (E) stays poor in the north-south
 direction (its halves differ by 759 m).
+
+**Applied to the trial (not to the site), 5 Dec.** The ten sheets the rule names took their own shift: Kon Plong (W),
+(E), Son Ha (W), Dak Sut (W), Ban Keng Say (E), Ban Phone (E), Attopeu (W), (E), Haute-Sé Kong (W), Haute Sé Kong (E).
+Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement could be about 1 km out, not which way.
+
+- Same 126 hand points (round-4 points are not among them): median 223 -> 211 m, 75th percentile 525 -> 388 m. These
+  points helped choose the rule. Leaving out the five south Laos sheets that have points (112 left): 201 m.
+- **Seams opened** (shift difference at a shared edge; + gap, - overlap): up to +1360 m (Haute-Sé Kong (W) / Ban Song
+  Kon (E)), +-1180 m (Ban Phone (E)), -1120 m (Attopeu (E) / Ban Keng Say (E)), -1030 m (Attopeu (E) / Dak To (W)). The
+  neighbours stay on the shared shift; moving them would need its own rule.
+- Ban Keng Say (E) still misses by about 1.2 km, mostly north-south; it moves because it meets the rule.
+- Marks: 56 carried, the ten wait for Tuệ. Publish files: 338 ready, 10 held; the ten will go to `ready-own/`, which
+  needs its own `--datum` text.
