@@ -1114,3 +1114,7 @@ Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement
 **Withdrawn (5 Dec):** the whole-sheet own shift. The two point-test results stand as written, but nothing takes an own
 shift (`own-shift-withdrawn-561.json`); the ten sheets are back on the shared shift. The 211 m figure above no longer
 applies: the trial's hand-point median is 223 m again. No bend is fitted to these sheets after the fact.
+- Restored (5 Dec): trial file byte-identical to 4f8a9adeaf0d; 61 of Tuệ's marks valid again; publish files 348 ready,
+  0 held; test run 348 ready, 0 refused, nothing written.
+- Joins among the nine sheets Tuệ pointed at (top row and left column read by Tuệ as right): shared corners differ by
+  at most about 60 m on the ground (0.6 mm on paper).
