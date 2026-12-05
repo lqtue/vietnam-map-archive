@@ -98,8 +98,8 @@ year) is because a re-tiled map can change size; **after re-running
 `tile_map.sh` on a map that is already live, wait the hour or purge that URL**.
 With `--new-version` there is nothing to wait for — the versioned `info.json`
 lives at an id no cache has ever seen.
-`HEAD` is excluded (`cache.match` keys on GET), as is anything with
-`?force_proxy`. Only `response.ok` is stored, because a 404 means the tile is
+`HEAD` is excluded (`cache.match` keys on GET). The cache key drops the query
+string, so `?anything` cannot skip it (`?force_proxy` was removed 2026-12-05). Only `response.ok` is stored, because a 404 means the tile is
 absent from R2 *and* refused by the origin, and either can change.
 
 The app also preconnects to `iiif.maparchive.vn` and the Supabase host in

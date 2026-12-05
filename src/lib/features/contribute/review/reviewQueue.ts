@@ -53,6 +53,9 @@ export type ReviewQueueState = {
   iiifBase: string | null;
   imageWidth: number;
   imageHeight: number;
+  /** Full-resolution tile width from `info.json`: 512 for maps tiled since
+   *  2026-10-29, 256 before. The crops must ask for tiles that exist. */
+  tileWidth: number;
 };
 
 const EMPTY: ReviewQueueState = {
@@ -68,6 +71,7 @@ const EMPTY: ReviewQueueState = {
   feedback: { tags: [], note: '' },
   iiifBase: null,
   imageWidth: 0,
+  tileWidth: 256,
   imageHeight: 0,
 };
 
@@ -123,6 +127,14 @@ export function createReviewQueue(supabase: SupabaseClient<Database>) {
     }
   }
 
+  /** The tile width served at scale factor 1, else the first one listed, else 256. */
+  function fullResTileWidth(info: any): number {
+    const tiles: any[] = Array.isArray(info?.tiles) ? info.tiles : [];
+    const t =
+      tiles.find((t) => Array.isArray(t?.scaleFactors) && t.scaleFactors.includes(1)) ?? tiles[0];
+    return typeof t?.width === 'number' && t.width > 0 ? t.width : 256;
+  }
+
   /**
    * The sidebar's ink crops need the sheet's own pixel dimensions, to size the
    * edge tiles correctly — the footprint rows don't carry them. Resolved from
@@ -143,6 +155,7 @@ export function createReviewQueue(supabase: SupabaseClient<Database>) {
         iiifBase: infoUrl.replace(/\/info\.json$/, ''),
         imageWidth: info.width ?? 0,
         imageHeight: info.height ?? 0,
+        tileWidth: fullResTileWidth(info),
       }));
     } catch {
       // Leave iiifBase null — the crop just stays unmounted, never wrong.

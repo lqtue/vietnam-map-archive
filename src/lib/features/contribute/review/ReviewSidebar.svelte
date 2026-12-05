@@ -41,6 +41,7 @@
   export let iiifBase: string | null = null;
   export let imageWidth = 0;
   export let imageHeight = 0;
+  export let tileWidth = 256;
 
   const dispatch = createEventDispatcher<{
     select: { id: string; mode: 'replace' | 'toggle' | 'range' };
@@ -260,6 +261,7 @@
                   h={bbox.h}
                   {imageWidth}
                   {imageHeight}
+                  {tileWidth}
                 />
               </span>
             {/if}
