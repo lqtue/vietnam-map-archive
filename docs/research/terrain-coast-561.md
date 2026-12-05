@@ -1118,3 +1118,8 @@ applies: the trial's hand-point median is 223 m again. No bend is fitted to thes
   0 held; test run 348 ready, 0 refused, nothing written.
 - Joins among the nine sheets Tuệ pointed at (top row and left column read by Tuệ as right): shared corners differ by
   at most about 60 m on the ground (0.6 mm on paper).
+- **Warning notes do not go public.** `publish_561.py` writes its notes only into the report (`notes_proposed`);
+  the annotation files carry none and `georef_write.mjs` has no field for one. This includes Kompong Som (W), whose
+  rule says "with a note". Adding them is a separate edit to the map records, not written.
+- The joins evidence is the two river crossings and a path at Haute-Se Kong (W) / Lao-Bao (W) (12-105 m); frame
+  corners meeting is mostly built into one grid and one shift. Ban Song Kon (E) and Ban Phone (W) are unmeasured.
