@@ -126,6 +126,27 @@ def place():
         K = np.array([[0, h], [w, h], [w, 0], [0, 0]], float)
         return np.linalg.lstsq(np.c_[P, np.ones(4)], K, rcond=None)[0]
 
+    def ground(M):
+        """Scan pixel -> lon, lat: M gives grid km, the conversion takes metres; then the shared shift."""
+        def f(px):
+            k_ = np.c_[px, np.ones(len(px))] @ M
+            lon, lat = R.G.INV.transform(k_[:, 0] * 1000, k_[:, 1] * 1000)
+            return np.c_[lon + R.SHIFT[0] / (111320 * np.cos(np.radians(lat))), lat + R.SHIFT[1] / 110574]
+        return f
+
+    # this code must give back a published standard sheet: same corners and frame in, same ground points out
+    published = json.loads((W / "grid-trial-561-hand.4f8a9adeaf0d.json").read_text())["sheets"]
+    standard = [t for t in published if t["rule"] == "standard cell"]
+    worst = 0.0
+    for t in standard:
+        x0, x1, y0, y1 = t["frame_km"]
+        M = affine(t["corners"], x1 - x0, y1 - y0) + np.array([[0, 0], [0, 0], [x0, y0]])
+        got = ground(M)(np.array([g["pixel"] for g in t["gcps"]], float))
+        d = got - np.array([g["lonlat"] for g in t["gcps"]])
+        worst = max(worst, float(np.hypot(d[:, 0] * 107000, d[:, 1] * 110574).max()))
+    print(f"reproduces {len(standard)} published standard sheets to {worst:.1f} m")
+    assert worst < 20, "this code does not place as the published code does"
+
     def snap(v, base, step):
         line = base + step * round((v - base) / step)
         return line if abs(v - line) <= 0.15 else v
@@ -196,11 +217,7 @@ def place():
         m115 = None
         if name in M115:
             m115 = round(float(((x1 if M115[name] == "E" else x0) - 700) * 1000))
-        # the same ground mapping as grid_trial_561.placement, from these corners
-        def f(px, M=M):
-            k_ = np.c_[px, np.ones(len(px))] @ M
-            lon, lat = R.G.INV.transform(k_[:, 0], k_[:, 1])
-            return np.c_[lon + R.SHIFT[0] / (111320 * np.cos(np.radians(lat))), lat + R.SHIFT[1] / 110574]
+        f = ground(M)                                            # M in km from here
         gap, nine, ll = R.warp_gap(f, q)
         out.append({"sheet": sid, "name": name, "rule": rule, "corners": q, "frame_km": [round(float(v), 3) for v in (x0, x1, y0, y1)],
                     "own_scale": round(scale, 4), "own_scale_used": used != 1.0, "size_minus_printed_km": size_gap,
@@ -241,5 +258,21 @@ def place():
               f" | neighbours {[(n[0], n[1][:14], n[3]) for n in t['neighbours']]}")
 
 
+def check_file():
+    """The published trial plus these 12 (marked new), for serve_trial_561.py --new12. Puts the 12 pictures where it looks."""
+    import shutil
+    base = json.loads((W / "grid-trial-561-hand.4f8a9adeaf0d.json").read_text())
+    new = json.loads((W / "new12-trial.json").read_text())["sheets"]
+    cache = Path("work/indochine-100k/trial-cache")
+    cache.mkdir(exist_ok=True)
+    for t in new:
+        for ext in ("jpg", "size"):
+            shutil.copy(OUT / f"{t['sheet']}.{ext}", cache / f"{t['sheet']}.{ext}")
+        base["sheets"].append({"sheet": t["sheet"], "name": t["name"], "rule": t["rule"], "provisional": False, "new": True,
+                               "corners": t["corners"], "frame_km": t["frame_km"], "gcps": t["gcps"]})
+    (W / "new12-check-trial.json").write_text(json.dumps(base))
+    print(len(base["sheets"]), "sheets in the check file")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "corners": corners, "place": place}[sys.argv[1]]()
+    {"fetch": fetch, "corners": corners, "place": place, "check-file": check_file}[sys.argv[1]]()

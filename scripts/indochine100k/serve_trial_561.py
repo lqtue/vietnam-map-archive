@@ -29,6 +29,9 @@ if HAND_CHECK.exists():                          # refined corners with the hand
 elif CHECK.exists() and json.loads(CHECK.read_text())["adopt"]:
     TRIAL = TRIAL.with_name("grid-trial-561-refined.json")
     MOVED_CORNERS = {m["sheet"] for m in json.loads(CHECK.read_text())["moved_over_12px"]}
+NEW12 = "--new12" in sys.argv                    # the 12 odd-sized drafts beside their placed neighbours; own marks file
+if NEW12:
+    TRIAL = TRIAL.with_name("new12-check-trial.json")
 RAW = TRIAL.read_bytes(); SHA = hashlib.sha256(RAW).hexdigest()[:12]
 T561 = json.loads(RAW); SHEETS = {s["sheet"]: s for s in T561["sheets"]}
 SHIFT = T561["shift_m"]
@@ -37,7 +40,7 @@ BACK = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True)
 BONNE = "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign +units=m +no_defs"
 INV = Transformer.from_crs(BONNE, "+proj=longlat +ellps=clrk80ign +no_defs", always_xy=True)
 CACHE = D / "trial-cache"
-STATE = Path(os.environ.get("TRIAL_STATE", D)); MARKS = STATE / "trial-check-561.json"
+STATE = Path(os.environ.get("TRIAL_STATE", D)); MARKS = STATE / ("new12-check-561.json" if NEW12 else "trial-check-561.json")
 LOCK = threading.Lock()
 NAMES = {"efee6216": "Plei Ku (E)", "af1c3c1f": "Huong Khé (E)", "2b6b8fad": "Prey Veng (W)"}      # printed titles
 MOVED = ["cd980a1a", "5923ac6c", "5c06d0d8", "4d762955", "583fa8fd", "79ee184d", "efee6216"]
@@ -46,6 +49,7 @@ REASON = ["moved to the cell its own print names", "the stored corners miss the 
           "south Laos: known to sit about 1 km off", "its points disagree", "ordinary sheet"]
 
 def group(s):
+    if s.get("new"): return 0
     if s["sheet"][:8] in MOVED: return 0
     if s["rule"].startswith("corner"): return 1
     if s["provisional"]: return 2
@@ -127,9 +131,9 @@ def record(sid):
 
 def info(sid):
     s = SHEETS[sid]
-    live = record(sid)["wgs84"]
-    return {"id": sid, "name": NAMES.get(sid[:8], s["name"]), "group": group(s), "reason": REASON[group(s)],
-            "frame": outline(s).round(6).tolist(), "today": [[live[c][1], live[c][0]] for c in ("NW", "NE", "SE", "SW")],
+    live = record(sid).get("wgs84")
+    return {"id": sid, "name": NAMES.get(sid[:8], s["name"]), "group": group(s), "reason": "new placement" if s.get("new") else REASON[group(s)],
+            "frame": outline(s).round(6).tolist(), "today": [[live[c][1], live[c][0]] for c in ("NW", "NE", "SE", "SW")] if live else [],
             "picture": source(sid) is not None, "near": neighbours(sid)}
 
 def marks():
@@ -199,6 +203,7 @@ if __name__ == "__main__":
     else:
         port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8799
         ORDER = queue(); INFO = {s: info(s) for s in ORDER}
-        assert len(ORDER) == 348, len(ORDER)
+        assert len(ORDER) == (360 if NEW12 else 348), len(ORDER)
+        if NEW12: ORDER = [s for s in ORDER if SHEETS[s].get("new")]
         print(f"http://127.0.0.1:{port}/  trial {SHA}  marks {MARKS}", flush=True)
         ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
