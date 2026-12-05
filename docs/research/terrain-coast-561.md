@@ -976,3 +976,20 @@ clicks are not pooled into any edge-finder score.
 - **Checks afterwards:** (1) any of the 37 frames further than 13.8 px from a parallelogram is listed for a second look;
   (2) the hand-point median must not rise by more than 10 m; (3) the Pa-Kha (W) mask's east edge should be within 6 px
   of x 4737.
+
+### Hand corners, round two: rule written before its clicks (5 Dec)
+
+Round one: 126 of 148 corners clicked. My page instruction failed on sheets whose map is left blank at the corner, and
+Tuệ marked those not found. After round one I looked at every saved click: two sit on the next line over (Sam-Neua (E)
+SE, on the edge of the colour; Lang Son (E) SE, on the line below the 1500K line), the rest on their corners. This
+choice of two is by eye, not blind. Round one's score (hand-point median 223 -> 226 m) is not applied.
+
+- **Round two:** the 22 corners not found and those 2, same pictures, new order, own answers file (round one is not
+  edited). The page says: click the corner of the small km-number box that points into the map; no box, where the two
+  thin lines meet. A round-two answer replaces the round-one answer.
+- **A corner still not found:** if it is the only one on its sheet, it completes the parallelogram of the other three,
+  never the refined value. If two or more are missing, the whole sheet keeps its refined corners and is listed.
+- **Corner-error sheets** with all four corners (clicked or completed) are fitted to the printed frame.
+- **Reported in addition:** hand-point median per sheet, before and after, for the 37 that have hand points.
+- **Check 1, second look at the 10 fully clicked sheets over 13.8 px:** every click is on its corner. Those frames are
+  uneven by 14-24 px on the print or scan; the clicks are kept. The 13.8 px bar came from ordinary sheets.

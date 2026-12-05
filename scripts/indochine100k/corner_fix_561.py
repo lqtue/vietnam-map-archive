@@ -3,6 +3,8 @@ Rule: docs/research/terrain-coast-561.md ('Hand corners'). Run from the main che
   python3 <this> make          -> corner-fix-561-draw.json (worktree) and corner-fix-561/crops/ (main checkout)
   python3 <this> page [port]   -> the blind click page of corner_clicks_561.py on these crops (default 8801)
   python3 <this> score         -> corners-hand-561.json (refined corners, these sheets replaced) + corner-fix-561-score.json
+  python3 <this> make2         -> round two: the corners not found, plus two clicks one line off
+  python3 <this> page2 [port]  -> the same page for round two, with its own answers file
 Sheets: corner-shape-561.json 'to_click'. Windows are 480 px; their centre is moved off the expected corner (the
 trial's frame mapped back to pixels) by a random jitter, and the browser gets no sheet name and no machine corner."""
 import json, math, os, random, sys
@@ -15,6 +17,21 @@ W = HERE.parents[2] / "work/indochine-100k"; M = Path("work/indochine-100k")
 C.DRAW = W / "corner-fix-561-draw.json"; C.ANSWERS = W / "corner-fix-561-answers.json"; C.CROPS = M / "corner-fix-561/crops"
 SCORE = W / "corner-fix-561-score.json"; HAND = W / "corners-hand-561.json"
 C4 = ("NW", "NE", "SE", "SW"); S, SEED, JIT, REPEATS = 480, 20261208, 100, 10
+
+DRAW2 = W / "corner-fix2-561-draw.json"; ANSWERS2 = W / "corner-fix2-561-answers.json"; CROPS2 = M / "corner-fix2-561/crops"
+ONE_LINE_OFF = (30, 115)                   # round-one windows clicked on the next line over (pictures 31 and 116)
+OPPOSITE = {"NW": "SE", "SE": "NW", "NE": "SW", "SW": "NE"}
+
+def make2():
+    if DRAW2.exists(): sys.exit(f"{DRAW2.name} exists; the draw is made once")
+    meta = json.loads(C.DRAW.read_text()); ans = json.loads(C.ANSWERS.read_text())
+    win = [w for w in meta["windows"] if not w.get("repeat") and (ans[str(w["i"])]["status"] != "click" or w["i"] in ONE_LINE_OFF)]
+    random.Random(SEED + 1).shuffle(win)
+    win = [{**w, "was": w["i"], "i": i} for i, w in enumerate(win)]
+    CROPS2.mkdir(parents=True, exist_ok=True)
+    for w in win: (CROPS2 / f"{w['i']}.png").write_bytes((C.CROPS / f"{w['was']}.png").read_bytes())
+    DRAW2.write_text(json.dumps({"size": S, "windows": win}, indent=1))
+    print(len(win), "windows")
 
 def trial_sheets():
     return {s["name"]: s for s in json.loads((W / "grid-trial-561.json").read_text())["sheets"]}
@@ -78,28 +95,50 @@ def score():
             if not w.get("repeat"): unfound.append(key)
             continue
         (rep if w.get("repeat") else first)[key] = [round(w["x0"] + a["x"], 2), round(w["y0"] + a["y"], 2)]
-    for (sid, c), p in first.items(): final[sid][c] = p
+    if DRAW2.exists():                      # a round-two answer replaces the round-one answer for that corner
+        ans2 = json.loads(ANSWERS2.read_text())
+        for w in json.loads(DRAW2.read_text())["windows"]:
+            a = ans2.get(str(w["i"]))
+            if not a: sys.exit(f"round two window {w['i']} not answered")
+            key = (w["sheet"], w["corner"])
+            first.pop(key, None)
+            if key in unfound: unfound.remove(key)
+            if a["status"] == "click": first[key] = [round(w["x0"] + a["x"], 2), round(w["y0"] + a["y"], 2)]
+            else: unfound.append(key)
     T = trial_sheets(); name = {t["sheet"]: n for n, t in T.items()}
+    hand, filled, kept = {T[n]["sheet"] for n in meta["sheets"]}, [], []
+    for sid in sorted(hand):
+        missing = [c for c in C4 if (sid, c) not in first]
+        if len(missing) > 1: hand.discard(sid); kept.append(name[sid]); continue
+        for c in C4:
+            if c not in missing: final[sid][c] = first[sid, c]
+        for c in missing:                   # one corner short: complete the parallelogram, never the refined value
+            a, b = [k for k in C4 if k not in (c, OPPOSITE[c])]
+            final[sid][c] = [round(float(v), 2) for v in np.subtract(np.add(first[sid, a], first[sid, b]), first[sid, OPPOSITE[c]])]
+            filled.append([name[sid], c])
     skew = lambda q: float(np.linalg.norm(np.add(q["NW"], q["SE"]) - np.add(q["NE"], q["SW"])))
     outside = {n: round(skew(final[T[n]["sheet"]]), 1) for n in meta["sheets"] if skew(final[T[n]["sheet"]]) > 13.8}
-    def misses():
+    def misses(per=None):
         out = []
         for sid, pairs in R.hand_points().items():
             f = R.placement(sid, name[sid])[0]
             pred = f(np.array([p["pixel"] for p in pairs], float)); m = np.array([p["modern"] for p in pairs])
             out.append(np.hypot((m[:, 1] - pred[:, 0]) * 111320 * np.cos(np.radians(m[:, 0])), (m[:, 0] - pred[:, 1]) * 110574))
+            if per is not None and name[sid] in meta["sheets"]: per.setdefault(name[sid], []).append(round(float(np.median(out[-1]))))
         return float(np.median(np.concatenate(out)))
     stored = {s: R.G.sheet(s)["corners"] for s in A.IDS}
     (w0, h0), _ = A.standard_medians(stored); (w1, h1), _ = A.standard_medians(ref); (w2, h2), _ = A.standard_medians(final)
-    R.use_corners(ref, w0, h0, w1, h1); before = misses()
+    per = {}
+    R.use_corners(ref, w0, h0, w1, h1); before = misses(per)
     R.use_corners(final, w1, h1, w2, h2)
-    onframe = {T[n]["sheet"] for n in meta["sheets"] if n in R.CORNER_ERROR and all((T[n]["sheet"], c) in first for c in C4)}
+    onframe = {sid for sid in hand if name[sid] in R.CORNER_ERROR}
     base = R.rectangle                       # hand corners are on the map, so fit them to the printed frame, not the margin
     R.rectangle = lambda sid, n: (R.frame(sid, n, base(sid, n)[0]), "hand corners on the printed frame") if sid in onframe else base(sid, n)
-    after = misses()
+    after = misses(per)
     pk = T["Pa-Kha (W)"]
     q = expected(R, pk)
     out = {"clicked": len(first), "unfound": [[name[s], c] for s, c in unfound],
+           "filled_as_parallelogram": filled, "sheets_left_on_refined_corners": kept, "sheet_misses_m_before_after": per,
            "noise_px": [round(math.dist(rep[k], first[k]), 1) for k in rep if k in first],
            "check1_skew_over_13_8px": outside, "check2_hand_median_m": [round(before), round(after)],
            "check3_pakha_east_x": [round(float(q["NE"][0])), round(float(q["SE"][0]))],
@@ -109,8 +148,16 @@ def score():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "page2":
+        C.DRAW, C.ANSWERS, C.CROPS = DRAW2, ANSWERS2, CROPS2
+        old = ("<span>Click the corner of the <b>thin inner frame line</b> (the line the tick marks stand on), "
+               "not the thick outer border.</span>")
+        assert old in C.PAGE
+        C.PAGE = C.PAGE.replace(old, "<span><b>Click the corner of the small km-number box that points into the map</b> "
+                                     "(blank paper is fine). No box: where the two thin lines meet.</span>")
+        cmd = "page"
     if cmd == "page":
         port = int(sys.argv[2]) if len(sys.argv) > 2 else 8801
         print(f"http://localhost:{port}", flush=True); ThreadingHTTPServer(("127.0.0.1", port), C.H).serve_forever()
     else:
-        {"make": make, "score": score}[cmd]()
+        {"make": make, "make2": make2, "score": score}[cmd]()
