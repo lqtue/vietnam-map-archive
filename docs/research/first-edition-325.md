@@ -74,3 +74,10 @@ sheet, with no replacement, would likely end with no verdict (8 of 35 sheets wer
 - **Repeats:** 8 points shown again at the end; reported, not part of the pass.
 - **Unchanged:** the candidate (+480, -26 m), never drawn; both pass marks; no verdict below 16 sheets.
 - **Added to the report, not the verdict:** the closer count with every left sheet counted as not closer.
+
+## Checked before the first click (6 December)
+- 20 pictures fetched, tiles host only (2,901 requests), each whole and half the scan's size. No spares yet.
+- Page, on a scratch copy: renders; a click was stored within 1 picture pixel; leave, second look and end work.
+- Placement used by the page and scorer meets the live annotation's 4 corners within 5 m (first-order fit of 4 corners).
+- Scorer, with made-up points: truth = live + (480, -26) gives candidate 0 m, closer 20 of 20, pass; truth = live gives
+  closer 0 of 20, fail.
