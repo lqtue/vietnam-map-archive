@@ -961,3 +961,18 @@ over many sheets and did not see this. With the by-eye list and the standard she
 sheets need their corners looked at** (`to_click`).
 
 **Not done:** marks not carried, publish files not rebuilt, nothing applied.
+
+### Hand corners: rule written before any click (Tuệ chose this, 5 Dec; `corner_fix_561.py`)
+
+This is a **fix, not a test**: these sheets were picked because the finder failed or cannot be trusted on them, so the
+clicks are not pooled into any edge-finder score.
+
+- **Sheets:** the 37 in `corner-shape-561.json` (`to_click`). All four corners of each, plus 10 repeats for click noise.
+- **Blind:** 480 px windows moved off the expected corner by a random jitter; no sheet name or machine corner is sent to
+  the page. The target is the corner of the thin inner frame line that the ticks stand on.
+- **Use:** a clicked corner replaces the refined one on these sheets only (`corners-hand-561.json`; the refined file is
+  not edited). A corner marked not found keeps the refined value. Where the trial treats a sheet as a corner-finder error
+  and all four corners are clicked, they are fitted to the printed frame, not to the margin rectangle.
+- **Checks afterwards:** (1) any of the 37 frames further than 13.8 px from a parallelogram is listed for a second look;
+  (2) the hand-point median must not rise by more than 10 m; (3) the Pa-Kha (W) mask's east edge should be within 6 px
+  of x 4737.
