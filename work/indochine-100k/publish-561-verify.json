@@ -1,0 +1,31 @@
+{
+ "read_at": "2026-12-05T13:45:31.902Z",
+ "files": 348,
+ "live_equals_file": 348,
+ "public": 337,
+ "draft": 11,
+ "status_changed": 0,
+ "row_box_updated": 348,
+ "annotation_url_set": 348,
+ "version_rows_from_this_run": {
+  "0": 0,
+  "1": 347,
+  "2": 1
+ },
+ "two_rows": [
+  "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5"
+ ],
+ "public_centre_move_m": {
+  "n": 337,
+  "median": 503,
+  "over_10km": 6
+ },
+ "six_moved_km": {
+  "5923ac6c": 75.5,
+  "efee6216": 75.5,
+  "79ee184d": 75.5,
+  "4d762955": 74.5,
+  "5c06d0d8": 74.5,
+  "583fa8fd": 75.5
+ }
+}

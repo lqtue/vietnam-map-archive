@@ -1123,3 +1123,15 @@ applies: the trial's hand-point median is 223 m again. No bend is fitted to thes
   rule says "with a note". Adding them is a separate edit to the map records, not written.
 - The joins evidence is the two river crossings and a path at Haute-Se Kong (W) / Lao-Bao (W) (12-105 m); frame
   corners meeting is mostly built into one grid and one shift. Ban Song Kon (E) and Ban Phone (W) are unmeasured.
+
+## Published, 5 Dec (Tuệ's yes)
+
+- 348 sheets written with `georef_write.mjs --apply --replace-public`: trial `4f8a9adeaf0d`, method-ref
+  `scripts/indochine100k/publish_561.py@838ff783`. Nothing sent to Allmaps.
+- The first run stopped at sheet 208 on a network error (`publish-561-apply.log`); the other 141 were run again
+  (`publish-561-apply-2.log`, 141 stored, 0 refused). Sheet `9931b535` has two version rows from this run for that reason.
+- Checked after, against live data (`publish-561-verify.json`): live annotation equals the file for 348 of 348; map box
+  and annotation address set on all; 337 public and 11 draft, no status changed; public sheet centres moved by a median
+  503 m; the six misfiled sheets moved 74.5-75.5 km and maparchive.vn serves their new placement.
+- Rollback: the live state from before is kept outside the repo (checked unchanged just before writing).
+- No warning notes were published.
