@@ -849,3 +849,14 @@ Clean check, western band fitted on its four old places, four new ones: 715, 16,
 band fits within 140-210 m" did not hold. The eastern band alone (shift-turn-scale) predicts each of its four places
 within 315 m, so the earlier "the two eastern places disagree by 2.6 km" was a turn or stretch, not a contradiction.
 Both lines are exploratory (read after the result).
+
+### Publish package (5 Dec; `publish_live_561.mjs`, `publish_561.py`, `publish-561-report.json`, `publish-561-dryrun.log`)
+
+**Warp form changed.** The site's map library (`@allmaps/transform` beta.52, `render` beta.83) reads `polynomial` with
+`options.order: 2` as first order, so the trial file's curved fit would have been drawn straight (worst point per sheet
+over the drawn frame, median 23.5 m, max 60 m). The package uses `thinPlateSpline` on the same nine points: median
+5.7 m, max 9.1 m. The earlier "order-2, at most 0.3 m" holds only for a true order-2 fit. Tue's look-over page used
+that fit; the difference is under 60 m.
+
+Live annotations (337) each have an identical history copy in storage; a local copy of what is live is in
+`vma-snapshots/261205-561-live-before-publish.json`.

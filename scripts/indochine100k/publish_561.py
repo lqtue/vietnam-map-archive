@@ -79,7 +79,8 @@ if __name__ == "__main__":
         outside = float(max(0, (-m).max(), (m[:, 0] - w).max(), (m[:, 1] - h).max()))
         m = np.clip(m, 0, [w, h])
         gcps = [(g["pixel"], g["lonlat"]) for g in t["gcps"]]
-        ann = A.annotation(iiif, w, h, gcps, m, A.polynomial(2))
+        # not polynomial(2): the site's library reads "polynomial" as first order whatever options.order says
+        ann = A.annotation(iiif, w, h, gcps, m, {"type": "thinPlateSpline"})
         why = []
         if S.group(t) < 5 and marks.get(sid) != "ok" and name != KSO: why.append("not marked yes on the check page" if sid not in marks else "marked no")
         if outside > 25: why.append(f"frame runs {outside:.0f} px outside the scan")
