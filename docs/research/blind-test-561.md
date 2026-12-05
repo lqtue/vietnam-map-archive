@@ -91,3 +91,6 @@ Run once, `blind_561.py score`; output `work/indochine-100k/blind-561/score.txt`
   than the old placement: Pha Bo (E) (2,112 against 2,034) and Kratié (E) (1,380 against 916).
 - So the pass speaks for sheets where the reader could find at least two things, not for all sheets.
 - Repeatability of the reader: not measured.
+- Part 3 includes two sheets that were filed about 75 km off before (Ya Li (E), Khong (W)). Without them: 23 of 25 (92%).
+- Placement unchanged: the 348 `publish-561/ready` files (not tracked) are dated 5 December 18:40:07, before the draw
+  (055a5704, 23:27). `annotations.json` holds what was scored.
