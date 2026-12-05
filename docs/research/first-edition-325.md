@@ -81,3 +81,5 @@ sheet, with no replacement, would likely end with no verdict (8 of 35 sheets wer
 - Placement used by the page and scorer meets the live annotation's 4 corners within 5 m (first-order fit of 4 corners).
 - Scorer, with made-up points: truth = live + (480, -26) gives candidate 0 m, closer 20 of 20, pass; truth = live gives
   closer 0 of 20, fail.
+- `live.json` holds public 2nd-edition rows only (the hidden drafts are left out). Re-running `prep` on it gives the same
+  20 sheets and 4 suspects; only 85 W's distance from its twin comes out empty, because that twin is hidden.
