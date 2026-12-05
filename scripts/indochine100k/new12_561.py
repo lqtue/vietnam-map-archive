@@ -85,5 +85,161 @@ def corners():
     print("corners:", sum(len(v) for v in out.values()), "| moved more than 25 px from the seed:", {k: v for k, v in far.items() if v})
 
 
+def place():
+    """Frames, the three checks and a trial file. Writes new12-trial.json only; nothing is sent anywhere."""
+    import numpy as np
+    import grid_cells_561 as G
+    import grid_trial_561 as R
+    import corners_all_561 as A
+    C4 = ("NW", "NE", "SE", "SW")
+    C = json.loads((W / "new12-corners.json").read_text())
+    marks = json.loads((W / "new12-marks.json").read_text())["marks"]
+    stored = {s: R.G.sheet(s)["corners"] for s in A.IDS}
+    (w0, h0), _ = A.standard_medians(stored)
+    hand = json.loads((W / "corners-hand-561.json").read_text())
+    (w1, h1), _ = A.standard_medians(hand)
+    kx, ky = R.KX * w0 / w1, R.KY * h0 / h1                     # metres per full scan pixel, as for the other 348
+    names = {r["id"]: r["name"].split(" — ")[-1][:40] for r in sheets()}
+    # kilometre sheets: the corner values as printed, and where their printed grade lines cross the edges (full px)
+    PRINTED = {"Cao-Bang (W)": (700.0, 737.5, 1600.0, 1653.0), "Cao-Bang (E)": (737.5, 775.0, 1600.0, 1653.0),
+               "Khong-Sédone (E)": (659.0, 700.0, 800.0, 850.0), "Sisophon (W)": (320.0, 362.5, 600.0, 650.0)}
+    LINES = {"Cao-Bang (W)": {"top": [(115.4, 4648.7)], "bottom": [(115.4, 4668.1)]},
+             "Cao-Bang (E)": {"top": [(115.8, 4608.2)], "bottom": [(115.8, 4634.9)]},
+             "Khong-Sédone (E)": {"top": [(114.6, 613.9)], "bottom": [(114.6, 602.8)], "left": [(17.0, 6448.6)], "right": [(17.0, 6447.2)]},
+             "Sisophon (W)": {"left": [(15.0, 5895.7)], "right": [(15.0, 5978.3)]}}
+    M115 = {"Ban Soukhouma": "E", "Paksé": "E", "Khong-Sédone (E)": "E", "Cao-Bang (W)": "W"}    # edge printed 115 grades
+
+    def at(lon=None, lat=None, x=None, y=None):
+        """The grid point (km) of a meridian at northing y, or of a parallel at easting x."""
+        if lon is not None:
+            lats = np.linspace(8, 25, 4000)
+            X, Y = G.FWD.transform(np.full(lats.shape, lon * G.GRADE + G.PARIS), lats)
+            la = np.interp(y * 1000, Y, lats)
+            return G.FWD.transform(lon * G.GRADE + G.PARIS, la)[0] / 1000
+        lons = np.linspace(98, 112, 4000)
+        X, Y = G.FWD.transform(lons, np.full(lons.shape, lat * G.GRADE))
+        lo = np.interp(x * 1000, X, lons)
+        return G.FWD.transform(lo, lat * G.GRADE)[1] / 1000
+
+    def affine(q, w, h):
+        P = np.array([q[c] for c in C4], float)
+        K = np.array([[0, h], [w, h], [w, 0], [0, 0]], float)
+        return np.linalg.lstsq(np.c_[P, np.ones(4)], K, rcond=None)[0]
+
+    def snap(v, base, step):
+        line = base + step * round((v - base) / step)
+        return line if abs(v - line) <= 0.15 else v
+
+    out = []
+    for sid, cs in C.items():
+        name = names[sid]
+        q = {c: cs[c]["px"] for c in C4}
+        P = {c: np.array(q[c], float) for c in C4}
+        w = (np.linalg.norm(P["NE"] - P["NW"]) + np.linalg.norm(P["SE"] - P["SW"])) / 2 * kx / 1000
+        h = (np.linalg.norm(P["SW"] - P["NW"]) + np.linalg.norm(P["SE"] - P["NE"])) / 2 * ky / 1000
+        m = marks.get(sid, {})
+        # own scale: observed spacing of consecutive marks against the grid spacing of the same grades
+        ratios = []
+        for edge, ms in m.items():
+            ax, k = (1, kx) if edge in ("top", "bottom") else (2, ky)
+            for a, b in zip(ms, ms[1:]):
+                step = abs(b[0] - a[0]) * 0.9
+                lat = 18.0 if "Thakhek" in name or "Vientiane" in name else 14.5
+                if edge in ("top", "bottom"):
+                    km = step * 111.32 * np.cos(np.radians(lat))
+                else:
+                    km = step * 110.7
+                ratios.append(abs(b[ax] - a[ax]) * k / 1000 / km)
+        scale = float(np.median(ratios)) if ratios else 1.0
+        used = scale if abs(scale - 1) > 0.01 else 1.0
+        w, h = w / used, h / used
+        if name in PRINTED:
+            x0, x1, y0, y1 = PRINTED[name]
+            rule, setting = "printed kilometres", []
+            size_gap = [round(float(w - (x1 - x0)), 2), round(float(h - (y1 - y0)), 2)]
+        else:
+            Mx = affine(q, w, h)
+            rel = lambda pt: np.r_[pt, 1] @ Mx
+            top = min(m["top"], key=lambda r: r[1])
+            left = max(m["left"], key=lambda r: r[2])
+            x0, y0 = 600.0, 800.0
+            for _ in range(30):
+                rx, ry = rel(top[1:])
+                x0 = at(lon=top[0], y=y0 + ry) - rx
+                rx, ry = rel(left[1:])
+                y0 = at(lat=left[0], x=x0 + rx) - ry
+            raw = (x0, x0 + w, y0, y0 + h)
+            x0, x1 = snap(raw[0], 25, 37.5), snap(raw[1], 25, 37.5)
+            y0, y1 = snap(raw[2], 0, 50), snap(raw[3], 0, 50)
+            rule, setting = "printed marks", [("top", top[0]), ("left", left[0])]
+            size_gap = None
+        M = affine(q, x1 - x0, y1 - y0) + np.array([[0, 0], [0, 0], [x0, y0]])
+        km = lambda pt: np.r_[pt, 1] @ M
+        misses = []                                             # check 1: (what, metres along the grid)
+        if name in PRINTED:
+            for edge, ls in LINES[name].items():
+                a, b = {"top": ("NW", "NE"), "bottom": ("SW", "SE"), "left": ("NW", "SW"), "right": ("NE", "SE")}[edge]
+                ax = 0 if edge in ("top", "bottom") else 1
+                for v, pos in ls:
+                    f = (pos - q[a][ax]) / (q[b][ax] - q[a][ax])
+                    X, Y = km([q[a][0] + f * (q[b][0] - q[a][0]), q[a][1] + f * (q[b][1] - q[a][1])])
+                    d = X - at(lon=v, y=Y) if ax == 0 else Y - at(lat=v, x=X)
+                    misses.append((edge, v, float(d * 1000)))
+        else:
+            for edge, ms in m.items():
+                for v, px, py in ms:
+                    if (edge, v) in setting:
+                        continue
+                    X, Y = km([px, py])
+                    d = X - at(lon=v, y=Y) if edge in ("top", "bottom") else Y - at(lat=v, x=X)
+                    misses.append((edge, v, float(d * 1000)))
+        m115 = None
+        if name in M115:
+            m115 = round(float(((x1 if M115[name] == "E" else x0) - 700) * 1000))
+        # the same ground mapping as grid_trial_561.placement, from these corners
+        def f(px, M=M):
+            k_ = np.c_[px, np.ones(len(px))] @ M
+            lon, lat = R.G.INV.transform(k_[:, 0], k_[:, 1])
+            return np.c_[lon + R.SHIFT[0] / (111320 * np.cos(np.radians(lat))), lat + R.SHIFT[1] / 110574]
+        gap, nine, ll = R.warp_gap(f, q)
+        out.append({"sheet": sid, "name": name, "rule": rule, "corners": q, "frame_km": [round(float(v), 3) for v in (x0, x1, y0, y1)],
+                    "own_scale": round(scale, 4), "own_scale_used": used != 1.0, "size_minus_printed_km": size_gap,
+                    "marks_checked": len(misses), "mark_miss_m_median": round(float(np.median([abs(v[2]) for v in misses]))) if misses else None,
+                    "mark_miss_m_max": round(float(max(abs(v[2]) for v in misses))) if misses else None,
+                    "misses": [[a, b, round(c)] for a, b, c in misses], "meridian115_m": m115,
+                    "gcps": [{"pixel": [round(float(v)) for v in px], "lonlat": [round(float(a), 6) for a in p_]} for px, p_ in zip(nine, ll)]})
+    # check 3: neighbours among the placed 348 and among these 12
+    placed = json.loads((W / "grid-trial-561-hand.4f8a9adeaf0d.json").read_text())["sheets"]
+    live = json.loads((W / "first-325/live.json").read_text())["second"]
+    live_ids = {r["id"] for r in live if r["is_georeferenced"]}
+    others = [(t["name"], t["frame_km"], "placed", t["sheet"]) for t in placed if t["sheet"] in live_ids]
+    others += [(t["name"], t["frame_km"], "new", t["sheet"]) for t in out]
+    for t in out:
+        ax0, ax1, ay0, ay1 = t["frame_km"]
+        nb = []
+        for name, (bx0, bx1, by0, by1), kind, sid in others:
+            if sid == t["sheet"]:
+                continue
+            along_y = min(ay1, by1) - max(ay0, by0)
+            along_x = min(ax1, bx1) - max(ax0, bx0)
+            for side, g, along in (("W", ax0 - bx1, along_y), ("E", bx0 - ax1, along_y), ("S", ay0 - by1, along_x), ("N", by0 - ay1, along_x)):
+                if along > 5 and abs(g) <= 2:
+                    nb.append([side, name, kind, round(float(g) * 1000)])
+        t["neighbours"] = nb
+        bad = []
+        if t["mark_miss_m_max"] is not None and t["mark_miss_m_max"] > 150:
+            bad.append("marks")
+        if t["meridian115_m"] is not None and abs(t["meridian115_m"]) > 150:
+            bad.append("meridian 115")
+        if any(abs(n[3]) > 150 for n in nb):
+            bad.append("neighbour")
+        t["verdict"] = "fails: " + ", ".join(bad) if bad else ("unchecked" if t["marks_checked"] < 2 and not nb else "passes")
+    (W / "new12-trial.json").write_text(json.dumps({"shift_m": list(R.SHIFT), "m_per_px": [kx, ky], "sheets": out}, indent=1))
+    for t in out:
+        print(f"{t['name'][:24]:24s} {t['verdict']:22s} frame {t['frame_km']}  marks {t['marks_checked']:2d} median {t['mark_miss_m_median']} max {t['mark_miss_m_max']} m"
+              f" | 115: {t['meridian115_m']} | scale {t['own_scale']}{' USED' if t['own_scale_used'] else ''}"
+              f" | neighbours {[(n[0], n[1][:14], n[3]) for n in t['neighbours']]}")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "corners": corners}[sys.argv[1]]()
+    {"fetch": fetch, "corners": corners, "place": place}[sys.argv[1]]()
