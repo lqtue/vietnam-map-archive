@@ -226,6 +226,8 @@ export type SeriesSheetSource = {
   id: string;
   source: string;
   bbox?: [number, number, number, number];
+  /** The sheet's own corners on the ground, [lng, lat]; the overview draws this over `bbox`. */
+  outline?: [number, number][];
 };
 
 /** Incremental loader state for one series layer. */

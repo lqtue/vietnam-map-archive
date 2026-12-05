@@ -153,7 +153,7 @@ for (const file of files) {
   const ann = JSON.parse(body);
   const { data: row, error } = await db
     .from('maps')
-    .select('name, status, iiif_image, annotation_url')
+    .select('name, status, iiif_image, annotation_url, extra_metadata')
     .eq('id', mapId)
     .maybeSingle();
   if (error) throw error;
@@ -199,6 +199,7 @@ for (const file of files) {
       annotation_url: `https://maparchive.vn/api/maps/${mapId}/annotation`,
       is_georeferenced: true,
       bbox,
+      extra_metadata: { ...(row.extra_metadata ?? {}), outline: extent.outline ?? null },
     })
     .eq('id', mapId);
   if (!replacePublic) q = q.or('status.eq.draft,annotation_url.is.null');

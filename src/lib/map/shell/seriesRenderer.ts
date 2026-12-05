@@ -108,9 +108,7 @@ export function createSeriesRenderer(
 
   function showOverview() {
     if (!geometryReady) {
-      const bounds = sheets.flatMap((sheet) => (looksValidBbox(sheet.bbox) ? [sheet.bbox] : []));
-      if (!bounds.length && looksValidBbox(options.bounds)) bounds.push(options.bounds);
-      const polygons = bounds.map(([w, s, e, n]) => [
+      const rect = ([w, s, e, n]: Bbox) => [
         [
           [w, s],
           [e, s],
@@ -118,7 +116,15 @@ export function createSeriesRenderer(
           [w, n],
           [w, s],
         ],
-      ]);
+      ];
+      const polygons = sheets.flatMap((sheet) =>
+        sheet.outline
+          ? [[[...sheet.outline, sheet.outline[0]]]]
+          : looksValidBbox(sheet.bbox)
+            ? [rect(sheet.bbox)]
+            : []
+      );
+      if (!polygons.length && looksValidBbox(options.bounds)) polygons.push(rect(options.bounds));
       if (polygons.length) {
         const geometry = new MultiPolygon(polygons).transform(
           'EPSG:4326',
