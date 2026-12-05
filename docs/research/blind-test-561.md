@@ -1,7 +1,7 @@
 # Blind test of the published second-edition placement
 
-Rule written 5 December 2026, before the sheets were drawn, any picture fetched for this test or any point clicked. The pass marks are
-proposed; they are fixed once Tuệ accepts them, which must be before the first click.
+Rule written 5 December 2026, before the sheets were drawn, any picture fetched for this test or any point clicked. The pass marks were
+proposed with the rule and **accepted by Tuệ on 5 December 2026, before any point was clicked: they are now fixed.**
 
 ## What is tested
 The placement in `grid-trial-561-hand.4f8a9adeaf0d.json` (published 5 December), 348 sheets. The 12 placed later by
