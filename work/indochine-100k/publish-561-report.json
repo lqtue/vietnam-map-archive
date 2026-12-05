@@ -1,54 +1,20 @@
 {
  "summary": {
   "trial_sha": "4f8a9adeaf0d",
-  "live_read_at": "2026-12-05T05:31:16.811Z",
+  "live_read_at": "2026-12-05T10:55:22.891Z",
   "sheets": 348,
-  "ready": 337,
-  "held": 11,
-  "ready_public": 329,
-  "ready_draft_not_on_site": 8,
-  "ready_never_looked_at": 305,
+  "ready": 348,
+  "held": 0,
+  "ready_public": 337,
+  "ready_draft_not_on_site": 11,
+  "ready_never_looked_at": 287,
   "centre_move_m": {
-   "sheets": 329,
-   "median": 511,
-   "over_1km": 5,
-   "over_10km": 3
+   "sheets": 337,
+   "median": 512,
+   "over_1km": 11,
+   "over_10km": 6
   },
-  "held_sheets": {
-   "Lang Son (E)": [
-    "not marked yes on the check page"
-   ],
-   "Banteai Srei (W)": [
-    "not marked yes on the check page"
-   ],
-   "Kralanh (W)": [
-    "not marked yes on the check page"
-   ],
-   "Phu Diên Châu (E)": [
-    "not marked yes on the check page"
-   ],
-   "Banteai Srei (E)": [
-    "not marked yes on the check page"
-   ],
-   "Ha-Lang (W)": [
-    "not marked yes on the check page"
-   ],
-   "Sam-Neua (E)": [
-    "not marked yes on the check page"
-   ],
-   "Savannakhet": [
-    "not marked yes on the check page"
-   ],
-   "Svay-Rieng (E)": [
-    "not marked yes on the check page"
-   ],
-   "Luân Châu": [
-    "not marked yes on the check page"
-   ],
-   "Cam Pha ouest (W)": [
-    "not marked yes on the check page"
-   ]
-  },
+  "held_sheets": {},
   "draft_sheets": [
    "Ban Khana (W)",
    "Keng Kabao",
@@ -73,7 +39,7 @@
     "status": "public",
     "live": true,
     "move_centre_m": 75543,
-    "held": true
+    "held": false
    },
    "Khong (W)": {
     "status": "public",
@@ -85,13 +51,13 @@
     "status": "public",
     "live": true,
     "move_centre_m": 74465,
-    "held": true
+    "held": false
    },
    "Banteai Srei (E)": {
     "status": "public",
     "live": true,
     "move_centre_m": 75525,
-    "held": true
+    "held": false
    },
    "Ban Khana (W)": {
     "status": "draft",
@@ -107,11 +73,17 @@
    }
   },
   "over_1km_ready": {
+   "Banteai Srei (W)": 75543,
+   "Banteai Srei (E)": 75525,
    "Khong (W)": 75521,
    "Plei Ku (E)": 75477,
+   "Kralanh (W)": 74465,
    "Kralanh (E)": 74463,
+   "Lang Son (E)": 1306,
+   "Ha-Lang (W)": 1145,
    "Phan Thiet (E)": 1067,
-   "Phan Thiet (W)": 1058
+   "Phan Thiet (W)": 1058,
+   "Phu Diên Châu (E)": 1009
   },
   "notes_proposed": {
    "Attopeu (W)": "Placed on its printed grid. Content sits about 1 km off.",
@@ -489,7 +461,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -652,7 +624,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -847,7 +819,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1130,7 +1102,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1295,7 +1267,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1430,7 +1402,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1490,7 +1462,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1610,7 +1582,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1714,10 +1686,8 @@
    "name": "Lang Son (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -1881,10 +1851,8 @@
    "name": "Banteai Srei (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 0,
    "moved_to_other_cell": true,
    "provisional": false,
@@ -1973,10 +1941,8 @@
    "name": "Kralanh (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 0,
    "moved_to_other_cell": true,
    "provisional": false,
@@ -2066,7 +2032,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -2200,10 +2166,8 @@
    "name": "Phu Diên Châu (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -2218,7 +2182,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -2590,10 +2554,8 @@
    "name": "Banteai Srei (E)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 0,
    "moved_to_other_cell": true,
    "provisional": false,
@@ -2770,10 +2732,8 @@
    "name": "Ha-Lang (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -2832,10 +2792,8 @@
    "name": "Sam-Neua (E)",
    "status": "draft",
    "live": false,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3132,10 +3090,8 @@
    "name": "Savannakhet",
    "status": "draft",
    "live": false,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3478,7 +3434,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3626,7 +3582,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3641,7 +3597,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3850,10 +3806,8 @@
    "name": "Svay-Rieng (E)",
    "status": "draft",
    "live": false,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -3866,7 +3820,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -4193,10 +4147,8 @@
    "name": "Luân Châu",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 2,
    "moved_to_other_cell": false,
    "provisional": true,
@@ -4225,10 +4177,8 @@
    "name": "Cam Pha ouest (W)",
    "status": "public",
    "live": true,
-   "held": [
-    "not marked yes on the check page"
-   ],
-   "mark": null,
+   "held": [],
+   "mark": "ok",
    "group": 1,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -4496,7 +4446,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -4646,7 +4596,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -4826,7 +4776,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
@@ -5289,7 +5239,7 @@
    "status": "public",
    "live": true,
    "held": [],
-   "mark": null,
+   "mark": "ok",
    "group": 5,
    "moved_to_other_cell": false,
    "provisional": false,
