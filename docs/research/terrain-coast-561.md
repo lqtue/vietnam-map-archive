@@ -812,3 +812,15 @@ The content is uneven. The legend shows it compiled in north-south bands: air-ph
 document (b) in the middle, which is mostly blank. The four hand points on the western band fit within 140-210 m with
 their own shift, turn (-2.3 deg) and scale (+3.5%); that is fitted to those same points, with no independent check. The
 two distinct points on the eastern band differ by 2.6 km north over 36 km. One placement cannot fit the sheet.
+
+### Kompong Som (W), bent to points: rule written before the new clicks (Tue chose this, 5 Dec)
+
+Six new points: four on the eastern band, two on the western, at places not clicked before. They join the seven old
+pairs (five places).
+
+* **Candidates** (`kso_fit_561.py`): the printed grid as in the trial; one shift-turn-scale for the whole sheet; one
+  affine; one thin-plate spline; one shift-turn-scale for each band.
+* **Score:** miss on a left-out place (a place clicked twice is left out whole).
+* **Adopt** the candidate with the lowest median, only if that median is 500 m or less and no place misses by more than
+  1,000 m (the round-two bar). Otherwise the sheet goes out on its printed grid with a note.
+* **One clean check:** the western band fitted on the four old places predicts the two new western ones.

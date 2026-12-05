@@ -19,7 +19,12 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
 <span class="k">u</span> undo · <span class="k">n</span> nothing to click here · <span class="k">Enter</span> next sheet ·
 <span class="k">x</span> leave this sheet · <span class="k">←</span><span class="k">→</span> other sheets · <span class="k">s</span> satellite / contour map / borders / relief</div>
 <script>
-const $=id=>document.getElementById(id), NEED=4;
+const $=id=>document.getElementById(id);
+// ?sheet=<id> : more points on that one sheet (round 3), at six set places; without it, the round-two list
+const ONE=new URLSearchParams(location.search).get('sheet'), ROUND=ONE?3:2, NEED=ONE?6:4;
+// places as fractions of the map frame (across, down)
+const PLACES=[['EAST side: the big river bends',.80,.39],['EAST side: the east coast',.965,.49],['EAST side: the south-east coast',.955,.744],
+ ['EAST side: top right',.84,.07],['WEST side: the large island',.08,.686],['WEST side: a river mouth on the coast',.157,.421]];
 // the four quarters the page takes you to (across, down); inside each it frames the busiest part, not blank paper
 const SPOTS=[['top left',0,0],['top right',1,0],['bottom right',1,1],['bottom left',0,1]];
 let VIEW=[];
@@ -59,21 +64,21 @@ const follow=()=>{const c=A.getCenter();B.setView([c.lat+off[0],c.lng+off[1]],A.
 A.on('move',()=>locked(follow));
 B.on('moveend',()=>locked(()=>{A.setZoom(B.getZoom(),{animate:false});const a=A.getCenter(),b=B.getCenter();off=[b.lat-a.lat,b.lng-a.lng]}));
 // this is the second round: only its own points count; earlier ones stay in the file untouched
-const mine=id=>((PT[id]||{}).pairs||[]).filter(p=>p.round==2);
+const mine=id=>((PT[id]||{}).pairs||[]).filter(p=>p.round==ROUND);
 const pairs=()=>mine(S[k].id);
 const full=o=>mine(o.id).length>=NEED;
 const LEFT='left561', left=()=>JSON.parse(localStorage.getItem(LEFT)||'[]'), leave=id=>localStorage.setItem(LEFT,JSON.stringify([...new Set([...left(),id])]));
 function aim(at){          // open TODAY by the offset of the nearest point already placed on this sheet
- const near=pairs().map(p=>[A.distance(at,toDisp(p.old_live)),p]).sort((a,b)=>a[0]-b[0])[0];
+ const near=(ONE?(PT[S[k].id]||{}).pairs||[]:pairs()).map(p=>[A.distance(at,toDisp(p.old_live)),p]).sort((a,b)=>a[0]-b[0])[0];
  if(near){const p=near[1],o=toDisp(p.old_live);off=[p.modern[0]-o[0],p.modern[1]-o[1]]}
 }
-function go(){if(!VIEW.length)return;aim(VIEW[spot%4]);A.setView(VIEW[spot%4],13,{animate:false});locked(follow)}
+function go(){if(!VIEW.length)return;const v=VIEW[spot%VIEW.length];aim(v);A.setView(v,13,{animate:false});locked(follow)}
 function say(){
  const n=pairs().length;
  $('name').textContent=S[k].name;$('pos').textContent=`sheet ${k+1} of ${S.length}`;$('done').textContent=`${S.filter(full).length} done`;
  $('pl').className='pane'+(!loading&&!half&&n<NEED?' on':'');$('pr').className='pane'+(half?' on':'');
  $('do').textContent=loading?'Loading the sheet…':half?'Now click the SAME thing on TODAY (right)':
-   n>=NEED?'4 points saved. Press Enter for the next sheet':`Point ${n+1} of ${NEED} (${SPOTS[spot%4][0]}): click something on the OLD SHEET (left)`;
+   n>=NEED?(ONE?'All 6 points saved. Tell Claude you are done.':'4 points saved. Press Enter for the next sheet'):`Point ${n+1} of ${NEED} (${(ONE?PLACES:SPOTS)[spot%(ONE?6:4)][0]}): click something on the OLD SHEET (left)`;
 }
 function draw(){
  ga.clearLayers();gb.clearLayers();
@@ -98,7 +103,8 @@ async function show(){
  const box=j.bounds.map(toDisp);
  const img=L.imageOverlay(`/ov/live/${x.id}.webp?sharp`,box).addTo(sheet);
  A.fitBounds(box,{animate:false});draw();
- img.on('load',()=>{if(my!=turn)return;VIEW=busiest(img.getElement(),box);loading=false;go();say()});say();
+ img.on('load',()=>{if(my!=turn)return;const [nw,ne,se,sw]=j.corners;        // bilinear between the live corners
+  VIEW=ONE?PLACES.map(([_,u,v])=>toDisp([0,1].map(i=>(nw[i]*(1-u)+ne[i]*u)*(1-v)+(sw[i]*(1-u)+se[i]*u)*v))):busiest(img.getElement(),box);loading=false;go();say()});say();
  const nx=S[k+1];if(nx)fetch(`/ov/live/${nx.id}.json?sharp`);
 }
 function save(){return fetch('/api/points',{method:'POST',body:JSON.stringify({id:S[k].id,name:S[k].name,pairs:(PT[S[k].id]||{}).pairs||[]})})}   // all rounds, so nothing is lost
@@ -106,11 +112,11 @@ A.on('click',e=>{if(loading||pairs().length>=NEED)return;half=toLive([e.latlng.l
 B.on('click',e=>{
  if(loading)return;if(!half){$('msg').textContent=pairs().length<NEED?'click the old sheet first':'';return}
  const a=half, c=[e.latlng.lat,e.latlng.lng], P=PT[S[k].id]||(PT[S[k].id]={name:S[k].name,pairs:[]});
- P.pairs.push({old_live:a,modern:c,view:'live',round:2,east_m:Math.round((c[1]-a[1])*111320*Math.cos(a[0]*Math.PI/180)),
+ P.pairs.push({old_live:a,modern:c,view:'live',round:ROUND,east_m:Math.round((c[1]-a[1])*111320*Math.cos(a[0]*Math.PI/180)),
    north_m:Math.round((c[0]-a[0])*110574),t:new Date().toISOString()});
  half=null;spot++;save();draw();if(pairs().length<NEED)go();
 });
-async function list(){S=(await (await fetch('/api/order')).json()).filter(x=>x.aside!=null).sort((a,b)=>a.aside-b.aside);PT=await (await fetch('/api/points')).json()}
+async function list(){S=(await (await fetch('/api/order')).json()).filter(x=>ONE?x.id==ONE:x.aside!=null).sort((a,b)=>a.aside-b.aside);PT=await (await fetch('/api/points')).json()}
 function step(d){const j=k+d;if(j<0||j>=S.length){$('msg').textContent=j<0?'this is the first sheet':
    `that was the last sheet: ${S.filter(full).length} of ${S.length} done`;return}k=j;show()}
 document.addEventListener('keydown',e=>{
