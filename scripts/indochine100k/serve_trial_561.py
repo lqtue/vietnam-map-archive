@@ -19,6 +19,11 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
 D = Path("work/indochine-100k")
 TRIAL = HERE.parents[2] / "work/indochine-100k/grid-trial-561.json"
+CHECK = TRIAL.with_name("corners-all-check-561.json")
+MOVED_CORNERS = set()                            # sheets whose trim moved when the refined corners were adopted
+if CHECK.exists() and json.loads(CHECK.read_text())["adopt"]:
+    TRIAL = TRIAL.with_name("grid-trial-561-refined.json")
+    MOVED_CORNERS = {m["sheet"] for m in json.loads(CHECK.read_text())["moved_over_12px"]}
 RAW = TRIAL.read_bytes(); SHA = hashlib.sha256(RAW).hexdigest()[:12]
 T561 = json.loads(RAW); SHEETS = {s["sheet"]: s for s in T561["sheets"]}
 SHIFT = T561["shift_m"]

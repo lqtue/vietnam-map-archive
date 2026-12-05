@@ -1,7 +1,7 @@
 """Publish package for the 348 second-edition sheets: annotation files and a what-changes report. Writes files only.
 Run from the main checkout root, after publish_live_561.mjs:
   python3 <worktree>/scripts/indochine100k/publish_561.py
-Reads grid-trial-561.json, publish-561-live.json, trial-check-561.json (Tue's marks), image sizes from the R2 host.
+Reads the trial file serve_trial_561 serves (refined corners once adopted), publish-561-live.json, trial-check-561.json (Tue's marks), image sizes from the R2 host.
 Writes <worktree>/work/indochine-100k/publish-561/{ready,held}/<map uuid>.json and publish-561-report.json.
 A sheet is held when it was listed for Tue's eye (groups 0-4 of the check page) and is not marked yes, except
 Kompong Som (W), which its written rule sends out on the printed grid with a note."""
@@ -68,6 +68,8 @@ if __name__ == "__main__":
     L = live["sheets"]; trial = S.SHEETS
     marks = {i: m["mark"] for i, m in json.loads((Path("work/indochine-100k/trial-check-561.json")).read_text()).items() if m["trial_sha"] == S.SHA}
     NAME = {s: t["name"] for s, t in trial.items()}
+    if "scale_median_px" in S.T561:                 # the mask must come from the same corners as the control points
+        R.use_corners({s: t["corners"] for s, t in trial.items()}, *S.T561["scale_median_px"][0], *S.T561["scale_median_px"][1])
     size = sizes({s: L[s]["row"] for s in trial})
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / "ready").mkdir(parents=True); (OUT / "held").mkdir()

@@ -28,6 +28,14 @@ SCAN_SIZE = {"Mu Gia (E)", "Mu Gia (W)", "Ron (W)", "Mahaxay (E)", "Mahaxay (W)"
              "Pak Hin Boun (W)", "Ban-Poung (E)", "Kompong-Cham (W)", "Phsar Oudong (W)", "Phsar Oudong (E)", "Tang Phloch (W)",
              "Tang Phloch (E)"}
 
+def use_corners(corners, w_old, h_old, w_new, h_new):
+    """Place from these corners instead of the sheet JSONs', keeping the scale derivation: the median standard
+    sheet was w_old x h_old px with the stored corners and is w_new x h_new px with these."""
+    global KX, KY
+    base = G.sheet
+    G.sheet = lambda i: {**base(i), "corners": corners[i]}
+    KX, KY = KX * w_old / w_new, KY * h_old / h_new
+
 def rectangle(sid, name):
     """(x0, x1, y0, y1) km and the rule that set it."""
     d, c = G.sheet(sid), G.CELLS[sid]
