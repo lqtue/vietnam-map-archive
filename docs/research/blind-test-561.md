@@ -1,0 +1,42 @@
+# Blind test of the published second-edition placement
+
+Rule written 5 December 2026, before the sheets were drawn, any picture fetched or any point clicked. The pass marks are
+proposed; they are fixed once Tuệ accepts them, which must be before the first click.
+
+## What is tested
+The placement in `grid-trial-561-hand.4f8a9adeaf0d.json` (published 5 December), 348 sheets. The 12 placed later by
+another rule are not in it. Nothing in the placement may change between the draw and the score.
+
+## Draw
+- Eligible: sheets with **no** earlier ground click in any points file (310).
+- 30 sheets, simple random, seed 561; the rest of the eligible list in the same random order is the reserve.
+- A sheet where fewer than 2 points can be found is left, replaced by the next in reserve, and reported.
+
+## Clicking
+- One reader (Tuệ). 3 points a sheet, in 3 of its 4 quarters (chosen at random per sheet).
+- The old sheet is shown; the reader picks a feature there, then finds it on today's satellite or map.
+- **The satellite view opens shifted** from where the placement says the spot is, by 0.8 to 2.0 km in a random direction,
+  a new shift for every point. No outline, no miss distance and no earlier point's offset is shown or used.
+- At the end 8 points, drawn at random from those clicked, are shown again (old-sheet spot marked, today's click hidden):
+  the reader's own repeatability. Reported, not part of the pass.
+
+## Score
+A point's miss is the distance from where the published sheet file (thin-plate spline) puts the clicked pixel to the
+click on today. A sheet's miss is the median of its points. The same pixel through the placement that was live before
+(`261205-561-live-before-publish.json`) gives the old miss.
+
+**Pass needs all three**
+1. **Typical:** median of the sheet misses at most **300 m**, and the upper end of its 95% interval (10,000 resamples of
+   sheets, seed 561) at most **400 m**.
+2. **Bad sheets:** at most **6 of 30** with a miss over **600 m**.
+3. **Better than before:** closer than the old placement on at least **24 of 30** sheets.
+
+With other than 30 scored sheets the counts in 2 and 3 become the same shares (20%, 80%). Fewer than 25 scored: no verdict.
+A failed part is reported as failed. These points are never used to change the placement and then re-score it.
+
+Where the marks come from: on the earlier, not-blind points the typical miss was 223 m, 8 of 35 sheets were over 500 m
+and all 35 were closer than before.
+
+## What "blind" does not cover
+The reader has seen the placement on check pages and on the site, knows the method and wrote none of the code. The
+satellite picture itself is not checked against survey control. Click error is inside the miss.
