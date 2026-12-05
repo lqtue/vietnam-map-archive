@@ -1,0 +1,237 @@
+{
+ "places": 12,
+ "west": 8,
+ "east": 4,
+ "left_out": {
+  "printed grid": {
+   "median_m": 1178,
+   "max_m": 3965
+  },
+  "one shift-turn-scale": {
+   "median_m": 1447,
+   "max_m": 3205
+  },
+  "one affine": {
+   "median_m": 1356,
+   "max_m": 3112
+  },
+  "thin-plate spline": {
+   "median_m": 447,
+   "max_m": 2046
+  },
+  "each band its own": {
+   "median_m": 333,
+   "max_m": 1418
+  }
+ },
+ "best": "thin-plate spline",
+ "adopt": false,
+ "corner_drift_m_NW_NE_SE_SW": {
+  "one shift-turn-scale": [
+   1281,
+   1722,
+   1379,
+   761
+  ],
+  "one affine": [
+   1141,
+   3104,
+   2155,
+   466
+  ],
+  "thin-plate spline": [
+   1579,
+   1009,
+   2911,
+   2100
+  ]
+ },
+ "clean_west_check_m": [
+  715,
+  16,
+  354,
+  1470
+ ],
+ "rows": [
+  {
+   "pixel": [
+    1056,
+    1596
+   ],
+   "band": "west",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 1847,
+    "one shift-turn-scale": 1964,
+    "one affine": 1366,
+    "thin-plate spline": 392,
+    "each band its own": 528
+   }
+  },
+  {
+   "pixel": [
+    4365,
+    5593
+   ],
+   "band": "east",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 3965,
+    "one shift-turn-scale": 3205,
+    "one affine": 2841,
+    "thin-plate spline": 2046,
+    "each band its own": 315
+   }
+  },
+  {
+   "pixel": [
+    2055,
+    5283
+   ],
+   "band": "west",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 621,
+    "one shift-turn-scale": 560,
+    "one affine": 96,
+    "thin-plate spline": 48,
+    "each band its own": 524
+   }
+  },
+  {
+   "pixel": [
+    1987,
+    5704
+   ],
+   "band": "west",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 253,
+    "one shift-turn-scale": 979,
+    "one affine": 436,
+    "thin-plate spline": 163,
+    "each band its own": 148
+   }
+  },
+  {
+   "pixel": [
+    5078,
+    1431
+   ],
+   "band": "east",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 1210,
+    "one shift-turn-scale": 815,
+    "one affine": 3112,
+    "thin-plate spline": 886,
+    "each band its own": 109
+   }
+  },
+  {
+   "pixel": [
+    1132,
+    2238
+   ],
+   "band": "west",
+   "new": false,
+   "left_out_m": {
+    "printed grid": 1847,
+    "one shift-turn-scale": 1804,
+    "one affine": 1346,
+    "thin-plate spline": 503,
+    "each band its own": 713
+   }
+  },
+  {
+   "pixel": [
+    2832,
+    6383
+   ],
+   "band": "west",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 542,
+    "one shift-turn-scale": 1747,
+    "one affine": 1850,
+    "thin-plate spline": 946,
+    "each band its own": 596
+   }
+  },
+  {
+   "pixel": [
+    2066,
+    5530
+   ],
+   "band": "west",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 414,
+    "one shift-turn-scale": 778,
+    "one affine": 279,
+    "thin-plate spline": 20,
+    "each band its own": 351
+   }
+  },
+  {
+   "pixel": [
+    5329,
+    5120
+   ],
+   "band": "east",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 3237,
+    "one shift-turn-scale": 2496,
+    "one affine": 1409,
+    "thin-plate spline": 1674,
+    "each band its own": 285
+   }
+  },
+  {
+   "pixel": [
+    2328,
+    5898
+   ],
+   "band": "west",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 135,
+    "one shift-turn-scale": 1322,
+    "one affine": 984,
+    "thin-plate spline": 200,
+    "each band its own": 82
+   }
+  },
+  {
+   "pixel": [
+    755,
+    4541
+   ],
+   "band": "west",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 1146,
+    "one shift-turn-scale": 1572,
+    "one affine": 1653,
+    "thin-plate spline": 1439,
+    "each band its own": 1418
+   }
+  },
+  {
+   "pixel": [
+    4588,
+    2760
+   ],
+   "band": "east",
+   "new": true,
+   "left_out_m": {
+    "printed grid": 2101,
+    "one shift-turn-scale": 805,
+    "one affine": 312,
+    "thin-plate spline": 182,
+    "each band its own": 18
+   }
+  }
+ ]
+}

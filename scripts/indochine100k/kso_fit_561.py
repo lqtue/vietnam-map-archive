@@ -1,5 +1,5 @@
 """Kompong Som (W): fit candidates to the hand points and apply the rule in docs/research/terrain-coast-561.md.
-Report only. Run from the main checkout root. Reads approve-561-points.json; writes <worktree>/work/indochine-100k/kso-fit-561.json."""
+Report only. Run from the main checkout root. Reads hand-points-561-2026-12-05-kso.json (new points); writes <worktree>/work/indochine-100k/kso-fit-561.json."""
 import json, math, os, sys
 from pathlib import Path
 import numpy as np
@@ -34,7 +34,8 @@ def spline(x, y):
 if __name__ == "__main__":
     old = R.hand_points()[SID]
     state = os.environ.get("APPROVE_STATE")                      # smoke tests read a copy and write beside it
-    now = json.loads(Path(state or "work/indochine-100k", "approve-561-points.json").read_text())[SID]["pairs"]
+    src = Path(state, "approve-561-points.json") if state else R.W / "hand-points-561-2026-12-05-kso.json"
+    now = json.loads(src.read_text())[SID]["pairs"]
     new = [p for p in now if p.get("round") == 3]
     if len(new) < 6: sys.exit(f"{len(new)} of 6 new points")
     px, mod, rnd = places(old + new)
@@ -63,6 +64,7 @@ if __name__ == "__main__":
     clean = np.linalg.norm(fit(local[west & new_place]) - miss[west & new_place], axis=1)
     out = {"places": len(px), "west": int(west.sum()), "east": int((~west).sum()), "left_out": table, "best": best, "adopt": bool(adopt), "corner_drift_m_NW_NE_SE_SW": drift,
            "clean_west_check_m": [round(float(v)) for v in clean],
-           "rows": [{"pixel": [round(float(v)) for v in p], "band": "west" if w else "east", "new": bool(n)} for p, w, n in zip(px, west, new_place)]}
+           "rows": [{"pixel": [round(float(v)) for v in p], "band": "west" if w else "east", "new": bool(n), "left_out_m": {m: round(float(res[m][i])) for m in res}}
+                    for i, (p, w, n) in enumerate(zip(px, west, new_place))]}
     (Path(state or R.W) / "kso-fit-561.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))

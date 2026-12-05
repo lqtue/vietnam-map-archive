@@ -829,3 +829,23 @@ pairs (six places).
   its own" would need two masks on one image, so it is **reported only** and cannot be adopted.
 * **Reported, not a criterion:** how far each candidate moves the four frame corners from the printed grid.
 * The click page is not blind: TODAY opens aimed from the nearest earlier click.
+
+### Kompong Som (W): result on the new clicks (5 Dec, `kso-fit-561.json`, points `hand-points-561-2026-12-05-kso.json`)
+
+12 places, 8 western and 4 eastern (the page asked for four new eastern ones; two landed there).
+
+| Candidate | Left-out median | Worst |
+|---|---|---|
+| printed grid | 1178 m | 3965 m |
+| one shift-turn-scale | 1447 m | 3205 m |
+| one affine | 1356 m | 3112 m |
+| thin-plate spline (best publishable) | 447 m | 2046 m |
+| each band its own (reported only) | 333 m | 1418 m |
+
+**Rule: not adopted** (worst place over 1,000 m). The sheet goes out on its printed grid with a note: provisional
+sketch, content off by about 1.2 km typically and up to 4 km.
+
+Clean check, western band fitted on its four old places, four new ones: 715, 16, 354, 1470 m. The earlier "western
+band fits within 140-210 m" did not hold. The eastern band alone (shift-turn-scale) predicts each of its four places
+within 315 m, so the earlier "the two eastern places disagree by 2.6 km" was a turn or stretch, not a contradiction.
+Both lines are exploratory (read after the result).
