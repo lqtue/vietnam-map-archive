@@ -860,3 +860,18 @@ that fit; the difference is under 60 m.
 
 Live annotations (337) each have an identical history copy in storage; a local copy of what is live is in
 `vma-snapshots/261205-561-live-before-publish.json`.
+
+**Dry run** (`publish-561-dryrun.log`): 340 ready, 0 refused; the writer compared every file's image size with the R2
+`info.json` (340 reads, no Worker requests). A preload refused every request that was not a read. Held: the 8 listed
+sheets not yet marked. `--method catalogue+calibration` is the closest allowed value; the shift goes in `--datum`.
+
+| Ready, against what is live now | |
+|---|---|
+| Public sheets | 329 (none moves under 100 m; 147 by 100-500 m, 172 by 500 m-1 km, 4 by 1-10 km, 6 by about 75 km) |
+| Draft sheets with no georeference yet | 11 (stay drafts; Kompong Som (W) and Ban Khana (W) are among them) |
+| Never looked at on the check page | 307 |
+
+**Public and about 75 km wrong today:** Khong (W), Kralanh (W) and (E), Banteai Srei (W) and (E), Plei Ku (E).
+
+**Not done by the writer:** accuracy notes (no field the site shows; proposed texts are in the report), the name
+corrections, catalogue region fields of the moved sheets, any Allmaps push, publishing the drafts.
