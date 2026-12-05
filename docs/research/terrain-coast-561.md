@@ -888,3 +888,16 @@ corrections, catalogue region fields of the moved sheets, any Allmaps push, publ
 
 Roll back by storing the old annotations from `vma-snapshots/261205-561-live-before-publish.json` with the same writer
 (each also has an identical history copy in storage).
+
+### Fault found by Tue on the look-over page (5 Dec): a side taken one frame line out (exploratory)
+
+**Pa-Kha (W)**, east side: the stored corners sit on the second frame line, about 20 px (170 m) outside the map edge
+(printed 2 km grid: the neatline is the inner line). The sheet passed as "standard cell" because the odd-frame rule
+only caught sides over 2.5% long. Effect: a strip of margin is drawn, and the content is squeezed by up to about 170-230 m
+at that side. The earlier "trim lines follow the map edge on the sheets drawn" was judged on pictures too small to see this.
+
+`frame_check_561.py` on the 141 sheets with a 1/3 picture, flags viewed by Claude: wrong on Pa-Kha (W) E, Cua Rao W (W) E,
+Bac-Kan (W) W, Muong-Tè (W) S and W (inside the map), Lao-Bao (E) E (smaller). It can miss a side that sits on a grid
+line inside the map. Of the 296 standard sheets, 80 have a side length 100 m or more off the median and 24 170 m or more;
+some of that is paper, some this fault. 207 sheets are unchecked. The six public sheets filed about 75 km wrong were not
+flagged. **Nothing is changed yet; the publish files still carry these errors.**
