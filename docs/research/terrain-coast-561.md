@@ -1083,3 +1083,4 @@ Trial sha cbf6a4ba04f3. Notes on the test: the page told Tuệ the old placement
 - Ban Keng Say (E) still misses by about 1.2 km, mostly north-south; it moves because it meets the rule.
 - Marks: 56 carried, the ten wait for Tuệ. Publish files: 338 ready, 10 held; the ten will go to `ready-own/`, which
   needs its own `--datum` text.
+- Corners moved since the height fit was made (largest per sheet): Dak Sut (W) 5.8 px, Son Ha (W) 4.8 px, Ban Keng Say (E) 5.9 px, Kon Plong (E) 4.4 px, Kon Plong (W) 6.0 px (the south Laos five: 4-8 px).
