@@ -11,6 +11,7 @@
   {
    "sheet": "d3f0348b-4a89-44db-8dea-07ffa755134f",
    "name": "Ban Soukhouma",
+   "printed_status": "regular survey",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -39,6 +40,13 @@
    "own_scale": 0.9991,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    644.993,
+    700.02,
+    700.0,
+    749.989
+   ],
+   "warp_gap_m": 0.2,
    "marks_checked": 14,
    "mark_miss_m_median": 10,
    "mark_miss_m_max": 42,
@@ -238,6 +246,7 @@
   {
    "sheet": "869b80fb-0d24-4570-81c6-d248221096a6",
    "name": "Ban Taphane (W)",
+   "printed_status": "regular survey",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -266,6 +275,13 @@
    "own_scale": 0.9989,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    625.015,
+    662.528,
+    850.013,
+    899.992
+   ],
+   "warp_gap_m": 0.1,
    "marks_checked": 13,
    "mark_miss_m_median": 14,
    "mark_miss_m_max": 51,
@@ -448,6 +464,7 @@
   {
    "sheet": "5785a841-b48b-45cd-a1bc-cb377b13e29b",
    "name": "Cao-Bang (E)",
+   "printed_status": "regular survey",
    "rule": "printed kilometres",
    "corners": {
     "NW": [
@@ -479,6 +496,8 @@
     -0.03,
     -0.07
    ],
+   "measured_sides_km": null,
+   "warp_gap_m": 0.1,
    "marks_checked": 2,
    "mark_miss_m_median": 4,
    "mark_miss_m_max": 4,
@@ -612,6 +631,7 @@
   {
    "sheet": "8553f73b-a048-4aae-8dab-c13de11b1a12",
    "name": "Cao-Bang (W)",
+   "printed_status": "regular survey",
    "rule": "printed kilometres",
    "corners": {
     "NW": [
@@ -643,6 +663,8 @@
     -0.09,
     -0.07
    ],
+   "measured_sides_km": null,
+   "warp_gap_m": 0.1,
    "marks_checked": 2,
    "mark_miss_m_median": 24,
    "mark_miss_m_max": 30,
@@ -776,6 +798,7 @@
   {
    "sheet": "468666e9-3c2c-4031-b226-04c1ff3baa45",
    "name": "Khong-S\u00e9done (E)",
+   "printed_status": "regular survey, stamped provisional publication",
    "rule": "printed kilometres",
    "corners": {
     "NW": [
@@ -807,6 +830,8 @@
     -0.02,
     0.0
    ],
+   "measured_sides_km": null,
+   "warp_gap_m": 0.1,
    "marks_checked": 4,
    "mark_miss_m_median": 2,
    "mark_miss_m_max": 28,
@@ -950,6 +975,7 @@
   {
    "sheet": "ea85aa42-f1b3-44e9-99ed-4dc5879d967f",
    "name": "Klong Klun",
+   "printed_status": "provisional edition, sketched from air photos",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -978,6 +1004,13 @@
    "own_scale": 1.0012,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    362.47,
+    400.008,
+    399.997,
+    450.005
+   ],
+   "warp_gap_m": 0.1,
    "marks_checked": 14,
    "mark_miss_m_median": 20,
    "mark_miss_m_max": 138,
@@ -1165,6 +1198,7 @@
   {
    "sheet": "5210e749-524c-4b66-914b-80e3f0cd8d30",
    "name": "Lov\u00e9a (W)",
+   "printed_status": "regular survey",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -1193,6 +1227,13 @@
    "own_scale": 1.0008,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    319.974,
+    362.483,
+    549.974,
+    600.012
+   ],
+   "warp_gap_m": 0.1,
    "marks_checked": 16,
    "mark_miss_m_median": 20,
    "mark_miss_m_max": 62,
@@ -1396,6 +1437,7 @@
   {
    "sheet": "bf56551b-49da-426e-8785-5cccf9a3c4e2",
    "name": "Paks\u00e9",
+   "printed_status": "regular survey",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -1424,6 +1466,13 @@
    "own_scale": 0.9978,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    659.008,
+    699.969,
+    749.969,
+    800.01
+   ],
+   "warp_gap_m": 0.1,
    "marks_checked": 13,
    "mark_miss_m_median": 16,
    "mark_miss_m_max": 45,
@@ -1612,6 +1661,7 @@
   {
    "sheet": "c76fbae8-c53c-4bd8-ba2f-b19d6700a782",
    "name": "Sisophon (W)",
+   "printed_status": "regular survey",
    "rule": "printed kilometres",
    "corners": {
     "NW": [
@@ -1643,6 +1693,8 @@
     -0.02,
     0.01
    ],
+   "measured_sides_km": null,
+   "warp_gap_m": 0.1,
    "marks_checked": 2,
    "mark_miss_m_median": 4,
    "mark_miss_m_max": 6,
@@ -1770,6 +1822,7 @@
   {
    "sheet": "01b90431-935e-403a-ac26-e4922dd0dfb5",
    "name": "Thakhek",
+   "printed_status": "provisional edition, sketched from air photos",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -1798,6 +1851,13 @@
    "own_scale": 1.0319,
    "own_scale_used": true,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    572.58,
+    624.905,
+    1000.07,
+    1049.965
+   ],
+   "warp_gap_m": 0.2,
    "marks_checked": 14,
    "mark_miss_m_median": 18,
    "mark_miss_m_max": 109,
@@ -1997,6 +2057,7 @@
   {
    "sheet": "a2aef484-09ab-4bee-9be9-bcfbc44d8501",
    "name": "Vientiane Ban Keun",
+   "printed_status": "provisional edition, mixed sources",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -2025,6 +2086,13 @@
    "own_scale": 0.9979,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    337.024,
+    399.913,
+    1080.332,
+    1163.392
+   ],
+   "warp_gap_m": 0.5,
    "marks_checked": 6,
    "mark_miss_m_median": 35,
    "mark_miss_m_max": 54,
@@ -2172,6 +2240,7 @@
   {
    "sheet": "69567212-cd47-4aeb-9c3c-ebccef3c5a18",
    "name": "Vientiane Ban Keun (W)",
+   "printed_status": "provisional edition, sketched from air photos",
    "rule": "printed marks",
    "corners": {
     "NW": [
@@ -2200,6 +2269,13 @@
    "own_scale": 0.9988,
    "own_scale_used": false,
    "size_minus_printed_km": null,
+   "measured_sides_km": [
+    325.049,
+    362.498,
+    1080.016,
+    1149.919
+   ],
+   "warp_gap_m": 0.2,
    "marks_checked": 10,
    "mark_miss_m_median": 9,
    "mark_miss_m_max": 32,

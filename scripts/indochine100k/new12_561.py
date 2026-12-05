@@ -178,6 +178,7 @@ def place():
             x0, x1, y0, y1 = PRINTED[name]
             rule, setting = "printed kilometres", []
             size_gap = [round(float(w - (x1 - x0)), 2), round(float(h - (y1 - y0)), 2)]
+            raw = None
         else:
             Mx = affine(q, w, h)
             rel = lambda pt: np.r_[pt, 1] @ Mx
@@ -219,8 +220,13 @@ def place():
             m115 = round(float(((x1 if M115[name] == "E" else x0) - 700) * 1000))
         f = ground(M)                                            # M in km from here
         gap, nine, ll = R.warp_gap(f, q)
-        out.append({"sheet": sid, "name": name, "rule": rule, "corners": q, "frame_km": [round(float(v), 3) for v in (x0, x1, y0, y1)],
-                    "own_scale": round(scale, 4), "own_scale_used": used != 1.0, "size_minus_printed_km": size_gap,
+        # read from each title block, 5 December 2026
+        STATUS = {"Klong Klun": "provisional edition, sketched from air photos", "Thakhek": "provisional edition, sketched from air photos",
+                  "Vientiane Ban Keun (W)": "provisional edition, sketched from air photos",
+                  "Vientiane Ban Keun": "provisional edition, mixed sources", "Khong-Sédone (E)": "regular survey, stamped provisional publication"}
+        out.append({"sheet": sid, "name": name, "printed_status": STATUS.get(name, "regular survey"), "rule": rule, "corners": q, "frame_km": [round(float(v), 3) for v in (x0, x1, y0, y1)],
+                    "own_scale": round(scale, 4), "own_scale_used": used != 1.0, "size_minus_printed_km": size_gap, "measured_sides_km": [round(float(v), 3) for v in raw] if raw else None,
+                    "warp_gap_m": round(gap, 1),
                     "marks_checked": len(misses), "mark_miss_m_median": round(float(np.median([abs(v[2]) for v in misses]))) if misses else None,
                     "mark_miss_m_max": round(float(max(abs(v[2]) for v in misses))) if misses else None,
                     "misses": [[a, b, round(c)] for a, b, c in misses], "meridian115_m": m115,
