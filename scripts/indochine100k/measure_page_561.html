@@ -15,13 +15,14 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
  <div class="pane" id="pl"><b>OLD SHEET<span id="shape"></span></b><div class="map" id="old"></div></div>
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
-<div id="keys"><b>TODAY shows the wrong place? Drag the right map until it matches.</b><br>Towns: crossroads, stations, bridges, temples, forts. Hills: stream forks, tops (the right side shows the height under your mouse), bends of a border. Not river bends. Scroll to zoom, drag to move.<br>
+<div id="keys"><b>TODAY shows the wrong place? Drag the right map until it matches.</b><br><span id="hint">Towns: crossroads, stations, bridges, temples, forts. Hills: stream forks, tops (the right side shows the height under your mouse), bends of a border. Not river bends. Scroll to zoom, drag to move.</span><br>
 <span class="k">u</span> undo · <span class="k">n</span> nothing to click here · <span class="k">Enter</span> next sheet ·
 <span class="k">x</span> leave this sheet · <span class="k">←</span><span class="k">→</span> other sheets · <span class="k">s</span> satellite / contour map / borders / relief</div>
 <script>
 const $=id=>document.getElementById(id);
 // ?sheet=<id> : more points on that one sheet (round 3), at six set places; without it, the round-two list
 const ONE=new URLSearchParams(location.search).get('sheet'), ROUND=ONE?3:2, NEED=ONE?6:4;
+if(ONE)$('hint').textContent='Pick a sharp spot you are sure of: a side stream joining, a tip of coast or island, a road junction. A tight bend of the big river is fine if it looks the same today. Scroll to zoom, drag to move.';
 // places as fractions of the map frame (across, down)
 const PLACES=[['EAST side: the big river bends',.80,.39],['EAST side: the east coast',.965,.49],['EAST side: the south-east coast',.955,.744],
  ['EAST side: top right',.84,.07],['WEST side: the large island',.08,.686],['WEST side: a river mouth on the coast',.157,.421]];
