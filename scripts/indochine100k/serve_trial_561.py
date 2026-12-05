@@ -2,7 +2,8 @@
 Run from the main checkout root:
   python3 <worktree>/scripts/indochine100k/serve_trial_561.py              -> http://127.0.0.1:8799/
   python3 <worktree>/scripts/indochine100k/serve_trial_561.py --missing    count sheets with no picture on this machine
-  python3 <worktree>/scripts/indochine100k/serve_trial_561.py --fetch first|all   download those pictures (R2 domain only)
+  python3 <worktree>/scripts/indochine100k/serve_trial_561.py --fetch batch|first|all   download those pictures (R2 domain only)
+  (batch = only the first-batch sheets; first adds their neighbours)
 Each sheet is warped from the file's own 9 points with an order-2 fit, so what is shown is what the file would publish.
 Pictures come from scans already on this machine; the server itself never downloads. Marks go to
 work/indochine-100k/trial-check-561.json (TRIAL_STATE=dir to try the page without touching it), each with the
@@ -171,7 +172,10 @@ def fetch(which):
 
 def missing(which):
     first = [s for s in queue() if group(SHEETS[s]) < 5]
-    ids = queue() if which == "all" else list(dict.fromkeys(first + [n for s in first for n in neighbours(s)]))
+    if which == "batch": ids = first
+    elif which == "first": ids = list(dict.fromkeys(first + [n for s in first for n in neighbours(s)]))
+    elif which == "all": ids = queue()
+    else: sys.exit(f"unknown set {which!r}: batch, first or all")
     return [s for s in ids if source(s) is None]
 
 if __name__ == "__main__":
