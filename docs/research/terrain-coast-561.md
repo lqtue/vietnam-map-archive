@@ -1007,3 +1007,20 @@ After round two (147 of 148 corners; Lang Son (E) NW not found) I found two thin
 
 One page of five pictures; the instruction adds: two lines close together, take the one that runs on into the box.
 Answers replace earlier ones, whichever line is clicked. Nothing earlier is edited.
+
+### Hand corners: result (5 Dec 2026)
+
+- 151 of 152 corners clicked over three rounds (38 sheets; click noise on 9 repeats at most 1.6 px). Lang Son (E) NW not
+  found: completed as a parallelogram.
+- **Check 1:** 13 sheets stay over 13.8 px from a parallelogram (14-24 px). I looked at the clicks on all 13: each sits
+  on its corner, so the unevenness is in the print or scan.
+- **Check 2:** hand-point median 223 m with the refined corners, 223 m with the hand corners (pass). Only two of the
+  hand-clicked sheets have hand points: Savannakhet 182 -> 195 m, Svay-Rieng (E) 79 -> 83 m.
+- **Check 3:** Pa-Kha (W) mask east edge at x 4737 (pass).
+- **Trial from the final corners** (`grid-trial-561-hand.json`, sha 4f8a9adeaf0d): against the stored corners,
+  standard sheets (296) with a side 12 px off 80 -> 62, 20 px off 24 -> 14; hand points median 231 -> 223 m, 75th
+  percentile 540 -> 525 m. Seven corner-error sheets are now fitted to their printed frame.
+- **Open:** Lang Son (E) SE sits on the lower of two lines in all three rounds; the SW corner is on the upper one, which
+  is the line into the 1500K box. The click is kept, as the rule says. Choosing the upper line would move that sheet's
+  SE and NW corners by 173 m and leave the other two and the centre.
+- Marks: 32 carried, 11 sheets to look at again. Publish files rebuilt: 337 ready, 11 held, none applied.

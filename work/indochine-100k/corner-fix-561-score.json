@@ -1,0 +1,69 @@
+{
+ "clicked": 151,
+ "unfound": [
+  [
+   "Lang Son (E)",
+   "NW"
+  ]
+ ],
+ "filled_as_parallelogram": [
+  [
+   "Lang Son (E)",
+   "NW"
+  ]
+ ],
+ "sheets_left_on_refined_corners": [],
+ "sheet_misses_m_before_after": {
+  "Savannakhet": [
+   182,
+   195
+  ],
+  "Svay-Rieng (E)": [
+   79,
+   83
+  ]
+ },
+ "noise_px": [
+  1.1,
+  1.1,
+  0.5,
+  0.7,
+  1.6,
+  1.4,
+  1.4,
+  0.0,
+  0.7
+ ],
+ "check1_skew_over_13_8px": {
+  "Bi-Nhi (W)": 22.1,
+  "Hà Giang (W)": 20.4,
+  "Lao-Bao (E)": 19.1,
+  "Lao-Kay (E)": 19.0,
+  "Lao-Kay (W)": 16.3,
+  "Luc-An-Chau (W)": 23.6,
+  "Muong Het (E)": 18.5,
+  "Pa-Kha (W)": 16.3,
+  "Pha Bo (E)": 19.2,
+  "Qui Nhon (W)": 20.2,
+  "Thanh Hoa (W)": 15.6,
+  "Thât Khê (E)": 16.5,
+  "Tu Lê (E)": 14.3
+ },
+ "check2_hand_median_m": [
+  223,
+  223
+ ],
+ "check3_pakha_east_x": [
+  4737,
+  4737
+ ],
+ "fitted_to_printed_frame": [
+  "Cam Pha ouest (W)",
+  "Ha-Lang (W)",
+  "Lang Son (E)",
+  "Phu Diên Châu (E)",
+  "Sam-Neua (E)",
+  "Savannakhet",
+  "Svay-Rieng (E)"
+ ]
+}

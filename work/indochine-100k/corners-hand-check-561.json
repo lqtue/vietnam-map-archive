@@ -1,0 +1,331 @@
+{
+ "standard_sheets": 296,
+ "sides_off_12px_stored_then_new": [
+  80,
+  62
+ ],
+ "sides_off_20px_stored_then_new": [
+  24,
+  14
+ ],
+ "hand_points": 126,
+ "median_p75_m_stored": [
+  231,
+  540
+ ],
+ "median_p75_m_new": [
+  223,
+  525
+ ],
+ "rules_changed": [
+  "Cam Pha ouest (W)",
+  "Ha-Lang (W)",
+  "Lang Son (E)",
+  "Phu Diên Châu (E)",
+  "Sam-Neua (E)",
+  "Savannakhet",
+  "Svay-Rieng (E)"
+ ],
+ "moved_over_12px": [
+  {
+   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+   "name": "Phnom Penh (W)",
+   "worst_px": 18.6
+  },
+  {
+   "sheet": "10e6a00f-2aea-42d1-8c41-370fc0993099",
+   "name": "Muong-Tè (W)",
+   "worst_px": 31.2
+  },
+  {
+   "sheet": "1eda9df3-4ee3-4555-92a8-47c50b447fc3",
+   "name": "Phnom Leach",
+   "worst_px": 24.5
+  },
+  {
+   "sheet": "1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f",
+   "name": "Van Trinh",
+   "worst_px": 19.4
+  },
+  {
+   "sheet": "287d7a08-d14e-4186-a0e3-e31c1456a4e2",
+   "name": "Bac-Kan (W)",
+   "worst_px": 20.0
+  },
+  {
+   "sheet": "2b6b8fad-f328-4f42-8fe2-21a8bc09d947",
+   "name": "Phnom Penh (W)",
+   "worst_px": 20.4
+  },
+  {
+   "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+   "name": "Battambang (W)",
+   "worst_px": 29.5
+  },
+  {
+   "sheet": "435063e2-5b8d-4a42-a8cd-d2b1e176592c",
+   "name": "Bi-Nhi (W)",
+   "worst_px": 32.3
+  },
+  {
+   "sheet": "452e84c2-e679-4075-b281-bbe4aea41154",
+   "name": "Dak To (E)",
+   "worst_px": 31.6
+  },
+  {
+   "sheet": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
+   "name": "Vinh (W)",
+   "worst_px": 25.1
+  },
+  {
+   "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
+   "name": "Lang Son (E)",
+   "worst_px": 220.5
+  },
+  {
+   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+   "name": "Mon-Cay (E)",
+   "worst_px": 32.0
+  },
+  {
+   "sheet": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
+   "name": "Banteai Srei (W)",
+   "worst_px": 24.1
+  },
+  {
+   "sheet": "59b7ab12-6586-4aec-9e3a-55b5fb6624de",
+   "name": "Hai Phong (E)",
+   "worst_px": 17.1
+  },
+  {
+   "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
+   "name": "Kralanh (W)",
+   "worst_px": 23.8
+  },
+  {
+   "sheet": "5e1ca3a9-4e94-4ec4-976a-86c13ad12b27",
+   "name": "Kratié (E)",
+   "worst_px": 15.3
+  },
+  {
+   "sheet": "60a3de16-8bb6-4827-9b1b-d51a50320689",
+   "name": "Lôc Ninh (E)",
+   "worst_px": 18.2
+  },
+  {
+   "sheet": "60b8180d-71de-4402-b994-d44b6e4a2c85",
+   "name": "Poste du Lac",
+   "worst_px": 32.0
+  },
+  {
+   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "name": "Phu Diên Châu (E)",
+   "worst_px": 206.2
+  },
+  {
+   "sheet": "69914af7-ac7d-41d4-b1ed-517f3a33fee9",
+   "name": "Ban Mé Thuot (E)",
+   "worst_px": 12.9
+  },
+  {
+   "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
+   "name": "Cua Rao W (W)",
+   "worst_px": 19.9
+  },
+  {
+   "sheet": "7530d40e-cbb0-4521-b12a-c99acffec27d",
+   "name": "Nam Dinh (W)",
+   "worst_px": 12.9
+  },
+  {
+   "sheet": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+   "name": "Banteai Srei (E)",
+   "worst_px": 21.9
+  },
+  {
+   "sheet": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3",
+   "name": "Battambang (E)",
+   "worst_px": 27.6
+  },
+  {
+   "sheet": "7e292f27-1cd0-404a-ae59-5258900d5d54",
+   "name": "Thanh-Ba (E)",
+   "worst_px": 27.5
+  },
+  {
+   "sheet": "826a2182-bc32-4fa7-babe-59c784ec1440",
+   "name": "Muong-Phine (E)",
+   "worst_px": 21.7
+  },
+  {
+   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "name": "Ha-Lang (W)",
+   "worst_px": 194.9
+  },
+  {
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "name": "Sam-Neua (E)",
+   "worst_px": 194.9
+  },
+  {
+   "sheet": "8714ef04-fd0b-44be-a324-1fefd2db9976",
+   "name": "Trang Bang (W)",
+   "worst_px": 24.8
+  },
+  {
+   "sheet": "8be86779-1fe3-4aa6-a942-49ec733795e9",
+   "name": "Van Gia (E)",
+   "worst_px": 16.8
+  },
+  {
+   "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+   "name": "Cam Ranh (E)",
+   "worst_px": 28.5
+  },
+  {
+   "sheet": "8f06c5b2-807b-4501-9f5c-c2bedcde85c1",
+   "name": "Bai-Thuong (W)",
+   "worst_px": 27.9
+  },
+  {
+   "sheet": "8fcd3ac5-7661-4284-9e43-d9dbcd5213fc",
+   "name": "Bac-Ninh (W)",
+   "worst_px": 31.2
+  },
+  {
+   "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
+   "name": "Pak-Seng (W)",
+   "worst_px": 19.0
+  },
+  {
+   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
+   "name": "Savannakhet",
+   "worst_px": 209.8
+  },
+  {
+   "sheet": "a14c47f9-37a0-4118-955a-b5adea93cb4e",
+   "name": "Pak Hin Boun (W)",
+   "worst_px": 14.8
+  },
+  {
+   "sheet": "aa3c4bcb-9070-40dc-8ce0-9bd098429f28",
+   "name": "Beng Lovéa (E)",
+   "worst_px": 24.1
+  },
+  {
+   "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
+   "name": "Luc-An-Chau (W)",
+   "worst_px": 16.8
+  },
+  {
+   "sheet": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f",
+   "name": "Mimot (W)",
+   "worst_px": 39.1
+  },
+  {
+   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
+   "name": "Svay-Rieng (E)",
+   "worst_px": 599.6
+  },
+  {
+   "sheet": "b99455b8-0b70-4dee-9457-071f7cf6e73d",
+   "name": "Lao-Bao (E)",
+   "worst_px": 24.5
+  },
+  {
+   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
+   "name": "Keng Kabao",
+   "worst_px": 12.1
+  },
+  {
+   "sheet": "bccf5524-8214-4088-8453-2395a08927a4",
+   "name": "Thât Khê (E)",
+   "worst_px": 28.1
+  },
+  {
+   "sheet": "bf9b52c4-b626-4171-87c0-c1e538fdccbe",
+   "name": "Sisophon (E)",
+   "worst_px": 22.1
+  },
+  {
+   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+   "name": "Phan Rang (E)",
+   "worst_px": 16.4
+  },
+  {
+   "sheet": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
+   "name": "Luân Châu",
+   "worst_px": 21.0
+  },
+  {
+   "sheet": "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e",
+   "name": "Cam Pha ouest (W)",
+   "worst_px": 76.5
+  },
+  {
+   "sheet": "c6e8df0d-5d66-4675-a9a0-c89c00ea87b2",
+   "name": "Thanh-Ba (W)",
+   "worst_px": 15.5
+  },
+  {
+   "sheet": "c8846603-1059-4d7f-be78-75708191e447",
+   "name": "Tô Bông",
+   "worst_px": 20.0
+  },
+  {
+   "sheet": "cbc3475a-6518-49a6-a930-867fdacc6ca0",
+   "name": "Bong Son (E)",
+   "worst_px": 30.3
+  },
+  {
+   "sheet": "d5139795-2c78-4159-a376-0ef11f1c0f46",
+   "name": "Trapéang Chong (E)",
+   "worst_px": 17.8
+  },
+  {
+   "sheet": "d7a35019-ec33-4418-8733-334ee1e4d313",
+   "name": "Ninh Binh (E)",
+   "worst_px": 24.8
+  },
+  {
+   "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
+   "name": "Tu Lê (E)",
+   "worst_px": 21.1
+  },
+  {
+   "sheet": "dd513b9b-d4de-439e-9a49-694827a647f6",
+   "name": "Bao-Lac (W)",
+   "worst_px": 27.6
+  },
+  {
+   "sheet": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
+   "name": "Phnom Deck (E)",
+   "worst_px": 22.2
+  },
+  {
+   "sheet": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a",
+   "name": "Mimot (E)",
+   "worst_px": 27.6
+  },
+  {
+   "sheet": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
+   "name": "Ha Tinh (W)",
+   "worst_px": 27.3
+  },
+  {
+   "sheet": "f4201ba5-30de-46e8-8ae6-b109b9dc6f41",
+   "name": "Kompong Thom (W)",
+   "worst_px": 24.3
+  },
+  {
+   "sheet": "f7aeeae2-162a-4f1f-96f7-ba6a62b82d44",
+   "name": "Son Tây (W)",
+   "worst_px": 15.0
+  },
+  {
+   "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
+   "name": "Pa-Kha (W)",
+   "worst_px": 21.9
+  }
+ ]
+}
