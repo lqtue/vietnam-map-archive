@@ -1,0 +1,61 @@
+name,number,half,year,colour,corner_style,grade_fit,resid_m,box_off_km
+Phu - Gia,126,whole,1900,colour,O: other,pass,11.3,2.72
+Thakhek,112,whole,1926,colour,K: double rule + km corner mark,residual over 30 m,50.2,3.93
+Plaine des Jarres (W),77,W,1922,colour,K: double rule + km corner mark,pass,6.0,1.33
+Ron (W),111,W,1912,colour,O: other,not on page,,
+Vang - Vieng (W),84,W,1937,colour,O: other,held: misfiling suspect,,
+Bac - Ninh (E),38,E,1904,colour,"T: title sheet, plain west edge",pass,10.0,1.13
+Muong -Soui (E),76,E,1933,colour,"T: title sheet, plain west edge",pass,17.5,1.12
+Bac - Ninh (W),38,W,1904,colour,K: double rule + km corner mark,pass,8.2,1.02
+Tuy -Hoa,174,whole,1927,colour,K: double rule + km corner mark,pass; centre over 5 km from box,9.5,37.57
+Phu - Diên (E),88,E,1911,colour,"T: title sheet, plain west edge",held: misfiling suspect,,
+Tuyên-Quang (W),26,W,1908,colour,K: double rule + km corner mark,pass,11.0,0.52
+Cao - Bang (W),9,W,1906,colour,K: double rule + km corner mark,pass,9.5,4.52
+Cap Pak - Loung,40 bis,whole,1906,colour,K: double rule + km corner mark,pass,22.6,0.29
+Ban Sot (E),101,E,1923,colour,O: other,too few points,,
+Plaine des Jarres (E),77,E,1922,colour,"T: title sheet, plain west edge",residual over 30 m,102.1,1.11
+Quang Ngai,144,whole,1938,colour,O: other,residual over 30 m; centre over 5 km from box,32.4,10.42
+An - Châu (E),39,E,1905,colour,"T: title sheet, plain west edge",pass,18.9,1.11
+Mon - Cay (E),40,E,1916,colour,"T: title sheet, plain west edge",pass,15.0,0.8
+Muong- Phine (E),123,E,1913,colour,"T: title sheet, plain west edge",pass,17.0,1.23
+Muong - May (W),92,W,1934,colour,K: double rule + km corner mark,pass,13.4,0.87
+Lai- Châu (W),14,W,1934,colour,K: double rule + km corner mark,pass,12.6,0.62
+Poulo-Gambir,166 bis,whole,1924,colour,K: double rule + km corner mark,pass; centre over 5 km from box,7.6,752.28
+Phan - Rang (E),214,E,1925,colour,"T: title sheet, plain west edge",pass,18.8,1.78
+Stung - Treng (W),162,W,1935,colour,K: double rule + km corner mark,not on page,,
+Luc- An - Chau (W),16,W,1909,mostly plain,K: double rule + km corner mark,pass,11.3,1.03
+Song- Khone (W),122,W,1914,colour,K: double rule + km corner mark,pass,12.7,1.08
+Phong -Saly (W),21,W,1938,colour,K: double rule + km corner mark,pass,15.1,1.09
+Keng-Kabao,116,whole,1926,colour,K: double rule + km corner mark,pass,4.2,1.62
+Phong -Saly (E),21,E,1938,colour,"T: title sheet, plain west edge",pass,25.4,0.86
+Tourane (E),132,E,1922,colour,"T: title sheet, plain west edge",pass,22.9,1.43
+Thanh-Ba (W),36,W,1910,colour,K: double rule + km corner mark,pass,23.2,0.83
+Muong -Soui (W),76,W,1933,colour,K: double rule + km corner mark,pass,8.5,0.78
+Mahaxay (E),113,E,1923,colour,"T: title sheet, plain west edge",pass,26.1,1.57
+Lai-Châu (E),14,E,1934,colour,"T: title sheet, plain west edge",pass,13.6,1.32
+Ban - Tur (W),165,W,1932,colour,K: double rule + km corner mark,pass,10.7,1.26
+Yên - Minh (W),2,W,1906,colour,K: double rule + km corner mark,pass,23.4,1.02
+Qui - Nhon,166,whole,1927,colour,K: double rule + km corner mark,pass,28.9,1.19
+Cao -Bang (E),9,E,1906,colour,"T: title sheet, plain west edge",pass,12.0,4.94
+Ke-Bang (W),114,W,1912,colour,K: double rule + km corner mark,not on page,,
+Porong (W),178,W,1925,colour,K: double rule + km corner mark,pass,19.2,0.9
+Bong - Son (W),150,W,1938,colour,K: double rule + km corner mark,pass,6.8,1.14
+Ke-Bang (E),114,E,1912,colour,K: double rule + km corner mark,pass,8.0,0.78
+Vang - Vieng (E),84,E,1937,colour,"T: title sheet, plain west edge",held: misfiling suspect,,
+Poulo - Canton (E),138,E,1907,colour,"T: title sheet, plain west edge",pass,10.7,1.63
+Lao -Bao (W),124,W,1915,colour,K: double rule + km corner mark,pass,12.6,1.29
+Phu My (E),158,E,1933,colour,"T: title sheet, plain west edge",pass,6.0,1.53
+Tu - Lê (W),24,W,1909,colour,K: double rule + km corner mark,pass,4.2,0.33
+Phan - Rang (W),214,W,1925,colour,K: double rule + km corner mark,pass,0.0,2.41
+Lao - Kay (W),15,W,1909,colour,K: double rule + km corner mark,pass,17.0,1.21
+Saigon -Thu-Duc (W),221,W,1943,colour,K: double rule + km corner mark,pass,28.8,1.52
+Saravane (E),134,E,1932,colour,"T: title sheet, plain west edge",pass,28.9,1.76
+Vientiane Ban Keun,99-107,whole,1939,colour,O: other,residual over 30 m; centre over 5 km from box,52.7,9.53
+Poulo - Canton (W),138,W,1907,colour,K: double rule + km corner mark,pass,20.4,1.11
+Bong - Son (E),150,E,1938,colour,"T: title sheet, plain west edge",pass,7.6,1.67
+Battambang (W),167,W,1947,colour,O: other,pass,9.5,1.32
+Ba -Xa (E),29,E,1906,mostly plain,"T: title sheet, plain west edge",pass,6.0,0.96
+Kralanh (E),159,E,1917,colour,"T: title sheet, plain west edge",held: misfiling suspect,,
+Ma-Li-Po,1,whole,1907,colour,K: double rule + km corner mark,pass,28.2,0.17
+Hanoi (E),49,E,1905,colour,K: double rule + km corner mark,pass,6.0,1.16
+Xieng - Thouang (E),85,E,1922,colour,O: other,held: misfiling suspect,,
