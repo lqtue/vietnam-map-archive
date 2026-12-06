@@ -148,3 +148,8 @@ if __name__ == "__main__":
     dev = json.loads((W / "corner-dev.json").read_text())
     if sys.argv[1] == "dev":
         score(dev)
+    elif sys.argv[1] == "test":  # run once; bars in docs/research/place-61-325.md
+        r = score(json.loads((W / "corner-test.json").read_text()))
+        r["pass"] = bool(r["median"] <= 8 and r["p90"] <= 30 and r["all4_50"] >= 0.9 * r["sheets"])
+        (W / "corner-test-score.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))
+        print("PASS" if r["pass"] else "FAIL")
