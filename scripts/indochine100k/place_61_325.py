@@ -290,9 +290,14 @@ def serve():
                         x0 = int(min(max(float(q["x"]) + float(q["dx"]), 0), max(size[0] - WIN_W, 0)))
                         y0 = int(min(max(float(q["y"]) + float(q["dy"]), 0), max(size[1] - WIN_H, 0)))
                     corner = c[1] if c[0] == "corner" else None
+                    if corner:
+                        left = sum(1 for t in sheets if len(P["sheets"].get(t["id"], {}).get("pairs", [])) >= 3
+                                   and not P["sheets"][t["id"]].get("frame_done"))
+                    else:
+                        left = sum(1 for t in sheets if not t.get("unfittable") and not P["sheets"].get(t["id"], {}).get("done"))
                     return self.send(200, json.dumps({
                         "sid": s["id"], "name": s["name"], "n": n_done + 1, "of": len([t for t in sheets if not t.get("unfittable")]),
-                        "mode": "corner" if corner else "cross", "corner": corner, "have": len(rec.get("frame", {})) if corner else len(rec["pairs"]),
+                        "mode": "corner" if corner else "cross", "left": left, "corner": corner, "have": len(rec.get("frame", {})) if corner else len(rec["pairs"]),
                         "line_lon": 0 if corner else c[0], "line_lat": 0 if corner else c[1], "x0": x0, "y0": y0, "w": WIN_W, "h": WIN_H,
                         "aim": [xy[0] - x0, xy[1] - y0], "aim_abs": [xy[0], xy[1]], "size": size}).encode(), "application/json")
             if u == "/crop":

@@ -16,7 +16,7 @@ let S=null;
 async function load(q=''){
   const r=await fetch('/state'+q);S=await r.json();
   if(S.end){document.body.innerHTML='<h2 style="padding:20px">No sheet left right now ('+S.done+' done). More pictures are still arriving: reload this page in a minute. If it stays empty, tell Claude.</h2>';return}
-  title.textContent=S.name+(S.mode=='corner'?'  ·  frame corner '+(S.have+1)+' of 4':'  ·  sheet '+S.n+' of '+S.of);
+  title.textContent=S.name+(S.mode=='corner'?'  ·  frame corner '+(S.have+1)+' of 4':'  ·  point '+(S.have+1))+'  ·  '+S.left+' sheets left (this one included)';
   const lab=(v)=>{const g=Math.floor(v+1e-6),m=Math.round((v-g)*100);return m==0?g+'ᴳ':g+'ᴳ'+m+"'"};
   if(S.mode=='corner')info.innerHTML='<br>Click the <b>'+S.corner+'</b> corner of the map frame: the inner corner of the thick double line that bounds the map. (Small map: click it to move the view. n = cannot see it, u = undo, x = skip this sheet.)';
   else info.innerHTML='<br>Find the line across the map marked <b>'+lab(S.line_lat)+'</b> and the line up and down marked <b>'+lab(S.line_lon)+'</b> (marks at the map edge). In the small map, the red dashed lines show roughly where they are: click that small map to move the big view there. <b>Then click where the two lines cross.</b>';
