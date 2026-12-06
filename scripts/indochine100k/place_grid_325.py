@@ -118,10 +118,35 @@ def main():
         o = np.array(offs)
         c_rows.append(dict(id=s["id"], name=s["name"], n=len(feats), median_off_m=[round(float(np.median(o[:, 0])) * 1000), round(float(np.median(o[:, 1])) * 1000)],
                            worst_km=round(float(np.abs(o).max()), 2)))
+    # D: cell identity against the 2nd edition's cells (grid-cells-561.json, all 348 trial rows incl. drafts; false origin 700/1000 km)
+    cells2 = {}
+    for r in json.loads((ROOT / "grid-cells-561.json").read_text())["rows"]:
+        cells2.setdefault((round(r["x_left"] - 700, 1), round(r["y_bottom"] - 1000, 1)), []).append(r["name"])
+    def cell(x, y):
+        return (round(CW * math.floor(x / CW), 1), round(CH * math.floor(y / CH), 1))
+    for r in rows:
+        xs, ys = [g["km"][0] for g in r["gcps"]], [g["km"][1] for g in r["gcps"]]
+        r["cell"] = cell((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+        r["second_in_cell"] = cells2.get(r["cell"], [])
+    # E: joins. Live sheets' cells from their corner points; a new sheet bordering an off-grid live sheet needs a look.
+    for c in c_rows:
+        feats = live["ann"][c["id"]]["items"][0]["body"]["features"]
+        k = np.mean([km(*f["geometry"]["coordinates"]) for f in feats], 0)
+        c["cell"] = cell(*k)
+    off_live = {tuple(c["cell"]): c for c in c_rows if c["worst_km"] > SNAP}
+    for r in rows:
+        x, y = r["cell"]
+        r["borders_off_grid_live"] = [off_live[n]["name"] for n in [(round(x + CW, 1), y), (round(x - CW, 1), y), (x, y + CH), (x, y - CH)] if n in off_live]
     ga = [r["grade_miss_m"]["median"] for r in rows]
     tw = [math.hypot(r["twin"]["east_m"], r["twin"]["north_m"]) for r in rows if r["twin"]]
     lo = np.array([r["median_off_m"] for r in c_rows if r["worst_km"] <= SNAP])
-    summary = dict(placed=len(rows), not_placed=notplaced,
+    ok = [r for r in rows if r["grade_fit_status"].startswith("pass")]
+    summary = dict(placed=len(rows), placed_fit_passes=len(ok),
+                   placed_fit_failed=[(r["name"], r["grade_fit_status"]) for r in rows if not r["grade_fit_status"].startswith("pass")],
+                   not_placed=notplaced,
+                   D_cell=dict(no_2nd_edition_sheet_in_cell=[(r["name"], r["cell"]) for r in rows if not r["second_in_cell"]],
+                               pairs=[(r["name"], r["second_in_cell"]) for r in rows]),
+                   E_joins_to_look_at=[(r["name"], r["borders_off_grid_live"]) for r in rows if r["borders_off_grid_live"]],
                    with_dropped_corner=[(r["name"], r["dropped"]) for r in rows if r["dropped"]],
                    widened=[(r["name"], r["notes"]) for r in rows if r["notes"]],
                    A_grade_miss_m=dict(median_of_sheet_medians=round(float(np.median(ga))), worst_sheet=max(rows, key=lambda r: r["grade_miss_m"]["max"])["name"],

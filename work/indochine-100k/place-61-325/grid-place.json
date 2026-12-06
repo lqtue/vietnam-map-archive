@@ -1,6 +1,21 @@
 {
  "summary": {
   "placed": 49,
+  "placed_fit_passes": 46,
+  "placed_fit_failed": [
+   [
+    "Thakhek",
+    "residual over 30 m"
+   ],
+   [
+    "Plaine des Jarres (E)",
+    "residual over 30 m"
+   ],
+   [
+    "Vientiane Ban Keun",
+    "residual over 30 m; centre over 5 km from box"
+   ]
+  ],
   "not_placed": [
    {
     "id": "08d92d98-fbff-4e65-9e43-71d2613c8826",
@@ -17,6 +32,505 @@
     "name": "Quang Ngai",
     "why": "2 corners off the grid"
    }
+  ],
+  "D_cell": {
+   "no_2nd_edition_sheet_in_cell": [
+    [
+     "Thakhek",
+     [
+      -112.5,
+      0.0
+     ]
+    ],
+    [
+     "Tuy -Hoa",
+     [
+      375.0,
+      -450.0
+     ]
+    ],
+    [
+     "Cao - Bang (W)",
+     [
+      0.0,
+      600.0
+     ]
+    ],
+    [
+     "Cap Pak - Loung",
+     [
+      225.0,
+      450.0
+     ]
+    ],
+    [
+     "Poulo-Gambir",
+     [
+      375.0,
+      -400.0
+     ]
+    ],
+    [
+     "Cao -Bang (E)",
+     [
+      37.5,
+      600.0
+     ]
+    ],
+    [
+     "Ke-Bang (E)",
+     [
+      37.5,
+      0.0
+     ]
+    ],
+    [
+     "Tu - Lê (W)",
+     [
+      -225.0,
+      500.0
+     ]
+    ]
+   ],
+   "pairs": [
+    [
+     "Thakhek",
+     []
+    ],
+    [
+     "Plaine des Jarres (W)",
+     [
+      "Khang Khai (W)"
+     ]
+    ],
+    [
+     "Bac - Ninh (E)",
+     [
+      "Bac-Ninh (E)"
+     ]
+    ],
+    [
+     "Muong -Soui (E)",
+     [
+      "Muong Soui (E)"
+     ]
+    ],
+    [
+     "Bac - Ninh (W)",
+     [
+      "Bac-Ninh (W)"
+     ]
+    ],
+    [
+     "Tuy -Hoa",
+     []
+    ],
+    [
+     "Tuyên-Quang (W)",
+     [
+      "Tuyên-Quang (W)"
+     ]
+    ],
+    [
+     "Cao - Bang (W)",
+     []
+    ],
+    [
+     "Cap Pak - Loung",
+     []
+    ],
+    [
+     "Plaine des Jarres (E)",
+     [
+      "Khang Khai (E)"
+     ]
+    ],
+    [
+     "An - Châu (E)",
+     [
+      "Dinh-Lâp (E)"
+     ]
+    ],
+    [
+     "Mon - Cay (E)",
+     [
+      "Mon-Cay (E)"
+     ]
+    ],
+    [
+     "Muong- Phine (E)",
+     [
+      "Muong-Phine (E)"
+     ]
+    ],
+    [
+     "Muong - May (W)",
+     [
+      "Muong May (W)"
+     ]
+    ],
+    [
+     "Lai- Châu (W)",
+     [
+      "Lai Châu (W)"
+     ]
+    ],
+    [
+     "Poulo-Gambir",
+     []
+    ],
+    [
+     "Phan - Rang (E)",
+     [
+      "Phan Rang (E)"
+     ]
+    ],
+    [
+     "Luc- An - Chau (W)",
+     [
+      "Luc-An-Chau (W)"
+     ]
+    ],
+    [
+     "Song- Khone (W)",
+     [
+      "Muong Song Khone (W)"
+     ]
+    ],
+    [
+     "Phong -Saly (W)",
+     [
+      "Phong-Saly (W)"
+     ]
+    ],
+    [
+     "Keng-Kabao",
+     [
+      "Keng Kabao"
+     ]
+    ],
+    [
+     "Phong -Saly (E)",
+     [
+      "Phong-Saly (E)"
+     ]
+    ],
+    [
+     "Tourane (E)",
+     [
+      "Tourane (E)"
+     ]
+    ],
+    [
+     "Thanh-Ba (W)",
+     [
+      "Thanh-Ba (W)"
+     ]
+    ],
+    [
+     "Muong -Soui (W)",
+     [
+      "Muong Soui (W)"
+     ]
+    ],
+    [
+     "Mahaxay (E)",
+     [
+      "Mahaxay (E)"
+     ]
+    ],
+    [
+     "Lai-Châu (E)",
+     [
+      "Lai Châu (E)"
+     ]
+    ],
+    [
+     "Ban - Tur (W)",
+     [
+      "Ban Tur (W)"
+     ]
+    ],
+    [
+     "Yên - Minh (W)",
+     [
+      "Dong-Van (W)"
+     ]
+    ],
+    [
+     "Qui - Nhon",
+     [
+      "Qui Nhon (E)"
+     ]
+    ],
+    [
+     "Cao -Bang (E)",
+     []
+    ],
+    [
+     "Porong (W)",
+     [
+      "Beng Lovéa (W)"
+     ]
+    ],
+    [
+     "Bong - Son (W)",
+     [
+      "Bong Son (W)"
+     ]
+    ],
+    [
+     "Ke-Bang (E)",
+     []
+    ],
+    [
+     "Poulo - Canton (E)",
+     [
+      "Tri Binh (E)"
+     ]
+    ],
+    [
+     "Lao -Bao (W)",
+     [
+      "Lao-Bao (W)"
+     ]
+    ],
+    [
+     "Phu My (E)",
+     [
+      "An Khê (E)"
+     ]
+    ],
+    [
+     "Tu - Lê (W)",
+     []
+    ],
+    [
+     "Phan - Rang (W)",
+     [
+      "Phan Rang (W)"
+     ]
+    ],
+    [
+     "Lao - Kay (W)",
+     [
+      "Lao-Kay (W)"
+     ]
+    ],
+    [
+     "Saigon -Thu-Duc (W)",
+     [
+      "Saigon (W)"
+     ]
+    ],
+    [
+     "Saravane (E)",
+     [
+      "Saravane (E)"
+     ]
+    ],
+    [
+     "Vientiane Ban Keun",
+     [
+      "Vientiane Ban Keun (E)"
+     ]
+    ],
+    [
+     "Poulo - Canton (W)",
+     [
+      "Tri Binh (W)"
+     ]
+    ],
+    [
+     "Bong - Son (E)",
+     [
+      "Bong Son (E)"
+     ]
+    ],
+    [
+     "Battambang (W)",
+     [
+      "Battambang (W)"
+     ]
+    ],
+    [
+     "Ba -Xa (E)",
+     [
+      "Than-Poun (E)"
+     ]
+    ],
+    [
+     "Ma-Li-Po",
+     [
+      "Quan-Ba (E)"
+     ]
+    ],
+    [
+     "Hanoi (E)",
+     [
+      "Hanoi (E)"
+     ]
+    ]
+   ]
+  },
+  "E_joins_to_look_at": [
+   [
+    "Thakhek",
+    [
+     "Mahaxay (W)"
+    ]
+   ],
+   [
+    "Bac - Ninh (E)",
+    [
+     "An -Châu (W)",
+     "Pho Bình Gia (E)"
+    ]
+   ],
+   [
+    "Bac - Ninh (W)",
+    [
+     "Viêt- Trì (E)",
+     "Hanoi (W)"
+    ]
+   ],
+   [
+    "Tuyên-Quang (W)",
+    [
+     "Tuyên- Quang (E)",
+     "Yên-Bay (E)"
+    ]
+   ],
+   [
+    "Cao - Bang (W)",
+    [
+     "Bao- Lac (E)",
+     "Thât- Khê (W)"
+    ]
+   ],
+   [
+    "Plaine des Jarres (E)",
+    [
+     "Xieng - Khouang (W)"
+    ]
+   ],
+   [
+    "An - Châu (E)",
+    [
+     "An -Châu (W)"
+    ]
+   ],
+   [
+    "Mon - Cay (E)",
+    [
+     "Ke - Bao (E)"
+    ]
+   ],
+   [
+    "Muong- Phine (E)",
+    [
+     "Tchépone (E)"
+    ]
+   ],
+   [
+    "Muong - May (W)",
+    [
+     "Pak-sane (W)"
+    ]
+   ],
+   [
+    "Phan - Rang (E)",
+    [
+     "Cam - Link (E)"
+    ]
+   ],
+   [
+    "Song- Khone (W)",
+    [
+     "Savannakhet"
+    ]
+   ],
+   [
+    "Keng-Kabao",
+    [
+     "Savannakhet"
+    ]
+   ],
+   [
+    "Thanh-Ba (W)",
+    [
+     "Thanh-Ba (E)",
+     "Són - La (E)"
+    ]
+   ],
+   [
+    "Mahaxay (E)",
+    [
+     "Mahaxay (W)"
+    ]
+   ],
+   [
+    "Ban - Tur (W)",
+    [
+     "Bô - Kham"
+    ]
+   ],
+   [
+    "Yên - Minh (W)",
+    [
+     "Yên - Minh (E)"
+    ]
+   ],
+   [
+    "Cao -Bang (E)",
+    [
+     "Ha-Lang"
+    ]
+   ],
+   [
+    "Porong (W)",
+    [
+     "Kompong Thom (E)",
+     "Krau - Chmar (W)"
+    ]
+   ],
+   [
+    "Ke-Bang (E)",
+    [
+     "Ron (E)",
+     "Tchépone (E)"
+    ]
+   ],
+   [
+    "Lao -Bao (W)",
+    [
+     "Lao -Bao (E)"
+    ]
+   ],
+   [
+    "Phan - Rang (W)",
+    [
+     "Cam- Ranh (W)"
+    ]
+   ],
+   [
+    "Vientiane Ban Keun",
+    [
+     "Pak-sane (W)"
+    ]
+   ],
+   [
+    "Ma-Li-Po",
+    [
+     "Ha- Giang (E)"
+    ]
+   ],
+   [
+    "Hanoi (E)",
+    [
+     "Hanoi (W)"
+    ]
+   ]
   ],
   "with_dropped_corner": [
    [
@@ -446,7 +960,15 @@
     "max": 44
    },
    "twin": null,
-   "grade_fit_status": "residual over 30 m"
+   "grade_fit_status": "residual over 30 m",
+   "cell": [
+    -112.5,
+    0.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": [
+    "Mahaxay (W)"
+   ]
   },
   {
    "id": "0be89446-1689-4220-bb94-481a253e5937",
@@ -523,7 +1045,15 @@
     "east_m": 486,
     "north_m": -44
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -300.0,
+    250.0
+   ],
+   "second_in_cell": [
+    "Khang Khai (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "20ca3c18-d5a2-4f81-a94a-740599acd864",
@@ -600,7 +1130,18 @@
     "east_m": 543,
     "north_m": -32
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    450.0
+   ],
+   "second_in_cell": [
+    "Bac-Ninh (E)"
+   ],
+   "borders_off_grid_live": [
+    "An -Châu (W)",
+    "Pho Bình Gia (E)"
+   ]
   },
   {
    "id": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936",
@@ -677,7 +1218,15 @@
     "east_m": 485,
     "north_m": -47
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -337.5,
+    250.0
+   ],
+   "second_in_cell": [
+    "Muong Soui (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "31831ade-c90c-4486-a6d0-eea57fc3515f",
@@ -754,7 +1303,18 @@
     "east_m": 542,
     "north_m": -36
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    0.0,
+    450.0
+   ],
+   "second_in_cell": [
+    "Bac-Ninh (W)"
+   ],
+   "borders_off_grid_live": [
+    "Viêt- Trì (E)",
+    "Hanoi (W)"
+   ]
   },
   {
    "id": "365cd561-0a3f-47a3-ae11-58f311ccbdb2",
@@ -827,7 +1387,13 @@
     "max": 56
    },
    "twin": null,
-   "grade_fit_status": "pass; centre over 5 km from box"
+   "grade_fit_status": "pass; centre over 5 km from box",
+   "cell": [
+    375.0,
+    -450.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": []
   },
   {
    "id": "3c89705e-e390-4e29-9716-38282a775633",
@@ -904,7 +1470,18 @@
     "east_m": 488,
     "north_m": -39
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -75.0,
+    500.0
+   ],
+   "second_in_cell": [
+    "Tuyên-Quang (W)"
+   ],
+   "borders_off_grid_live": [
+    "Tuyên- Quang (E)",
+    "Yên-Bay (E)"
+   ]
   },
   {
    "id": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
@@ -980,7 +1557,16 @@
     "max": 49
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    0.0,
+    600.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": [
+    "Bao- Lac (E)",
+    "Thât- Khê (W)"
+   ]
   },
   {
    "id": "45d39f7a-750d-4f09-a002-b26fcad50eef",
@@ -1041,7 +1627,13 @@
     "max": 31
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    225.0,
+    450.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": []
   },
   {
    "id": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
@@ -1118,7 +1710,17 @@
     "east_m": 486,
     "north_m": -45
    },
-   "grade_fit_status": "residual over 30 m"
+   "grade_fit_status": "residual over 30 m",
+   "cell": [
+    -262.5,
+    250.0
+   ],
+   "second_in_cell": [
+    "Khang Khai (E)"
+   ],
+   "borders_off_grid_live": [
+    "Xieng - Khouang (W)"
+   ]
   },
   {
    "id": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
@@ -1195,7 +1797,17 @@
     "east_m": 543,
     "north_m": -39
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    112.5,
+    450.0
+   ],
+   "second_in_cell": [
+    "Dinh-Lâp (E)"
+   ],
+   "borders_off_grid_live": [
+    "An -Châu (W)"
+   ]
   },
   {
    "id": "4bb33f0c-ce4a-46b5-b978-d606ac49b772",
@@ -1272,7 +1884,17 @@
     "east_m": 544,
     "north_m": -33
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    187.5,
+    450.0
+   ],
+   "second_in_cell": [
+    "Mon-Cay (E)"
+   ],
+   "borders_off_grid_live": [
+    "Ke - Bao (E)"
+   ]
   },
   {
    "id": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
@@ -1349,7 +1971,17 @@
     "east_m": 538,
     "north_m": -31
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    -100.0
+   ],
+   "second_in_cell": [
+    "Muong-Phine (E)"
+   ],
+   "borders_off_grid_live": [
+    "Tchépone (E)"
+   ]
   },
   {
    "id": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
@@ -1414,7 +2046,17 @@
     "east_m": 486,
     "north_m": -39
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -300.0,
+    150.0
+   ],
+   "second_in_cell": [
+    "Muong May (W)"
+   ],
+   "borders_off_grid_live": [
+    "Pak-sane (W)"
+   ]
   },
   {
    "id": "5622d2fc-f2a7-4e47-8ee2-ef9b2009e838",
@@ -1491,7 +2133,15 @@
     "east_m": 479,
     "north_m": -45
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -300.0,
+    550.0
+   ],
+   "second_in_cell": [
+    "Lai Châu (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
@@ -1564,7 +2214,13 @@
     "max": 49
    },
    "twin": null,
-   "grade_fit_status": "pass; centre over 5 km from box"
+   "grade_fit_status": "pass; centre over 5 km from box",
+   "cell": [
+    375.0,
+    -400.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": []
   },
   {
    "id": "610c3bda-4307-4de1-80e6-5e673b7273f0",
@@ -1644,7 +2300,17 @@
     "east_m": 535,
     "north_m": 2219
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    337.5,
+    -650.0
+   ],
+   "second_in_cell": [
+    "Phan Rang (E)"
+   ],
+   "borders_off_grid_live": [
+    "Cam - Link (E)"
+   ]
   },
   {
    "id": "683dad2d-faea-45f8-a848-aafc9bba2736",
@@ -1721,7 +2387,15 @@
     "east_m": 487,
     "north_m": -40
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -150.0,
+    550.0
+   ],
+   "second_in_cell": [
+    "Luc-An-Chau (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "737a720f-65f9-4649-bf14-449237014ba2",
@@ -1798,7 +2472,17 @@
     "east_m": 487,
     "north_m": -41
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -75.0,
+    -100.0
+   ],
+   "second_in_cell": [
+    "Muong Song Khone (W)"
+   ],
+   "borders_off_grid_live": [
+    "Savannakhet"
+   ]
   },
   {
    "id": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
@@ -1875,7 +2559,15 @@
     "east_m": 479,
     "north_m": -48
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -450.0,
+    500.0
+   ],
+   "second_in_cell": [
+    "Phong-Saly (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
@@ -1948,7 +2640,17 @@
     "max": 51
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -112.5,
+    -50.0
+   ],
+   "second_in_cell": [
+    "Keng Kabao"
+   ],
+   "borders_off_grid_live": [
+    "Savannakhet"
+   ]
   },
   {
    "id": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
@@ -2025,7 +2727,15 @@
     "east_m": 478,
     "north_m": -44
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -412.5,
+    500.0
+   ],
+   "second_in_cell": [
+    "Phong-Saly (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
@@ -2102,7 +2812,15 @@
     "east_m": 534,
     "north_m": -27
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    262.5,
+    -150.0
+   ],
+   "second_in_cell": [
+    "Tourane (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
@@ -2179,7 +2897,18 @@
     "east_m": 487,
     "north_m": -34
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -150.0,
+    450.0
+   ],
+   "second_in_cell": [
+    "Thanh-Ba (W)"
+   ],
+   "borders_off_grid_live": [
+    "Thanh-Ba (E)",
+    "Són - La (E)"
+   ]
   },
   {
    "id": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
@@ -2256,7 +2985,15 @@
     "east_m": 486,
     "north_m": -44
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -375.0,
+    250.0
+   ],
+   "second_in_cell": [
+    "Muong Soui (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
@@ -2333,7 +3070,17 @@
     "east_m": 491,
     "north_m": -37
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -37.5,
+    0.0
+   ],
+   "second_in_cell": [
+    "Mahaxay (E)"
+   ],
+   "borders_off_grid_live": [
+    "Mahaxay (W)"
+   ]
   },
   {
    "id": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
@@ -2410,7 +3157,15 @@
     "east_m": 481,
     "north_m": -40
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -262.5,
+    550.0
+   ],
+   "second_in_cell": [
+    "Lai Châu (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "910f8bed-20da-4633-9130-65bb73f1dafe",
@@ -2487,7 +3242,17 @@
     "east_m": 535,
     "north_m": -29
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    225.0,
+    -400.0
+   ],
+   "second_in_cell": [
+    "Ban Tur (W)"
+   ],
+   "borders_off_grid_live": [
+    "Bô - Kham"
+   ]
   },
   {
    "id": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
@@ -2564,7 +3329,17 @@
     "east_m": 481,
     "north_m": -33
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -75.0,
+    650.0
+   ],
+   "second_in_cell": [
+    "Dong-Van (W)"
+   ],
+   "borders_off_grid_live": [
+    "Yên - Minh (E)"
+   ]
   },
   {
    "id": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
@@ -2644,7 +3419,15 @@
     "east_m": 9307,
     "north_m": -34
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    337.5,
+    -400.0
+   ],
+   "second_in_cell": [
+    "Qui Nhon (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
@@ -2720,7 +3503,15 @@
     "max": 71
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    600.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": [
+    "Ha-Lang"
+   ]
   },
   {
    "id": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
@@ -2797,7 +3588,18 @@
     "east_m": 501,
     "north_m": -39
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -75.0,
+    -500.0
+   ],
+   "second_in_cell": [
+    "Beng Lovéa (W)"
+   ],
+   "borders_off_grid_live": [
+    "Kompong Thom (E)",
+    "Krau - Chmar (W)"
+   ]
   },
   {
    "id": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
@@ -2874,7 +3676,15 @@
     "east_m": 544,
     "north_m": -27
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    300.0,
+    -300.0
+   ],
+   "second_in_cell": [
+    "Bong Son (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "a94ca672-522c-41db-af6b-079062652a28",
@@ -2947,7 +3757,16 @@
     "max": 43
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    0.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": [
+    "Ron (E)",
+    "Tchépone (E)"
+   ]
   },
   {
    "id": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
@@ -3024,7 +3843,15 @@
     "east_m": 535,
     "north_m": -29
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    337.5,
+    -200.0
+   ],
+   "second_in_cell": [
+    "Tri Binh (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
@@ -3101,7 +3928,17 @@
     "east_m": 536,
     "north_m": -32
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    75.0,
+    -100.0
+   ],
+   "second_in_cell": [
+    "Lao-Bao (W)"
+   ],
+   "borders_off_grid_live": [
+    "Lao -Bao (E)"
+   ]
   },
   {
    "id": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
@@ -3178,7 +4015,15 @@
     "east_m": 535,
     "north_m": -27
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    337.5,
+    -350.0
+   ],
+   "second_in_cell": [
+    "An Khê (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "bd61f95b-c548-4391-98fb-beb4147a84d1",
@@ -3251,7 +4096,13 @@
     "max": 24
    },
    "twin": null,
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -225.0,
+    500.0
+   ],
+   "second_in_cell": [],
+   "borders_off_grid_live": []
   },
   {
    "id": "c657b26a-a144-492f-8c91-4b573e8955c9",
@@ -3331,7 +4182,17 @@
     "east_m": 537,
     "north_m": -5
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    300.0,
+    -650.0
+   ],
+   "second_in_cell": [
+    "Phan Rang (W)"
+   ],
+   "borders_off_grid_live": [
+    "Cam- Ranh (W)"
+   ]
   },
   {
    "id": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
@@ -3408,7 +4269,15 @@
     "east_m": 479,
     "north_m": -42
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -225.0,
+    550.0
+   ],
+   "second_in_cell": [
+    "Lao-Kay (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
@@ -3485,7 +4354,15 @@
     "east_m": 530,
     "north_m": -34
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    75.0,
+    -700.0
+   ],
+   "second_in_cell": [
+    "Saigon (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "d073eebe-bf59-469c-936f-0159b61ae3ba",
@@ -3562,7 +4439,15 @@
     "east_m": 531,
     "north_m": -37
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    -200.0
+   ],
+   "second_in_cell": [
+    "Saravane (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "d1704060-65df-4738-ad09-d4b95fa0ae84",
@@ -3644,7 +4529,17 @@
     "east_m": 13257,
     "north_m": -6875
    },
-   "grade_fit_status": "residual over 30 m; centre over 5 km from box"
+   "grade_fit_status": "residual over 30 m; centre over 5 km from box",
+   "cell": [
+    -337.5,
+    100.0
+   ],
+   "second_in_cell": [
+    "Vientiane Ban Keun (E)"
+   ],
+   "borders_off_grid_live": [
+    "Pak-sane (W)"
+   ]
   },
   {
    "id": "d454fe24-da36-4cd9-be43-2c22925f3d17",
@@ -3721,7 +4616,15 @@
     "east_m": 541,
     "north_m": -24
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    300.0,
+    -200.0
+   ],
+   "second_in_cell": [
+    "Tri Binh (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
@@ -3798,7 +4701,15 @@
     "east_m": 539,
     "north_m": -24
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    337.5,
+    -300.0
+   ],
+   "second_in_cell": [
+    "Bong Son (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
@@ -3875,7 +4786,15 @@
     "east_m": 493,
     "north_m": -40
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -300.0,
+    -450.0
+   ],
+   "second_in_cell": [
+    "Battambang (W)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "e178b85b-4722-461c-b006-7a11b541dc58",
@@ -3952,7 +4871,15 @@
     "east_m": 545,
     "north_m": -34
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    187.5,
+    500.0
+   ],
+   "second_in_cell": [
+    "Than-Poun (E)"
+   ],
+   "borders_off_grid_live": []
   },
   {
    "id": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
@@ -4029,7 +4956,17 @@
     "east_m": 480,
     "north_m": -40
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    -112.5,
+    650.0
+   ],
+   "second_in_cell": [
+    "Quan-Ba (E)"
+   ],
+   "borders_off_grid_live": [
+    "Ha- Giang (E)"
+   ]
   },
   {
    "id": "fb316eef-cc4c-4962-be72-998e45f7daa0",
@@ -4106,7 +5043,17 @@
     "east_m": 538,
     "north_m": -33
    },
-   "grade_fit_status": "pass"
+   "grade_fit_status": "pass",
+   "cell": [
+    37.5,
+    400.0
+   ],
+   "second_in_cell": [
+    "Hanoi (E)"
+   ],
+   "borders_off_grid_live": [
+    "Hanoi (W)"
+   ]
   }
  ],
  "live_159": [
@@ -4118,7 +5065,11 @@
     -5,
     -29
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    0.0,
+    -750.0
+   ]
   },
   {
    "id": "03cb6e47-b2a3-4716-a972-907bc9980f11",
@@ -4128,7 +5079,11 @@
     114,
     -78
    ],
-   "worst_km": 0.36
+   "worst_km": 0.36,
+   "cell": [
+    -37.5,
+    200.0
+   ]
   },
   {
    "id": "03d09a78-2197-4762-ac79-f0c85962eba1",
@@ -4138,7 +5093,11 @@
     -8174,
     13
    ],
-   "worst_km": 16.44
+   "worst_km": 16.44,
+   "cell": [
+    187.5,
+    -350.0
+   ]
   },
   {
    "id": "062006ba-0ae0-49be-9491-41eb8004baa8",
@@ -4148,7 +5107,11 @@
     32,
     -17
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    -37.5,
+    -500.0
+   ]
   },
   {
    "id": "076e8bb9-2914-4502-a85f-8eaa6c12f73e",
@@ -4158,7 +5121,11 @@
     35,
     56
    ],
-   "worst_km": 0.12
+   "worst_km": 0.12,
+   "cell": [
+    262.5,
+    -200.0
+   ]
   },
   {
    "id": "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
@@ -4168,7 +5135,11 @@
     -1898,
     -40
    ],
-   "worst_km": 4.43
+   "worst_km": 4.43,
+   "cell": [
+    300.0,
+    -600.0
+   ]
   },
   {
    "id": "09cbc4a5-dae2-41f1-ba3f-097106975994",
@@ -4178,7 +5149,11 @@
     -29,
     20
    ],
-   "worst_km": 0.17
+   "worst_km": 0.17,
+   "cell": [
+    0.0,
+    -700.0
+   ]
   },
   {
    "id": "0b2a324d-9e75-439a-8554-2ece9c30ea0b",
@@ -4188,7 +5163,11 @@
     -701,
     15
    ],
-   "worst_km": 1.38
+   "worst_km": 1.38,
+   "cell": [
+    150.0,
+    -100.0
+   ]
   },
   {
    "id": "0cd26d16-2a68-4706-bc25-cd37cff90409",
@@ -4198,7 +5177,11 @@
     -51,
     -418
    ],
-   "worst_km": 0.8
+   "worst_km": 0.8,
+   "cell": [
+    0.0,
+    150.0
+   ]
   },
   {
    "id": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e",
@@ -4208,7 +5191,11 @@
     -1,
     17
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    -37.5,
+    -550.0
+   ]
   },
   {
    "id": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d",
@@ -4218,7 +5205,11 @@
     -41,
     101
    ],
-   "worst_km": 0.32
+   "worst_km": 0.32,
+   "cell": [
+    75.0,
+    0.0
+   ]
   },
   {
    "id": "0f858548-0542-454d-a8d8-4058492c1879",
@@ -4228,7 +5219,11 @@
     -1524,
     11
    ],
-   "worst_km": 1.81
+   "worst_km": 1.81,
+   "cell": [
+    -75.0,
+    -650.0
+   ]
   },
   {
    "id": "137019d6-29f3-48bf-90e2-a270eff533a0",
@@ -4238,7 +5233,11 @@
     -7,
     15
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    300.0,
+    -350.0
+   ]
   },
   {
    "id": "13c46626-ec75-4dbc-a117-fbb9fa85565e",
@@ -4248,7 +5247,11 @@
     -20,
     37
    ],
-   "worst_km": 0.14
+   "worst_km": 0.14,
+   "cell": [
+    -75.0,
+    -50.0
+   ]
   },
   {
    "id": "14b5e9c9-cfba-4764-881c-f5a6027138c6",
@@ -4258,7 +5261,11 @@
     10,
     -6
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    262.5,
+    -350.0
+   ]
   },
   {
    "id": "14d25f66-bc76-4f3d-8812-5c4df694deac",
@@ -4268,7 +5275,11 @@
     27,
     -34
    ],
-   "worst_km": 0.29
+   "worst_km": 0.29,
+   "cell": [
+    75.0,
+    50.0
+   ]
   },
   {
    "id": "185cc073-18a4-42be-826d-c6a02fb17277",
@@ -4278,7 +5289,11 @@
     -5,
     0
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    0.0,
+    -200.0
+   ]
   },
   {
    "id": "19d4396c-6449-412e-ab17-c253351096f9",
@@ -4288,7 +5303,11 @@
     -232,
     9
    ],
-   "worst_km": 0.7
+   "worst_km": 0.7,
+   "cell": [
+    37.5,
+    500.0
+   ]
   },
   {
    "id": "1acdba18-814c-431e-be1d-2dd78b26529d",
@@ -4298,7 +5317,11 @@
     4,
     -13
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    262.5,
+    -600.0
+   ]
   },
   {
    "id": "1c72e59e-9a04-460b-aabc-5d7a154df3db",
@@ -4308,7 +5331,11 @@
     1,
     -14
    ],
-   "worst_km": 0.46
+   "worst_km": 0.46,
+   "cell": [
+    -150.0,
+    400.0
+   ]
   },
   {
    "id": "1cc01b6d-fb57-41e9-82be-51b1ff4cf576",
@@ -4318,7 +5345,11 @@
     26,
     9
    ],
-   "worst_km": 0.2
+   "worst_km": 0.2,
+   "cell": [
+    -37.5,
+    -50.0
+   ]
   },
   {
    "id": "1cc1b0aa-5157-4ef0-af5f-5a991b130647",
@@ -4328,7 +5359,11 @@
     406,
     -43
    ],
-   "worst_km": 0.73
+   "worst_km": 0.73,
+   "cell": [
+    187.5,
+    400.0
+   ]
   },
   {
    "id": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
@@ -4338,7 +5373,11 @@
     -1879,
     -1
    ],
-   "worst_km": 4.4
+   "worst_km": 4.4,
+   "cell": [
+    -300.0,
+    100.0
+   ]
   },
   {
    "id": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10",
@@ -4348,7 +5387,11 @@
     -17,
     -19
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    225.0,
+    -200.0
+   ]
   },
   {
    "id": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670",
@@ -4358,7 +5401,11 @@
     1,
     4
    ],
-   "worst_km": 0.12
+   "worst_km": 0.12,
+   "cell": [
+    -187.5,
+    50.0
+   ]
   },
   {
    "id": "28566824-7c09-45cd-8a6f-69a03d7d2b90",
@@ -4368,7 +5415,11 @@
     1,
     36
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -150.0,
+    -600.0
+   ]
   },
   {
    "id": "28e5d86f-6a84-426b-a944-0f4c27c778eb",
@@ -4378,7 +5429,11 @@
     882,
     17
    ],
-   "worst_km": 1.81
+   "worst_km": 1.81,
+   "cell": [
+    37.5,
+    -650.0
+   ]
   },
   {
    "id": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c",
@@ -4388,7 +5443,11 @@
     -952,
     9
    ],
-   "worst_km": 1.38
+   "worst_km": 1.38,
+   "cell": [
+    150.0,
+    400.0
+   ]
   },
   {
    "id": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe",
@@ -4398,7 +5457,11 @@
     744,
     -12
    ],
-   "worst_km": 1.42
+   "worst_km": 1.42,
+   "cell": [
+    -37.5,
+    450.0
+   ]
   },
   {
    "id": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
@@ -4408,7 +5471,11 @@
     -845,
     321
    ],
-   "worst_km": 1.75
+   "worst_km": 1.75,
+   "cell": [
+    -75.0,
+    -600.0
+   ]
   },
   {
    "id": "3088c85a-4e5d-4adb-a6d9-400525506076",
@@ -4418,7 +5485,11 @@
     2,
     50
    ],
-   "worst_km": 0.24
+   "worst_km": 0.24,
+   "cell": [
+    -75.0,
+    400.0
+   ]
   },
   {
    "id": "30905575-c341-4e31-84d7-68c42d8188f6",
@@ -4428,7 +5499,11 @@
     340,
     62
    ],
-   "worst_km": 0.72
+   "worst_km": 0.72,
+   "cell": [
+    -37.5,
+    650.0
+   ]
   },
   {
    "id": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5",
@@ -4438,7 +5513,11 @@
     1,
     5
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    -37.5,
+    350.0
+   ]
   },
   {
    "id": "3258f393-e69d-4621-af29-1191ce88851c",
@@ -4448,7 +5527,11 @@
     1227,
     37
    ],
-   "worst_km": 1.37
+   "worst_km": 1.37,
+   "cell": [
+    -187.5,
+    450.0
+   ]
   },
   {
    "id": "331d201f-5d94-4635-9739-5dd326a4d496",
@@ -4458,7 +5541,11 @@
     837,
     31
    ],
-   "worst_km": 1.34
+   "worst_km": 1.34,
+   "cell": [
+    -37.5,
+    500.0
+   ]
   },
   {
    "id": "34ef3598-8406-4f43-b5cf-42373df0610f",
@@ -4468,7 +5555,11 @@
     -27,
     8
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    -150.0,
+    -800.0
+   ]
   },
   {
    "id": "3a559e64-809b-4cad-a027-6142eca2270c",
@@ -4478,7 +5569,11 @@
     -1753,
     7
    ],
-   "worst_km": 3.52
+   "worst_km": 3.52,
+   "cell": [
+    -37.5,
+    -250.0
+   ]
   },
   {
    "id": "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba",
@@ -4488,7 +5583,11 @@
     -2,
     120
    ],
-   "worst_km": 0.17
+   "worst_km": 0.17,
+   "cell": [
+    37.5,
+    -700.0
+   ]
   },
   {
    "id": "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd",
@@ -4498,7 +5597,11 @@
     -12,
     19
    ],
-   "worst_km": 0.09
+   "worst_km": 0.09,
+   "cell": [
+    37.5,
+    550.0
+   ]
   },
   {
    "id": "3f82b037-dfbf-41d4-bb81-2b87874238bc",
@@ -4508,7 +5611,11 @@
     2868,
     -925
    ],
-   "worst_km": 3.02
+   "worst_km": 3.02,
+   "cell": [
+    -225.0,
+    -400.0
+   ]
   },
   {
    "id": "40a63c9c-bae3-402e-b932-4f92660b56ff",
@@ -4518,7 +5625,11 @@
     -976,
     -10
    ],
-   "worst_km": 1.92
+   "worst_km": 1.92,
+   "cell": [
+    -75.0,
+    -750.0
+   ]
   },
   {
    "id": "4113b924-8e24-4614-bfe2-3df752cf61ae",
@@ -4528,7 +5639,11 @@
     193,
     -14
    ],
-   "worst_km": 0.68
+   "worst_km": 0.68,
+   "cell": [
+    -112.5,
+    450.0
+   ]
   },
   {
    "id": "41b944b2-ab0a-4604-947b-061956f01ee2",
@@ -4538,7 +5653,11 @@
     1420,
     -20
    ],
-   "worst_km": 2.97
+   "worst_km": 2.97,
+   "cell": [
+    112.5,
+    -100.0
+   ]
   },
   {
    "id": "41fbee2b-35bd-4791-8e97-06ed8213387d",
@@ -4548,7 +5667,11 @@
     1,
     -193
    ],
-   "worst_km": 0.41
+   "worst_km": 0.41,
+   "cell": [
+    -37.5,
+    50.0
+   ]
   },
   {
    "id": "427427a1-7b44-49c7-96fe-34048cbdd20f",
@@ -4558,7 +5681,11 @@
     -198,
     -32
    ],
-   "worst_km": 0.68
+   "worst_km": 0.68,
+   "cell": [
+    75.0,
+    450.0
+   ]
   },
   {
    "id": "42fcdb33-d461-4285-af3d-dd07f49b236f",
@@ -4568,7 +5695,11 @@
     -6,
     -13
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    225.0,
+    -350.0
+   ]
   },
   {
    "id": "446bed8d-1934-4d8d-a13b-aa7849bab45a",
@@ -4578,7 +5709,11 @@
     68,
     21
    ],
-   "worst_km": 0.23
+   "worst_km": 0.23,
+   "cell": [
+    37.5,
+    300.0
+   ]
   },
   {
    "id": "447742a8-a489-43a1-93c9-a4a41d07c10e",
@@ -4588,7 +5723,11 @@
     -11,
     -19
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    -300.0,
+    600.0
+   ]
   },
   {
    "id": "487d48ce-4c9b-467f-80a7-e0f99cd03d65",
@@ -4598,7 +5737,11 @@
     4,
     -6
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    -37.5,
+    250.0
+   ]
   },
   {
    "id": "4891053d-8b36-4842-b705-1b7243c03d5d",
@@ -4608,7 +5751,11 @@
     -39,
     45
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    -225.0,
+    600.0
+   ]
   },
   {
    "id": "495ef497-0785-409f-bdaf-f09e22ca89b1",
@@ -4618,7 +5765,11 @@
     -8813,
     6
    ],
-   "worst_km": 17.61
+   "worst_km": 17.61,
+   "cell": [
+    -37.5,
+    -300.0
+   ]
   },
   {
    "id": "4e7cac73-256c-4231-8ed4-bd9057c137a6",
@@ -4628,7 +5779,11 @@
     -12,
     -15
    ],
-   "worst_km": 0.19
+   "worst_km": 0.19,
+   "cell": [
+    150.0,
+    -750.0
+   ]
   },
   {
    "id": "4f388ac7-35b6-415e-90af-a0e05475b5be",
@@ -4638,7 +5793,11 @@
     -21,
     5
    ],
-   "worst_km": 0.13
+   "worst_km": 0.13,
+   "cell": [
+    0.0,
+    350.0
+   ]
   },
   {
    "id": "5454a767-0c05-4f9a-8d17-4db899c76569",
@@ -4648,7 +5807,11 @@
     6,
     23
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    0.0,
+    -650.0
+   ]
   },
   {
    "id": "56264af3-3248-4382-83a4-62b753501e49",
@@ -4658,7 +5821,11 @@
     9,
     -3988
    ],
-   "worst_km": 8.06
+   "worst_km": 8.06,
+   "cell": [
+    262.5,
+    -700.0
+   ]
   },
   {
    "id": "58bb9367-2c02-42d5-96ca-498337bb7b5b",
@@ -4668,7 +5835,11 @@
     -27,
     -16
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    150.0,
+    500.0
+   ]
   },
   {
    "id": "59e9bd38-a561-4701-b001-04c36e35ace6",
@@ -4678,7 +5849,11 @@
     101,
     -2
    ],
-   "worst_km": 0.14
+   "worst_km": 0.14,
+   "cell": [
+    37.5,
+    350.0
+   ]
   },
   {
    "id": "5a12144b-a171-4d42-9b3e-484b58f72643",
@@ -4688,7 +5863,11 @@
     10,
     11
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    0.0,
+    -300.0
+   ]
   },
   {
    "id": "5a9491f7-0a8e-46d1-bde5-69ce046335bc",
@@ -4698,7 +5877,11 @@
     -2,
     13
    ],
-   "worst_km": 0.18
+   "worst_km": 0.18,
+   "cell": [
+    0.0,
+    -50.0
+   ]
   },
   {
    "id": "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d",
@@ -4708,7 +5891,11 @@
     2,
     -3
    ],
-   "worst_km": 0.22
+   "worst_km": 0.22,
+   "cell": [
+    75.0,
+    350.0
+   ]
   },
   {
    "id": "5ba27947-0a68-4175-b9f3-85a75336e4c0",
@@ -4718,7 +5905,11 @@
     928,
     -3
    ],
-   "worst_km": 1.37
+   "worst_km": 1.37,
+   "cell": [
+    -37.5,
+    600.0
+   ]
   },
   {
    "id": "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4",
@@ -4728,7 +5919,11 @@
     0,
     -32
    ],
-   "worst_km": 0.09
+   "worst_km": 0.09,
+   "cell": [
+    150.0,
+    450.0
+   ]
   },
   {
    "id": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc",
@@ -4738,7 +5933,11 @@
     -20,
     11
    ],
-   "worst_km": 0.14
+   "worst_km": 0.14,
+   "cell": [
+    225.0,
+    -500.0
+   ]
   },
   {
    "id": "60bc0dd7-fec5-4736-94b1-f26bcb233562",
@@ -4748,7 +5947,11 @@
     8,
     -20
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    -37.5,
+    -350.0
+   ]
   },
   {
    "id": "636afdbe-2d0d-4295-8a9f-6ce9ef025034",
@@ -4758,7 +5961,11 @@
     -5,
     7
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    75.0,
+    -650.0
+   ]
   },
   {
    "id": "6a797234-a42a-4534-ba4d-7b8a56f13eff",
@@ -4768,7 +5975,11 @@
     -347,
     -134
    ],
-   "worst_km": 0.7
+   "worst_km": 0.7,
+   "cell": [
+    -75.0,
+    50.0
+   ]
   },
   {
    "id": "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd",
@@ -4778,7 +5989,11 @@
     -6,
     55
    ],
-   "worst_km": 0.12
+   "worst_km": 0.12,
+   "cell": [
+    -150.0,
+    600.0
+   ]
   },
   {
    "id": "6d360ba3-fd14-4ee0-9228-1707dd57562b",
@@ -4788,7 +6003,11 @@
     700,
     18
    ],
-   "worst_km": 1.4
+   "worst_km": 1.4,
+   "cell": [
+    -112.5,
+    -500.0
+   ]
   },
   {
    "id": "6e2228cc-8381-438e-ba77-15dd7d9662ba",
@@ -4798,7 +6017,11 @@
     -44,
     15
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    -150.0,
+    500.0
+   ]
   },
   {
    "id": "705f1ee9-7898-4567-934a-c98f4adb0c1e",
@@ -4808,7 +6031,11 @@
     -27,
     20
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    -75.0,
+    550.0
+   ]
   },
   {
    "id": "711f723c-dd45-4852-b337-5b95d4c3400d",
@@ -4818,7 +6045,11 @@
     370,
     -167
    ],
-   "worst_km": 0.71
+   "worst_km": 0.71,
+   "cell": [
+    37.5,
+    50.0
+   ]
   },
   {
    "id": "73beda89-8d01-491f-ae5e-db14163cb7a7",
@@ -4828,7 +6059,11 @@
     -82,
     -102
    ],
-   "worst_km": 0.16
+   "worst_km": 0.16,
+   "cell": [
+    -150.0,
+    50.0
+   ]
   },
   {
    "id": "744055c6-1e8d-4b66-ab98-68ca00bc9050",
@@ -4838,7 +6073,11 @@
     -137,
     -17
    ],
-   "worst_km": 0.32
+   "worst_km": 0.32,
+   "cell": [
+    -75.0,
+    250.0
+   ]
   },
   {
    "id": "74b3514d-0f39-4adf-b99d-45b293035646",
@@ -4848,7 +6087,11 @@
     -676,
     35
    ],
-   "worst_km": 1.41
+   "worst_km": 1.41,
+   "cell": [
+    75.0,
+    600.0
+   ]
   },
   {
    "id": "75554cca-2864-463e-9a2e-5a436fa49af9",
@@ -4858,7 +6101,11 @@
     0,
     297
    ],
-   "worst_km": 0.69
+   "worst_km": 0.69,
+   "cell": [
+    -112.5,
+    -100.0
+   ]
   },
   {
    "id": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4",
@@ -4868,7 +6115,11 @@
     14,
     33
    ],
-   "worst_km": 0.15
+   "worst_km": 0.15,
+   "cell": [
+    -37.5,
+    400.0
+   ]
   },
   {
    "id": "78e814df-07ec-4006-85d3-cde3a70d9224",
@@ -4878,7 +6129,11 @@
     2,
     -14
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    -37.5,
+    -600.0
+   ]
   },
   {
    "id": "79a34e70-836d-4691-8eec-3b5371feb925",
@@ -4888,7 +6143,11 @@
     -23,
     14
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    75.0,
+    -50.0
+   ]
   },
   {
    "id": "79ec6c29-8051-4afa-9ef0-44c428f79395",
@@ -4898,7 +6157,11 @@
     -627,
     0
    ],
-   "worst_km": 1.25
+   "worst_km": 1.25,
+   "cell": [
+    0.0,
+    400.0
+   ]
   },
   {
    "id": "7be8a136-5263-4e8c-9aea-5fdf712de542",
@@ -4908,7 +6171,11 @@
     16,
     25
    ],
-   "worst_km": 0.14
+   "worst_km": 0.14,
+   "cell": [
+    75.0,
+    500.0
+   ]
   },
   {
    "id": "7e18a262-cd46-4be7-841e-2667c097970a",
@@ -4918,7 +6185,11 @@
     14,
     -45
    ],
-   "worst_km": 0.45
+   "worst_km": 0.45,
+   "cell": [
+    112.5,
+    400.0
+   ]
   },
   {
    "id": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
@@ -4928,7 +6199,11 @@
     -853,
     -481
    ],
-   "worst_km": 2.55
+   "worst_km": 2.55,
+   "cell": [
+    -262.5,
+    200.0
+   ]
   },
   {
    "id": "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3",
@@ -4938,7 +6213,11 @@
     12,
     10
    ],
-   "worst_km": 0.03
+   "worst_km": 0.03,
+   "cell": [
+    262.5,
+    -450.0
+   ]
   },
   {
    "id": "858bcf84-bd8b-4358-94d7-c39644c84276",
@@ -4948,7 +6227,11 @@
     2285,
     20
    ],
-   "worst_km": 4.98
+   "worst_km": 4.98,
+   "cell": [
+    187.5,
+    -100.0
+   ]
   },
   {
    "id": "85cce041-aece-449d-9a19-20e4d74ba2aa",
@@ -4958,7 +6241,11 @@
     2,
     11
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    112.5,
+    500.0
+   ]
   },
   {
    "id": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
@@ -4968,7 +6255,11 @@
     -2235,
     16
    ],
-   "worst_km": 4.64
+   "worst_km": 4.64,
+   "cell": [
+    -150.0,
+    -450.0
+   ]
   },
   {
    "id": "8740fc58-5e41-4387-aa9f-66c9e0977644",
@@ -4978,7 +6269,11 @@
     -680,
     36
    ],
-   "worst_km": 1.4
+   "worst_km": 1.4,
+   "cell": [
+    -150.0,
+    -650.0
+   ]
   },
   {
    "id": "87d9f32c-1c86-476b-af1f-ab62ecde50a2",
@@ -4988,7 +6283,11 @@
     917,
     -11
    ],
-   "worst_km": 1.45
+   "worst_km": 1.45,
+   "cell": [
+    -37.5,
+    550.0
+   ]
   },
   {
    "id": "8d33887c-7e7f-49dc-8c67-a1280bef9bb4",
@@ -4998,7 +6297,11 @@
     71,
     38
    ],
-   "worst_km": 0.15
+   "worst_km": 0.15,
+   "cell": [
+    -225.0,
+    -450.0
+   ]
   },
   {
    "id": "8d96b643-9a73-421c-ae92-67601fd3c4d6",
@@ -5008,7 +6311,11 @@
     -27,
     26
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    -150.0,
+    100.0
+   ]
   },
   {
    "id": "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa",
@@ -5018,7 +6325,11 @@
     -673,
     -21
    ],
-   "worst_km": 1.95
+   "worst_km": 1.95,
+   "cell": [
+    0.0,
+    100.0
+   ]
   },
   {
    "id": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac",
@@ -5028,7 +6339,11 @@
     -816,
     9
    ],
-   "worst_km": 1.67
+   "worst_km": 1.67,
+   "cell": [
+    -75.0,
+    -550.0
+   ]
   },
   {
    "id": "9308ff93-2642-4e00-ae30-99ffd5a4522a",
@@ -5038,7 +6353,11 @@
     -2868,
     775
    ],
-   "worst_km": 2.95
+   "worst_km": 2.95,
+   "cell": [
+    -262.5,
+    -400.0
+   ]
   },
   {
    "id": "9843602c-a0d1-41b9-9431-97a4579636a9",
@@ -5048,7 +6367,11 @@
     32,
     32
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    -187.5,
+    -450.0
+   ]
   },
   {
    "id": "987e53c0-e9c0-421f-9794-98a6ab3fb4db",
@@ -5058,7 +6381,11 @@
     1,
     3
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -112.5,
+    -800.0
+   ]
   },
   {
    "id": "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6",
@@ -5068,7 +6395,11 @@
     0,
     8
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -337.5,
+    -400.0
+   ]
   },
   {
    "id": "9cbf096c-4c6a-41f3-a6d1-db27b601545e",
@@ -5078,7 +6409,11 @@
     67,
     15
    ],
-   "worst_km": 0.14
+   "worst_km": 0.14,
+   "cell": [
+    -112.5,
+    550.0
+   ]
   },
   {
    "id": "9d2ddd65-c466-4aeb-9576-2c8164120ddf",
@@ -5088,7 +6423,11 @@
     -645,
     11
    ],
-   "worst_km": 1.3
+   "worst_km": 1.3,
+   "cell": [
+    150.0,
+    -700.0
+   ]
   },
   {
    "id": "9f3d7f8f-e3b6-4222-a912-f012bccc9324",
@@ -5098,7 +6437,11 @@
     -8,
     3
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -262.5,
+    100.0
+   ]
   },
   {
    "id": "a04a2c88-6847-4483-8694-752082101a2e",
@@ -5108,7 +6451,11 @@
     4,
     7
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    300.0,
+    -550.0
+   ]
   },
   {
    "id": "a04bb796-19e4-4130-a47f-411400f5e085",
@@ -5118,7 +6465,11 @@
     8,
     -3988
    ],
-   "worst_km": 8.11
+   "worst_km": 8.11,
+   "cell": [
+    225.0,
+    -700.0
+   ]
   },
   {
    "id": "a05f4196-8fab-4229-87bc-e2e5d5222c92",
@@ -5128,7 +6479,11 @@
     64,
     27
    ],
-   "worst_km": 0.32
+   "worst_km": 0.32,
+   "cell": [
+    112.5,
+    350.0
+   ]
   },
   {
    "id": "a2104ba5-a3d6-491b-b877-a91b56902a84",
@@ -5138,7 +6493,11 @@
     -18,
     -18
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    -150.0,
+    -500.0
+   ]
   },
   {
    "id": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e",
@@ -5148,7 +6507,11 @@
     21,
     234
    ],
-   "worst_km": 0.44
+   "worst_km": 0.44,
+   "cell": [
+    -37.5,
+    -100.0
+   ]
   },
   {
    "id": "a37f34c9-f0a2-4cf0-bc62-8be897a4c2ff",
@@ -5158,7 +6521,11 @@
     -2,
     12
    ],
-   "worst_km": 0.34
+   "worst_km": 0.34,
+   "cell": [
+    -112.5,
+    400.0
+   ]
   },
   {
    "id": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93",
@@ -5168,7 +6535,11 @@
     27,
     -23
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    -37.5,
+    -650.0
+   ]
   },
   {
    "id": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a",
@@ -5178,7 +6549,11 @@
     -132,
     11
    ],
-   "worst_km": 0.21
+   "worst_km": 0.21,
+   "cell": [
+    -75.0,
+    300.0
+   ]
   },
   {
    "id": "a563ec9b-5c21-440d-9a2c-09bb33341f0b",
@@ -5188,7 +6563,11 @@
     133,
     6
    ],
-   "worst_km": 0.47
+   "worst_km": 0.47,
+   "cell": [
+    -75.0,
+    450.0
+   ]
   },
   {
    "id": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53",
@@ -5198,7 +6577,11 @@
     -30,
     -6
    ],
-   "worst_km": 1.14
+   "worst_km": 1.14,
+   "cell": [
+    150.0,
+    -600.0
+   ]
   },
   {
    "id": "a73229cf-7048-4228-8dbf-2724b5d6358f",
@@ -5208,7 +6591,11 @@
     973,
     -28
    ],
-   "worst_km": 1.44
+   "worst_km": 1.44,
+   "cell": [
+    37.5,
+    100.0
+   ]
   },
   {
    "id": "a8d7f718-e5d5-4d1a-8862-dc74231dca44",
@@ -5218,7 +6605,11 @@
     13,
     -15
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    -112.5,
+    -750.0
+   ]
   },
   {
    "id": "aa072191-861f-43a8-a1f3-c77baf5acc59",
@@ -5228,7 +6619,11 @@
     27,
     16
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    262.5,
+    -500.0
+   ]
   },
   {
    "id": "b0c0941c-cee2-4641-8717-b0c1014422d0",
@@ -5238,7 +6633,11 @@
     -2,
     -8
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    -150.0,
+    -750.0
+   ]
   },
   {
    "id": "b16b2c17-4d4d-458f-995c-ecd09d8589ba",
@@ -5248,7 +6647,11 @@
     -9,
     -6
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    -225.0,
+    150.0
+   ]
   },
   {
    "id": "b3a2b6cf-fc44-4722-98a1-904cae863c8b",
@@ -5258,7 +6661,11 @@
     -35,
     -21
    ],
-   "worst_km": 0.21
+   "worst_km": 0.21,
+   "cell": [
+    225.0,
+    -150.0
+   ]
   },
   {
    "id": "b80a4119-2480-4aa6-937b-96b2f33894f2",
@@ -5268,7 +6675,11 @@
     -80,
     226
    ],
-   "worst_km": 0.44
+   "worst_km": 0.44,
+   "cell": [
+    0.0,
+    -100.0
+   ]
   },
   {
    "id": "bb1a2d57-a049-4bd8-9cc4-f5f04f0872db",
@@ -5278,7 +6689,11 @@
     6,
     -11
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -262.5,
+    600.0
+   ]
   },
   {
    "id": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49",
@@ -5288,7 +6703,11 @@
     24,
     -16
    ],
-   "worst_km": 0.57
+   "worst_km": 0.57,
+   "cell": [
+    -187.5,
+    400.0
+   ]
   },
   {
    "id": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f",
@@ -5298,7 +6717,11 @@
     -11,
     1
    ],
-   "worst_km": 0.02
+   "worst_km": 0.02,
+   "cell": [
+    -112.5,
+    -600.0
+   ]
   },
   {
    "id": "c2291893-4d17-4370-a25e-075016f4db68",
@@ -5308,7 +6731,11 @@
     -7,
     -10
    ],
-   "worst_km": 0.03
+   "worst_km": 0.03,
+   "cell": [
+    225.0,
+    -450.0
+   ]
   },
   {
    "id": "c450a73b-a98a-45c5-9a32-e24f12bb4b7c",
@@ -5318,7 +6745,11 @@
     16,
     26
    ],
-   "worst_km": 0.12
+   "worst_km": 0.12,
+   "cell": [
+    -37.5,
+    100.0
+   ]
   },
   {
    "id": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
@@ -5328,7 +6759,11 @@
     -8266,
     7
    ],
-   "worst_km": 16.55
+   "worst_km": 16.55,
+   "cell": [
+    187.5,
+    -400.0
+   ]
   },
   {
    "id": "c5fe64ef-62fb-4e30-a525-166259681009",
@@ -5338,7 +6773,11 @@
     -4,
     28
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    -262.5,
+    150.0
+   ]
   },
   {
    "id": "c612a2a9-691c-4ba1-9520-0f38d3bfaf57",
@@ -5348,7 +6787,11 @@
     24,
     -10
    ],
-   "worst_km": 0.12
+   "worst_km": 0.12,
+   "cell": [
+    -187.5,
+    500.0
+   ]
   },
   {
    "id": "c8af856b-9d1f-4c2c-8054-b638fd28126d",
@@ -5358,7 +6801,11 @@
     6,
     19
    ],
-   "worst_km": 0.11
+   "worst_km": 0.11,
+   "cell": [
+    -187.5,
+    550.0
+   ]
   },
   {
    "id": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
@@ -5368,7 +6815,11 @@
     -864,
     -8
    ],
-   "worst_km": 1.36
+   "worst_km": 1.36,
+   "cell": [
+    0.0,
+    550.0
+   ]
   },
   {
    "id": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec",
@@ -5378,7 +6829,11 @@
     -5,
     40
    ],
-   "worst_km": 0.3
+   "worst_km": 0.3,
+   "cell": [
+    0.0,
+    300.0
+   ]
   },
   {
    "id": "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7",
@@ -5388,7 +6843,11 @@
     18,
     53
    ],
-   "worst_km": 0.09
+   "worst_km": 0.09,
+   "cell": [
+    -187.5,
+    600.0
+   ]
   },
   {
    "id": "cbe53ed1-58c4-4123-9670-8a11dde97fc6",
@@ -5398,7 +6857,11 @@
     1161,
     -18
    ],
-   "worst_km": 1.36
+   "worst_km": 1.36,
+   "cell": [
+    -112.5,
+    500.0
+   ]
   },
   {
    "id": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81",
@@ -5408,7 +6871,11 @@
     33,
     -32
    ],
-   "worst_km": 0.21
+   "worst_km": 0.21,
+   "cell": [
+    -37.5,
+    300.0
+   ]
   },
   {
    "id": "cca5f602-655c-4528-a48c-8fd4b81b58ba",
@@ -5418,7 +6885,11 @@
     352,
     350
    ],
-   "worst_km": 0.76
+   "worst_km": 0.76,
+   "cell": [
+    337.5,
+    -600.0
+   ]
   },
   {
    "id": "cf029676-c4d9-4552-ba71-720c530b702b",
@@ -5428,7 +6899,11 @@
     13,
     -12
    ],
-   "worst_km": 0.1
+   "worst_km": 0.1,
+   "cell": [
+    112.5,
+    -650.0
+   ]
   },
   {
    "id": "d13824cc-ee41-49e8-bb2c-df77dcb32465",
@@ -5438,7 +6913,11 @@
     -44,
     -31
    ],
-   "worst_km": 0.15
+   "worst_km": 0.15,
+   "cell": [
+    150.0,
+    -50.0
+   ]
   },
   {
    "id": "d5048941-9e76-4054-9b8a-7dac86e679db",
@@ -5448,7 +6927,11 @@
     9,
     -7
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    0.0,
+    -350.0
+   ]
   },
   {
    "id": "d51c7031-b35a-4f11-8085-66bbcb4aed54",
@@ -5458,7 +6941,11 @@
     -190,
     -22
    ],
-   "worst_km": 0.34
+   "worst_km": 0.34,
+   "cell": [
+    0.0,
+    500.0
+   ]
   },
   {
    "id": "d56304d8-2f43-4943-8827-2bef96277ff3",
@@ -5468,7 +6955,11 @@
     -3,
     1
    ],
-   "worst_km": 0.05
+   "worst_km": 0.05,
+   "cell": [
+    262.5,
+    -400.0
+   ]
   },
   {
    "id": "d60287ef-6904-49ab-8ec6-e24a648d25cb",
@@ -5478,7 +6969,11 @@
     6,
     -67
    ],
-   "worst_km": 0.27
+   "worst_km": 0.27,
+   "cell": [
+    -112.5,
+    50.0
+   ]
   },
   {
    "id": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d",
@@ -5488,7 +6983,11 @@
     -2,
     -11
    ],
-   "worst_km": 0.19
+   "worst_km": 0.19,
+   "cell": [
+    -75.0,
+    350.0
+   ]
   },
   {
    "id": "d86e53a5-038b-4586-ba36-457d236f221a",
@@ -5498,7 +6997,11 @@
     10,
     15
    ],
-   "worst_km": 0.03
+   "worst_km": 0.03,
+   "cell": [
+    75.0,
+    -750.0
+   ]
   },
   {
    "id": "db37ae35-e0ed-4dab-8449-070e79955de7",
@@ -5508,7 +7011,11 @@
     43,
     10
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    -112.5,
+    -650.0
+   ]
   },
   {
    "id": "de1e5390-1eaf-4ebf-b247-ab7d290ab54d",
@@ -5518,7 +7025,11 @@
     615,
     10
    ],
-   "worst_km": 1.35
+   "worst_km": 1.35,
+   "cell": [
+    0.0,
+    200.0
+   ]
   },
   {
    "id": "dea7e283-8eff-4c6a-b9f2-9f23b1373be6",
@@ -5528,7 +7039,11 @@
     -15,
     0
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    225.0,
+    -600.0
+   ]
   },
   {
    "id": "e2c531ea-7b66-49be-aac6-5de2b085baf6",
@@ -5538,7 +7053,11 @@
     620,
     -19
    ],
-   "worst_km": 1.38
+   "worst_km": 1.38,
+   "cell": [
+    187.5,
+    -700.0
+   ]
   },
   {
    "id": "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
@@ -5548,7 +7067,11 @@
     768,
     -61
    ],
-   "worst_km": 1.76
+   "worst_km": 1.76,
+   "cell": [
+    -112.5,
+    600.0
+   ]
   },
   {
    "id": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb",
@@ -5558,7 +7081,11 @@
     -2,
     -16
    ],
-   "worst_km": 0.26
+   "worst_km": 0.26,
+   "cell": [
+    -187.5,
+    150.0
+   ]
   },
   {
    "id": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67",
@@ -5568,7 +7095,11 @@
     15,
     5
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    -75.0,
+    -800.0
+   ]
   },
   {
    "id": "eaf942d9-470c-4adf-b12c-6597df607a16",
@@ -5578,7 +7109,11 @@
     -16,
     -33
    ],
-   "worst_km": 0.53
+   "worst_km": 0.53,
+   "cell": [
+    -75.0,
+    0.0
+   ]
   },
   {
    "id": "efb843b4-2230-4f0f-924c-7be00abdb335",
@@ -5588,7 +7123,11 @@
     1277,
     -15
    ],
-   "worst_km": 2.72
+   "worst_km": 2.72,
+   "cell": [
+    112.5,
+    -50.0
+   ]
   },
   {
    "id": "efe53260-9710-4513-b4af-8485e9c64f72",
@@ -5598,7 +7137,11 @@
     1,
     6
    ],
-   "worst_km": 0.04
+   "worst_km": 0.04,
+   "cell": [
+    0.0,
+    -250.0
+   ]
   },
   {
    "id": "f02210c2-f72d-46a9-9784-6b88c38ba536",
@@ -5608,7 +7151,11 @@
     3,
     -415
    ],
-   "worst_km": 0.79
+   "worst_km": 0.79,
+   "cell": [
+    -37.5,
+    150.0
+   ]
   },
   {
    "id": "f364df16-c729-43cd-ad9c-85703085a684",
@@ -5618,7 +7165,11 @@
     7,
     39
    ],
-   "worst_km": 0.06
+   "worst_km": 0.06,
+   "cell": [
+    -262.5,
+    -450.0
+   ]
   },
   {
    "id": "f38da67e-97fa-4049-9f0d-cac08ad81203",
@@ -5628,7 +7179,11 @@
     -21,
     5
    ],
-   "worst_km": 0.13
+   "worst_km": 0.13,
+   "cell": [
+    -225.0,
+    450.0
+   ]
   },
   {
    "id": "f41b75cf-e555-47e4-bc7e-c0299db15622",
@@ -5638,7 +7193,11 @@
     25,
     13
    ],
-   "worst_km": 0.07
+   "worst_km": 0.07,
+   "cell": [
+    -37.5,
+    -750.0
+   ]
   },
   {
    "id": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e",
@@ -5648,7 +7207,11 @@
     -46,
     -30
    ],
-   "worst_km": 0.34
+   "worst_km": 0.34,
+   "cell": [
+    75.0,
+    400.0
+   ]
   },
   {
    "id": "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
@@ -5658,7 +7221,11 @@
     436,
     56
    ],
-   "worst_km": 0.9
+   "worst_km": 0.9,
+   "cell": [
+    37.5,
+    -50.0
+   ]
   },
   {
    "id": "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
@@ -5668,7 +7235,11 @@
     1121,
     201
    ],
-   "worst_km": 2.44
+   "worst_km": 2.44,
+   "cell": [
+    112.5,
+    0.0
+   ]
   },
   {
    "id": "fb91658a-b6f7-4b7a-80d5-c8db7d66a811",
@@ -5678,7 +7249,11 @@
     20,
     34
    ],
-   "worst_km": 0.08
+   "worst_km": 0.08,
+   "cell": [
+    -112.5,
+    -550.0
+   ]
   },
   {
    "id": "fbe07d12-2977-48bd-a332-b40b159b7145",
@@ -5688,7 +7263,11 @@
     22,
     10
    ],
-   "worst_km": 0.09
+   "worst_km": 0.09,
+   "cell": [
+    187.5,
+    -750.0
+   ]
   },
   {
    "id": "fe62430e-0ba8-42e0-950c-59bb75a83cb8",
@@ -5698,7 +7277,11 @@
     -257,
     -403
    ],
-   "worst_km": 0.75
+   "worst_km": 0.75,
+   "cell": [
+    -75.0,
+    150.0
+   ]
   }
  ]
 }
