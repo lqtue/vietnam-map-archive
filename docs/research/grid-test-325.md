@@ -86,3 +86,19 @@ What it means for the claim:
   features (4 mostly sea, 4 remote hills); their error is not measured."
 - Possible follow-ups (not run, each needs its own rule first): (a) coast points on the sea sheets; (b) river
   junctions anywhere on the hill sheets, with the height readout to match printed spot heights.
+
+## Edge check for the left sheets (Tuệ's idea, 6 December): rule, written before any picture or click
+A left sheet is checked against its placed neighbours instead of the ground: where a river, road or coast crosses the
+shared edge, its two ends should meet. This tests the sheet **against its neighbour**, not against the ground; the
+claim is "joins its tested neighbours within X", never a ground miss.
+- **Neighbours used:** grid-placed sheets (`grid-place.json`) and live sheets whose corner points are on the grid
+  (within 0.5 km). Off-grid live sheets are not used (a break there would be theirs). Poulo-Canton (E) has no usable
+  edge (sea on every side) and gets no reading here.
+- **Windows:** 5 per edge, 4 x 4 km, centred on the edge at 10, 30, 50, 70, 90% of its length. The left sheet is drawn on
+  top inside its frame, the neighbour underneath (live neighbours in their live placement).
+- **Clicking (Tuệ):** in each window, one feature that crosses the edge: click its end on one side, then on the other
+  (n = nothing crosses here). No offset is shown.
+- **Score per sheet:** median distance between the two clicks over all its pairs, all edges together.
+  **Joins** if the median is at most **200 m** with at least 2 pairs; fewer than 2 pairs: no reading.
+  (200 m is about the ground test's typical miss; two sheets that are each right to that should meet closer.)
+- Reported for each of the 7 sheets; there is no overall pass. Nothing is changed in the placement from these clicks.
