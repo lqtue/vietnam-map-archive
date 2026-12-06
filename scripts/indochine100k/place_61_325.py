@@ -234,8 +234,11 @@ CORNERS = ["top left", "top right", "bottom right", "bottom left"]
 def frame_job(sheets, P, mg):
     """After all crossings: the four corners of the printed frame (inner line of the double rule), one sheet at a time.
     Aimed from the median frame place in the 159 placed sheets, moved by the clicks already made on this sheet."""
+    only = json.loads((W / "corner-test.json").read_text()) if (W / "corner-test.json").exists() else None
     for s in sheets:
         rec = P["sheets"].get(s["id"])
+        if only is not None and s["id"] not in only:    # finder test: only the drawn sheets, aimed as before (never by the finder)
+            continue
         if not rec or len(rec["pairs"]) < 3 or rec.get("frame_done"):
             continue
         fr = rec.setdefault("frame", {})
@@ -291,8 +294,9 @@ def serve():
                         y0 = int(min(max(float(q["y"]) + float(q["dy"]), 0), max(size[1] - WIN_H, 0)))
                     corner = c[1] if c[0] == "corner" else None
                     if corner:
+                        only = json.loads((W / "corner-test.json").read_text()) if (W / "corner-test.json").exists() else None
                         left = sum(1 for t in sheets if len(P["sheets"].get(t["id"], {}).get("pairs", [])) >= 3
-                                   and not P["sheets"][t["id"]].get("frame_done"))
+                                   and not P["sheets"][t["id"]].get("frame_done") and (only is None or t["id"] in only))
                     else:
                         left = sum(1 for t in sheets if not t.get("unfittable") and not P["sheets"].get(t["id"], {}).get("done"))
                     return self.send(200, json.dumps({
