@@ -26,7 +26,9 @@ def grid():
 
 def annotation(r):
     """Unshifted grid placement as a first-order annotation (what blind_561.warp reads)."""
-    return {"items": [{"body": {"transformation": {"type": "polynomial", "options": {"order": 1}},
+    pts = " ".join(f"{round(g['px'][0])},{round(g['px'][1])}" for g in r["gcps"])
+    return {"items": [{"target": {"selector": {"type": "SvgSelector", "value": f'<svg><polygon points="{pts}" /></svg>'}},
+                       "body": {"transformation": {"type": "polynomial", "options": {"order": 1}},
                                 "features": [{"properties": {"resourceCoords": g["px"]},
                                               "geometry": {"coordinates": g["lonlat"]}} for g in r["gcps"]]}}]}
 
