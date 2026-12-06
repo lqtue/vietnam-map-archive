@@ -16,14 +16,15 @@ let S=null;
 async function load(q=''){
   const r=await fetch('/state'+q);S=await r.json();
   if(S.end){document.body.innerHTML='<h2 style="padding:20px">No sheet left right now ('+S.done+' done). More pictures are still arriving: reload this page in a minute. If it stays empty, tell Claude.</h2>';return}
-  title.textContent=S.name+'  ·  sheet '+S.n+' of '+S.of;
+  title.textContent=S.name+(S.mode=='corner'?'  ·  frame corner '+(S.have+1)+' of 4':'  ·  sheet '+S.n+' of '+S.of);
   const lab=(v)=>{const g=Math.floor(v+1e-6),m=Math.round((v-g)*100);return m==0?g+'ᴳ':g+'ᴳ'+m+"'"};
-  info.innerHTML='<br>Find the line across the map marked <b>'+lab(S.line_lat)+'</b> and the line up and down marked <b>'+lab(S.line_lon)+'</b> (marks at the map edge). In the small map, the red dashed lines show roughly where they are: click that small map to move the big view there. <b>Then click where the two lines cross.</b>';
+  if(S.mode=='corner')info.innerHTML='<br>Click the <b>'+S.corner+'</b> corner of the map frame: the inner corner of the thick double line that bounds the map. (Small map: click it to move the view. n = cannot see it, u = undo, x = skip this sheet.)';
+  else info.innerHTML='<br>Find the line across the map marked <b>'+lab(S.line_lat)+'</b> and the line up and down marked <b>'+lab(S.line_lon)+'</b> (marks at the map edge). In the small map, the red dashed lines show roughly where they are: click that small map to move the big view there. <b>Then click where the two lines cross.</b>';
   img.src='/crop?sid='+S.sid+'&x='+S.x0+'&y='+S.y0+'&t='+Date.now();
   const th=document.getElementById('thumb');th.src='/thumb?sid='+S.sid;
   th.onload=()=>{const k=th.width/S.size[0];box.style.left=S.x0*k+'px';box.style.top=S.y0*k+'px';box.style.width=S.w*k+'px';box.style.height=S.h*k+'px';
-    gv.style.cssText='left:'+S.aim_abs[0]*k+'px;top:0;height:'+th.height+'px;border-left-width:2px';gv.textContent=lab(S.line_lon);
-    gh.style.cssText='top:'+S.aim_abs[1]*k+'px;left:0;width:'+th.width+'px;border-top-width:2px';gh.textContent=lab(S.line_lat)};
+    gv.style.cssText='left:'+S.aim_abs[0]*k+'px;top:0;height:'+th.height+'px;border-left-width:2px';gv.textContent=S.mode=='corner'?'':lab(S.line_lon);
+    gh.style.cssText='top:'+S.aim_abs[1]*k+'px;left:0;width:'+th.width+'px;border-top-width:2px';gh.textContent=S.mode=='corner'?'':lab(S.line_lat)};
 }
 async function act(o){await fetch('/act',{method:'POST',body:JSON.stringify(o)});load()}
 thumb.onclick=e=>{const b=thumb.getBoundingClientRect(),k=S.size[0]/b.width;e.stopPropagation();load('?x='+Math.round((e.clientX-b.left)*k-S.w/2)+'&y='+Math.round((e.clientY-b.top)*k-S.h/2)+'&dx=0&dy=0')};

@@ -209,7 +209,7 @@ def current(sheets, P, mg):
     """The next job: (sheet, crossing, aimed pixel, number done, number of sheets) or None."""
     todo = [s for s in sheets if not s.get("unfittable") and not P["sheets"].get(s["id"], {}).get("done")]
     if not todo:
-        return None
+        return frame_job(sheets, P, mg)
     s = todo[0]
     rec = P["sheets"].setdefault(s["id"], {"name": s["name"], "pairs": [], "skipped": [], "done": False})
     size = [v // 2 for v in s["size"]]
@@ -226,6 +226,30 @@ def current(sheets, P, mg):
     f = aim(s, [dict(p, px=p["px"]) for p in rec["pairs"]], size, mg)
     c = cr[0]
     return s, c, f(c[2], c[3]), rec, size
+
+
+CORNERS = ["top left", "top right", "bottom right", "bottom left"]
+
+
+def frame_job(sheets, P, mg):
+    """After all crossings: the four corners of the printed frame (inner line of the double rule), one sheet at a time.
+    Aimed from the median frame place in the 159 placed sheets, moved by the clicks already made on this sheet."""
+    for s in sheets:
+        rec = P["sheets"].get(s["id"])
+        if not rec or len(rec["pairs"]) < 3 or rec.get("frame_done"):
+            continue
+        fr = rec.setdefault("frame", {})
+        w, h = s["size"][0] // 2, s["size"][1] // 2
+        base = {"top left": (mg[0] * w, mg[1] * h), "top right": (mg[2] * w, mg[1] * h),
+                "bottom right": (mg[2] * w, mg[3] * h), "bottom left": (mg[0] * w, mg[3] * h)}
+        for c in CORNERS:
+            if c in fr or c in rec.get("frame_skipped", []):
+                continue
+            off = np.mean([np.array(fr[k]) - base[k] for k in fr], 0) if fr else np.zeros(2)
+            xy = np.array(base[c]) + off
+            return s, ("corner", c), xy, rec, [w, h]
+        rec["frame_done"] = True
+    return None
 
 
 def serve():
@@ -265,9 +289,11 @@ def serve():
                     if "dx" in q:
                         x0 = int(min(max(float(q["x"]) + float(q["dx"]), 0), max(size[0] - WIN_W, 0)))
                         y0 = int(min(max(float(q["y"]) + float(q["dy"]), 0), max(size[1] - WIN_H, 0)))
+                    corner = c[1] if c[0] == "corner" else None
                     return self.send(200, json.dumps({
                         "sid": s["id"], "name": s["name"], "n": n_done + 1, "of": len([t for t in sheets if not t.get("unfittable")]),
-                        "have": len(rec["pairs"]), "line_lon": c[0], "line_lat": c[1], "x0": x0, "y0": y0, "w": WIN_W, "h": WIN_H,
+                        "mode": "corner" if corner else "cross", "corner": corner, "have": len(rec.get("frame", {})) if corner else len(rec["pairs"]),
+                        "line_lon": 0 if corner else c[0], "line_lat": 0 if corner else c[1], "x0": x0, "y0": y0, "w": WIN_W, "h": WIN_H,
                         "aim": [xy[0] - x0, xy[1] - y0], "aim_abs": [xy[0], xy[1]], "size": size}).encode(), "application/json")
             if u == "/crop":
                 im = Image.open(W / "pictures" / f"{q['sid']}.jpg").convert("RGB")
@@ -294,6 +320,17 @@ def serve():
                     return self.send(200, b"{}", "application/json")
                 s, c, xy, rec, size = job
                 now = datetime.datetime.now().isoformat(timespec="seconds")
+                if c[0] == "corner":
+                    if a["do"] == "click":
+                        rec["frame"][c[1]] = [a["x"], a["y"]]
+                    elif a["do"] == "skip":
+                        rec.setdefault("frame_skipped", []).append(c[1])
+                    elif a["do"] == "undo" and rec["frame"]:
+                        rec["frame"].popitem()
+                    elif a["do"] in ("leave", "enough"):
+                        rec["frame_done"] = True
+                    save(P)
+                    return self.send(200, b"{}", "application/json")
                 if a["do"] == "click":
                     if rec.get("redo"):
                         rec["redo"] = [r for r in rec["redo"] if r != [c[0], c[1]]]
