@@ -1,0 +1,341 @@
+[
+ {
+  "name": "Ba -Xa (E)",
+  "pairs": 5,
+  "median_m": 32,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Ba -Xa (W)",
+    "side": "W",
+    "k": 0,
+    "m": 75
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "S",
+    "k": 0,
+    "m": 32
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "S",
+    "k": 1,
+    "m": 56
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "S",
+    "k": 2,
+    "m": 30
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "S",
+    "k": 3,
+    "m": 32
+   }
+  ]
+ },
+ {
+  "name": "Cap Pak - Loung",
+  "pairs": 5,
+  "median_m": 35,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "W",
+    "k": 0,
+    "m": 35
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "W",
+    "k": 1,
+    "m": 30
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "W",
+    "k": 2,
+    "m": 65
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "W",
+    "k": 3,
+    "m": 90
+   },
+   {
+    "nb": "Mon - Cay (E)",
+    "side": "W",
+    "k": 4,
+    "m": 35
+   }
+  ]
+ },
+ {
+  "name": "Lai-Châu (E)",
+  "pairs": 15,
+  "median_m": 67,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Lao - Kay (W)",
+    "side": "E",
+    "k": 0,
+    "m": 20
+   },
+   {
+    "nb": "Lao - Kay (W)",
+    "side": "E",
+    "k": 1,
+    "m": 50
+   },
+   {
+    "nb": "Lao - Kay (W)",
+    "side": "E",
+    "k": 2,
+    "m": 61
+   },
+   {
+    "nb": "Lao - Kay (W)",
+    "side": "E",
+    "k": 3,
+    "m": 35
+   },
+   {
+    "nb": "Lao - Kay (W)",
+    "side": "E",
+    "k": 4,
+    "m": 27
+   },
+   {
+    "nb": "Lai- Châu (W)",
+    "side": "W",
+    "k": 0,
+    "m": 87
+   },
+   {
+    "nb": "Lai- Châu (W)",
+    "side": "W",
+    "k": 1,
+    "m": 90
+   },
+   {
+    "nb": "Lai- Châu (W)",
+    "side": "W",
+    "k": 2,
+    "m": 60
+   },
+   {
+    "nb": "Lai- Châu (W)",
+    "side": "W",
+    "k": 3,
+    "m": 51
+   },
+   {
+    "nb": "Lai- Châu (W)",
+    "side": "W",
+    "k": 4,
+    "m": 68
+   },
+   {
+    "nb": "Phong - Thô (E)",
+    "side": "N",
+    "k": 0,
+    "m": 85
+   },
+   {
+    "nb": "Phong - Thô (E)",
+    "side": "N",
+    "k": 1,
+    "m": 67
+   },
+   {
+    "nb": "Phong - Thô (E)",
+    "side": "N",
+    "k": 2,
+    "m": 100
+   },
+   {
+    "nb": "Phong - Thô (E)",
+    "side": "N",
+    "k": 3,
+    "m": 149
+   },
+   {
+    "nb": "Phong - Thô (E)",
+    "side": "N",
+    "k": 4,
+    "m": 75
+   }
+  ]
+ },
+ {
+  "name": "Muong -Soui (E)",
+  "pairs": 10,
+  "median_m": 56,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Plaine des Jarres (W)",
+    "side": "E",
+    "k": 0,
+    "m": 148
+   },
+   {
+    "nb": "Plaine des Jarres (W)",
+    "side": "E",
+    "k": 1,
+    "m": 50
+   },
+   {
+    "nb": "Plaine des Jarres (W)",
+    "side": "E",
+    "k": 2,
+    "m": 124
+   },
+   {
+    "nb": "Plaine des Jarres (W)",
+    "side": "E",
+    "k": 3,
+    "m": 75
+   },
+   {
+    "nb": "Plaine des Jarres (W)",
+    "side": "E",
+    "k": 4,
+    "m": 65
+   },
+   {
+    "nb": "Muong -Soui (W)",
+    "side": "W",
+    "k": 0,
+    "m": 52
+   },
+   {
+    "nb": "Muong -Soui (W)",
+    "side": "W",
+    "k": 1,
+    "m": 27
+   },
+   {
+    "nb": "Muong -Soui (W)",
+    "side": "W",
+    "k": 2,
+    "m": 0
+   },
+   {
+    "nb": "Muong -Soui (W)",
+    "side": "W",
+    "k": 3,
+    "m": 11
+   },
+   {
+    "nb": "Muong -Soui (W)",
+    "side": "W",
+    "k": 4,
+    "m": 61
+   }
+  ]
+ },
+ {
+  "name": "Phong -Saly (E)",
+  "pairs": 5,
+  "median_m": 55,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Phong -Saly (W)",
+    "side": "W",
+    "k": 0,
+    "m": 54
+   },
+   {
+    "nb": "Phong -Saly (W)",
+    "side": "W",
+    "k": 1,
+    "m": 146
+   },
+   {
+    "nb": "Phong -Saly (W)",
+    "side": "W",
+    "k": 2,
+    "m": 55
+   },
+   {
+    "nb": "Phong -Saly (W)",
+    "side": "W",
+    "k": 3,
+    "m": 48
+   },
+   {
+    "nb": "Phong -Saly (W)",
+    "side": "W",
+    "k": 4,
+    "m": 81
+   }
+  ]
+ },
+ {
+  "name": "Porong (W)",
+  "pairs": 5,
+  "median_m": 101,
+  "reading": "joins",
+  "detail": [
+   {
+    "nb": "Porong (E)",
+    "side": "E",
+    "k": 0,
+    "m": 121
+   },
+   {
+    "nb": "Porong (E)",
+    "side": "E",
+    "k": 1,
+    "m": 106
+   },
+   {
+    "nb": "Porong (E)",
+    "side": "E",
+    "k": 2,
+    "m": 90
+   },
+   {
+    "nb": "Porong (E)",
+    "side": "E",
+    "k": 3,
+    "m": 70
+   },
+   {
+    "nb": "Porong (E)",
+    "side": "E",
+    "k": 4,
+    "m": 101
+   }
+  ]
+ },
+ {
+  "name": "Poulo - Canton (E)",
+  "pairs": 0,
+  "median_m": null,
+  "reading": "no reading",
+  "detail": []
+ },
+ {
+  "name": "Tuy -Hoa",
+  "pairs": 1,
+  "median_m": 57,
+  "reading": "no reading",
+  "detail": [
+   {
+    "nb": "Poulo-Gambir",
+    "side": "N",
+    "k": 0,
+    "m": 57
+   }
+  ]
+ }
+]

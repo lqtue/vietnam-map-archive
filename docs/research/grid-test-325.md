@@ -105,3 +105,27 @@ claim is "joins its tested neighbours within X", never a ground miss.
 - Added before any click: Poulo-Canton (E) does have one usable neighbour (Poulo-Canton (W), grid-placed), so its west
   edge is shown; expect "no reading". Sea depth lines count as features; the printed grade lines do not (they test the
   print, not the drawing). Fetch: 61 counted requests, tiles host only.
+
+### Edge check result (6 December)
+Scored once (`edge_test_325.py score` -> `edge-test-325/score.json`; answers backed up in vma-snapshots). Tuệ answered all
+60 spots: 46 click pairs, 14 "nothing crosses".
+
+| Sheet | Pairs | Median gap | Reading | Neighbours (ground-test miss where it was scored) |
+|---|---|---|---|---|
+| Ba-Xa (E) | 5 | 32 m | joins | Ba-Xa (W) live; Mon-Cay (E) (41 m) |
+| Cap Pak-Loung | 5 | 35 m | joins | Mon-Cay (E) (41 m) |
+| Phong-Saly (E) | 5 | 55 m | joins | Phong-Saly (W) (248 m) |
+| Muong-Soui (E) | 10 | 56 m | joins | Plaine des Jarres (W) (142 m), Muong-Soui (W) |
+| Lai-Châu (E) | 15 | 67 m | joins | Lao-Kay (W), Lai-Châu (W), Phong-Thô (E) live |
+| Porong (W) | 5 | 101 m | joins | Porong (E) live, on the grid |
+| Tuy-Hoa | 1 | | no reading | Poulo-Gambir |
+| Poulo-Canton (E) | 0 | | no reading | Poulo-Canton (W) (sea) |
+
+- **6 of 8 left sheets join their neighbours** (all well under 200 m; worst single pair 149 m). Tuy-Hoa and Poulo-Canton (E)
+  are open sea and stay unmeasured.
+- What it does and does not say: these sheets sit where their neighbours put them, to about 30-100 m. It is not a ground
+  miss. Where the neighbour was in the ground test (Mon-Cay (E), Plaine des Jarres (W), Phong-Saly (W)), the left sheet
+  inherits that neighbour's ground error plus the join gap. The four remote-hill sheets are now checked against their
+  neighbours only; their own ground error is still unmeasured.
+- Quote as: "Of the 8 sheets with too few findable features, 6 join their placed neighbours within 32-101 m (median gap);
+  2 open-sea sheets have nothing to check."
