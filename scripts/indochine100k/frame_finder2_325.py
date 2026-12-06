@@ -98,7 +98,8 @@ def test(R=20, r=30):
     errs, ok, rows = [], 0, []
     for i in ids:
         d, g = dark(i), v1.find(W / "pictures" / f"{i}.jpg", v1.HALF[i])
-        e = [float(np.hypot(*(np.array(refine(d, g[c], ex[c], R, r)[0]) - P[i]["frame"][c]))) for c in CORNERS]
+        e = [float(np.hypot(*(np.array(refine(d, g[c], ex[c], R, r)[0]) - P[i]["frame"][c]))) if g else 999.0
+             for c in CORNERS]   # no v1 guess: a miss on every corner, as v1's own score counts it
         errs += e; ok += all(v <= 50 for v in e); rows.append((P[i]["name"], [round(v) for v in e]))
         print(*rows[-1])
     e = np.array(errs)
