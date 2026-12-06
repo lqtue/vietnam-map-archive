@@ -532,20 +532,7 @@
     ]
    ]
   ],
-  "with_dropped_corner": [
-   [
-    "Cap Pak - Loung",
-    [
-     "top left"
-    ]
-   ],
-   [
-    "Muong - May (W)",
-    [
-     "top left"
-    ]
-   ]
-  ],
+  "with_dropped_corner": [],
   "widened": [
    [
     "Thakhek",
@@ -1576,6 +1563,20 @@
    "gcps": [
     {
      "px": [
+      332.015625,
+      554.3541717529297
+     ],
+     "km": [
+      225.0,
+      500.0
+     ],
+     "lonlat": [
+      108.01018701227937,
+      21.60587998887609
+     ]
+    },
+    {
+     "px": [
       4752,
       556
      ],
@@ -1617,14 +1618,12 @@
      ]
     }
    ],
-   "dropped": [
-    "top left"
-   ],
+   "dropped": [],
    "notes": [],
-   "frame_resid_m": null,
+   "frame_resid_m": 18,
    "grade_miss_m": {
-    "median": 19,
-    "max": 31
+    "median": 17,
+    "max": 39
    },
    "twin": null,
    "grade_fit_status": "pass",
@@ -1991,6 +1990,20 @@
    "gcps": [
     {
      "px": [
+      324.015625,
+      720.3541717529297
+     ],
+     "km": [
+      -300.0,
+      200.0
+     ],
+     "lonlat": [
+      102.98988584643772,
+      18.887347443424886
+     ]
+    },
+    {
+     "px": [
       4750,
       726
      ],
@@ -2032,14 +2045,12 @@
      ]
     }
    ],
-   "dropped": [
-    "top left"
-   ],
+   "dropped": [],
    "notes": [],
-   "frame_resid_m": null,
+   "frame_resid_m": 22,
    "grade_miss_m": {
-    "median": 26,
-    "max": 43
+    "median": 16,
+    "max": 42
    },
    "twin": {
     "name": "Muong May (W)",

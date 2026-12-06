@@ -969,10 +969,6 @@
    "skipped": [],
    "done": true,
    "frame": {
-    "top left": [
-     166,
-     315
-    ],
     "top right": [
      2376,
      278
@@ -984,6 +980,10 @@
     "bottom left": [
      169,
      3217
+    ],
+    "top left": [
+     166.0078125,
+     277.17708587646484
     ]
    },
    "frame_done": true
@@ -1653,10 +1653,6 @@
    "skipped": [],
    "done": true,
    "frame": {
-    "top left": [
-     996,
-     165
-    ],
     "top right": [
      2375,
      363
@@ -1668,6 +1664,10 @@
     "bottom left": [
      156,
      3304
+    ],
+    "top left": [
+     162.0078125,
+     360.17708587646484
     ]
    },
    "frame_done": true
