@@ -2070,7 +2070,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     265,
+     300
+    ],
+    "top right": [
+     2482,
+     308
+    ],
+    "bottom right": [
+     2467,
+     3263
+    ],
+    "bottom left": [
+     250,
+     3254
+    ]
+   },
+   "frame_done": true
   },
   "79c1a4a8-a53d-474b-a3fc-9c2d79b95906": {
    "name": "Phong -Saly (W)",
@@ -2142,7 +2161,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     198,
+     340
+    ],
+    "top right": [
+     2405,
+     332
+    ],
+    "bottom right": [
+     2417,
+     3273
+    ],
+    "bottom left": [
+     204,
+     3280
+    ]
+   },
+   "frame_done": true
   },
   "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c": {
    "name": "Keng-Kabao",
@@ -2273,7 +2311,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     98,
+     295
+    ],
+    "top right": [
+     2306,
+     295
+    ],
+    "bottom right": [
+     2310,
+     3238
+    ],
+    "bottom left": [
+     98,
+     3235
+    ]
+   },
+   "frame_done": true
   },
   "840d85cc-07b8-4b31-82b0-7e08e61d5c61": {
    "name": "Tourane (E)",
@@ -2594,7 +2651,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     105,
+     259
+    ],
+    "top right": [
+     2318,
+     259
+    ],
+    "bottom right": [
+     2315,
+     3207
+    ],
+    "bottom left": [
+     102,
+     3205
+    ]
+   },
+   "frame_done": true
   },
   "910f8bed-20da-4633-9130-65bb73f1dafe": {
    "name": "Ban - Tur (W)",
@@ -2666,7 +2742,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     142,
+     341
+    ],
+    "top right": [
+     2355,
+     330
+    ],
+    "bottom right": [
+     2370,
+     3283
+    ],
+    "bottom left": [
+     156,
+     3292
+    ]
+   },
+   "frame_done": true
   },
   "97641c41-d1d4-406e-8882-2e5a5c4c1cda": {
    "name": "Yên - Minh (W)",
@@ -2725,7 +2820,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     206,
+     309
+    ],
+    "top right": [
+     2416,
+     301
+    ],
+    "bottom right": [
+     2418,
+     3251
+    ],
+    "bottom left": [
+     205,
+     3254
+    ]
+   },
+   "frame_done": true
   },
   "97cfe43a-7e91-4e8f-ac45-3d8559286c5b": {
    "name": "Qui - Nhon",
@@ -2852,7 +2966,26 @@
      25.6
     ]
    ],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     143,
+     268
+    ],
+    "top right": [
+     2351,
+     263
+    ],
+    "bottom right": [
+     2349,
+     3387
+    ],
+    "bottom left": [
+     136,
+     3387
+    ]
+   },
+   "frame_done": true
   },
   "9e1da627-6092-41dc-ab4a-29d6e2612fb9": {
    "name": "Porong (W)",
@@ -3265,7 +3398,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     143,
+     362
+    ],
+    "top right": [
+     2351,
+     367
+    ],
+    "bottom right": [
+     2345,
+     3323
+    ],
+    "bottom left": [
+     139,
+     3315
+    ]
+   },
+   "frame_done": true
   },
   "c657b26a-a144-492f-8c91-4b573e8955c9": {
    "name": "Phan - Rang (W)",
@@ -3448,7 +3600,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     196,
+     276
+    ],
+    "top right": [
+     2409,
+     272
+    ],
+    "bottom right": [
+     2410,
+     3217
+    ],
+    "bottom left": [
+     195,
+     3222
+    ]
+   },
+   "frame_done": true
   },
   "ce907fa2-17df-4fe0-974f-7cc5bb4797cb": {
    "name": "Saigon -Thu-Duc (W)",
@@ -3698,7 +3869,26 @@
       ]
      ]
     }
-   ]
+   ],
+   "frame": {
+    "top left": [
+     74,
+     316
+    ],
+    "top right": [
+     3763,
+     312
+    ],
+    "bottom right": [
+     3777,
+     5207
+    ],
+    "bottom left": [
+     79,
+     5216
+    ]
+   },
+   "frame_done": true
   },
   "d454fe24-da36-4cd9-be43-2c22925f3d17": {
    "name": "Poulo - Canton (W)",
@@ -3957,7 +4147,26 @@
      ]
     }
    ],
-   "redo": []
+   "redo": [],
+   "frame": {
+    "top left": [
+     151,
+     304
+    ],
+    "top right": [
+     2361,
+     301
+    ],
+    "bottom right": [
+     2364,
+     3242
+    ],
+    "bottom left": [
+     154,
+     3244
+    ]
+   },
+   "frame_done": true
   },
   "e178b85b-4722-461c-b006-7a11b541dc58": {
    "name": "Ba -Xa (E)",
@@ -4075,7 +4284,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     153,
+     304
+    ],
+    "top right": [
+     2363,
+     292
+    ],
+    "bottom right": [
+     2372,
+     3241
+    ],
+    "bottom left": [
+     158,
+     3247
+    ]
+   },
+   "frame_done": true
   },
   "fb316eef-cc4c-4962-be72-998e45f7daa0": {
    "name": "Hanoi (E)",
