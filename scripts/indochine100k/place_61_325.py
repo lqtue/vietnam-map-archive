@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""1st edition (series 325): place the 61 unplaced sheets from clicked grade-line crossings.
+Rule: docs/research/place-61-325.md (written before any picture was fetched). Nothing is written to the site.
+
+    python3 <wt>/scripts/indochine100k/place_61_325.py prep                      # list.json: the 61, no network
+    VMA_TILES_R2=1 python3 <wt>/scripts/indochine100k/place_61_325.py fetch      # half-size pictures, tiles host only
+Run from the main checkout root."""
+import json, os, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+W = HERE.parents[2] / "work/indochine-100k/place-61-325"
+LIVE = HERE.parents[2] / "work/indochine-100k/first-325/live.json"
+WRONG_IMAGE = {"6b244862"}                      # Cap St. Jacques (E): the scan is another sheet (Muong Hun Xieng Hung Ouest)
+FAULTS = {("84", "W"), ("84", "E"), ("85", "E"), ("88", "E"), ("159", "E")}   # values from the print, not nearest node
+
+
+def prep():
+    d = json.loads(LIVE.read_text())
+    rows = [r for r in d["first"] if not r["is_georeferenced"]]
+    out = [dict(id=r["id"], name=r["name"], number=str(r["sheet_number"]), half=r["sheet_half"], year=r["year"],
+                base=r["iiif_image"], wrong_image=r["id"][:8] in WRONG_IMAGE,
+                fault=(str(r["sheet_number"]), r["sheet_half"]) in FAULTS) for r in rows]
+    W.mkdir(parents=True, exist_ok=True)
+    (W / "list.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(len(out), "sheets;", sum(o["wrong_image"] for o in out), "wrong image;", sum(o["fault"] for o in out), "fault list")
+
+
+def fetch():
+    assert os.environ.get("VMA_TILES_R2") == "1", "set VMA_TILES_R2=1: pictures come from the tiles host only"
+    import requests
+    from PIL import Image
+    sys.path.insert(0, str(HERE.parents[2] / "work/core"))
+    from vma_core import iiif as T
+    real, count = requests.get, [0]
+
+    def only_tiles(url, *a, **k):
+        assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"
+        count[0] += 1
+        return real(url, *a, **k)
+
+    requests.get = only_tiles
+    get = T._vma_get
+
+    def only_tiles_session(url, *a, **k):
+        assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"
+        return get(url, *a, **k)
+
+    T._vma_get = only_tiles_session
+    P = W / "pictures"
+    P.mkdir(parents=True, exist_ok=True)
+    for n, o in enumerate(json.loads((W / "list.json").read_text()), 1):
+        if o["wrong_image"]:
+            continue
+        out = P / f"{o['id']}.jpg"
+        if out.exists():
+            continue
+        info = T.get_image_info(o["base"])
+        w, h = info["width"], info["height"]
+        stats = {}
+        im = T.fetch_crop_level0(o["base"], 0, 0, w, h, w // 2, stats=stats, max_workers=6)   # half size: about 150 requests a sheet
+        assert stats.get("coverage") == 1.0, (o["id"], "tiles missing", stats)
+        im.convert("RGB").save(out, quality=90)
+        (P / f"{o['id']}.size").write_text(json.dumps([w, h]))
+        print(f"{n} | {o['name']} {w}x{h} | requests so far: {count[0]}", flush=True)
+
+
+# ---- click page: one grade-line crossing at a time ---------------------------------------------------------------
+
+import math, threading, io, datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import numpy as np
+
+PARIS, GRADE = 2.337229166666667, 0.9
+POINTS = W / "points.json"
+PORT, WIN_W, WIN_H, MAXPTS = 8804, 1100, 800, 5
+LOCK = threading.Lock()
+
+
+import functools
+
+
+@functools.lru_cache(None)
+def geo_boxes():
+    """Catalogue box (west, south, east, north in degrees) for each half sheet and each whole cell."""
+    G = HERE.parents[2] / "work/indochine-100k/grid-325"
+    def pts(a, acc):
+        if isinstance(a[0], (int, float)):
+            acc.append(a)
+        else:
+            for b in a:
+                pts(b, acc)
+    out = {}
+    for name in ("halves", "cells"):
+        for f in json.loads((G / f"{name}.geojson").read_text())["features"]:
+            if f["geometry"]:
+                acc = []
+                pts(f["geometry"]["coordinates"], acc)
+                x, y = [a[0] for a in acc], [a[1] for a in acc]
+                out[f["properties"]["grid_id"]] = (min(x), min(y), max(x), max(y))
+    return out
+
+
+def margins():
+    """Median place of the printed frame inside the picture, from the 159 sheets placed from their grade lines:
+    (x_west, y_north, x_east, y_south) as fractions of picture width and height. Only used to aim the first window."""
+    d = json.loads(LIVE.read_text())
+    v = []
+    for r in d["first"]:
+        if r["is_georeferenced"] and r["id"] in d["ann"]:
+            t = d["ann"][r["id"]]["items"][0]["target"]
+            w, h = t["source"]["width"], t["source"]["height"]
+            sel = t["selector"]["value"].split('points="')[1].split('"')[0].split()
+            p = np.array([[float(a) for a in s.split(",")] for s in sel])
+            v.append([p[:, 0].min() / w, p[:, 1].min() / h, p[:, 0].max() / w, p[:, 1].max() / h])
+    return np.median(np.array(v), 0).tolist()
+
+
+def crossings(sheet):
+    """All crossings of two printed grade lines (Paris grades, 0.2 g) inside the catalogue box:
+    (lon grade, lat grade, lon degrees, lat degrees)."""
+    b = sheet["box"]
+    gl = [round(0.2 * k, 1) for k in range(math.ceil((b[0] - PARIS) / GRADE / 0.2 - 1e-9), math.floor((b[2] - PARIS) / GRADE / 0.2 + 1e-9) + 1)]
+    ga = [round(0.2 * k, 1) for k in range(math.ceil(b[1] / GRADE / 0.2 - 1e-9), math.floor(b[3] / GRADE / 0.2 + 1e-9) + 1)]
+    return [(x, y, PARIS + GRADE * x, GRADE * y) for x in gl for y in ga]
+
+
+def aim(sheet, pairs, size, mg):
+    """Where to look for the next crossing: from clicks so far if any, else from the catalogue box and median frame place."""
+    w, h = size
+    b = sheet["box"]
+    if len(pairs) >= 3:
+        X = np.array([[p["lon"], p["lat"], 1] for p in pairs])
+        A = np.linalg.lstsq(X, np.array([p["px"] for p in pairs]), rcond=None)[0]
+        return lambda lon, lat: [float(v) for v in np.array([lon, lat, 1]) @ A]
+    x0, y0, x1, y1 = mg[0] * w, mg[1] * h, mg[2] * w, mg[3] * h
+    base = lambda lon, lat: ([x0 + (lon - b[0]) / (b[2] - b[0]) * (x1 - x0), y0 + (b[3] - lat) / (b[3] - b[1]) * (y1 - y0)])
+    if not pairs:
+        return base
+    off = np.mean([np.array(p["px"]) - base(p["lon"], p["lat"]) for p in pairs], 0)
+    if len(pairs) == 1:
+        return lambda lon, lat: [float(v) for v in np.array(base(lon, lat)) + off]
+    # two clicks: scale and turn from the two points
+    a, c = pairs[0], pairs[1]
+    za = complex(*np.array(base(a["lon"], a["lat"])))
+    zc = complex(*np.array(base(c["lon"], c["lat"])))
+    ya, yc = complex(*a["px"]), complex(*c["px"])
+    m = (yc - ya) / (zc - za) if abs(zc - za) > 1 else 1
+    return lambda lon, lat: (lambda z: [z.real, z.imag])(ya + m * (complex(*base(lon, lat)) - za))
+
+
+def order(cr, sheet, size, mg):
+    """Centre-most crossing first, then the one farthest from those chosen."""
+    f = aim(sheet, [], size, mg)
+    pos = [np.array(f(c[2], c[3])) for c in cr]
+    ctr = np.array(size) / 2
+    first = int(np.argmin([np.hypot(*(p - ctr)) for p in pos]))
+    chosen = [first]
+    while len(chosen) < len(cr):
+        rest = [i for i in range(len(cr)) if i not in chosen]
+        chosen.append(max(rest, key=lambda i: min(np.hypot(*(pos[i] - pos[j])) for j in chosen)))
+    return [cr[i] for i in chosen]
+
+
+def load_all():
+    L = json.loads((W / "list.json").read_text())
+    boxes, out = geo_boxes(), []
+    for o in L:
+        if o["wrong_image"] or o["fault"] or not (W / "pictures" / f"{o['id']}.size").exists():
+            continue
+        k = f"325:{o['number']}:{o['half']}" if o["half"] in ("W", "E") else f"325:{o['number']}"
+        if k not in boxes:
+            continue
+        o = dict(o, box=boxes[k], size=json.loads((W / "pictures" / f"{o['id']}.size").read_text()))
+        cr = crossings(o)
+        if len(set(c[0] for c in cr)) < 2 or len(set(c[1] for c in cr)) < 2:
+            o["unfittable"] = True                       # fewer than 2 lines on an axis: not placed by this method
+        out.append(o)
+    return out
+
+
+def get_points():
+    return json.loads(POINTS.read_text()) if POINTS.exists() else {"sheets": {}, "log": []}
+
+
+def save(P):
+    POINTS.write_text(json.dumps(P, indent=1, ensure_ascii=False))
+
+
+def current(sheets, P, mg):
+    """The next job: (sheet, crossing, aimed pixel, number done, number of sheets) or None."""
+    todo = [s for s in sheets if not s.get("unfittable") and not P["sheets"].get(s["id"], {}).get("done")]
+    if not todo:
+        return None
+    s = todo[0]
+    rec = P["sheets"].setdefault(s["id"], {"name": s["name"], "pairs": [], "skipped": [], "done": False})
+    size = [v // 2 for v in s["size"]]
+    cr = [c for c in order(crossings(s), s, size, mg) if (c[0], c[1]) not in {(p["g"][0], p["g"][1]) for p in rec["pairs"]}
+          and [c[0], c[1]] not in rec["skipped"]]
+    if not cr or len(rec["pairs"]) >= MAXPTS:
+        rec["done"] = True
+        return current(sheets, P, mg)
+    f = aim(s, [dict(p, px=p["px"]) for p in rec["pairs"]], size, mg)
+    c = cr[0]
+    return s, c, f(c[2], c[3]), rec, size
+
+
+def serve():
+    from PIL import Image
+    mg = margins()
+    if not POINTS.exists():
+        save(get_points())
+    HTML = (HERE.parent / "place_61_page_325.html").read_text()
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def send(self, code, body, kind):
+            self.send_response(code)
+            self.send_header("Content-Type", kind)
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            u = self.path.split("?")[0]
+            q = dict(kv.split("=") for kv in self.path.split("?")[1].split("&")) if "?" in self.path else {}
+            if u == "/":
+                return self.send(200, HTML.encode(), "text/html; charset=utf-8")
+            if u == "/state":
+                with LOCK:
+                    sheets = load_all()                  # pictures may still be arriving
+                    P = get_points()
+                    job = current(sheets, P, mg)
+                    save(P)
+                    n_done = sum(1 for s in sheets if P["sheets"].get(s["id"], {}).get("done"))
+                    if not job:
+                        return self.send(200, json.dumps({"end": True, "done": n_done}).encode(), "application/json")
+                    s, c, xy, rec, size = job
+                    x0 = int(min(max(xy[0] - WIN_W / 2, 0), max(size[0] - WIN_W, 0)))
+                    y0 = int(min(max(xy[1] - WIN_H / 2, 0), max(size[1] - WIN_H, 0)))
+                    if "dx" in q:
+                        x0 = int(min(max(float(q["x"]) + float(q["dx"]), 0), max(size[0] - WIN_W, 0)))
+                        y0 = int(min(max(float(q["y"]) + float(q["dy"]), 0), max(size[1] - WIN_H, 0)))
+                    return self.send(200, json.dumps({
+                        "sid": s["id"], "name": s["name"], "n": n_done + 1, "of": len([t for t in sheets if not t.get("unfittable")]),
+                        "have": len(rec["pairs"]), "line_lon": c[0], "line_lat": c[1], "x0": x0, "y0": y0, "w": WIN_W, "h": WIN_H,
+                        "aim": [xy[0] - x0, xy[1] - y0], "size": size}).encode(), "application/json")
+            if u == "/crop":
+                im = Image.open(W / "pictures" / f"{q['sid']}.jpg").convert("RGB")
+                x0, y0 = int(q["x"]), int(q["y"])
+                buf = io.BytesIO()
+                im.crop((x0, y0, x0 + WIN_W, y0 + WIN_H)).save(buf, "JPEG", quality=90)
+                return self.send(200, buf.getvalue(), "image/jpeg")
+            if u == "/thumb":
+                im = Image.open(W / "pictures" / f"{q['sid']}.jpg").convert("RGB")
+                im.thumbnail((260, 380))
+                buf = io.BytesIO()
+                im.save(buf, "JPEG", quality=80)
+                return self.send(200, buf.getvalue(), "image/jpeg")
+            self.send(404, b"", "text/plain")
+
+        def do_POST(self):
+            assert self.path == "/act"
+            a = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            with LOCK:
+                sheets = load_all()
+                P = get_points()
+                job = current(sheets, P, mg)
+                if not job:
+                    return self.send(200, b"{}", "application/json")
+                s, c, xy, rec, size = job
+                now = datetime.datetime.now().isoformat(timespec="seconds")
+                if a["do"] == "click":
+                    rec["pairs"].append({"g": [c[0], c[1]], "lon": c[2], "lat": c[3], "px": [a["x"], a["y"]], "t": now})
+                elif a["do"] == "skip":
+                    rec["skipped"].append([c[0], c[1]])
+                elif a["do"] == "undo" and rec["pairs"]:
+                    rec["pairs"].pop()
+                elif a["do"] == "leave":
+                    rec["done"], rec["left"] = True, True
+                save(P)
+            self.send(200, b"{}", "application/json")
+
+    print(f"http://127.0.0.1:{PORT}/", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+
+
+if __name__ == "__main__":
+    {"prep": prep, "fetch": fetch, "serve": serve}[sys.argv[1]]()

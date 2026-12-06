@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Place 1st edition sheets</title>
+<style>
+body{margin:0;font:15px/1.4 system-ui;background:#222;color:#eee}
+#top{padding:8px 12px}#top b{font-size:18px}#keys{color:#9ab}
+#wrap{position:relative;display:inline-block;margin-left:12px}
+#img{display:block;cursor:crosshair}
+#ring{position:absolute;width:70px;height:70px;border:2px solid #f33;border-radius:50%;margin:-35px 0 0 -35px;pointer-events:none;opacity:.8}
+#side{position:absolute;left:1130px;top:60px}
+#thumb{position:relative;display:block}#box{position:absolute;border:2px solid #f33;pointer-events:none}
+</style>
+<div id="top"><b id="title"></b> <span id="info"></span><br><span id="keys">click = the spot where the two lines cross · n = cannot see it · u = undo · x = leave this sheet · arrows = move the view</span></div>
+<div id="wrap"><img id="img"><div id="ring"></div></div>
+<div id="side"><div style="position:relative"><img id="thumb"><div id="box"></div></div></div>
+<script>
+let S=null;
+async function load(q=''){
+  const r=await fetch('/state'+q);S=await r.json();
+  if(S.end){document.body.innerHTML='<h2 style="padding:20px">No sheet left right now ('+S.done+' done). More pictures are still arriving: reload this page in a minute. If it stays empty, tell Claude.</h2>';return}
+  title.textContent=S.name+'  ·  sheet '+S.n+' of '+S.of;
+  info.textContent='point '+(S.have+1)+' · lines: '+S.line_lon.toFixed(1)+' g east, '+S.line_lat.toFixed(1)+' g north (the red ring is only a guide)';
+  img.src='/crop?sid='+S.sid+'&x='+S.x0+'&y='+S.y0+'&t='+Date.now();
+  ring.style.left=S.aim[0]+'px';ring.style.top=S.aim[1]+'px';
+  const th=document.getElementById('thumb');th.src='/thumb?sid='+S.sid;
+  th.onload=()=>{const k=th.width/S.size[0];box.style.left=S.x0*k+'px';box.style.top=S.y0*k+'px';box.style.width=S.w*k+'px';box.style.height=S.h*k+'px'};
+}
+async function act(o){await fetch('/act',{method:'POST',body:JSON.stringify(o)});load()}
+img.onclick=e=>{const b=img.getBoundingClientRect();act({do:'click',x:S.x0+(e.clientX-b.left)*S.w/b.width,y:S.y0+(e.clientY-b.top)*S.h/b.height})};
+onkeydown=e=>{
+  if(e.key=='n')act({do:'skip'});else if(e.key=='u')act({do:'undo'});else if(e.key=='x')act({do:'leave'});
+  else if(e.key.startsWith('Arrow')){e.preventDefault();const d={ArrowLeft:[-500,0],ArrowRight:[500,0],ArrowUp:[0,-400],ArrowDown:[0,400]}[e.key];load('?x='+S.x0+'&y='+S.y0+'&dx='+d[0]+'&dy='+d[1])}
+};
+load();
+</script>
