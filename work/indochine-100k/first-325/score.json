@@ -1,0 +1,169 @@
+{
+ "scored_sheets": 20,
+ "points": 59,
+ "candidate_closer_on": 18,
+ "left": [
+  "Borikhane (E)",
+  "Sisophon (E)",
+  "Kompong - Chhnang (E)",
+  "Yên - Minh (E)",
+  "Ke - Bao (E)"
+ ],
+ "closer_if_left_count_as_not": "18 of 25",
+ "median_live_m": 512,
+ "median_candidate_m": 177,
+ "p90_live_m": 995,
+ "p90_candidate_m": 1015,
+ "best_median_shift_m": [
+  465,
+  43
+ ],
+ "verdict": "pass",
+ "reader_repeat_m": {
+  "points": 8,
+  "median": 86,
+  "worst": 7320
+ },
+ "sheets": [
+  {
+   "id": "3258f393-e69d-4621-af29-1191ce88851c",
+   "name": "Són - La (E)",
+   "points": 3,
+   "live_m": 488,
+   "candidate_m": 58
+  },
+  {
+   "id": "efe53260-9710-4513-b4af-8485e9c64f72",
+   "name": "Pak - Song (W)",
+   "points": 3,
+   "live_m": 373,
+   "candidate_m": 459
+  },
+  {
+   "id": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5",
+   "name": "Phu - Nho-Quan (E)",
+   "points": 3,
+   "live_m": 565,
+   "candidate_m": 136
+  },
+  {
+   "id": "1c72e59e-9a04-460b-aabc-5d7a154df3db",
+   "name": "Van - Yên (W)",
+   "points": 3,
+   "live_m": 879,
+   "candidate_m": 420
+  },
+  {
+   "id": "42fcdb33-d461-4285-af3d-dd07f49b236f",
+   "name": "Kon - tum (W)",
+   "points": 3,
+   "live_m": 569,
+   "candidate_m": 93
+  },
+  {
+   "id": "636afdbe-2d0d-4295-8a9f-6ce9ef025034",
+   "name": "Hon - Quan (W)",
+   "points": 3,
+   "live_m": 596,
+   "candidate_m": 153
+  },
+  {
+   "id": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc",
+   "name": "Ban - Mé - Thuot (W)",
+   "points": 3,
+   "live_m": 484,
+   "candidate_m": 113
+  },
+  {
+   "id": "60bc0dd7-fec5-4736-94b1-f26bcb233562",
+   "name": "Kompong- Sralao (E)",
+   "points": 3,
+   "live_m": 1247,
+   "candidate_m": 1352
+  },
+  {
+   "id": "09cbc4a5-dae2-41f1-ba3f-097106975994",
+   "name": "Trang - Bang (W)",
+   "points": 3,
+   "live_m": 544,
+   "candidate_m": 176
+  },
+  {
+   "id": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+   "name": "Kompong -Cham (W)",
+   "points": 3,
+   "live_m": 679,
+   "candidate_m": 229
+  },
+  {
+   "id": "3a559e64-809b-4cad-a027-6142eca2270c",
+   "name": "Paksé",
+   "points": 3,
+   "live_m": 621,
+   "candidate_m": 244
+  },
+  {
+   "id": "eaf942d9-470c-4adf-b12c-6597df607a16",
+   "name": "Mahaxay (W)",
+   "points": 3,
+   "live_m": 426,
+   "candidate_m": 165
+  },
+  {
+   "id": "d51c7031-b35a-4f11-8085-66bbcb4aed54",
+   "name": "Pho Bình Gia (W)",
+   "points": 3,
+   "live_m": 427,
+   "candidate_m": 66
+  },
+  {
+   "id": "4e7cac73-256c-4231-8ed4-bd9057c137a6",
+   "name": "Xuyên- Moc (W)",
+   "points": 3,
+   "live_m": 655,
+   "candidate_m": 191
+  },
+  {
+   "id": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f",
+   "name": "Oudong (E)",
+   "points": 3,
+   "live_m": 721,
+   "candidate_m": 410
+  },
+  {
+   "id": "487d48ce-4c9b-467f-80a7-e0f99cd03d65",
+   "name": "Phu - Tinh - Gia (E)",
+   "points": 3,
+   "live_m": 663,
+   "candidate_m": 213
+  },
+  {
+   "id": "5a9491f7-0a8e-46d1-bde5-69ce046335bc",
+   "name": "Tchépone (W)",
+   "points": 3,
+   "live_m": 411,
+   "candidate_m": 138
+  },
+  {
+   "id": "446bed8d-1934-4d8d-a13b-aa7849bab45a",
+   "name": "Phat-Diêm (E)",
+   "points": 2,
+   "live_m": 471,
+   "candidate_m": 139
+  },
+  {
+   "id": "dea7e283-8eff-4c6a-b9f2-9f23b1373be6",
+   "name": "Dalat (W)",
+   "points": 3,
+   "live_m": 584,
+   "candidate_m": 422
+  },
+  {
+   "id": "a37f34c9-f0a2-4cf0-bc62-8be897a4c2ff",
+   "name": "Van - Yên (E)",
+   "points": 3,
+   "live_m": 487,
+   "candidate_m": 143
+  }
+ ]
+}

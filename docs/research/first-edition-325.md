@@ -83,3 +83,28 @@ sheet, with no replacement, would likely end with no verdict (8 of 35 sheets wer
   closer 0 of 20, fail.
 - `live.json` holds public 2nd-edition rows only (the hidden drafts are left out). Re-running `prep` on it gives the same
   20 sheets and 4 suspects; only 85 W's distance from its twin comes out empty, because that twin is hidden.
+
+## Result (6 December): pass
+Run to the end (all sheets, 8 repeats). Spares fetched on Tuệ's yes after 15 sheets had 2 or more points (rule: no
+verdict below 16); 8 spare pictures, tiles host only. Backups of the clicks: `vma-snapshots/261206-blind-325-clicks/`.
+Scored once, with `first_325.py score` (`work/indochine-100k/first-325/score.json`, `score.txt`).
+
+| Part | Result | Mark |
+|---|---|---|
+| Sheets where (+480, -26 m) is closer than live | **18 of 20** (90%) | at least 75% |
+| Median miss over all 59 points | live 512 m -> candidate 177 m (down 335 m) | down at least 150 m |
+
+Sheets: 15 drawn plus 5 from the reserve (5 drawn sheets were left: Borikhane (E), Sisophon (E), Kompong - Chhnang (E),
+Yên - Minh (E), Ke - Bao (E)). Not closer: Pak - Song (W) (373 -> 459 m), Kompong - Sralao (E) (1,247 -> 1,352 m).
+
+**Quote with these**
+- **Left sheets counted as not closer: 18 of 25 (72%).** Under that count the first mark would fail. The rule reports this
+  beside the verdict; it is not the verdict.
+- **The 90th percentile did not improve:** 995 m live, 1,015 m candidate. The shift fixes the typical miss, not the worst.
+- Best single shift for these points: (+465, +43 m). East agrees with +480; north differs by 69 m from -26, so the north
+  value is not settled by this test.
+- Reader repeat (8 points shown again): median 86 m, worst 7,320 m (one repeat is a wrong spot). Not part of the pass.
+- One reader. 20 sheets. The shift was fitted on 2nd-edition sheets, never on these points.
+
+**What it means:** the 1st edition most likely carries the same old east shift as the 2nd edition. This is not yet applied
+to any sheet. Applying it needs Tuệ's yes. Check joins with neighbours first (`check-joins-before-moving-sheets`).
