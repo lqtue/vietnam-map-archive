@@ -103,8 +103,14 @@ Yên - Minh (E), Ke - Bao (E)). Not closer: Pak - Song (W) (373 -> 459 m), Kompo
 - **The 90th percentile did not improve:** 995 m live, 1,015 m candidate. The shift fixes the typical miss, not the worst.
 - Best single shift for these points: (+465, +43 m). East agrees with +480; north differs by 69 m from -26, so the north
   value is not settled by this test.
-- Reader repeat (8 points shown again): median 86 m, worst 7,320 m (one repeat is a wrong spot). Not part of the pass.
+- Reader repeat (8 points shown again): median 86 m. Two repeats are far from the first click: Van - Yên (W) point 3
+  (7,321 m) and Kompong - Cham (W) point 3 (3,173 m). Both sheets are in the scored set, and their first clicks are among
+  the 59 points. Cause not checked (first click or second may be the wrong spot). Nothing changed, nothing re-scored.
+  Not part of the pass.
 - One reader. 20 sheets. The shift was fitted on 2nd-edition sheets, never on these points.
 
 **What it means:** the 1st edition most likely carries the same old east shift as the 2nd edition. This is not yet applied
-to any sheet. Applying it needs Tuệ's yes. Check joins with neighbours first (`check-joins-before-moving-sheets`).
+to any sheet. Applying it needs Tuệ's yes, and joins with neighbours get checked first (`check-joins-before-moving-sheets`).
+If applied, use the shift fixed in advance, (+480, -26 m). **Do not use the fitted (+465, +43):** it comes from these
+points, and using it would undo the blindness the pass rests on. North is open (69 m apart), and this test cannot settle it:
+these points are spent.
