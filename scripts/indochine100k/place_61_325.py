@@ -73,7 +73,7 @@ import numpy as np
 
 PARIS, GRADE = 2.337229166666667, 0.9
 POINTS = W / "points.json"
-PORT, WIN_W, WIN_H, MAXPTS = 8804, 1100, 800, 5
+PORT, WIN_W, WIN_H, MAXPTS = 8804, 1100, 800, 4
 LOCK = threading.Lock()
 
 
@@ -277,6 +277,8 @@ def serve():
                     rec["skipped"].append([c[0], c[1]])
                 elif a["do"] == "undo" and rec["pairs"]:
                     rec["pairs"].pop()
+                elif a["do"] == "enough" and len(rec["pairs"]) >= 3:
+                    rec["done"] = True
                 elif a["do"] == "leave":
                     rec["done"], rec["left"] = True, True
                 save(P)
