@@ -67,3 +67,22 @@ placement unchanged, commit 6d89b30b).
 - Reader repeatability: 8 points shown again, median 60 m, worst 133 m.
 - One reader; Tuệ had seen these sheets while clicking crossings and corners.
 - Muong-May (W) holds a re-clicked corner (top left, re-clicked before the draw).
+
+## The 8 left sheets: what they are (looked at after the score; exploratory)
+Points found before leaving: 0 on five sheets, 1 on three. Small pictures of all eight looked at by Claude.
+
+| Kind | Sheets | What is on them |
+|---|---|---|
+| **Mostly sea** | Poulo-Canton (E) (1907), Ba-Xa (E) (1906), Tuy-Hoa (1927), Cap Pak-Loung (1906) | open sea with one island (Poulo-Canton), a coast strip (Tuy-Hoa, Cap Pak-Loung), or a strip of land along one edge and blank paper (Ba-Xa) |
+| **Remote hills** | Porong (W) (1925), Muong-Soui (E) (1933), Lai-Châu (E) (1934), Phong-Saly (E) (1938) | dense hill shading and forest, few villages or road crossings that can be found on today's imagery |
+
+What it means for the claim:
+- **Sea sheets:** little to misplace, and little to test. A random quarter is mostly water. They can be tested only on
+  their coast and islands, with a different click rule (points chosen on the coast, not by quarter).
+- **Remote hills:** these are the sheets most likely to be worse, not better. In the 2nd-edition test the four far-off
+  sheets were all air-photo sketches of remote ground. Leaving them pulls the median down. So the 190 m is
+  **for sheets where a reader can find a feature**, not for all sheets.
+- Say it this way: "On 20 sheets with findable features, median 190 m. 8 of 28 sheets drawn had too few findable
+  features (4 mostly sea, 4 remote hills); their error is not measured."
+- Possible follow-ups (not run, each needs its own rule first): (a) coast points on the sea sheets; (b) river
+  junctions anywhere on the hill sheets, with the height readout to match printed spot heights.
