@@ -1853,8 +1853,17 @@
     "top right": [
      2379,
      305
+    ],
+    "bottom right": [
+     2373,
+     3254
+    ],
+    "bottom left": [
+     163,
+     3248
     ]
-   }
+   },
+   "frame_done": true
   },
   "610c3bda-4307-4de1-80e6-5e673b7273f0": {
    "name": "Phan - Rang (E)",
@@ -1926,7 +1935,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     137,
+     270
+    ],
+    "top right": [
+     2339,
+     269
+    ],
+    "bottom right": [
+     2351,
+     3491
+    ],
+    "bottom left": [
+     148,
+     3496
+    ]
+   },
+   "frame_done": true
   },
   "683dad2d-faea-45f8-a848-aafc9bba2736": {
    "name": "Luc- An - Chau (W)",
@@ -1998,7 +2026,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     152,
+     257
+    ],
+    "top right": [
+     2364,
+     254
+    ],
+    "bottom right": [
+     2370,
+     3199
+    ],
+    "bottom left": [
+     156,
+     3204
+    ]
+   },
+   "frame_done": true
   },
   "737a720f-65f9-4649-bf14-449237014ba2": {
    "name": "Song- Khone (W)",
@@ -2239,7 +2286,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     471,
+     328
+    ],
+    "top right": [
+     2682,
+     321
+    ],
+    "bottom right": [
+     2691,
+     3276
+    ],
+    "bottom left": [
+     479,
+     3282
+    ]
+   },
+   "frame_done": true
   },
   "83f3e6e6-405a-464e-a56b-1a1e8144083a": {
    "name": "Phong -Saly (E)",
@@ -2389,7 +2455,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     93,
+     261
+    ],
+    "top right": [
+     2305,
+     252
+    ],
+    "bottom right": [
+     2318,
+     3200
+    ],
+    "bottom left": [
+     108,
+     3208
+    ]
+   },
+   "frame_done": true
   },
   "88670b1a-5d5f-4e6c-9eff-1173772aae76": {
    "name": "Thanh-Ba (W)",
@@ -2461,7 +2546,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     179,
+     301
+    ],
+    "top right": [
+     2392,
+     301
+    ],
+    "bottom right": [
+     2405,
+     3252
+    ],
+    "bottom left": [
+     192,
+     3253
+    ]
+   },
+   "frame_done": true
   },
   "8c864114-fa2e-4b03-8195-c8abf44b90bd": {
    "name": "Muong -Soui (W)",
@@ -2520,7 +2624,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     180,
+     352
+    ],
+    "top right": [
+     2393,
+     354
+    ],
+    "bottom right": [
+     2392,
+     3303
+    ],
+    "bottom left": [
+     177,
+     3302
+    ]
+   },
+   "frame_done": true
   },
   "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8": {
    "name": "Mahaxay (E)",
@@ -2579,7 +2702,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     106,
+     244
+    ],
+    "top right": [
+     2384,
+     243
+    ],
+    "bottom right": [
+     2387,
+     3279
+    ],
+    "bottom left": [
+     110,
+     3283
+    ]
+   },
+   "frame_done": true
   },
   "8ef5dcf3-e57f-458e-8185-46496f28bf87": {
    "name": "Lai-Châu (E)",
@@ -2898,7 +3040,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     166,
+     330
+    ],
+    "top right": [
+     2813,
+     338
+    ],
+    "bottom right": [
+     2810,
+     3286
+    ],
+    "bottom left": [
+     161,
+     3279
+    ]
+   },
+   "frame_done": true
   },
   "9b425ee7-4a13-49f7-8948-8a2c9fa3b010": {
    "name": "Cao -Bang (E)",
@@ -3044,7 +3205,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     161,
+     287
+    ],
+    "top right": [
+     2372,
+     298
+    ],
+    "bottom right": [
+     2362,
+     3237
+    ],
+    "bottom left": [
+     153,
+     3230
+    ]
+   },
+   "frame_done": true
   },
   "a60d49f2-da90-4d3a-9bc1-02112f4860ab": {
    "name": "Bong - Son (W)",
@@ -3103,7 +3283,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     141,
+     294
+    ],
+    "top right": [
+     2349,
+     295
+    ],
+    "bottom right": [
+     2349,
+     3241
+    ],
+    "bottom left": [
+     140,
+     3239
+    ]
+   },
+   "frame_done": true
   },
   "a94ca672-522c-41db-af6b-079062652a28": {
    "name": "Ke-Bang (E)",
@@ -3162,7 +3361,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     152,
+     252
+    ],
+    "top right": [
+     2369,
+     249
+    ],
+    "bottom right": [
+     2370,
+     3212
+    ],
+    "bottom left": [
+     156,
+     3214
+    ]
+   },
+   "frame_done": true
   },
   "b5f07444-4a4f-44ae-8c95-edd6e5cef875": {
    "name": "Poulo - Canton (E)",
@@ -3221,7 +3439,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     129,
+     236
+    ],
+    "top right": [
+     2343,
+     236
+    ],
+    "bottom right": [
+     2342,
+     3186
+    ],
+    "bottom left": [
+     132,
+     3188
+    ]
+   },
+   "frame_done": true
   },
   "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d": {
    "name": "Lao -Bao (W)",
@@ -3280,7 +3517,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     261,
+     310
+    ],
+    "top right": [
+     2473,
+     310
+    ],
+    "bottom right": [
+     2469,
+     3260
+    ],
+    "bottom left": [
+     258,
+     3259
+    ]
+   },
+   "frame_done": true
   },
   "bc9767f2-e270-4b33-8a6b-af39a68f3372": {
    "name": "Phu My (E)",
@@ -3339,7 +3595,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     100,
+     238
+    ],
+    "top right": [
+     2309,
+     239
+    ],
+    "bottom right": [
+     2318,
+     3182
+    ],
+    "bottom left": [
+     108,
+     3184
+    ]
+   },
+   "frame_done": true
   },
   "bd61f95b-c548-4391-98fb-beb4147a84d1": {
    "name": "Tu - Lê (W)",
@@ -3541,7 +3816,26 @@
       ]
      ]
     }
-   ]
+   ],
+   "frame": {
+    "top left": [
+     157,
+     336
+    ],
+    "top right": [
+     2361,
+     340
+    ],
+    "bottom right": [
+     2356,
+     3565
+    ],
+    "bottom left": [
+     152,
+     3558
+    ]
+   },
+   "frame_done": true
   },
   "c8137f51-b9be-41d9-9e46-bdf79c278cb2": {
    "name": "Lao - Kay (W)",
@@ -3678,7 +3972,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     229,
+     314
+    ],
+    "top right": [
+     2442,
+     318
+    ],
+    "bottom right": [
+     2436,
+     3260
+    ],
+    "bottom left": [
+     229,
+     3256
+    ]
+   },
+   "frame_done": true
   },
   "d073eebe-bf59-469c-936f-0159b61ae3ba": {
    "name": "Saravane (E)",
@@ -3737,7 +4050,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     86,
+     228
+    ],
+    "top right": [
+     2298,
+     223
+    ],
+    "bottom right": [
+     2304,
+     3170
+    ],
+    "bottom left": [
+     93,
+     3174
+    ]
+   },
+   "frame_done": true
   },
   "d1704060-65df-4738-ad09-d4b95fa0ae84": {
    "name": "Vientiane Ban Keun",
@@ -3947,7 +4279,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     175,
+     292
+    ],
+    "top right": [
+     2386,
+     281
+    ],
+    "bottom right": [
+     2397,
+     3232
+    ],
+    "bottom left": [
+     187,
+     3243
+    ]
+   },
+   "frame_done": true
   },
   "dc9a16f6-91da-4b95-91c6-1357d4a4bca9": {
    "name": "Bong - Son (E)",
@@ -4006,7 +4357,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     111,
+     279
+    ],
+    "top right": [
+     2323,
+     271
+    ],
+    "bottom right": [
+     2339,
+     3219
+    ],
+    "bottom left": [
+     128,
+     3229
+    ]
+   },
+   "frame_done": true
   },
   "dfc05a73-6f27-4b97-91c7-72c7d543d9af": {
    "name": "Battambang (W)",
@@ -4225,7 +4595,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     143,
+     299
+    ],
+    "top right": [
+     2350,
+     286
+    ],
+    "bottom right": [
+     2356,
+     3232
+    ],
+    "bottom left": [
+     148,
+     3240
+    ]
+   },
+   "frame_done": true
   },
   "f982ae5a-f622-4919-8bba-5cbc25d384c9": {
    "name": "Ma-Li-Po",
@@ -4362,7 +4751,26 @@
     }
    ],
    "skipped": [],
-   "done": true
+   "done": true,
+   "frame": {
+    "top left": [
+     77,
+     257
+    ],
+    "top right": [
+     2286,
+     261
+    ],
+    "bottom right": [
+     2277,
+     3206
+    ],
+    "bottom left": [
+     71,
+     3200
+    ]
+   },
+   "frame_done": true
   }
  },
  "log": []
