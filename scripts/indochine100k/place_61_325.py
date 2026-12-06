@@ -116,7 +116,19 @@ def margins():
     return np.median(np.array(v), 0).tolist()
 
 
+# Sheets whose catalogue box is wrong or narrower than the sheet: line values read from the print (6 Dec), with where each line
+# sits as a fraction of the picture (read by eye from a reduced copy; only used to aim the window, not for the fit).
+OVERRIDE = {
+    "5b2d3c2f": dict(lon=[(119.0, .39), (119.2, .85)], lat=[(15.0, .83), (15.2, .495), (15.4, .165)]),                # Poulo-Gambir
+    "365cd561": dict(lon=[(119.0, .40), (119.2, .85)], lat=[(14.6, .66), (14.8, .325)]),                              # Tuy-Hoa (Paris lines)
+    "d1704060": dict(lon=[(111.4, .335), (111.6, .62), (111.8, .91)], lat=[(19.8, .934), (20.0, .72), (20.2, .50), (20.4, .287)]),  # Vientiane
+}
+
+
 def crossings(sheet):
+    ov = OVERRIDE.get(sheet["id"][:8])
+    if ov:
+        return [(x, y, PARIS + GRADE * x, GRADE * y) for x, _ in ov["lon"] for y, _ in ov["lat"]]
     """All crossings of two printed grade lines (Paris grades, 0.2 g) inside the catalogue box:
     (lon grade, lat grade, lon degrees, lat degrees)."""
     b = sheet["box"]
@@ -133,8 +145,14 @@ def aim(sheet, pairs, size, mg):
         X = np.array([[p["lon"], p["lat"], 1] for p in pairs])
         A = np.linalg.lstsq(X, np.array([p["px"] for p in pairs]), rcond=None)[0]
         return lambda lon, lat: [float(v) for v in np.array([lon, lat, 1]) @ A]
+    ov = OVERRIDE.get(sheet["id"][:8])
     x0, y0, x1, y1 = mg[0] * w, mg[1] * h, mg[2] * w, mg[3] * h
-    base = lambda lon, lat: ([x0 + (lon - b[0]) / (b[2] - b[0]) * (x1 - x0), y0 + (b[3] - lat) / (b[3] - b[1]) * (y1 - y0)])
+    if ov:
+        fx = np.polyfit([PARIS + GRADE * v for v, _ in ov["lon"]], [f * w for _, f in ov["lon"]], 1)
+        fy = np.polyfit([GRADE * v for v, _ in ov["lat"]], [f * h for _, f in ov["lat"]], 1)
+        base = lambda lon, lat: [float(np.polyval(fx, lon)), float(np.polyval(fy, lat))]
+    else:
+        base = lambda lon, lat: ([x0 + (lon - b[0]) / (b[2] - b[0]) * (x1 - x0), y0 + (b[3] - lat) / (b[3] - b[1]) * (y1 - y0)])
     if not pairs:
         return base
     off = np.mean([np.array(p["px"]) - base(p["lon"], p["lat"]) for p in pairs], 0)
@@ -197,7 +215,12 @@ def current(sheets, P, mg):
     size = [v // 2 for v in s["size"]]
     cr = [c for c in order(crossings(s), s, size, mg) if (c[0], c[1]) not in {(p["g"][0], p["g"][1]) for p in rec["pairs"]}
           and [c[0], c[1]] not in rec["skipped"]]
-    if not cr or len(rec["pairs"]) >= MAXPTS:
+    if rec.get("redo"):                                 # crossings to click again: asked first, whatever the cap
+        want = [c for c in crossings(s) if [c[0], c[1]] in rec["redo"]]
+        cr = want or cr
+    elif len(rec["pairs"]) >= MAXPTS:
+        cr = []
+    if not cr:
         rec["done"] = True
         return current(sheets, P, mg)
     f = aim(s, [dict(p, px=p["px"]) for p in rec["pairs"]], size, mg)
@@ -272,9 +295,13 @@ def serve():
                 s, c, xy, rec, size = job
                 now = datetime.datetime.now().isoformat(timespec="seconds")
                 if a["do"] == "click":
+                    if rec.get("redo"):
+                        rec["redo"] = [r for r in rec["redo"] if r != [c[0], c[1]]]
                     rec["pairs"].append({"g": [c[0], c[1]], "lon": c[2], "lat": c[3], "px": [a["x"], a["y"]], "t": now})
                 elif a["do"] == "skip":
                     rec["skipped"].append([c[0], c[1]])
+                    if rec.get("redo"):
+                        rec["redo"] = [r for r in rec["redo"] if r != [c[0], c[1]]]
                 elif a["do"] == "undo" and rec["pairs"]:
                     rec["pairs"].pop()
                 elif a["do"] == "enough" and len(rec["pairs"]) >= 3:
