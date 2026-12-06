@@ -102,3 +102,6 @@ claim is "joins its tested neighbours within X", never a ground miss.
   **Joins** if the median is at most **200 m** with at least 2 pairs; fewer than 2 pairs: no reading.
   (200 m is about the ground test's typical miss; two sheets that are each right to that should meet closer.)
 - Reported for each of the 7 sheets; there is no overall pass. Nothing is changed in the placement from these clicks.
+- Added before any click: Poulo-Canton (E) does have one usable neighbour (Poulo-Canton (W), grid-placed), so its west
+  edge is shown; expect "no reading". Sea depth lines count as features; the printed grade lines do not (they test the
+  print, not the drawing). Fetch: 61 counted requests, tiles host only.
