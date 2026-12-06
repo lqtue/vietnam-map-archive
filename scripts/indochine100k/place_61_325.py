@@ -288,5 +288,44 @@ def serve():
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
 
 
+def fit():
+    """Fit each clicked sheet (picture pixel -> lon, lat, first order) and judge it by the rule's bars: residual at most 30 m
+    with 4 or more points; 3 points fit exactly and are 'unchecked'. Also: where the picture's centre lands against the
+    catalogue box centre (should be within 5 km, else a wrong grid value is likely)."""
+    P = get_points()["sheets"]
+    boxes = geo_boxes()
+    L = {o["id"]: o for o in json.loads((W / "list.json").read_text())}
+    out = {}
+    for sid, rec in P.items():
+        o, pr = L[sid], rec["pairs"]
+        k = f"325:{o['number']}:{o['half']}" if o["half"] in ("W", "E") else f"325:{o['number']}"
+        r = {"name": o["name"], "points": len(pr)}
+        if len(pr) < 3:
+            r["status"] = "left" if rec.get("left") else "too few points"
+        else:
+            X = np.array([[p["px"][0], p["px"][1], 1] for p in pr])
+            Y = np.array([[p["lon"], p["lat"]] for p in pr])
+            A = np.linalg.lstsq(X, Y, rcond=None)[0]
+            R = X @ A - Y
+            m = np.hypot(R[:, 0] * 111320 * math.cos(math.radians(Y[:, 1].mean())), R[:, 1] * 110574)
+            size = json.loads((W / "pictures" / f"{sid}.size").read_text())
+            c = np.array([size[0] / 4, size[1] / 4, 1]) @ A                    # picture centre (half-size pixels)
+            b = boxes[k]
+            bc = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+            off = math.hypot((c[0] - bc[0]) * 111320 * math.cos(math.radians(bc[1])), (c[1] - bc[1]) * 110574)
+            r.update(resid_max_m=round(float(m.max()), 1), resid_rms_m=round(float(np.sqrt((m ** 2).mean())), 1),
+                     centre_vs_box_km=round(off / 1000, 2), affine=A.tolist(), size=size)
+            r["status"] = ("unchecked (3 points)" if len(pr) == 3 else "pass" if m.max() <= 30 else "residual over 30 m")
+            if off > 5000:
+                r["status"] += "; centre over 5 km from box"
+        out[sid] = r
+    (W / "fit.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    import collections
+    print(collections.Counter(v["status"] for v in out.values()))
+    for v in out.values():
+        if v["status"] != "pass":
+            print(v["name"], v["points"], v["status"], v.get("resid_max_m"), v.get("centre_vs_box_km"))
+
+
 if __name__ == "__main__":
-    {"prep": prep, "fetch": fetch, "serve": serve}[sys.argv[1]]()
+    {"prep": prep, "fetch": fetch, "serve": serve, "fit": fit}[sys.argv[1]]()
