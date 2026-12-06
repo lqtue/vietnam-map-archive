@@ -5,7 +5,7 @@
     python3 edge_test_325.py prep                  # edges, windows, request count (no network)
     VMA_TILES_R2=1 python3 edge_test_325.py fetch  # live neighbours' crops, tiles host only
     python3 edge_test_325.py render
-    python3 edge_test_325.py serve                 # http://127.0.0.1:8807
+    python3 edge_test_325.py serve                 # http://127.0.0.1:8817
     python3 edge_test_325.py score"""
 import json, math, os, sys, datetime
 from pathlib import Path
@@ -17,7 +17,7 @@ import join_325 as J
 
 ROOT = J.ROOT
 E = ROOT / "edge-test-325"
-WIN, OUT, PORT, MARK = 4.0, 400, 8807, 200
+WIN, OUT, PORT, MARK = 4.0, 400, 8817, 200
 TS = [0.1, 0.3, 0.5, 0.7, 0.9]
 CW, CH = 37.5, 50.0
 
