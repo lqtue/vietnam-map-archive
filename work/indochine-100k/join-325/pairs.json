@@ -1,0 +1,1698 @@
+[
+ {
+  "key": "0bde07b3-eaf942d9",
+  "new": "Thakhek",
+  "new_id": "0bde07b3-291c-4a51-9425-3610862a4b06",
+  "live": "Mahaxay (W)",
+  "live_id": "eaf942d9-470c-4adf-b12c-6597df607a16",
+  "live_base": "https://iiif.maparchive.vn/iiif/eaf942d9-470c-4adf-b12c-6597df607a16",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     10.0,
+     15.0
+    ],
+    "live_box": [
+     0,
+     4799,
+     663,
+     692
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     22.5,
+     27.5
+    ],
+    "live_box": [
+     0,
+     3277,
+     665,
+     692
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     35.0,
+     40.0
+    ],
+    "live_box": [
+     0,
+     1755,
+     667,
+     692
+    ]
+   }
+  ]
+ },
+ {
+  "key": "20ca3c18-427427a1",
+  "new": "Bac - Ninh (E)",
+  "new_id": "20ca3c18-d5a2-4f81-a94a-740599acd864",
+  "live": "An -Châu (W)",
+  "live_id": "427427a1-7b44-49c7-96fe-34048cbdd20f",
+  "live_base": "https://iiif.maparchive.vn/iiif/427427a1-7b44-49c7-96fe-34048cbdd20f",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     460.0,
+     465.0
+    ],
+    "live_box": [
+     52,
+     4638,
+     671,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     472.5,
+     477.5
+    ],
+    "live_box": [
+     58,
+     3167,
+     671,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     485.0,
+     490.0
+    ],
+    "live_box": [
+     63,
+     1695,
+     672,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "20ca3c18-19d4396c",
+  "new": "Bac - Ninh (E)",
+  "new_id": "20ca3c18-d5a2-4f81-a94a-740599acd864",
+  "live": "Pho Bình Gia (E)",
+  "live_id": "19d4396c-6449-412e-ab17-c253351096f9",
+  "live_base": "https://iiif.maparchive.vn/iiif/19d4396c-6449-412e-ab17-c253351096f9",
+  "side": "N",
+  "crops": [
+   {
+    "window_km": [
+     44.375,
+     49.375,
+     497.5,
+     502.5
+    ],
+    "live_box": [
+     1036,
+     6066,
+     672,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     53.75,
+     58.75,
+     497.5,
+     502.5
+    ],
+    "live_box": [
+     2142,
+     6062,
+     672,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     63.125,
+     68.125,
+     497.5,
+     502.5
+    ],
+    "live_box": [
+     3247,
+     6058,
+     673,
+     673
+    ]
+   }
+  ]
+ },
+ {
+  "key": "31831ade-2d9602ee",
+  "new": "Bac - Ninh (W)",
+  "new_id": "31831ade-c90c-4486-a6d0-eea57fc3515f",
+  "live": "Viêt- Trì (E)",
+  "live_id": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe",
+  "live_base": "https://iiif.maparchive.vn/iiif/2d9602ee-408c-4cec-8ef2-d7539d42ddfe",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     460.0,
+     465.0
+    ],
+    "live_box": [
+     4386,
+     4571,
+     636,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     472.5,
+     477.5
+    ],
+    "live_box": [
+     4388,
+     3094,
+     634,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     485.0,
+     490.0
+    ],
+    "live_box": [
+     4391,
+     1616,
+     631,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "31831ade-79ec6c29",
+  "new": "Bac - Ninh (W)",
+  "new_id": "31831ade-c90c-4486-a6d0-eea57fc3515f",
+  "live": "Hanoi (W)",
+  "live_id": "79ec6c29-8051-4afa-9ef0-44c428f79395",
+  "live_base": "https://iiif.maparchive.vn/iiif/79ec6c29-8051-4afa-9ef0-44c428f79395",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     6.875,
+     11.875,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     1140,
+     164,
+     671,
+     670
+    ]
+   },
+   {
+    "window_km": [
+     16.25,
+     21.25,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     2246,
+     162,
+     671,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     25.625,
+     30.625,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     3352,
+     161,
+     672,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "3c89705e-331d201f",
+  "new": "Tuyên-Quang (W)",
+  "new_id": "3c89705e-e390-4e29-9716-38282a775633",
+  "live": "Tuyên- Quang (E)",
+  "live_id": "331d201f-5d94-4635-9739-5dd326a4d496",
+  "live_base": "https://iiif.maparchive.vn/iiif/331d201f-5d94-4635-9739-5dd326a4d496",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     510.0,
+     515.0
+    ],
+    "live_box": [
+     0,
+     4679,
+     597,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     522.5,
+     527.5
+    ],
+    "live_box": [
+     0,
+     3202,
+     596,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     535.0,
+     540.0
+    ],
+    "live_box": [
+     0,
+     1726,
+     596,
+     673
+    ]
+   }
+  ]
+ },
+ {
+  "key": "3c89705e-cbe53ed1",
+  "new": "Tuyên-Quang (W)",
+  "new_id": "3c89705e-e390-4e29-9716-38282a775633",
+  "live": "Yên-Bay (E)",
+  "live_id": "cbe53ed1-58c4-4123-9670-8a11dde97fc6",
+  "live_base": "https://iiif.maparchive.vn/iiif/cbe53ed1-58c4-4123-9670-8a11dde97fc6",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     510.0,
+     515.0
+    ],
+    "live_box": [
+     4344,
+     4561,
+     628,
+     670
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     522.5,
+     527.5
+    ],
+    "live_box": [
+     4340,
+     3091,
+     632,
+     670
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     535.0,
+     540.0
+    ],
+    "live_box": [
+     4337,
+     1621,
+     635,
+     669
+    ]
+   }
+  ]
+ },
+ {
+  "key": "43b6937f-5ba27947",
+  "new": "Cao - Bang (W)",
+  "new_id": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
+  "live": "Bao- Lac (E)",
+  "live_id": "5ba27947-0a68-4175-b9f3-85a75336e4c0",
+  "live_base": "https://iiif.maparchive.vn/iiif/5ba27947-0a68-4175-b9f3-85a75336e4c0",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     610.7605698338203,
+     615.7605698338203
+    ],
+    "live_box": [
+     4369,
+     4596,
+     671,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     624.0211396676407,
+     629.0211396676407
+    ],
+    "live_box": [
+     4371,
+     3032,
+     671,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     -2.5,
+     2.5,
+     637.2817095014609,
+     642.2817095014609
+    ],
+    "live_box": [
+     4372,
+     1468,
+     671,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "43b6937f-c8d3e7fa",
+  "new": "Cao - Bang (W)",
+  "new_id": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
+  "live": "Thât- Khê (W)",
+  "live_id": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+  "live_base": "https://iiif.maparchive.vn/iiif/c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     6.875,
+     11.875,
+     597.5,
+     602.5
+    ],
+    "live_box": [
+     1093,
+     246,
+     672,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     16.25,
+     21.25,
+     597.5,
+     602.5
+    ],
+    "live_box": [
+     2199,
+     247,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     25.625,
+     30.625,
+     597.5,
+     602.5
+    ],
+    "live_box": [
+     3304,
+     248,
+     672,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "4860f2ef-7f2e5c30",
+  "new": "Plaine des Jarres (E)",
+  "new_id": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
+  "live": "Xieng - Khouang (W)",
+  "live_id": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
+  "live_base": "https://iiif.maparchive.vn/iiif/7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     -255.625,
+     -250.625,
+     247.5,
+     252.5
+    ],
+    "live_box": [
+     994,
+     134,
+     670,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -246.25,
+     -241.25,
+     247.5,
+     252.5
+    ],
+    "live_box": [
+     2099,
+     137,
+     670,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -236.875,
+     -231.875,
+     247.5,
+     252.5
+    ],
+    "live_box": [
+     3204,
+     140,
+     670,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "49d28930-427427a1",
+  "new": "An - Châu (E)",
+  "new_id": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
+  "live": "An -Châu (W)",
+  "live_id": "427427a1-7b44-49c7-96fe-34048cbdd20f",
+  "live_base": "https://iiif.maparchive.vn/iiif/427427a1-7b44-49c7-96fe-34048cbdd20f",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     460.0,
+     465.0
+    ],
+    "live_box": [
+     4461,
+     4648,
+     557,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     472.5,
+     477.5
+    ],
+    "live_box": [
+     4467,
+     3177,
+     551,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     485.0,
+     490.0
+    ],
+    "live_box": [
+     4473,
+     1705,
+     545,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "4bb33f0c-1cc1b0aa",
+  "new": "Mon - Cay (E)",
+  "new_id": "4bb33f0c-ce4a-46b5-b978-d606ac49b772",
+  "live": "Ke - Bao (E)",
+  "live_id": "1cc1b0aa-5157-4ef0-af5f-5a991b130647",
+  "live_base": "https://iiif.maparchive.vn/iiif/1cc1b0aa-5157-4ef0-af5f-5a991b130647",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     194.375,
+     199.375,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     990,
+     244,
+     672,
+     670
+    ]
+   },
+   {
+    "window_km": [
+     203.75,
+     208.75,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     2095,
+     245,
+     672,
+     669
+    ]
+   },
+   {
+    "window_km": [
+     213.125,
+     218.125,
+     447.5,
+     452.5
+    ],
+    "live_box": [
+     3200,
+     245,
+     672,
+     670
+    ]
+   }
+  ]
+ },
+ {
+  "key": "53076632-f7100a99",
+  "new": "Muong- Phine (E)",
+  "new_id": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
+  "live": "Tchépone (E)",
+  "live_id": "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+  "live_base": "https://iiif.maparchive.vn/iiif/f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+  "side": "N",
+  "crops": [
+   {
+    "window_km": [
+     44.375,
+     49.375,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     1048,
+     6070,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     53.75,
+     58.75,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     2153,
+     6072,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     63.125,
+     68.125,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     3258,
+     6075,
+     671,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "54ad3ca5-1e5b6160",
+  "new": "Muong - May (W)",
+  "new_id": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
+  "live": "Pak-sane (W)",
+  "live_id": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
+  "live_base": "https://iiif.maparchive.vn/iiif/1e5b6160-ca9a-457a-aa6a-20cd31797b47",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     -293.125,
+     -288.125,
+     147.5,
+     152.5
+    ],
+    "live_box": [
+     1063,
+     329,
+     672,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     -283.75,
+     -278.75,
+     147.5,
+     152.5
+    ],
+    "live_box": [
+     2169,
+     327,
+     673,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     -274.375,
+     -269.375,
+     147.5,
+     152.5
+    ],
+    "live_box": [
+     3276,
+     325,
+     672,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "610c3bda-cca5f602",
+  "new": "Phan - Rang (E)",
+  "new_id": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+  "live": "Cam - Link (E)",
+  "live_id": "cca5f602-655c-4528-a48c-8fd4b81b58ba",
+  "live_base": "https://iiif.maparchive.vn/iiif/cca5f602-655c-4528-a48c-8fd4b81b58ba",
+  "side": "N",
+  "crops": [
+   {
+    "window_km": [
+     344.375,
+     349.375,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     952,
+     6134,
+     672,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     353.75,
+     358.75,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     2058,
+     6138,
+     672,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     363.125,
+     368.125,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     3164,
+     6141,
+     672,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "737a720f-75554cca",
+  "new": "Song- Khone (W)",
+  "new_id": "737a720f-65f9-4649-bf14-449237014ba2",
+  "live": "Savannakhet",
+  "live_id": "75554cca-2864-463e-9a2e-5a436fa49af9",
+  "live_base": "https://iiif.maparchive.vn/iiif/75554cca-2864-463e-9a2e-5a436fa49af9",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -90.0,
+     -85.0
+    ],
+    "live_box": [
+     5065,
+     4628,
+     647,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -77.5,
+     -72.5
+    ],
+    "live_box": [
+     5065,
+     3152,
+     647,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -65.0,
+     -60.0
+    ],
+    "live_box": [
+     5066,
+     1677,
+     646,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "7fe5e2ef-75554cca",
+  "new": "Keng-Kabao",
+  "new_id": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+  "live": "Savannakhet",
+  "live_id": "75554cca-2864-463e-9a2e-5a436fa49af9",
+  "live_base": "https://iiif.maparchive.vn/iiif/75554cca-2864-463e-9a2e-5a436fa49af9",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     -105.625,
+     -100.625,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     1743,
+     208,
+     672,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -96.25,
+     -91.25,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     2851,
+     205,
+     671,
+     673
+    ]
+   },
+   {
+    "window_km": [
+     -86.875,
+     -81.875,
+     -52.5,
+     -47.5
+    ],
+    "live_box": [
+     3958,
+     203,
+     672,
+     673
+    ]
+   }
+  ]
+ },
+ {
+  "key": "88670b1a-4113b924",
+  "new": "Thanh-Ba (W)",
+  "new_id": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+  "live": "Thanh-Ba (E)",
+  "live_id": "4113b924-8e24-4614-bfe2-3df752cf61ae",
+  "live_base": "https://iiif.maparchive.vn/iiif/4113b924-8e24-4614-bfe2-3df752cf61ae",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     -115.0,
+     -110.0,
+     460.0,
+     465.0
+    ],
+    "live_box": [
+     0,
+     4644,
+     662,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -115.0,
+     -110.0,
+     472.5,
+     477.5
+    ],
+    "live_box": [
+     0,
+     3167,
+     660,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -115.0,
+     -110.0,
+     485.0,
+     490.0
+    ],
+    "live_box": [
+     0,
+     1690,
+     657,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "88670b1a-3258f393",
+  "new": "Thanh-Ba (W)",
+  "new_id": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+  "live": "Són - La (E)",
+  "live_id": "3258f393-e69d-4621-af29-1191ce88851c",
+  "live_base": "https://iiif.maparchive.vn/iiif/3258f393-e69d-4621-af29-1191ce88851c",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -152.5,
+     -147.5,
+     460.0,
+     465.0
+    ],
+    "live_box": [
+     4304,
+     4569,
+     674,
+     675
+    ]
+   },
+   {
+    "window_km": [
+     -152.5,
+     -147.5,
+     472.5,
+     477.5
+    ],
+    "live_box": [
+     4296,
+     3094,
+     673,
+     674
+    ]
+   },
+   {
+    "window_km": [
+     -152.5,
+     -147.5,
+     485.0,
+     490.0
+    ],
+    "live_box": [
+     4288,
+     1618,
+     673,
+     675
+    ]
+   }
+  ]
+ },
+ {
+  "key": "8ccbd5b2-eaf942d9",
+  "new": "Mahaxay (E)",
+  "new_id": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+  "live": "Mahaxay (W)",
+  "live_id": "eaf942d9-470c-4adf-b12c-6597df607a16",
+  "live_base": "https://iiif.maparchive.vn/iiif/eaf942d9-470c-4adf-b12c-6597df607a16",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     10.0,
+     15.0
+    ],
+    "live_box": [
+     4524,
+     4816,
+     642,
+     692
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     22.5,
+     27.5
+    ],
+    "live_box": [
+     4526,
+     3294,
+     640,
+     692
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     35.0,
+     40.0
+    ],
+    "live_box": [
+     4528,
+     1772,
+     638,
+     692
+    ]
+   }
+  ]
+ },
+ {
+  "key": "910f8bed-c5a6776f",
+  "new": "Ban - Tur (W)",
+  "new_id": "910f8bed-20da-4633-9130-65bb73f1dafe",
+  "live": "Bô - Kham",
+  "live_id": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+  "live_base": "https://iiif.maparchive.vn/iiif/c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     222.5,
+     227.5,
+     -390.0,
+     -385.0
+    ],
+    "live_box": [
+     6320,
+     4771,
+     636,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     222.5,
+     227.5,
+     -377.5,
+     -372.5
+    ],
+    "live_box": [
+     6316,
+     3297,
+     640,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     222.5,
+     227.5,
+     -365.0,
+     -360.0
+    ],
+    "live_box": [
+     6313,
+     1822,
+     643,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "97641c41-30905575",
+  "new": "Yên - Minh (W)",
+  "new_id": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+  "live": "Yên - Minh (E)",
+  "live_id": "30905575-c341-4e31-84d7-68c42d8188f6",
+  "live_base": "https://iiif.maparchive.vn/iiif/30905575-c341-4e31-84d7-68c42d8188f6",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     660.0,
+     665.0
+    ],
+    "live_box": [
+     0,
+     4749,
+     610,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     672.5,
+     677.5
+    ],
+    "live_box": [
+     0,
+     3275,
+     614,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -40.0,
+     -35.0,
+     685.0,
+     690.0
+    ],
+    "live_box": [
+     0,
+     1802,
+     618,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "9b425ee7-74b3514d",
+  "new": "Cao -Bang (E)",
+  "new_id": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+  "live": "Ha-Lang",
+  "live_id": "74b3514d-0f39-4adf-b99d-45b293035646",
+  "live_base": "https://iiif.maparchive.vn/iiif/74b3514d-0f39-4adf-b99d-45b293035646",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     610.7480148831894,
+     615.7480148831894
+    ],
+    "live_box": [
+     0,
+     4478,
+     634,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     623.9960297663788,
+     628.9960297663788
+    ],
+    "live_box": [
+     0,
+     2917,
+     638,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     72.5,
+     77.5,
+     637.2440446495683,
+     642.2440446495683
+    ],
+    "live_box": [
+     0,
+     1356,
+     641,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "9e1da627-6d360ba3",
+  "new": "Porong (W)",
+  "new_id": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+  "live": "Kompong Thom (E)",
+  "live_id": "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+  "live_base": "https://iiif.maparchive.vn/iiif/6d360ba3-fd14-4ee0-9228-1707dd57562b",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -490.0,
+     -485.0
+    ],
+    "live_box": [
+     4413,
+     4586,
+     676,
+     676
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -477.5,
+     -472.5
+    ],
+    "live_box": [
+     4427,
+     3112,
+     676,
+     676
+    ]
+   },
+   {
+    "window_km": [
+     -77.5,
+     -72.5,
+     -465.0,
+     -460.0
+    ],
+    "live_box": [
+     4441,
+     1638,
+     676,
+     676
+    ]
+   }
+  ]
+ },
+ {
+  "key": "9e1da627-8fb1e1bf",
+  "new": "Porong (W)",
+  "new_id": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+  "live": "Krau - Chmar (W)",
+  "live_id": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac",
+  "live_base": "https://iiif.maparchive.vn/iiif/8fb1e1bf-e61d-4f82-8525-6456f18bd9ac",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     -68.125,
+     -63.125,
+     -502.5,
+     -497.5
+    ],
+    "live_box": [
+     1111,
+     307,
+     674,
+     674
+    ]
+   },
+   {
+    "window_km": [
+     -58.75,
+     -53.75,
+     -502.5,
+     -497.5
+    ],
+    "live_box": [
+     2218,
+     302,
+     674,
+     675
+    ]
+   },
+   {
+    "window_km": [
+     -49.375,
+     -44.375,
+     -502.5,
+     -497.5
+    ],
+    "live_box": [
+     3325,
+     297,
+     674,
+     675
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a94ca672-711f723c",
+  "new": "Ke-Bang (E)",
+  "new_id": "a94ca672-522c-41db-af6b-079062652a28",
+  "live": "Ron (E)",
+  "live_id": "711f723c-dd45-4852-b337-5b95d4c3400d",
+  "live_base": "https://iiif.maparchive.vn/iiif/711f723c-dd45-4852-b337-5b95d4c3400d",
+  "side": "N",
+  "crops": [
+   {
+    "window_km": [
+     44.375,
+     49.375,
+     47.5,
+     52.5
+    ],
+    "live_box": [
+     1066,
+     6297,
+     691,
+     694
+    ]
+   },
+   {
+    "window_km": [
+     53.75,
+     58.75,
+     47.5,
+     52.5
+    ],
+    "live_box": [
+     2205,
+     6302,
+     692,
+     694
+    ]
+   },
+   {
+    "window_km": [
+     63.125,
+     68.125,
+     47.5,
+     52.5
+    ],
+    "live_box": [
+     3345,
+     6307,
+     692,
+     693
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a94ca672-f7100a99",
+  "new": "Ke-Bang (E)",
+  "new_id": "a94ca672-522c-41db-af6b-079062652a28",
+  "live": "Tchépone (E)",
+  "live_id": "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+  "live_base": "https://iiif.maparchive.vn/iiif/f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     44.375,
+     49.375,
+     -2.5,
+     2.5
+    ],
+    "live_box": [
+     1052,
+     173,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     53.75,
+     58.75,
+     -2.5,
+     2.5
+    ],
+    "live_box": [
+     2157,
+     175,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     63.125,
+     68.125,
+     -2.5,
+     2.5
+    ],
+    "live_box": [
+     3263,
+     177,
+     671,
+     672
+    ]
+   }
+  ]
+ },
+ {
+  "key": "b9c9f624-41b944b2",
+  "new": "Lao -Bao (W)",
+  "new_id": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+  "live": "Lao -Bao (E)",
+  "live_id": "41b944b2-ab0a-4604-947b-061956f01ee2",
+  "live_base": "https://iiif.maparchive.vn/iiif/41b944b2-ab0a-4604-947b-061956f01ee2",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     -90.0,
+     -85.0
+    ],
+    "live_box": [
+     0,
+     4616,
+     649,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     -77.5,
+     -72.5
+    ],
+    "live_box": [
+     0,
+     3143,
+     645,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     110.0,
+     115.0,
+     -65.0,
+     -60.0
+    ],
+    "live_box": [
+     0,
+     1671,
+     641,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "c657b26a-0823467d",
+  "new": "Phan - Rang (W)",
+  "new_id": "c657b26a-a144-492f-8c91-4b573e8955c9",
+  "live": "Cam- Ranh (W)",
+  "live_id": "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+  "live_base": "https://iiif.maparchive.vn/iiif/0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+  "side": "N",
+  "crops": [
+   {
+    "window_km": [
+     306.875,
+     311.875,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     1138,
+     6205,
+     672,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     316.25,
+     321.25,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     2245,
+     6207,
+     672,
+     670
+    ]
+   },
+   {
+    "window_km": [
+     325.625,
+     330.625,
+     -602.5,
+     -597.5
+    ],
+    "live_box": [
+     3351,
+     6208,
+     673,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "d1704060-1e5b6160",
+  "new": "Vientiane Ban Keun",
+  "new_id": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+  "live": "Pak-sane (W)",
+  "live_id": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
+  "live_base": "https://iiif.maparchive.vn/iiif/1e5b6160-ca9a-457a-aa6a-20cd31797b47",
+  "side": "E",
+  "crops": [
+   {
+    "window_km": [
+     -302.5,
+     -297.5,
+     98.59970172952458,
+     103.59970172952458
+    ],
+    "live_box": [
+     0,
+     6094,
+     643,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -302.5,
+     -297.5,
+     119.37970358088748,
+     124.37970358088748
+    ],
+    "live_box": [
+     0,
+     3645,
+     637,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -302.5,
+     -297.5,
+     140.1597054322504,
+     145.1597054322504
+    ],
+    "live_box": [
+     0,
+     1196,
+     631,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "f982ae5a-e31a3d7e",
+  "new": "Ma-Li-Po",
+  "new_id": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+  "live": "Ha- Giang (E)",
+  "live_id": "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+  "live_base": "https://iiif.maparchive.vn/iiif/e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+  "side": "S",
+  "crops": [
+   {
+    "window_km": [
+     -105.625,
+     -100.625,
+     647.5,
+     652.5
+    ],
+    "live_box": [
+     1003,
+     234,
+     671,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -96.25,
+     -91.25,
+     647.5,
+     652.5
+    ],
+    "live_box": [
+     2107,
+     230,
+     672,
+     672
+    ]
+   },
+   {
+    "window_km": [
+     -86.875,
+     -81.875,
+     647.5,
+     652.5
+    ],
+    "live_box": [
+     3211,
+     227,
+     672,
+     671
+    ]
+   }
+  ]
+ },
+ {
+  "key": "fb316eef-79ec6c29",
+  "new": "Hanoi (E)",
+  "new_id": "fb316eef-cc4c-4962-be72-998e45f7daa0",
+  "live": "Hanoi (W)",
+  "live_id": "79ec6c29-8051-4afa-9ef0-44c428f79395",
+  "live_base": "https://iiif.maparchive.vn/iiif/79ec6c29-8051-4afa-9ef0-44c428f79395",
+  "side": "W",
+  "crops": [
+   {
+    "window_km": [
+     35.0,
+     40.0,
+     410.0,
+     415.0
+    ],
+    "live_box": [
+     4451,
+     4579,
+     495,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     35.0,
+     40.0,
+     422.5,
+     427.5
+    ],
+    "live_box": [
+     4453,
+     3106,
+     493,
+     671
+    ]
+   },
+   {
+    "window_km": [
+     35.0,
+     40.0,
+     435.0,
+     440.0
+    ],
+    "live_box": [
+     4456,
+     1633,
+     490,
+     671
+    ]
+   }
+  ]
+ }
+]
