@@ -5,25 +5,28 @@ body{margin:0;font:15px/1.4 system-ui;background:#222;color:#eee}
 #wrap{position:relative;display:inline-block;margin-left:12px}
 #img{display:block;cursor:crosshair}
 #ring{position:absolute;width:70px;height:70px;border:2px solid #f33;border-radius:50%;margin:-35px 0 0 -35px;pointer-events:none;opacity:.8}
-#side{position:absolute;left:1130px;top:60px}
-#thumb{position:relative;display:block}#box{position:absolute;border:2px solid #f33;pointer-events:none}
+#side{position:absolute;right:14px;top:84px;background:#000;padding:3px;border:1px solid #888;cursor:pointer;opacity:.95}
+#thumb{position:relative;display:block}.gl{position:absolute;border:0 dashed #f33;pointer-events:none;font-size:12px;color:#f66;font-weight:600}#box{position:absolute;border:2px solid #f33;pointer-events:none}
 </style>
 <div id="top"><b id="title"></b> <span id="info"></span><br><span id="keys">click = the spot where the two lines cross · n = cannot see it · u = undo · x = leave this sheet · arrows = move the view</span></div>
-<div id="wrap"><img id="img"><div id="ring"></div></div>
-<div id="side"><div style="position:relative"><img id="thumb"><div id="box"></div></div></div>
+<div id="wrap"><img id="img"></div>
+<div id="side"><div style="position:relative"><img id="thumb"><div id="box"></div><div id="gv" class="gl"></div><div id="gh" class="gl"></div></div></div>
 <script>
 let S=null;
 async function load(q=''){
   const r=await fetch('/state'+q);S=await r.json();
   if(S.end){document.body.innerHTML='<h2 style="padding:20px">No sheet left right now ('+S.done+' done). More pictures are still arriving: reload this page in a minute. If it stays empty, tell Claude.</h2>';return}
   title.textContent=S.name+'  ·  sheet '+S.n+' of '+S.of;
-  info.textContent='point '+(S.have+1)+' · lines: '+S.line_lon.toFixed(1)+' g east, '+S.line_lat.toFixed(1)+' g north (the red ring is only a guide)';
+  const lab=(v)=>{const g=Math.floor(v+1e-6),m=Math.round((v-g)*100);return m==0?g+'ᴳ':g+'ᴳ'+m+"'"};
+  info.innerHTML='<br>Find the line across the map marked <b>'+lab(S.line_lat)+'</b> and the line up and down marked <b>'+lab(S.line_lon)+'</b> (marks at the map edge). In the small map, the red dashed lines show roughly where they are: click that small map to move the big view there. <b>Then click where the two lines cross.</b>';
   img.src='/crop?sid='+S.sid+'&x='+S.x0+'&y='+S.y0+'&t='+Date.now();
-  ring.style.left=S.aim[0]+'px';ring.style.top=S.aim[1]+'px';
   const th=document.getElementById('thumb');th.src='/thumb?sid='+S.sid;
-  th.onload=()=>{const k=th.width/S.size[0];box.style.left=S.x0*k+'px';box.style.top=S.y0*k+'px';box.style.width=S.w*k+'px';box.style.height=S.h*k+'px'};
+  th.onload=()=>{const k=th.width/S.size[0];box.style.left=S.x0*k+'px';box.style.top=S.y0*k+'px';box.style.width=S.w*k+'px';box.style.height=S.h*k+'px';
+    gv.style.cssText='left:'+S.aim_abs[0]*k+'px;top:0;height:'+th.height+'px;border-left-width:2px';gv.textContent=lab(S.line_lon);
+    gh.style.cssText='top:'+S.aim_abs[1]*k+'px;left:0;width:'+th.width+'px;border-top-width:2px';gh.textContent=lab(S.line_lat)};
 }
 async function act(o){await fetch('/act',{method:'POST',body:JSON.stringify(o)});load()}
+thumb.onclick=e=>{const b=thumb.getBoundingClientRect(),k=S.size[0]/b.width;e.stopPropagation();load('?x='+Math.round((e.clientX-b.left)*k-S.w/2)+'&y='+Math.round((e.clientY-b.top)*k-S.h/2)+'&dx=0&dy=0')};
 img.onclick=e=>{const b=img.getBoundingClientRect();act({do:'click',x:S.x0+(e.clientX-b.left)*S.w/b.width,y:S.y0+(e.clientY-b.top)*S.h/b.height})};
 onkeydown=e=>{
   if(e.key=='n')act({do:'skip'});else if(e.key=='u')act({do:'undo'});else if(e.key=='x')act({do:'leave'});

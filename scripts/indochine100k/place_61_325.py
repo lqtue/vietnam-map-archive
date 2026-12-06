@@ -245,7 +245,7 @@ def serve():
                     return self.send(200, json.dumps({
                         "sid": s["id"], "name": s["name"], "n": n_done + 1, "of": len([t for t in sheets if not t.get("unfittable")]),
                         "have": len(rec["pairs"]), "line_lon": c[0], "line_lat": c[1], "x0": x0, "y0": y0, "w": WIN_W, "h": WIN_H,
-                        "aim": [xy[0] - x0, xy[1] - y0], "size": size}).encode(), "application/json")
+                        "aim": [xy[0] - x0, xy[1] - y0], "aim_abs": [xy[0], xy[1]], "size": size}).encode(), "application/json")
             if u == "/crop":
                 im = Image.open(W / "pictures" / f"{q['sid']}.jpg").convert("RGB")
                 x0, y0 = int(q["x"]), int(q["y"])
@@ -254,7 +254,7 @@ def serve():
                 return self.send(200, buf.getvalue(), "image/jpeg")
             if u == "/thumb":
                 im = Image.open(W / "pictures" / f"{q['sid']}.jpg").convert("RGB")
-                im.thumbnail((260, 380))
+                im.thumbnail((360, 460))
                 buf = io.BytesIO()
                 im.save(buf, "JPEG", quality=80)
                 return self.send(200, buf.getvalue(), "image/jpeg")
