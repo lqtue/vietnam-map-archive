@@ -37,6 +37,10 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Blind test | median 201 m (123-304); 4 of 27 over 600 m; 25 of 27 closer; 8 of 35 left; 12 of 35 if left count bad | `python3 $S/blind_561.py score` -> `$T/blind-561/score.txt` | A |
 | Source grouping (after the result) | survey 11 sheets, median 217 m, worst 321 m; mosaic 3, median 1,380 m | `blind-test-561.md` table; header reads by Claude, no script | B (exploratory; one reader of the headers) |
 | Own-shift tear | 1.26-1.35 km east, 540 m south of the join; shared shift 12-105 m | `terrain-coast-561.md` §"The own shifts tear" | B |
+| Flat shift kept | three-parameter datum: leave-one-out miss 67 -> 61 m (9%), bar 10% | (main) `python3 $S/grid_terrain_read_561.py` `datum` | A |
+| OSM round 1 sheets | 41 points on 21 sheets with a click | `osm-check-561.md` Result (from `osm-check-561-score.json` rows) | B |
+| Pixel size | about 8.5 m per px (2nd edition, full scan) | `edge-finder-561.md` (`m_per_px` in the sheet records) | B |
+| Tick reader flagged three of the four 1st-edition faults (85, 88, 159 W; not 159 bis E) | | `docs/paper-ticks/draft.md` §8 | D |
 
 ## 1st edition
 | Claim | Value | Source | Label |
@@ -48,7 +52,7 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Corner finder v3 | 9 of 15 answered; median 1.6 px; p90 2.7; worst 3.3; no wrong answer | `python3 $S/v3_test_325.py score` -> `$T/v3-test-325/score.json` | A |
 | Km grid | 47 sheets, 188 corners; median 32 m E, 30 m N from a grid line; 174 within 200 m | (main) `python3 $S/km_grid_check_325.py` -> `place-61-325/km-grid-check.json` | A. The note `place-61-325.md` says 31 m and 172: written before two corners were re-clicked; the rerun reads today's clicks. Use 30 / 174 |
 | Grade crossings vs grid placement | median 31 m per sheet (49 sheets); one over 100 m (265 m) | (main) `python3 $S/place_grid_325.py` -> `place-61-325/grid-place.json` `A_grade_miss_m` | A |
-| Blind test of the grid placement | 190 m (135-260); 2 of 20 over 600 m; 20 of 20 closer than unshifted (562 m); 8 of 28 left; 10 of 28 if bad; fitted +509, -11; repeat 60 m | `python3 $S/grid_test_325.py score` -> `$T/grid-test-325/score.json` | A |
+| Blind test of the grid placement | 20 sheets, 60 points; 190 m (135-260); 2 of 20 over 600 m; 20 of 20 closer than unshifted (562 m); 8 of 28 left; 10 of 28 if bad; fitted +509, -11; repeat 60 m | `python3 $S/grid_test_325.py score` -> `$T/grid-test-325/score.json` | A |
 | Edge check of the left sheets | 6 of 8 join, median gap 32-101 m | `python3 $S/edge_test_325.py score` -> `$T/edge-test-325/score.json` | A |
 | Printed km read at corners | cell agrees on 139 of 140; graticule sheets 48 of 48 | `$T/printkm49/readings.json`, `place-61-325.md` (crop reads by Claude) | B (one reader) |
 | Faults | 85 W, 88 W 37.9 km; Kralanh (W), Pnom Koulen (E) 78 km | `python3 $S/dryrun_325.py unshifted` -> `$T/dryrun-325/unshifted/report.json` | A |
