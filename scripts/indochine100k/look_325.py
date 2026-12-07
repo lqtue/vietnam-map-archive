@@ -84,7 +84,7 @@ load()</script>"""
 
 
 def serve():
-    P = j2.placements(); live = json.loads((ROOT / "first-325/live.json").read_text())
+    P = j2.placements(); live = json.loads((ROOT / "first-325/live-before-write-2026-12-07.json").read_text())
     ids = sheets(); cache = {}
     rep = {r["id"]: r for r in json.loads((D.OUT / "package-report.json").read_text())["rows"]}
     get = lambda: json.loads(OUT.read_text()) if OUT.exists() else {"marks": {}, "log": []}

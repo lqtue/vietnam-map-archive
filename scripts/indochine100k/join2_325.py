@@ -30,7 +30,7 @@ def km(lon, lat):
 def placements():
     """id -> dict(name, rect, M (km -> half px), pic path or None, base)"""
     G = json.loads((ROOT / "place-61-325/grid-place.json").read_text())
-    live = json.loads((ROOT / "first-325/live.json").read_text())
+    live = json.loads((ROOT / "first-325/live-before-write-2026-12-07.json").read_text())
     base = {s["id"]: s["iiif_image"] for s in live["first"]}
     placed = {d["id"]: d for d in json.loads((O / "placed-cells.json").read_text())}
     out = {}

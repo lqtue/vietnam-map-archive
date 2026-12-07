@@ -24,7 +24,7 @@ def shift(lon, lat):
 
 
 def main():
-    live = json.loads((ROOT / "first-325/live.json").read_text())
+    live = json.loads((ROOT / "first-325/live-before-write-2026-12-07.json").read_text())
     rows = {r["id"]: r for r in live["first"]}
     P = j2.placements()
     out = []
@@ -81,7 +81,7 @@ def package():
     import shutil
     sys.path.insert(0, str(HERE.parents[2] / "scripts/lib"))
     import georef_annotation as GA
-    live = json.loads((ROOT / "first-325/live.json").read_text())
+    live = json.loads((ROOT / "first-325/live-before-write-2026-12-07.json").read_text())
     rows = {r["id"]: r for r in live["first"]}
     P = j2.placements()
     pk = OUT / "package"
@@ -130,4 +130,8 @@ def package():
 
 
 if __name__ == "__main__":
-    {"report": main, "package": package}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    if len(sys.argv) > 1 and sys.argv[1] == "unshifted":          # the same comparison with no shift -> dryrun-325/unshifted/
+        SHIFT, OUT = (0.0, 0.0), OUT / "unshifted"
+        main()
+    else:
+        {"report": main, "package": package}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
