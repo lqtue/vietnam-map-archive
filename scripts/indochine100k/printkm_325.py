@@ -63,20 +63,31 @@ def fetch():
     K.mkdir(parents=True, exist_ok=True)
     base = {s["id"]: s["iiif_image"] for s in json.loads((ROOT / "first-325/live.json").read_text())["first"]}
     rows = [t for t in todo() if t[3] == "on-grid"]
+    size = {}
     for n, (sid, name, cell, src, f) in enumerate(rows, 1):
         for c, (dx, dy, w, h) in BOX.items():
             out = K / f"{sid}.{c.replace(' ', '_')}.jpg"
             if out.exists():
                 continue
             x, y = f[c]
-            im = I.fetch_crop_level0(base[sid], int(2 * (x + dx)), int(2 * (y + dy)), 2 * w, 2 * h, w)
+            if sid not in size:
+                info = I.get_image_info(base[sid]); size[sid] = (info["width"], info["height"])
+            W, H = size[sid]
+            X0, Y0 = max(0, int(2 * (x + dx))), max(0, int(2 * (y + dy)))
+            X1, Y1 = min(W, int(2 * (x + dx + w))), min(H, int(2 * (y + dy + h)))
+            try:
+                im = I.fetch_crop_level0(base[sid], X0, Y0, X1 - X0, Y1 - Y0, (X1 - X0) // 2)
+            except RuntimeError as e:
+                print("FAILED", name, c, str(e)[:80], flush=True)
+                continue
             im.convert("RGB").save(out, quality=90)
         print(n, name, "| requests so far:", count[0], flush=True)
 
 
 def crop(sid, src, f, c):
     if src == "on-grid":
-        return Image.open(K / f"{sid}.{c.replace(' ', '_')}.jpg").convert("RGB")
+        p = K / f"{sid}.{c.replace(' ', '_')}.jpg"
+        return Image.open(p).convert("RGB") if p.exists() else Image.new("RGB", (400, 140), "grey")
     pic = next(p for p in [O / "pictures" / f"{sid}.jpg", ROOT / "v3-test-325/pictures" / f"{sid}.jpg"] if p.exists())
     dx, dy, w, h = BOX[c]
     x, y = f[c]
