@@ -247,8 +247,8 @@ Each test drew sheets at random from those with no earlier click, opened today's
 alternative layers) at a hidden random offset of
 0.8-2.0 km, and was scored once. The reader clicked 3 features per sheet, one in each of 3 random quarters, without
 seeing the placement. A sheet's error is the median over its points. A sheet where fewer than 2 points could be found
-was left and replaced from a reserve. Table 2 gives the results, Figure 4 each sheet before and after, and Figure 3
-where the scored and left sheets lie.
+was left and replaced from a reserve. Table 2 gives the results; Figure 3 shows where the scored and left sheets
+lie, and Figure 4 each sheet before and after.
 
 *Table 2. Blind tests. Pass marks were committed before any point was clicked.*
 
