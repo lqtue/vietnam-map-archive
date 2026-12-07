@@ -1,0 +1,854 @@
+{
+ "03d09a78-2197-4762-ac79-f0c85962eba1": {
+  "name": "Ya Li",
+  "why": "off grid",
+  "frame": null
+ },
+ "0b2a324d-9e75-439a-8554-2ece9c30ea0b": {
+  "name": "Hué (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    153.0,
+    299.0
+   ],
+   "top right": [
+    2368.0,
+    295.0
+   ],
+   "bottom right": [
+    2372.0,
+    3255.0
+   ],
+   "bottom left": [
+    157.0,
+    3258.0
+   ]
+  }
+ },
+ "0f858548-0542-454d-a8d8-4058492c1879": {
+  "name": "Prey - Veng (W)",
+  "why": "off grid",
+  "frame": null
+ },
+ "19d4396c-6449-412e-ab17-c253351096f9": {
+  "name": "Pho Bình Gia (E)",
+  "why": "off grid",
+  "frame": null
+ },
+ "1cc1b0aa-5157-4ef0-af5f-5a991b130647": {
+  "name": "Ke - Bao (E)",
+  "why": "off grid",
+  "frame": null
+ },
+ "1e5b6160-ca9a-457a-aa6a-20cd31797b47": {
+  "name": "Pak-sane (W)",
+  "why": "off grid",
+  "frame": null
+ },
+ "28e5d86f-6a84-426b-a944-0f4c27c778eb": {
+  "name": "Tây - Ninh (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    112.0,
+    252.0
+   ],
+   "top right": [
+    2326.0,
+    263.0
+   ],
+   "bottom right": [
+    2310.0,
+    3200.0
+   ],
+   "bottom left": [
+    100.0,
+    3194.0
+   ]
+  }
+ },
+ "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c": {
+  "name": "Ke - Bao (W)",
+  "why": "off grid",
+  "frame": null
+ },
+ "2d9602ee-408c-4cec-8ef2-d7539d42ddfe": {
+  "name": "Viêt- Trì (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    152.0,
+    236.0
+   ],
+   "top right": [
+    2364.0,
+    239.0
+   ],
+   "bottom right": [
+    2362.0,
+    3190.0
+   ],
+   "bottom left": [
+    149.0,
+    3190.0
+   ]
+  }
+ },
+ "30905575-c341-4e31-84d7-68c42d8188f6": {
+  "name": "Yên - Minh (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    140.0,
+    332.0
+   ],
+   "top right": [
+    2352.0,
+    336.0
+   ],
+   "bottom right": [
+    2346.0,
+    3285.0
+   ],
+   "bottom left": [
+    134.0,
+    3277.0
+   ]
+  }
+ },
+ "3258f393-e69d-4621-af29-1191ce88851c": {
+  "name": "Són - La (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    97.0,
+    252.0
+   ],
+   "top right": [
+    2308.0,
+    241.0
+   ],
+   "bottom right": [
+    2324.0,
+    3190.0
+   ],
+   "bottom left": [
+    115.0,
+    3201.0
+   ]
+  }
+ },
+ "331d201f-5d94-4635-9739-5dd326a4d496": {
+  "name": "Tuyên- Quang (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    125.0,
+    292.0
+   ],
+   "top right": [
+    2337.0,
+    287.0
+   ],
+   "bottom right": [
+    2344.0,
+    3239.0
+   ],
+   "bottom left": [
+    132.0,
+    3244.0
+   ]
+  }
+ },
+ "3a559e64-809b-4cad-a027-6142eca2270c": {
+  "name": "Paksé",
+  "why": "off grid",
+  "frame": null
+ },
+ "3f82b037-dfbf-41d4-bb81-2b87874238bc": {
+  "name": "Kralanh (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    168.0,
+    284.0
+   ],
+   "top right": [
+    2386.0,
+    280.0
+   ],
+   "bottom right": [
+    2390.0,
+    3222.0
+   ],
+   "bottom left": [
+    171.0,
+    3226.0
+   ]
+  }
+ },
+ "40a63c9c-bae3-402e-b932-4f92660b56ff": {
+  "name": "Long - Xuyën (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    158.0,
+    274.0
+   ],
+   "top right": [
+    2369.0,
+    284.0
+   ],
+   "bottom right": [
+    2366.0,
+    3231.0
+   ],
+   "bottom left": [
+    150.0,
+    3226.0
+   ]
+  }
+ },
+ "41b944b2-ab0a-4604-947b-061956f01ee2": {
+  "name": "Lao -Bao (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    149.0,
+    269.0
+   ],
+   "top right": [
+    2360.0,
+    260.0
+   ],
+   "bottom right": [
+    2369.0,
+    3206.0
+   ],
+   "bottom left": [
+    158.0,
+    3214.0
+   ]
+  }
+ },
+ "427427a1-7b44-49c7-96fe-34048cbdd20f": {
+  "name": "An -Châu (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    200.0,
+    281.0
+   ],
+   "top right": [
+    2412.0,
+    284.0
+   ],
+   "bottom right": [
+    2399.0,
+    3226.0
+   ],
+   "bottom left": [
+    187.0,
+    3222.0
+   ]
+  }
+ },
+ "5ba27947-0a68-4175-b9f3-85a75336e4c0": {
+  "name": "Bao- Lac (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    140.0,
+    298.0
+   ],
+   "top right": [
+    2352.0,
+    298.0
+   ],
+   "bottom right": [
+    2355.0,
+    3245.0
+   ],
+   "bottom left": [
+    142.0,
+    3245.0
+   ]
+  }
+ },
+ "6a797234-a42a-4534-ba4d-7b8a56f13eff": {
+  "name": "Mu-Gia (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    174.0,
+    326.0
+   ],
+   "top right": [
+    2451.0,
+    321.0
+   ],
+   "bottom right": [
+    2462.0,
+    3355.0
+   ],
+   "bottom left": [
+    181.0,
+    3360.0
+   ]
+  }
+ },
+ "711f723c-dd45-4852-b337-5b95d4c3400d": {
+  "name": "Ron (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    148.0,
+    278.0
+   ],
+   "top right": [
+    2428.0,
+    280.0
+   ],
+   "bottom right": [
+    2416.0,
+    3327.0
+   ],
+   "bottom left": [
+    138.0,
+    3320.0
+   ]
+  }
+ },
+ "74b3514d-0f39-4adf-b99d-45b293035646": {
+  "name": "Ha-Lang",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    153.0,
+    241.0
+   ],
+   "top right": [
+    2363.0,
+    238.0
+   ],
+   "bottom right": [
+    2356.0,
+    3188.0
+   ],
+   "bottom left": [
+    147.0,
+    3188.0
+   ]
+  }
+ },
+ "75554cca-2864-463e-9a2e-5a436fa49af9": {
+  "name": "Savannakhet",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    486.0,
+    271.0
+   ],
+   "top right": [
+    2700.0,
+    269.0
+   ],
+   "bottom right": [
+    2699.0,
+    3221.0
+   ],
+   "bottom left": [
+    487.0,
+    3223.0
+   ]
+  }
+ },
+ "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22": {
+  "name": "Xieng - Khouang (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    131.0,
+    266.0
+   ],
+   "top right": [
+    2347.0,
+    269.0
+   ],
+   "bottom right": [
+    2348.0,
+    3216.0
+   ],
+   "bottom left": [
+    134.0,
+    3217.0
+   ]
+  }
+ },
+ "858bcf84-bd8b-4358-94d7-c39644c84276": {
+  "name": "Hué (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    154.0,
+    281.0
+   ],
+   "top right": [
+    2367.0,
+    283.0
+   ],
+   "bottom right": [
+    2360.0,
+    3241.0
+   ],
+   "bottom left": [
+    144.0,
+    3236.0
+   ]
+  }
+ },
+ "87d9f32c-1c86-476b-af1f-ab62ecde50a2": {
+  "name": "Bac - Kan (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    140.0,
+    274.0
+   ],
+   "top right": [
+    2355.0,
+    277.0
+   ],
+   "bottom right": [
+    2356.0,
+    3221.0
+   ],
+   "bottom left": [
+    144.0,
+    3226.0
+   ]
+  }
+ },
+ "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa": {
+  "name": "Ha-Tinh (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    173.0,
+    283.0
+   ],
+   "top right": [
+    2382.0,
+    288.0
+   ],
+   "bottom right": [
+    2380.0,
+    3233.0
+   ],
+   "bottom left": [
+    170.0,
+    3229.0
+   ]
+  }
+ },
+ "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac": {
+  "name": "Krau - Chmar (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    171.0,
+    323.0
+   ],
+   "top right": [
+    2383.0,
+    314.0
+   ],
+   "bottom right": [
+    2398.0,
+    3269.0
+   ],
+   "bottom left": [
+    184.0,
+    3281.0
+   ]
+  }
+ },
+ "9308ff93-2642-4e00-ae30-99ffd5a4522a": {
+  "name": "Pnom Koulen (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    122.0,
+    292.0
+   ],
+   "top right": [
+    2332.0,
+    287.0
+   ],
+   "bottom right": [
+    2341.0,
+    3230.0
+   ],
+   "bottom left": [
+    130.0,
+    3239.0
+   ]
+  }
+ },
+ "9d2ddd65-c466-4aeb-9576-2c8164120ddf": {
+  "name": "Gia Ray (W)",
+  "why": "off grid",
+  "frame": null
+ },
+ "a04bb796-19e4-4130-a47f-411400f5e085": {
+  "name": "Phan - Thiet (W)",
+  "why": "off grid",
+  "frame": null
+ },
+ "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53": {
+  "name": "Haut - Donnaï",
+  "why": "off grid",
+  "frame": null
+ },
+ "a73229cf-7048-4228-8dbf-2724b5d6358f": {
+  "name": "Ha-Tinh (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    103.0,
+    302.0
+   ],
+   "top right": [
+    2377.0,
+    303.0
+   ],
+   "bottom right": [
+    2379.0,
+    3336.0
+   ],
+   "bottom left": [
+    102.0,
+    3337.0
+   ]
+  }
+ },
+ "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49": {
+  "name": "Muong - Het (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    124.0,
+    298.0
+   ],
+   "top right": [
+    2335.0,
+    301.0
+   ],
+   "bottom right": [
+    2331.0,
+    3245.0
+   ],
+   "bottom left": [
+    122.0,
+    3240.0
+   ]
+  }
+ },
+ "cbe53ed1-58c4-4123-9670-8a11dde97fc6": {
+  "name": "Yên-Bay (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    123.0,
+    239.0
+   ],
+   "top right": [
+    2334.0,
+    241.0
+   ],
+   "bottom right": [
+    2344.0,
+    3184.0
+   ],
+   "bottom left": [
+    134.0,
+    3181.0
+   ]
+  }
+ },
+ "cca5f602-655c-4528-a48c-8fd4b81b58ba": {
+  "name": "Cam - Link (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    99.0,
+    284.0
+   ],
+   "top right": [
+    2310.0,
+    295.0
+   ],
+   "bottom right": [
+    2301.0,
+    3239.0
+   ],
+   "bottom left": [
+    92.0,
+    3231.0
+   ]
+  }
+ },
+ "de1e5390-1eaf-4ebf-b247-ab7d290ab54d": {
+  "name": "Hon -Vat",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    152.0,
+    282.0
+   ],
+   "top right": [
+    2366.0,
+    280.0
+   ],
+   "bottom right": [
+    2368.0,
+    3227.0
+   ],
+   "bottom left": [
+    157.0,
+    3234.0
+   ]
+  }
+ },
+ "e2c531ea-7b66-49be-aac6-5de2b085baf6": {
+  "name": "Gia Ray (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    97.0,
+    256.0
+   ],
+   "top right": [
+    2310.0,
+    259.0
+   ],
+   "bottom right": [
+    2307.0,
+    3198.0
+   ],
+   "bottom left": [
+    98.0,
+    3195.0
+   ]
+  }
+ },
+ "eaf942d9-470c-4adf-b12c-6597df607a16": {
+  "name": "Mahaxay (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    161.0,
+    295.0
+   ],
+   "top right": [
+    2443.0,
+    302.0
+   ],
+   "bottom right": [
+    2433.0,
+    3337.0
+   ],
+   "bottom left": [
+    155.0,
+    3332.0
+   ]
+  }
+ },
+ "efb843b4-2230-4f0f-924c-7be00abdb335": {
+  "name": "Quang Tri (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    131.0,
+    287.0
+   ],
+   "top right": [
+    2346.0,
+    276.0
+   ],
+   "bottom right": [
+    2361.0,
+    3231.0
+   ],
+   "bottom left": [
+    148.0,
+    3242.0
+   ]
+  }
+ },
+ "f02210c2-f72d-46a9-9784-6b88c38ba536": {
+  "name": "Vinh (E)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    106.0,
+    323.0
+   ],
+   "top right": [
+    2315.0,
+    318.0
+   ],
+   "bottom right": [
+    2325.0,
+    3265.0
+   ],
+   "bottom left": [
+    114.0,
+    3269.0
+   ]
+  }
+ },
+ "fe62430e-0ba8-42e0-950c-59bb75a83cb8": {
+  "name": "Vinh (W)",
+  "why": "off grid",
+  "frame": {
+   "top left": [
+    178.0,
+    291.0
+   ],
+   "top right": [
+    2389.0,
+    294.0
+   ],
+   "bottom right": [
+    2386.0,
+    3242.0
+   ],
+   "bottom left": [
+    173.0,
+    3243.0
+   ]
+  }
+ },
+ "03cb6e47-b2a3-4716-a972-907bc9980f11": {
+  "name": "Phu - Diên (W)",
+  "why": "on grid, odd saved frame",
+  "frame": {
+   "top left": [
+    197.0,
+    269.0
+   ],
+   "top right": [
+    2410.0,
+    267.0
+   ],
+   "bottom right": [
+    2412.0,
+    3217.0
+   ],
+   "bottom left": [
+    198.0,
+    3222.0
+   ]
+  }
+ },
+ "41fbee2b-35bd-4791-8e97-06ed8213387d": {
+  "name": "Mu-Gia (E)",
+  "why": "on grid, odd saved frame",
+  "frame": null
+ },
+ "744055c6-1e8d-4b66-ab98-68ca00bc9050": {
+  "name": "Phu - Tinh - Gia (W)",
+  "why": "on grid, odd saved frame",
+  "frame": {
+   "top left": [
+    190.0,
+    285.0
+   ],
+   "top right": [
+    2405.0,
+    289.0
+   ],
+   "bottom right": [
+    2396.0,
+    3240.0
+   ],
+   "bottom left": [
+    179.0,
+    3240.0
+   ]
+  }
+ },
+ "a2fd46f9-d765-45e5-92b1-dab46b29ba1e": {
+  "name": "Song- Khone (E)",
+  "why": "on grid, odd saved frame",
+  "frame": {
+   "top left": [
+    146.0,
+    252.0
+   ],
+   "top right": [
+    2363.0,
+    247.0
+   ],
+   "bottom right": [
+    2369.0,
+    3199.0
+   ],
+   "bottom left": [
+    155.0,
+    3208.0
+   ]
+  }
+ },
+ "a37f34c9-f0a2-4cf0-bc62-8be897a4c2ff": {
+  "name": "Van - Yên (E)",
+  "why": "on grid, odd saved frame",
+  "frame": {
+   "top left": [
+    132.0,
+    272.0
+   ],
+   "top right": [
+    2351.0,
+    261.0
+   ],
+   "bottom right": [
+    2351.0,
+    3223.0
+   ],
+   "bottom left": [
+    138.0,
+    3226.0
+   ]
+  }
+ },
+ "a563ec9b-5c21-440d-9a2c-09bb33341f0b": {
+  "name": "Viêt - Trì (W)",
+  "why": "on grid, odd saved frame",
+  "frame": {
+   "top left": [
+    181.0,
+    322.0
+   ],
+   "top right": [
+    2392.0,
+    316.0
+   ],
+   "bottom right": [
+    2384.0,
+    3273.0
+   ],
+   "bottom left": [
+    172.0,
+    3279.0
+   ]
+  }
+ },
+ "b80a4119-2480-4aa6-937b-96b2f33894f2": {
+  "name": "Muong- Phine (W)",
+  "why": "on grid, odd saved frame",
+  "frame": null
+ }
+}
