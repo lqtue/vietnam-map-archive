@@ -127,5 +127,11 @@ def eye():
     run({s: F[s]["frame"] for s, a in A.items() if a == "y"}, "move-eye.json")
 
 
+def click17():
+    """The 17 Tuệ clicked (v3 no answer, or n at the eye check)."""
+    P = json.loads((ROOT / "offgrid-325/click/points.json").read_text())["sheets"]
+    run({s: r["frame"] for s, r in P.items() if len(r.get("frame", {})) == 4}, "move-click17.json")
+
+
 if __name__ == "__main__":
-    {"test15": test15, "eye": eye}[sys.argv[1]]()
+    {"test15": test15, "eye": eye, "click17": click17}[sys.argv[1]]()
