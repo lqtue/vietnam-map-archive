@@ -1,6 +1,6 @@
 # Count the wrong accepts: a blind test of printed-graticule readers for map-series georeferencing
 
-*Draft 1, 2026-12-02 (series-325 limit, window rule, whole-grade guard, retrain and sheet gate added). Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
+*Draft 1, 2026-12-02 (series-325 limit, window rule, whole-grade guard, retrain and sheet gate added; 2026-12-07: the series-325 catalogue faults checked against the printed corner km). Not for posting. Items marked **[PENDING]** wait on a run; items marked **[CHECK]** wait on a source being read in full. Every number has a row in
 `claim-ledger.md`.*
 
 Lê Quang Tuệ (Vietnam Map Archive)
@@ -45,7 +45,7 @@ detector that finds the label before v3 reads it did better: in a second blind g
 it read 71% of labels, with 1 wrong accept in 265 (bound 1.8%). That still fails the 85% bar, so we
 report series 325 as a measured coverage limit, not a pass. Refused labels
 also exposed catalogue faults: three series-325 sheets whose half-sheet boxes are swapped, one box
-off by a sheet, one misprinted label, and, in the main series, one misplaced sheet (a second
+off by a sheet (all four later confirmed by the kilometres printed at the sheet corners), one misprinted label, and, in the main series, one misplaced sheet (a second
 suspected from one label and later confirmed) and one sheet whose side latitudes are misprinted. In all, 1,500 blind labels in five sets cost one person 90 minutes. The labels, crops, model weights and scripts will
 be released.
 
@@ -463,6 +463,15 @@ catalogue: on sheets 84, 85 and 88 the CartoMundi boxes of the west and east hal
 fifth is a misprint on the map itself: sheet 35 E prints `115ᴳ,20'` where its places lie near 113
 grades (checked by eye by the labeller). A reader that may not fill in the expected value
 therefore also audits the catalogue it is checked against.
+
+A second witness on the same sheets came later, from outside the reader. Each series-325 sheet
+prints, at its frame corners, the kilometres of the projection grid it was drawn on. Read on every
+sheet that prints them, they place both halves of sheets 84, 85 and 88 side by side, the west half
+37.5 km west of the east half, as their names say; so the boxes were swapped, not the names. They
+place 159 W (Kralanh) about 78 km west of where the series was then shown on the map, one sheet
+width, as the refusal had it. They also found one fault the refusals did not: 159 bis E (Pnom
+Koulen) was shown about 78 km west of its print. The series was re-placed from these printed values
+in December 2026. We report this as found after scoring, like the cases below.
 
 A misprint cannot be found from the print alone; it needs a second, independent witness. Gate B
 gives the cleanest case. On sheet 51 W (Ke – [Bao]) the left edge labels a latitude line `25ᴳ,20`
