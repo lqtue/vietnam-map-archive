@@ -1,0 +1,250 @@
+{
+ "how": "Claude read the printed km at the top corners (both bottom corners where the top was odd) of the 49 graticule-placed sheets on 7 December, from printkm49/sheet-N.jpg (local crops, no requests), and compared them with the placement's corner km.",
+ "rows": [
+  {
+   "name": "Thakhek",
+   "id": "0bde07b3-291c-4a51-9425-3610862a4b06",
+   "read": "top/bottom right print 75/50, 75/0 (agree); left corners print 112.5, the cell line: the frame is widened 15 km west of it (grid-place note 'widened frame'), so the corner km comes from the graticule (-127.46); cell agrees"
+  },
+  {
+   "name": "Plaine des Jarres (W)",
+   "id": "0be89446-1689-4220-bb94-481a253e5937",
+   "read": "agrees"
+  },
+  {
+   "name": "Bac - Ninh (E)",
+   "id": "20ca3c18-d5a2-4f81-a94a-740599acd864",
+   "read": "agrees"
+  },
+  {
+   "name": "Muong -Soui (E)",
+   "id": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936",
+   "read": "agrees"
+  },
+  {
+   "name": "Bac - Ninh (W)",
+   "id": "31831ade-c90c-4486-a6d0-eea57fc3515f",
+   "read": "agrees"
+  },
+  {
+   "name": "Tuy -Hoa",
+   "id": "365cd561-0a3f-47a3-ae11-58f311ccbdb2",
+   "read": "agrees"
+  },
+  {
+   "name": "Tuyên-Quang (W)",
+   "id": "3c89705e-e390-4e29-9716-38282a775633",
+   "read": "agrees"
+  },
+  {
+   "name": "Cao - Bang (W)",
+   "id": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
+   "read": "prints 0/650 top, 0/600 bottom, but the frame is 53 km tall (3122 half-px) and the graticule puts the top at 653.0; graticule fit passes; cell agrees, top label is nominal"
+  },
+  {
+   "name": "Cap Pak - Loung",
+   "id": "45d39f7a-750d-4f09-a002-b26fcad50eef",
+   "read": "agrees"
+  },
+  {
+   "name": "Plaine des Jarres (E)",
+   "id": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
+   "read": "agrees"
+  },
+  {
+   "name": "An - Châu (E)",
+   "id": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
+   "read": "agrees"
+  },
+  {
+   "name": "Mon - Cay (E)",
+   "id": "4bb33f0c-ce4a-46b5-b978-d606ac49b772",
+   "read": "agrees"
+  },
+  {
+   "name": "Muong- Phine (E)",
+   "id": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
+   "read": "agrees"
+  },
+  {
+   "name": "Muong - May (W)",
+   "id": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
+   "read": "agrees"
+  },
+  {
+   "name": "Lai- Châu (W)",
+   "id": "5622d2fc-f2a7-4e47-8ee2-ef9b2009e838",
+   "read": "agrees"
+  },
+  {
+   "name": "Poulo-Gambir",
+   "id": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+   "read": "agrees"
+  },
+  {
+   "name": "Phan - Rang (E)",
+   "id": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+   "read": "agrees"
+  },
+  {
+   "name": "Luc- An - Chau (W)",
+   "id": "683dad2d-faea-45f8-a848-aafc9bba2736",
+   "read": "agrees"
+  },
+  {
+   "name": "Song- Khone (W)",
+   "id": "737a720f-65f9-4649-bf14-449237014ba2",
+   "read": "agrees"
+  },
+  {
+   "name": "Phong -Saly (W)",
+   "id": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+   "read": "agrees"
+  },
+  {
+   "name": "Keng-Kabao",
+   "id": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+   "read": "agrees"
+  },
+  {
+   "name": "Phong -Saly (E)",
+   "id": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+   "read": "agrees"
+  },
+  {
+   "name": "Tourane (E)",
+   "id": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+   "read": "agrees"
+  },
+  {
+   "name": "Thanh-Ba (W)",
+   "id": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+   "read": "agrees"
+  },
+  {
+   "name": "Muong -Soui (W)",
+   "id": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+   "read": "agrees"
+  },
+  {
+   "name": "Mahaxay (E)",
+   "id": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+   "read": "agrees"
+  },
+  {
+   "name": "Lai-Châu (E)",
+   "id": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+   "read": "agrees"
+  },
+  {
+   "name": "Ban - Tur (W)",
+   "id": "910f8bed-20da-4633-9130-65bb73f1dafe",
+   "read": "agrees"
+  },
+  {
+   "name": "Yên - Minh (W)",
+   "id": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+   "read": "agrees"
+  },
+  {
+   "name": "Qui - Nhon",
+   "id": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+   "read": "agrees"
+  },
+  {
+   "name": "Cao -Bang (E)",
+   "id": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+   "read": "as Cao-Bang (W): 650 top, 600 bottom printed; graticule 653.0; cell agrees"
+  },
+  {
+   "name": "Porong (W)",
+   "id": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+   "read": "agrees"
+  },
+  {
+   "name": "Bong - Son (W)",
+   "id": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+   "read": "agrees"
+  },
+  {
+   "name": "Ke-Bang (E)",
+   "id": "a94ca672-522c-41db-af6b-079062652a28",
+   "read": "agrees"
+  },
+  {
+   "name": "Poulo - Canton (E)",
+   "id": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+   "read": "agrees"
+  },
+  {
+   "name": "Lao -Bao (W)",
+   "id": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+   "read": "agrees"
+  },
+  {
+   "name": "Phu My (E)",
+   "id": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+   "read": "agrees"
+  },
+  {
+   "name": "Tu - Lê (W)",
+   "id": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+   "read": "agrees"
+  },
+  {
+   "name": "Phan - Rang (W)",
+   "id": "c657b26a-a144-492f-8c91-4b573e8955c9",
+   "read": "agrees"
+  },
+  {
+   "name": "Lao - Kay (W)",
+   "id": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+   "read": "agrees"
+  },
+  {
+   "name": "Saigon -Thu-Duc (W)",
+   "id": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+   "read": "agrees"
+  },
+  {
+   "name": "Saravane (E)",
+   "id": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+   "read": "agrees"
+  },
+  {
+   "name": "Vientiane Ban Keun",
+   "id": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+   "read": "no km printed at any corner (grades only: 111g20, 111g80, 19g80, 20g60); not checked"
+  },
+  {
+   "name": "Poulo - Canton (W)",
+   "id": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+   "read": "flat-topped 3: '300' agrees"
+  },
+  {
+   "name": "Bong - Son (E)",
+   "id": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+   "read": "agrees"
+  },
+  {
+   "name": "Battambang (W)",
+   "id": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+   "read": "prints in the 700 W / 1000 S false origin with the labels turned (400 km vertical = x, 600 kms = y): -300/-400, agrees"
+  },
+  {
+   "name": "Ba -Xa (E)",
+   "id": "e178b85b-4722-461c-b006-7a11b541dc58",
+   "read": "agrees"
+  },
+  {
+   "name": "Ma-Li-Po",
+   "id": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+   "read": "agrees"
+  },
+  {
+   "name": "Hanoi (E)",
+   "id": "fb316eef-cc4c-4962-be72-998e45f7daa0",
+   "read": "agrees"
+  }
+ ]
+}
