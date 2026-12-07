@@ -47,6 +47,11 @@ def placements():
             if not r["held"]:
                 pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
                 put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
+    oddf = O / "odd7/place.json"
+    if oddf.exists():
+        for r in json.loads(oddf.read_text()):
+            pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
+            put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
     for sid, d in placed.items():
         if sid in out:
             continue
@@ -97,6 +102,45 @@ def prep():
     (J / "pairs.json").write_text(json.dumps(pairs, indent=1, ensure_ascii=False))
     nb = sum(len(c["boxes"]) for p in pairs for c in p["crops"])
     print(len(pairs), "pairs;", nb, "crops to fetch")
+
+
+def prep_odd():
+    """Edges of the 7 odd frames with placed neighbours (and each other): rect sides that touch over more than 3 km."""
+    P = placements()
+    odd = [r["id"] for r in json.loads((O / "odd7/place.json").read_text())]
+    pairs, seen = [], set()
+    for a in odd:
+        ra = P[a]["rect"]
+        for b, o in P.items():
+            if b == a or tuple(sorted([a, b])) in seen:
+                continue
+            rb = o["rect"]
+            oy = min(ra[3], rb[3]) - max(ra[2], rb[2]); ox = min(ra[1], rb[1]) - max(ra[0], rb[0])
+            side = ("E" if abs(ra[1] - rb[0]) < .6 and oy > 3 else "W" if abs(ra[0] - rb[1]) < .6 and oy > 3 else
+                    "N" if abs(ra[3] - rb[2]) < .6 and ox > 3 else "S" if abs(ra[2] - rb[3]) < .6 and ox > 3 else None)
+            if not side:
+                continue
+            seen.add(tuple(sorted([a, b])))
+            # windows on the shared part of the edge
+            if side in ("E", "W"):
+                lo, hi = max(ra[2], rb[2]), min(ra[3], rb[3]); x = ra[1] if side == "E" else ra[0]
+                wins = [[x - 2.5, x + 2.5, y - 2.5, y + 2.5] for y in (lo + t * (hi - lo) for t in (.25, .5, .75))]
+            else:
+                lo, hi = max(ra[0], rb[0]), min(ra[1], rb[1]); y = ra[3] if side == "N" else ra[2]
+                wins = [[x - 2.5, x + 2.5, y - 2.5, y + 2.5] for x in (lo + t * (hi - lo) for t in (.25, .5, .75))]
+            crops = []
+            for w in wins:
+                c = {}
+                for sid in (a, b):
+                    if P[sid]["pic"] is None:
+                        q = j1.apply(P[sid]["M"], [[w[0], w[2]], [w[1], w[2]], [w[1], w[3]], [w[0], w[3]]]) * 2
+                        a0, b0 = np.floor(q.min(0)) - 80, np.ceil(q.max(0)) + 80
+                        c[sid] = [int(a0[0]), int(a0[1]), int(b0[0] - a0[0]), int(b0[1] - a0[1])]
+                crops.append(dict(window_km=w, boxes=c))
+            pairs.append(dict(key=f"{a[:8]}-{b[:8]}", a=a, b=b, new=P[a]["name"], live=o["name"], side=side, crops=crops))
+    J.mkdir(exist_ok=True)
+    (J / "pairs.json").write_text(json.dumps(pairs, indent=1, ensure_ascii=False))
+    print(len(pairs), "pairs;", sum(len(c["boxes"]) for p in pairs for c in p["crops"]), "crops to fetch")
 
 
 def fetch():
@@ -185,9 +229,11 @@ def render():
 
 
 def serve():
-    j1.J, j1.PORT = J, 8821
+    j1.J, j1.PORT = J, (8822 if J.name == "join3-325" else 8821)
     j1.serve()
 
 
 if __name__ == "__main__":
-    {"prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()
+    if len(sys.argv) > 2 and sys.argv[2] == "odd":
+        J = ROOT / "join3-325"
+    {"prep_odd": prep_odd, "prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()
