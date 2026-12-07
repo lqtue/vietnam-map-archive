@@ -117,7 +117,7 @@ check was added after a fix failed at the edges (§7).
 
 ![Figure 1](figures/fig1.png)
 
-*Figure 1. Two routes to a placed sheet. The catalogue route carries the survey's origin error and the catalogue's filing slips, and passes its own checks. The print route reads each sheet's own kilometre values; outside witnesses set the one shift; checks written first judge the result.*
+*Figure 1. The method on one sheet, Kralanh (W) of the first edition. (1) The four frame corners. (2) The top-left corner prints its place on the grid: 300 km west and 350 km south of the origin. (3) That is one 37.5 x 50 km cell; the catalogue had placed the sheet 78 km east (dashed). (4) On the ground after the inverse projection and the one shift, with the catalogue's box dashed; neighbouring sheets in grey, the scan drawn north-up for display. Below: what the catalogue route carries, what sets the shift, and what judges the result. Scan: Service Géographique de l'Indochine, digitised by IGN, Nakala, CC BY 4.0.*
 
 **4.6 Rules.** Every test below has a rule file in the repository, committed before the data it judges: what is
 drawn, what is clicked, how it is scored, and the pass marks. Where a rule was written after a result, we say so.
@@ -306,7 +306,7 @@ them as bad fails both. The honest claim is about sheets where a reader can find
   `terrain-coast-561.md`, `edge-finder-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`,
   `grid-test-325.md`, `new12-561.md`.
 - Every number: `docs/paper-placement/claim-ledger.md`, with the command that reruns it.
-- Scans: IGN, deposited in Nakala, CC BY 4.0. Figures 1-5 are drawn from data only (no scan pixels) by `scripts/indochine100k/figs_placement.py`.
+- Scans: IGN, deposited in Nakala, CC BY 4.0. Figures 1-5 are made by `scripts/indochine100k/figs_placement.py`; only Figure 1 shows scan pixels (one CC BY 4.0 sheet, credited in its caption).
 
 ## Use of AI
 

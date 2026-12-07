@@ -37,27 +37,60 @@ def arrow(ax, a, b, c=INK, ls="-"):
 
 
 def fig1():
-    """Method: the catalogue route against the print route, and where each witness and check comes in."""
-    f, ax = plt.subplots(figsize=(9, 4.6)); ax.set_xlim(0, 10); ax.set_ylim(0, 5.2); ax.axis("off")
-    ax.text(0.05, 4.95, "Catalogue route (before)", weight="bold", color=OLD)
-    for i, t in enumerate(["Catalogue corners\n(grades)", "North-up box", "Placed sheet"]):
-        box(ax, (0.1 + i * 2.3, 4.0), 1.9, 0.7, t, ec=OLD)
-        if i: arrow(ax, (0.1 + i * 2.3 - 0.4, 4.35), (0.1 + i * 2.3, 4.35), OLD)
-    ax.text(7.1, 4.35, "carries the 1902 origin error\nand every filing slip;\npasses its own checks", color=OLD, va="center", fontsize=8)
-    ax.text(0.05, 3.45, "Print route (this paper)", weight="bold", color=NEW)
-    steps = ["Frame corners\n(finder v3 or\nhand clicks)", "km printed\nat the corners", "Bonne cell\n37.5 x 50 km", "Inverse Bonne\n(Clarke 1880)",
-             "One shift\n+480 to +514\nm east", "Thin-plate\nwarp, 5 x 5"]
-    for i, t in enumerate(steps):
-        box(ax, (0.1 + i * 1.65, 2.3), 1.45, 0.95, t, ec=NEW)
-        if i: arrow(ax, (0.1 + i * 1.65 - 0.2, 2.77), (0.1 + i * 1.65, 2.77), NEW)
-    ax.text(2.5, 2.15, "the print exposes 11 filing faults", ha="center", va="top", fontsize=7.5, color=NEW)
-    box(ax, (5.05, 1.25), 3.0, 0.9, "Witnesses that share no input\nOSM clicks · GLO-30 heights · 1947 report\nset the shift (no test point used)", fc="#eef4fa", ec=NEW, size=7.8)
-    arrow(ax, (7.3, 2.15), (7.3, 2.3), NEW)
-    box(ax, (0.1, 0.3), 4.6, 1.15, "Checks that could fail (rules written first)\n· join look before any sheet moves\n· blind ground test: random sheets,\n  hidden offset, scored once", fc="#f6f6f6", size=8)
-    arrow(ax, (4.7, 0.87), (8.35, 0.87), INK, "--")
-    ax.text(6.5, 0.97, "judge the live placement", ha="center", fontsize=7.5)
-    box(ax, (8.35, 0.3), 1.6, 1.15, "Live\n2nd: 360 rows\n1st: 219 of 220", fc="#eef4fa", ec=NEW)
-    arrow(ax, (9.12, 2.3), (9.12, 1.45), NEW)
+    """Method, shown on one sheet: Kralanh (W), 1st edition, which the catalogue placed 78 km east.
+    Scan pixels: IGN via Nakala, CC BY 4.0 (credit in the caption)."""
+    import geopandas as gpd
+    from PIL import Image
+    sid = "3f82b037-dfbf-41d4-bb81-2b87874238bc"
+    im = Image.open(T / f"offgrid-325/pictures/{sid}.jpg").convert("RGB")
+    fr = json.loads((T / "offgrid-325/found-snapped.json").read_text())[sid]["frame"]
+    old = next(r for r in LIVE_OLD["first"] if r["id"] == sid)["bbox"]
+    new = next(r for r in LIVE_NOW["first"] if r["id"] == sid)["bbox"]
+    f = plt.figure(figsize=(12, 5.4))
+    gs = f.add_gridspec(2, 4, height_ratios=[3.2, 0.75], width_ratios=[0.8, 1, 1, 1.25], hspace=0.12, wspace=0.32)
+    lab = dict(fontsize=9.5, loc="left", weight="bold", color=NEW, pad=16)
+    # 1 the scan and its frame corners
+    ax = f.add_subplot(gs[0, 0]); ax.imshow(im); ax.axis("off")
+    for c in fr.values():
+        ax.plot(*c, "o", ms=6, mfc="none", mec=OLD, mew=1.6)
+    ax.set_title("1  Frame corners", **lab); ax.text(0, 1.0, "finder or hand clicks", transform=ax.transAxes, fontsize=7.5, va="bottom")
+    # 2 the corner, read
+    ax = f.add_subplot(gs[0, 1]); x, y = fr["top left"]; ax.imshow(im.crop((int(x) - 110, int(y) - 90, int(x) + 150, int(y) + 130))); ax.axis("off")
+    ax.plot(110, 90, "o", ms=9, mfc="none", mec=OLD, mew=1.6)
+    ax.set_title("2  The km at the corner", **lab); ax.text(0, -0.04, "printed: 300 K west, 350 K south\nof the grid origin", transform=ax.transAxes, fontsize=7.5, va="top")
+    # 3 the cell on the grid
+    ax = f.add_subplot(gs[0, 2])
+    for gx in np.arange(-412.5, -149, 37.5):
+        ax.plot([gx, gx], [-500, -250], color=GREY, lw=0.6)
+    for gy in range(-500, -249, 50):
+        ax.plot([-412.5, -150], [gy, gy], color=GREY, lw=0.6)
+    ax.add_patch(Rectangle((-300, -400), 37.5, 50, fc="#cfe0f1", ec=NEW, lw=1.8))
+    ax.add_patch(Rectangle((-222.2, -400.4), 37.5, 50, fc="none", ec=OLD, lw=1.4, ls="--"))
+    ax.annotate("", (-262.5, -375), (-203.5, -375), arrowprops=dict(arrowstyle="-|>", color=OLD, lw=1.2))
+    ax.text(-300, -348, "(-300, -350)", fontsize=7.5, color=NEW, va="bottom")
+    ax.text(-205, -430, "catalogue:\n78 km east", fontsize=7.5, color=OLD, va="top", ha="center")
+    ax.set_xlim(-412.5, -150); ax.set_ylim(-500, -250); ax.set_aspect(1)
+    ax.set_xlabel("Bonne x (km)", fontsize=8); ax.set_ylabel("Bonne y (km)", fontsize=8); ax.tick_params(labelsize=7)
+    ax.set_title("3  Its cell on the grid", **lab); ax.text(0, 1.0, "cells 37.5 x 50 km", transform=ax.transAxes, fontsize=7.5, va="bottom")
+    # 4 on the ground
+    ax = f.add_subplot(gs[0, 3])
+    land = gpd.read_file(f"zip://{NE}"); land.plot(ax=ax, color="#f3f1ea", edgecolor="#b5b0a2", lw=0.6)
+    for r in LIVE_NOW["first"]:
+        b = r.get("bbox")
+        if b and 101.8 < b[0] < 105.5 and 12.2 < b[1] < 15:
+            ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fc="none", ec=GREY, lw=0.4))
+    cx = (fr["top left"][0], fr["bottom right"][0]); cy = (fr["top left"][1], fr["bottom right"][1])
+    ax.imshow(im.crop((int(cx[0]), int(cy[0]), int(cx[1]), int(cy[1]))), extent=(new[0], new[2], new[1], new[3]), zorder=3)
+    ax.add_patch(Rectangle((old[0], old[1]), old[2] - old[0], old[3] - old[1], fc="none", ec=OLD, lw=1.4, ls="--", zorder=4))
+    ax.annotate("", ((new[0] + new[2]) / 2, (new[1] + new[3]) / 2), ((old[0] + old[2]) / 2, (old[1] + old[3]) / 2),
+                arrowprops=dict(arrowstyle="-|>", color=OLD, lw=1.4), zorder=5)
+    ax.set_xlim(102.75, 104.4); ax.set_ylim(13.2, 14.2); ax.set_aspect(1 / math.cos(math.radians(13.7))); ax.tick_params(labelsize=7); ax.set_xticks([103, 103.5, 104])
+    ax.set_title("4  On the ground", **lab); ax.text(0, 1.0, "inverse Bonne, then one shift (+480 m E, -26 m N)", transform=ax.transAxes, fontsize=7.5, va="bottom")
+    # bottom: what sets the shift, what judges the result, and the old route
+    ax = f.add_subplot(gs[1, :]); ax.set_xlim(0, 10); ax.set_ylim(0, 1); ax.axis("off")
+    box(ax, (0.0, 0.1), 3.1, 0.8, "Before: catalogue corners -> north-up box.\nCarries the 1902 origin error and every\nfiling slip, and passes its own checks.", ec=OLD, size=7.5)
+    box(ax, (3.35, 0.1), 3.15, 0.8, "Witnesses that share no input set the shift:\nOSM clicks · GLO-30 heights · 1947 report.\nNo test point is used.", fc="#eef4fa", ec=NEW, size=7.5)
+    box(ax, (6.75, 0.1), 3.25, 0.8, "Checks written first judge the result:\njoin look before any sheet moves;\nblind ground test, scored once.", fc="#f6f6f6", size=7.5)
     f.savefig(OUT / "fig1.png", dpi=200, bbox_inches="tight"); plt.close(f)
 
 
