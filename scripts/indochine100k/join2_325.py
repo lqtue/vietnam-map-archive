@@ -38,7 +38,7 @@ def placements():
     def put(sid, name, gk, pic, rect=None):
         kmv = [g[1] for g in gk]; px = [[g[0][0] / 2, g[0][1] / 2] for g in gk]
         xs, ys = [k[0] for k in kmv], [k[1] for k in kmv]
-        out[sid] = dict(name=name, rect=tuple(rect) if rect else (min(xs), max(xs), min(ys), max(ys)), M=j1.affine(kmv, px), pic=pic, base=base.get(sid))
+        out[sid] = dict(gk=gk, name=name, rect=tuple(rect) if rect else (min(xs), max(xs), min(ys), max(ys)), M=j1.affine(kmv, px), pic=pic, base=base.get(sid))
     for r in G["rows"]:
         if r["id"] in placed:
             put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], ROOT / "place-61-325/pictures" / f"{r['id']}.jpg")
