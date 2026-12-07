@@ -15,7 +15,7 @@ Where do the sheets of a map series really sit on the ground, and which check co
 | Method | frame corners -> printed 37.5 x 50 km Bonne cell -> one shift +514 m E, -27 m N (heights) | the same grid (found printed on these sheets too) -> +480 m E, -26 m N |
 | Blind ground test (rule first) | **pass**: median 201 m (123-304), 27 sheets | **pass**: median 190 m (135-260), 20 sheets |
 | Left in the blind test | 8 of 35 tried (counted bad: would fail) | 8 of 28 (counted bad: would fail); 6 of 8 join neighbours at 32-101 m |
-| Filing faults found by the print | 7 sheets, 37.5-77 km | 4 sheets, 37.9-78 km; 2 records pointing at the wrong scan |
+| Filing faults found by the print | 7 sheets, 37.5-75.5 km | 4 sheets, 37.9-78 km; 2 records pointing at the wrong scan |
 | Not placed | none | Ke-Bang (W): no scan of the west half in the IGN deposit |
 
 Notes: `blind-test-561.md`, `grid-test-325.md`, `terrain-coast-561.md`, `place-61-325.md`.
@@ -46,12 +46,12 @@ Notes: `blind-test-561.md`, `grid-test-325.md`, `terrain-coast-561.md`, `place-6
    18 of 20 sheets, median 512 -> 177 m. The 90th percentile did not improve (995 vs 1,015 m). North not settled (fit +43).
 2. **Corner finders**: v1 **fail** (median 8.1 px against 8), v2 **fail** (whole sheets missed: p90 999 px), v3 (v2 + "no
    answer") **pass**: 9 of 15 answered, median 1.6 px, worst 3.3 px, no wrong answer.
-3. **Finding, not a test:** the 1st edition is cut on the 2nd edition's km cells (188 corners, median 32 m E, 31 m N from a
+3. **Finding, not a test:** the 1st edition is cut on the 2nd edition's km cells (188 corners, median 32 m E, 30 m N from a
    grid line). The km is printed at the corners. Found after Tuệ pointed at the corner hooks.
 4. **Grid placement + shift, blind test** (`grid-test-325.md`, rule first): **pass**, median 190 m (135-260), 2 of 20 over
    600 m, closer than unshifted on 20 of 20. Reader repeat: median 60 m.
 5. **Every sheet from its own print.** Corner km read from crops on 140 sheets: cell agrees on 139 (the one that did not was a
-   filing fault); graticule sheets 48 of 48. Sheets fit their own print at median 31 m (p90 51). Odd frames by printed km;
+   filing fault); graticule sheets 48 of 48. On the 49 graticule-placed sheets the printed grade crossings sit a median 31 m from the grid placement (one sheet over 100 m). Odd frames by printed km;
    Vientiane Ban Keun by 12 grade crossings; Ron (W) by its neighbour's cell (rule written after its own test failed).
 6. **Joins looked at after every move**: no break seen; a few "can't tell" on sea or blank paper.
 7. **Live 7 Dec** (Tuệ's yes): 218 written, read back equal; 159 moved (centre median 477 m, 50 m without the shift); 59

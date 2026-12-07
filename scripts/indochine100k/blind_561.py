@@ -124,18 +124,21 @@ def check_score():
                 if "pixel" in p and keep(p) and k not in seen:
                     seen.add(k)
                     hand.setdefault(sid, []).append(p)
-    before, new, was, recorded = old(), [], [], []
+    before, new, was, recorded, now29, closer = old(), [], [], [], [], 0
     for sid, pairs in hand.items():
         a, b = misses(sid, pairs, before)
         new += list(a)
         if b is not None:                 # six of these sheets were drafts with no placement on the site
             was += list(b)
+            now29 += list(a)
+            closer += int(np.median(a) < np.median(b))
             recorded += [math.hypot(p["east_m"], p["north_m"]) for p in pairs]
     med = lambda x: round(float(np.median(x)))
     gap = np.abs(np.array(was) - np.array(recorded))
     print(f"sheets {len(hand)}, points {len(new)}: published median {med(new)} m")
     print(f"sheets already on the site, {len(was)} points: before {med(was)} m from the backup file, {med(recorded)} m as recorded at the click; "
           f"largest difference at a point {gap.max():.0f} m")
+    print(f"same {len(was)} points, published: {med(now29)} m; sheets closer than before: {closer} of {len(hand) - 6}")
     assert (len(hand), len(new)) == (35, 126) and abs(med(new) - 223) <= 3, "published figure not given back"
     assert gap.max() <= 10, "the old placement is not the one that was clicked against"
     print("scoring code agrees with the earlier figures")

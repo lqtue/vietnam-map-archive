@@ -1,0 +1,61 @@
+# Claim ledger: placement preprint (both editions)
+
+Every number in `record.md`, `outline.md` and the draft gets a row here before the draft uses it. Labels as
+`docs/paper/CLAUDE.md`:
+- **A**: reproduced now from the repo (rerun 7 Dec 2026; output equal to the committed file, or as stated);
+- **B**: recorded run or recorded reading, not rerun;
+- **C**: checked against a retrieved publication;
+- **D**: a logical statement under the stated inputs;
+- **R**: revise or remove.
+
+`S=<worktree>/scripts/indochine100k`, `T=<worktree>/work/indochine-100k`. "(main)" = run from the main checkout,
+because the script reads the per-sheet records there (untracked, `work/indochine-100k/<id>.json`); its outputs are
+written to the worktree. Rerun check, 7 Dec: every A command below was run; all outputs came back byte-identical to
+the committed files, except the two OSM scores (floating-point noise, largest difference 2e-8 m).
+
+## 2nd edition
+| Claim | Value | Source | Label |
+|---|---|---|---|
+| Edge finder round 1 | 78 corners; median 3.6 px / 31 m; p90 8.0 px; max 31.2 px; click noise 0.9 px; fail | (main) `python3 $S/corner_clicks_561.py score` -> `$T/corner-clicks-561-score.json` | A |
+| Edge finder round 2, refined | 77 corners; median 1.0 px; p90 2.2 px; max 13.5 px; fail on max | (main) `CORNER_ROUND=2 python3 $S/corner_clicks_561.py score` -> `...-r2-score.json` | A |
+| OSM round 1 | 41 items; 480 m west, 30 m north; 88% within 45° | (main) `python3 $S/osm_check_561.py score` | A |
+| OSM round 2 | 18 items; corrected medians -43 E, -22 N | (main) `OSM_ROUND=2 python3 $S/osm_check_561.py score` | A |
+| Shift in arc-seconds | R1 -16.29" (-17.15 to -14.95); R2 -17.66" | `python3 $S/origin_shift_561.py` -> `$T/origin-shift-561.json` | A |
+| Source: 1902 origin longitude 11.25" in error, found 1930-33, never corrected; 325-341 m | Survey of India, *Technical Report 1947*, Part III, ch. II §4, pp. 11-14 | local download, not committed; metres from `origin-shift-561.json` | C (one reading; page check before posting) |
+| "About two-thirds" of the shift | 325-341 of 480-523 m | D from the two rows above | D |
+| Heights: accepted against nulls | 127 of 131; pooled east 471 m (455-498), 16.0" (15.55-16.98) | (main) `python3 $S/terrain_pool_561.py read` -> `terrain-pool-read-561.json` | A |
+| Coast killed | 1 of 3 within 300 m | `terrain-coast-561.md` Results; `coast-fit-561.json` | B |
+| Turn | slope 1.128 (0.985-1.777); 22 of 24 | `python3 $S/grid_turn_561.py` -> `grid-turn-561.json` | A |
+| Lattice | 291 standard sheets; centre 15 m median, 0.31 km max | (main) `python3 $S/grid_cells_561.py` -> `grid-cells-561.json` | A |
+| Grid vs live (24 sheets) | 266 -> 173 m; 22 of 24 | (main) `python3 $S/grid_place_561.py` -> `grid-place-561.json` | A |
+| Heights under the grid | spread 103 -> 66 m; over 250 m 20 -> 11; shift +514, -27 | (main) `python3 $S/grid_terrain_read_561.py` -> `terrain-grid-read-561.json` | A |
+| Tick check on all sheets | 86 of 112 pairs (76.8%), bar 80%: fail | (main) `python3 $S/tick_report_561.py` -> `tick-report-561.json` | A |
+| Trial on hand points | 654 / 415 / 231 m (live / D / trial), 126 points, 35 sheets | `grid-trial-test-561.json` (not rerun: the build rewrites the trial file) | B |
+| Published, on hand points (not blind) | 223 m (35 sheets); 29 on the site: 565 -> 210 m, closer 29 of 29 | `python3 $S/blind_561.py check-score` | A |
+| Published 5 Dec | 348 written; 337 public, 11 draft; read back 348/348; centre move median 503 m | `publish-561-verify.json` (read from production at the time) | B |
+| Filing faults | 7 sheets: Kralanh W/E, Banteai Srei W/E, Khong (W) (75 km), Ban Khana (W) (37.5 km) moved to their printed cell; Plei Ku (E) filed as Ya Li (E) (75 km, placed by scan size); six public moved 74.5-75.5 km | `grid-trial-561-hand.4f8a9adeaf0d.json` rule "moved to its printed cell"; `grid-faults-561.json` cells; `publish-561-verify.json` `six_moved_km` | B. The private report's "37.5-77 km" was wrong: 37.5-75.5 |
+| Blind test | median 201 m (123-304); 4 of 27 over 600 m; 25 of 27 closer; 8 of 35 left; 12 of 35 if left count bad | `python3 $S/blind_561.py score` -> `$T/blind-561/score.txt` | A |
+| Source grouping (after the result) | survey 11 sheets, median 217 m, worst 321 m; mosaic 3, median 1,380 m | `blind-test-561.md` table; header reads by Claude, no script | B (exploratory; one reader of the headers) |
+| Own-shift tear | 1.26-1.35 km east, 540 m south of the join; shared shift 12-105 m | `terrain-coast-561.md` §"The own shifts tear" | B |
+
+## 1st edition
+| Claim | Value | Source | Label |
+|---|---|---|---|
+| Ground check of the old placement | 18 of 20 closer; 512 -> 177 m; p90 995 -> 1,015 m; fitted +465, +43; left: 18 of 25 | `python3 $S/first_325.py score` -> `$T/first-325/score.json` | A |
+| Reader repeat (ground check) | median 86 m; two at 3.2 and 7.3 km | same | A |
+| Corner finder v1 | median 8.1 px (bar 8): fail | `$T/place-61-325/corner-test-score.json` | B (finder not rerun) |
+| Corner finder v2 | median 2.0 px; p90 999 px; 17 of 22: fail | `corner-test2-score.json` | B |
+| Corner finder v3 | 9 of 15 answered; median 1.6 px; p90 2.7; worst 3.3; no wrong answer | `python3 $S/v3_test_325.py score` -> `$T/v3-test-325/score.json` | A |
+| Km grid | 47 sheets, 188 corners; median 32 m E, 30 m N from a grid line; 174 within 200 m | (main) `python3 $S/km_grid_check_325.py` -> `place-61-325/km-grid-check.json` | A. The note `place-61-325.md` says 31 m and 172: written before two corners were re-clicked; the rerun reads today's clicks. Use 30 / 174 |
+| Grade crossings vs grid placement | median 31 m per sheet (49 sheets); one over 100 m (265 m) | (main) `python3 $S/place_grid_325.py` -> `place-61-325/grid-place.json` `A_grade_miss_m` | A |
+| Blind test of the grid placement | 190 m (135-260); 2 of 20 over 600 m; 20 of 20 closer than unshifted (562 m); 8 of 28 left; 10 of 28 if bad; fitted +509, -11; repeat 60 m | `python3 $S/grid_test_325.py score` -> `$T/grid-test-325/score.json` | A |
+| Edge check of the left sheets | 6 of 8 join, median gap 32-101 m | `python3 $S/edge_test_325.py score` -> `$T/edge-test-325/score.json` | A |
+| Printed km read at corners | cell agrees on 139 of 140; graticule sheets 48 of 48 | `$T/printkm49/readings.json`, `place-61-325.md` (crop reads by Claude) | B (one reader) |
+| Faults | 85 W, 88 W 37.9 km; Kralanh (W), Pnom Koulen (E) 78 km | `python3 $S/dryrun_325.py unshifted` -> `$T/dryrun-325/unshifted/report.json` | A |
+| Live write | 159 moved, centre median 477 m (p90 523); 50 m without the shift; 59 new | `dryrun-325/package-report.json`; unshifted report above | A (package); write logs B |
+| 219 of 220 live | 218 + sheet 22 W, read back equal | `dryrun-325/write-apply-*.log`, `dryrun-325/sheet22/write-apply.log` | B (production state at the time) |
+| Two records on the wrong scan | Nakala file names `22W_24.jpg`, `114W_12.jpg` | Nakala API records 10.34847/nkl.d7adbi2a, nkl.06bf35q5 | C |
+
+## Removed or open
+- "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
+- Survey of India page numbers: check against the page image before any quote leaves the repo.
