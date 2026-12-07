@@ -465,3 +465,13 @@ What I saw (my reading, no measurement):
 - **Dong-Hoi:** green follows the shore and river better than red; the town streets are cluttered. Moderate gain.
 - **Hanoi (W):** dense lines; green sits on the road and rail junction, red is beside it. Gain, harder to judge.
 - No case where red looked better. Five cases are a look, not a test. These items were also used to fit the residual.
+
+## Second source, 7 Dec 2026 (after the pre-set test)
+The SGI's own account, *Service géographique de l'Indochine: son organisation, ses méthodes, ses travaux* (1931, Gallica
+bpt6k9744970m), p. 19, read on the page image: Phu Liên's position, fixed in 1928, shows that "la longitude du Mirador
+devrait subir une correction la reportant vers l'Est de 0 seconde de temps 848, soit 400 mètres environ"; the original
+longitudes are kept "dans les calculs et pour la publication des cartes". 0.848 s of time = 12.72" (367-386 m). Same
+direction as measured; 1.47" more than the Survey of India's 11.25". The pre-set window (14-20") was written for the
+first source; applied unchanged, 12.72" is still below it: partly explained, about 3.3-3.6" (about 100 m) left.
+P. 34 confirms the grid: Bonne, Y axis the meridian 115 g E of Paris through Hanoi, X axis tangent to 19 g N, the km
+grid's rectangles bound the sheets.

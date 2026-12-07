@@ -170,8 +170,10 @@ def fig3():
     f, ax = plt.subplots(figsize=(7.5, 2.8))
     src = o["corr_arcsec"]
     ax.axvspan(0, src, color="#eef4fa"); ax.axvline(src, color=NEW, lw=1.2)
-    ax.text(src / 2, 2.75, "sourced: 1902 origin longitude\n11.25\" (Survey of India 1947)", ha="center", va="top", fontsize=7.5, color=NEW)
-    ax.text(src + 0.25, 2.75, "unsourced\nremainder", va="top", fontsize=7.5, color=GREY)
+    sgi = 0.848 * 15  # SGI 1931 p. 19: "0 seconde de temps 848, soit 400 metres environ"
+    ax.axvspan(src, sgi, color="#f4f8fc"); ax.axvline(sgi, color=NEW, lw=1.0, ls="--")
+    ax.text(src / 2, 2.75, "sourced: origin longitude\n11.25\" (Survey of India 1947)\n12.72\" (SGI 1931, dashed)", ha="center", va="top", fontsize=7.5, color=NEW)
+    ax.text(sgi + 0.25, 2.75, "unsourced\nremainder", va="top", fontsize=7.5, color=GREY)
     for i, (lab, v, ci) in enumerate(rows):
         y = 2 - i
         ax.plot(sorted(ci), [y, y], color=INK, lw=1.5); ax.plot(v, y, "o", color=INK, ms=5)

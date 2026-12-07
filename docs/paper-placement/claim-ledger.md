@@ -73,6 +73,10 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Gede et al. 2022 | parameters to "minimize the misplacement"; under 1% of sheet size for 89% | e-Perimetron 17(4), abstract | C |
 | Luft & Schiewe 2021; Janata & Cajthaml 2020 | 101 m (corner metric); ~250 m on ~50 held-out points | as quoted in Lê 2026a §2 | C (second-hand from our own review; recheck before posting) |
 | Molnár & Timár 2009 | networks disagree by up to 250 m | via Affek 2013 | R until the original is read |
+| SGI 1931 own account | origin Mirador d'Hanoi, Clarke 1880; Bonne, Y = 115 g E of Paris, X tangent to 19 g N; km grid bounds the sheets; Mirador longitude should move east "0 seconde de temps 848, soit 400 mètres environ"; original longitudes kept | SGI 1931, pp. 18-19, 34 (Gallica bpt6k9744970m), read on the page images 7 Dec | C |
+| 12.72" in metres and shares | 0.848 s x 15 = 12.72"; 367-386 m (21-11°N); 78-80% of 16.0-16.3"; leaves 3.3-3.6" | arithmetic (spherical, 30.92 m per arc-second at the equator) | D |
+| Source test applied to SGI value | rule written with only the Survey of India in hand; applied unchanged: 12.72" < 14", partly explained | `osm-check-561.md` rule; this row | D (stated in the draft) |
+| Solichon 1939 | "malheureusement ... partout la même valeur" | typescript f. 4 (Gallica btv1b108703022), page image | C |
 
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.

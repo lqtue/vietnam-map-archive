@@ -15,9 +15,9 @@ result is judged by residuals at the control points. That check measures how wel
 under the wrong number. We placed both editions of the Service Géographique de l'Indochine 1:100,000 map (580
 catalogue rows, 1900-59) from what each sheet prints: a 37.5 x 50 km Bonne grid with its kilometre values at the frame
 corners. Reading the print moved 11 sheets that the catalogue had filed 37.5-78 km away. Three checks that share no
-input (features clicked on today's map, a fit to modern heights, and a 1947 survey report) put both editions about
-500 m west of the ground, 5 mm on the paper; the report traces two-thirds of it to an origin longitude found wrong in
-1930-33 and never corrected. With one shift per edition fixed in advance, blind tests on randomly drawn sheets, pass
+input (features clicked on today's map, a fit to modern heights, and the survey's written record) put both editions about
+500 m west of the ground, 5 mm on the paper; records of the time trace two-thirds to four-fifths of it to an
+origin longitude found wrong in 1928-33 and left uncorrected on purpose. With one shift per edition fixed in advance, blind tests on randomly drawn sheets, pass
 marks written before any point was clicked, gave median sheet errors of 201 m (95% interval 123-304; 27 sheets) and
 190 m (135-260; 20 sheets), about 2 mm at map scale. Both tests pass on sheets with findable features and would fail if
 the quarter of sheets without them counted as bad. We report the checks that failed, among them a per-sheet correction
@@ -61,7 +61,8 @@ tests the result that way. It makes three claims:
    its corners. Reading the print, rather than the catalogue, places every sheet in its cell and exposed 11 filing
    faults of 37.5-78 km.
 2. **The shift is real, shared and partly explained.** Three checks that share no input measure the same shift of
-   about 16" of longitude (480-514 m). A 1947 survey report explains two-thirds of it.
+   about 16" of longitude (480-514 m). The survey's own account (SGI 1931) and a 1947 Survey of India report explain
+two-thirds to four-fifths of it: the origin longitude was known to be wrong and was kept.
 3. **The placement holds on random sheets, under rules set first.** Blind tests give median sheet errors near 200 m
    on both editions, and the failures, including a correction we withdrew, show where the claim stops.
 
@@ -113,15 +114,31 @@ values on a Bonne projection (Clarke 1880 ellipsoid, central meridian 115 grades
 17.1°N). The kilometre values step by 37.5 km east-west and 50 km north-south: one sheet, one cell. Many sheets also
 print the sources of their survey in the margin: ground survey, air-photo sketch, or photo mosaic.
 
-**What is known of the datum.** No sheet names its datum, and we found no modern study of it (§2). The Survey of India's
+**What is known of the datum.** No sheet names its datum, and we found no modern study of it (§2). Two sources of the
+time describe it. The SGI's own account (SGI 1931, pp. 18-19 and 34) gives the frame: Clarke 1880 ellipsoid; origin
+the Mirador (belvedere) of Hanoi, its latitude observed in 1903 and its longitude carried by triangulation from the old
+Haiphong observatory, which had been tied to Hong Kong by telegraph in 1887; a Bonne projection whose Y axis is the
+meridian 115 grades east of Paris "qui passe à Hanoi" and whose X axis is tangent to the parallel 19 grades (17.1°N);
+and a kilometre grid whose rectangles "servent de limites aux coupures" of the sheets. It then states the error. Phu
+Liên observatory, whose position was fixed "avec très grande précision" in 1928, shows that "la longitude du Mirador
+devrait subir une correction la reportant vers l'Est de 0 seconde de temps 848, soit 400 mètres environ". To avoid
+moving every meridian on maps already published, "on garde dans les calculs et pour la publication des cartes les
+longitudes primitivement adoptées". 0.848 s of time is 12.72" of arc, or 367-386 m across the map's latitudes.
+
+The Survey of India's
 technical report for 1947 describes the French triangulation (Part III, ch. II §4, pp. 11-14) **[CHECK: page image]**.
-Its origin is the Hanoi Belvedere, with a longitude fixed in 1902 by telegraph and a rapid triangulation. Wireless time
-signals in 1930 and 1933 showed that longitude to be 11.25" in error, yet "all triangulation in Indo-China is, however,
+It names the same origin and a longitude fixed in 1902 through a rapid triangulation from Haiphong, whose longitude came
+by telegraph from Cape St Jacques and Singapore. Wireless time signals in 1930 and 1933 showed that longitude to be
+11.25" in error, yet "all triangulation in Indo-China is, however,
 based on the 1902 value". Later in the chapter the report says the French values "need increasing by 11″": the printed
-longitudes are too small, so a sheet placed from them lands west of the ground, by 325-341 m across the map's
-latitudes. The report also notes that the network was never adjusted, being "good enough for mapping on 1/100,000
-scale". It is a British account of French work, read from an OCR copy. Two SGI accounts of its own methods (SGI 1931; Solichon
-1939) may say more and have not yet been read **[PENDING]**.
+longitudes are too small, so a sheet placed from them lands west of the ground, by 325-341 m. The report also notes that the network was never adjusted, being "good enough for mapping on 1/100,000
+scale". It is a British account of French work, read from an OCR copy.
+
+The two sources agree on the cause, the direction and the decision to leave the maps as drawn. They differ on the size
+(12.72" against 11.25", about 45 m) and on how the 1902 longitude reached Hanoi (from Hong Kong, or from Singapore by
+Cape St Jacques). The SGI figure rests on the 1928 Phu Liên observation, the Survey of India's on those of 1930 and
+1933; we do not know which the SGI adopted later. A 1939 SGI review adds that the hurried survey work could not
+"malheureusement" be given "partout la même valeur" (Solichon 1939, f. 4).
 
 **The placements before this work.** The second edition had been placed from the catalogue's grade values, each frame
 drawn as a north-up box. Of the first edition, 159 sheets had been placed from their printed grade lines and 61 not at
@@ -204,12 +221,14 @@ sheets beat all 24 null fits. Their pooled east shift is 471 m (455-498), or 16.
 map-feature rounds gave 16.29" (14.95-17.15) and 17.66". Coastlines, a third check, failed their own rule (1 of 3
 sheets) and were dropped.
 
-*The written source.* Before comparing, we wrote what would count: the source explains the shift if it gives 14-20"
-in the measured direction, and is dropped if it gives under 5" or the opposite sign. It gives 11.25" in the measured
-direction: outside the window, far from the drop zone. We therefore call the shift partly explained. The 1902 origin
-error is about two-thirds of the measured 16-17"; about 5-6" (150-190 m) has no source. Candidates, none tested: the
-deflection of the vertical at the origin, the Paris-Greenwich value used, a bias in our clicks, or the checks
-themselves.
+*The written sources.* Before comparing, we wrote what would count: a source explains the shift if it gives 14-20"
+in the measured direction, and is dropped if it gives under 5" or the opposite sign. The rule was written when only the
+Survey of India report was in hand; we apply it unchanged to the SGI's own figure, found later. Both give the measured
+direction. The Survey of India's 11.25" is about two-thirds of the measured 16.0-16.3" and leaves about 5" (150-190 m);
+the SGI's 12.72" is about four-fifths and leaves about 3.3-3.6" (about 100 m). Both fall outside the window, below
+it, so we call the shift partly explained. Candidates for the rest, none tested: the deflection of the vertical at the
+origin (its latitude and azimuth were astronomical), the Paris-Greenwich value used, a bias in our clicks, or the
+checks themselves.
 
 *One shift, not one per sheet.* A three-parameter datum fitted to the heights lowered the leave-one-out error by 9%,
 under the 10% bar set first, so the flat shift was kept. The north component is not settled: -27 m (heights), -26 m
@@ -218,7 +237,8 @@ under the 10% bar set first, so the flat shift was kept. The north component is 
 ![Figure 3](figures/fig3.png)
 
 *Figure 3. The east shift from three checks that share no input (95% intervals), against the part with a written
-source: the 1902 origin longitude, 11.25" in error (Survey of India 1947). About 5-6" (150-190 m) has no source.*
+source: the origin longitude, 11.25" in error (Survey of India 1947) or 12.72" (SGI 1931). About 3-6" (100-190 m) has
+no source.*
 
 ### 5.3 How good the placement is: blind tests on random sheets
 
@@ -327,7 +347,9 @@ of Jongepier et al. (2016) at series scale: the internal checks were good, and t
 **Fitting the datum versus testing it.** Gede et al. (2022) faced the same problem on the Hungarian series and chose
 datum parameters that reduce the misfit. That is the right repair when the source is known, but the fit cannot then be
 its own test. We took the shift from one check, compared it with two others that share no input, and then fixed it
-before a blind test on fresh sheets. The written source came last and agreed on two-thirds of the size. Affek's warning
+before a blind test on fresh sheets. The written sources came last and agree on the cause and direction, and on two-thirds to four-fifths of
+the size. The SGI knew of the error by 1928 and judged moving the meridians "sans intérêt pratique" at 1:100,000; at
+the scale of today's change studies it is the largest single error in the placement. Affek's warning
 that a datum shift is "very often blamed on inaccuracy of old maps" fits our case: about 500 m of the error that a user
 of these sheets would see is not in the drawing at all.
 
@@ -366,8 +388,9 @@ a dedicated test would need sheets with long east-west features.
 Some second-edition cells hold a whole sheet and two halves of different printings, so rows are not ground. The
 1:50,000 series studied in Lê (2026a) has no absolute check yet and is outside this paper.
 
-*The source.* The cause rests on one report, read once. Its page and sign must be checked against the page image, and
-the SGI's own accounts read, before the two-thirds claim is final **[CHECK]**.
+*The sources.* The cause rests on two accounts of the time that disagree by 1.5" (about 45 m); the SGI's is checked
+against its page images, the Survey of India's is not yet **[CHECK]**. Neither says which value, if any, the SGI used
+after 1931.
 
 ## 9 Data and code
 
@@ -443,9 +466,10 @@ the SGI's own accounts read, before the two-thirds claim is final **[CHECK]**.
 - Ruiz-Lendínez, J. J., et al. (2019). Study of NSSDA variability by means of automatic positional accuracy assessment
   methods. *ISPRS IJGI* 8(12): 552. https://doi.org/10.3390/ijgi8120552 **[CHECK: author list]**
 - Service Géographique de l'Indochine (1931). *Service géographique de l'Indochine: son organisation, ses méthodes, ses
-  travaux*. Hanoi. Gallica ark:/12148/bpt6k9744970m. **[PENDING: not yet read]**
-- Solichon (1939). Les travaux du Service géographique de l'Indochine depuis la guerre de 1914-1918. Typescript,
-  Hanoi. Gallica ark:/12148/btv1b108703022. **[PENDING: not yet read]**
+  travaux*. Gouvernement général de l'Indochine, Hanoi. Gallica ark:/12148/bpt6k9744970m (pp. 18-19, 34 read on the
+  page images). **[CHECK: publisher line from the title page]**
+- Solichon (1939). Les travaux du Service géographique de l'Indochine depuis la guerre de 1914-1918. Typescript, Hanoi,
+  20 November 1939. Gallica ark:/12148/btv1b108703022 (ff. 3-4 read).
 - Survey of India (1947). *Technical Report 1947, Part III: Geodetic Work*, ch. II §4, "French Indo-China
   Triangulation", pp. 11-14. **[CHECK: full title, publisher line and page image]**
 - Timár, G., et al. (2023). Possible projection of the First Military Survey of the Habsburg Empire in Lower Austria and
