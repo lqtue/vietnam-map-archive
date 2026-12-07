@@ -35,10 +35,10 @@ def placements():
     placed = {d["id"]: d for d in json.loads((O / "placed-cells.json").read_text())}
     out = {}
 
-    def put(sid, name, gk, pic):
+    def put(sid, name, gk, pic, rect=None):
         kmv = [g[1] for g in gk]; px = [[g[0][0] / 2, g[0][1] / 2] for g in gk]
         xs, ys = [k[0] for k in kmv], [k[1] for k in kmv]
-        out[sid] = dict(name=name, rect=(min(xs), max(xs), min(ys), max(ys)), M=j1.affine(kmv, px), pic=pic, base=base.get(sid))
+        out[sid] = dict(name=name, rect=tuple(rect) if rect else (min(xs), max(xs), min(ys), max(ys)), M=j1.affine(kmv, px), pic=pic, base=base.get(sid))
     for r in G["rows"]:
         if r["id"] in placed:
             put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], ROOT / "place-61-325/pictures" / f"{r['id']}.jpg")
@@ -47,7 +47,7 @@ def placements():
             if not r["held"]:
                 pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
                 put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
-    for oddf in [O / "odd7/place.json", ROOT / "rest12/place.json"]:
+    for oddf in [O / "odd7/place.json", ROOT / "rest12/place.json", ROOT / "last4/place.json"]:
         if not oddf.exists():
             continue
         for r in json.loads(oddf.read_text()):
@@ -55,7 +55,7 @@ def placements():
                 continue
             pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg",
                                    ROOT / "place-61-325/pictures" / f"{r['id']}.jpg"] if p.exists())
-            put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
+            put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic, r.get("rect_km") if "frame_km" in r else None)
     for sid, d in placed.items():
         if sid in out:
             continue
@@ -111,7 +111,7 @@ def prep():
 def prep_odd():
     """Edges of the 7 odd frames with placed neighbours (and each other): rect sides that touch over more than 3 km."""
     P = placements()
-    src = ROOT / "rest12/place.json" if J.name == "join4-325" else O / "odd7/place.json"
+    src = {"join4-325": ROOT / "rest12/place.json", "join5-325": ROOT / "last4/place.json"}.get(J.name, O / "odd7/place.json")
     odd = [r["id"] for r in json.loads(src.read_text()) if not r.get("held")]
     pairs, seen = [], set()
     for a in odd:
@@ -234,7 +234,7 @@ def render():
 
 
 def serve():
-    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823}.get(J.name, 8821)
+    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823, "join5-325": 8825}.get(J.name, 8821)
     j1.serve()
 
 
@@ -243,4 +243,6 @@ if __name__ == "__main__":
         J = ROOT / "join3-325"
     if len(sys.argv) > 2 and sys.argv[2] == "rest":
         J = ROOT / "join4-325"
+    if len(sys.argv) > 2 and sys.argv[2] == "last":
+        J = ROOT / "join5-325"
     {"prep_odd": prep_odd, "prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()
