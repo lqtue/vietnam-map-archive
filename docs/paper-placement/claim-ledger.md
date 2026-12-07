@@ -60,6 +60,20 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | 219 of 220 live | 218 + sheet 22 W, read back equal | `dryrun-325/write-apply-*.log`, `dryrun-325/sheet22/write-apply.log` | B (production state at the time) |
 | Two records on the wrong scan | Nakala file names `22W_24.jpg`, `114W_12.jpg` | Nakala API records 10.34847/nkl.d7adbi2a, nkl.06bf35q5 | C |
 
+## Added for draft 2 (7 Dec)
+| Claim | Value | Source | Label |
+|---|---|---|---|
+| Errors at map scale | 201 m = 2.0 mm, 190 m = 1.9 mm, ~500 m = 5 mm at 1:100,000; 200 m = 0.4% of a 50 km sheet height | arithmetic from the rows above | D |
+| Source test, rule first | explained if 14-20", dropped if under 5" or opposite sign; source 11.25" in the measured direction: partly explained | `docs/research/osm-check-561.md` (pre-set test, verdict) | B |
+| Source direction and wording | "need increasing by 11″"; "good enough for mapping on 1/100,000 scale" | Survey of India 1947, as quoted in `osm-check-561.md` | C (one reading; page image before posting) |
+| Failed or withdrawn checks | 8 rows | `record.md` §Checks that failed | D (count) |
+| Barthelme et al. 2025 | 16 grid points; Indian 1960 datum; held back pixel-to-pixel statistics | ERL 20:124014, §2 and §4 | C |
+| USGS HTMC | about 190,000 maps; original datum; residual gate one line width (~4 px) | Allord et al. 2014, Introduction and Georeferencing | C |
+| Affek 2013 | "several hundred meters ... very often blamed on inaccuracy of old maps" | Geographia Polonica 86(4), datum section | C |
+| Gede et al. 2022 | parameters to "minimize the misplacement"; under 1% of sheet size for 89% | e-Perimetron 17(4), abstract | C |
+| Luft & Schiewe 2021; Janata & Cajthaml 2020 | 101 m (corner metric); ~250 m on ~50 held-out points | as quoted in Lê 2026a §2 | C (second-hand from our own review; recheck before posting) |
+| Molnár & Timár 2009 | networks disagree by up to 250 m | via Affek 2013 | R until the original is read |
+
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
 - Survey of India page numbers: check against the page image before any quote leaves the repo.
