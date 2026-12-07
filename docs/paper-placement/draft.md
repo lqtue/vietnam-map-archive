@@ -29,7 +29,7 @@ Old topographic series are among the few sources that record a whole country's l
 scale: Barthelme et al. (2025) extracted land use from the US Army 1:50,000 sheets of Vietnam and Laos (1963-73) to
 measure forest loss since the war. That use depends on where each sheet is placed. The authors note that remaining
 georeferencing error "can lead to overestimates of change in pixel-level analysis", and for that reason held back
-their pixel-to-pixel change statistics. Placement error is not a technical footnote; it sets what change can be claimed.
+their pixel-to-pixel change statistics. Placement error sets what change can be claimed.
 
 Series are placed in bulk from coordinates the sheets already carry. The US Geological Survey's collection of about
 190,000 historical sheets is placed by software that finds the printed control marks, ties them to their stated
@@ -165,7 +165,8 @@ spline through a 5 x 5 grid of points, with the printed neatline as its mask.
 
 **4.4 One shift per edition.** All sheets of an edition take one horizontal shift, fixed before the blind test:
 +514 m east, -27 m north on the second edition (from the height fit, §5.2) and +480 m east, -26 m north on the first
-(from the clicks of the first map-feature round, §5.2). No point used in a test enters the placement.
+(from the second-edition map-feature clicks, both rounds pooled, 59 points, §5.2; the first edition was not assumed
+to share it and was tested for it, §5.3). No point used in a test enters the placement.
 
 **4.5 Joins.** Before any sheet moved, its edges were shown beside its placed neighbours and looked at by eye. This
 step was added after a correction failed at the edges (§6).
@@ -189,7 +190,8 @@ finding, not a test. The corner values read from crops on 140 first-edition shee
 one that did not was a filing fault.
 
 The grid placement was tested against the old one before use (second edition, rules first). Hand points on 24 sheets
-show the turn the Bonne projection predicts (slope 1.13, 95% interval 0.99-1.78; 22 of 24 sheets turn the predicted way),
+show the turn the Bonne projection predicts: the turn fitted to each sheet's points, against the turn predicted for
+it, has a slope of 1.13 (95% interval 0.99-1.78, pass if it holds 1 and not 0), and 22 of 24 sheets turn the predicted way;
 and the median point error fell from 266 m to 173 m, closer on 22 of 24 sheets, with the shift left one sheet out.
 Fitted to modern heights, the spread of per-sheet shifts about their median fell from 103 m to 66 m.
 
@@ -371,8 +373,9 @@ per-sheet correction.
 ## 8 Limits
 
 *One reader.* The author made every click and saw the sheets while building the placement. Repeatability was measured
-only on the first edition (60 m median in the blind test; 86 m in the earlier test, with two repeats 3-7 km apart, cause
-not checked). A second, unconnected reader repeating one blind test would settle how much of the 200 m is the reader.
+only on the first edition, by showing 8 points again: median 60 m in the blind test and 86 m in the earlier test. In the
+earlier test two repeats landed 3.2 and 7.3 km from the first click, so on those points the reader picked a different
+feature; we did not check which click was right. A second, unconnected reader repeating one blind test would settle how much of the 200 m is the reader.
 
 *The left sheets.* About a quarter of the drawn sheets could not be scored, and counting them as bad fails both tests.
 The figures therefore describe sheets with findable features. A test of the remote sheets needs a different check, for
@@ -381,10 +384,11 @@ example heights alone, with its own rule.
 *The reference.* Today's imagery (Esri World Imagery) and OpenStreetMap are treated as true; their errors are inside our figures. On these
 scales that is small next to 200 m, but it is not measured here.
 
-*The north component* is not settled (-27, -26, +43 m). The Survey of India report (p. 11) also says the 1902 latitude
-of the origin was found 41 centesimal seconds (about 13", 410 m) wrong in 1924; the SGI (1931, p. 18) gives a latitude
-observed in 1903. We measure no north offset of that size, and do not know which latitude the sheets use. It is under 10% of the east shift and inside the blind errors;
-a dedicated test would need sheets with long east-west features.
+*The north component* is not settled (-27, -26, +43 m). It is under 10% of the east shift and inside the blind
+errors. The Survey of India report (p. 11) also says the 1902 astronomical latitude at the Thanh Hoa base was found 41
+centesimal seconds (about 13", 410 m) wrong in 1924. It does not say whether that error reached the origin, and the
+SGI (1931, p. 18) gives an origin latitude observed in 1903. We measure no north offset of that size. A test of the
+north value would need sheets with long east-west features.
 
 *Known bad ground.* South Laos air-photo sheets sit 0.5-1.7 km off within the sheet; Kompong Som (W) about 1 km, up to
 4 km on its south-east coast. Warning notes are drafted, not yet shown on the site.
@@ -400,7 +404,9 @@ after 1931.
 ## 9 Data and code
 
 - Placements: live on maparchive.vn, each sheet's annotation at `/api/maps/<id>/annotation`.
-- Scripts: `scripts/indochine100k/` of the VMA repository. Rules and results: `docs/research/osm-check-561.md`,
+- Code and records: https://github.com/lqtue/vietnam-map-archive, at commit
+  https://github.com/lqtue/vietnam-map-archive/tree/cf6b61aa5bd2b732700060c17cb1c1d104561a47 (the paths below are relative to it).
+- Scripts: `scripts/indochine100k/`. Rules and results: `docs/research/osm-check-561.md`,
   `terrain-coast-561.md`, `edge-finder-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`,
   `grid-test-325.md`, `new12-561.md`.
 - Every number: `docs/paper-placement/claim-ledger.md`, with the command that reruns it. Literature search:
@@ -455,9 +461,10 @@ after 1931.
 - Kuna, J., Panecki, T., Zawadzki, M. (2024). Methodology of mosaicking and georeferencing for multi-sheet early maps
   with irregular cuts. *ISPRS IJGI* 13(7): 249. https://doi.org/10.3390/ijgi13070249
 - Lê, Q. T. (2026a). Blind by construction: verifying a georeferenced map series when the check shares the error.
-  Preprint.
+  Unpublished manuscript. https://github.com/lqtue/vietnam-map-archive/blob/main/docs/paper/draft.md
 - Lê, Q. T. (2026b). Count the wrong accepts: a blind test of printed-graticule readers for map-series
-  georeferencing. Preprint.
+  georeferencing. Unpublished manuscript.
+  https://github.com/lqtue/vietnam-map-archive/blob/main/docs/paper-ticks/draft.md
 - Lieskovský, T., Kotleba, T., Šperka, J., Ďuračiová, R. (2025). Airborne lidar refines georeferencing
   Austro-Hungarian maps from the First and Second Military Surveys. *ISPRS IJGI* 14: 274.
   https://doi.org/10.3390/ijgi14070274
@@ -481,6 +488,8 @@ after 1931.
   Hungary (late 18th century). *ISPRS IJGI* 12(6): 220. https://doi.org/10.3390/ijgi12060220
 - Vaienti, B., di Lenardo, I., Kaplan, F. (2025). Georeferencing historical maps using local feature matching and
   Delaunay consistency. *Cartography and Geographic Information Science*, 1-23. https://doi.org/10.1080/15230406.2025.2566789
+### Data sources
+
 - CartoMundi (2026). Indochine 1:100 000, series 325 (1900-47) and 561 (1947-59). Union catalogue of map series.
   https://www.cartomundi.fr (accessed November-December 2026).
 - Esri (2026). World Imagery basemap (sources: Esri, Maxar, Earthstar Geographics and others). Used as viewed
