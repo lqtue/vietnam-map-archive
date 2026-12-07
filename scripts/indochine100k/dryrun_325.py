@@ -62,5 +62,72 @@ def main():
     print("not in the dry run:", unplaced)
 
 
+def sizes(sid, live):
+    """full scan size: a local .size file, else the live annotation's declared size (no request)."""
+    for d in ["place-61-325/pictures", "offgrid-325/pictures", "v3-test-325/pictures"]:
+        f = ROOT / d / f"{sid}.size"
+        if f.exists():
+            return tuple(json.loads(f.read_text()))
+    a = live["ann"].get(sid)
+    if a:
+        src = a.get("items", [a])[0]["target"]["source"]
+        return src["width"], src["height"]
+    return None
+
+
+def package():
+    """Annotation files for a later write (files only): 5 x 5 points through the placement, thin-plate spline,
+    mask = printed frame. dryrun-325/package/{ready,held}/<id>.json + package-report.json."""
+    import shutil
+    sys.path.insert(0, str(HERE.parents[2] / "scripts/lib"))
+    import georef_annotation as GA
+    live = json.loads((ROOT / "first-325/live.json").read_text())
+    rows = {r["id"]: r for r in live["first"]}
+    P = j2.placements()
+    pk = OUT / "package"
+    if pk.exists():
+        shutil.rmtree(pk)
+    for d in ("ready", "held"):
+        (pk / d).mkdir(parents=True)
+    rep = []
+    for sid, d in P.items():
+        X = np.array([[g[0][0], g[0][1]] for g in d["gk"]], float); K = np.array([g[1] for g in d["gk"]], float)
+        Ai = np.linalg.lstsq(np.c_[K, np.ones(len(K))], X, rcond=None)[0]
+        x0, x1, y0, y1 = d["rect"]
+        grid = [(x0 + (x1 - x0) * i / 4, y1 - (y1 - y0) * j / 4) for j in range(5) for i in range(5)]
+        gcps = [(tuple(np.array([gx, gy, 1]) @ Ai), shift(*pg.ll(gx, gy))) for gx, gy in grid]
+        frame = np.c_[np.array([[x0, y1], [x1, y1], [x1, y0], [x0, y0]]), np.ones(4)] @ Ai
+        wh = sizes(sid, live)
+        why = []
+        if not wh:
+            why.append("scan size unknown here")
+            wh = (0, 0)
+        w, h = wh
+        outside = float(max(0, (-frame).max(), (frame[:, 0] - w).max(), (frame[:, 1] - h).max())) if w else 0
+        if outside > 25:
+            why.append(f"frame runs {outside:.0f} px outside the scan")
+        ann = GA.annotation(rows[sid]["iiif_image"].rstrip("/"), w, h, gcps, np.clip(frame, 0, [w, h]), {"type": "thinPlateSpline"})
+        (pk / ("held" if why else "ready") / f"{sid}.json").write_text(json.dumps(ann, ensure_ascii=False))
+        r = dict(id=sid, name=d["name"], status=rows[sid]["status"], live=sid in live["ann"], held=why, mask_outside_px=round(outside))
+        old = live["ann"].get(sid)
+        if old:
+            dec = old.get("items", [old])[0]["target"]["source"]
+            if (dec.get("width"), dec.get("height")) != (w, h):
+                r["live_size_differs"] = [dec.get("width"), dec.get("height"), w, h]
+            q = np.vstack([frame, frame.mean(0)])
+            a, b = B.warp(old)(q), B.warp(ann)(q)
+            dm = np.hypot((a[:, 0] - b[:, 0]) * 111320 * np.cos(np.radians(b[:, 1])), (a[:, 1] - b[:, 1]) * 110574)
+            r["move_centre_m"], r["move_worst_corner_m"] = round(float(dm[-1])), round(float(dm[:-1].max()))
+        rep.append(r)
+    mv = np.array([r["move_centre_m"] for r in rep if "move_centre_m" in r])
+    summ = dict(read_at=live["read_at"], shift_m=SHIFT, sheets=len(rep), ready=sum(not r["held"] for r in rep),
+                held={r["name"]: r["held"] for r in rep if r["held"]}, live_now=int(sum(r["live"] for r in rep)),
+                added=int(sum(not r["live"] for r in rep)), live_size_differs={r["name"]: r["live_size_differs"] for r in rep if "live_size_differs" in r},
+                centre_move_m=dict(median=round(float(np.median(mv))), p90=round(float(np.percentile(mv, 90))), over_1km=int((mv > 1000).sum())),
+                over_1km={r["name"]: r["move_centre_m"] for r in sorted(rep, key=lambda r: -r.get("move_centre_m", 0)) if r.get("move_centre_m", 0) > 1000})
+    (OUT / "package-report.json").write_text(json.dumps({"summary": summ, "rows": rep}, indent=1, ensure_ascii=False))
+    print(json.dumps(summ, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    main()
+    {"report": main, "package": package}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
