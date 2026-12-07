@@ -1,0 +1,591 @@
+{
+ "sheets": {
+  "56264af3-3248-4382-83a4-62b753501e49": {
+   "name": "Phan -Thiet (E)",
+   "frame": {
+    "top left": [
+     101,
+     256.90625
+    ],
+    "top right": [
+     2303,
+     264.90625
+    ],
+    "bottom right": [
+     2288,
+     3698.4602279663086
+    ],
+    "bottom left": [
+     83,
+     3690.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:21:55"
+  },
+  "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3": {
+   "name": "Thât- Khê (W)",
+   "frame": {
+    "top left": [
+     162,
+     292.4602279663086
+    ],
+    "top right": [
+     2373,
+     291.4602279663086
+    ],
+    "bottom right": [
+     2364,
+     3245.4602279663086
+    ],
+    "bottom left": [
+     154,
+     3241.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:22:14"
+  },
+  "f7100a99-105f-4327-bafc-0ba1e36b6ce2": {
+   "name": "Tchépone (E)",
+   "frame": {
+    "top left": [
+     141,
+     256.4602279663086
+    ],
+    "top right": [
+     2352,
+     257.4602279663086
+    ],
+    "bottom right": [
+     2351,
+     3203.4602279663086
+    ],
+    "bottom left": [
+     141,
+     3201.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:22:27"
+  },
+  "0823467d-5f04-44d7-8e90-b0dd7d8f804a": {
+   "name": "Cam- Ranh (W)",
+   "frame": {
+    "top left": [
+     191,
+     326.4602279663086
+    ],
+    "top right": [
+     2401,
+     332.4602279663086
+    ],
+    "bottom right": [
+     2399,
+     3275.4602279663086
+    ],
+    "bottom left": [
+     187,
+     3271.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:22:40"
+  },
+  "79ec6c29-8051-4afa-9ef0-44c428f79395": {
+   "name": "Hanoi (W)",
+   "frame": {
+    "top left": [
+     186,
+     251.4602279663086
+    ],
+    "top right": [
+     2395,
+     248.4602279663086
+    ],
+    "bottom right": [
+     2392,
+     3192.4602279663086
+    ],
+    "bottom left": [
+     185,
+     3194.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:00"
+  },
+  "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e": {
+   "name": "Bô - Kham",
+   "frame": {
+    "top left": [
+     150,
+     345.4602279663086
+    ],
+    "top right": [
+     3327,
+     343.4602279663086
+    ],
+    "bottom right": [
+     3330,
+     3289.4602279663086
+    ],
+    "bottom left": [
+     150,
+     3291.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:10"
+  },
+  "86b44aba-9b6a-4d94-9d75-fca0ce3ef389": {
+   "name": "Phnom - Deck (W)",
+   "frame": {
+    "top left": [
+     176,
+     311.4602279663086
+    ],
+    "top right": [
+     2390,
+     313.4602279663086
+    ],
+    "bottom right": [
+     2386,
+     3257.4602279663086
+    ],
+    "bottom left": [
+     174,
+     3256.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:22"
+  },
+  "0cd26d16-2a68-4706-bc25-cd37cff90409": {
+   "name": "Cua - Sot",
+   "frame": {
+    "top left": [
+     155,
+     271.4602279663086
+    ],
+    "top right": [
+     2362,
+     272.4602279663086
+    ],
+    "bottom right": [
+     2362,
+     3225.4602279663086
+    ],
+    "bottom left": [
+     154,
+     3225.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:32"
+  },
+  "4113b924-8e24-4614-bfe2-3df752cf61ae": {
+   "name": "Thanh-Ba (E)",
+   "frame": {
+    "top left": [
+     159,
+     276.4602279663086
+    ],
+    "top right": [
+     2374,
+     276.4602279663086
+    ],
+    "bottom right": [
+     2377,
+     3228.4602279663086
+    ],
+    "bottom left": [
+     166,
+     3228.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:42"
+  },
+  "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6": {
+   "name": "Kompong -Cham (W)",
+   "frame": {
+    "top left": [
+     91,
+     186.4602279663086
+    ],
+    "top right": [
+     1405,
+     187.4602279663086
+    ],
+    "bottom right": [
+     1405,
+     1938.4602279663086
+    ],
+    "bottom left": [
+     91,
+     1936.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:23:54"
+  },
+  "6d360ba3-fd14-4ee0-9228-1707dd57562b": {
+   "name": "Kompong Thom (E)",
+   "frame": {
+    "top left": [
+     187,
+     232.4602279663086
+    ],
+    "top right": [
+     2399,
+     250.4602279663086
+    ],
+    "bottom right": [
+     2368,
+     3201.4602279663086
+    ],
+    "bottom left": [
+     157,
+     3177.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:24:05"
+  },
+  "8740fc58-5e41-4387-aa9f-66c9e0977644": {
+   "name": "Phnom -Penh (W)",
+   "frame": {
+    "top left": [
+     137,
+     271.4602279663086
+    ],
+    "top right": [
+     2348,
+     277.4602279663086
+    ],
+    "bottom right": [
+     2344,
+     3227.4602279663086
+    ],
+    "bottom left": [
+     134,
+     3226.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:24:18"
+  },
+  "495ef497-0785-409f-bdaf-f09e22ca89b1": {
+   "name": "Soukhouma",
+   "frame": {
+    "top left": [
+     175,
+     319.4602279663086
+    ],
+    "top right": [
+     3410,
+     328.4602279663086
+    ],
+    "bottom right": [
+     3407,
+     3272.4602279663086
+    ],
+    "bottom left": [
+     168,
+     3262.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:24:28"
+  },
+  "e31a3d7e-ae24-478b-bd53-8b166b9ef834": {
+   "name": "Ha- Giang (E)",
+   "frame": {
+    "top left": [
+     118,
+     289.4602279663086
+    ],
+    "top right": [
+     2330,
+     275.4602279663086
+    ],
+    "bottom right": [
+     2338,
+     3225.4602279663086
+    ],
+    "bottom left": [
+     128,
+     3230.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:24:43"
+  },
+  "f9425582-3d97-4b2c-a2fe-8993b9c09f6a": {
+   "name": "Dong-Hoi (E)",
+   "frame": {
+    "top left": [
+     136,
+     326.4602279663086
+    ],
+    "top right": [
+     2351,
+     312.4602279663086
+    ],
+    "bottom right": [
+     2362,
+     3271.4602279663086
+    ],
+    "bottom left": [
+     149,
+     3289.4602279663086
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T11:24:55"
+  }
+ },
+ "log": [
+  [
+   "56264af3-3248-4382-83a4-62b753501e49",
+   "top left"
+  ],
+  [
+   "56264af3-3248-4382-83a4-62b753501e49",
+   "top right"
+  ],
+  [
+   "56264af3-3248-4382-83a4-62b753501e49",
+   "bottom right"
+  ],
+  [
+   "56264af3-3248-4382-83a4-62b753501e49",
+   "bottom left"
+  ],
+  [
+   "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+   "top left"
+  ],
+  [
+   "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+   "top right"
+  ],
+  [
+   "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+   "bottom right"
+  ],
+  [
+   "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+   "bottom left"
+  ],
+  [
+   "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+   "top left"
+  ],
+  [
+   "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+   "top right"
+  ],
+  [
+   "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+   "bottom right"
+  ],
+  [
+   "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+   "bottom left"
+  ],
+  [
+   "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+   "top left"
+  ],
+  [
+   "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+   "top right"
+  ],
+  [
+   "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+   "bottom right"
+  ],
+  [
+   "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+   "bottom left"
+  ],
+  [
+   "79ec6c29-8051-4afa-9ef0-44c428f79395",
+   "top left"
+  ],
+  [
+   "79ec6c29-8051-4afa-9ef0-44c428f79395",
+   "top right"
+  ],
+  [
+   "79ec6c29-8051-4afa-9ef0-44c428f79395",
+   "bottom right"
+  ],
+  [
+   "79ec6c29-8051-4afa-9ef0-44c428f79395",
+   "bottom left"
+  ],
+  [
+   "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+   "top left"
+  ],
+  [
+   "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+   "top right"
+  ],
+  [
+   "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+   "bottom right"
+  ],
+  [
+   "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+   "bottom left"
+  ],
+  [
+   "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
+   "top left"
+  ],
+  [
+   "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
+   "top right"
+  ],
+  [
+   "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
+   "bottom right"
+  ],
+  [
+   "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
+   "bottom left"
+  ],
+  [
+   "0cd26d16-2a68-4706-bc25-cd37cff90409",
+   "top left"
+  ],
+  [
+   "0cd26d16-2a68-4706-bc25-cd37cff90409",
+   "top right"
+  ],
+  [
+   "0cd26d16-2a68-4706-bc25-cd37cff90409",
+   "bottom right"
+  ],
+  [
+   "0cd26d16-2a68-4706-bc25-cd37cff90409",
+   "bottom left"
+  ],
+  [
+   "4113b924-8e24-4614-bfe2-3df752cf61ae",
+   "top left"
+  ],
+  [
+   "4113b924-8e24-4614-bfe2-3df752cf61ae",
+   "top right"
+  ],
+  [
+   "4113b924-8e24-4614-bfe2-3df752cf61ae",
+   "bottom right"
+  ],
+  [
+   "4113b924-8e24-4614-bfe2-3df752cf61ae",
+   "bottom left"
+  ],
+  [
+   "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+   "top left"
+  ],
+  [
+   "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+   "top right"
+  ],
+  [
+   "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+   "bottom right"
+  ],
+  [
+   "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+   "bottom left"
+  ],
+  [
+   "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+   "top left"
+  ],
+  [
+   "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+   "top right"
+  ],
+  [
+   "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+   "bottom right"
+  ],
+  [
+   "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+   "bottom left"
+  ],
+  [
+   "8740fc58-5e41-4387-aa9f-66c9e0977644",
+   "top left"
+  ],
+  [
+   "8740fc58-5e41-4387-aa9f-66c9e0977644",
+   "top right"
+  ],
+  [
+   "8740fc58-5e41-4387-aa9f-66c9e0977644",
+   "bottom right"
+  ],
+  [
+   "8740fc58-5e41-4387-aa9f-66c9e0977644",
+   "bottom left"
+  ],
+  [
+   "495ef497-0785-409f-bdaf-f09e22ca89b1",
+   "top left"
+  ],
+  [
+   "495ef497-0785-409f-bdaf-f09e22ca89b1",
+   "top right"
+  ],
+  [
+   "495ef497-0785-409f-bdaf-f09e22ca89b1",
+   "bottom right"
+  ],
+  [
+   "495ef497-0785-409f-bdaf-f09e22ca89b1",
+   "bottom left"
+  ],
+  [
+   "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+   "top left"
+  ],
+  [
+   "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+   "top right"
+  ],
+  [
+   "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+   "bottom right"
+  ],
+  [
+   "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+   "bottom left"
+  ],
+  [
+   "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
+   "top left"
+  ],
+  [
+   "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
+   "top right"
+  ],
+  [
+   "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
+   "bottom right"
+  ],
+  [
+   "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
+   "bottom left"
+  ]
+ ]
+}

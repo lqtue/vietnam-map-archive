@@ -1,0 +1,131 @@
+{
+ "scored": 15,
+ "answered": 9,
+ "rows": [
+  {
+   "name": "Phan -Thiet (E)",
+   "result": "no answer",
+   "truth_standard": false
+  },
+  {
+   "name": "Thât- Khê (W)",
+   "result": "answered",
+   "err_px": [
+    2.1,
+    1.1,
+    0.5,
+    2.5
+   ]
+  },
+  {
+   "name": "Tchépone (E)",
+   "result": "answered",
+   "err_px": [
+    0.5,
+    1.1,
+    1.1,
+    3.0
+   ]
+  },
+  {
+   "name": "Cam- Ranh (W)",
+   "result": "answered",
+   "err_px": [
+    1.5,
+    2.7,
+    2.1,
+    1.1
+   ]
+  },
+  {
+   "name": "Hanoi (W)",
+   "result": "answered",
+   "err_px": [
+    1.8,
+    1.8,
+    2.7,
+    1.5
+   ]
+  },
+  {
+   "name": "Bô - Kham",
+   "result": "no answer",
+   "truth_standard": false
+  },
+  {
+   "name": "Phnom - Deck (W)",
+   "result": "answered",
+   "err_px": [
+    1.5,
+    2.1,
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "name": "Cua - Sot",
+   "result": "answered",
+   "err_px": [
+    1.1,
+    2.7,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "Thanh-Ba (E)",
+   "result": "answered",
+   "err_px": [
+    1.8,
+    2.1,
+    1.8,
+    1.8
+   ]
+  },
+  {
+   "name": "Kompong -Cham (W)",
+   "result": "no answer",
+   "truth_standard": true
+  },
+  {
+   "name": "Kompong Thom (E)",
+   "result": "no answer",
+   "truth_standard": true
+  },
+  {
+   "name": "Phnom -Penh (W)",
+   "result": "answered",
+   "err_px": [
+    0.5,
+    0.5,
+    0.5,
+    1.1
+   ]
+  },
+  {
+   "name": "Soukhouma",
+   "result": "no answer",
+   "truth_standard": false
+  },
+  {
+   "name": "Ha- Giang (E)",
+   "result": "answered",
+   "err_px": [
+    3.0,
+    2.1,
+    2.7,
+    3.3
+   ]
+  },
+  {
+   "name": "Dong-Hoi (E)",
+   "result": "no answer",
+   "truth_standard": true
+  }
+ ],
+ "median": 1.6150243901432941,
+ "p90": 2.655696075647008,
+ "max": 3.3365050147706556,
+ "all4_50": 9,
+ "verdict": "pass"
+}
