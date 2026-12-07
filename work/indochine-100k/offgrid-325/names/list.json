@@ -1,0 +1,88 @@
+{
+ "sheets": [
+  {
+   "sheet": "30905575-c341-4e31-84d7-68c42d8188f6",
+   "name": "Yên - Minh (E)",
+   "second": "52c814cf-0256-4369-8be6-30e3ba225468",
+   "second_name": "Dong-Van (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "427427a1-7b44-49c7-96fe-34048cbdd20f",
+   "name": "An -Châu (W)",
+   "second": "ad354af4-724c-4ddf-86a0-3357c4c6a635",
+   "second_name": "Dinh-Lâp (W)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "74b3514d-0f39-4adf-b99d-45b293035646",
+   "name": "Ha-Lang",
+   "second": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
+   "second_name": "Ha-Lang (W)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
+   "name": "Xieng - Khouang (W)",
+   "second": "435e35c6-d44e-446e-8999-a165ed0cbfcb",
+   "second_name": "Xieng Khouang est (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "9308ff93-2642-4e00-ae30-99ffd5a4522a",
+   "name": "Pnom Koulen (E)",
+   "second": "79ee184d-f9cc-435f-a5c9-23896d14930d",
+   "second_name": "Banteai Srei (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "cca5f602-655c-4528-a48c-8fd4b81b58ba",
+   "name": "Cam - Link (E)",
+   "second": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+   "second_name": "Cam Ranh (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "03cb6e47-b2a3-4716-a972-907bc9980f11",
+   "name": "Phu - Diên (W)",
+   "second": "65366fa5-092a-4225-a576-69e83bf4c647",
+   "second_name": "Phu Diên Châu (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "744055c6-1e8d-4b66-ab98-68ca00bc9050",
+   "name": "Phu - Tinh - Gia (W)",
+   "second": "5a859801-db39-4998-969a-d86e3ea5c63e",
+   "second_name": "Thanh Hoa (W)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e",
+   "name": "Song- Khone (E)",
+   "second": "96bb8a0d-67c0-4762-9eb6-85c9be8df23c",
+   "second_name": "Muong-Song-Khone (E)",
+   "src": "move-eye.json"
+  },
+  {
+   "sheet": "0f858548-0542-454d-a8d8-4058492c1879",
+   "name": "Prey - Veng (W)",
+   "second": "2b6b8fad-f328-4f42-8fe2-21a8bc09d947",
+   "second_name": "Phnom Penh (W)",
+   "src": "move-click17.json"
+  },
+  {
+   "sheet": "1cc1b0aa-5157-4ef0-af5f-5a991b130647",
+   "name": "Ke - Bao (E)",
+   "second": "44aae444-8403-49a7-b5b6-e9657f90f7ad",
+   "second_name": "Cam Pha est (E)",
+   "src": "move-click17.json"
+  },
+  {
+   "sheet": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c",
+   "name": "Ke - Bao (W)",
+   "second": "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e",
+   "second_name": "Cam Pha ouest (W)",
+   "src": "move-click17.json"
+  }
+ ]
+}
