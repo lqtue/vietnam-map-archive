@@ -1,0 +1,8 @@
+{"how": "Printed km at the 4 clicked frame corners, read by Claude on 7 December from odd7/corners.jpg (absolute values; [x, y]). A corner with no label takes x from its side-mate on the same vertical side, or from the standard 37.5 km width where the frame is standard width (Phan-Thiet W/E: 2204 half-px). Some labels are printed turned round (Haut-Donnaï: across = y, up = x), as on Lang Son (W).",
+ "Phan -Thiet (E)":  {"top left": [262.5, 650], "top right": [300, 650], "bottom right": [300, 708], "bottom left": [262.5, 708], "unlabelled": ["top left", "bottom left"]},
+ "Phan - Thiet (W)": {"top left": [225, 650], "top right": [262.5, 650], "bottom right": [262.5, 708], "bottom left": [225, 708], "unlabelled": ["top right", "bottom right"]},
+ "Bô - Kham":        {"top left": [171, 350], "top right": [225, 350], "bottom right": [225, 400], "bottom left": [171, 400], "note": "top right y printed 350 with a flat-topped 3 (reads like 550); 50 km tall like the rest"},
+ "Soukhouma":        {"top left": [55, 250], "top right": [0, 250], "bottom right": [0, 300], "bottom left": [55, 300]},
+ "Ya Li":            {"top left": [171, 300], "top right": [225, 300], "bottom right": [225, 350], "bottom left": [171, 350]},
+ "Paksé":            {"top left": [41, 200], "top right": [0, 200], "bottom right": [0, 250], "bottom left": [41, 250]},
+ "Haut - Donnaï":    {"top left": [150, 550], "top right": [225, 550], "bottom right": [225, 600], "bottom left": [150, 600], "note": "labels turned round; bottom right y partly cut, read 600"}}
