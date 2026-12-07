@@ -47,8 +47,8 @@ itself and is wrong.
 
 The first problem is known. Affek (2013) warns that leaving out the datum transformation "may be a shift of several
 hundred meters between historical and contemporary map (which is very often blamed on inaccuracy of old maps)", and
-work on the Habsburg and Hungarian surveys recovers the datum from archival records or fits its parameters (Timár et
-al. 2023; Gede et al. 2022). How such a correction is judged is the weak point. Gede et al. chose the parameters that
+work on the Habsburg and Hungarian surveys recovers the datum from archival records or fits its parameters (Timár
+2023; Gede et al. 2022). How such a correction is judged is the weak point. Gede et al. chose the parameters that
 "minimize the misplacement"; Lieskovský et al. (2025) validate by leaving out one control point at a time. Accuracy
 standards ask for check points produced independently of the data tested (see Ruiz-Lendínez et al. 2019), and Janata
 and Cajthaml (2020) held out about fifty points. In our search (§2) we found no historical series whose final
@@ -61,7 +61,7 @@ tests the result that way. It makes three claims:
    its corners. Reading the print, rather than the catalogue, places every sheet in its cell and exposed 11 filing
    faults of 37.5-78 km.
 2. **The shift is real, shared and partly explained.** Three checks that share no input measure the same shift of
-   about 16" of longitude (480-514 m). The survey's own account (SGI 1931) and a 1947 Survey of India report explain
+   about 16" of longitude (480-514 m). The survey's own account (SGI 1931) and the Survey of India's report for 1947 explain
 two-thirds to four-fifths of it: the origin longitude was known to be wrong and was kept.
 3. **The placement holds on random sheets, under rules set first.** Blind tests give median sheet errors near 200 m
    on both editions, and the failures, including a correction we withdrew, show where the claim stops.
@@ -86,19 +86,19 @@ from crops and checked against the grid.
 **Datums of historical series.** Where the native datum is known, a series is moved to a modern frame by a published
 transformation; where it is not, the datum is reconstructed. Affek (2013) gives the steps for the Austrian surveys of
 Galicia, notes that no transformation was published for that area, and names the prime-meridian conversion as a trap.
-Molnár and Timár (2009, cited by Affek) find independent astronomical networks within the Habsburg surveys that
-disagree by up to 250 m **[CHECK: read the original]**. Timár et al. (2023) identify the First Military Survey's
+As summarised by Affek, Molnár and Timár (2009) find that independent astronomical networks of the Habsburg surveys
+disagree by up to 250 m. Timár (2023) identify the First Military Survey's
 projection from the records of the survey itself. Gede et al. (2022) read the Hungarian 1951-53 datum from a 1952 paper
 written under censorship and chose parameters that reduce the misfit. Barthelme et al. (2025) place the US 1:50,000
 Vietnam sheets in the Indian 1960 datum. We found no published account of the datum of the Service Géographique de
-l'Indochine's series; our one written source is a report by the Survey of India (1947).
+l'Indochine's series; our one written source is a report by the Survey of India (1948).
 
 **Judging a placement.** The common figure is the residual at control points (Kaim et al. 2014; Allord et al. 2014),
 sometimes with leave-one-out (Lieskovský et al. 2025). Favretto (2012) proposes check points against the ground as
 metadata for each georeferenced map. Point standards such as the US NSSDA ask for at least 20 check points that are
 independent of the tested data; Ruiz-Lendínez et al. (2019) show that 20 is often too few. Lê (2026a) set out why a
 check that shares the method's input cannot detect the method's error. In geography more widely, reproductions are
-urged to test a study's internal validity, not only to rerun its code (Kedron et al. 2023 **[CHECK: authors]**). We
+urged to test a study's internal validity, not only to rerun its code (Kedron et al. 2024). We
 add a test of the final placement on randomly drawn sheets, with the rule committed before the data, and with the
 sheets that could not be scored reported both ways.
 
@@ -126,7 +126,7 @@ moving every meridian on maps already published, "on garde dans les calculs et p
 longitudes primitivement adoptées". 0.848 s of time is 12.72" of arc, or 367-386 m across the map's latitudes.
 
 The Survey of India's
-technical report for 1947 describes the French triangulation (Part III, ch. II §4, pp. 11-14) **[CHECK: page image]**.
+technical report for 1947 describes the French triangulation (Part III, ch. I, pp. 10-11 and 16).
 It names the same origin and a longitude fixed in 1902 through a rapid triangulation from Haiphong, whose longitude came
 by telegraph from Cape St Jacques and Singapore. Wireless time signals in 1930 and 1933 showed that longitude to be
 11.25" in error, yet "all triangulation in Indo-China is, however,
@@ -237,12 +237,13 @@ under the 10% bar set first, so the flat shift was kept. The north component is 
 ![Figure 3](figures/fig3.png)
 
 *Figure 3. The east shift from three checks that share no input (95% intervals), against the part with a written
-source: the origin longitude, 11.25" in error (Survey of India 1947) or 12.72" (SGI 1931). About 3-6" (100-190 m) has
+source: the origin longitude, 11.25" in error (Survey of India 1948) or 12.72" (SGI 1931). About 3-6" (100-190 m) has
 no source.*
 
 ### 5.3 How good the placement is: blind tests on random sheets
 
-Each test drew sheets at random from those with no earlier click, opened today's imagery at a hidden random offset of
+Each test drew sheets at random from those with no earlier click, opened today's imagery (Esri World Imagery, with OpenStreetMap and OpenTopoMap as
+alternative layers) at a hidden random offset of
 0.8-2.0 km, and was scored once. The reader clicked 3 features per sheet, one in each of 3 random quarters, without
 seeing the placement. A sheet's error is the median over its points. A sheet where fewer than 2 points could be found
 was left and replaced from a reserve. Table 2 gives the results.
@@ -375,10 +376,12 @@ not checked). A second, unconnected reader repeating one blind test would settle
 The figures therefore describe sheets with findable features. A test of the remote sheets needs a different check, for
 example heights alone, with its own rule.
 
-*The reference.* Today's imagery and OpenStreetMap are treated as true; their errors are inside our figures. On these
+*The reference.* Today's imagery (Esri World Imagery) and OpenStreetMap are treated as true; their errors are inside our figures. On these
 scales that is small next to 200 m, but it is not measured here.
 
-*The north component* is not settled (-27, -26, +43 m). It is under 10% of the east shift and inside the blind errors;
+*The north component* is not settled (-27, -26, +43 m). The Survey of India report (p. 11) also says the 1902 latitude
+of the origin was found 41 centesimal seconds (about 13", 410 m) wrong in 1924; the SGI (1931, p. 18) gives a latitude
+observed in 1903. We measure no north offset of that size, and do not know which latitude the sheets use. It is under 10% of the east shift and inside the blind errors;
 a dedicated test would need sheets with long east-west features.
 
 *Known bad ground.* South Laos air-photo sheets sit 0.5-1.7 km off within the sheet; Kompong Som (W) about 1 km, up to
@@ -389,7 +392,7 @@ Some second-edition cells hold a whole sheet and two halves of different printin
 1:50,000 series studied in Lê (2026a) has no absolute check yet and is outside this paper.
 
 *The sources.* The cause rests on two accounts of the time that disagree by 1.5" (about 45 m); the SGI's is checked
-against its page images, the Survey of India's is not yet **[CHECK]**. Neither says which value, if any, the SGI used
+and the Survey of India's against their page images. Neither says which value, if any, the SGI used
 after 1931.
 
 ## 9 Data and code
@@ -405,7 +408,7 @@ after 1931.
 
 ## Use of AI
 
-*As in Lê (2026b): tools named, uses stated, the author responsible. **[CHECK]** wording against the venue.*
+*As in Lê (2026b): tools named, uses stated, the author responsible. EarthArXiv sets no AI policy; this follows common journal practice.*
 
 - **Assistance.** Claude (Anthropic; Claude Code, model Opus, December 2026) wrote the placement, test-page and scoring
   code, ran the experiments, read the corner kilometre values and margin source notes from crops, ran the literature
@@ -420,13 +423,13 @@ after 1931.
 
 - Affek, A. (2013). Georeferencing of historical maps using GIS, as exemplified by the Austrian Military Surveys of
   Galicia. *Geographia Polonica* 86(4): 375-390. https://doi.org/10.7163/GPol.2013.30
-- Allord, G. J., et al. (2014). *Specification for the U.S. Geological Survey Historical Topographic Map Collection*.
-  USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6 **[CHECK: author list]**
+- Allord, G. J., Walter, J. L., Fishburn, K. A., Shea, G. A. (2014). *Specification for the U.S. Geological Survey
+  Historical Topographic Map Collection*. USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6
 - Barthelme, P., Darbyshire, E., Spracklen, D. V., Watmough, G. R. (2025). Large-scale historical land use mapping in
   Vietnam and Laos using military topographic maps. *Environmental Research Letters* 20: 124014.
   https://doi.org/10.1088/1748-9326/ae1bbe
 - Blakemore, M. J., Harley, J. B. (1980). Concepts in the history of cartography: a review and perspective.
-  *Cartographica* 17(4), Monograph 26. **[CHECK: year (Jongepier cites 1982) and pages]**
+  *Cartographica* 17(4), Monograph 26.
 - Burt, J. E., White, J., Allord, G. J., Then, K. M., Zhu, A.-X. (2019). Automated and semi-automated map
   georeferencing. *Cartography and Geographic Information Science* 47(1): 46-66.
   https://doi.org/10.1080/15230406.2019.1604161
@@ -443,11 +446,12 @@ after 1931.
 - Jongepier, I., Soens, T., Temmerman, S., Missiaen, T. (2016). Assessing the planimetric accuracy of historical maps
   (sixteenth to nineteenth centuries): new methods and potential for coastal landscape reconstruction. *The
   Cartographic Journal* 53(2): 114-132. https://doi.org/10.1179/1743277414Y.0000000095
-- Kaim, D., et al. (2014). Uncertainty in historical land-use reconstructions with topographic maps. *Quaestiones
-  Geographicae*. https://doi.org/10.2478/quageo-2014-0029 **[CHECK: authors, volume]**
-- Kedron, P., et al. (2023). A framework for moving beyond computational reproducibility: lessons from three
-  reproductions of geographical analyses of COVID-19. *Geographical Analysis*. https://doi.org/10.1111/gean.12370
-  **[CHECK: authors; read before citing]**
+- Kaim, D., Kozak, J., Ostafin, K., Dobosz, M., Ostapowicz, K., Kolecka, N., Gimmi, U. (2014). Uncertainty in
+  historical land-use reconstructions with topographic maps. *Quaestiones Geographicae* 33(3): 55-63.
+  https://doi.org/10.2478/quageo-2014-0029
+- Kedron, P., Bardin, S., Holler, J., Gilman, J., Grady, B., Seeley, M., Wang, X., Yang, W. (2024). A framework for
+  moving beyond computational reproducibility: lessons from three reproductions of geographical analyses of COVID-19.
+  *Geographical Analysis* 56(1): 163-184. https://doi.org/10.1111/gean.12370
 - Kuna, J., Panecki, T., Zawadzki, M. (2024). Methodology of mosaicking and georeferencing for multi-sheet early maps
   with irregular cuts. *ISPRS IJGI* 13(7): 249. https://doi.org/10.3390/ijgi13070249
 - Lê, Q. T. (2026a). Blind by construction: verifying a georeferenced map series when the check shares the error.
@@ -460,20 +464,30 @@ after 1931.
 - Luft, J., Schiewe, J. (2021). Automatic content-based georeferencing of historical topographic maps. *Transactions in
   GIS* 25(6): 2888-2906. https://doi.org/10.1111/tgis.12794
 - Meijers, M., Schoonman, J. (2024). Mapping the edge: a novel approach to georeferencing historical map series. ICA
-  Commission on Cartographic Heritage into the Digital, 18th conference, Bologna, pp. 268-280. **[CHECK: cite the
-  e-Perimetron 20(1) 2025 version if it is the same paper, as Lê 2026a does]**
-- Molnár, G., Timár, G. (2009). **[CHECK: full reference; cited via Affek 2013]**
-- Ruiz-Lendínez, J. J., et al. (2019). Study of NSSDA variability by means of automatic positional accuracy assessment
-  methods. *ISPRS IJGI* 8(12): 552. https://doi.org/10.3390/ijgi8120552 **[CHECK: author list]**
+  Commission on Cartographic Heritage into the Digital, 18th conference, Bologna, pp. 268-280.
+- Molnár, G., Timár, G. (2009). Mosaicking of the 1:75 000 sheets of the Third Military Survey of the Habsburg Empire.
+  *Acta Geodaetica et Geophysica Hungarica* 44(1). https://doi.org/10.1556/ageod.44.2009.1.11 (cited as summarised by
+  Affek 2013; not read)
+- Ruiz-Lendínez, J. J., Ariza-López, F. J., Ureña-Cámara, M. A. (2019). Study of NSSDA variability by means of
+  automatic positional accuracy assessment methods. *ISPRS IJGI* 8(12): 552. https://doi.org/10.3390/ijgi8120552
 - Service Géographique de l'Indochine (1931). *Service géographique de l'Indochine: son organisation, ses méthodes, ses
   travaux*. Gouvernement général de l'Indochine, Hanoi. Gallica ark:/12148/bpt6k9744970m (pp. 18-19, 34 read on the
-  page images). **[CHECK: publisher line from the title page]**
+  page images).
 - Solichon (1939). Les travaux du Service géographique de l'Indochine depuis la guerre de 1914-1918. Typescript, Hanoi,
   20 November 1939. Gallica ark:/12148/btv1b108703022 (ff. 3-4 read).
-- Survey of India (1947). *Technical Report 1947, Part III: Geodetic Work*, ch. II §4, "French Indo-China
-  Triangulation", pp. 11-14. **[CHECK: full title, publisher line and page image]**
-- Timár, G., et al. (2023). Possible projection of the First Military Survey of the Habsburg Empire in Lower Austria and
-  Hungary (late 18th century). *ISPRS IJGI* 12(6): 220. https://doi.org/10.3390/ijgi12060220 **[CHECK: author list]**
+- Survey of India (1948). *Technical Report 1947, Part III: Geodetic Work*. Dehra Dun: Geodetic Branch, Survey of
+  India. Ch. I, pp. 10-11, 16 (read on the page images).
+- Timár, G. (2023). Possible projection of the First Military Survey of the Habsburg Empire in Lower Austria and
+  Hungary (late 18th century). *ISPRS IJGI* 12(6): 220. https://doi.org/10.3390/ijgi12060220
 - Vaienti, B., di Lenardo, I., Kaplan, F. (2025). Georeferencing historical maps using local feature matching and
-  Delaunay consistency. *Cartography and Geographic Information Science*. https://doi.org/10.1080/15230406.2025.2566789
-- **[PENDING: Copernicus GLO-30 and OpenStreetMap data citations; CartoMundi and Nakala collection citations.]**
+  Delaunay consistency. *Cartography and Geographic Information Science*, 1-23. https://doi.org/10.1080/15230406.2025.2566789
+- CartoMundi (2026). Indochine 1:100 000, series 325 (1900-47) and 561 (1947-59). Union catalogue of map series.
+  https://www.cartomundi.fr (accessed November-December 2026).
+- Esri (2026). World Imagery basemap (sources: Esri, Maxar, Earthstar Geographics and others). Used as viewed
+  November-December 2026.
+- European Space Agency (2021). Copernicus DEM GLO-30. https://doi.org/10.5270/ESA-c5d3d65; read from the AWS
+  open-data copy (copernicus-dem-30m).
+- IGN (n.d.). Scans of the Service Géographique de l'Indochine 1:100,000 sheets, deposited in Nakala, CC BY 4.0; one
+  DOI per sheet (e.g. 10.34847/nkl.2decsq4u, 10.34847/nkl.c2e6722w), listed in each VMA record.
+- OpenStreetMap contributors (2026). OpenStreetMap data, ODbL 1.0. https://www.openstreetmap.org (accessed
+  December 2026).
