@@ -2,7 +2,8 @@
 """1st edition (series 325): move off-grid live sheets onto their km cells. Rule: docs/research/place-61-325.md
 ('Moving the off-grid live sheets onto the grid'). Local only: writes work/indochine-100k/offgrid-325/move.json.
 
-    python3 move_offgrid_325.py test15     # the 15 v3-test sheets, from Tuệ's clicks"""
+    python3 move_offgrid_325.py test15     # the 15 v3-test sheets, from Tuệ's clicks
+    python3 move_offgrid_325.py eye        # the sheets v3 found and Tuệ passed (y)"""
 import json, math, re, sys, unicodedata
 from pathlib import Path
 import numpy as np
@@ -118,5 +119,13 @@ def test15():
     run({s: r["frame"] for s, r in P.items() if len(r.get("frame", {})) == 4}, "move-test15.json")
 
 
+def eye():
+    """Sheets v3 answered (snapped) and Tuệ passed at the eye check (y)."""
+    O2 = ROOT / "offgrid-325"
+    F = json.loads((O2 / "found-snapped.json").read_text())
+    A = json.loads((O2 / "eye.json").read_text())["answers"]
+    run({s: F[s]["frame"] for s, a in A.items() if a == "y"}, "move-eye.json")
+
+
 if __name__ == "__main__":
-    {"test15": test15}[sys.argv[1]]()
+    {"test15": test15, "eye": eye}[sys.argv[1]]()

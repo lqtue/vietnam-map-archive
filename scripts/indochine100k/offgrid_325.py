@@ -136,6 +136,12 @@ def serve():
     ThreadingHTTPServer(("127.0.0.1", 8819), H).serve_forever()
 
 
+def click():
+    """Tuệ clicks the corners of the sheets v3 did not answer or that failed the eye check (v3_test_325's page, port 8818)."""
+    vt.T = O / "click"
+    vt.serve()
+
+
 if __name__ == "__main__":
     vt.T, vt.PICS = O, O / "pictures"
-    {"list": make_list, "fetch": vt.fetch, "find": find, "serve": serve}[sys.argv[1]]()
+    {"list": make_list, "fetch": vt.fetch, "find": find, "serve": serve, "click": click}[sys.argv[1]]()
