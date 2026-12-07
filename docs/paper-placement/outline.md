@@ -34,7 +34,7 @@ error. Done that way for 579 of 580 catalogue rows (all 360 of the 2nd edition, 
 | 8 | Limits: one reader; left sheets; north value open; south Laos and Kompong Som; L7014 unchecked; the witness (today's imagery) not itself checked | `record.md` §Open |
 | 9 | Data and code: placements live at maparchive.vn; scripts and rule files in the repo; scans' licence (IGN, CC BY) | to write |
 
-## Figures (each needs a rights check before it goes in; scans are CC BY via Nakala)
+## Figures (made 7 Dec, data only, `figs_placement.py`; a scan crop of a corner hook would need a rights check)
 1. A corner of one sheet: km hook and grade label.
 2. Map of all sheets, coloured by blind-test miss; left sheets marked.
 3. Shift from three witnesses (OSM, heights, source) on one axis.

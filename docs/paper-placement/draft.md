@@ -114,6 +114,11 @@ the second edition (from the height fit, §5); +480 m east, -26 m north for the 
 **4.5 Joins.** Before any sheet moved, its edges were shown beside its placed neighbours and looked at by eye. This
 check was added after a fix failed at the edges (§7).
 
+
+![Figure 1](figures/fig1.png)
+
+*Figure 1. Two routes to a placed sheet. The catalogue route carries the survey's origin error and the catalogue's filing slips, and passes its own checks. The print route reads each sheet's own kilometre values; outside witnesses set the one shift; checks written first judge the result.*
+
 **4.6 Rules.** Every test below has a rule file in the repository, committed before the data it judges: what is
 drawn, what is clicked, how it is scored, and the pass marks. Where a rule was written after a result, we say so.
 One reader (the author) made every click.
@@ -138,6 +143,11 @@ in error; "all triangulation in Indo-China is, however, based on the 1902 value"
 they were. 11.25" is 325-341 m across the map's latitudes, about two-thirds of the measured shift, in the measured
 direction. The rest, about 5-6" (150-190 m), has no source. Candidates (none tested): the deflection of the vertical
 at the origin, the Paris-Greenwich value used, our click bias, or the witnesses.
+
+
+![Figure 3](figures/fig3.png)
+
+*Figure 3. The east shift from three witnesses that share no input (95% intervals), against the part with a written source: the 1902 origin longitude, 11.25" in error (Survey of India 1947). About 5-6" (150-190 m) has no source.*
 
 **One shift, not one per sheet.** No sheet names its datum, so a single shift for the series is an assumption. The
 height fit's spread of sheet shifts about their median falls from 103 m (old placement) to 66 m (grid placement). A
@@ -187,6 +197,15 @@ where fewer than 2 points could be found was left and replaced from a reserve.
 | Sheets left | 8 of 35 tried | 8 of 28 tried |
 | Over 600 m if the left count as bad | 12 of 35: **would fail** | 10 of 28: **would fail** |
 | Reader repeat | not measured | median 60 m (8 points) |
+
+
+![Figure 4](figures/fig4.png)
+
+*Figure 4. Blind tests: each sheet's median miss before and after (log scale). Two second-edition sheets were filed about 75 km off before. Red: further after. The 600 m line is the 'bad sheet' mark. Left sheets (8 per edition) are not shown; counted as bad, both tests fail that mark.*
+
+![Figure 2](figures/fig2.png)
+
+*Figure 2. Both editions as placed, with the blind-test sheets coloured by miss, the left sheets (x) and the filing faults (arrow from the catalogue's cell to the printed one). Sheet outlines are drawn as boxes. Country outlines: Natural Earth.*
 
 **The left sheets.** On the first edition the eight left sheets are four mostly sea and four remote hill sheets.
 A separate check, rule first, asked whether six of them join their placed neighbours: where a river, road or coast
@@ -243,6 +262,11 @@ straight across. With the shared shift the sheets meet within 12-105 m; with its
 1.26-1.35 km east of the join. The error varies inside the sheet, and a point test inside a sheet cannot see that. We
 withdrew every own shift. Since then no sheet has moved without a look at its joins.
 
+
+![Figure 5](figures/fig5.png)
+
+*Figure 5. The withdrawn fix, as a schematic. With the shared shift, a river carries across the join of Haute-Sé Kong (W) and the ground-surveyed Lao-Bao (W) within 12-105 m. With the sheet's own height shift, which had passed two point tests inside the sheet, the lower sheet lands 1.26-1.35 km east and 540 m south.*
+
 **Ron (W).** Its grade fit failed. We first called the drawing uneven; the cause was our click page, which asked for
 crossings with the 115.4 g meridian, a line outside this frame. Ron (W) was then placed from its neighbour's cell, by
 a rule written after the failure. We say so here.
@@ -282,7 +306,7 @@ them as bad fails both. The honest claim is about sheets where a reader can find
   `terrain-coast-561.md`, `edge-finder-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`,
   `grid-test-325.md`, `new12-561.md`.
 - Every number: `docs/paper-placement/claim-ledger.md`, with the command that reruns it.
-- Scans: IGN, deposited in Nakala, CC BY 4.0. **[PENDING: rights check for any figure]**
+- Scans: IGN, deposited in Nakala, CC BY 4.0. Figures 1-5 are drawn from data only (no scan pixels) by `scripts/indochine100k/figs_placement.py`.
 
 ## Use of AI
 
