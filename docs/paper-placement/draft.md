@@ -87,7 +87,7 @@ from crops and checked against the grid.
 transformation; where it is not, the datum is reconstructed. Affek (2013) gives the steps for the Austrian surveys of
 Galicia, notes that no transformation was published for that area, and names the prime-meridian conversion as a trap.
 As summarised by Affek, Molnár and Timár (2009) find that independent astronomical networks of the Habsburg surveys
-disagree by up to 250 m. Timár (2023) identify the First Military Survey's
+disagree by up to 250 m. Timár (2023) identifies the First Military Survey's
 projection from the records of the survey itself. Gede et al. (2022) read the Hungarian 1951-53 datum from a 1952 paper
 written under censorship and chose parameters that reduce the misfit. Barthelme et al. (2025) place the US 1:50,000
 Vietnam sheets in the Indian 1960 datum. We found no published account of the datum of the Service Géographique de
@@ -146,7 +146,7 @@ all (faint lines, sea, notched frames).
 
 ## 4 Method
 
-The method has five steps. Each test in §5 has a rule file in the repository, committed before the data it judges: what
+The method has five steps (Figure 1). Each test in §5 has a rule file in the repository, committed before the data it judges: what
 is drawn, what is clicked, how it is scored, and the pass marks. Where a rule was written after a result, we say so. One
 reader (the author) made every click.
 
@@ -212,12 +212,13 @@ files. The tick reader of Lê (2026b) had refused to read three of the first-edi
 ### 5.2 One shift, seen by three checks that share no input
 
 *Map features.* In the first round, 41 features found both on the sheet and on OpenStreetMap, on 21 sheets, gave a
-shared shift of 480 m west and 30 m north (rule first). A second round on 50 fresh sheets tested the frozen correction:
+sheets 480 m west and 30 m north of the ground (rule first). A second round on 50 fresh sheets tested the frozen correction:
 18 clicked points left medians of -43 m east and -22 m north, inside the pre-set ±150 m. A stricter claim, that the
 correction is good to 50 m, failed: after correction the 90th percentile is about 1 km.
 
 *Heights.* Each hilly sheet's drawn relief was matched against a modern elevation model (Copernicus GLO-30). 127 of 131
-sheets beat all 24 null fits. Their pooled east shift is 471 m (455-498), or 16.0" of longitude (15.55-16.98); the
+sheets beat all 24 null fits. Their pooled east shift is 471 m (455-498), or 16.0" of longitude (15.55-16.98), on the old placement; under the grid
+placement the same fit gives +514 m east, -27 m north, the shift used in §4.4 (Figure 2). The
 map-feature rounds gave 16.29" (14.95-17.15) and 17.66". Coastlines, a third check, failed their own rule (1 of 3
 sheets) and were dropped.
 
@@ -234,9 +235,9 @@ checks themselves.
 under the 10% bar set first, so the flat shift was kept. The north component is not settled: -27 m (heights), -26 m
 (map features), +43 m (fitted on first-edition points, not used).
 
-![Figure 3](figures/fig3.png)
+![Figure 2](figures/fig3.png)
 
-*Figure 3. The east shift from three checks that share no input (95% intervals), against the part with a written
+*Figure 2. The east shift from three checks that share no input (95% intervals), against the part with a written
 source: the origin longitude, 11.25" in error (Survey of India 1948) or 12.72" (SGI 1931). About 3-6" (100-190 m) has
 no source.*
 
@@ -246,7 +247,8 @@ Each test drew sheets at random from those with no earlier click, opened today's
 alternative layers) at a hidden random offset of
 0.8-2.0 km, and was scored once. The reader clicked 3 features per sheet, one in each of 3 random quarters, without
 seeing the placement. A sheet's error is the median over its points. A sheet where fewer than 2 points could be found
-was left and replaced from a reserve. Table 2 gives the results.
+was left and replaced from a reserve. Table 2 gives the results, Figure 4 each sheet before and after, and Figure 3
+where the scored and left sheets lie.
 
 *Table 2. Blind tests. Pass marks were committed before any point was clicked.*
 
@@ -282,17 +284,17 @@ errors, so it is a lead for a fresh test, not a result.
 20 sheets closer and cut the median from 512 to 177 m. The 90th percentile did not improve (995 vs 1,015 m). The fitted
 shift on those points was +465, +43 m; the fixed +480, -26 was used so that the later test stayed blind.
 
+![Figure 3](figures/fig2.png)
+
+*Figure 3. Both editions as placed, with the blind-test sheets coloured by error, the left sheets (x) and the filing
+faults (arrow from the catalogue's cell to the printed one). Sheet outlines drawn as boxes. Country outlines: Natural
+Earth.*
+
 ![Figure 4](figures/fig4.png)
 
 *Figure 4. Blind tests: each sheet's median error before and after (log scale). Two second-edition sheets were filed
-about 75 km off before. Red: further after. The 600 m line is the 'bad sheet' mark. Left sheets (8 per edition) are not
+about 75 km off before. Orange: further after. The 600 m line is the 'bad sheet' mark. Left sheets (8 per edition) are not
 shown; counted as bad, both tests fail that mark.*
-
-![Figure 2](figures/fig2.png)
-
-*Figure 2. Both editions as placed, with the blind-test sheets coloured by error, the left sheets (x) and the filing
-faults (arrow from the catalogue's cell to the printed one). Sheet outlines drawn as boxes. Country outlines: Natural
-Earth.*
 
 ### 5.4 What is live
 
@@ -349,8 +351,8 @@ of Jongepier et al. (2016) at series scale: the internal checks were good, and t
 datum parameters that reduce the misfit. That is the right repair when the source is known, but the fit cannot then be
 its own test. We took the shift from one check, compared it with two others that share no input, and then fixed it
 before a blind test on fresh sheets. The written sources came last and agree on the cause and direction, and on two-thirds to four-fifths of
-the size. The SGI knew of the error by 1928 and judged moving the meridians "sans intérêt pratique" at 1:100,000; at
-the scale of today's change studies it is the largest single error in the placement. Affek's warning
+the size. The SGI knew of the error by 1928 and kept the old longitudes to spare itself work "sans intérêt pratique"; the
+Survey of India judged the network "good enough for mapping on 1/100,000 scale". At the scale of today's change studies it is the largest single error in the placement. Affek's warning
 that a datum shift is "very often blamed on inaccuracy of old maps" fits our case: about 500 m of the error that a user
 of these sheets would see is not in the drawing at all.
 
@@ -391,8 +393,8 @@ a dedicated test would need sheets with long east-west features.
 Some second-edition cells hold a whole sheet and two halves of different printings, so rows are not ground. The
 1:50,000 series studied in Lê (2026a) has no absolute check yet and is outside this paper.
 
-*The sources.* The cause rests on two accounts of the time that disagree by 1.5" (about 45 m); the SGI's is checked
-and the Survey of India's against their page images. Neither says which value, if any, the SGI used
+*The sources.* The cause rests on two accounts of the time that disagree by 1.5" (about 45 m); both were read on their page
+images. Neither says which value, if any, the SGI used
 after 1931.
 
 ## 9 Data and code
@@ -408,9 +410,7 @@ after 1931.
 
 ## Use of AI
 
-*As in Lê (2026b): tools named, uses stated, the author responsible. EarthArXiv sets no AI policy; this follows common journal practice.*
-
-- **Assistance.** Claude (Anthropic; Claude Code, model Opus, December 2026) wrote the placement, test-page and scoring
+- **Assistance.** Claude (Anthropic; Claude Code, model Claude Opus 5.5, December 2026) wrote the placement, test-page and scoring
   code, ran the experiments, read the corner kilometre values and margin source notes from crops, ran the literature
   search and drafted this text. The author set the questions, approved every pass rule before it was committed, and
   approved every write to the live site.
