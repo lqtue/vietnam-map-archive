@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "read_at": "2026-12-07T07:13:20.067Z",
+  "shift_m": [
+   480.0,
+   -26.0
+  ],
+  "sheets": 1,
+  "ready": 1,
+  "held": {},
+  "live_now": 0,
+  "added": 1,
+  "live_size_differs": {},
+  "centre_move_m": null,
+  "over_1km": {}
+ },
+ "rows": [
+  {
+   "id": "6b244862-b9c0-4d3c-af24-89f101c50665",
+   "name": "Muong Hun Xieng Hung (W)",
+   "status": "public",
+   "live": false,
+   "held": [],
+   "mask_outside_px": 0
+  }
+ ]
+}

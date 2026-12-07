@@ -1,0 +1,6 @@
+  Muong Hun Xieng Hung (W)             public  25 gcp  bbox [102.209279,21.585565,102.582662,22.043052]
+
+1 ready, 0 refused
+
+Dry run. Nothing was written. Each ready file would get a history copy, a georef_versions row, the live file and its maps row. Re-run with --apply.
+guard (writes refused), requests by host: {"trioykjhhwrruwjsklfo.supabase.co":1,"tiles.maparchive.vn":1}

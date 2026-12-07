@@ -84,6 +84,8 @@ def package():
     live = json.loads((ROOT / "first-325/live-before-write-2026-12-07.json").read_text())
     rows = {r["id"]: r for r in live["first"]}
     P = j2.placements()
+    if ONLY:
+        P = {k: v for k, v in P.items() if k in ONLY}
     pk = OUT / "package"
     if pk.exists():
         shutil.rmtree(pk)
@@ -123,13 +125,19 @@ def package():
     summ = dict(read_at=live["read_at"], shift_m=SHIFT, sheets=len(rep), ready=sum(not r["held"] for r in rep),
                 held={r["name"]: r["held"] for r in rep if r["held"]}, live_now=int(sum(r["live"] for r in rep)),
                 added=int(sum(not r["live"] for r in rep)), live_size_differs={r["name"]: r["live_size_differs"] for r in rep if "live_size_differs" in r},
-                centre_move_m=dict(median=round(float(np.median(mv))), p90=round(float(np.percentile(mv, 90))), over_1km=int((mv > 1000).sum())),
+                centre_move_m=dict(median=round(float(np.median(mv))), p90=round(float(np.percentile(mv, 90))), over_1km=int((mv > 1000).sum())) if len(mv) else None,
                 over_1km={r["name"]: r["move_centre_m"] for r in sorted(rep, key=lambda r: -r.get("move_centre_m", 0)) if r.get("move_centre_m", 0) > 1000})
     (OUT / "package-report.json").write_text(json.dumps({"summary": summ, "rows": rep}, indent=1, ensure_ascii=False))
     print(json.dumps(summ, indent=1, ensure_ascii=False))
 
 
+ONLY = None
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "sheet22":            # one sheet after the catalogue fix -> dryrun-325/sheet22/
+        ONLY, OUT = {"6b244862-b9c0-4d3c-af24-89f101c50665"}, OUT / "sheet22"
+        package()
+        sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == "unshifted":          # the same comparison with no shift -> dryrun-325/unshifted/
         SHIFT, OUT = (0.0, 0.0), OUT / "unshifted"
         main()
