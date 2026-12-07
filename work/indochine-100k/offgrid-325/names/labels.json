@@ -1,0 +1,5 @@
+{"how": "Read by Claude on 7 December from the printed km at the frame corners (top left for W and no-half sheets, top and bottom right for E sheets); absolute km, sign from the sheet's side of the projection centre. Tuệ's own look at Xieng-Khouang (W): 'same but diff frame'.",
+ "match": ["Yên - Minh (E)", "An -Châu (W)", "Ha-Lang", "Cam - Link (E)", "Phu - Tinh - Gia (W)", "Song- Khone (E)", "Prey - Veng (W)", "Ke - Bao (E)", "Ke - Bao (W)"],
+ "move": {"Xieng - Khouang (W)": {"print": "top left 300K / 250K", "cell": [-300.0, 200.0]},
+          "Phu - Diên (W)": {"print": "top left 75K / 250K", "cell": [-75.0, 200.0]}},
+ "hold": {"Pnom Koulen (E)": "right edge prints 150K (cell -187.5); that cell's 2nd-edition sheet is Kralanh (E)"}}

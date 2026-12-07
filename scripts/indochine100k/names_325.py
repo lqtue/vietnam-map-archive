@@ -55,11 +55,22 @@ def prep():
 
 PAGE = """<!doctype html><meta charset=utf-8><title>same ground?</title>
 <style>body{font:15px sans-serif;margin:8px;background:#222;color:#eee}#g{display:flex;gap:8px}#g div{flex:1}
-img{width:100%;height:84vh;object-fit:contain;background:#111}#t{font-size:18px}</style>
+.box{height:84vh;overflow:hidden;background:#111;position:relative;cursor:grab}
+.box img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none}#t{font-size:18px}</style>
 <div id=t></div><div id=g></div>
-<p>Same ground on both (coast, rivers, towns)? <b>y</b> = yes, renamed; <b>n</b> = different ground; <b>u</b> = undo</p>
+<p>Scroll to zoom, drag to move, double-click to reset. Same ground on both (coast, rivers, towns)? <b>y</b> = yes, renamed; <b>n</b> = different ground; <b>u</b> = undo</p>
 <script>let s;function load(){fetch('/state').then(r=>r.json()).then(d=>{s=d;if(d.done){t.textContent='All done. Thank you.';g.innerHTML='';return}
-t.textContent=d.left+' left';g.innerHTML='<div>1st edition: <b>'+d.name+'</b><img src="/pic?k=1"></div><div>2nd edition, same cell: <b>'+d.second_name+'</b><img src="/pic?k=2"></div>'})}
+t.textContent=d.left+' left';g.innerHTML='<div>1st edition: <b>'+d.name+'</b><div class=box><img src="/pic?k=1&s='+d.sheet+'"></div></div><div>2nd edition, same cell: <b>'+d.second_name+'</b><div class=box><img src="/pic?k=2&s='+d.sheet+'"></div></div>';
+document.querySelectorAll('.box').forEach(zoom)})}
+function zoom(b){const im=b.querySelector('img');let z=1,x=0,y=0,drag=null;
+const put=()=>im.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+const fit=()=>{z=Math.min(b.clientWidth/im.naturalWidth,b.clientHeight/im.naturalHeight);x=(b.clientWidth-im.naturalWidth*z)/2;y=0;put()};
+im.onload=fit;b.ondblclick=fit;
+b.onwheel=e=>{e.preventDefault();const r=b.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*0.0015);
+x=mx-(mx-x)*k;y=my-(my-y)*k;z*=k;put()};
+b.onmousedown=e=>{drag=[e.clientX-x,e.clientY-y];b.style.cursor='grabbing'};
+onmouseup=()=>{drag=null;document.querySelectorAll('.box').forEach(q=>q.style.cursor='grab')};
+b.onmousemove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];put()}}}
 function send(a){fetch('/answer',{method:'POST',body:JSON.stringify({sheet:s&&s.sheet,a})}).then(load)}
 onkeydown=e=>{if((e.key=='y'||e.key=='n')&&!s.done)send(e.key);if(e.key=='u')send('u')};load()</script>"""
 
@@ -81,8 +92,7 @@ def serve():
             p = next(d / f"{st['sheet']}.jpg" for d in PICS1 if (d / f"{st['sheet']}.jpg").exists())
         else:
             p = N / "pics" / f"{st['second']}.jpg"
-        im = Image.open(p).convert("RGB"); im.thumbnail((1100, 1500))
-        b = io.BytesIO(); im.save(b, "JPEG", quality=85); return b.getvalue()
+        return p.read_bytes()
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -97,7 +107,7 @@ def serve():
             elif self.path == "/state":
                 self.send(json.dumps(state(), ensure_ascii=False).encode(), "application/json")
             elif self.path.startswith("/pic"):
-                self.send(pic(self.path[-1]), "image/jpeg")
+                self.send(pic(self.path.split("k=")[1][0]), "image/jpeg")
 
         def do_POST(self):
             d = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
