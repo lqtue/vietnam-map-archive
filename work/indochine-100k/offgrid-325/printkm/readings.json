@@ -1,0 +1,1276 @@
+{
+ "how": "Read by Claude, 7 December, from contact sheets sheet-NN.jpg (expected km drawn on each row)",
+ "sheets": {
+  "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3": {
+   "name": "Thât- Khê (W)",
+   "src": "moved",
+   "cell": [
+    0.0,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "f7100a99-105f-4327-bafc-0ba1e36b6ce2": {
+   "name": "Tchépone (E)",
+   "src": "moved",
+   "cell": [
+    37.5,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "0823467d-5f04-44d7-8e90-b0dd7d8f804a": {
+   "name": "Cam- Ranh (W)",
+   "src": "moved",
+   "cell": [
+    300.0,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "79ec6c29-8051-4afa-9ef0-44c428f79395": {
+   "name": "Hanoi (W)",
+   "src": "moved",
+   "cell": [
+    0.0,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "86b44aba-9b6a-4d94-9d75-fca0ce3ef389": {
+   "name": "Phnom - Deck (W)",
+   "src": "moved",
+   "cell": [
+    -150.0,
+    -450.0
+   ],
+   "reading": "agree"
+  },
+  "0cd26d16-2a68-4706-bc25-cd37cff90409": {
+   "name": "Cua - Sot",
+   "src": "moved",
+   "cell": [
+    0.0,
+    150.0
+   ],
+   "reading": "agree"
+  },
+  "4113b924-8e24-4614-bfe2-3df752cf61ae": {
+   "name": "Thanh-Ba (E)",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6": {
+   "name": "Kompong -Cham (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "6d360ba3-fd14-4ee0-9228-1707dd57562b": {
+   "name": "Kompong Thom (E)",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    -500.0
+   ],
+   "reading": "agree"
+  },
+  "8740fc58-5e41-4387-aa9f-66c9e0977644": {
+   "name": "Phnom -Penh (W)",
+   "src": "moved",
+   "cell": [
+    -150.0,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "e31a3d7e-ae24-478b-bd53-8b166b9ef834": {
+   "name": "Ha- Giang (E)",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "f9425582-3d97-4b2c-a2fe-8993b9c09f6a": {
+   "name": "Dong-Hoi (E)",
+   "src": "moved",
+   "cell": [
+    112.5,
+    0.0
+   ],
+   "reading": "agree"
+  },
+  "0b2a324d-9e75-439a-8554-2ece9c30ea0b": {
+   "name": "Hué (W)",
+   "src": "moved",
+   "cell": [
+    150.0,
+    -100.0
+   ],
+   "reading": "agree"
+  },
+  "28e5d86f-6a84-426b-a944-0f4c27c778eb": {
+   "name": "Tây - Ninh (E)",
+   "src": "moved",
+   "cell": [
+    37.5,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "2d9602ee-408c-4cec-8ef2-d7539d42ddfe": {
+   "name": "Viêt- Trì (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "3258f393-e69d-4621-af29-1191ce88851c": {
+   "name": "Són - La (E)",
+   "src": "moved",
+   "cell": [
+    -187.5,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "331d201f-5d94-4635-9739-5dd326a4d496": {
+   "name": "Tuyên- Quang (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "3f82b037-dfbf-41d4-bb81-2b87874238bc": {
+   "name": "Kralanh (W)",
+   "src": "moved",
+   "cell": [
+    -225.0,
+    -400.0
+   ],
+   "reading": "disagree",
+   "printed": "top left 300K / 350K",
+   "printed_cell": [
+    -300.0,
+    -400.0
+   ]
+  },
+  "41b944b2-ab0a-4604-947b-061956f01ee2": {
+   "name": "Lao -Bao (E)",
+   "src": "moved",
+   "cell": [
+    112.5,
+    -100.0
+   ],
+   "reading": "agree"
+  },
+  "5ba27947-0a68-4175-b9f3-85a75336e4c0": {
+   "name": "Bao- Lac (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "6a797234-a42a-4534-ba4d-7b8a56f13eff": {
+   "name": "Mu-Gia (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "75554cca-2864-463e-9a2e-5a436fa49af9": {
+   "name": "Savannakhet",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    -100.0
+   ],
+   "reading": "agree"
+  },
+  "858bcf84-bd8b-4358-94d7-c39644c84276": {
+   "name": "Hué (E)",
+   "src": "moved",
+   "cell": [
+    187.5,
+    -100.0
+   ],
+   "reading": "agree"
+  },
+  "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa": {
+   "name": "Ha-Tinh (W)",
+   "src": "moved",
+   "cell": [
+    0.0,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac": {
+   "name": "Krau - Chmar (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    -550.0
+   ],
+   "reading": "agree"
+  },
+  "a73229cf-7048-4228-8dbf-2724b5d6358f": {
+   "name": "Ha-Tinh (E)",
+   "src": "moved",
+   "cell": [
+    37.5,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49": {
+   "name": "Muong - Het (E)",
+   "src": "moved",
+   "cell": [
+    -187.5,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "cbe53ed1-58c4-4123-9670-8a11dde97fc6": {
+   "name": "Yên-Bay (E)",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "de1e5390-1eaf-4ebf-b247-ab7d290ab54d": {
+   "name": "Hon -Vat",
+   "src": "moved",
+   "cell": [
+    0.0,
+    200.0
+   ],
+   "reading": "agree"
+  },
+  "e2c531ea-7b66-49be-aac6-5de2b085baf6": {
+   "name": "Gia Ray (E)",
+   "src": "moved",
+   "cell": [
+    187.5,
+    -700.0
+   ],
+   "reading": "agree"
+  },
+  "efb843b4-2230-4f0f-924c-7be00abdb335": {
+   "name": "Quang Tri (E)",
+   "src": "moved",
+   "cell": [
+    112.5,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "f02210c2-f72d-46a9-9784-6b88c38ba536": {
+   "name": "Vinh (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    150.0
+   ],
+   "reading": "agree"
+  },
+  "fe62430e-0ba8-42e0-950c-59bb75a83cb8": {
+   "name": "Vinh (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    150.0
+   ],
+   "reading": "agree"
+  },
+  "a563ec9b-5c21-440d-9a2c-09bb33341f0b": {
+   "name": "Viêt - Trì (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "19d4396c-6449-412e-ab17-c253351096f9": {
+   "name": "Pho Bình Gia (E)",
+   "src": "moved",
+   "cell": [
+    37.5,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "1e5b6160-ca9a-457a-aa6a-20cd31797b47": {
+   "name": "Pak-sane (W)",
+   "src": "moved",
+   "cell": [
+    -300.0,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "40a63c9c-bae3-402e-b932-4f92660b56ff": {
+   "name": "Long - Xuyën (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "711f723c-dd45-4852-b337-5b95d4c3400d": {
+   "name": "Ron (E)",
+   "src": "moved",
+   "cell": [
+    37.5,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "87d9f32c-1c86-476b-af1f-ab62ecde50a2": {
+   "name": "Bac - Kan (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "9d2ddd65-c466-4aeb-9576-2c8164120ddf": {
+   "name": "Gia Ray (W)",
+   "src": "moved",
+   "cell": [
+    150.0,
+    -700.0
+   ],
+   "reading": "agree"
+  },
+  "eaf942d9-470c-4adf-b12c-6597df607a16": {
+   "name": "Mahaxay (W)",
+   "src": "moved",
+   "cell": [
+    -75.0,
+    0.0
+   ],
+   "reading": "agree"
+  },
+  "41fbee2b-35bd-4791-8e97-06ed8213387d": {
+   "name": "Mu-Gia (E)",
+   "src": "moved",
+   "cell": [
+    -37.5,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "a37f34c9-f0a2-4cf0-bc62-8be897a4c2ff": {
+   "name": "Van - Yên (E)",
+   "src": "moved",
+   "cell": [
+    -112.5,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "b80a4119-2480-4aa6-937b-96b2f33894f2": {
+   "name": "Muong- Phine (W)",
+   "src": "moved",
+   "cell": [
+    0.0,
+    -100.0
+   ],
+   "reading": "agree"
+  },
+  "01895e7a-033d-4263-b1b6-f582a1152802": {
+   "name": "My - Tho (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "062006ba-0ae0-49be-9491-41eb8004baa8": {
+   "name": "Porong (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -500.0
+   ],
+   "reading": "agree"
+  },
+  "076e8bb9-2914-4502-a85f-8eaa6c12f73e": {
+   "name": "Tam - Ky (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -200.0
+   ],
+   "reading": "agree"
+  },
+  "09cbc4a5-dae2-41f1-ba3f-097106975994": {
+   "name": "Trang - Bang (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -700.0
+   ],
+   "reading": "agree"
+  },
+  "0ce803a8-8dcb-4aca-8b07-9ea60071e97e": {
+   "name": "Krau- Chmar (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -550.0
+   ],
+   "reading": "agree"
+  },
+  "0d8f077a-916a-49ad-a015-d99f1ddc0d0d": {
+   "name": "Dong-Hoi (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    0.0
+   ],
+   "reading": "agree"
+  },
+  "137019d6-29f3-48bf-90e2-a270eff533a0": {
+   "name": "Phu - My (W)",
+   "src": "on-grid",
+   "cell": [
+    300.0,
+    -350.0
+   ],
+   "reading": "agree"
+  },
+  "13c46626-ec75-4dbc-a117-fbb9fa85565e": {
+   "name": "Pha-Lane (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "14b5e9c9-cfba-4764-881c-f5a6027138c6": {
+   "name": "Kon - tum (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -350.0
+   ],
+   "reading": "agree"
+  },
+  "14d25f66-bc76-4f3d-8812-5c4df694deac": {
+   "name": "Hon-Gio",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "185cc073-18a4-42be-826d-c6a02fb17277": {
+   "name": "Saravane (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -200.0
+   ],
+   "reading": "agree"
+  },
+  "1acdba18-814c-431e-be1d-2dd78b26529d": {
+   "name": "Dalat (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "1c72e59e-9a04-460b-aabc-5d7a154df3db": {
+   "name": "Van - Yên (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "1cc01b6d-fb57-41e9-82be-51b1ff4cf576": {
+   "name": "Pha-Lane (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "21d9bfd5-4a1f-4773-a9c7-a047138e0f10": {
+   "name": "Tam - Ky (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -200.0
+   ],
+   "reading": "agree"
+  },
+  "26ab0e48-cd8c-4ab7-ad30-dc91cae40670": {
+   "name": "Ban-Poung",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "28566824-7c09-45cd-8a6f-69a03d7d2b90": {
+   "name": "Oudong (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "3088c85a-4e5d-4adb-a6d9-400525506076": {
+   "name": "Son - Tây (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5": {
+   "name": "Phu - Nho-Quan (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "34ef3598-8406-4f43-b5cf-42373df0610f": {
+   "name": "Rach - Gia (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    -800.0
+   ],
+   "reading": "agree"
+  },
+  "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba": {
+   "name": "Trang- Bang (E)",
+   "src": "on-grid",
+   "cell": [
+    37.5,
+    -700.0
+   ],
+   "reading": "agree"
+  },
+  "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd": {
+   "name": "Thât- Khê (E)",
+   "src": "on-grid",
+   "cell": [
+    37.5,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "42fcdb33-d461-4285-af3d-dd07f49b236f": {
+   "name": "Kon - tum (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -350.0
+   ],
+   "reading": "agree"
+  },
+  "446bed8d-1934-4d8d-a13b-aa7849bab45a": {
+   "name": "Phat-Diêm (E)",
+   "src": "on-grid",
+   "cell": [
+    37.5,
+    300.0
+   ],
+   "reading": "agree"
+  },
+  "447742a8-a489-43a1-93c9-a4a41d07c10e": {
+   "name": "Phong - Thô (W)",
+   "src": "on-grid",
+   "cell": [
+    -300.0,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "487d48ce-4c9b-467f-80a7-e0f99cd03d65": {
+   "name": "Phu - Tinh - Gia (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    250.0
+   ],
+   "reading": "agree"
+  },
+  "4891053d-8b36-4842-b705-1b7243c03d5d": {
+   "name": "Pa -Kha (W)",
+   "src": "on-grid",
+   "cell": [
+    -225.0,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "4e7cac73-256c-4231-8ed4-bd9057c137a6": {
+   "name": "Xuyên- Moc (W)",
+   "src": "on-grid",
+   "cell": [
+    150.0,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "4f388ac7-35b6-415e-90af-a0e05475b5be": {
+   "name": "Nam- Dinh (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "5454a767-0c05-4f9a-8d17-4db899c76569": {
+   "name": "Tây - Ninh (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "58bb9367-2c02-42d5-96ca-498337bb7b5b": {
+   "name": "Ba -Xa (W)",
+   "src": "on-grid",
+   "cell": [
+    150.0,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "59e9bd38-a561-4701-b001-04c36e35ace6": {
+   "name": "Nam - Dinh (E)",
+   "src": "on-grid",
+   "cell": [
+    37.5,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "5a12144b-a171-4d42-9b3e-484b58f72643": {
+   "name": "Phiafay (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -300.0
+   ],
+   "reading": "agree"
+  },
+  "5a9491f7-0a8e-46d1-bde5-69ce046335bc": {
+   "name": "Tchépone (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d": {
+   "name": "Hon -Dau (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4": {
+   "name": "Mon - Cay (W)",
+   "src": "on-grid",
+   "cell": [
+    150.0,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "5e00f655-6cd5-4383-9db6-11fc42d5f8fc": {
+   "name": "Ban - Mé - Thuot (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -500.0
+   ],
+   "reading": "agree"
+  },
+  "60bc0dd7-fec5-4736-94b1-f26bcb233562": {
+   "name": "Kompong- Sralao (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -350.0
+   ],
+   "reading": "agree",
+   "note": "top y printed 300 (flat-top 3, looks like 5); 14.1 N fits 300"
+  },
+  "636afdbe-2d0d-4295-8a9f-6ce9ef025034": {
+   "name": "Hon - Quan (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd": {
+   "name": "Hà - Giang (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "6e2228cc-8381-438e-ba77-15dd7d9662ba": {
+   "name": "Yên -Bay (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "705f1ee9-7898-4567-934a-c98f4adb0c1e": {
+   "name": "Bac - Kan (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "73beda89-8d01-491f-ae5e-db14163cb7a7": {
+   "name": "Pak-Hin-Boun (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4": {
+   "name": "Son - Tây (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "78e814df-07ec-4006-85d3-cde3a70d9224": {
+   "name": "Kompong-Cham (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "79a34e70-836d-4691-8eec-3b5371feb925": {
+   "name": "Quang Tri (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "7be8a136-5263-4e8c-9aea-5fdf712de542": {
+   "name": "Lang Son (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    500.0
+   ],
+   "reading": "agree",
+   "note": "km labels placed the other way round (550 across, 75 up); values match"
+  },
+  "7e18a262-cd46-4be7-841e-2667c097970a": {
+   "name": "Hai -Phong (E)",
+   "src": "on-grid",
+   "cell": [
+    112.5,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3": {
+   "name": "Cheo - Reo (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -450.0
+   ],
+   "reading": "agree"
+  },
+  "85cce041-aece-449d-9a19-20e4d74ba2aa": {
+   "name": "Lang - Son (E)",
+   "src": "on-grid",
+   "cell": [
+    112.5,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "8d33887c-7e7f-49dc-8c67-a1280bef9bb4": {
+   "name": "Angkor (W)",
+   "src": "on-grid",
+   "cell": [
+    -225.0,
+    -450.0
+   ],
+   "reading": "agree"
+  },
+  "8d96b643-9a73-421c-ae92-67601fd3c4d6": {
+   "name": "Kam-Keut (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "9843602c-a0d1-41b9-9431-97a4579636a9": {
+   "name": "Angkor (E)",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    -450.0
+   ],
+   "reading": "agree"
+  },
+  "987e53c0-e9c0-421f-9794-98a6ab3fb4db": {
+   "name": "Rach- Gia (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    -800.0
+   ],
+   "reading": "agree"
+  },
+  "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6": {
+   "name": "Sisophon (E)",
+   "src": "on-grid",
+   "cell": [
+    -337.5,
+    -400.0
+   ],
+   "reading": "agree",
+   "note": "top y printed 350 (flat-top 3)"
+  },
+  "9cbf096c-4c6a-41f3-a6d1-db27b601545e": {
+   "name": "Luc- An- Chau (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "9f3d7f8f-e3b6-4222-a912-f012bccc9324": {
+   "name": "Paksane (E)",
+   "src": "on-grid",
+   "cell": [
+    -262.5,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "a04a2c88-6847-4483-8694-752082101a2e": {
+   "name": "Nha - Trang (W)",
+   "src": "on-grid",
+   "cell": [
+    300.0,
+    -550.0
+   ],
+   "reading": "agree"
+  },
+  "a05f4196-8fab-4229-87bc-e2e5d5222c92": {
+   "name": "Hon - Dau (E)",
+   "src": "on-grid",
+   "cell": [
+    112.5,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "a2104ba5-a3d6-491b-b877-a91b56902a84": {
+   "name": "Kompong Thom (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    -500.0
+   ],
+   "reading": "agree"
+  },
+  "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93": {
+   "name": "Prey - Veng (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "a3bf28bc-65ae-47db-9902-56dcc49e0f3a": {
+   "name": "Thanh -Hoa (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    300.0
+   ],
+   "reading": "agree"
+  },
+  "a8d7f718-e5d5-4d1a-8862-dc74231dca44": {
+   "name": "Ha - Tiên (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "aa072191-861f-43a8-a1f3-c77baf5acc59": {
+   "name": "Ban - Mé - Thuot (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -500.0
+   ],
+   "reading": "agree"
+  },
+  "b0c0941c-cee2-4641-8717-b0c1014422d0": {
+   "name": "Ha- Tiên (W)",
+   "src": "on-grid",
+   "cell": [
+    -150.0,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "b16b2c17-4d4d-458f-995c-ecd09d8589ba": {
+   "name": "Borikhane (W)",
+   "src": "on-grid",
+   "cell": [
+    -225.0,
+    150.0
+   ],
+   "reading": "agree",
+   "note": "printed on the false origin 700 W / 1000 S (475, 1200); matches"
+  },
+  "b3a2b6cf-fc44-4722-98a1-904cae863c8b": {
+   "name": "Tourane (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -150.0
+   ],
+   "reading": "agree"
+  },
+  "bb1a2d57-a049-4bd8-9cc4-f5f04f0872db": {
+   "name": "Phong - Thô (E)",
+   "src": "on-grid",
+   "cell": [
+    -262.5,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f": {
+   "name": "Oudong (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "c2291893-4d17-4370-a25e-075016f4db68": {
+   "name": "Cheo - Reo (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -450.0
+   ],
+   "reading": "agree"
+  },
+  "c450a73b-a98a-45c5-9a32-e24f12bb4b7c": {
+   "name": "Huong Khé (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    100.0
+   ],
+   "reading": "agree"
+  },
+  "c5fe64ef-62fb-4e30-a525-166259681009": {
+   "name": "Muong - May (E)",
+   "src": "on-grid",
+   "cell": [
+    -262.5,
+    150.0
+   ],
+   "reading": "agree"
+  },
+  "c612a2a9-691c-4ba1-9520-0f38d3bfaf57": {
+   "name": "Tu - Lê (E)",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "c8af856b-9d1f-4c2c-8054-b638fd28126d": {
+   "name": "Lao - Kay (E)",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    550.0
+   ],
+   "reading": "agree"
+  },
+  "c8f3ed4d-ff3d-4096-833e-656e6473a3ec": {
+   "name": "Phat -Diêm (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    300.0
+   ],
+   "reading": "agree"
+  },
+  "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7": {
+   "name": "Pa -Kha (E)",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    600.0
+   ],
+   "reading": "agree"
+  },
+  "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81": {
+   "name": "Thanh-Hoa (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    300.0
+   ],
+   "reading": "agree"
+  },
+  "cf029676-c4d9-4552-ba71-720c530b702b": {
+   "name": "Hon Quan (E)",
+   "src": "on-grid",
+   "cell": [
+    112.5,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "d13824cc-ee41-49e8-bb2c-df77dcb32465": {
+   "name": "Van Trinh",
+   "src": "on-grid",
+   "cell": [
+    150.0,
+    -50.0
+   ],
+   "reading": "agree"
+  },
+  "d5048941-9e76-4054-9b8a-7dac86e679db": {
+   "name": "Khong (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -350.0
+   ],
+   "reading": "agree"
+  },
+  "d51c7031-b35a-4f11-8085-66bbcb4aed54": {
+   "name": "Pho Bình Gia (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    500.0
+   ],
+   "reading": "agree"
+  },
+  "d56304d8-2f43-4943-8827-2bef96277ff3": {
+   "name": "Ban - Tur (E)",
+   "src": "on-grid",
+   "cell": [
+    262.5,
+    -400.0
+   ],
+   "reading": "agree"
+  },
+  "d60287ef-6904-49ab-8ec6-e24a648d25cb": {
+   "name": "Pak-Hin-Boun (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    50.0
+   ],
+   "reading": "agree"
+  },
+  "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d": {
+   "name": "Phu - Nho-Quan (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    350.0
+   ],
+   "reading": "agree"
+  },
+  "d86e53a5-038b-4586-ba36-457d236f221a": {
+   "name": "Cap St. Jacques (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "db37ae35-e0ed-4dab-8449-070e79955de7": {
+   "name": "Phnom - Penh (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    -650.0
+   ],
+   "reading": "agree"
+  },
+  "dea7e283-8eff-4c6a-b9f2-9f23b1373be6": {
+   "name": "Dalat (W)",
+   "src": "on-grid",
+   "cell": [
+    225.0,
+    -600.0
+   ],
+   "reading": "agree"
+  },
+  "e60aef9c-381a-4e1e-863f-a5a4704ba6cb": {
+   "name": "Borikhane (E)",
+   "src": "on-grid",
+   "cell": [
+    -187.5,
+    150.0
+   ],
+   "reading": "agree",
+   "note": "printed on the false origin (512.5, 550, 1200); matches"
+  },
+  "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67": {
+   "name": "Can - Tho (W)",
+   "src": "on-grid",
+   "cell": [
+    -75.0,
+    -800.0
+   ],
+   "reading": "agree"
+  },
+  "efe53260-9710-4513-b4af-8485e9c64f72": {
+   "name": "Pak - Song (W)",
+   "src": "on-grid",
+   "cell": [
+    0.0,
+    -250.0
+   ],
+   "reading": "agree"
+  },
+  "f364df16-c729-43cd-ad9c-85703085a684": {
+   "name": "Battambang (E)",
+   "src": "on-grid",
+   "cell": [
+    -262.5,
+    -450.0
+   ],
+   "reading": "agree",
+   "note": "later print, false origin (475 kms, 600 kms); matches"
+  },
+  "f38da67e-97fa-4049-9f0d-cac08ad81203": {
+   "name": "Són - La (W)",
+   "src": "on-grid",
+   "cell": [
+    -225.0,
+    450.0
+   ],
+   "reading": "agree"
+  },
+  "f41b75cf-e555-47e4-bc7e-c0299db15622": {
+   "name": "Long - Xuyën (E)",
+   "src": "on-grid",
+   "cell": [
+    -37.5,
+    -750.0
+   ],
+   "reading": "agree"
+  },
+  "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e": {
+   "name": "Hai -Phong (W)",
+   "src": "on-grid",
+   "cell": [
+    75.0,
+    400.0
+   ],
+   "reading": "agree"
+  },
+  "fb91658a-b6f7-4b7a-80d5-c8db7d66a811": {
+   "name": "Kompong - Chhnang (E)",
+   "src": "on-grid",
+   "cell": [
+    -112.5,
+    -550.0
+   ],
+   "reading": "agree"
+  },
+  "fbe07d12-2977-48bd-a332-b40b159b7145": {
+   "name": "Xuyên- Moc (E)",
+   "src": "on-grid",
+   "cell": [
+    187.5,
+    -750.0
+   ],
+   "reading": "agree"
+  }
+ }
+}

@@ -160,5 +160,20 @@ def names():
 _extra_taken = {}
 
 
+def printfix():
+    """Kralanh (W) and Pnom Koulen (E) to the cells their printed km give (printkm/readings.json, names/labels.json)."""
+    global _extra_taken
+    O2 = ROOT / "offgrid-325"
+    fr = {k: v["frame"] for k, v in json.loads((O2 / "found-snapped.json").read_text()).items() if v["frame"]}
+    ids = {v["name"]: k for k, v in json.loads((O2 / "found-snapped.json").read_text()).items()}
+    over = {ids["Kralanh (W)"]: [-300.0, -400.0], ids["Pnom Koulen (E)"]: [-187.5, -400.0]}
+    _extra_taken = {}
+    for f in ["move-test15.json", "move-eye.json", "move-click17.json", "move-names.json"]:
+        for r in json.loads((O2 / f).read_text())["rows"]:
+            if not r["held"] and r["id"] not in over:
+                _extra_taken.setdefault(tuple(r["cell"]), []).append(r["name"] + " (moved)")
+    run({i: fr[i] for i in over}, "move-printfix.json", cell_override=over, name_settled=set(over))
+
+
 if __name__ == "__main__":
-    {"test15": test15, "eye": eye, "click17": click17, "names": names}[sys.argv[1]]()
+    {"test15": test15, "eye": eye, "click17": click17, "names": names, "printfix": printfix}[sys.argv[1]]()
