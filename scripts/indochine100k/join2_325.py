@@ -113,6 +113,9 @@ def prep_odd():
     P = placements()
     src = {"join4-325": ROOT / "rest12/place.json", "join5-325": ROOT / "last4/place.json"}.get(J.name, O / "odd7/place.json")
     odd = [r["id"] for r in json.loads(src.read_text()) if not r.get("held")]
+    if J.name == "join6-325":
+        src = ROOT / "last4/place.json"
+        odd = [r["id"] for r in json.loads(src.read_text()) if r["name"] == "Ron (W)" and not r.get("held")]
     pairs, seen = [], set()
     for a in odd:
         ra = P[a]["rect"]
@@ -234,7 +237,7 @@ def render():
 
 
 def serve():
-    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823, "join5-325": 8825}.get(J.name, 8821)
+    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823, "join5-325": 8825, "join6-325": 8826}.get(J.name, 8821)
     j1.serve()
 
 
@@ -245,4 +248,6 @@ if __name__ == "__main__":
         J = ROOT / "join4-325"
     if len(sys.argv) > 2 and sys.argv[2] == "last":
         J = ROOT / "join5-325"
+    if len(sys.argv) > 2 and sys.argv[2] == "ron":
+        J = ROOT / "join6-325"
     {"prep_odd": prep_odd, "prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()
