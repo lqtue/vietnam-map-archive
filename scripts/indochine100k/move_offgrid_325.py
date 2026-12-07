@@ -36,8 +36,9 @@ def cell_corners(c):
     return {"top left": [x, y + CH], "top right": [x + CW, y + CH], "bottom right": [x + CW, y], "bottom left": [x, y]}
 
 
-def run(frames, out_name):
-    """frames: {sheet id: {corner: [half px x, y]}}"""
+def run(frames, out_name, cell_override=None, name_settled=()):
+    """frames: {sheet id: {corner: [half px x, y]}}; cell_override: {id: cell} from the printed km;
+    name_settled: ids whose name check is settled by the printed km (labels.json)."""
     live = json.loads((ROOT / "first-325/live.json").read_text())
     meta = {s["id"]: s for s in live["first"]}
     G = json.loads((ROOT / "place-61-325/grid-place.json").read_text())
@@ -51,15 +52,19 @@ def run(frames, out_name):
     for r in G["live_159"]:
         if r["worst_km"] <= pg.SNAP and r["id"] not in frames:
             taken.setdefault(tuple(r["cell"]), []).append(r["name"] + " (live, on grid)")
+    for c, v in _extra_taken.items():
+        taken.setdefault(c, []).extend(v)
     rows = []
     for sid, f in frames.items():
         m = meta[sid]
-        cell = tuple(c159[sid]["cell"])
+        cell = tuple((cell_override or {}).get(sid, c159[sid]["cell"]))
         row = dict(id=sid, name=m["name"], number=m["sheet_number"], half=m["sheet_half"], cell=cell, held=[], notes=[])
         if not v3.shape_ok(f):
             row["held"].append("1 odd frame")
         sec = cells2.get(cell, [])
-        if not sec:
+        if sid in name_settled:
+            row["notes"].append(f"2 settled by the printed km (cell has {sec})")
+        elif not sec:
             row["notes"].append("2 no 2nd-edition sheet in cell")
         elif norm(m["name"]) not in {norm(n) for n in sec}:
             row["held"].append(f"2 name: cell has {sec}")
@@ -133,5 +138,27 @@ def click17():
     run({s: r["frame"] for s, r in P.items() if len(r.get("frame", {})) == 4}, "move-click17.json")
 
 
+def names():
+    """The 12 name holds, settled by the printed corner km (offgrid-325/names/labels.json). Other moved sheets count as taken."""
+    O2 = ROOT / "offgrid-325"
+    lab = json.loads((O2 / "names" / "labels.json").read_text())
+    fr = {k: v["frame"] for k, v in json.loads((O2 / "found-snapped.json").read_text()).items() if v["frame"]}
+    fr.update({k: v["frame"] for k, v in json.loads((O2 / "click" / "points.json").read_text())["sheets"].items()})
+    ids = {r["name"]: r["sheet"] for r in json.loads((O2 / "names" / "list.json").read_text())["sheets"]}
+    use = lab["match"] + list(lab["move"])
+    over = {ids[n]: lab["move"][n]["cell"] for n in lab["move"]}
+    # sheets placed by the other moved sets are taken too
+    global _extra_taken
+    _extra_taken = {}
+    for f in ["move-test15.json", "move-eye.json", "move-click17.json"]:
+        for r in json.loads((O2 / f).read_text())["rows"]:
+            if not r["held"]:
+                _extra_taken.setdefault(tuple(r["cell"]), []).append(r["name"] + " (moved)")
+    run({ids[n]: fr[ids[n]] for n in use}, "move-names.json", cell_override=over, name_settled={ids[n] for n in use})
+
+
+_extra_taken = {}
+
+
 if __name__ == "__main__":
-    {"test15": test15, "eye": eye, "click17": click17}[sys.argv[1]]()
+    {"test15": test15, "eye": eye, "click17": click17, "names": names}[sys.argv[1]]()
