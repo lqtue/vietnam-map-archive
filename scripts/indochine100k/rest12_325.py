@@ -21,6 +21,9 @@ NINE = ["Ron (W)", "Vang - Vieng (W)", "Phu - Diên (E)", "Ban Sot (E)", "Stung 
         "Vang - Vieng (E)", "Kralanh (E)", "Xieng - Thouang (E)"]
 
 
+STEPPED = ["Vang - Vieng (W)"]      # frame steps out: Tuệ clicks every corner where it turns (7 December)
+
+
 def nine():
     L = {o["name"]: o for o in json.loads((W / "list.json").read_text())}
     return [dict(sheet=L[n]["id"], name=n, half=L[n].get("half")) for n in NINE]
@@ -81,7 +84,7 @@ def click():
     _links()
     F = json.loads((R / "found.json").read_text())
     A = json.loads((R / "eye.json").read_text())["answers"] if (R / "eye.json").exists() else {}
-    rows = [dict(sheet=s, name=v["name"]) for s, v in F.items() if not v["frame"] or A.get(s) == "n"]
+    rows = [dict(sheet=s, name=v["name"], **({"extra": True} if v["name"] in STEPPED else {})) for s, v in F.items() if not v["frame"] or A.get(s) == "n"]
     (R / "click").mkdir(parents=True, exist_ok=True)
     (R / "click/draw.json").write_text(json.dumps(dict(sheets=rows), indent=1, ensure_ascii=False))
     vt.T, vt.PICS = R / "click", R / "pictures"

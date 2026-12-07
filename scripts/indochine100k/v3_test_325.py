@@ -85,14 +85,15 @@ PAGE = """<!doctype html><meta charset=utf-8><title>corners</title>
 <h3 id=t></h3>
 <p>Click the <b id=c></b> corner of the map frame: the innermost corner where the map drawing starts (inside the thick
 double line and the barred band). Not visible here? Click the small picture to move. <span class=k>n</span> cannot see it
-&nbsp;<span class=k>u</span> undo</p>
+&nbsp;<span class=k>u</span> undo <span id=x></span></p>
 <div id=v><img id=big width=800 height=800></div><div id=th><img id=ti><div id=box></div></div>
 <script>
 let s=null,cx=0,cy=0;
 function load(){fetch('/state').then(r=>r.json()).then(d=>{s=d;if(d.done){document.getElementById('t').textContent='All done. Thank you.';
  document.getElementById('big').style.display='none';document.getElementById('th').style.display='none';return}
- document.getElementById('t').textContent=`${d.name} · corner ${d.k} of 4 · ${d.left} sheets left (this one included)`;
- document.getElementById('c').textContent=d.corner;cx=d.aim[0];cy=d.aim[1];draw();
+ document.getElementById('t').textContent=`${d.name} · corner ${d.k} of ${d.of} · ${d.left} sheets left (this one included)`;
+ document.getElementById('c').textContent=d.corner;
+ document.getElementById('x').innerHTML=d.extra?' &nbsp;<b>Extra corner:</b> click any other corner where the frame turns (step corners), one at a time; <span class=k>d</span> no more extra corners':'';cx=d.aim[0];cy=d.aim[1];draw();
  document.getElementById('ti').src='/thumb?id='+d.id})}
 function draw(){const x0=Math.round(cx-400),y0=Math.round(cy-400);s.x0=x0;s.y0=y0;
  document.getElementById('big').src=`/crop?id=${s.id}&x=${x0}&y=${y0}`;
@@ -102,7 +103,7 @@ document.getElementById('big').onclick=e=>{const r=e.target.getBoundingClientRec
 document.getElementById('ti').onclick=e=>{const r=e.target.getBoundingClientRect(),k=s.size[0]/r.width;cx=(e.clientX-r.left)*k;cy=(e.clientY-r.top)*k;draw()};
 function post(b){fetch('/click',{method:'POST',body:JSON.stringify(b)}).then(load)}
 document.onkeydown=e=>{const k=e.key.toLowerCase();if(!s||s.done)return;
- if(k==='n')post({id:s.id,corner:s.corner,xy:null});if(k==='u')post({undo:true})};
+ if(k==='n')post({id:s.id,corner:s.corner,xy:null});if(k==='d'&&s.extra)post({id:s.id,extras_done:true});if(k==='u')post({undo:true})};
 load();
 </script>"""
 
@@ -111,6 +112,8 @@ def serve():
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     from PIL import Image
     order = [r["sheet"] for r in draw()["sheets"]]
+    extra = {r["sheet"] for r in draw()["sheets"] if r.get("extra")}
+    EXTRAS = [f"extra {i}" for i in range(1, 13)]
     names = {r["sheet"]: r["name"] for r in draw()["sheets"]}
     mg = margins()
     F = T / "points.json"
@@ -126,17 +129,22 @@ def serve():
     def state():
         for n, sid in enumerate(order):
             rec = P["sheets"].setdefault(sid, {"name": names[sid], "frame": {}, "skipped": []})
-            todo = [c for c in CORNERS if c not in rec["frame"] and c not in rec["skipped"]]
+            allc = CORNERS + (EXTRAS if sid in extra and not rec.get("extras_done") else [])
+            todo = [c for c in allc if c not in rec["frame"] and c not in rec["skipped"]]
             if not todo:
                 continue
             c = todo[0]
             w, h = pic(sid).size
+            if c.startswith("extra"):
+                last = rec["frame"][P["log"][-1][1]] if P["log"] and P["log"][-1][0] == sid and P["log"][-1][1] in rec["frame"] else [w / 2, h / 2]
+                return dict(id=sid, name=names[sid], corner=c, k=allc.index(c) + 1, of=f"4 + extras", aim=list(last), size=[w, h],
+                            tw=TW, left=len(order) - n, extra=True)
             base = {"top left": (mg[0] * w, mg[1] * h), "top right": (mg[2] * w, mg[1] * h),
                     "bottom right": (mg[2] * w, mg[3] * h), "bottom left": (mg[0] * w, mg[3] * h)}
             off = np.mean([np.array(rec["frame"][k]) - base[k] for k in rec["frame"]], 0) if rec["frame"] else np.zeros(2)
             aim = np.array(base[c]) + off
-            return dict(id=sid, name=names[sid], corner=c, k=CORNERS.index(c) + 1, aim=aim.tolist(), size=[w, h], tw=TW,
-                        left=len(order) - n)
+            return dict(id=sid, name=names[sid], corner=c, k=CORNERS.index(c) + 1, of=4, aim=aim.tolist(), size=[w, h], tw=TW,
+                        left=len(order) - n, extra=False)
         return dict(done=True)
 
     class H(BaseHTTPRequestHandler):
@@ -173,9 +181,14 @@ def serve():
                 if P["log"]:
                     sid, c = P["log"].pop()
                     rec = P["sheets"][sid]
+                    if c == "__extras_done":
+                        rec.pop("extras_done", None)
                     rec["frame"].pop(c, None)
                     if c in rec["skipped"]:
                         rec["skipped"].remove(c)
+            elif d.get("extras_done"):
+                P["sheets"][d["id"]]["extras_done"] = True
+                P["log"].append([d["id"], "__extras_done"])
             else:
                 rec = P["sheets"][d["id"]]
                 if d["xy"] is None:
