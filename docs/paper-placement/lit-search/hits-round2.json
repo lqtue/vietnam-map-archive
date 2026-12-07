@@ -1,0 +1,2333 @@
+{
+ "Blakemore Harley concepts in the history of cartography": [
+  {
+   "id": "https://openalex.org/W2217363077",
+   "doi": null,
+   "title": "HARLEY and BLAKEMORE, Concepts in the History of Cartography: A Review and Perspective",
+   "publication_year": 1981,
+   "cited_by_count": 1,
+   "primary_location": {
+    "id": "pmh:oai:archivaria.ca:article/10925",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://archivaria.ca/index.php/archivaria/article/view/10925",
+    "pdf_url": "https://archivaria.ca/index.php/archivaria/article/download/10925/11856",
+    "source": {
+     "id": "https://openalex.org/S185286239",
+     "display_name": "Archivaria",
+     "issn_l": "0318-6954",
+     "issn": [
+      "0318-6954",
+      "1923-6409"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "canadian-journals",
+      "jufo-1",
+      "norway-1",
+      "poland-40",
+      "russia-white-list-3"
+     ],
+     "host_organization": "https://openalex.org/P4310313057",
+     "host_organization_name": "Association of Canadian Archivists",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310313057"
+     ],
+     "host_organization_lineage_names": [
+      "Association of Canadian Archivists"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "0318-6954",
+    "raw_type": "info:eu-repo/semantics/article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2313028759",
+   "doi": "https://doi.org/10.4200/jjhg1948.45.156",
+   "title": "Contemporary Trends in the History of Cartography",
+   "publication_year": 1993,
+   "cited_by_count": 2,
+   "primary_location": {
+    "id": "doi:10.4200/jjhg1948.45.156",
+    "doi": "https://doi.org/10.4200/jjhg1948.45.156",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.4200/jjhg1948.45.156",
+    "pdf_url": "https://www.jstage.jst.go.jp/article/jjhg1948/45/2/45_2_156/_pdf",
+    "source": {
+     "id": "https://openalex.org/S2764805623",
+     "display_name": "Japanese Journal of Human Geography",
+     "issn_l": "0018-7216",
+     "issn": [
+      "0018-7216",
+      "1883-4086"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-4"
+     ],
+     "host_organization": "https://openalex.org/P4310313596",
+     "host_organization_name": "The Human Geographical Society of Japan",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310313596"
+     ],
+     "host_organization_lineage_names": [
+      "The Human Geographical Society of Japan"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Japanese Journal of Human Geography",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4256718300",
+   "doi": "https://doi.org/10.1080/00690805.1982.10438197",
+   "title": "The history of topographical maps: symbols, pictures and surveys, P.D.A. Harvey, Thames and Hudson, London, 1980. 190 x 260mm., 199 pages (with index), 106 figures, 10 colour plates. ISBN 0 500 24105 8.Concepts in the history of cartography: a review and perspective, M.J. Blakemore and J.B. Harley, Cartographies, Volume 17, Number 4, University of Toronto, 1980. 170 x 250 mm., vi and 120 pages, 35 figures. Paperback. ISSN 0317-7173. ISBN 0 919870 26 0",
+   "publication_year": 1982,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "doi:10.1080/00690805.1982.10438197",
+    "doi": "https://doi.org/10.1080/00690805.1982.10438197",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1080/00690805.1982.10438197",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S2764637449",
+     "display_name": "Cartography",
+     "issn_l": "0069-0805",
+     "issn": [
+      "0069-0805"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core"
+     ],
+     "host_organization": "https://openalex.org/P4310320547",
+     "host_organization_name": "Taylor & Francis",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320547",
+      "https://openalex.org/P4310320449"
+     ],
+     "host_organization_lineage_names": [
+      "Taylor & Francis",
+      "Informa"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Cartography",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2075904191",
+   "doi": "https://doi.org/10.14714/cp51.393",
+   "title": "Putting “Cartography” into the History of Cartography: Arthur H. Robinson, David Woodward, and the Creation of a Discipline",
+   "publication_year": 2005,
+   "cited_by_count": 82,
+   "primary_location": {
+    "id": "doi:10.14714/cp51.393",
+    "doi": "https://doi.org/10.14714/cp51.393",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.14714/cp51.393",
+    "pdf_url": "https://cartographicperspectives.org/index.php/journal/article/download/cp51-edney/pdf",
+    "source": {
+     "id": "https://openalex.org/S4210168636",
+     "display_name": "Cartographic Perspectives",
+     "issn_l": "1048-9053",
+     "issn": [
+      "1048-9053"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "jufo-1",
+      "norway-1",
+      "poland-40",
+      "russia-white-list-2",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/I4405266293",
+     "host_organization_name": "North American Cartographic Information Society",
+     "host_organization_lineage": [
+      "https://openalex.org/I4405266293"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": "cc-by-nc-nd",
+    "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Cartographic Perspectives",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W142038552",
+   "doi": null,
+   "title": "Mapping Eastern Europe: Cartography and Art History",
+   "publication_year": 2013,
+   "cited_by_count": 6,
+   "primary_location": {
+    "id": "mag:142038552",
+    "doi": null,
+    "is_oa": false,
+    "landing_page_url": "https://docs.lib.purdue.edu/artlas/vol2/iss2/3/",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4306503201",
+     "display_name": "Artl@s Bulletin",
+     "issn_l": null,
+     "issn": [
+      "2264-2668"
+     ],
+     "is_oa": false,
+     "is_in_doaj": true,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "doaj",
+      "jufo-1",
+      "vabb-shw"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": null,
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "Artl@s Bulletin",
+    "raw_type": null
+   }
+  },
+  {
+   "id": "https://openalex.org/W2298860877",
+   "doi": null,
+   "title": "Recent Trends in the History of Cartography: A Selective, Annotated Bibliography to the English-Language Literature",
+   "publication_year": 2007,
+   "cited_by_count": 20,
+   "primary_location": {
+    "id": "pmh:oai:oaktrust.library.tamu.edu:1969.1/129196",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://hdl.handle.net/1969.1/129196",
+    "pdf_url": "https://oaktrust.library.tamu.edu/bitstream/1969.1/129196/1/b6.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306400291",
+     "display_name": "OakTrust (Texas A&M University Libraries)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I91045830",
+     "host_organization_name": "Texas A&M University",
+     "host_organization_lineage": [
+      "https://openalex.org/I91045830"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": "other-oa",
+    "license_id": "https://openalex.org/licenses/other-oa",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "Article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2243239503",
+   "doi": null,
+   "title": "The cartography of capitalism: Cartographic evidence for the emergence of the capitalist world -system in early modern Europe",
+   "publication_year": 2007,
+   "cited_by_count": 3,
+   "primary_location": {
+    "id": "pmh:oai:oaktrust.library.tamu.edu:1969.1/ETD-TAMU-2075",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://hdl.handle.net/1969.1/ETD-TAMU-2075",
+    "pdf_url": "https://oaktrust.library.tamu.edu/bitstreams/c8e6fe1e-e509-4934-860d-e229d15521c2/download",
+    "source": {
+     "id": "https://openalex.org/S4306400291",
+     "display_name": "OakTrust (Texas A&M University Libraries)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I91045830",
+     "host_organization_name": "Texas A&M University",
+     "host_organization_lineage": [
+      "https://openalex.org/I91045830"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "Thesis"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2113828494",
+   "doi": "https://doi.org/10.1017/s0269889709990068",
+   "title": "Mountains Made in Switzerland: Facts and Concerns in Nineteenth-Century Cartography",
+   "publication_year": 2009,
+   "cited_by_count": 15,
+   "primary_location": {
+    "id": "doi:10.1017/s0269889709990068",
+    "doi": "https://doi.org/10.1017/s0269889709990068",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1017/s0269889709990068",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S7273216",
+     "display_name": "Science in Context",
+     "issn_l": "0269-8897",
+     "issn": [
+      "0269-8897",
+      "1474-0664"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "erih-plus",
+      "jufo-2",
+      "medline",
+      "norway-2",
+      "poland-70",
+      "russia-white-list-2",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310311721",
+     "host_organization_name": "Cambridge University Press",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310311721",
+      "https://openalex.org/P4310311702"
+     ],
+     "host_organization_lineage_names": [
+      "Cambridge University Press",
+      "University of Cambridge"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Science in Context",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2087663698",
+   "doi": "https://doi.org/10.1177/030913258801200404",
+   "title": "Cartography and geographic information systems",
+   "publication_year": 1988,
+   "cited_by_count": 29,
+   "primary_location": {
+    "id": "doi:10.1177/030913258801200404",
+    "doi": "https://doi.org/10.1177/030913258801200404",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1177/030913258801200404",
+    "pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/030913258801200404",
+    "source": {
+     "id": "https://openalex.org/S193412822",
+     "display_name": "Progress in Human Geography",
+     "issn_l": "0309-1325",
+     "issn": [
+      "0309-1325",
+      "1477-0288"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "dongbi-a",
+      "erih-plus",
+      "jufo-3",
+      "norway-2",
+      "poland-200",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310320017",
+     "host_organization_name": "SAGE Publishing",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320017"
+     ],
+     "host_organization_lineage_names": [
+      "SAGE Publishing"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Progress in Human Geography",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W12325971",
+   "doi": "https://doi.org/10.1007/978-3-642-19088-9_13",
+   "title": "Theoretical Frameworks for the Study of Journalistic Maps: South American Borders in the Brazilian Press",
+   "publication_year": 2011,
+   "cited_by_count": 2,
+   "primary_location": {
+    "id": "doi:10.1007/978-3-642-19088-9_13",
+    "doi": "https://doi.org/10.1007/978-3-642-19088-9_13",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1007/978-3-642-19088-9_13",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4210190054",
+     "display_name": "Lecture notes in geoinformation and cartography",
+     "issn_l": "1863-2246",
+     "issn": [
+      "1863-2246",
+      "1863-2351"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "jufo-1",
+      "norway-1"
+     ],
+     "host_organization": "https://openalex.org/P4310319965",
+     "host_organization_name": "Springer Nature",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319965"
+     ],
+     "host_organization_lineage_names": [
+      "Springer Nature"
+     ],
+     "type": "book series"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Lecture Notes in Geoinformation and Cartography",
+    "raw_type": "book-chapter"
+   }
+  }
+ ],
+ "Indian 1960 datum Vietnam transformation parameters": [
+  {
+   "id": "https://openalex.org/W7127853347",
+   "doi": null,
+   "title": "Handbook for transformation of datums, projections, grids and common coordinate systems",
+   "publication_year": 1996,
+   "cited_by_count": 8,
+   "primary_location": {
+    "id": "pmh:oai:erdc-library.erdc.dren.mil:11681/11310",
+    "doi": null,
+    "is_oa": false,
+    "landing_page_url": "https://hdl.handle.net/11681/11310",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4306402652",
+     "display_name": "US Army Corps of Engineers: Engineer Research and Development Center (Knowledge Core)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "This Digital Resource was created from scans of the Print Resource",
+    "raw_type": "Report"
+   }
+  },
+  {
+   "id": "https://openalex.org/W1749783849",
+   "doi": null,
+   "title": "Handbook for Transformation of Datums, Projections, Grids, and Common Coordinate Systems",
+   "publication_year": 1996,
+   "cited_by_count": 7,
+   "primary_location": {
+    "id": "mag:1749783849",
+    "doi": null,
+    "is_oa": false,
+    "landing_page_url": "https://apps.dtic.mil/dtic/tr/fulltext/u2/a478730.pdf",
+    "pdf_url": null,
+    "source": null,
+    "license": null,
+    "license_id": null,
+    "version": null,
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": null
+   }
+  },
+  {
+   "id": "https://openalex.org/W4415938188",
+   "doi": "https://doi.org/10.1088/1748-9326/ae1bbe",
+   "title": "Large-scale historical land use mapping in Vietnam and Laos using military topographic maps",
+   "publication_year": 2025,
+   "cited_by_count": 2,
+   "primary_location": {
+    "id": "doi:10.1088/1748-9326/ae1bbe",
+    "doi": "https://doi.org/10.1088/1748-9326/ae1bbe",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1088/1748-9326/ae1bbe",
+    "pdf_url": "https://iopscience.iop.org/article/10.1088/1748-9326/ae1bbe/pdf",
+    "source": {
+     "id": "https://openalex.org/S139338987",
+     "display_name": "Environmental Research Letters",
+     "issn_l": "1748-9326",
+     "issn": [
+      "1748-9326"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "dongbi-b",
+      "jufo-3",
+      "ki-jl-1",
+      "norway-2",
+      "oarl",
+      "poland-140",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310320083",
+     "host_organization_name": "IOP Publishing",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320083",
+      "https://openalex.org/P4310311669"
+     ],
+     "host_organization_lineage_names": [
+      "IOP Publishing",
+      "Institute of Physics"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Environmental Research Letters",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W7119510694",
+   "doi": "https://doi.org/10.1017/wsc.2025.10083",
+   "title": "Weed community structure and similarity across jackfruit orchards in Vinh Long Province, Mekong Delta, Vietnam",
+   "publication_year": 2026,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "doi:10.1017/wsc.2025.10083",
+    "doi": "https://doi.org/10.1017/wsc.2025.10083",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1017/wsc.2025.10083",
+    "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/02CE61D106A81928A209303D4CEFB271/S0043174525100830a.pdf/div-class-title-weed-community-structure-and-similarity-across-jackfruit-orchards-in-vinh-long-province-mekong-delta-vietnam-div.pdf",
+    "source": {
+     "id": "https://openalex.org/S78839210",
+     "display_name": "Weed Science",
+     "issn_l": "0043-1745",
+     "issn": [
+      "0043-1745",
+      "1550-2759"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "dongbi-c",
+      "jufo-1",
+      "norway-1",
+      "poland-70",
+      "russia-white-list-1"
+     ],
+     "host_organization": "https://openalex.org/P4310311721",
+     "host_organization_name": "Cambridge University Press",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310311721",
+      "https://openalex.org/P4310311702"
+     ],
+     "host_organization_lineage_names": [
+      "Cambridge University Press",
+      "University of Cambridge"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Weed Science",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4320927123",
+   "doi": "https://doi.org/10.37256/redr.3120221245",
+   "title": "Impact of Expanding Coal Industry on the Regional Environment in an Indian Coal-Belt - A Case Study from Jharkhand, India",
+   "publication_year": 2022,
+   "cited_by_count": 4,
+   "primary_location": {
+    "id": "doi:10.37256/redr.3120221245",
+    "doi": "https://doi.org/10.37256/redr.3120221245",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.37256/redr.3120221245",
+    "pdf_url": "https://ojs.wiserpub.com/index.php/REDR/article/download/1245/890",
+    "source": {
+     "id": "https://openalex.org/S4210217441",
+     "display_name": "Regional Economic Development Research",
+     "issn_l": "2717-6002",
+     "issn": [
+      "2717-6002",
+      "2717-6010"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core"
+     ],
+     "host_organization": "https://openalex.org/P4404679567",
+     "host_organization_name": "Universal Wiser Publisher Pte. Ltd",
+     "host_organization_lineage": [
+      "https://openalex.org/P4404679567"
+     ],
+     "host_organization_lineage_names": [
+      "Universal Wiser Publisher Pte. Ltd"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Regional Economic Development Research",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W1886142694",
+   "doi": null,
+   "title": "Agro-ecological assessment of Phonxay district, Louang Phrabang province, Lao PDR : a minor field study",
+   "publication_year": 2005,
+   "cited_by_count": 12,
+   "primary_location": {
+    "id": "pmh:oai:lup-student-papers.lub.lu.se:1333226",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "http://lup.lub.lu.se/student-papers/record/1333226",
+    "pdf_url": "https://lup.lub.lu.se/student-papers/record/1333226/file/1333227.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306402420",
+     "display_name": "Lund University Publications Student Papers (Lund University)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I187531555",
+     "host_organization_name": "Lund University",
+     "host_organization_lineage": [
+      "https://openalex.org/I187531555"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "H1"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4388079535",
+   "doi": "https://doi.org/10.3390/w15213805",
+   "title": "Spatiotemporal Analysis of Future Precipitation Changes in the Huaihe River Basin Based on the NEX-GDDP-CMIP6 Dataset and Monitoring Data",
+   "publication_year": 2023,
+   "cited_by_count": 11,
+   "primary_location": {
+    "id": "doi:10.3390/w15213805",
+    "doi": "https://doi.org/10.3390/w15213805",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/w15213805",
+    "pdf_url": "https://www.mdpi.com/2073-4441/15/21/3805/pdf?version=1698731920",
+    "source": {
+     "id": "https://openalex.org/S134216166",
+     "display_name": "Water",
+     "issn_l": "2073-4441",
+     "issn": [
+      "2073-4441"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "cwts-core",
+      "norway-1",
+      "poland-100",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Water",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4220922817",
+   "doi": "https://doi.org/10.3390/w14050823",
+   "title": "Vulnerability and Risk Assessment to Climate Change in Sagar Island, India",
+   "publication_year": 2022,
+   "cited_by_count": 77,
+   "primary_location": {
+    "id": "doi:10.3390/w14050823",
+    "doi": "https://doi.org/10.3390/w14050823",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/w14050823",
+    "pdf_url": "https://www.mdpi.com/2073-4441/14/5/823/pdf?version=1646564983",
+    "source": {
+     "id": "https://openalex.org/S134216166",
+     "display_name": "Water",
+     "issn_l": "2073-4441",
+     "issn": [
+      "2073-4441"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "cwts-core",
+      "norway-1",
+      "poland-100",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Water",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4367625808",
+   "doi": "https://doi.org/10.3390/su15097398",
+   "title": "Assessing Coastal Land-Use and Land-Cover Change Dynamics Using Geospatial Techniques",
+   "publication_year": 2023,
+   "cited_by_count": 52,
+   "primary_location": {
+    "id": "doi:10.3390/su15097398",
+    "doi": "https://doi.org/10.3390/su15097398",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/su15097398",
+    "pdf_url": "https://www.mdpi.com/2071-1050/15/9/7398/pdf?version=1683355710",
+    "source": {
+     "id": "https://openalex.org/S10134376",
+     "display_name": "Sustainability",
+     "issn_l": "2071-1050",
+     "issn": [
+      "2071-1050"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "poland-100",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainability",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2793076825",
+   "doi": "https://doi.org/10.24355/dbbs.084-201606281002-0",
+   "title": "Improved downscaling of meteorological data for hydrological modelling in the tropics under climate change",
+   "publication_year": 2016,
+   "cited_by_count": 4,
+   "primary_location": {
+    "id": "pmh:oai:publikationsserver.tu-braunschweig.de:dbbs_mods_00063525",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.24355/dbbs.084-201606281002-0",
+    "pdf_url": "https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00042612/Diss_Thanh_NguyenTien.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306402617",
+     "display_name": "Digitale Bibliothek Braunschweig (Verbundzentrale Göttingen (VZG))",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I4210149878",
+     "host_organization_name": "Verbundzentrale des GBV",
+     "host_organization_lineage": [
+      "https://openalex.org/I4210149878"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "",
+    "raw_type": "dissertation"
+   }
+  }
+ ],
+ "Hanoi 1972 datum VN-2000 transformation": [
+  {
+   "id": "https://openalex.org/W4292732805",
+   "doi": "https://doi.org/10.5281/zenodo.4495127",
+   "title": "Bibliotheksstrukturen in Vietnam: Eine kartographische Momentaufnahme der Bibliothekslandschaft im Kontext der Bemühungen um die Implementierung internationaler Bibliotheksstandards",
+   "publication_year": 2009,
+   "cited_by_count": 1,
+   "primary_location": {
+    "id": "pmh:doi:10.5281/zenodo.4495127",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://zenodo.org/record/4495128",
+    "pdf_url": "https://zenodo.org/records/4495128/files/Diplomarbeit_Dietrich_Trung_Dobis_Final_29_08_09_2.pdf",
+    "source": null,
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "Dissertation"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3133136587",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-493-500",
+   "title": "ASSESSMENT OF THE POSSIBILITY OF USING PEAT-DIATOMITE IMPROVER IN THE DEVELOPMENT OF MEASURES FOR THE ENVIRONMENTAL REHABILITATION OF DISTURBED ECOSYSTEMS",
+   "publication_year": 2020,
+   "cited_by_count": 2,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-493-500",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-493-500",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-493-500",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-493-500",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3131033871",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-523-531",
+   "title": "VARIABILITY OF WINTER EXTREME LOW TEMPERATURES OF THE SURFACE AIR LAYER IN THE LAKE SEVAN BASIN (ARMENIA)",
+   "publication_year": 2020,
+   "cited_by_count": 6,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-523-531",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-523-531",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-523-531",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-523-531",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3133030075",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-510-515",
+   "title": "UNDERGROUND MINING EQUIPMENT KITS COAL IN SHALLOW BEDS",
+   "publication_year": 2020,
+   "cited_by_count": 18,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-510-515",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-510-515",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-510-515",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-510-515",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3129548496",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-600-608",
+   "title": "MONITORING OF THE DYNAMIC STATE OF AUTONOMOUS HEAVY PLATFORMS ON THE QUARRY ROUTES OF MINING ENTERPRISES",
+   "publication_year": 2020,
+   "cited_by_count": 17,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-600-608",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-600-608",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-600-608",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-600-608",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3131486689",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-516-522",
+   "title": "MANAGEMENT COMPETENCY AND ENTREPRENEURIAL INTENTION OF THE 60-YOUNG VILLAGERS IN A PART OF SLOPE OF MT. ARJUNA EAST JAVA INDONESIA",
+   "publication_year": 2020,
+   "cited_by_count": 17,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-516-522",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-516-522",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-516-522",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-516-522",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3129519276",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-583-591",
+   "title": "POTENTIAL FOR ELECTRIC CONSUMPTION MANAGEMENT IN THE CONDITIONS OF AN ISOLATED ENERGY SYSTEM IN A REMOTE POPULATION",
+   "publication_year": 2020,
+   "cited_by_count": 11,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-583-591",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-583-591",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-583-591",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-583-591",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3131214549",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-501-509",
+   "title": "UAV PHOTOGRAMMETRY-BASED FOR OPEN PIT COAL MINE LARGE SCALE MAPPING, CASE STUDIES IN CAM PHA CITY, VIETNAM",
+   "publication_year": 2020,
+   "cited_by_count": 9,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-501-509",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-501-509",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-501-509",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-501-509",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3131329767",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-592-599",
+   "title": "PERSPECTIVES OF APPLYING WEBRTC FOR REMOTE-CONTROLLED MINING EQUIPMENT",
+   "publication_year": 2020,
+   "cited_by_count": 4,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-592-599",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-592-599",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-592-599",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-592-599",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3131305470",
+   "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-609-619",
+   "title": "INTERDISCIPLINARY ASPECTS OF SUSTAINABLE DEVELOPMENT OF MOUNTAIN TERRITORIES: THE ROLE OF SOCIO-CULTURAL FACTORS",
+   "publication_year": 2020,
+   "cited_by_count": 1,
+   "primary_location": {
+    "id": "doi:10.21177/1998-4502-2020-12-4-609-619",
+    "doi": "https://doi.org/10.21177/1998-4502-2020-12-4-609-619",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21177/1998-4502-2020-12-4-609-619",
+    "pdf_url": "https://doi.org/10.21177/1998-4502-2020-12-4-609-619",
+    "source": {
+     "id": "https://openalex.org/S4210223550",
+     "display_name": "Sustainable Development of Mountain Territories",
+     "issn_l": "1998-4502",
+     "issn": [
+      "1998-4502",
+      "2499-975X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "poland-20",
+      "russia-white-list-2"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Sustainable Development of Mountain Territories",
+    "raw_type": "journal-article"
+   }
+  }
+ ],
+ "Timár Molnár datum second military survey Habsburg georeferencing": [
+  {
+   "id": "https://openalex.org/W2025694456",
+   "doi": "https://doi.org/10.7163/gpol.2013.30",
+   "title": "Georeferencing of historical maps using GIS, as exemplified by the Austrian Military Surveys of Galicia",
+   "publication_year": 2013,
+   "cited_by_count": 93,
+   "primary_location": {
+    "id": "doi:10.7163/gpol.2013.30",
+    "doi": "https://doi.org/10.7163/gpol.2013.30",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.7163/gpol.2013.30",
+    "pdf_url": "https://rcin.org.pl/igipz/Content/40957/PDF/WA51_58447_r2013-t86-no4_G-Polonica-Affek.pdf",
+    "source": {
+     "id": "https://openalex.org/S4210197142",
+     "display_name": "Geographia Polonica",
+     "issn_l": "0016-7282",
+     "issn": [
+      "0016-7282",
+      "2300-7362"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "doaj",
+      "dongbi-c",
+      "erih-plus",
+      "jufo-1",
+      "norway-1",
+      "poland-100",
+      "russia-white-list-1"
+     ],
+     "host_organization": "https://openalex.org/P4310320547",
+     "host_organization_name": "Taylor & Francis",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320547",
+      "https://openalex.org/P4310320449"
+     ],
+     "host_organization_lineage_names": [
+      "Taylor & Francis",
+      "Informa"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by-sa",
+    "license_id": "https://openalex.org/licenses/cc-by-sa",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Geographia Polonica",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4412450903",
+   "doi": "https://doi.org/10.3390/ijgi14070274",
+   "title": "Airborne Lidar Refines Georeferencing Austro-Hungarian Maps from the First and Second Military Surveys",
+   "publication_year": 2025,
+   "cited_by_count": 2,
+   "primary_location": {
+    "id": "doi:10.3390/ijgi14070274",
+    "doi": "https://doi.org/10.3390/ijgi14070274",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/ijgi14070274",
+    "pdf_url": "https://www.mdpi.com/2220-9964/14/7/274/pdf?version=1752581576",
+    "source": {
+     "id": "https://openalex.org/S2764431341",
+     "display_name": "ISPRS International Journal of Geo-Information",
+     "issn_l": "2220-9964",
+     "issn": [
+      "2220-9964"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "jufo-1",
+      "ki-jl-1",
+      "norway-1",
+      "oarl",
+      "poland-70",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ISPRS International Journal of Geo-Information",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4378619200",
+   "doi": "https://doi.org/10.3390/ijgi12060220",
+   "title": "Possible Projection of the First Military Survey of the Habsburg Empire in Lower Austria and Hungary (Late 18th Century)—An Improvement in Fitting Historical Topographic Maps to Modern Cartographic Systems",
+   "publication_year": 2023,
+   "cited_by_count": 12,
+   "primary_location": {
+    "id": "doi:10.3390/ijgi12060220",
+    "doi": "https://doi.org/10.3390/ijgi12060220",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/ijgi12060220",
+    "pdf_url": "https://www.mdpi.com/2220-9964/12/6/220/pdf?version=1685601997",
+    "source": {
+     "id": "https://openalex.org/S2764431341",
+     "display_name": "ISPRS International Journal of Geo-Information",
+     "issn_l": "2220-9964",
+     "issn": [
+      "2220-9964"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "jufo-1",
+      "ki-jl-1",
+      "norway-1",
+      "oarl",
+      "poland-70",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ISPRS International Journal of Geo-Information",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2183614989",
+   "doi": null,
+   "title": "Geodetic datums of the Italian cadastral systems",
+   "publication_year": 2011,
+   "cited_by_count": 8,
+   "primary_location": {
+    "id": "pmh:oai:iris.uniroma1.it:11573/354559",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "http://hdl.handle.net/11573/354559",
+    "pdf_url": "https://iris.uniroma1.it/bitstream/11573/354559/1/Timar_Geodetic-datums_2011.pdf",
+    "source": {
+     "id": "https://openalex.org/S4377196107",
+     "display_name": "IRIS Research product catalog (Sapienza University of Rome)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": "other-oa",
+    "license_id": "https://openalex.org/licenses/other-oa",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "info:eu-repo/semantics/article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2072608259",
+   "doi": "https://doi.org/10.1007/s12518-013-0103-y",
+   "title": "A new methodology to manage Italian geodetic datums of the cadastral systems and of the historic maps",
+   "publication_year": 2013,
+   "cited_by_count": 7,
+   "primary_location": {
+    "id": "doi:10.1007/s12518-013-0103-y",
+    "doi": "https://doi.org/10.1007/s12518-013-0103-y",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1007/s12518-013-0103-y",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S159647955",
+     "display_name": "Applied Geomatics",
+     "issn_l": "1866-928X",
+     "issn": [
+      "1866-928X",
+      "1866-9298"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "cwts-core",
+      "dongbi-d",
+      "jufo-1",
+      "poland-100",
+      "russia-white-list-2"
+     ],
+     "host_organization": "https://openalex.org/P4310319900",
+     "host_organization_name": "Springer Science+Business Media",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319900",
+      "https://openalex.org/P4310319965"
+     ],
+     "host_organization_lineage_names": [
+      "Springer Science+Business Media",
+      "Springer Nature"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Applied Geomatics",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4400485568",
+   "doi": "https://doi.org/10.3390/ijgi13070249",
+   "title": "Methodology of Mosaicking and Georeferencing for Multi-Sheet Early Maps with Irregular Cuts Using the Example of the Topographic Chart of the Kingdom of Poland",
+   "publication_year": 2024,
+   "cited_by_count": 8,
+   "primary_location": {
+    "id": "doi:10.3390/ijgi13070249",
+    "doi": "https://doi.org/10.3390/ijgi13070249",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/ijgi13070249",
+    "pdf_url": "https://www.mdpi.com/2220-9964/13/7/249/pdf?version=1720605729",
+    "source": {
+     "id": "https://openalex.org/S2764431341",
+     "display_name": "ISPRS International Journal of Geo-Information",
+     "issn_l": "2220-9964",
+     "issn": [
+      "2220-9964"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "jufo-1",
+      "ki-jl-1",
+      "norway-1",
+      "oarl",
+      "poland-70",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ISPRS International Journal of Geo-Information",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3158753396",
+   "doi": null,
+   "title": "Land cover changes since the 19th century detected from historic maps for environmental applications: toward a “CORINE 1800” project?",
+   "publication_year": 2021,
+   "cited_by_count": 1,
+   "primary_location": {
+    "id": "pmh:oai:iris.unibs.it:11379/544157",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "http://hdl.handle.net/11379/544157",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4306400804",
+     "display_name": "Institutional Research Information System (Università degli Studi di Brescia)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I66752286",
+     "host_organization_name": "University of Milano-Bicocca",
+     "host_organization_lineage": [
+      "https://openalex.org/I66752286"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": "other-oa",
+    "license_id": "https://openalex.org/licenses/other-oa",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "info:eu-repo/semantics/conferenceObject"
+   }
+  },
+  {
+   "id": "https://openalex.org/W7242603969",
+   "doi": "https://doi.org/10.55023/issn.1786-271x.2026-020",
+   "title": "Application of field survey investigation methods in a deserted medieval village in Tolna county, Hungary",
+   "publication_year": 2026,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "doi:10.55023/issn.1786-271x.2026-020",
+    "doi": "https://doi.org/10.55023/issn.1786-271x.2026-020",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.55023/issn.1786-271x.2026-020",
+    "pdf_url": "https://doi.org/10.55023/issn.1786-271x.2026-020",
+    "source": {
+     "id": "https://openalex.org/S4387280457",
+     "display_name": "Archeometriai Műhely",
+     "issn_l": "1786-271X",
+     "issn": [
+      "1786-271X"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "poland-20",
+      "russia-white-list-2",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310315465",
+     "host_organization_name": "Hungarian National Museum",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310315465"
+     ],
+     "host_organization_lineage_names": [
+      "Hungarian National Museum"
+     ],
+     "type": "journal"
+    },
+    "license": "other-oa",
+    "license_id": "https://openalex.org/licenses/other-oa",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Archeometriai Műhely",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2090298516",
+   "doi": "https://doi.org/10.5194/hess-17-4589-2013",
+   "title": "Historic maps as a data source for socio-hydrology: a case study of the Lake Balaton wetland system, Hungary",
+   "publication_year": 2013,
+   "cited_by_count": 80,
+   "primary_location": {
+    "id": "doi:10.5194/hess-17-4589-2013",
+    "doi": "https://doi.org/10.5194/hess-17-4589-2013",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.5194/hess-17-4589-2013",
+    "pdf_url": "https://hess.copernicus.org/articles/17/4589/2013/hess-17-4589-2013.pdf",
+    "source": {
+     "id": "https://openalex.org/S93121129",
+     "display_name": "Hydrology and earth system sciences",
+     "issn_l": "1027-5606",
+     "issn": [
+      "1027-5606",
+      "1607-7938"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "dongbi-b",
+      "jufo-2",
+      "norway-2",
+      "oarl",
+      "poland-140",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310313756",
+     "host_organization_name": "Copernicus Publications",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310313756"
+     ],
+     "host_organization_lineage_names": [
+      "Copernicus Publications"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Hydrology and Earth System Sciences",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2790442352",
+   "doi": "https://doi.org/10.17738/ajes.2017.0016",
+   "title": "The Anina (Steierdorf) coal mining district in Banat (Romania) on some old geological maps (1850–1884)",
+   "publication_year": 2018,
+   "cited_by_count": 4,
+   "primary_location": {
+    "id": "doi:10.17738/ajes.2017.0016",
+    "doi": "https://doi.org/10.17738/ajes.2017.0016",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.17738/ajes.2017.0016",
+    "pdf_url": "https://doi.org/10.17738/ajes.2017.0016",
+    "source": {
+     "id": "https://openalex.org/S36583286",
+     "display_name": "Mitteilungen der Österreichischen Geologischen Gesellschaft/Austrian journal of earth sciences",
+     "issn_l": "0251-7493",
+     "issn": [
+      "0251-7493",
+      "2072-7151"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "dongbi-c",
+      "jufo-1",
+      "norway-1",
+      "poland-40",
+      "russia-white-list-2"
+     ],
+     "host_organization": "https://openalex.org/P4310317888",
+     "host_organization_name": "Austrian Geological Society",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310317888"
+     ],
+     "host_organization_lineage_names": [
+      "Austrian Geological Society"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Austrian Journal of Earth Sciences",
+    "raw_type": "journal-article"
+   }
+  }
+ ],
+ "Indochina triangulation Hanoi origin longitude": [
+  {
+   "id": "https://openalex.org/W2626522656",
+   "doi": null,
+   "title": "Using Digital and Historical Gazetteers to Geocode French Airborne Operations during the French Indochina War.",
+   "publication_year": 2015,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "pmh:oai:etd.ohiolink.edu:kent1417696951",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "http://rave.ohiolink.edu/etdc/view?acc_num=kent1417696951",
+    "pdf_url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=kent1417696951&disposition=inline",
+    "source": {
+     "id": "https://openalex.org/S4377196344",
+     "display_name": "OhioLink ETD Center (Ohio Library and Information Network)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I4210155183",
+     "host_organization_name": "Ohio Library and Information Network",
+     "host_organization_lineage": [
+      "https://openalex.org/I4210155183"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "http://rave.ohiolink.edu/etdc/view?acc_num=kent1417696951",
+    "raw_type": "text"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4385756353",
+   "doi": "https://doi.org/10.7494/geol.2023.49.2.175",
+   "title": "3D Block Modelling of the Sin Quyen IOCG Deposit, North Vietnam",
+   "publication_year": 2023,
+   "cited_by_count": 3,
+   "primary_location": {
+    "id": "doi:10.7494/geol.2023.49.2.175",
+    "doi": "https://doi.org/10.7494/geol.2023.49.2.175",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.7494/geol.2023.49.2.175",
+    "pdf_url": "https://journals.agh.edu.pl/geol/article/download/4850/2919",
+    "source": {
+     "id": "https://openalex.org/S4210178769",
+     "display_name": "Geology Geophysics & Environment",
+     "issn_l": "0138-0974",
+     "issn": [
+      "0138-0974",
+      "2299-8004",
+      "2353-0782",
+      "2353-0790"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "ddh",
+      "doaj",
+      "dongbi-c",
+      "norway-1",
+      "poland-100",
+      "russia-white-list-3"
+     ],
+     "host_organization": "https://openalex.org/P4310317504",
+     "host_organization_name": "AGH University of Science and Technology",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310317504"
+     ],
+     "host_organization_lineage_names": [
+      "AGH University of Science and Technology"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Geology, Geophysics and Environment",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2276859580",
+   "doi": null,
+   "title": "Tectonic deformation and earthquake hazard in Northwestern Vietnam inferred from GPS observations",
+   "publication_year": 2014,
+   "cited_by_count": 3,
+   "primary_location": {
+    "id": "pmh:oai:irdb.nii.ac.jp:01152:0001461272",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://nagoya.repo.nii.ac.jp/records/18129",
+    "pdf_url": "https://nagoya.repo.nii.ac.jp/record/18129/files/o7071_thesis.pdf",
+    "source": {
+     "id": "https://openalex.org/S7407056385",
+     "display_name": "Institutional Repositories DataBase (IRDB)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I184597095",
+     "host_organization_name": "National Institute of Informatics",
+     "host_organization_lineage": [
+      "https://openalex.org/I184597095"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "doctoral thesis"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4413520998",
+   "doi": "https://doi.org/10.1145/3763231",
+   "title": "Digital Gazetteers: Review and Prospects for Place Name Knowledge Bases",
+   "publication_year": 2025,
+   "cited_by_count": 8,
+   "primary_location": {
+    "id": "doi:10.1145/3763231",
+    "doi": "https://doi.org/10.1145/3763231",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3763231",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3763231",
+    "source": {
+     "id": "https://openalex.org/S157921468",
+     "display_name": "ACM Computing Surveys",
+     "issn_l": "0360-0300",
+     "issn": [
+      "0360-0300",
+      "1557-7341"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "dongbi-a",
+      "jufo-3",
+      "ki-jl-2",
+      "norway-2",
+      "poland-200",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310319798",
+     "host_organization_name": "Association for Computing Machinery",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319798"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computing Machinery"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ACM Computing Surveys",
+    "raw_type": "journal-article"
+   }
+  }
+ ],
+ "Bonne projection historical map georeferencing Paris meridian": [
+  {
+   "id": "https://openalex.org/W3138972400",
+   "doi": null,
+   "title": "The first geodetic map of the Grand Duchy of Tuscany georeferencing and applicated studies",
+   "publication_year": 2020,
+   "cited_by_count": 4,
+   "primary_location": {
+    "id": "pmh:oai:usiena-air.unisi.it:11365/1126154",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "http://e-perimetron.org",
+    "pdf_url": "http://hdl.handle.net/11365/1126154",
+    "source": {
+     "id": "https://openalex.org/S4377196319",
+     "display_name": "Use Siena air (University of Siena)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I102064193",
+     "host_organization_name": "University of Siena",
+     "host_organization_lineage": [
+      "https://openalex.org/I102064193"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": "other-oa",
+    "license_id": "https://openalex.org/licenses/other-oa",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "",
+    "raw_type": "info:eu-repo/semantics/article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4400485568",
+   "doi": "https://doi.org/10.3390/ijgi13070249",
+   "title": "Methodology of Mosaicking and Georeferencing for Multi-Sheet Early Maps with Irregular Cuts Using the Example of the Topographic Chart of the Kingdom of Poland",
+   "publication_year": 2024,
+   "cited_by_count": 8,
+   "primary_location": {
+    "id": "doi:10.3390/ijgi13070249",
+    "doi": "https://doi.org/10.3390/ijgi13070249",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/ijgi13070249",
+    "pdf_url": "https://www.mdpi.com/2220-9964/13/7/249/pdf?version=1720605729",
+    "source": {
+     "id": "https://openalex.org/S2764431341",
+     "display_name": "ISPRS International Journal of Geo-Information",
+     "issn_l": "2220-9964",
+     "issn": [
+      "2220-9964"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "anvur-class-a",
+      "anvur-scientific",
+      "cwts-core",
+      "doaj",
+      "jufo-1",
+      "ki-jl-1",
+      "norway-1",
+      "oarl",
+      "poland-70",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ISPRS International Journal of Geo-Information",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W2563994638",
+   "doi": "https://doi.org/10.15835/buasvmcn-hort:11624",
+   "title": "First Maps for the Systematic Registration of Property in the Kingdom of Romania",
+   "publication_year": 2016,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "doi:10.15835/buasvmcn-hort:11624",
+    "doi": "https://doi.org/10.15835/buasvmcn-hort:11624",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.15835/buasvmcn-hort:11624",
+    "pdf_url": "https://journals.usamvcluj.ro/index.php/horticulture/article/download/11624/10087",
+    "source": {
+     "id": "https://openalex.org/S2738259759",
+     "display_name": "Bulletin of University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca Horticulture",
+     "issn_l": "1843-5254",
+     "issn": [
+      "1843-5254",
+      "1843-5394",
+      "2457-1415"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "doaj"
+     ],
+     "host_organization": "https://openalex.org/P4310314673",
+     "host_organization_name": "AcademicPres",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310314673",
+      "https://openalex.org/P4310314595"
+     ],
+     "host_organization_lineage_names": [
+      "AcademicPres",
+      "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by-nc-nd",
+    "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Bulletin of University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca. Horticulture",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W7170191539",
+   "doi": "https://doi.org/10.64898/2026.07.22.736859",
+   "title": "Maps of historical forests in France and their temporal continuity since the first half of the 19 th century",
+   "publication_year": 2026,
+   "cited_by_count": 1,
+   "primary_location": {
+    "id": "doi:10.64898/2026.07.22.736859",
+    "doi": "https://doi.org/10.64898/2026.07.22.736859",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.64898/2026.07.22.736859",
+    "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2026/07/23/2026.07.22.736859.full.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306402567",
+     "display_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I2750212522",
+     "host_organization_name": "Cold Spring Harbor Laboratory",
+     "host_organization_lineage": [
+      "https://openalex.org/I2750212522"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": "bioRxiv",
+    "raw_type": "posted-content"
+   }
+  },
+  {
+   "id": "https://openalex.org/W3114052894",
+   "doi": "https://doi.org/10.21861/hgg.2020.82.02.02",
+   "title": "The Croatian Islands on maps in André Thevet's Le Grand Insulaire et Pilotage",
+   "publication_year": 2020,
+   "cited_by_count": 9,
+   "primary_location": {
+    "id": "doi:10.21861/hgg.2020.82.02.02",
+    "doi": "https://doi.org/10.21861/hgg.2020.82.02.02",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.21861/hgg.2020.82.02.02",
+    "pdf_url": "https://hrcak.srce.hr/file/361923",
+    "source": {
+     "id": "https://openalex.org/S4210187597",
+     "display_name": "Hrvatski geografski glasnik/Croatian Geographical Bulletin",
+     "issn_l": "0016-7258",
+     "issn": [
+      "0016-7258",
+      "1331-5854",
+      "1848-6401"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "ddh",
+      "doaj",
+      "dongbi-c",
+      "poland-40",
+      "russia-white-list-3"
+     ],
+     "host_organization": "https://openalex.org/P4310314831",
+     "host_organization_name": "Croatian Dairy Union",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310314831"
+     ],
+     "host_organization_lineage_names": [
+      "Croatian Dairy Union"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Hrvatski geografski glasnik/Croatian Geographical Bulletin",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4229061983",
+   "doi": "https://doi.org/10.3390/geographies2020017",
+   "title": "On Finding a Projected Coordinate Reference System",
+   "publication_year": 2022,
+   "cited_by_count": 15,
+   "primary_location": {
+    "id": "doi:10.3390/geographies2020017",
+    "doi": "https://doi.org/10.3390/geographies2020017",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3390/geographies2020017",
+    "pdf_url": "https://www.mdpi.com/2673-7086/2/2/17/pdf?version=1651723398",
+    "source": {
+     "id": "https://openalex.org/S4210219530",
+     "display_name": "Geographies",
+     "issn_l": "2673-7086",
+     "issn": [
+      "2673-7086"
+     ],
+     "is_oa": true,
+     "is_in_doaj": true,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "doaj",
+      "norway-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310310987",
+     "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310310987"
+     ],
+     "host_organization_lineage_names": [
+      "Multidisciplinary Digital Publishing Institute"
+     ],
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Geographies",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W7162465444",
+   "doi": "https://doi.org/10.71892/11143/1701",
+   "title": "Analyse phylogénétique et biogéographique des espèces malgaches du Coffea",
+   "publication_year": 2026,
+   "cited_by_count": 0,
+   "primary_location": {
+    "id": "pmh:doi:10.71892/11143/1701",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://hdl.handle.net/11143/24682",
+    "pdf_url": "https://usherbrooke.scholaris.ca/bitstreams/228f89bd-8068-4d84-ba66-b137dba3e299/download",
+    "source": null,
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "Mémoire de maîtrise"
+   }
+  }
+ ]
+}
