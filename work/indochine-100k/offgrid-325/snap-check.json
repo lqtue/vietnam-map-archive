@@ -1,0 +1,14 @@
+{
+ "sheets_dev": 34,
+ "sheets_test": 9,
+ "corners": 172,
+ "median_before": 1.41,
+ "median_after": 1.14,
+ "p90_before": 2.24,
+ "p90_after": 2.11,
+ "max_move": 3.23,
+ "moved_over_0_5": 152,
+ "closer": 81,
+ "farther": 40,
+ "verdict": "no snap: one point moved 3.23 px, over the written 3 px (the code allowed 3 px per axis)"
+}
