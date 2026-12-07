@@ -1,0 +1,14 @@
+{
+ "sheets_dev": 34,
+ "sheets_test": 9,
+ "corners": 172,
+ "median_before": 1.41,
+ "median_after": 1.17,
+ "p90_before": 2.24,
+ "p90_after": 2.21,
+ "max_move": 2.53,
+ "moved_over_0_5": 149,
+ "closer": 78,
+ "farther": 40,
+ "verdict": "keep snap"
+}

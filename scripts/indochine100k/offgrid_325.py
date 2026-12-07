@@ -83,7 +83,7 @@ def serve():
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     from urllib.parse import urlparse, parse_qs
     from PIL import Image, ImageDraw
-    found = json.loads((O / "found.json").read_text())
+    found = json.loads((O / "found-snapped.json").read_text())   # snapped (frame_snap_325.py)
     todo = [s for s, v in found.items() if v["frame"]]
     F = O / "eye.json"
     A = json.loads(F.read_text()) if F.exists() else {"answers": {}, "log": []}

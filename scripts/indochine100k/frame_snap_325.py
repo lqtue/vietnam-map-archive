@@ -3,7 +3,8 @@
 ('Snap to the line'). Each corner: x from the vertical line, y from the horizontal line, each read from a dark profile
 6-30 px along the line into the sheet; at most 3 px; a faint line leaves that coordinate as it was.
 
-    python3 frame_snap_325.py check    # v3 dev (leave one out, 51) + v3 test (9 answered): distance to clicks, before/after"""
+    python3 frame_snap_325.py check    # writes snap-check2.json (amended cap)
+    python3 frame_snap_325.py apply    # found.json -> found-snapped.json    # v3 dev (leave one out, 51) + v3 test (9 answered): distance to clicks, before/after"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -47,7 +48,12 @@ def snap(d, pt, corner):
 
 
 def snap_all(d, frame):
-    return {c: snap(d, frame[c], c) for c in frame}
+    """Amended after the check (Tuệ's choice a, 7 Dec): a point that would move more than 3 px keeps v3's position."""
+    out = {}
+    for c in frame:
+        s = snap(d, frame[c], c)
+        out[c] = s if np.hypot(s[0] - frame[c][0], s[1] - frame[c][1]) <= MAXMOVE else list(frame[c])
+    return out
 
 
 def check():
@@ -102,10 +108,22 @@ def check():
                p90_before=round(float(np.percentile(b, 90)), 2), p90_after=round(float(np.percentile(a, 90)), 2),
                max_move=round(float(m.max()), 2), moved_over_0_5=int((m > 0.5).sum()),
                closer=int((a < b - 0.25).sum()), farther=int((a > b + 0.25).sum()))
-    res["verdict"] = "keep snap" if res["median_after"] <= res["median_before"] + 0.5 and res["max_move"] <= 3 * 2 ** 0.5 + 1e-6 else "no snap"
-    (ROOT / "offgrid-325/snap-check.json").write_text(json.dumps(res, indent=1))
+    res["verdict"] = "keep snap" if res["median_after"] <= res["median_before"] + 0.5 and res["max_move"] <= MAXMOVE else "no snap"
+    (ROOT / "offgrid-325/snap-check2.json").write_text(json.dumps(res, indent=1))
     print(res)
 
 
+def apply():
+    from PIL import Image
+    O = Path(__file__).resolve().parents[2] / "work/indochine-100k/offgrid-325"
+    F = json.loads((O / "found.json").read_text())
+    for sid, v in F.items():
+        if v["frame"]:
+            im = np.asarray(Image.open(O / "pictures" / f"{sid}.jpg").convert("L"), float)
+            v["frame_v3"] = v["frame"]
+            v["frame"] = snap_all(np.clip(np.median(im) - im, 0, None), v["frame"])
+    (O / "found-snapped.json").write_text(json.dumps(F, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    {"check": check}[sys.argv[1]]()
+    {"check": check, "apply": apply}[sys.argv[1]]()
