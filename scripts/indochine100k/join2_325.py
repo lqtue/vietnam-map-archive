@@ -47,7 +47,7 @@ def placements():
             if not r["held"]:
                 pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
                 put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
-    for oddf in [O / "odd7/place.json", ROOT / "rest12/place.json", ROOT / "last4/place.json"]:
+    for oddf in [O / "odd7/place.json", ROOT / "rest12/place.json", ROOT / "last4/place.json", ROOT / "sheet22/place.json"]:
         if not oddf.exists():
             continue
         for r in json.loads(oddf.read_text()):
@@ -111,7 +111,7 @@ def prep():
 def prep_odd():
     """Edges of the 7 odd frames with placed neighbours (and each other): rect sides that touch over more than 3 km."""
     P = placements()
-    src = {"join4-325": ROOT / "rest12/place.json", "join5-325": ROOT / "last4/place.json"}.get(J.name, O / "odd7/place.json")
+    src = {"join4-325": ROOT / "rest12/place.json", "join5-325": ROOT / "last4/place.json", "join7-325": ROOT / "sheet22/place.json"}.get(J.name, O / "odd7/place.json")
     odd = [r["id"] for r in json.loads(src.read_text()) if not r.get("held")]
     if J.name == "join6-325":
         src = ROOT / "last4/place.json"
@@ -237,7 +237,7 @@ def render():
 
 
 def serve():
-    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823, "join5-325": 8825, "join6-325": 8826}.get(J.name, 8821)
+    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823, "join5-325": 8825, "join6-325": 8826, "join7-325": 8828}.get(J.name, 8821)
     j1.serve()
 
 
@@ -248,6 +248,8 @@ if __name__ == "__main__":
         J = ROOT / "join4-325"
     if len(sys.argv) > 2 and sys.argv[2] == "last":
         J = ROOT / "join5-325"
+    if len(sys.argv) > 2 and sys.argv[2] == "s22":
+        J = ROOT / "join7-325"
     if len(sys.argv) > 2 and sys.argv[2] == "ron":
         J = ROOT / "join6-325"
     {"prep_odd": prep_odd, "prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()

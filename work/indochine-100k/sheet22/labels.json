@@ -1,0 +1,21 @@
+{
+ "how": "Read by Claude 7 December from the corner crops: printed in the 700 W / 1000 S false origin, x label vertical, y label horizontal (as Battambang (W)). Printed: TL 325 / 1550, TR 362.5 / 1550, BR 362.5 / 1500, BL 325 / 1500.",
+ "Muong Hun Xieng Hung (W)": {
+  "top left": [
+   -375,
+   550
+  ],
+  "top right": [
+   -337.5,
+   550
+  ],
+  "bottom right": [
+   -337.5,
+   500
+  ],
+  "bottom left": [
+   -375,
+   500
+  ]
+ }
+}
