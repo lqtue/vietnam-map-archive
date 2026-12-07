@@ -1,0 +1,216 @@
+{
+ "how": "Signed km [x, y] at each frame corner, read by Claude on 7 December from rest12/corners-N.jpg. Labels print absolute values; signs from W/E logic and the sheet's region (east/west of 105.84 E, north/south of 17.1 N). 'scale' = unlabelled corner taken from its labelled side-mate and the standard 37.5 km half-sheet width (frame within 1% of 2212 half-px). Quang Ngai's left side is the 118 g meridian (printed 118 g at both left corners): its km is computed from that meridian.",
+ "Phu - Gia": {
+  "top left": [
+   225,
+   -50
+  ],
+  "top right": [
+   300,
+   -50
+  ],
+  "bottom right": [
+   300,
+   -100
+  ],
+  "bottom left": [
+   225,
+   -100
+  ]
+ },
+ "Quang Ngai": {
+  "top left": [
+   290.01,
+   -200
+  ],
+  "top right": [
+   341,
+   -200
+  ],
+  "bottom right": [
+   341,
+   -250
+  ],
+  "bottom left": [
+   290.62,
+   -250
+  ],
+  "meridian": [
+   "top left",
+   "bottom left"
+  ]
+ },
+ "Phu - Diên (E)": {
+  "top left": [
+   -37.5,
+   250
+  ],
+  "top right": [
+   0,
+   250
+  ],
+  "bottom right": [
+   0,
+   200
+  ],
+  "bottom left": [
+   -37.5,
+   200
+  ],
+  "scale": [
+   "top left",
+   "bottom left"
+  ]
+ },
+ "Vang - Vieng (E)": {
+  "top left": [
+   -337.5,
+   250
+  ],
+  "top right": [
+   -300,
+   250
+  ],
+  "bottom right": [
+   -300,
+   200
+  ],
+  "bottom left": [
+   -337.5,
+   200
+  ],
+  "scale": [
+   "top left",
+   "bottom left"
+  ]
+ },
+ "Kralanh (E)": {
+  "top left": [
+   -262.5,
+   -350
+  ],
+  "top right": [
+   -225,
+   -350
+  ],
+  "bottom right": [
+   -225,
+   -400
+  ],
+  "bottom left": [
+   -262.5,
+   -400
+  ],
+  "scale": [
+   "top left",
+   "bottom left"
+  ]
+ },
+ "Xieng - Thouang (E)": {
+  "top left": [
+   -262.5,
+   250
+  ],
+  "top right": [
+   -225,
+   250
+  ],
+  "bottom right": [
+   -225,
+   200
+  ],
+  "bottom left": [
+   -262.5,
+   200
+  ],
+  "scale": [
+   "top left",
+   "bottom left"
+  ]
+ },
+ "Vang - Vieng (W)": {
+  "top left": [
+   -375,
+   250
+  ],
+  "top right": [
+   -337.5,
+   250
+  ],
+  "bottom right": [
+   -337.5,
+   200
+  ],
+  "bottom left": [
+   -375,
+   200
+  ],
+  "scale": [
+   "top right",
+   "bottom right"
+  ],
+  "note": "stepped frame: the 4 extra corners (the bulge west, rows 607-2039 half px) print no km, so they are not GCPs; reported as a check"
+ },
+ "Ban Sot (E)": {
+  "top left": [
+   -187.5,
+   150
+  ],
+  "top right": [
+   -150,
+   150
+  ],
+  "bottom right": [
+   -150,
+   100
+  ],
+  "bottom left": [
+   -187.5,
+   100
+  ]
+ },
+ "Stung - Treng (W)": {
+  "top left": [
+   0,
+   -350
+  ],
+  "top right": [
+   37.5,
+   -350
+  ],
+  "bottom right": [
+   37.5,
+   -400
+  ],
+  "bottom left": [
+   0,
+   -400
+  ],
+  "scale": [
+   "top right",
+   "bottom right"
+  ]
+ },
+ "Ke-Bang (W)": {
+  "top left": [
+   37.5,
+   50
+  ],
+  "top right": [
+   75,
+   50
+  ],
+  "bottom right": [
+   75,
+   0
+  ],
+  "bottom left": [
+   37.5,
+   0
+  ],
+  "note": "top left x printed 37K500 with a flat-topped 3"
+ },
+ "Ron (W)": {
+  "held": "no km printed at any clicked corner (grades only); bottom left click lies inside the drawing; not placed"
+ }
+}

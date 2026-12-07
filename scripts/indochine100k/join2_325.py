@@ -47,10 +47,14 @@ def placements():
             if not r["held"]:
                 pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
                 put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
-    oddf = O / "odd7/place.json"
-    if oddf.exists():
+    for oddf in [O / "odd7/place.json", ROOT / "rest12/place.json"]:
+        if not oddf.exists():
+            continue
         for r in json.loads(oddf.read_text()):
-            pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg"] if p.exists())
+            if r.get("held"):
+                continue
+            pic = next(p for p in [O / "pictures" / f"{r['id']}.jpg", ROOT / "v3-test-325/pictures" / f"{r['id']}.jpg",
+                                   ROOT / "place-61-325/pictures" / f"{r['id']}.jpg"] if p.exists())
             put(r["id"], r["name"], [(g["px"], g["km"]) for g in r["gcps"]], pic)
     for sid, d in placed.items():
         if sid in out:
@@ -107,7 +111,8 @@ def prep():
 def prep_odd():
     """Edges of the 7 odd frames with placed neighbours (and each other): rect sides that touch over more than 3 km."""
     P = placements()
-    odd = [r["id"] for r in json.loads((O / "odd7/place.json").read_text())]
+    src = ROOT / "rest12/place.json" if J.name == "join4-325" else O / "odd7/place.json"
+    odd = [r["id"] for r in json.loads(src.read_text()) if not r.get("held")]
     pairs, seen = [], set()
     for a in odd:
         ra = P[a]["rect"]
@@ -229,11 +234,13 @@ def render():
 
 
 def serve():
-    j1.J, j1.PORT = J, (8822 if J.name == "join3-325" else 8821)
+    j1.J, j1.PORT = J, {"join3-325": 8822, "join4-325": 8823}.get(J.name, 8821)
     j1.serve()
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "odd":
         J = ROOT / "join3-325"
+    if len(sys.argv) > 2 and sys.argv[2] == "rest":
+        J = ROOT / "join4-325"
     {"prep_odd": prep_odd, "prep": prep, "fetch": fetch, "render": render, "serve": serve}[sys.argv[1]]()

@@ -1,0 +1,236 @@
+{
+ "sheets": {
+  "130371ca-84f2-4cdf-b327-682e6b039426": {
+   "name": "Ron (W)",
+   "frame": {
+    "top right": [
+     3308,
+     308.90625
+    ],
+    "bottom right": [
+     3334,
+     3357.90625
+    ],
+    "bottom left": [
+     1059,
+     3374.90625
+    ]
+   },
+   "skipped": [
+    "top left"
+   ],
+   "t": "2026-12-07T13:37:56"
+  },
+  "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17": {
+   "name": "Vang - Vieng (W)",
+   "frame": {
+    "top left": [
+     708,
+     329.90625
+    ],
+    "top right": [
+     2917,
+     327.90625
+    ],
+    "bottom right": [
+     2922,
+     3275.90625
+    ],
+    "bottom left": [
+     713,
+     3277.90625
+    ],
+    "extra 1": [
+     712,
+     2037.90625
+    ],
+    "extra 2": [
+     140,
+     2038.90625
+    ],
+    "extra 3": [
+     138,
+     606.90625
+    ],
+    "extra 4": [
+     710,
+     606.90625
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T13:41:34",
+   "extras_done": true
+  },
+  "46410e03-6e71-4943-bdf7-da01063b9cd4": {
+   "name": "Ban Sot (E)",
+   "frame": {
+    "top left": [
+     193,
+     281.90625
+    ],
+    "top right": [
+     2407,
+     278.90625
+    ],
+    "bottom right": [
+     2408,
+     3228.90625
+    ],
+    "bottom left": [
+     195,
+     3229.90625
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T13:42:02"
+  },
+  "6408a404-f8d3-425f-9d4f-1970903e6716": {
+   "name": "Stung - Treng (W)",
+   "frame": {
+    "top left": [
+     176,
+     334.90625
+    ],
+    "top right": [
+     2370,
+     349.90625
+    ],
+    "bottom right": [
+     2349,
+     3289.90625
+    ],
+    "bottom left": [
+     151,
+     3271.90625
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T13:42:15"
+  },
+  "9c974b0b-bad6-4116-970d-625f2ce7d44a": {
+   "name": "Ke-Bang (W)",
+   "frame": {
+    "top left": [
+     178,
+     242.90625
+    ],
+    "top right": [
+     2460,
+     261.90625
+    ],
+    "bottom right": [
+     2434,
+     3310.90625
+    ],
+    "bottom left": [
+     154,
+     3291.90625
+    ]
+   },
+   "skipped": [],
+   "t": "2026-12-07T13:42:36"
+  }
+ },
+ "log": [
+  [
+   "130371ca-84f2-4cdf-b327-682e6b039426",
+   "top left"
+  ],
+  [
+   "130371ca-84f2-4cdf-b327-682e6b039426",
+   "top right"
+  ],
+  [
+   "130371ca-84f2-4cdf-b327-682e6b039426",
+   "bottom right"
+  ],
+  [
+   "130371ca-84f2-4cdf-b327-682e6b039426",
+   "bottom left"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "top left"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "top right"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "bottom right"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "bottom left"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "extra 1"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "extra 2"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "extra 3"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "extra 4"
+  ],
+  [
+   "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+   "__extras_done"
+  ],
+  [
+   "46410e03-6e71-4943-bdf7-da01063b9cd4",
+   "top left"
+  ],
+  [
+   "46410e03-6e71-4943-bdf7-da01063b9cd4",
+   "top right"
+  ],
+  [
+   "46410e03-6e71-4943-bdf7-da01063b9cd4",
+   "bottom right"
+  ],
+  [
+   "46410e03-6e71-4943-bdf7-da01063b9cd4",
+   "bottom left"
+  ],
+  [
+   "6408a404-f8d3-425f-9d4f-1970903e6716",
+   "top left"
+  ],
+  [
+   "6408a404-f8d3-425f-9d4f-1970903e6716",
+   "top right"
+  ],
+  [
+   "6408a404-f8d3-425f-9d4f-1970903e6716",
+   "bottom right"
+  ],
+  [
+   "6408a404-f8d3-425f-9d4f-1970903e6716",
+   "bottom left"
+  ],
+  [
+   "9c974b0b-bad6-4116-970d-625f2ce7d44a",
+   "top left"
+  ],
+  [
+   "9c974b0b-bad6-4116-970d-625f2ce7d44a",
+   "top right"
+  ],
+  [
+   "9c974b0b-bad6-4116-970d-625f2ce7d44a",
+   "bottom right"
+  ],
+  [
+   "9c974b0b-bad6-4116-970d-625f2ce7d44a",
+   "bottom left"
+  ]
+ ]
+}
