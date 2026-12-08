@@ -1,0 +1,12 @@
+[project]
+name = "vma-place"
+version = "0.1.0"
+description = "Place a printed map series from its own print, with gates that could fail and a run record anyone can verify"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "pillow", "pyproj", "requests"]
+
+[project.scripts]
+vma-place = "vma_place.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vma_place*"]

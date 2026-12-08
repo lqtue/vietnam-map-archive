@@ -1,0 +1,88 @@
+{
+ "created": "2026-12-08T17:24:36",
+ "inputs": {},
+ "outputs": {},
+ "gates": {
+  "join-score": {
+   "rule": "/Users/airm1/Work/Projects/vietnam-map-archive/.claude/worktrees/placement-pipeline/work/placement/gates/join-score.md",
+   "rule_sha256": "06430f88fb5197d7e2c130bdf6637598e8c3b6b9e2a5f376668d2428684e7d15",
+   "scorer": "vma_place.joins:gate",
+   "kwargs": {
+    "data": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k"
+   },
+   "result": {
+    "pairs": 92,
+    "answers": {
+     "y": 81,
+     "n": 1,
+     "s": 10
+    },
+    "y_cant_tell": 52,
+    "false_flags": 12,
+    "tear_1000_flagged": 8,
+    "tear_1000_scored": 8,
+    "tear_300_flagged": 24,
+    "tear_300_scored": 27,
+    "n_pairs": [
+     {
+      "key": "4860f2ef-7f2e5c30",
+      "score_m": 0.0
+     }
+    ],
+    "s_pairs": [
+     {
+      "key": "97641c41-30905575",
+      "score_m": 0.0
+     },
+     {
+      "key": "a94ca672-f7100a99",
+      "score_m": 12.5
+     },
+     {
+      "key": "0cd26d16-de1e5390",
+      "score_m": 25.0
+     },
+     {
+      "key": "a94ca672-f7100a99",
+      "score_m": 12.5
+     },
+     {
+      "key": "a5e4cf58-dea7e283",
+      "score_m": 312.5
+     },
+     {
+      "key": "08d92d98-840d85cc",
+      "score_m": 43.75
+     },
+     {
+      "key": "08d92d98-858bcf84",
+      "score_m": null
+     },
+     {
+      "key": "08d92d98-b3a2b6cf",
+      "score_m": 487.5
+     },
+     {
+      "key": "49717028-b5f07444",
+      "score_m": 418.75
+     },
+     {
+      "key": "3c3da051-de1e5390",
+      "score_m": 12.5
+     }
+    ],
+    "parts": {
+     "coverage": false,
+     "false_flags": false,
+     "tear_1000": true,
+     "tear_300": true
+    },
+    "verdict": "fail"
+   },
+   "component": "join-score",
+   "version": "1.0.0",
+   "code": "a5f4acb5c18a8d9af57e5ce651eea6ef0a7afa77",
+   "at": "2026-12-08T17:24:36"
+  }
+ }
+}
