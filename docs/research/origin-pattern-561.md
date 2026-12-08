@@ -136,9 +136,9 @@ grid placement removed (spread 103 against 66 m), so the grid placement is the c
 1. The east offset of the main body of the edition is a constant in arc-seconds: 17.5" (sd 1.7"), no trend with distance or
    latitude. That is what an origin-longitude error predicts, and an azimuth or scale error of 2" or more would have shown.
 2. By the pre-set rule the claim still fails, because 13 sheets in southern Laos and the Annamite border sit 1 to 2 km east
-   (and some 0.5 to 1.6 km north or south), and they tilt every slope. This cluster is old news: those sheets are the
-   air-photo and sketch sheets of the "11 of 119" in the ledger; the origin error does not explain them, and nothing here
-   says what does.
+   (and some 0.5 to 1.6 km north or south), and they tilt every slope. This cluster is old news: the ledger already lists
+   "11 of 119 over 250 m, all in one region (south Laos and the central highlands next to it)"; the origin error does not
+   explain them, and nothing here says what does (I did not check their drawing style here).
 3. Without them a different pattern shows: north offset and the radial scale change with distance (3.6" north; -80 m
    along the radius at 1,000 km). That is not an origin-longitude error. This is exploratory (found after the verdict
    split), so it is a lead, not a result. Candidates, none tested here: the Clarke 1880 to WGS 84 ellipsoid change
