@@ -165,10 +165,20 @@ def place():
     for sid, f in F.items():
         if not all(f.get(c) for c in ("NW", "NE", "SE", "SW")) or "values flagged" in " ".join(f["how"].values()):
             continue
-        v = f["values"]
+        v = dict(f["values"])
+        if v.get("E") is None and v.get("W") is not None:
+            # E longitude not printed (Lach Truong): from the frame's own scale. The printed height (N - S grades of
+            # latitude) gives metres per px; the frame width in metres -> grades of longitude at the mid latitude.
+            import math
+            hpx = (np.hypot(*np.subtract(f["SW"], f["NW"])) + np.hypot(*np.subtract(f["SE"], f["NE"]))) / 2
+            wpx = (np.hypot(*np.subtract(f["NE"], f["NW"])) + np.hypot(*np.subtract(f["SE"], f["SW"]))) / 2
+            m_per_px = (v["N"] - v["S"]) * GRADE * 110574 / hpx
+            lat = (v["N"] + v["S"]) / 2 * GRADE
+            v["E"] = v["W"] + wpx * m_per_px / (GRADE * 111320 * math.cos(math.radians(lat)))
+            f.setdefault("notes", []).append(f"E = {v['E']:.4f} G from the frame scale, not printed")
         g = [(f["NW"], deg(v["W"], v["N"])), (f["NE"], deg(v["E"], v["N"])),
              (f["SW"], deg(v["W"], v["S"])), (f["SE"], deg(v["E"], v["S"]))]
-        out[sid] = {"slug": f["slug"], "gcps": [{"px": p, "lonlat": ll} for p, ll in g]}
+        out[sid] = {"slug": f["slug"], "gcps": [{"px": p, "lonlat": ll} for p, ll in g], "notes": f.get("notes", []), "values": v}
     (W / "placement-A.json").write_text(json.dumps(out, indent=1))
     print(len(out), "placed")
 
@@ -321,8 +331,9 @@ def checked():
         else:
             sh[it["corner"]] = None; log["unresolved"].append([it["slug"], it["corner"], a.get("answer")])
     for iid, p in plants.items():          # value-digit and letter plants: caught or accepted, for the anchoring count
-        if p["kind"] != "crosshair next line out":
-            (log["plants_accepted"] if (ans.get(str(iid)) or {}).get("answer") == "y" else log["plants_caught"]).append(iid)
+        got = (ans.get(str(iid)) or {}).get("answer")
+        if p["kind"] != "crosshair next line out" and got:          # unasked plants (a later sitting) count neither way
+            (log["plants_accepted"] if got == "y" else log["plants_caught"]).append(iid)
     (W / "frames-checked.json").write_text(json.dumps(out, indent=1))
     (W / "checked-log.json").write_text(json.dumps(log, indent=1))
     ready = [v["slug"] for v in out.values() if all(v.get(c) for c in ("NW", "NE", "SE", "SW"))]

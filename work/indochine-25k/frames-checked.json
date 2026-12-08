@@ -1,0 +1,498 @@
+{
+ "e90e218e-92e9-46b5-8ff0-4d8c78836bbb": {
+  "slug": "viet-tri-w-1906",
+  "values": {
+   "W": 114.4,
+   "E": 114.5,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "clicked"
+  },
+  "NW": [
+   240.6,
+   323
+  ],
+  "NE": [
+   2438.0,
+   328.0
+  ],
+  "SE": [
+   2423.5,
+   3252.0
+  ],
+  "SW": [
+   224.6,
+   3245
+  ]
+ },
+ "4c9d97b2-c2d4-450b-aa0b-0f7412a7fb93": {
+  "slug": "hoai-duc-phu-e-1911",
+  "values": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "clicked",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   197.5,
+   402.5
+  ],
+  "NE": [
+   2401.6,
+   404.2
+  ],
+  "SE": [
+   2398.0,
+   3332.5
+  ],
+  "SW": [
+   193.0,
+   3328.5
+  ]
+ },
+ "b031e8b7-b8c2-4c73-9bd0-62f7c4e2749c": {
+  "slug": "binh-xuyen-e",
+  "values": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "clicked",
+   "SE": "proposal, yes",
+   "SW": "clicked"
+  },
+  "NW": [
+   173.8,
+   285.3
+  ],
+  "NE": [
+   2374.6,
+   301.4
+  ],
+  "SE": [
+   2359.0,
+   3227.5
+  ],
+  "SW": [
+   156.1,
+   3216.2
+  ]
+ },
+ "de738937-06a0-46b1-b444-aac6a4d0935b": {
+  "slug": "yen-dinh-e",
+  "values": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "clicked",
+   "SE": "clicked",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   137.0,
+   419.0
+  ],
+  "NE": [
+   2360.7,
+   425
+  ],
+  "SE": [
+   2351.2,
+   3352.4
+  ],
+  "SW": [
+   125.5,
+   3346.0
+  ]
+ },
+ "a8adfd8d-28a9-4745-bc9d-ddceca96f062": {
+  "slug": "phu-tien-hung-w",
+  "values": {
+   "W": 115.4,
+   "E": 115.5,
+   "S": 22.75,
+   "N": 22.875
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "clicked"
+  },
+  "NW": [
+   355.0,
+   443.5
+  ],
+  "NE": [
+   2566.5,
+   450.5
+  ],
+  "SE": [
+   2559.5,
+   3373.0
+  ],
+  "SW": [
+   344.9,
+   3360.6
+  ]
+ },
+ "a53d65ad-8bbb-4104-bc27-023458ea20ff": {
+  "slug": "phu-ly-e",
+  "values": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 22.75,
+   "N": 22.875
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "clicked",
+   "SE": "clicked",
+   "SW": "clicked"
+  },
+  "NW": [
+   177.5,
+   444.5
+  ],
+  "NE": [
+   2389.6,
+   447.6
+  ],
+  "SE": [
+   2382,
+   3374
+  ],
+  "SW": [
+   166.1,
+   3366.4
+  ]
+ },
+ "1baaa0d6-8f7f-47e9-afe5-dba807caeb16": {
+  "slug": "gia-binh-w",
+  "values": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   311.2,
+   412.8
+  ],
+  "NE": [
+   2513.5,
+   398.0
+  ],
+  "SE": [
+   2528.0,
+   3327.5
+  ],
+  "SW": [
+   323.0,
+   3337.5
+  ]
+ },
+ "bda7e163-2c95-41a4-a590-0482ffd13acd": {
+  "slug": "sen-cu-w",
+  "values": {
+   "W": 115.0,
+   "E": 115.1,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   337.0,
+   395.0
+  ],
+  "NE": [
+   2551.5,
+   397.0
+  ],
+  "SE": [
+   2543.0,
+   3323.0
+  ],
+  "SW": [
+   321.0,
+   3319.0
+  ]
+ },
+ "b1f15654-3ef5-4557-a34d-dbc8afcf0803": {
+  "slug": "lach-truong",
+  "values": {
+   "W": 115.0,
+   "E": null,
+   "S": 22.0,
+   "N": 22.125
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "clicked",
+   "SE": "clicked",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   199.4,
+   402.8
+  ],
+  "NE": [
+   3246.1,
+   394
+  ],
+  "SE": [
+   3255.6,
+   3318.8
+  ],
+  "SW": [
+   214.0,
+   3326.0
+  ]
+ },
+ "d15d6783-acec-4af5-91cb-ba8c543f84a9": {
+  "slug": "vinh-yen-e-1919",
+  "values": {
+   "W": 114.7,
+   "E": 114.8,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "clicked",
+   "SE": "clicked",
+   "SW": "clicked"
+  },
+  "NW": [
+   175.0,
+   396.0
+  ],
+  "NE": [
+   2375.3,
+   402.8
+  ],
+  "SE": [
+   2372.4,
+   3332.2
+  ],
+  "SW": [
+   164.9,
+   3324.3
+  ]
+ },
+ "e4f927dc-555d-4e9f-8bb3-a1ae20ef6e15": {
+  "slug": "nam-dinh-w-1905",
+  "values": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 22.625,
+   "N": 22.75
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   176.0,
+   377.5
+  ],
+  "NE": [
+   2390.5,
+   382.0
+  ],
+  "SE": [
+   2389.0,
+   3304.0
+  ],
+  "SW": [
+   175.0,
+   3304.0
+  ]
+ },
+ "2103c2b4-6daa-40ea-be40-1e1528951e1c": {
+  "slug": "quynh-coi-w",
+  "values": {
+   "W": 115.4,
+   "E": 115.5,
+   "S": 22.875,
+   "N": 23.0
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   334.2,
+   422.4
+  ],
+  "NE": [
+   2545.0,
+   425.5
+  ],
+  "SE": [
+   2540.5,
+   3348.0
+  ],
+  "SW": [
+   325.5,
+   3342.5
+  ]
+ },
+ "fdfb961d-de66-4b0c-8c78-f90114811bda": {
+  "slug": "phu-xuyen-e",
+  "values": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 23.0,
+   "N": 23.125
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   146.0,
+   503.0
+  ],
+  "NE": [
+   2342.0,
+   501.0
+  ],
+  "SE": [
+   2348.0,
+   3433.0
+  ],
+  "SW": [
+   150,
+   3435.5
+  ]
+ },
+ "ae8dcc2f-18f1-46ba-9112-20f5c55ef5f5": {
+  "slug": "phu-tu-son-e-1911",
+  "values": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "how": {
+   "NW": "clicked",
+   "NE": "proposal, yes",
+   "SE": "proposal, yes",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   202.2,
+   393
+  ],
+  "NE": [
+   2410.0,
+   392.0
+  ],
+  "SE": [
+   2407.5,
+   3323.5
+  ],
+  "SW": [
+   200.5,
+   3322.0
+  ]
+ },
+ "aa921556-5ad3-42dc-8040-f9307ac4ee30": {
+  "slug": "cua-day-w",
+  "values": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "proposal, yes",
+   "SE": "clicked",
+   "SW": "proposal, yes"
+  },
+  "NW": [
+   350.0,
+   538.5
+  ],
+  "NE": [
+   2570.5,
+   542.0
+  ],
+  "SE": [
+   2566,
+   3470.3
+  ],
+  "SW": [
+   345.0,
+   3468.0
+  ]
+ },
+ "c5b452e1-6c50-41b1-b56f-5fb2a5e2a42b": {
+  "slug": "cua-ba-lat-e",
+  "values": {
+   "W": 115.7,
+   "E": 115.8,
+   "S": 22.5,
+   "N": 22.625
+  },
+  "how": {
+   "NW": "proposal, yes",
+   "NE": "clicked",
+   "SE": "proposal, yes",
+   "SW": "clicked"
+  },
+  "NW": [
+   177.5,
+   396.5
+  ],
+  "NE": [
+   2395,
+   385.9
+  ],
+  "SE": [
+   2403.5,
+   3317.0
+  ],
+  "SW": [
+   188.6,
+   3327.4
+  ]
+ }
+}
