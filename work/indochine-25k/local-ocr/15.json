@@ -1,0 +1,107 @@
+{
+ "pp": [
+  {
+   "text": "b",
+   "score": 0.995,
+   "box": [
+    431,
+    271,
+    448,
+    290
+   ]
+  },
+  {
+   "text": "Les Travaux sur le Terrain ont été executés par M.M?s:",
+   "score": 0.957,
+   "box": [
+    552,
+    272,
+    955,
+    294
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    358,
+    295,
+    369,
+    305
+   ]
+  },
+  {
+   "text": "Daumas Adjudant Infe Col . 1904-05",
+   "score": 0.952,
+   "box": [
+    599,
+    296,
+    912,
+    319
+   ]
+  },
+  {
+   "text": "Rouvreau Sergent _d_b__d",
+   "score": 0.824,
+   "box": [
+    601,
+    323,
+    907,
+    346
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 0.995,
+   "box": [
+    923,
+    392,
+    952,
+    407
+   ]
+  },
+  {
+   "text": "500",
+   "score": 0.998,
+   "box": [
+    1029,
+    392,
+    1052,
+    406
+   ]
+  },
+  {
+   "text": "loo",
+   "score": 0.719,
+   "box": [
+    1335,
+    388,
+    1361,
+    407
+   ]
+  },
+  {
+   "text": "73",
+   "score": 1.0,
+   "box": [
+    877,
+    399,
+    1019,
+    554
+   ]
+  },
+  {
+   "text": "Edition d'Octobre1905",
+   "score": 0.999,
+   "box": [
+    1236,
+    415,
+    1461,
+    445
+   ]
+  }
+ ],
+ "pp_secs": 5.2,
+ "qwen": "a | Daumas | Adjudant Inf° Col° | 1904-05\nb | Rouureau | Sergent | d° — b — d°",
+ "qwen_secs": 10.0
+}

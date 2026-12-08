@@ -1,0 +1,177 @@
+{
+ "pp": [
+  {
+   "text": "Sous la directtondu Commandant Priquegnon, Chef de Service.",
+   "score": 0.943,
+   "box": [
+    234,
+    85,
+    608,
+    102
+   ]
+  },
+  {
+   "text": "Las Prawauas surle Prrair ont été exeoessté's par M..",
+   "score": 0.81,
+   "box": [
+    273,
+    104,
+    584,
+    121
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    152,
+    126,
+    165,
+    139
+   ]
+  },
+  {
+   "text": "ILC a 1902-08 Calo I e 1902-03",
+   "score": 0.595,
+   "box": [
+    233,
+    121,
+    601,
+    140
+   ]
+  },
+  {
+   "text": "Edition de 1904",
+   "score": 1.0,
+   "box": [
+    659,
+    122,
+    761,
+    136
+   ]
+  },
+  {
+   "text": "LACH-TRUÖNG",
+   "score": 0.95,
+   "box": [
+    963,
+    121,
+    1457,
+    184
+   ]
+  },
+  {
+   "text": "Sotmadacherdob d Magoin L d à 1903-",
+   "score": 0.578,
+   "box": [
+    235,
+    140,
+    603,
+    162
+   ]
+  },
+  {
+   "text": "Mise à jour partielle d'aprês:",
+   "score": 0.975,
+   "box": [
+    622,
+    142,
+    819,
+    159
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.998,
+   "box": [
+    178,
+    157,
+    189,
+    171
+   ]
+  },
+  {
+   "text": "M Mrs Dassault Ce lafie Cole, Pèan Cne lafie de Ligne,",
+   "score": 0.743,
+   "box": [
+    255,
+    164,
+    567,
+    184
+   ]
+  },
+  {
+   "text": "Renseignements de 1941.",
+   "score": 1.0,
+   "box": [
+    642,
+    162,
+    803,
+    179
+   ]
+  },
+  {
+   "text": "Chefs des Brigades",
+   "score": 0.935,
+   "box": [
+    350,
+    185,
+    463,
+    205
+   ]
+  },
+  {
+   "text": "Sen-Cu",
+   "score": 0.959,
+   "box": [
+    1184,
+    188,
+    1237,
+    209
+   ]
+  },
+  {
+   "text": "5'",
+   "score": 0.722,
+   "box": [
+    913,
+    233,
+    928,
+    246
+   ]
+  },
+  {
+   "text": "Prix:1,00",
+   "score": 0.988,
+   "box": [
+    1238,
+    258,
+    1359,
+    301
+   ]
+  },
+  {
+   "text": "2000",
+   "score": 1.0,
+   "box": [
+    438,
+    314,
+    473,
+    332
+   ]
+  },
+  {
+   "text": "SoooMet.",
+   "score": 0.856,
+   "box": [
+    574,
+    314,
+    628,
+    331
+   ]
+  }
+ ],
+ "pp_secs": 6.5,
+ "qwen": "a | M. M° Dassault Cne. inf.° Col. | 1903-04\nb | M. M° Lach - Truong | 1903-04\nc | M. M° Lach - Truong | 1903-04\nd | M. M° Lach - Truong | 1903-04\nChef des Brigades",
+ "qwen_secs": 10.8
+}

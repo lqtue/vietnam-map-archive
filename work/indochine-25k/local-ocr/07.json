@@ -1,0 +1,597 @@
+{
+ "pp": [
+  {
+   "text": "Sous la direction du L.t. Colonel Lubanski.",
+   "score": 0.962,
+   "box": [
+    562,
+    124,
+    915,
+    148
+   ]
+  },
+  {
+   "text": "Les Travausx sur le Terrain ont été exécutés par M.M:",
+   "score": 0.948,
+   "box": [
+    511,
+    142,
+    981,
+    166
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    290,
+    173,
+    304,
+    186
+   ]
+  },
+  {
+   "text": "d",
+   "score": 1.0,
+   "box": [
+    336,
+    168,
+    353,
+    186
+   ]
+  },
+  {
+   "text": "f",
+   "score": 1.0,
+   "box": [
+    400,
+    170,
+    412,
+    184
+   ]
+  },
+  {
+   "text": "Babonneau Cap Infie Col a 1901  Bonnet Lieut! Infie Col? e 1901",
+   "score": 0.873,
+   "box": [
+    463,
+    161,
+    1033,
+    185
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    1134,
+    174,
+    1144,
+    183
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.947,
+   "box": [
+    1212,
+    172,
+    1222,
+    182
+   ]
+  },
+  {
+   "text": "Révision e",
+   "score": 0.971,
+   "box": [
+    1413,
+    167,
+    1499,
+    185
+   ]
+  },
+  {
+   "text": "Molard",
+   "score": 1.0,
+   "box": [
+    464,
+    183,
+    529,
+    200
+   ]
+  },
+  {
+   "text": "do",
+   "score": 0.893,
+   "box": [
+    596,
+    183,
+    628,
+    198
+   ]
+  },
+  {
+   "text": "b_d_",
+   "score": 0.929,
+   "box": [
+    671,
+    180,
+    742,
+    199
+   ]
+  },
+  {
+   "text": "Goulut Adjt",
+   "score": 0.947,
+   "box": [
+    738,
+    179,
+    872,
+    199
+   ]
+  },
+  {
+   "text": "do",
+   "score": 0.918,
+   "box": [
+    902,
+    181,
+    929,
+    197
+   ]
+  },
+  {
+   "text": "f_do",
+   "score": 0.847,
+   "box": [
+    973,
+    180,
+    1031,
+    197
+   ]
+  },
+  {
+   "text": "d.o",
+   "score": 0.718,
+   "box": [
+    597,
+    197,
+    624,
+    213
+   ]
+  },
+  {
+   "text": "c_d?",
+   "score": 0.768,
+   "box": [
+    676,
+    196,
+    737,
+    215
+   ]
+  },
+  {
+   "text": "Dare Lleut! TirAlgériens -d?",
+   "score": 0.881,
+   "box": [
+    745,
+    193,
+    1032,
+    215
+   ]
+  },
+  {
+   "text": "IDunée",
+   "score": 0.948,
+   "box": [
+    1284,
+    190,
+    1346,
+    211
+   ]
+  },
+  {
+   "text": "Cap! InfiCol",
+   "score": 0.931,
+   "box": [
+    1381,
+    188,
+    1500,
+    212
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.971,
+   "box": [
+    283,
+    201,
+    297,
+    216
+   ]
+  },
+  {
+   "text": "Crépin",
+   "score": 0.984,
+   "box": [
+    464,
+    198,
+    523,
+    215
+   ]
+  },
+  {
+   "text": "Dubois SousLt Infic Cole d_d?",
+   "score": 0.877,
+   "box": [
+    463,
+    210,
+    753,
+    232
+   ]
+  },
+  {
+   "text": "Mazurel d? Infie Col!",
+   "score": 0.882,
+   "box": [
+    744,
+    209,
+    958,
+    231
+   ]
+  },
+  {
+   "text": "h_do",
+   "score": 0.835,
+   "box": [
+    949,
+    213,
+    1030,
+    227
+   ]
+  },
+  {
+   "text": "h",
+   "score": 0.998,
+   "box": [
+    412,
+    223,
+    430,
+    241
+   ]
+  },
+  {
+   "text": "Baudement Brigir Aric Col",
+   "score": 0.909,
+   "box": [
+    1285,
+    213,
+    1499,
+    235
+   ]
+  },
+  {
+   "text": "e",
+   "score": 0.999,
+   "box": [
+    322,
+    230,
+    333,
+    239
+   ]
+  },
+  {
+   "text": "§",
+   "score": 0.559,
+   "box": [
+    366,
+    225,
+    382,
+    246
+   ]
+  },
+  {
+   "text": "M.Mrs Friquegnon Cdt Infi Cole, de Saligny Cap Iufie Col?,",
+   "score": 0.874,
+   "box": [
+    483,
+    225,
+    1006,
+    253
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.861,
+   "box": [
+    1209,
+    224,
+    1223,
+    238
+   ]
+  },
+  {
+   "text": "c",
+   "score": 0.719,
+   "box": [
+    284,
+    235,
+    297,
+    249
+   ]
+  },
+  {
+   "text": "Chefs des Brigades.",
+   "score": 1.0,
+   "box": [
+    658,
+    250,
+    840,
+    267
+   ]
+  },
+  {
+   "text": "Mr. Sénèque Cap Inf",
+   "score": 0.921,
+   "box": [
+    1314,
+    243,
+    1498,
+    264
+   ]
+  },
+  {
+   "text": "50",
+   "score": 0.898,
+   "box": [
+    256,
+    303,
+    281,
+    341
+   ]
+  },
+  {
+   "text": "25'",
+   "score": 0.874,
+   "box": [
+    1257,
+    301,
+    1289,
+    321
+   ]
+  },
+  {
+   "text": "aqueuuw",
+   "score": 0.765,
+   "box": [
+    715,
+    332,
+    797,
+    356
+   ]
+  },
+  {
+   "text": "renforcée tous les 25.Ce mode de repro-",
+   "score": 0.998,
+   "box": [
+    954,
+    343,
+    1347,
+    368
+   ]
+  },
+  {
+   "text": "in sans eau pendant",
+   "score": 0.996,
+   "box": [
+    398,
+    365,
+    532,
+    385
+   ]
+  },
+  {
+   "text": "Marais",
+   "score": 1.0,
+   "box": [
+    614,
+    366,
+    667,
+    384
+   ]
+  },
+  {
+   "text": "Sable",
+   "score": 1.0,
+   "box": [
+    703,
+    366,
+    742,
+    384
+   ]
+  },
+  {
+   "text": "Dunes",
+   "score": 0.998,
+   "box": [
+    854,
+    366,
+    899,
+    384
+   ]
+  },
+  {
+   "text": "duction normale du relief convient aux",
+   "score": 0.998,
+   "box": [
+    955,
+    367,
+    1347,
+    390
+   ]
+  },
+  {
+   "text": "la saison séche",
+   "score": 0.924,
+   "box": [
+    399,
+    381,
+    506,
+    400
+   ]
+  },
+  {
+   "text": "salants",
+   "score": 1.0,
+   "box": [
+    616,
+    381,
+    663,
+    396
+   ]
+  },
+  {
+   "text": "mouillé",
+   "score": 0.922,
+   "box": [
+    697,
+    381,
+    746,
+    396
+   ]
+  },
+  {
+   "text": "Marais",
+   "score": 1.0,
+   "box": [
+    769,
+    378,
+    819,
+    398
+   ]
+  },
+  {
+   "text": "de mer",
+   "score": 1.0,
+   "box": [
+    849,
+    380,
+    898,
+    397
+   ]
+  },
+  {
+   "text": "anal navigable",
+   "score": 0.998,
+   "box": [
+    398,
+    407,
+    518,
+    431
+   ]
+  },
+  {
+   "text": "Echelle",
+   "score": 1.0,
+   "box": [
+    1183,
+    408,
+    1334,
+    452
+   ]
+  },
+  {
+   "text": "",
+   "score": 0.0,
+   "box": [
+    500,
+    427,
+    528,
+    441
+   ]
+  },
+  {
+   "text": "unTtur",
+   "score": 0.302,
+   "box": [
+    504,
+    443,
+    527,
+    455
+   ]
+  },
+  {
+   "text": "naux d'irrigation",
+   "score": 0.997,
+   "box": [
+    399,
+    453,
+    532,
+    474
+   ]
+  },
+  {
+   "text": "Commencement de la navigation.",
+   "score": 0.983,
+   "box": [
+    609,
+    473,
+    812,
+    493
+   ]
+  },
+  {
+   "text": "示",
+   "score": 0.512,
+   "box": [
+    859,
+    464,
+    882,
+    488
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 1.0,
+   "box": [
+    920,
+    490,
+    953,
+    505
+   ]
+  },
+  {
+   "text": "Soo",
+   "score": 0.812,
+   "box": [
+    1024,
+    487,
+    1042,
+    499
+   ]
+  },
+  {
+   "text": "100",
+   "score": 0.787,
+   "box": [
+    1333,
+    487,
+    1358,
+    504
+   ]
+  },
+  {
+   "text": "Edition d' Octobre 1911",
+   "score": 0.992,
+   "box": [
+    1210,
+    503,
+    1478,
+    527
+   ]
+  }
+ ],
+ "pp_secs": 14.9,
+ "qwen": "a | Babonneau Cap° Inf° Col° | 1901\nd | Molard | d°\nf | Grépin | d°\nb | Dubois SousL° Inf° Col° | d°\ne | M.M°s Friquegnon | Cdt. Inf° Col°\ng | Bonnet Lieut° Inf° Col° | 1901\nh | Goulut Adj° | d°\nc | Dare Lieut° Tir° Algériens | d°\nM.M°s Friquegnon | Cdt. Inf° Col°, de Saligny Cap° Inf° Col°, Chefs des Brigades.",
+ "qwen_secs": 14.9
+}

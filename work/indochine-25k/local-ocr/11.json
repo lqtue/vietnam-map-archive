@@ -1,0 +1,337 @@
+{
+ "pp": [
+  {
+   "text": "Les Travaux sur le Terrain ont été exeeutés: par M. Mrs:",
+   "score": 0.933,
+   "box": [
+    415,
+    124,
+    849,
+    147
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    177,
+    151,
+    189,
+    164
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.985,
+   "box": [
+    225,
+    146,
+    242,
+    164
+   ]
+  },
+  {
+   "text": "Hubert Cne Infe Col a 1901-02 | Dussault cneInf. Cole a 1901-02",
+   "score": 0.875,
+   "box": [
+    357,
+    148,
+    913,
+    173
+   ]
+  },
+  {
+   "text": "Bels CeLéonEtrangb_d Guillerminde_d",
+   "score": 0.852,
+   "box": [
+    354,
+    173,
+    904,
+    198
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.943,
+   "box": [
+    170,
+    203,
+    187,
+    223
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.865,
+   "box": [
+    304,
+    204,
+    321,
+    224
+   ]
+  },
+  {
+   "text": "Crépin cne Inf Col c _do",
+   "score": 0.862,
+   "box": [
+    357,
+    200,
+    624,
+    223
+   ]
+  },
+  {
+   "text": "M.-Martelly Cne Inf Cole, Chef de Brigade.",
+   "score": 0.947,
+   "box": [
+    454,
+    228,
+    804,
+    252
+   ]
+  },
+  {
+   "text": "22975",
+   "score": 0.776,
+   "box": [
+    139,
+    284,
+    167,
+    357
+   ]
+  },
+  {
+   "text": "25",
+   "score": 1.0,
+   "box": [
+    1194,
+    290,
+    1226,
+    313
+   ]
+  },
+  {
+   "text": "115920",
+   "score": 0.791,
+   "box": [
+    94,
+    333,
+    151,
+    355
+   ]
+  },
+  {
+   "text": "renforcee tous les 25. le mode de repro-",
+   "score": 0.969,
+   "box": [
+    911,
+    347,
+    1321,
+    373
+   ]
+  },
+  {
+   "text": "pendanu",
+   "score": 0.993,
+   "box": [
+    399,
+    377,
+    456,
+    395
+   ]
+  },
+  {
+   "text": "Marais",
+   "score": 1.0,
+   "box": [
+    545,
+    377,
+    594,
+    395
+   ]
+  },
+  {
+   "text": "Sable",
+   "score": 1.0,
+   "box": [
+    635,
+    377,
+    676,
+    396
+   ]
+  },
+  {
+   "text": "Dunas",
+   "score": 0.976,
+   "box": [
+    793,
+    377,
+    839,
+    399
+   ]
+  },
+  {
+   "text": "duction normale du relief conivient aux",
+   "score": 0.974,
+   "box": [
+    910,
+    369,
+    1321,
+    396
+   ]
+  },
+  {
+   "text": "niche",
+   "score": 0.819,
+   "box": [
+    398,
+    393,
+    429,
+    412
+   ]
+  },
+  {
+   "text": "Salants",
+   "score": 0.997,
+   "box": [
+    543,
+    390,
+    593,
+    411
+   ]
+  },
+  {
+   "text": "mouillé",
+   "score": 0.973,
+   "box": [
+    628,
+    392,
+    681,
+    409
+   ]
+  },
+  {
+   "text": "Marats",
+   "score": 0.968,
+   "box": [
+    704,
+    390,
+    757,
+    411
+   ]
+  },
+  {
+   "text": "de mer",
+   "score": 0.999,
+   "box": [
+    789,
+    392,
+    839,
+    410
+   ]
+  },
+  {
+   "text": "able",
+   "score": 1.0,
+   "box": [
+    398,
+    420,
+    440,
+    443
+   ]
+  },
+  {
+   "text": "Echelle",
+   "score": 1.0,
+   "box": [
+    1147,
+    413,
+    1307,
+    462
+   ]
+  },
+  {
+   "text": "Gare",
+   "score": 1.0,
+   "box": [
+    468,
+    432,
+    501,
+    451
+   ]
+  },
+  {
+   "text": "igation",
+   "score": 1.0,
+   "box": [
+    399,
+    467,
+    456,
+    489
+   ]
+  },
+  {
+   "text": "Commencement de la navigation.",
+   "score": 0.983,
+   "box": [
+    538,
+    489,
+    746,
+    509
+   ]
+  },
+  {
+   "text": "山",
+   "score": 0.291,
+   "box": [
+    795,
+    484,
+    818,
+    508
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 1.0,
+   "box": [
+    873,
+    494,
+    908,
+    513
+   ]
+  },
+  {
+   "text": "500",
+   "score": 0.82,
+   "box": [
+    980,
+    492,
+    1002,
+    508
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 0.999,
+   "box": [
+    1306,
+    497,
+    1339,
+    516
+   ]
+  },
+  {
+   "text": "Edition de Juillet 1905",
+   "score": 0.983,
+   "box": [
+    1219,
+    526,
+    1430,
+    553
+   ]
+  }
+ ],
+ "pp_secs": 9.8,
+ "qwen": "a | Hubert | Cne Infé Colé | a 1901-02\nb | Dussault | Cne Infé Colé d 1901-02\nc | Bels | Cne Léon Etrangé b d°\nd | Guillermin | d° e d°\ne | Crépin | Cne Infé Colé | c d°\nd | M° Martelly | Cne Infé Colé, Chef de Brigade",
+ "qwen_secs": 13.8
+}
