@@ -160,13 +160,12 @@ def deg(g_lon, g_lat):
 
 def place():
     """Placement A: the four frame corners at their printed grade values, as printed (no datum change)."""
-    F = json.loads((W / "frames-clicked.json").read_text())
-    V = json.loads((W / "values.json").read_text())        # sid -> {"W": , "E": , "S": , "N": } in grades, read from the print
+    F = json.loads((W / "frames-checked.json").read_text())        # corners and card values, after Tuệ's yes/no
     out = {}
-    for sid, v in V.items():
-        if v.get("skip"):
+    for sid, f in F.items():
+        if not all(f.get(c) for c in ("NW", "NE", "SE", "SW")) or "values flagged" in " ".join(f["how"].values()):
             continue
-        f = F[sid]
+        v = f["values"]
         g = [(f["NW"], deg(v["W"], v["N"])), (f["NE"], deg(v["E"], v["N"])),
              (f["SW"], deg(v["W"], v["S"])), (f["SE"], deg(v["E"], v["S"]))]
         out[sid] = {"slug": f["slug"], "gcps": [{"px": p, "lonlat": ll} for p, ll in g]}
@@ -292,5 +291,44 @@ def clicked_frames():
     print(len(full), "sheets with four clicked corners")
 
 
+def checked():
+    """Tuệ's yes/no sitting (check_page_25k.py) -> frames-checked.json, the corners placement uses.
+    y = the proposal is the corner; n + click = the click is the corner; v = crosshair right, values wrong (the sheet
+    waits for a value fix); s or no answer = unresolved. A yes on a planted crosshair is never used: that corner is
+    unresolved and counted. Values come from cards.json, never from a planted display."""
+    items = {i["id"]: i for i in json.loads((W / "check-items.json").read_text())}
+    ans = json.loads((W / "check-answers.json").read_text())
+    plants = {p["id"]: p for p in json.loads((W / "check-plants.json").read_text())["planted"]}
+    wins = {(w["slug"], w["corner"]): w for w in json.loads((W / "check-windows.json").read_text())["windows"]}
+    cards = {c["slug"]: c for c in (lambda c: c if isinstance(c, list) else list(c.values()))(json.loads((W / "cards.json").read_text()))}
+    out, log = {}, {"plants_accepted": [], "plants_caught": [], "unresolved": [], "values_flagged": []}
+    for iid, it in items.items():
+        if it["kind"] != "corner":
+            continue
+        a = ans.get(str(iid)) or {}
+        w = wins[(it["slug"], it["corner"])]
+        sh = out.setdefault(w["sheet"], {"slug": it["slug"], "values": cards[it["slug"]]["values_grades"], "how": {}})
+        planted = iid in plants and plants[iid]["kind"] == "crosshair next line out"
+        if planted:
+            (log["plants_accepted"] if a.get("a") == "y" else log["plants_caught"]).append(iid)
+        if a.get("a") == "y" and not planted:
+            sh[it["corner"]] = [w["x0"] + it["x"], w["y0"] + it["y"]]; sh["how"][it["corner"]] = "proposal, yes"
+        elif a.get("a") == "n" and a.get("x") is not None:
+            sh[it["corner"]] = [w["x0"] + a["x"], w["y0"] + a["y"]]; sh["how"][it["corner"]] = "clicked"
+        elif a.get("a") == "v":
+            sh[it["corner"]] = [w["x0"] + it["x"], w["y0"] + it["y"]]; sh["how"][it["corner"]] = "proposal, values flagged"
+            log["values_flagged"].append([it["slug"], it["corner"]])
+        else:
+            sh[it["corner"]] = None; log["unresolved"].append([it["slug"], it["corner"], a.get("a")])
+    for iid, p in plants.items():          # value-digit and letter plants: caught or accepted, for the anchoring count
+        if p["kind"] != "crosshair next line out":
+            (log["plants_accepted"] if (ans.get(str(iid)) or {}).get("a") == "y" else log["plants_caught"]).append(iid)
+    (W / "frames-checked.json").write_text(json.dumps(out, indent=1))
+    (W / "checked-log.json").write_text(json.dumps(log, indent=1))
+    ready = [v["slug"] for v in out.values() if all(v.get(c) for c in ("NW", "NE", "SE", "SW"))]
+    print(f"{len(ready)} of {len(out)} sheets have four corners; plants accepted {len(log['plants_accepted'])} "
+          f"of {len(plants)}; unresolved {len(log['unresolved'])}; values flagged {len(log['values_flagged'])}")
+
+
 if __name__ == "__main__":
-    {"draw": draw, "fetch": fetch, "frame": frame, "place": place, "serve": serve, "score": score, "cornerwin": cornerwin, "corners": corners, "clicked": clicked_frames}[sys.argv[1]]()
+    {"draw": draw, "fetch": fetch, "frame": frame, "place": place, "serve": serve, "score": score, "cornerwin": cornerwin, "corners": corners, "clicked": clicked_frames, "checked": checked}[sys.argv[1]]()
