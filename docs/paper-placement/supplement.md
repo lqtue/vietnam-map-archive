@@ -1,7 +1,6 @@
-# Supplementary material: Automated georeferencing of the Indochina 1:100,000 map series
+# Supplementary material: Semi-automated georeferencing of the Indochina 1:100,000 map series
 
-*Draft 4, 2026-12-08. The detail moved out of the main text (outline v3, rule for maths). Numbers have rows in
-`claim-ledger.md`.*
+*Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
 ## S1 Projection and placement
 
@@ -20,7 +19,7 @@ E = \rho \sin\theta, \qquad N = \frac{a\,m(\varphi_1)}{\sin\varphi_1} - \rho\cos
 
 Printed values are $X = E + 700$ km, $Y = N + 1\,000$ km. PROJ:
 `+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign`. The Clarke 1880
-graticule of the time is read as if it were WGS 84; the difference stays inside the measured shift.
+graticule of the time is read as if it were WGS 84; any part of the shift that comes from this is not separated from the measured shift.
 
 **From cell to ground.** For $(u, v) \in \{0, \tfrac14, \tfrac12, \tfrac34, 1\}^2$ the pixel point $\mathbf{p}(u,v)$
 is the bilinear blend of the four neatline corners and the grid point is

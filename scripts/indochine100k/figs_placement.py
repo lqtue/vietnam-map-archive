@@ -2,7 +2,7 @@
 """Figures for the placement preprint (docs/paper-placement/draft.md). Data only: no scan pixels, so no rights check.
 Country outlines: Natural Earth 1:50m (public domain), ~/Work/Data/natural-earth/ne_50m_admin_0_countries.zip.
 
-    python3 figs_placement.py      # -> docs/paper-placement/figures/fig{1..5}.png (local, not committed)"""
+    python3 figs_placement.py      # -> docs/paper-placement/figures/figure{1..6}.png (named by figure number in the paper; local, not committed)"""
 import json, math, re, sys
 from pathlib import Path
 import numpy as np
@@ -98,7 +98,7 @@ def fig1():
     ax.text((new[0] + new[2]) / 2, new[1] - 0.03, "placed", fontsize=7.5, ha="center", va="top")
     ax.set_xlim(102.75, 104.4); ax.set_ylim(13.2, 14.2); ax.set_aspect(1 / math.cos(math.radians(13.7)))
     ax.tick_params(labelsize=7); ax.set_xticks([103, 103.5, 104]); ax.set_xlabel("°E", fontsize=7.5); ax.set_ylabel("°N", fontsize=7.5, rotation=0, labelpad=8)
-    f.savefig(OUT / "fig1.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+    f.savefig(OUT / "figure1.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
 def _blind_2nd():
@@ -171,7 +171,7 @@ def fig2():
     lab += ["placed, not drawn for the test", "left: under 2 points found", "filing fault: catalogue cell (o) to printed cell"]
     f.legend(h, lab, loc="lower center", ncol=4, fontsize=7.5, frameon=False, title="Blind-test error, median per sheet",
              title_fontsize=8, bbox_to_anchor=(0.5, -0.04))
-    f.savefig(OUT / "fig2.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+    f.savefig(OUT / "figure3.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
 def fig3():
@@ -206,7 +206,7 @@ def fig3():
     ax.set_xlabel("sheets sit west of the ground by (arc-seconds of longitude; 95% intervals)")
     sec = ax.secondary_xaxis("top", functions=(lambda s: s * 30.9 * math.cos(math.radians(16)), lambda m: m / (30.9 * math.cos(math.radians(16)))))
     sec.set_xlabel("metres at 16° N")
-    f.savefig(OUT / "fig3.png", dpi=220, bbox_inches="tight"); plt.close(f)
+    f.savefig(OUT / "figure2.png", dpi=220, bbox_inches="tight"); plt.close(f)
 
 
 def fig4():
@@ -239,7 +239,7 @@ def fig4():
     axs[0].text(0.06, 75000, "two sheets filed\n~75 km off", fontsize=7, color=INK2, va="center")
     f.legend([Line2D([], [], color=NEW), Line2D([], [], color=OLD), Line2D([], [], color=INK, lw=2.4)],
              ["closer after", "further after", "median"], loc="lower center", ncol=3, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.06))
-    f.savefig(OUT / "fig4.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+    f.savefig(OUT / "figure4.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
 def fig5():
@@ -267,7 +267,7 @@ def fig5():
         ax.set_xlim(-0.3, 9.6); ax.set_ylim(-5.0, 4.3); ax.set_aspect(1); ax.axis("off")
     f.text(0.02, 0.0, "The own shift had passed two point tests inside the sheet; only the join showed the tear, and every own shift was withdrawn.\n"
            "Schematic: the offsets are to scale relative to each other; the sheets (37.5 x 50 km) are not.", fontsize=7, color=INK2, va="top")
-    f.savefig(OUT / "fig5.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+    f.savefig(OUT / "figure6.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
 def figflow():
@@ -305,7 +305,7 @@ def figflow():
             ax.add_patch(FancyArrowPatch((x + w + 0.02, 2.75), (x + w + gap - 0.02, 2.75), arrowstyle="-|>", mutation_scale=10, color=INK, lw=1))
     ax.text(x0, 0.12, "Dashed arrows: a refusal, a flag or a decision goes to the person; nothing is filled in by a guess. "
             "Second edition (series 561), 348 placed sheets.", fontsize=7, color=INK2, va="bottom")
-    f.savefig(OUT / "figflow.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+    f.savefig(OUT / "figure5.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
 if __name__ == "__main__":

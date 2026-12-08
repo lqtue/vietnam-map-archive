@@ -21,7 +21,7 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | OSM round 1 | 41 items; 480 m west, 30 m north; 88% within 45° | (main) `python3 $S/osm_check_561.py score` | A |
 | OSM round 2 | 18 items; corrected medians -43 E, -22 N | (main) `OSM_ROUND=2 python3 $S/osm_check_561.py score` | A |
 | Shift in arc-seconds | R1 -16.29" (-17.15 to -14.95); R2 -17.66" | `python3 $S/origin_shift_561.py` -> `$T/origin-shift-561.json` | A |
-| Source: 1902 origin longitude 11.25" in error, found 1930-33, never corrected; 325-341 m | Survey of India, *Technical Report 1947*, Part III, ch. II §4, pp. 11-14 | local download, not committed; metres from `origin-shift-561.json` | C (one reading; page check before posting) |
+| Source: 1902 origin longitude 11.25" in error, found 1930-33, never corrected; 325-341 m | Survey of India, *Technical Report 1947*, Part III, printed Dehra Dun 1948 (title page); ch. II §4 starts p. 10 (contents), the 11.25" text on pp. 10-11, "good enough for mapping on 1/100,000" p. 12, "needs increasing by 11" p. 16. The earlier "pp. 11-14" here was wrong; the draft uses pp. 10-12, 16 | `~/Downloads/1947 Technical Report Part 3 Geodetic Work of Survey of India s.pdf` (156 pp.), running heads and contents read 8 Dec; metres from `origin-shift-561.json` | C (page numbers read on the OCR text of the scan, 8 Dec; page image still to look at before posting) |
 | "About two-thirds" of the shift | 325-341 of 480-523 m | D from the two rows above | D |
 | Heights: accepted against nulls | 127 of 131; pooled east 471 m (455-498), 16.0" (15.55-16.98) | (main) `python3 $S/terrain_pool_561.py read` -> `terrain-pool-read-561.json` | A |
 | Coast killed | 1 of 3 within 300 m | `terrain-coast-561.md` Results; `coast-fit-561.json` | B |
@@ -111,7 +111,7 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
-- Survey of India page numbers: check against the page image before any quote leaves the repo.
+- Survey of India page numbers: settled 8 Dec on the scan's running heads (pp. 10-12, 16; printed 1948); look at the page image before any quote leaves the repo.
 
 ## Draft 4 (8 Dec): automation framing
 
@@ -129,3 +129,30 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Cheng et al. 2026; Gong et al. 2026 | | abstracts only | C |
 | Meijers & Schoonman 2025 e-Perimetron 20(1) 12-24; Snyder 1987 Bonne pp. 138-140 (ellipsoid p. 140) | | PDFs checked 8 Dec | read |
 | 1:25k shift in arc-seconds (Fig. 2) | 17.5" = 505 m at median sheet latitude 20.53 N (28.91 m per arc-second) | `figs_placement.py` fig3 from `placement-25k/work/indochine-25k/{score,placement-A}.json` | A (derived) |
+
+## Draft 5 (8 Dec): review fixes 1-8
+
+Derivations below use only the rows above. `python3` one-liners are in the Source column.
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Finder v3, wrong-accept bound | 0 of 9 answered: one-sided exact 95% upper bound 1 - 0.05^(1/9) = 28.3% (two-sided 97.5% would be 33.6%) | `python3 -c "print(1-0.05**(1/9))"` from the v3 row (9 answered, 0 wrong). Same convention as 0 of 299 -> 1.0% in Lê 2026b | D |
+| Exact (Clopper-Pearson) 95% intervals | 4 of 27: 4.2-33.7%; 2 of 20: 1.2-31.7%; 10 of 10: 69.2-100%; 25 of 27: 75.7-99.1%; 20 of 20: 83.2-100%; 3 of 10: 6.7-65.2% | `python3 -c "from scipy.stats import beta; cp=lambda k,n:(0 if k==0 else beta.ppf(.025,k,n-k+1), 1 if k==n else beta.ppf(.975,k+1,n-k)); print(cp(4,27),cp(2,20),cp(10,10),cp(25,27),cp(20,20),cp(3,10))"` (scipy 1.x); counts from the blind-test rows | D |
+| 1:25k sheets over 600 m under B | 3 of 10: Gia Binh (W) 712, Hoai Duc Phu (E) 927, Nam Dinh (W) 1,216 m; no pass mark was set for it | `$W25/docs/research/blind-test-25k.md` result table (the "far sheets" 712, 927, 1,216 above); rule file items 5 | B (table in the rule file; `score.json` rerun gives the same medians) |
+| Viet Tri (W) replaced | rule allowed replacement only for an unreadable corner (item 1); Viet Tri had 1 point; counted as not closer B is closer on 10 of 11 | `blind-test-25k.md` rule item 1 and Result ("Left: Viet Tri (W)... still a pass"); reserve Nam Dinh (W) | B |
+| 1:25k scale check | 4.23-4.27 m/px across, 4.24-4.26 down, all 16 sheets | `blind-test-25k.md` Result, "Placement A scale check" | B |
+| 2nd-edition departure | 35 tried (30 drawn + reserves 1-5), 27 scored, 8 left; reserves 6-8 (Siem Reap (E), Thanh-Ba (E), Poste Deshayes (W)) never shown; stop written before any miss computed; floor 25 | `docs/research/blind-test-561.md` §"Stopped at 27 scored sheets" | B |
+| 1st-edition pass marks accepted by implication | marks put to Tuệ before the first click; no separate "ok" | `docs/research/grid-test-325.md` Result header | B |
+| 2nd-edition eligible population | 310 sheets with no earlier ground click (draw 30, seed 561) | `blind-test-561.md` §Draw | B |
+| 1st-edition eligible population | 46 placed sheets whose grade-line fit passed the 30 m bar (after the re-click: `eligible` 46; 20 drawn, 26 reserve) | `work/indochine-100k/grid-test-325/draw.json` (`eligible`: 46); `grid-test-325.md` §Draw | A (draw file) |
+| 2nd-edition per-point 90th percentile | 1,061 m over 80 points (median 209 m, 75th 410 m) | `blind-test-561.md` Result (not in `score.txt`; per-point list in `points.json`) | B |
+| Heights under the grid placement | 125 of 131 pass the null test; pool 119; spread 103 -> 66 m; 11 of 119 over 250 m east or north of the pool median, all in one region (south Laos and the central highlands next to it); +514, -27 m has no interval computed | `python3 $S/grid_terrain_read_561.py` -> `terrain-grid-read-561.json` (`accepted_all`, `set`, `live`, `grid`, `old_outliers`); `terrain-coast-561.md` | A |
+| Measured shift range in arc-seconds | 16.0" (heights, old placement, 471 m); 16.29" (feature round 1); 17.66" (feature round 2); 17.5" (1:25k fit); +514 m is about 17.8" at 28.91 m per arc-second (median latitude of the 1:25k sheets); the draft says only that +514 m "is of the same size" as 17.7" | rows "Shift in arc-seconds", "Heights: accepted", "1:25k shift in arc-seconds" above | D |
+| Share of the shift explained | SGI 12.72": 12.72/16.0 = 79.5%, 12.72/17.66 = 72.0%; Survey of India 11.25": 11.25/16.0 = 70.3%, 11.25/17.66 = 63.7%. Range 64-80% | `python3 -c "print(12.72/16.0,12.72/17.66,11.25/16.0,11.25/17.66)"` | D |
+| Unsourced remainder | after SGI: 16.0 - 12.72 = 3.3" to 17.66 - 12.72 = 4.9" (95-143 m at 28.91 m/"); after Survey of India: 4.8" to 6.4". Replaces "3-5" (100-190 m)" | `python3 -c "print(16.0-12.72,17.66-12.72,16.0-11.25,17.66-11.25)"`; metres use the 28.91 m/" of the 1:25k row | D |
+| Vaienti et al. 2025a: 86 evaluation maps; 113 new maps, 86 accepted (76.11%); 27 below the threshold examined | | Library PDF, abstract and §4 (re-read 8 Dec) | read |
+| Vaienti et al. 2025a: RMSE under 1% of diagonal for 71 of 86 | | Library PDF abstract | read |
+| Vaienti, di Lenardo, Kaplan 2024, CaGIS 52(5): 557-577, doi 10.1080/15230406.2024.2424891 (copying relationships by deformation analysis) | | Crossref 8 Dec; Library PDF abstract | C |
+| Vaienti, di Lenardo, Kaplan 2025b, ISPRS IJGI 14(3): 132, doi 10.3390/ijgi14030132 (local planimetric distortion in maps of Jerusalem) | | Crossref 8 Dec (title and bibliographic data only; paper not read) | C |
+| Jenny & Hurni 2011, Computers & Graphics 35(2): 402-411, doi 10.1016/j.cag.2011.01.005 | | Crossref 8 Dec (title and bibliographic data only; paper not read) | C |
+| 310 appears twice | 310 eligible second-edition sheets (no earlier ground click) and 310 sheets with no person on the corners (348 - 38) are two filters with the same count; whether the sets are equal was not checked, and the draft does not say they are | the two rows above | D |
