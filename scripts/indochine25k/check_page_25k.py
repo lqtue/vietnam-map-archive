@@ -163,7 +163,7 @@ function show(){const o=S[k];mode='view';click=null;$('msg').textContent='';
  if(!o){$('ttl').textContent='all done';$('txt').textContent='';return}
  $('pos').textContent=(k+1)+' / '+S.length+'  ('+S.filter(x=>x.a).length+' answered)';
  $('saved').textContent=o.a?'saved: '+o.a:'';$('ttl').textContent=o.title;
- $('img').onload=marks;$('img').src=o.img+'?v='+o.id;
+ $('img').style.width=o.kind=='corner'?'960px':'auto';$('img').onload=marks;$('img').src=o.img+'?v='+o.id;
  if(o.kind=='corner'){const f=(a,s)=>a?a+'   ['+s+']':'not printed on this sheet';
   $('txt').textContent='corner values as I read them\nlon  '+f(o.lon,o.lon_src)+'\nlat  '+f(o.lat,o.lat_src);
   $('keys').innerHTML='<span class=k>y</span> crosshair on the neatline corner and values right &nbsp; <span class=k>n</span> crosshair wrong (then click the right spot, Enter) &nbsp; <span class=k>v</span> values wrong, crosshair right &nbsp; <span class=k>s</span> can\'t tell &nbsp; <span class=k>z</span> undo &nbsp; <span class=k>&larr;</span><span class=k>&rarr;</span> move'}
