@@ -81,3 +81,10 @@ rule could drop a point that disagrees with the sheet's other points, fixed befo
 
 **So what:** the same origin shift, predicted from the 1st-edition 1:100,000, is found blind on a different scale and
 print run (1:25,000, 1903-43) to within about 25 m. It is a property of the survey's origin, not of one series.
+
+## Survey-key sitting (stage 0 lineage, 8 Dec 2026): not usable as evidence
+16 items (Claude's transcription of each sheet's survey key beside the margin crop), y/n, two planted letter swaps
+(items 4 Viet Tri (W), 59 Quynh Coi (W)). Answers: 16 of 16 yes, **both plants accepted**. Time per item fell from
+58 s (first) to about 1 s (last eight). By the pages rule (DESIGN.md: a page whose plants are accepted is not evidence),
+the lineage cards stay unverified. Lesson for the pages module: a y/n on a block of 8-11 lines does not work; check one
+field per item (surveyor name, or years), or have the person type one field blind, and keep sittings short.
