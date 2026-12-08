@@ -107,7 +107,7 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Height fit constants | reduce 3; G2 line field from R-B minus 15 px median; DoG 4/12; inset 25; search ±80 px; nulls 6, 9, 12 km x 8; bootstrap 5,000 | `terrain_pool_561.py` lines 90-95, 166-181, 243-245 | A (code) |
 | Finder v3 on 1st edition | 9 of 15 answered, median 1.6 px, worst 3.3 px, no wrong answer | MAP 7 Dec; `docs/research/place-61-325.md` | B |
 | Join-score gate fail | 52 of 81 y-joins unscored, 12 of 29 scored flagged | `$WP/work/placement/runs/indochine-100k/2026-12-08/manifest.json`, `vma-place verify` | A |
-| One-field page | 7 items, 55 s, plant refused | `$W25/work/indochine-25k/field-check/answers.json` | B |
+| One-field page | 7 items, 49 s (sum of answer times), plant refused | `$W25/work/indochine-25k/field-check/answers.json` | B |
 
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.

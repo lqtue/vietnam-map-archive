@@ -650,7 +650,7 @@ yes; after writing it reads back and compares.
 browser), and a page whose plants were accepted is not used as evidence. This rule removed two pages from the record:
 a catalogue-value page (5 of 36 plants accepted) and a 1:25,000 survey-key page that showed 8-11 lines per item (both
 plants accepted; the answers checked only that a key was printed). Showing one field per item, boxed on the scan,
-worked: 7 items in 55 s, the plant refused.
+worked: 7 items in 49 s, the plant refused.
 
 **Run record.** A run stores the code commit, the series configuration, the sha256 of every input and output, each
 gate's verdict with its rule file, and the page answers. `vma-place verify <run>` reruns every scorer from the stored
