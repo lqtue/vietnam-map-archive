@@ -86,5 +86,5 @@ print run (1:25,000, 1903-43) to within about 25 m. It is a property of the surv
 16 items (Claude's transcription of each sheet's survey key beside the margin crop), y/n, two planted letter swaps
 (items 4 Viet Tri (W), 59 Quynh Coi (W)). Answers: 16 of 16 yes, **both plants accepted**. Time per item fell from
 58 s (first) to about 1 s (last eight). By the pages rule (DESIGN.md: a page whose plants are accepted is not evidence),
-the lineage cards stay unverified. Lesson for the pages module: a y/n on a block of 8-11 lines does not work; check one
+the lineage cards stay unverified. Tuệ's account: with that much text the only thing that could be checked was whether the key box is there, so a yes meant 'the sheet has a survey key', not 'the transcription is right'. The page asked the wrong question for a person. Lesson for the pages module: a y/n on a block of 8-11 lines does not work; check one
 field per item (surveyor name, or years), or have the person type one field blind, and keep sittings short.
