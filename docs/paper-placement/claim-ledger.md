@@ -112,3 +112,14 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
 - Survey of India page numbers: check against the page image before any quote leaves the repo.
+
+## Draft 4 (8 Dec): automation framing
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| 2nd-ed. sheets with no person on the corners | 310 of 348 (348 minus the 38 hand-corner sheets) | `docs/research/terrain-coast-561.md` §Hand corners (`corner-shape-561.json` to_click, + Phnom Penh duplicate) | A (derived) |
+| 1st-ed. cells from the sheet's own print | 217 (200 corner km/graticule + 7 odd frames + 9 of the 12 + Vientiane grade crossings) | `docs/research/place-61-325.md` state table 7 Dec | B (count from the note) |
+| Vaienti et al. 2025: abstains below 100 keypoints; threshold set on the 86 evaluation maps; 86 of 113 new maps accepted, not checked | | Library PDF, abstract and §4 (text after Fig. 17) | read |
+| Milleville et al. 2022: 316 m (1.67%) on 16 historical maps against correct corner coordinates | | Library PDF, abstract, §3 | read |
+| Heitzler et al. 2018: 95.6% of symbols; 2 of 20 sheets need no fix | | `~/Work/knowledge/lit/edge-read-lit-answers-2026-11-30.md` (pp. 93, 98) | read |
+| Mapathon 1571: QA by viewing overlays and organiser edits; no error rate | | ugent biblio PDF, p. ~105 | read |
