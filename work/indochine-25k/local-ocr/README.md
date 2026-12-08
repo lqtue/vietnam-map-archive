@@ -16,7 +16,7 @@ blind sample with planted errors before any claim (the tick-reader method).
 Speed on the 8 GB M1: PP-OCR 5-15 s, Qwen 10-15 s per margin. Venv: `~/Work/Projects/vma-snapshots/261208-local-ocr-venv`.
 Script: `scripts/indochine25k/local_ocr_keys.py run|diff`. The `*-in.png` crops are third-party images: local only, not committed.
 
-## The one-field page (8 Dec, Tuệ, 7 items, 55 s in all)
+## The one-field page (8 Dec, Tuệ, 7 items, 49 s of answering)
 - Plant (Quynh Coi h shown as "Mussard"): refused. One field per item works where the 16-block page did not.
 - Gia Binh f: **Goulut** (both local readers right, the agent's card wrong; card fixed).
 - Gia Binh g: **Darc** (the card right; **both local readers wrong in the same way**, c/e). Two readers agreeing is
