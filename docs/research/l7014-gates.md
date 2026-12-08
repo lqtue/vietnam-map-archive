@@ -229,3 +229,22 @@ Data (PDFs, crops, finder and truth JSON) stay in git-ignored `work/l7014-gates/
 
 **Run verdict: not final.** (a) does not pass; (b) is unrun, so the run is neither PASS nor KILL yet. If (b) is not run or fails, the rule's KILL applies.
 Actual API spend: **$0.00**.
+
+## Amendment (9 Dec, before any read)
+
+Written and committed before any crop is sent to any model. The owner said (9 Dec): "use gemini api".
+
+- **The reader changes** from `claude-sonnet-5-5` to **`gemini-3.8-flash`** (Google Gemini API, the strongest current Flash-class model on the
+  models list called on 9 Dec, and the default of this repo's earlier Gemini code in `work/ocr/scripts/gemini_client.py`). No Anthropic key
+  is available on this machine; the Gemini key sits in the repo's git-ignored `.env`.
+- **Unchanged:** the same 210 crops (200 corners + 10 controls, ids unchanged), the same fixed prompt (byte for byte), the same blindness
+  (only the crop image and the prompt are sent: no sheet name, corner name, expected value, or file name beyond an opaque id; no tools, no
+  files), one call per crop with a retry only on an HTTP error, the same scoring (`score.py b`), the same void rule and the same pass marks
+  (at least 25 sheets answered and at most 1 wrong accept over 50). Run verdict: PASS if (a) or (b) passes.
+- **Model settings:** temperature, top_p and top_k not set; thinking left at the model's default; `max_output_tokens` 4000 (thinking counts
+  against it). Reads are made at 1 request per second. Requests carry no email or personal data and no client identifier beyond the SDK default.
+- **Price (Google pricing page, read 9 Dec):** $0.75 per MTok input and $3.75 per MTok output (thinking tokens count as output) through 31 Dec 2026.
+  Estimate: 210 calls x about 1,300 in and up to 1,500 out = 0.27 M in + 0.3 M out, about $1.3, under the $3 stop line. Spend is taken from
+  the API's usage metadata (prompt tokens, and total minus prompt as billed output) times these prices.
+- **Prediction unchanged**, but a Flash model may be less careful than the named reader about the minute-digit and "none" cases; a control
+  that returns a value is the likeliest failure.
