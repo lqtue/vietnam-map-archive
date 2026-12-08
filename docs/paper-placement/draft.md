@@ -163,7 +163,7 @@ $$\lambda = 0.9\,G_\lambda + 2.3372291667^\circ, \qquad \varphi = 0.9\,G_\varphi
 
 and the kilometre grid is the Bonne projection
 `+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign`
-(PROJ contributors 2024; Snyder 1987, pp. 138-140). The kilometre values were checked from crops by a model (Use of AI) that saw the expected value and answered agree or disagree, so they are not a blind reading; they are checked by structure, not trusted: a standard sheet
+(PROJ contributors 2024; Snyder 1987, pp. 138-140). The kilometre values were checked from crops by a model (Use of AI) that saw the expected value and answered agree or disagree, so they are not a blind reading. A blind check afterwards, set first, had the author type the printed values on 40 random corners of the 152 sheets placed this way, plus 4 crops with an edited digit: 1 of 40 disagreed (exact one-sided 95% upper bound 11%), and there the print shows the model was right; all 4 edits were caught. The values are also checked by structure, not trusted: a standard sheet
 must span exactly one 37.5 x 50 km cell, and its cell must agree with its catalogue record and its neighbours. A
 disagreement is a filing fault or a misread; either goes to a person. The cell's grid points are taken through the
 inverse projection and stored as a thin-plate spline (Allmaps); a sheet on this grid turns on the ground with its
@@ -435,7 +435,7 @@ not missing at random: the imagery view follows the placement, so a sheet with n
 *Automation is uneven.* The first edition was placed mostly from clicked corners, and the corner finder that passed
 answers only part of the time. On the second edition the refined finder failed its bar and was used anyway, behind a
 shape check with no gate of its own; the audit covers its sheets, no bound covers the finder. The model that read the
-kilometre values has no measured error rate; only the lattice checks it. Most live first-edition sheets, placed from
+kilometre values was bounded only afterwards, at 11% (1 disagreement in 40, the author's misread). Most live first-edition sheets, placed from
 those values, were not eligible for the blind test.
 
 *The cause of the shift.* After the SGI value, 3-5" is unexplained (candidates: the deflection of the vertical at the

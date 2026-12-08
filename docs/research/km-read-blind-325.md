@@ -127,3 +127,10 @@ without Tuệ's yes.
   a plant miss: verdicts PASS and VOID as the rule says); the made-up answers were deleted.
 - Start: `python3 scripts/indochine100k/km_read_blind_325.py serve 8811`, then open http://localhost:8811 . Score:
   `... score`. Expected sitting: 44 crops, about 4 to 8 minutes (typing two numbers took 3.5 s per label in the tick gates).
+
+## Result (9 Dec 2026, scored by `km_read_blind_325.py score` against the rule above, unchanged)
+44 of 44 answered, median 2.9 s per crop. Sample 40: 40 readable; 36 agree, 3 agree with the two numbers swapped,
+1 disagrees. Wrong accepts counted: 1 of 40, exact one-sided 95% upper bound 11.3%. Plants: 4 of 4 typed as printed.
+**PASS.** The disagreement: Kompong-Cham (E), model 550, typed 500. Third look (Tuệ, full crop): the print reads 550K;
+the sheet number (199, one row below Kompong Chhnang at 550) agrees. The typed value was a misread; by the rule the count
+stays 1. No live placement changes.

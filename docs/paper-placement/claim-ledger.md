@@ -171,3 +171,11 @@ Derivations below use only the rows above. `python3` one-liners are in the Sourc
 | Rotation, main body | +8.9" (+4.0 to +13.7); 46 m at 1,067 km; unclear | same, `no_far.M5_rot_scale.theta_arcsec` | A |
 | Rule committed before data | `docs/research/origin-pattern-561.md`, commit f4a19440 | `git show f4a19440 --stat` | A |
 | Model km reads saw the expected value (agree/disagree), not blind | contact sheets drew the expected km per row | `docs/research/km-read-blind-325.md` §Finding | A |
+
+## Draft 5.1: km-read blind check (10)
+
+| Claim | Value | Command / source | Grade |
+|---|---|---|---|
+| Km-read blind check | 40 sampled corners of 152 sheets; 36 agree, 3 swapped (agree), 1 disagree; bound 11.3%; plants 4/4 | `python3 scripts/indochine100k/km_read_blind_325.py score` (local answers) | A |
+| The disagreement | Kompong-Cham (E): print reads 550K = model; typed 500 = misread (third look, Tuệ) | `docs/research/km-read-blind-325.md` §Result | A |
+| Rule before data | `docs/research/km-read-blind-325.md`, commit 3c8f6f50 | `git show 3c8f6f50 --stat` | A |
