@@ -1,0 +1,54 @@
+{
+ "25k_B_median_interval95": [
+  61,
+  712
+ ],
+ "25k_far_sheets_B_m": [
+  712,
+  927,
+  1216
+ ],
+ "25k_points": {
+  "n": 30,
+  "median_B": 75,
+  "within_200": 20,
+  "over_500": 8
+ },
+ "25k_reader_repeat_m": {
+  "median": 53,
+  "far": [
+   1827,
+   4470
+  ]
+ },
+ "lineage_over_300m_exploratory": {
+  "S": [
+   1,
+   49
+  ],
+  "SU": [
+   1,
+   19
+  ],
+  "A": [
+   8,
+   51
+  ],
+  "M": [
+   2,
+   4
+  ]
+ },
+ "lineage_A_by_source_exploratory": {
+  "RAF": {
+   "n": 13,
+   "median": 206,
+   "over_300": 5
+  },
+  "IGN": {
+   "n": 38,
+   "median": 56,
+   "over_300": 3
+  }
+ }
+}
