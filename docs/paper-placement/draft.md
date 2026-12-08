@@ -1,4 +1,4 @@
-# Georeferencing the Indochina 1:100,000 map series (1900-1959) from its printed grid, with blind accuracy tests
+# Georeferencing the Indochina 1:100,000 map series (1900-1959) from its printed Bonne grid: a datum offset and a blind assessment of geodetic accuracy
 
 *Draft 3, 2026-12-08 (method maths, appendices, 1:25,000 test). Not for posting. Draft 1 is in git history (commit before this one). Every number has a row in
 `claim-ledger.md`; literature claims rest on `lit-search/screen.md` and `writing-models.md`. **[CHECK]** = waits on a
