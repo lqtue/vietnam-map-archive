@@ -154,7 +154,7 @@ async function load(){S=await(await fetch('/state')).json();k=S.findIndex(o=>!o.
 function scale(){const im=$('img');return im.clientWidth/im.naturalWidth}
 function place(el,l,t,w,h){el.style.left=l+'px';el.style.top=t+'px';el.style.width=w+'px';el.style.height=h+'px';el.style.display='block'}
 function arms(cx,cy,a,b,c){ // cross with a gap, in screen px
- place($(a[0]),cx,cy-26,1,18);place($(a[1]),cx,cy+8,1,18);place($(b[0]),cx-26,cy,18,1);place($(b[1]),cx+8,cy,18,1)}
+ place($(a[0]),cx,cy-30,1,61);place($(a[1]),cx,cy,0,0);place($(b[0]),cx-30,cy,61,1);place($(b[1]),cx,cy,0,0)}  // solid cross, no gap (Tuệ, 8 Dec)
 function marks(){const o=S[k];['rv','rv2','rh','rh2','gv','gh'].forEach(i=>$(i).style.display='none');
  if(o.kind!='corner')return;const s=scale();
  if(mode!='click'||!click)arms(o.x*s,o.y*s,['rv','rv2'],['rh','rh2']);
