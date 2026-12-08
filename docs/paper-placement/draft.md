@@ -126,7 +126,7 @@ moving every meridian on maps already published, "on garde dans les calculs et p
 longitudes primitivement adoptées". 0.848 s of time is 12.72" of arc, or 367-386 m across the map's latitudes.
 
 The Survey of India's
-technical report for 1947 describes the French triangulation (Part III, ch. I, pp. 10-11 and 16).
+technical report for 1947 describes the French triangulation (Part III, Sec. I, para. 4, pp. 10-11; also p. 16).
 It names the same origin and a longitude fixed in 1902 through a rapid triangulation from Haiphong, whose longitude came
 by telegraph from Cape St Jacques and Singapore. Wireless time signals in 1930 and 1933 showed that longitude to be
 11.25" in error, yet "all triangulation in Indo-China is, however,
@@ -354,14 +354,15 @@ datum parameters that reduce the misfit. That is the right repair when the sourc
 its own test. We took the shift from one check, compared it with two others that share no input, and then fixed it
 before a blind test on fresh sheets. The written sources came last and agree on the cause and direction, and on two-thirds to four-fifths of
 the size. The SGI knew of the error by 1928 and kept the old longitudes to spare itself work "sans intérêt pratique"; the
-Survey of India judged the network "good enough for mapping on 1/100,000 scale". At the scale of today's change studies it is the largest single error in the placement. Affek's warning
+Survey of India judged the network "good enough for mapping on 1/100,000 scale" (p. 12). At the scale of today's change studies it is the largest single error in the placement. Affek's warning
 that a datum shift is "very often blamed on inaccuracy of old maps" fits our case: about 500 m of the error that a user
 of these sheets would see is not in the drawing at all.
 
 **How the figures compare.** Our ~200 m is a median per sheet on random sheets, measured on features against today's
 imagery. Luft and Schiewe (2021) report 101 m on the German 1:100,000 series, but measured at the corners against the
-series layout, inside the assumed frame (Lê 2026a). Janata and Cajthaml (2020) report medians near 250 m on about fifty
-held-out points for the First Military Survey, a series without a geodetic basis. The figures measure different things,
+series layout, inside the assumed frame (Lê 2026a). On about fifty independent control points, Janata and Cajthaml (2020) found a median near 250 m for both their
+adjusted mosaic and the Mapire layer, and say the points cannot separate the two; the series (First Military Survey)
+has no geodetic basis. The figures measure different things,
 and we do not rank them. What a user can take from ours: on sheets with findable features, half the sheets are within
 about 2 mm of the ground at map scale. That supports change analysis at the scale of fields and villages, and not at
 the pixel scale that Barthelme et al. (2025) also avoided.
@@ -483,7 +484,7 @@ after 1931.
 - Solichon (1939). Les travaux du Service géographique de l'Indochine depuis la guerre de 1914-1918. Typescript, Hanoi,
   20 November 1939. Gallica ark:/12148/btv1b108703022 (ff. 3-4 read).
 - Survey of India (1948). *Technical Report 1947, Part III: Geodetic Work*. Dehra Dun: Geodetic Branch, Survey of
-  India. Ch. I, pp. 10-11, 16 (read on the page images).
+  India. Sec. I, para. 4, pp. 10-12, 16 (read on the page images).
 - Timár, G. (2023). Possible projection of the First Military Survey of the Habsburg Empire in Lower Austria and
   Hungary (late 18th century). *ISPRS IJGI* 12(6): 220. https://doi.org/10.3390/ijgi12060220
 - Vaienti, B., di Lenardo, I., Kaplan, F. (2025). Georeferencing historical maps using local feature matching and
