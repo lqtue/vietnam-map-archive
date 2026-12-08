@@ -310,19 +310,19 @@ def checked():
         sh = out.setdefault(w["sheet"], {"slug": it["slug"], "values": cards[it["slug"]]["values_grades"], "how": {}})
         planted = iid in plants and plants[iid]["kind"] == "crosshair next line out"
         if planted:
-            (log["plants_accepted"] if a.get("a") == "y" else log["plants_caught"]).append(iid)
-        if a.get("a") == "y" and not planted:
+            (log["plants_accepted"] if a.get("answer") == "y" else log["plants_caught"]).append(iid)
+        if a.get("answer") == "y" and not planted:
             sh[it["corner"]] = [w["x0"] + it["x"], w["y0"] + it["y"]]; sh["how"][it["corner"]] = "proposal, yes"
-        elif a.get("a") == "n" and a.get("x") is not None:
+        elif a.get("answer") == "n" and a.get("x") is not None:
             sh[it["corner"]] = [w["x0"] + a["x"], w["y0"] + a["y"]]; sh["how"][it["corner"]] = "clicked"
-        elif a.get("a") == "v":
+        elif a.get("answer") == "v":
             sh[it["corner"]] = [w["x0"] + it["x"], w["y0"] + it["y"]]; sh["how"][it["corner"]] = "proposal, values flagged"
             log["values_flagged"].append([it["slug"], it["corner"]])
         else:
-            sh[it["corner"]] = None; log["unresolved"].append([it["slug"], it["corner"], a.get("a")])
+            sh[it["corner"]] = None; log["unresolved"].append([it["slug"], it["corner"], a.get("answer")])
     for iid, p in plants.items():          # value-digit and letter plants: caught or accepted, for the anchoring count
         if p["kind"] != "crosshair next line out":
-            (log["plants_accepted"] if (ans.get(str(iid)) or {}).get("a") == "y" else log["plants_caught"]).append(iid)
+            (log["plants_accepted"] if (ans.get(str(iid)) or {}).get("answer") == "y" else log["plants_caught"]).append(iid)
     (W / "frames-checked.json").write_text(json.dumps(out, indent=1))
     (W / "checked-log.json").write_text(json.dumps(log, indent=1))
     ready = [v["slug"] for v in out.values() if all(v.get(c) for c in ("NW", "NE", "SE", "SW"))]

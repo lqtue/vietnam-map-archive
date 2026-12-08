@@ -197,6 +197,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, PAGE.encode(), "text/html; charset=utf-8")
         if p == "/state":
             items = json.loads(ITEMS.read_text()); ans = json.loads(ANS.read_text()) if ANS.exists() else {}
+            only = os.environ.get("CHECK_ONLY")          # one kind per sitting (Tuệ, 8 Dec): corner now, lineage later
+            if only: items = [it for it in items if it["kind"] == only]
             keep = ("id", "kind", "title", "img", "x", "y", "lon", "lat", "lon_src", "lat_src", "rows")
             return self.send(200, json.dumps([{**{k: it[k] for k in keep if k in it}, "a": (ans.get(str(it["id"])) or {}).get("answer")} for it in items], ensure_ascii=False).encode(), "application/json")
         if p.startswith("/img/"):
