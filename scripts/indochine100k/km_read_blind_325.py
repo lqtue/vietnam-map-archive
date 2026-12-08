@@ -5,6 +5,7 @@ work/indochine-100k/km-read-blind-325/ is local only (third-party map crops, ans
 
     python3 km_read_blind_325.py count            # the population, counted from the files
     python3 km_read_blind_325.py draw             # sample + plants + crops (once; refuses to run twice)
+    python3 km_read_blind_325.py plant            # edit the 4 plant crops (once, after the draw)
     python3 km_read_blind_325.py serve [port]     # the typing page, default 8811 (answers -> answers.json)
     python3 km_read_blind_325.py score            # the scorer, reads answers.json and key.json
     python3 km_read_blind_325.py selftest         # scorer on made-up answers, writes nothing outside a temp dir
@@ -105,6 +106,53 @@ def draw():
     print("sha256 key.json ", hashlib.sha256((OUT / "key.json").read_bytes()).hexdigest())
 
 
+# Plants: in two pairs of plant crops, one printed number is swapped between the two crops (a patch cut from the
+# other sheet's crop, colour-matched), so each crop shows a value that no model read. Boxes are (x0, y0, x1, y1) in
+# crop pixels, chosen by eye on the 3x enlarged crops after the draw. `idx` 0 = the x value (written across on a W
+# top-left crop), 1 = the y value (written up the side).
+PLANT_SWAPS = [
+    dict(a="Gia Ray (W)", b="Phong - Thô (W)", idx=0, box_a=(76, 62, 122, 84), box_b=(76, 66, 122, 88)),
+    dict(a="Bac - Kan (E)", b="Vinh (E)", idx=1, box_a=(262, 18, 288, 70), box_b=(262, 18, 288, 70)),
+]
+
+
+def plant():
+    """Edit the four plant crops (once). Originals kept in crops/orig/; the new truth goes into key.json."""
+    from PIL import Image
+    import numpy as np
+    key = json.loads((OUT / "key.json").read_text())
+    if any("edit" in k for k in key):
+        sys.exit("plants already edited")
+    by = {clean(k["name"]): k for k in key if k["kind"] == "plant"}
+    (OUT / "crops/orig").mkdir(exist_ok=True)
+    for sw in PLANT_SWAPS:
+        A, B = by[clean(sw["a"])], by[clean(sw["b"])]
+        ia, ib = (Image.open(OUT / "crops" / k["file"]).convert("RGB") for k in (A, B))
+        for k, im in ((A, ia), (B, ib)):
+            im.save(OUT / "crops/orig" / k["file"], quality=95)
+        pa, pb = ia.crop(sw["box_a"]), ib.crop(sw["box_b"])
+
+        def paper(im):   # the paper colour: median of the brightest 40% of pixels, per channel
+            a = np.asarray(im).reshape(-1, 3).astype(float)
+            lum = a.mean(1)
+            return np.median(a[lum >= np.quantile(lum, 0.6)], 0)
+        ca, cb = paper(pa), paper(pb)
+
+        def tint(p, src, dst):
+            return Image.fromarray(np.clip(np.asarray(p).astype(float) * dst / src, 0, 255).astype("uint8"))
+        ia.paste(tint(pb, cb, ca), sw["box_a"][:2])
+        ib.paste(tint(pa, ca, cb), sw["box_b"][:2])
+        ia.save(OUT / "crops" / A["file"], quality=92)
+        ib.save(OUT / "crops" / B["file"], quality=92)
+        A["expect"][sw["idx"]], B["expect"][sw["idx"]] = B["expect"][sw["idx"]], A["expect"][sw["idx"]]
+        A["edit"] = B["edit"] = dict(kind="number swapped between two plant crops", idx=sw["idx"])
+    (OUT / "key.json").write_text(json.dumps(key, indent=1, ensure_ascii=False))
+    print("sha256 key.json ", hashlib.sha256((OUT / "key.json").read_bytes()).hexdigest())
+    for k in key:
+        if k["kind"] == "plant":
+            print(k["i"], k["name"], "truth", k["expect"])
+
+
 # ---------------------------------------------------------------- the page
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>Corner km</title>
 <style>
@@ -118,17 +166,16 @@ input{font:26px ui-monospace,monospace;width:8em;padding:4px}
 </style></head><body>
 <div id="bar"><b id="pos"></b><span id="done"></span></div>
 <div id="wrap"><img id="img"></div>
-<div id="bar"><input id="t" autocomplete="off" placeholder="75 50">
+<div id="bar"><input id="t" autocomplete="off" placeholder="across  up">
 <span><span class="k">Enter</span> save</span>
 <span><span class="k">u</span> can't read</span><span><span class="k">n</span> no km label in the crop</span>
 <span><span class="k">←</span><span class="k">→</span> move</span><span id="prev"></span><span id="msg"></span></div>
 <p style="max-width:62em;font-size:14px;color:#444">Each crop shows a frame corner. Near it two numbers are printed with a K
 (for kilometres): one written across, one written up the side. Type both numbers as printed, the one written across first,
-then the one written up the side, with a space between (for example <b>75 50</b> or <b>37.5 450</b>; 112.5 is
-possible). Type what you see, not what you expect. Press <b>u</b> if you cannot read either number,
+then the one written up the side, with a space between. Decimals occur (37.5, 112.5). Type what you see, not what you expect. Press <b>u</b> if you cannot read either number,
 <b>n</b> if no km label is in the crop. The page does not know or show any expected value.</p>
 <script>
-let S=[],k=0,t0=0;
+let S=[],k=0,t0=0,busy=false;
 const $=id=>document.getElementById(id);
 async function load(){S=await (await fetch('/state')).json();k=S.findIndex(o=>!o.status);if(k<0)k=0;show();}
 function show(){const o=S[k];$('img').src='/img/'+o.i;$('pos').textContent=(k+1)+' / '+S.length;
@@ -137,12 +184,13 @@ $('prev').textContent=o.status?('saved: '+(o.status=='typed'?o.text:o.status)):'
 $('t').focus();t0=performance.now();}
 function parse(s){const m=s.trim().replace(/[,;]/g,' ').split(/\s+/);if(m.length!=2)return null;
 const v=m.map(Number);if(v.some(x=>!isFinite(x)||x<0))return null;return v;}
-async function save(status,text,vals){const o=S[k];const body={i:o.i,status,secs:(performance.now()-t0)/1000};
+async function save(status,text,vals){if(busy)return;busy=true;try{await save1(status,text,vals);}finally{busy=false;}}
+async function save1(status,text,vals){const o=S[k];const body={i:o.i,status,secs:(performance.now()-t0)/1000};
 if(status=='typed'){body.text=text;body.vals=vals;}
 const r=await fetch('/save',{method:'POST',body:JSON.stringify(body)});if(!r.ok){$('msg').textContent='save failed';return;}
 Object.assign(o,{status,text:body.text});if(k<S.length-1)k++;show();}
 $('t').addEventListener('keydown',e=>{const v=$('t').value;
-if(e.key=='Enter'){e.preventDefault();const p=parse(v);if(!p){$('msg').textContent='type two numbers, e.g. 75 50';return;}save('typed',v,p);}
+if(e.key=='Enter'){e.preventDefault();const p=parse(v);if(!p){$('msg').textContent='type two numbers, across then up, with a space';return;}save('typed',v,p);}
 else if(!v&&e.key=='u'){e.preventDefault();save('unreadable');}
 else if(!v&&e.key=='n'){e.preventDefault();save('nolabel');}
 else if(!v&&e.key=='ArrowLeft'&&k>0){k--;show();}
@@ -306,4 +354,4 @@ if __name__ == "__main__":
         print("population", len(pop), dict(collections.Counter(u["src"] for u in pop)), dict(collections.Counter(u["corner"] for u in pop)))
         print("false origin:", [u["name"] for u in pop if clean(u["name"]) in {clean(a) for a in FALSE_ORIGIN}])
     else:
-        {"draw": draw, "serve": serve, "score": score, "selftest": selftest}[cmd]()
+        {"draw": draw, "plant": plant, "serve": serve, "score": score, "selftest": selftest}[cmd]()

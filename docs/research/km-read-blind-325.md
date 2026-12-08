@@ -110,4 +110,20 @@ without Tuệ's yes.
 
 ## Draw record
 
-(added after the draw: counts and sha256 of `draw.json` and `key.json` only)
+(added after the draw: counts and sha256 of `draw.json` and `key.json` only; the answers file was empty at this point)
+
+- Drawn 8 December 2026 with the script at commit `3c8f6f50`: population 152, sample 40, plants 4, 44 crops, page
+  order shuffled. Nothing was typed, and no draw was repeated.
+- `draw.json` sha256 `11e53082b25dbde2953a69afe5767116d373190dd5e54fe0d19e830a20d6d80f`.
+- Plants: Gia Ray (W), Phong - Thô (W), Bac - Kan (E), Vinh (E). Edited by `km_read_blind_325.py plant`: the across number
+  of the first two is swapped between them (150 / 300), the up number of the last two is swapped between them
+  (600 / 200); the patch comes from the other plant crop, colour-matched, boxes chosen by eye on the 3x crops (see
+  `PLANT_SWAPS`). Truths: [300, 650], [150, 650], [0, 200], [0, 600]. Because the donors are the other plants, a plant's
+  truth can never equal the model's value for that sheet or the lattice value. Originals are kept in `crops/orig/`.
+- `key.json` sha256 after the edit `f7334ea51dfd2f9ae87d57ae1c1fcaebea1555937b689c1c7e34d38ba4597443`.
+- After the draw, three changes to the page or script only (no change to the draw): the `plant` subcommand, a guard
+  against two saves at once, and example numbers removed from the page text (a shown value can anchor).
+- Page and scorer were tested on made-up answers (all 44 answered, with a swap, a disagreement, an unreadable crop and
+  a plant miss: verdicts PASS and VOID as the rule says); the made-up answers were deleted.
+- Start: `python3 scripts/indochine100k/km_read_blind_325.py serve 8811`, then open http://localhost:8811 . Score:
+  `... score`. Expected sitting: 44 crops, about 4 to 8 minutes (typing two numbers took 3.5 s per label in the tick gates).
