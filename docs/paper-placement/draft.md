@@ -20,7 +20,9 @@ input (features clicked on today's map, a fit to modern heights, and the survey'
 origin longitude found wrong in 1928-33 and left uncorrected on purpose. With one shift per edition fixed in advance, blind tests on randomly drawn sheets, pass
 marks written before any point was clicked, gave median sheet errors of 201 m (95% interval 123-304; 27 sheets) and
 190 m (135-260; 20 sheets), about 2 mm at map scale. Both tests pass on sheets with findable features and would fail if
-the quarter of sheets without them counted as bad. We report the checks that failed, among them a per-sheet correction
+the quarter of sheets without them counted as bad. The same shift, predicted from the 1:100,000 and fixed before the
+draw, then passed a blind test on a different series, the 1:25,000 of Tonkin (10 random sheets: closer on 10 of 10,
+median 534 to 77 m; fitted +505 m against +480 m predicted). We report the checks that failed, among them a per-sheet correction
 that passed two point tests and broke the joins between sheets.
 
 ## 1 Introduction
@@ -139,6 +141,11 @@ The two sources agree on the cause, the direction and the decision to leave the 
 Cape St Jacques). The SGI figure rests on the 1928 Phu Liên observation, the Survey of India's on those of 1930 and
 1933; we do not know which the SGI adopted later. A 1939 SGI review adds that the hurried survey work could not
 "malheureusement" be given "partout la même valeur" (Solichon 1939, f. 4).
+
+**A second series, for an out-of-sample test.** The SGI's 1:25,000 of Tonkin and Thanh Hóa (1903-43) is printed in
+half-sheets of 0.10 x 0.125 grades, with the grade values of the frame printed at its corners and no kilometre grid.
+VMA holds 143 public half-sheets; none had been placed. We found no source that states its geodetic basis; if it was
+computed from the same triangulation, it should carry the same origin error, and §5.4 tests that.
 
 **The placements before this work.** The second edition had been placed from the catalogue's grade values, each frame
 drawn as a north-up box. Of the first edition, 159 sheets had been placed from their printed grade lines and 61 not at
@@ -298,7 +305,42 @@ Earth.*
 about 75 km off before. Orange: further after. The 600 m line is the 'bad sheet' mark. Left sheets (8 per edition) are not
 shown; counted as bad, both tests fail that mark.*
 
-### 5.4 What is live
+### 5.4 Out of sample: the same shift on the 1:25,000
+
+If the shift is an error of the origin, it should appear on any series computed from it, not only on the series it was
+measured on. The 1:25,000 is such a series: a different scale, printing and frame, never used to estimate the shift. A
+rule committed before the draw (`docs/research/blind-test-25k.md`) set the test: 10 sheets drawn at random from the
+143 public half-sheets (seed 20261208), each placed from its four printed corners (A), and again with the 1:100,000
+first-edition shift of +480 / -26 m added (B). Pass: B closer than A on 8 or more of the 10 sheets, and a median sheet
+error under B of 150 m or less. Kill: B closer on 5 or fewer.
+
+Placing these sheets needed people where the 1:100,000 did not. Two automatic frame finders failed on the 1:25,000
+frames (the neatline runs on past the corner into the margin, and the cut edge of a half-sheet has no border), so an
+agent proposed each corner and the author answered yes or no, clicking the corner where the answer was no (64 corners,
+19 clicked, 4.5 minutes). Six planted wrong items checked the answers: five wrong corner marks were all refused; one
+planted wrong value was accepted, which changes nothing here because the corner values are taken from the sheet's
+transcription, never from a yes. One sheet (Lach Truong) does not print its east longitude; it was taken from the
+frame's own scale. The ground clicks then followed §5.3 exactly.
+
+*Table 3. Blind test on the 1:25,000 (one reader).*
+
+| | |
+|---|---|
+| Scored sheets (points) | 10 (30); one sheet left (Viet Tri (W), 1 point), replaced from the reserve |
+| Median sheet error, print only (A) | 534 m |
+| Median sheet error, with the shift (B) | **77 m** (95% interval 61-712) |
+| B closer than A | **10 of 10** (10 of 11 if the left sheet counts against) |
+| Shift fitted on these points (median) | +505 E, -16 N m; predicted +480, -26 |
+| Reader repeat | median 53 m (8 points); two repeats 1.8 and 4.5 km from the first click |
+| Verdict | pass |
+
+The shift found blind on this series is within about 25 m of the one predicted from the other. The wide interval comes
+from three sheets with a median error of 0.7-1.2 km; looked at after scoring, each has one or two points 0.7-3 km off
+while its others are within about 100 m, in directions that do not agree. These are wrong matches on flat delta ground,
+where villages look alike and canals have moved, as the two far repeats also show. They are a property of the reader on
+this ground, not of the placement.
+
+### 5.5 What is live
 
 Both editions are placed on maparchive.vn: all 360 second-edition rows (348 by the method above; 12 odd sizes as hidden
 drafts, frames matched to their prints, content unchecked) and 219 of 220 first-edition rows. On the first edition, 159
@@ -307,10 +349,10 @@ Every write was read back against its file.
 
 ## 6 What failed
 
-Eight checks failed or were withdrawn (Table 3). We report them because a placement claim is worth only as much as the
+Eight checks failed or were withdrawn (Table 4). We report them because a placement claim is worth only as much as the
 checks that could have broken it.
 
-*Table 3. Checks that failed or were withdrawn.*
+*Table 4. Checks that failed or were withdrawn.*
 
 | Check | Edition | Result |
 |---|---|---|
@@ -367,6 +409,18 @@ and we do not rank them. What a user can take from ours: on sheets with findable
 about 2 mm of the ground at map scale. That supports change analysis at the scale of fields and villages, and not at
 the pixel scale that Barthelme et al. (2025) also avoided.
 
+**An origin error is a property of the survey, not of one series.** The 1:25,000 test is the strongest evidence for
+the cause in §3: a different scale, frame and printing, never used to measure the shift, shows it blind to within about
+25 m. It follows that the correction belongs to the triangulation, and is a prediction for any SGI series computed from
+the Hanoi origin (the 1:50,000, for one), to be tested on each before it is applied. It does not follow that the drawing is equally
+good everywhere. A later check, rule first (`docs/research/lineage-100k.md`), asked whether a second-edition sheet's own
+offset, from its height fit, follows the source its margin prints. It was unclear on its pre-set test (air-photo and
+mosaic sheets 84 m from the shared shift at the median, ground-survey sheets 64 m; ratio 1.31, p = 0.07), and the year
+of the ground survey explains none of the spread. Looked at afterwards, the difference sits in the tail: 1 of 49
+ground-survey sheets lies over 300 m from the shared shift, against 8 of 51 air-photo sketches and 2 of 4 mosaics, and
+most of those are sketches from the RAF missions of 1950. One shift per series holds; the margin note says which sheets a
+person should look at.
+
 **A point test inside a sheet cannot fail at its edge.** The withdrawn correction passed the test it was built to pass.
 The join between sheets is a check that can fail, and so is a point drawn at random. Both should be part of any
 per-sheet correction.
@@ -377,6 +431,10 @@ per-sheet correction.
 only on the first edition, by showing 8 points again: median 60 m in the blind test and 86 m in the earlier test. In the
 earlier test two repeats landed 3.2 and 7.3 km from the first click, so on those points the reader picked a different
 feature; we did not check which click was right. A second, unconnected reader repeating one blind test would settle how much of the 200 m is the reader.
+
+*The 1:25,000 test* drew 10 sheets from the delta and its edge, with one reader, and is a test of the shift, not of
+the series: none of its 143 half-sheets is placed on the site. Its survey-key transcriptions were checked by a
+yes/no page on which the author accepted both planted wrong items, so they are not used as evidence.
 
 *The left sheets.* About a quarter of the drawn sheets could not be scored, and counting them as bad fails both tests.
 The figures therefore describe sheets with findable features. A test of the remote sheets needs a different check, for
