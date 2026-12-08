@@ -261,9 +261,9 @@ the 10% bar set first, so the flat shift was kept. The north component is not se
 
 ![Figure 2](figures/fig3.png)
 
-*Figure 2. The east shift from three checks that share no input (95% intervals), against the part with a written
-source: the origin longitude, 11.25" in error (Survey of India 1948) or 12.72" (SGI 1931). About 3-5" (100-190 m) has
-no source.*
+*Figure 2. The east shift from three checks that share no input (95% intervals), and below the line the shift fitted
+blind on the 1:25,000 (§5.4; 505 m at its median latitude, 20.5°N), against the part with a written source: the
+origin longitude, 11.25" in error (Survey of India 1948) or 12.72" (SGI 1931). About 3-5" (100-190 m) has no source.*
 
 ### 5.3 Blind audit on random sheets
 
@@ -283,7 +283,7 @@ no source.*
 | Over 600 m if the left count as bad | 12 of 35: **would fail** | 10 of 28: **would fail** |
 | Reader repeat | not measured | median 60 m (8 points) |
 
-Both editions pass. A median of 200 m is about 0.4% of a sheet's 50 km height, the scale at which Gede et al. (2022)
+Both editions pass (Figures 3 and 4). A median of 200 m is about 0.4% of a sheet's 50 km height, the scale at which Gede et al. (2022)
 and Vaienti et al. (2025) report errors. The left sheets on the first edition are four mostly sea and four remote hill
 sheets; a separate check, rule first, found that six of them join their placed neighbours (median gaps 32-101 m),
 which tests neighbours, not the ground. The figures therefore hold for sheets with findable features. The four
@@ -296,8 +296,9 @@ faults (arrow from the catalogue's cell to the printed one). Country outlines: N
 
 ![Figure 4](figures/fig4.png)
 
-*Figure 4. Blind tests: each sheet's median error before and after (log scale). Orange: further after. The 600 m line
-is the 'bad sheet' mark. Left sheets are not shown; counted as bad, both tests fail that mark.*
+*Figure 4. Blind tests: each sheet's median error before and after (log scale), on the two editions and on the
+1:25,000 (print only, then with the 1:100,000 shift). Orange: further after. The 600 m line is the 'bad sheet' mark.
+Left sheets are not shown; counted as bad, both 1:100,000 tests fail that mark.*
 
 ### 5.4 The same shift, blind, on a second series
 
@@ -312,7 +313,7 @@ proposed each corner and the author answered yes or no, clicking where the answe
 4.5 minutes. The page held planted wrong items: five wrong corner marks were all refused; one wrong value was
 accepted, which changes nothing here because corner values come from the sheet's transcription, never from a yes.
 
-*Table 5. Blind test on the 1:25,000 (one reader).*
+*Table 5. Blind test on the 1:25,000 (one reader; per sheet in Figure 4, right).*
 
 | | |
 |---|---|
@@ -333,10 +334,15 @@ are wrong matches on flat delta ground, as the two far repeats also show.
 On the second edition no person touched the corners of 310 of 348 sheets, the shift came from a fit with no reader,
 and a person's work was the corners of 38 flagged sheets, a yes on each filing fault, and a look at the joins. On the
 first edition, placed before a finder passed, most corners were clicked; the cell of 217 of 220 sheets came from its own
-print. The 38 flagged second-edition sheets took 187 answers over three rounds (median 2.5 s each; 11 minutes in
+print. Figure 5 shows the second edition's path through the steps. The 38 flagged second-edition sheets took 187 answers over three rounds (median 2.5 s each; 11 minutes in
 all, leaving out one 14-minute pause). The 1:25,000 corners took 4.5 minutes for 64, and a one-field transcription
 page 49 s for 7 items, its planted item refused. First-edition corner clicks were not timed. The blind audits are
 human by design.
+
+![Figure 5](figures/figflow.png)
+
+*Figure 5. The second edition (348 placed sheets) through the five steps: what the machine did (top), what went to
+the person and why (bottom). A dashed arrow is a refusal, a flag or a decision; no step fills a gap with a guess.*
 
 Both editions are live on maparchive.vn: all 360 second-edition rows (12 odd sizes as hidden drafts) and 219 of 220
 first-edition rows; every write was read back against its file.
@@ -381,7 +387,7 @@ pixels.
 **What failed.** Eight checks failed or were withdrawn (Table 6). The most useful failure is the per-sheet correction.
 After the shared shift, south Laos sheets sit 1.0-1.4 km off; we gave each its own shift from the heights, and it
 passed two point tests, one on fresh points. At the join of Haute-Sé Kong (W) and the ground-surveyed Lao-Bao (W),
-rivers that meet within 12-105 m under the shared shift were torn 1.26-1.35 km apart (Figure 5). A point test inside a
+rivers that meet within 12-105 m under the shared shift were torn 1.26-1.35 km apart (Figure 6). A point test inside a
 sheet cannot fail at its edge. We withdrew every per-sheet shift, and step 4 now looks at joins before any move. A
 machine score for joins, built to replace that look, failed its own gate (52 of 81 good joins unscored, 12 of 29
 falsely flagged), so joins stay a person's look.
@@ -399,9 +405,9 @@ falsely flagged), so joins stay a person's look.
 | Ron (W) by grade crossings | 1st | fail: our page asked for a line outside the frame |
 | Machine join score | both | fail (coverage and false flags) |
 
-![Figure 5](figures/fig5.png)
+![Figure 6](figures/fig5.png)
 
-*Figure 5. The withdrawn correction, as a schematic. With the shared shift, a river carries across the join of
+*Figure 6. The withdrawn correction, as a schematic. With the shared shift, a river carries across the join of
 Haute-Sé Kong (W) and Lao-Bao (W) within 12-105 m. With the sheet's own height shift, which passed two point tests
 inside the sheet, the lower sheet lands 1.26-1.35 km east and 540 m south.*
 

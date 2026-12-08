@@ -30,6 +30,7 @@ NEW, OLD = "#257de0", "#f47230"
 GREY = "#9a9a9a"
 RAMP = [(150, "#84b9f3", "up to 150 m"), (300, "#257de0", "150-300 m"), (600, "#0e3d7e", "300-600 m"), (1e9, OLD, "over 600 m (bad-sheet mark)")]
 J = lambda p: json.loads((T / p).read_text())
+W25 = Path.home() / "Work/Projects/vietnam-map-archive/.claude/worktrees/placement-25k/work/indochine-25k"   # 1:25k blind test (branch placement-25k)
 LIVE_NOW = J("first-325/live-after-write-2026-12-07.json")     # both editions as live after 7 Dec (2nd: public rows)
 LIVE_OLD = J("first-325/live-before-write-2026-12-07.json")
 
@@ -53,8 +54,8 @@ def fig1():
     fr = json.loads((T / "offgrid-325/found-snapped.json").read_text())[sid]["frame"]
     old = next(r for r in LIVE_OLD["first"] if r["id"] == sid)["bbox"]
     new = next(r for r in LIVE_NOW["first"] if r["id"] == sid)["bbox"]
-    f = plt.figure(figsize=(12, 4.6))
-    top, h = 0.86, 0.56                      # every panel hangs from the same top line
+    f = plt.figure(figsize=(12, 3.4))
+    top, h = 0.80, 0.74                      # every panel hangs from the same top line
     xs = [(0.01, 0.15), (0.205, 0.20), (0.45, 0.22), (0.72, 0.27)]
     axs = [f.add_axes([x, top - h, w, h]) for x, w in xs]
     steps = [("1", "Find the four corners", "inner neatline; finder or hand clicks"),
@@ -97,13 +98,6 @@ def fig1():
     ax.text((new[0] + new[2]) / 2, new[1] - 0.03, "placed", fontsize=7.5, ha="center", va="top")
     ax.set_xlim(102.75, 104.4); ax.set_ylim(13.2, 14.2); ax.set_aspect(1 / math.cos(math.radians(13.7)))
     ax.tick_params(labelsize=7); ax.set_xticks([103, 103.5, 104]); ax.set_xlabel("°E", fontsize=7.5); ax.set_ylabel("°N", fontsize=7.5, rotation=0, labelpad=8)
-    bx = f.add_axes([0.01, 0.0, 0.98, 0.17]); bx.set_xlim(0, 10); bx.set_ylim(0, 1); bx.axis("off")
-    for x0, head, body, ec in [(0.0, "The catalogue route", "corners from the record; carries the origin error\nand every filing slip, and passes its own checks", OLD),
-                               (3.4, "What sets the shift", "three checks that share no input: map features,\nmodern heights, the survey's own records", NEW),
-                               (6.8, "What judges the result", "rules written first: joins looked at before any\nsheet moves; a blind test on random sheets", INK2)]:
-        bx.add_patch(Rectangle((x0, 0.08), 0.06, 0.84, fc=ec, ec="none"))
-        bx.text(x0 + 0.18, 0.80, head, fontsize=8.5, weight="bold", va="top")
-        bx.text(x0 + 0.18, 0.50, body, fontsize=7.5, color=INK2, va="top")
     f.savefig(OUT / "fig1.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
@@ -183,22 +177,32 @@ def fig2():
 def fig3():
     """The east shift, from three witnesses that share no input, against the sourced part."""
     o = J("origin-shift-561.json"); t = J("terrain-pool-read-561.json")["summary"]["pooled_all_accepted"]
-    rows = [("OSM clicks, round 1 (n = 41)", -o["round1"]["median_arcsec_east"], [-x for x in o["round1"]["ci95"]]),
-            ("OSM clicks, round 2, fresh sheets (n = 18)", -o["round2"]["median_arcsec_east"], [-x for x in o["round2"]["ci95"]]),
-            ("Heights, GLO-30 (127 sheets)", t["east_arcsec"][0], t["east_arcsec"][1:])]
-    f, ax = plt.subplots(figsize=(7.5, 2.8))
+    s25 = json.loads((W25 / "score.json").read_text())
+    pl = json.loads((W25 / "placement-A.json").read_text())
+    lat25 = float(np.median([np.mean([g["lonlat"][1] for g in pl[x["id"]]["gcps"]]) for x in s25["sheets"]]))
+    e25 = s25["best_median_shift_m"][0] / (30.87 * math.cos(math.radians(lat25)))      # 505 m at 20.5 N = 17.5"
+    rows = [("Heights, GLO-30: automatic (127 sheets)", t["east_arcsec"][0], t["east_arcsec"][1:]),
+            ("Features, round 1 (41 points)", -o["round1"]["median_arcsec_east"], [-x for x in o["round1"]["ci95"]]),
+            ("Features, round 2, fresh sheets (18 points)", -o["round2"]["median_arcsec_east"], [-x for x in o["round2"]["ci95"]]),
+            ("1:25,000, blind, other series (10 sheets)", e25, None)]
+    f, ax = plt.subplots(figsize=(7.5, 3.3))
     src = o["corr_arcsec"]
     ax.axvspan(0, src, color="#eef4fa"); ax.axvline(src, color=NEW, lw=1.2)
     sgi = 0.848 * 15  # SGI 1931 p. 19: "0 seconde de temps 848, soit 400 metres environ"
     ax.axvspan(src, sgi, color="#f4f8fc"); ax.axvline(sgi, color=NEW, lw=1.0, ls="--")
-    ax.text(src / 2, 2.75, "sourced: origin longitude\n11.25\" (Survey of India 1948, solid)\n12.72\" (SGI 1931, dashed)", ha="center", va="top", fontsize=7.5, color=INK2)
-    ax.text(sgi + 0.25, 2.75, "unsourced\nremainder", va="top", fontsize=7.5, color=GREY)
+    ax.text(src / 2, 3.75, "sourced: origin longitude\n11.25\" (Survey of India 1948, solid)\n12.72\" (SGI 1931, dashed)", ha="center", va="top", fontsize=7.5, color=INK2)
+    ax.text(sgi + 0.25, 3.75, "unsourced\nremainder", va="top", fontsize=7.5, color=GREY)
     for i, (lab, v, ci) in enumerate(rows):
-        y = 2 - i
-        ax.plot(sorted(ci), [y, y], color=INK, lw=1.5); ax.plot(v, y, "o", color=INK, ms=5)
+        y = 3 - i
+        if ci:
+            ax.plot(sorted(ci), [y, y], color=INK, lw=1.5); ax.plot(v, y, "o", color=INK, ms=5)
+            ax.text(max(ci) + 0.3, y, f"{v:.2f}\"", va="center", fontsize=8)
+        else:
+            ax.plot(v, y, "o", mfc="white", mec=INK, mew=1.4, ms=6)
+            ax.text(v + 0.5, y, f"{v:.1f}\" (fitted on the blind points; no interval)", va="center", fontsize=7.5, color=INK2)
         ax.text(-0.3, y, lab, ha="right", va="center", fontsize=8)
-        ax.text(max(ci) + 0.3, y, f"{v:.2f}\"", va="center", fontsize=8)
-    ax.set_xlim(0, 27); ax.set_ylim(-0.6, 2.9); ax.set_yticks([]); ax.spines["left"].set_visible(False)
+    ax.axhline(0.5, color=GRID, lw=0.6)
+    ax.set_xlim(0, 27); ax.set_ylim(-0.6, 3.9); ax.set_yticks([]); ax.spines["left"].set_visible(False)
     ax.set_xlabel("sheets sit west of the ground by (arc-seconds of longitude; 95% intervals)")
     sec = ax.secondary_xaxis("top", functions=(lambda s: s * 30.9 * math.cos(math.radians(16)), lambda m: m / (30.9 * math.cos(math.radians(16)))))
     sec.set_xlabel("metres at 16° N")
@@ -212,7 +216,10 @@ def fig4():
     g1 = J("grid-test-325/score.json")
     sets = [("2nd edition", "old placement, then as published", [(b2[n], m2[n]) for n in m2], 586, 201, len(left2), "4 of 27"),
             ("1st edition", "no shift, then +480 / -26 m", [(s["unshifted_m"], s["candidate_m"]) for s in g1["sheets"]], 562, g1["median_candidate_m"], len(g1["left"]), f"{g1['over_600']} of 20")]
-    f, axs = plt.subplots(1, 2, figsize=(8.5, 4.2), sharey=True, gridspec_kw={"wspace": 0.12})
+    s25 = json.loads((W25 / "score.json").read_text())
+    sets.append(("1:25,000 (other series)", "print only, then + the 1:100,000 shift", [(x["A_m"], x["B_m"]) for x in s25["sheets"]],
+                 s25["median_A_m"], s25["median_B_m"], len(s25["left"]), f"{sum(x['B_m'] > 600 for x in s25['sheets'])} of {len(s25['sheets'])}"))
+    f, axs = plt.subplots(1, 3, figsize=(11.5, 4.2), sharey=True, gridspec_kw={"wspace": 0.12})
     for ax, (title, sub, pairs, mb, ma, nleft, over) in zip(axs, sets):
         ax.axhline(600, color=INK2, lw=0.8, ls=(0, (4, 3)), zorder=1)
         ax.text(1.06, 600 * 1.06, "600 m mark", fontsize=7, color=INK2, va="bottom")
@@ -226,7 +233,7 @@ def fig4():
         ax.set_yscale("log"); ax.set_xticks([0, 1], ["before", "after"]); ax.set_xlim(-0.3, 1.75)
         ax.set_title(title, fontsize=10, loc="left", weight="bold", pad=16)
         ax.text(0, 1.01, sub, transform=ax.transAxes, fontsize=8, color=INK2, va="bottom")
-        ax.text(1.06, 35, f"over 600 m: {over}\nleft: {nleft} sheets,\nnot shown", fontsize=7.5, color=INK2, va="center")
+        ax.text(1.06, 35, f"over 600 m: {over}\nleft: {nleft} sheet{'s' if nleft != 1 else ''},\nnot shown", fontsize=7.5, color=INK2, va="center")
         ax.yaxis.grid(True, color=GRID, lw=0.5, which="major"); ax.set_axisbelow(True)
     axs[0].set_ylabel("sheet error against today (m, log scale)")
     axs[0].text(0.06, 75000, "two sheets filed\n~75 km off", fontsize=7, color=INK2, va="center")
@@ -263,8 +270,45 @@ def fig5():
     f.savefig(OUT / "fig5.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
+def figflow():
+    """The second edition through the pipeline: what the machine did, what went to a person, with counts.
+    Every number is a claim-ledger row (corners, faults, height fit, feature rounds, blind test)."""
+    f, ax = plt.subplots(figsize=(12, 3.7))
+    ax.set_xlim(0, 12); ax.set_ylim(0, 3.75); ax.axis("off")
+    MFC = "#e3effc"
+    ax.text(0.0, 2.75, "machine", fontsize=9, weight="bold", color=NEW, va="center")
+    ax.text(0.0, 0.95, "person", fontsize=9, weight="bold", color=INK2, va="center")
+    ax.plot([0.75, 11.95], [1.82, 1.82], color=GRID, lw=0.8, ls=(0, (2, 2)))
+    cols = [("1  Corners", "finder proposes the\nfour corners\n348 sheets", "310 sheets: no person",
+             "shape check flags 38:\nclicked, 187 answers,\n11 min"),
+            ("2  Cell", "read the printed km;\ncheck the lattice\n291 standard sheets", "7 filing faults found",
+             "yes before each\nfault is fixed"),
+            ("3  Shift", "fit relief to modern\nheights vs 24 decoys\n131 hilly sheets", "127 accepted, 4 refused:\n+514 E, -27 N m",
+             "confirm by features\nclicked on OSM\n41 + 18 points"),
+            ("4  Correct", "one shift for\nthe edition,\nfixed before testing", "",
+             "look at the joins\nbefore any\nsheet moves"),
+            ("5  Audit", "random draw (seeded);\nhidden-offset page;\nscoring", "",
+             "blind clicks: 35 tried,\n27 scored, 8 left\nmedian 201 m: pass")]
+    w, gap, x0 = 1.95, 0.27, 0.85
+    for i, (head, mach, out, pers) in enumerate(cols):
+        x = x0 + i * (w + gap)
+        ax.text(x, 3.72, head, fontsize=9.5, weight="bold", va="top")
+        ax.add_patch(FancyBboxPatch((x, 2.1), w, 1.3, boxstyle="round,pad=0.02,rounding_size=0.06", fc=MFC, ec=NEW, lw=1))
+        ax.text(x + 0.1, 3.3, mach, fontsize=7.6, va="top")
+        if out:
+            ax.text(x + 0.1, 2.18, out, fontsize=7.3, va="bottom", color=NEW, weight="bold")
+        ax.add_patch(FancyBboxPatch((x, 0.45), w, 1.0, boxstyle="round,pad=0.02,rounding_size=0.06", fc="white", ec=INK2, lw=1))
+        ax.text(x + 0.1, 1.35, pers, fontsize=7.6, va="top")
+        ax.add_patch(FancyArrowPatch((x + w * 0.85, 2.08), (x + w * 0.85, 1.47), arrowstyle="-|>", mutation_scale=9,
+                                     color=INK2, lw=0.9, linestyle=(0, (3, 2))))
+        if i < len(cols) - 1:
+            ax.add_patch(FancyArrowPatch((x + w + 0.02, 2.75), (x + w + gap - 0.02, 2.75), arrowstyle="-|>", mutation_scale=10, color=INK, lw=1))
+    ax.text(x0, 0.12, "Dashed arrows: a refusal, a flag or a decision goes to the person; nothing is filled in by a guess. "
+            "Second edition (series 561), 348 placed sheets.", fontsize=7, color=INK2, va="bottom")
+    f.savefig(OUT / "figflow.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
+
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for fn in (fig1, fig2, fig3, fig4, fig5):
+    for fn in (fig1, figflow, fig2, fig3, fig4, fig5):
         fn(); print(fn.__name__, "ok")

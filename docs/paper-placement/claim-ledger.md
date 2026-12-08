@@ -128,3 +128,4 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Hettiachchi et al. 2021: gold questions "a fundamental and widely used quality control mechanism in crowdsourcing" | | arXiv 2105.09457 §2 | read |
 | Cheng et al. 2026; Gong et al. 2026 | | abstracts only | C |
 | Meijers & Schoonman 2025 e-Perimetron 20(1) 12-24; Snyder 1987 Bonne pp. 138-140 (ellipsoid p. 140) | | PDFs checked 8 Dec | read |
+| 1:25k shift in arc-seconds (Fig. 2) | 17.5" = 505 m at median sheet latitude 20.53 N (28.91 m per arc-second) | `figs_placement.py` fig3 from `placement-25k/work/indochine-25k/{score,placement-A}.json` | A (derived) |

@@ -27,3 +27,17 @@ link = B / "figures"
 if not link.exists(): link.symlink_to(H / "figures")
 subprocess.run(["pandoc", "paper.md", "-o", "paper.pdf", "--pdf-engine=tectonic", "-V", "colorlinks=true"], cwd=B, check=True)
 print(B / "paper.pdf")
+
+# Supplement: same engine, its own PDF (build/supplement.pdf)
+sup = (H / "supplement.md").read_text()
+st = re.search(r"^# (.+)$", sup, re.M).group(1)
+(B / "supplement.md").write_text(f"""---
+title: "{st}"
+author: "Lê Quang Tuệ — Vietnam Map Archive"
+geometry: margin=2.3cm
+fontsize: 10.5pt
+mainfont: "Times New Roman"
+---
+
+""" + sup.split("\n", 1)[1])
+subprocess.run(["pandoc", "supplement.md", "-o", "supplement.pdf", "--pdf-engine=tectonic", "-V", "colorlinks=true"], cwd=B, check=True)
