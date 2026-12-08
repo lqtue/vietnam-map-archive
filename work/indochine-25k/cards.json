@@ -1,0 +1,1424 @@
+[
+ {
+  "draw": 1,
+  "role": "sample",
+  "slug": "viet-tri-w-1906",
+  "sheet": "e90e218e-92e9-46b5-8ff0-4d8c78836bbb",
+  "name": "Viet Tri (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 114.4,
+   "E": 114.5,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "values_text": {
+   "W": "114G,40",
+   "E": "114G,50",
+   "S": "23G,62'5",
+   "N": "23G,75"
+  },
+  "corners": {
+   "NW": {
+    "lon": "114G,40",
+    "lat": "23G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "114G,50",
+    "lat": "23G,75",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "114G,50",
+    "lat": "23G,62'5",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "114G,40",
+    "lat": "23G,62'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.30 E, 21.26-21.38 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Belle",
+     "rank": "Adjt Légion étrangère",
+     "years": "1904-05"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Landrodie",
+     "rank": "Cne? Inf. Col. (rank blurred)",
+     "years": "1904-05 (d°)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Molinié",
+     "rank": "Sgt Inf. Col.",
+     "years": "1904-05 (d°)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Boué",
+     "rank": "Lt Légion étrangère",
+     "years": "1900-05 (last digit unsure)"
+    },
+    {
+     "letter": "e",
+     "surveyor": "Dufaud",
+     "rank": "S-Lt Inf. Col.",
+     "years": "1900-05 (d°)"
+    },
+    {
+     "letter": "f",
+     "surveyor": "Rudas",
+     "rank": "S-Lt Légion étrangère",
+     "years": "1904-05"
+    },
+    {
+     "letter": "g",
+     "surveyor": "Chenaf",
+     "rank": "Adjt Inf. Col.",
+     "years": "1904-05 (d°)"
+    },
+    {
+     "letter": "h",
+     "surveyor": "Escalle",
+     "rank": "Lt Légion étrangère",
+     "years": "1900-01"
+    }
+   ],
+   "chief": "de Saligny, Cne Inf. Col., Chef de Brigade",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Février 1906",
+   "hand_notes": [
+    "1 (green, top right)"
+   ]
+  },
+  "neighbours": {
+   "S": "Phủ Quảng-Oai"
+  },
+  "oddities": [],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 2,
+  "role": "sample",
+  "slug": "hoai-duc-phu-e-1911",
+  "sheet": "4c9d97b2-c2d4-450b-aa0b-0f7412a7fb93",
+  "name": "Hoai Duc Phu (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "values_text": {
+   "W": "114G,90",
+   "E": "115G,00",
+   "S": "23G,37'5",
+   "N": "23G,50"
+  },
+  "corners": {
+   "NW": {
+    "lon": "114G,90",
+    "lat": "23G,50",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,00",
+    "lat": "23G,50",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,00",
+    "lat": "23G,37'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "114G,90",
+    "lat": "23G,37'5",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.75 E, 21.04-21.15 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Décembre 1911",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "N": "Thạch-Lỗi",
+   "S": "Hà-Đông"
+  },
+  "oddities": [
+   "paper chipped at top-left"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 3,
+  "role": "sample",
+  "slug": "binh-xuyen-e",
+  "sheet": "b031e8b7-b8c2-4c73-9bd0-62f7c4e2749c",
+  "name": "Binh Xuyen (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "values_text": {
+   "W": "114G,90",
+   "E": "115G,00",
+   "S": "23G,62'5",
+   "N": "23G,75"
+  },
+  "corners": {
+   "NW": {
+    "lon": "114G,90",
+    "lat": "23G,75",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,00",
+    "lat": "23G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,00",
+    "lat": "23G,62'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "114G,90",
+    "lat": "23G,62'5",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.75 E, 21.26-21.38 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Octobre 1924",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "S": "Thạch-Lỗi"
+  },
+  "oddities": [
+   "a 1924 edition of a 1900s survey"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 4,
+  "role": "sample",
+  "slug": "yen-dinh-e",
+  "sheet": "de738937-06a0-46b1-b444-aac6a4d0935b",
+  "name": "Yen Dinh (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 114.9,
+   "E": 115.0,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "values_text": {
+   "W": "114G,90",
+   "E": "115G,00",
+   "S": "22G,12'5",
+   "N": "22G,25"
+  },
+  "corners": {
+   "NW": {
+    "lon": "114G,90",
+    "lat": "22G,25",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,00",
+    "lat": "22G,25",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,00",
+    "lat": "22G,12'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "114G,90",
+    "lat": "22G,12'5",
+    "lon_src": "top tick 90'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.75 E, 19.91-20.03 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: sen-cu-w"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": null,
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "S": "Thanh-Hóa"
+  },
+  "oddities": [
+   "no printed edition; hand '1905' bottom-left and a stamp '23 Mai 1905' top-right",
+   "title 'Carte du Delta du Thanh-Hóa No 72'"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; sits next to draw #8 Sen Cu (W)"
+  }
+ },
+ {
+  "draw": 5,
+  "role": "sample",
+  "slug": "phu-tien-hung-w",
+  "sheet": "a8adfd8d-28a9-4745-bc9d-ddceca96f062",
+  "name": "Phu Tien Hung (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.4,
+   "E": 115.5,
+   "S": 22.75,
+   "N": 22.875
+  },
+  "values_text": {
+   "W": "115G,40",
+   "E": "115G,50",
+   "S": "22G,75",
+   "N": "22G,87'5"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,40",
+    "lat": "22G,87'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,50",
+    "lat": "22G,87'5",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,50",
+    "lat": "22G,75",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,40",
+    "lat": "22G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.20 E, 20.48-20.59 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: quynh-coi-w"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Hamaïde",
+     "rank": "Lt Inf. Col.",
+     "years": "1903-04"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Martin",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Civet",
+     "rank": "Cne Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Bonnet",
+     "rank": "Lt Inf. Col.",
+     "years": "1903-04"
+    },
+    {
+     "letter": "e",
+     "surveyor": "Musard",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    }
+   ],
+   "chief": "Bels, Capitaine Légion étrangère, Chef de Brigade",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Décembre 1904",
+   "hand_notes": [],
+   "note": "the diagram shows a b on a top strip and a b c again on the bottom row"
+  },
+  "neighbours": {
+   "N": "Quỳnh-Côi",
+   "S": "Thái-Bình"
+  },
+  "oddities": [],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; sits south of draw #12 Quynh Coi (W)"
+  }
+ },
+ {
+  "draw": 6,
+  "role": "sample",
+  "slug": "phu-ly-e",
+  "sheet": "a53d65ad-8bbb-4104-bc27-023458ea20ff",
+  "name": "Phu Ly (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 22.75,
+   "N": 22.875
+  },
+  "values_text": {
+   "W": "115G,10",
+   "E": "115G,20",
+   "S": "22G,75",
+   "N": "22G,87'5"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,10",
+    "lat": "22G,87'5",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,20",
+    "lat": "22G,87'5",
+    "lon_src": "NE label prints '11G,20' (a 5 is missing); read as 115G,20 from the SE label and the tick",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,20",
+    "lat": "22G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "115G,10",
+    "lat": "22G,75",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.93 E, 20.48-20.59 N: inside the delta range",
+   "NE longitude label is misprinted (11G,20); SE label and the top tick say 115G,20"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Mars 1905",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "N": "Đồng-Văn",
+   "S": "Ý-Yên"
+  },
+  "oddities": [
+   "NE label prints '11G,20' (the 5 is missing); SE prints 115G,20"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "NE label has a dropped digit; read as 115G,20 from the SE label and the tick"
+  }
+ },
+ {
+  "draw": 7,
+  "role": "sample",
+  "slug": "gia-binh-w",
+  "sheet": "1baaa0d6-8f7f-47e9-afe5-dba807caeb16",
+  "name": "Gia Binh (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "values_text": {
+   "W": "115G,20",
+   "E": "115G,30",
+   "S": "23G,37'5",
+   "N": "23G,50"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,20",
+    "lat": "23G,50",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,30",
+    "lat": "23G,50",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,30",
+    "lat": "23G,37'5",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,20",
+    "lat": "23G,37'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.02 E, 21.04-21.15 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: phu-tu-son-e-1911"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Babonneau",
+     "rank": "Cne Inf. Col.",
+     "years": "1901"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Molard",
+     "rank": "Cne Inf. Col. (d°)",
+     "years": "1901 (d°)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Crépin",
+     "rank": "Cne Inf. Col. (d°)",
+     "years": "1901 (d°)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Dubois",
+     "rank": "S-Lt Inf. Col.",
+     "years": "1901 (d°)"
+    },
+    {
+     "letter": "e",
+     "surveyor": "Bonnet",
+     "rank": "Lt Inf. Col.",
+     "years": "1901"
+    },
+    {
+     "letter": "f",
+     "surveyor": "Goulet",
+     "rank": "Adjt",
+     "years": "1901 (d°)"
+    },
+    {
+     "letter": "g",
+     "surveyor": "Darc",
+     "rank": "Lt Tirailleurs algériens",
+     "years": "1901 (d°)"
+    },
+    {
+     "letter": "h",
+     "surveyor": "Mazurel",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1901 (d°)"
+    }
+   ],
+   "chief": "Friquegnon, Cdt Inf. Col., and de Saligny, Cne Inf. Col., Chefs des Brigades; under Lt-Col. Lubanski",
+   "geodesy": null,
+   "revision": {
+    "sectors": [
+     {
+      "letter": "a",
+      "surveyor": "Dumée",
+      "rank": "Cne Inf. Col.",
+      "years": "1911"
+     },
+     {
+      "letter": "b",
+      "surveyor": "Baudement",
+      "rank": "Brigadier art. col. (reading unsure)",
+      "years": "1911 (d°)"
+     },
+     {
+      "letter": "c",
+      "surveyor": "Desguin",
+      "rank": "Sol?/Sgt Inf. Col. (reading unsure)",
+      "years": "1911"
+     },
+     {
+      "letter": "d",
+      "surveyor": "Guibert",
+      "rank": "Sgt",
+      "years": "1911 (d°)"
+     }
+    ],
+    "chief": "Sénèque, Cne Inf. Col., Chef de la Brigade de Révision"
+   },
+   "edition": "Octobre 1911",
+   "hand_notes": [
+    "15 (green, top right)"
+   ]
+  },
+  "neighbours": {
+   "W": "Phu-Tu-Son",
+   "N": "Bắc-Ninh",
+   "S": "B. Yên-Nhân"
+  },
+  "oddities": [
+   "two lineage blocks: original survey and a 1911 revision"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; next to draw #14 Phu Tu Son (E)"
+  }
+ },
+ {
+  "draw": 8,
+  "role": "sample",
+  "slug": "sen-cu-w",
+  "sheet": "bda7e163-2c95-41a4-a590-0482ffd13acd",
+  "name": "Sen Cu (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.0,
+   "E": 115.1,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "values_text": {
+   "W": "115G,00",
+   "E": "115G,10",
+   "S": "22G,12'5",
+   "N": "22G,25"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,00",
+    "lat": "22G,25",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,10",
+    "lat": "22G,25",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,10",
+    "lat": "22G,12'5",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,00",
+    "lat": "22G,12'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.84 E, 19.91-20.03 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: yen-dinh-e, lach-truong"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Tujague",
+     "rank": "Lt Inf. Col.",
+     "years": "1903-04"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Dardenne",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Magnin",
+     "rank": "Lt Inf. Col.",
+     "years": "1903-04"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Musard",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    }
+   ],
+   "chief": "Péan, Cne Inf. Col., and Bels, Cne Légion étrangère, Chefs des Brigades",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Août 1905",
+   "hand_notes": []
+  },
+  "neighbours": {
+   "N": "Biên-Sơn",
+   "S": "Lạch-Trường"
+  },
+  "oddities": [
+   "paper corner torn at top-left"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; next to draw #4 Yen Dinh (E) and #9 Lach Truong"
+  }
+ },
+ {
+  "draw": 9,
+  "role": "sample",
+  "slug": "lach-truong",
+  "sheet": "b1f15654-3ef5-4557-a34d-dbc8afcf0803",
+  "name": "Lach Truong",
+  "frame": "whole",
+  "values_grades": {
+   "W": 115.0,
+   "E": null,
+   "S": 22.0,
+   "N": 22.125
+  },
+  "values_text": {
+   "W": "115G,00",
+   "E": null,
+   "S": "22G,00",
+   "N": "22G,12'5"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,00",
+    "lat": "22G,12'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": null,
+    "lat": "22G,12'5",
+    "lon_src": "not printed",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": null,
+    "lat": "22G,00",
+    "lon_src": "not printed",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "115G,00",
+    "lat": "22G,00",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame height 0.125 G ok; width not checkable (E longitude not printed)",
+   "degrees 105.84 E, 19.80-19.91 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: sen-cu-w"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Musard",
+     "rank": "Lt Inf. Col.",
+     "years": "1902-03 (blurred)"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Schnedecker",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1902-03 (d°, blurred)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Caillaud",
+     "rank": "Cne Inf. Col.",
+     "years": "1902-03 (blurred)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Magnin",
+     "rank": "Lt (d°)",
+     "years": "1903-04 (blurred)"
+    }
+   ],
+   "chief": "Dussault, Cne Inf. Col., and Péan, Cne Inf. de Ligne, Chefs des Brigades; under Cdt Friquegnon, Chef de Service",
+   "geodesy": null,
+   "revision": "Mise à jour partielle d'après renseignements de 1941",
+   "edition": "1904 (Tirage de Juin 1943)",
+   "hand_notes": []
+  },
+  "neighbours": {
+   "N": "Sen-Cu",
+   "W": "Thanh-Hóa",
+   "S": "Sầm-Sơn"
+  },
+  "oddities": [
+   "double frame, not the half-sheet frame",
+   "E longitude not printed at either E corner; only the top ticks 5', 10' (0.05 G apart) give the scale, so E is about 115G,14 by extrapolation",
+   "tears at the top edge and the left side",
+   "1943 print of a 1904 edition"
+  ],
+  "route": {
+   "route": "needs-person",
+   "why": "E longitude not printed; replace by reserve #11 (nam-dinh-w-1905) or let the owner decide; the corners themselves are readable"
+  }
+ },
+ {
+  "draw": 10,
+  "role": "sample",
+  "slug": "vinh-yen-e-1919",
+  "sheet": "d15d6783-acec-4af5-91cb-ba8c543f84a9",
+  "name": "Vinh Yen (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 114.7,
+   "E": 114.8,
+   "S": 23.625,
+   "N": 23.75
+  },
+  "values_text": {
+   "W": "114G,70",
+   "E": "114G,80",
+   "S": "23G,62'5",
+   "N": "23G,75"
+  },
+  "corners": {
+   "NW": {
+    "lon": "114G,70",
+    "lat": "23G,75",
+    "lon_src": "top tick 70'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "114G,80",
+    "lat": "23G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "114G,80",
+    "lat": "23G,62'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "114G,70",
+    "lat": "23G,62'5",
+    "lon_src": "top tick 70'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.57 E, 21.26-21.38 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Février 1919",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "S": "Phủ Vĩnh-Thường"
+  },
+  "oddities": [],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 11,
+  "role": "reserve",
+  "slug": "nam-dinh-w-1905",
+  "sheet": "e4f927dc-555d-4e9f-8bb3-a1ae20ef6e15",
+  "name": "Nam Dinh (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 22.625,
+   "N": 22.75
+  },
+  "values_text": {
+   "W": "115G,20",
+   "E": "115G,30",
+   "S": "22G,62'5",
+   "N": "22G,75"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,20",
+    "lat": "22G,75",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,30",
+    "lat": "22G,75",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,30",
+    "lat": "22G,62'5",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,20",
+    "lat": "22G,62'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.02 E, 20.36-20.48 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Hubert",
+     "rank": "Cne Inf. Col.",
+     "years": "1901-02"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Bels",
+     "rank": "Cne Légion étrangère",
+     "years": "1901-02 (d°)"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Crépin",
+     "rank": "Cne Inf. Col.",
+     "years": "1901-02 (d°)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Dussault",
+     "rank": "Cne Inf. Col.",
+     "years": "1901-02"
+    },
+    {
+     "letter": "e",
+     "surveyor": "Guillermin",
+     "rank": "Cne Inf. Col. (d°)",
+     "years": "1901-02 (d°)"
+    }
+   ],
+   "chief": "Martelly, Cne Inf. Col., Chef de Brigade",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Juillet 1905",
+   "hand_notes": [
+    "55 (grey, top right)"
+   ]
+  },
+  "neighbours": {
+   "N": "Như-Trác",
+   "S": "Phủ Nghĩa-Hưng"
+  },
+  "oddities": [],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 12,
+  "role": "reserve",
+  "slug": "quynh-coi-w",
+  "sheet": "2103c2b4-6daa-40ea-be40-1e1528951e1c",
+  "name": "Quynh Coi (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.4,
+   "E": 115.5,
+   "S": 22.875,
+   "N": 23.0
+  },
+  "values_text": {
+   "W": "115G,40",
+   "E": "115G,50",
+   "S": "22G,87'5",
+   "N": "23G,00"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,40",
+    "lat": "23G,00",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,50",
+    "lat": "23G,00",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,50",
+    "lat": "22G,87'5",
+    "lon_src": "top tick 50'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,40",
+    "lat": "22G,87'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.20 E, 20.59-20.70 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: phu-tien-hung-w"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Vendt",
+     "rank": "Lt Inf. Col.",
+     "years": "1901-02"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Laurent",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1902-03"
+    },
+    {
+     "letter": "c",
+     "surveyor": "Richarmet",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1902-03 (d°)"
+    },
+    {
+     "letter": "d",
+     "surveyor": "Carrier",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1902-03 (d°)"
+    },
+    {
+     "letter": "e",
+     "surveyor": "Hamaïde",
+     "rank": "Lt Inf. Col.",
+     "years": "1903-04"
+    },
+    {
+     "letter": "f",
+     "surveyor": "Martin",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    },
+    {
+     "letter": "g",
+     "surveyor": "Bonnet",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    },
+    {
+     "letter": "h",
+     "surveyor": "Musard",
+     "rank": "Lt Inf. Col. (d°)",
+     "years": "1903-04 (d°)"
+    }
+   ],
+   "chief": "Lafitte and Guillermin, Cnes Inf. Col., and Bels, Cne Légion étrangère, Chefs des Brigades",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Mai 1905",
+   "hand_notes": []
+  },
+  "neighbours": {
+   "N": "Mỹ-Đông",
+   "S": "Phủ Tiên-Hưng"
+  },
+  "oddities": [
+   "paper corner torn at top-left"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; sits north of draw #5 Phu Tien Hung (W)"
+  }
+ },
+ {
+  "draw": 13,
+  "role": "reserve",
+  "slug": "phu-xuyen-e",
+  "sheet": "fdfb961d-de66-4b0c-8c78-f90114811bda",
+  "name": "Phu Xuyen (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 23.0,
+   "N": 23.125
+  },
+  "values_text": {
+   "W": "115G,10",
+   "E": "115G,20",
+   "S": "23G,00",
+   "N": "23G,12'5"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,10",
+    "lat": "23G,12'5",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,20",
+    "lat": "23G,12'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,20",
+    "lat": "23G,00",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "115G,10",
+    "lat": "23G,00",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.93 E, 20.70-20.81 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Mai 1903",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "N": "Thường-Tín-Phủ",
+   "S": "Đồng-Văn"
+  },
+  "oddities": [
+   "frame strip at the top is deeper than on the other sheets"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 14,
+  "role": "reserve",
+  "slug": "phu-tu-son-e-1911",
+  "sheet": "ae8dcc2f-18f1-46ba-9112-20f5c55ef5f5",
+  "name": "Phu Tu Son (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 115.1,
+   "E": 115.2,
+   "S": 23.375,
+   "N": 23.5
+  },
+  "values_text": {
+   "W": "115G,10",
+   "E": "115G,20",
+   "S": "23G,37'5",
+   "N": "23G,50"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,10",
+    "lat": "23G,50",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,20",
+    "lat": "23G,50",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,20",
+    "lat": "23G,37'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "115G,10",
+    "lat": "23G,37'5",
+    "lon_src": "top tick 10'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 105.93 E, 21.04-21.15 N: inside the delta range",
+   "neighbour in the draw agrees on the shared meridian/parallel: gia-binh-w"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Novembre 1911",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "N": "Phù-Lỗ",
+   "S": "Hà-Nội"
+  },
+  "oddities": [],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass; next to draw #7 Gia Binh (W)"
+  }
+ },
+ {
+  "draw": 15,
+  "role": "reserve",
+  "slug": "cua-day-w",
+  "sheet": "aa921556-5ad3-42dc-8040-f9307ac4ee30",
+  "name": "Cua Day (W)",
+  "frame": "half-W",
+  "values_grades": {
+   "W": 115.2,
+   "E": 115.3,
+   "S": 22.125,
+   "N": 22.25
+  },
+  "values_text": {
+   "W": "115G,20",
+   "E": "115G,30",
+   "S": "22G,12'5",
+   "N": "22G,25"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,20",
+    "lat": "22G,25",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "NE": {
+    "lon": "115G,30",
+    "lat": "22G,25",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SE": {
+    "lon": "115G,30",
+    "lat": "22G,12'5",
+    "lon_src": "top tick 30'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "SW": {
+    "lon": "115G,20",
+    "lat": "22G,12'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.02 E, 19.91-20.03 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [
+    {
+     "letter": "a",
+     "surveyor": "Daumas",
+     "rank": "Adjudant Inf. Col.",
+     "years": "1904-05"
+    },
+    {
+     "letter": "b",
+     "surveyor": "Rouvreau",
+     "rank": "Sergent (d°)",
+     "years": "1904-05 (d°)"
+    }
+   ],
+   "chief": "Koenig, Cne Inf. Col., Chef de Brigade",
+   "geodesy": null,
+   "revision": null,
+   "edition": "Octobre 1905",
+   "hand_notes": [
+    "blue scribble near bottom right (not a note)"
+   ],
+   "note": "the diagram has a third area with no letter"
+  },
+  "neighbours": {
+   "N": "Phát-Diêm"
+  },
+  "oddities": [
+   "east and south part of the sheet is open sea: the SE corner has no map content"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ },
+ {
+  "draw": 16,
+  "role": "reserve",
+  "slug": "cua-ba-lat-e",
+  "sheet": "c5b452e1-6c50-41b1-b56f-5fb2a5e2a42b",
+  "name": "Cua Ba Lat (E)",
+  "frame": "half-E",
+  "values_grades": {
+   "W": 115.7,
+   "E": 115.8,
+   "S": 22.5,
+   "N": 22.625
+  },
+  "values_text": {
+   "W": "115G,70",
+   "E": "115G,80",
+   "S": "22G,50",
+   "N": "22G,62'5"
+  },
+  "corners": {
+   "NW": {
+    "lon": "115G,70",
+    "lat": "22G,62'5",
+    "lon_src": "top tick 70'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   },
+   "NE": {
+    "lon": "115G,80",
+    "lat": "22G,62'5",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SE": {
+    "lon": "115G,80",
+    "lat": "22G,50",
+    "lon_src": "corner label",
+    "lat_src": "corner label"
+   },
+   "SW": {
+    "lon": "115G,70",
+    "lat": "22G,50",
+    "lon_src": "top tick 70'",
+    "lat_src": "same parallel as the printed side (no label on the cut edge)"
+   }
+  },
+  "values_check": [
+   "frame 0.100 G wide x 0.125 G tall: ok (0.100 x 0.125)",
+   "degrees 106.47 E, 20.25-20.36 N: inside the delta range"
+  ],
+  "lineage": {
+   "sectors": [],
+   "chief": null,
+   "geodesy": null,
+   "revision": null,
+   "edition": "Juillet 190? (faint, last digit unreadable)",
+   "hand_notes": [],
+   "note": "no lineage block printed on this half (E halves print only the sheet index); the block sits on the W half"
+  },
+  "neighbours": {
+   "N": "Kiên-Xương",
+   "S": "Kiên-Hành"
+  },
+  "oddities": [
+   "SE corner has no map content (sea)",
+   "edition year too faint to read"
+  ],
+  "route": {
+   "route": "auto",
+   "why": "four corners read; checks pass"
+  }
+ }
+]
