@@ -293,3 +293,50 @@ answered, 1 wrong accept, 9.1% bound); step (b) does not use the NEATLINE** (its
 
 Claude's own witness look (Result, departure 3) had passed the same 40 crops "within about 3 px by eye". Claude's eye missed it; the owner's eye did not.
 The three (a) wrong accepts, which looked like truth offset after scoring, fit what Tuệ saw.
+
+## Amendment 2 (9 Dec, before any click): step (a'), the finder against the owner's blind clicks on the line centre
+
+Written and committed before the draw is built and before any click. Tuệ's look (above) says the NEATLINE truth sits on the outer edge of the
+printed frame line, so (a) is void. Tuệ asked to use the 1:100,000 blind corner-click page for a new check. The design is copied from
+`vma-indochine` `scripts/indochine100k/corner_clicks_561.py` and `docs/research/edge-finder-561.md`.
+
+**Status of this check, said plainly.** The finder output and the NEATLINE truth were already seen (scored and looked at); the clicks were not. This is
+an after-the-fact check on the same sheets, so it is **exploratory-confirmatory** in the paper's sense: it can confirm or reject the reading that the 3
+wrong accepts of (a) were a truth offset, and it can describe the finder against a person's click. It is **not a fresh test**, does not replace the
+rule's pass marks for the run, and does not change the run verdict (PASS through (b)).
+
+**Population.** The 26 sheets where the finder answered (`finder.json`: all four corners `ok` and `quad_ok`), **104 corners**, plus **10 repeat
+windows** (a random 10 of the 104, fresh jitter) to measure click noise: 114 windows, shuffled. Only answered sheets can carry a finder wrong accept,
+so refused sheets are left out. The 3 wrong accepts of (a) are inside the 26.
+
+**Window.** 480 x 480 px of the raster as the PDF driver renders it (the same raster the finder read; full resolution), centred on the finder's
+corner moved by up to 140 px on each axis (seed 20261218), clamped inside the raster; shown at 2x, one at a time, with the corner name (NW, NE, SE, SW)
+and nothing else. Nothing about the sheet, the window origin, the finder or the truth goes to the browser. Click, click again to move, Enter saves,
+`u` = can't find it. Answers are written at once. Pixel sizes differ by sheet (4.2 to 8.5 m per pixel: 300 and 150 dpi), so a window of the same pixel
+size covers different ground; scoring is in metres.
+
+**Click target.** The centre of the printed frame line at the corner: where the centres of the two frame lines (the one running along the top or
+bottom and the one running along the side) cross. Tuệ's instruction.
+
+**Scoring, once.**
+- Per corner, finder minus click, in px and in metres (px times the sheet's `mpp`); median, p90 and max over the 104 first clicks; unfound corners
+  reported (an unfound corner is left out of the error and counted).
+- **Wrong accept (corner):** finder more than **50 m** from the click on the ground (the rule's bar, kept in metres: 5.9 px at 8.49 m per px, 11.8 px
+  at 4.23 m per px; the 6 px of the 150 dpi case in the rule's text). Also reported at 25 m and at 85 m.
+- **Wrong accept (sheet):** an answered sheet with any corner wrong, as in (a). A sheet with an unfound corner is scored on the corners that were
+  clicked and listed.
+- **Pass mark for (a'):** at most **1** wrong-accept sheet among the 26 answered. Reported with the exact one-sided 95% Clopper-Pearson upper bound
+  over the 26 (0 of 26: 10.9%; 1 of 26: 17.0%; 2 of 26: 22.3%). That bound is over the answered sheets, not over 50, and is not comparable with (a)'s.
+- **Description, not a verdict:** NEATLINE truth against the click, same statistics, same metres. It is the size of the truth's own offset. If the
+  truth sits farther from the clicks than the finder does, the "truth offset" reading of the 3 wrong accepts is supported; if the three finder corners
+  also sit far from the clicks, it is rejected.
+- **Click noise:** distance between the two clicks on the 10 repeats (median, max), in px and m. If the median is above 3 px, the clicks are too
+  loose to judge, and (a') is reported as no result.
+- **No result** also if more than 10 of the 104 corners are unfound.
+
+**Prediction, written first.** The finder sits near the dark corner of the printed line and the clicks sit on its centre: finder against click median
+2 to 4 px, 0 to 2 wrong-accept sheets; truth against click median 5 to 8 px (outer edge). Likeliest verdict: (a') passes with 0 or 1, and the 3
+wrong accepts of (a) are mostly truth offset.
+
+**Tooling.** `scripts/l7014_gates/corner_clicks.py` (`draw`, `crops`, `page`, `score`), port 8818. Crops, draw file and answers stay in git-ignored
+`work/l7014-gates/`; none is committed. The script's sha256 is frozen in the draw file with the sha256 of `finder.json` and `truth.json`.
