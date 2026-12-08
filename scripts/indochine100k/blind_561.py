@@ -290,7 +290,7 @@ def serve():
             cache.setdefault(sid, quarters(sid))
             got = P["sheets"].get(sid, {}).get("pairs", [])
             k = scale(sid)
-            used = {p["slot"] for p in got}
+            used = {p["slot"] for p in got} | set(P["sheets"].get(sid, {}).get("skipped", []))
             slot = next(i for i in range(3) if i not in used)
             spare = P["sheets"].get(sid, {}).get("spare", [])
             quarter = cache[sid][3 if slot in spare else slot]
@@ -330,6 +330,11 @@ def serve():
                 v = P["sheets"][sid]
                 if what == "point":
                     v["pairs"].pop()
+                elif what == "hard":           # takes back a skip, or the swap to the spare quarter
+                    if v.get("skipped"):
+                        v["skipped"].pop()
+                    else:
+                        v["spare"] = []
                 v["done"] = False
                 P["repeat"] = []               # the second look is drawn again, with new shifts
         elif st["stage"] == "click" and a.get("id") == st["id"]:
@@ -345,6 +350,13 @@ def serve():
             elif a["do"] == "nothing":                 # this quarter is empty: the fourth takes its place, once
                 if not v["spare"]:
                     v["spare"] = [st["slot"]]
+            elif a["do"] == "hard":                    # box not empty, just hard to find (Tuệ, 8 Dec): spare quarter once,
+                if not v["spare"]:                     # after that the box is skipped and the sheet ends short
+                    v["spare"] = [st["slot"]]
+                else:
+                    v.setdefault("skipped", []).append(st["slot"])
+                    v["done"] = len(v["pairs"]) + len(v["skipped"]) >= PER_SHEET
+                P["log"].append([sid, "hard"])
             elif a["do"] == "leave":
                 v["done"] = True
                 P["log"].append([sid, "leave"])

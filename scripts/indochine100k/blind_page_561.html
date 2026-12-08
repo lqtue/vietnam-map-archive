@@ -15,7 +15,7 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
 <div>TODAY moves with the old sheet but sits <b>0.8 to 2 km off</b>: drag TODAY until they match. The number under your mouse is today’s height. Towns: crossroads, bridges, temples, forts. Country: stream forks, hill tops, bends of a border. Not river bends that may have moved.<br>
-<span class="k">u</span> undo · <span class="k">n</span> show another spot · <span class="k">e</span> this whole red box is empty ·
+<span class="k">u</span> undo · <span class="k">n</span> show another spot · <span class="k">e</span> this whole red box is empty · <span class="k">h</span> skip this box: hard to find ·
 <span class="k">x</span> cannot find more on this sheet · <span class="k">s</span> satellite / contour map / street map / relief</div>
 <script>
 const $=id=>document.getElementById(id);
@@ -88,6 +88,7 @@ document.addEventListener('keydown',async e=>{
  if(S.stage!='click')return;
  if(e.key=='n'){spot++;lookOld()}
  else if(e.key=='e'){await post({do:'nothing'});load()}
+ else if(e.key=='h'){await post({do:'hard'});load()}
  else if(e.key=='x'){await post({do:'leave'});load()}
 },true);
 A.setView([0,0],0);A.keyboard.disable();B.keyboard.disable();load();
