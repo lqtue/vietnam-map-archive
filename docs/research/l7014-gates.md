@@ -278,3 +278,18 @@ interrupted call or two in the serial attempt, which may have been billed and no
 **Spend.** From usage metadata: 283,290 prompt tokens and 429,189 billed output tokens (total minus prompt, thinking included) x $0.75 / $3.75 per MTok =
 **$1.82** recorded, plus at most a few cents for the stopped serial attempt's in-flight calls; plus one synthetic-image smoke test before the run (about $0.01).
 Total about **$1.85 to $1.95**, under the $3 stop line. Anthropic spend $0.00.
+
+## Witness check, Tuệ's look (9 Dec)
+
+Added 9 Dec after the run. Tuệ looked at the 10 witness images (`work/l7014-gates/witness/*.png`, 4 truth corners each, 40 crops) and said, verbatim:
+"its a bit off like i think our math just find the thick edge and the the last point but its a bit off smt let them be more center of the edge".
+
+Read plainly: the NEATLINE truth cross sits on the outer edge of the printed frame line, not on its centre, and it is off on several corners.
+
+Rule as written (Truth, "Check of the witness"): if the NEATLINE truth is more than 3 px off the printed neatline corner in more than 1 of the 40 crops,
+the NEATLINE is not a good enough witness. Several corners are off, so more than 1 of 40 fails. **Step (a) is therefore VOID: reported, not scored.**
+Its numbers above (26 answered, 3 wrong accepts, bound 14.8%) stay in the record as reported. **The run verdict rests on (b), which passed (46 of 50
+answered, 1 wrong accept, 9.1% bound); step (b) does not use the NEATLINE** (its truth is the XMP value). Run verdict unchanged: PASS through (b).
+
+Claude's own witness look (Result, departure 3) had passed the same 40 crops "within about 3 px by eye". Claude's eye missed it; the owner's eye did not.
+The three (a) wrong accepts, which looked like truth offset after scoring, fit what Tuệ saw.
