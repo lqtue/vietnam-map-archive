@@ -68,3 +68,30 @@ missions of 1950. One shift per series holds; the margin note says which sheets 
 All four second-edition blind-test sheets over 600 m print that they have no ground survey (two air-photo sketches,
 two photo mosaics). Grouped by that note after scoring, the 11 ground-survey sheets have median 217 m and none over
 321 m; the three mosaics median 1,380 m. A lead for a fresh test, not a result.
+
+## S6 Detail moved from the main text (draft 5.2)
+
+**Kilometre values (§4, step 2).** A model read the kilometre values from crops while seeing the expected value and
+answering agree or disagree, so those reads are not blind. A blind check afterwards, set first, had the author type the
+printed values on 40 random corners of the 152 sheets placed this way, plus 4 crops with an edited digit. 1 of 40
+disagreed (exact one-sided 95% upper bound 11%), and there the print shows the model was right; all 4 edits were caught.
+
+**1:25,000 corner page (§5.4).** Both automatic frame finders failed on these frames because the neatline runs past the
+corner into the margin. An AI agent proposed each corner and the author answered yes or no, clicking where the answer was
+no: 64 corners, 19 clicked, 4.5 minutes. The page held planted wrong items: five wrong corner marks were all refused;
+one wrong value was accepted, which changes nothing here because corner values come from the sheet's transcription,
+never from a yes.
+
+**Blind-audit sheet error (§4, step 5).** $e_s = \operatorname{median}_j \lVert \mathbf{x}_{sj}^{\mathrm{ground}} -
+\mathbf{x}_{sj}^{\mathrm{placed}} \rVert$ over the points $j$ of sheet $s$; the test statistic is the median of $e_s$
+over sheets, with a 95% interval from a seeded bootstrap over sheets (S3).
+
+**Origin-error pattern (§7).** Rule set first. The 112 accepted sheets within 250 m of the median sit at a constant 17.5"
+east (sd 1.7"), with no trend with distance from Hanoi (+0.02" per 100 km, 95% interval -0.10 to +0.14) or with
+latitude, as an origin-longitude error predicts. With the 13 far sheets of southern Laos and the Annamite border
+included, the east offset trends with distance (+0.43" per 100 km, 0.03 to 1.02) and the test fails. Among the 112, the
+north offset rises 0.40" per 100 km (0.27 to 0.52), found after the split: an origin error is not the whole of the shift.
+
+**Rule and result files (§9)**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
+`osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,
+`blind-test-25k.md`.
