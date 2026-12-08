@@ -88,4 +88,86 @@ are all flat too. A flat result lets us say "no sign of an azimuth or scale erro
 in arc-seconds"; it does not give the cause.
 
 ---
-RESULT: not yet run.
+RESULT (8 Dec 2026; `python3 scripts/indochine100k/origin_pattern_561.py` -> `work/indochine-100k/origin-pattern-561.json`, `origin-pattern-561.png`)
+
+**Verdict by the rule above: KILL on the primary set (125 sheets).** The origin-only explanation is not confirmed as a
+complete account. The kill comes from 13 sheets in one region; read the sensitivity before quoting it.
+
+Primary set: 125 accepted sheets on the grid placement. Distance from the origin, 5th / 50th / 95th percentile: 168 / 349 /
+1,058 km; latitude 11.9 to 22.7 N (5th to 95th). Median offset +17.65" east (sd 9.4") and -0.78" north (sd 6.7"); pooled
+median in metres +514.3, -24.1. R (5th to 95th range) is 8.9 (in units of 100 km) for distance and 10.9 deg for latitude.
+
+| Model, primary set (n = 125) | Slope (95% interval) | Implied change over R | Status |
+|---|---|---|---|
+| M1 east" on distance | +0.43" per 100 km (+0.03 to +1.02) | +3.8" (+0.3 to +9.1) | kill |
+| M2 east" on latitude | -0.49" per deg (-1.00 to -0.09) | -5.3" (-10.8 to -1.0) | kill |
+| M3 north" on distance | +0.23" per 100 km (-0.03 to +0.45) | +2.1" (-0.3 to +4.0) | unclear |
+| M5 rotation theta | +27.0" (+11.5 to +47.0) | 139 m at 1,058 km (59 to 241) | kill |
+| M5 scale s | -8e-6 (-7.5e-5 to +7.6e-5) | -9 m at 1,058 km (-79 to +80) | unclear |
+
+Theil-Sen slopes (robust check): east on distance +0.11" per 100 km; east on latitude -0.03" per deg; north on distance
++0.35" per 100 km. M4 (distance and latitude together, descriptive): east -0.86" per 100 km (-1.87 to -0.15) and -1.12" per
+deg (-2.11 to -0.33), north -0.54" per 100 km (-1.78 to +0.32) and -0.67" per deg (-1.66 to +0.09); the two regressors are
+nearly collinear, so these are not read separately.
+
+**The 13 sheets over 250 m from the pooled median** (all but one or two in southern Laos and the Annamite border, 14.6 to
+17.8 N, 105.3 to 108.4 E; the same cluster the earlier reads found): Attopeu (W, E), Haute Se Kong (E, W), Ban Phone (E),
+Ban Keng Say (E), Dak Sut (W), Ben Giang (W), Kon Plong (E, W), Son Ha (W), Mu Gia (E, W). Their east offsets run from 4" to
+64"; eight are 37" to 64" (1.1 to 1.9 km). In the figure they are the red points, and they alone make the primary slopes.
+
+| Sensitivity 1: without those 13 (n = 112) | Slope (95% interval) | Implied change over R | Status |
+|---|---|---|---|
+| M1 east" on distance | +0.02" per 100 km (-0.10 to +0.14) | +0.2" (-0.9 to +1.2) | pass |
+| M2 east" on latitude | +0.003" per deg (-0.09 to +0.10) | +0.04" (-0.95 to +1.06) | pass |
+| M3 north" on distance | +0.40" per 100 km (+0.27 to +0.52) | +3.6" (+2.5 to +4.7) | kill |
+| M5 rotation theta | +8.9" (+4.0 to +13.7) | 46 m at 1,067 km (20 to 71) | unclear |
+| M5 scale s | -7.6e-5 (-1.0e-4 to -5.1e-5) | -81 m at 1,067 km (-106 to -55) | kill |
+
+Without the 13: median east offset +17.5" with sd 1.7" (flat; the east offset is a constant to within the scatter, as an
+origin longitude error predicts); median north -0.78" with sd 2.3". The north offset rises with distance (and falls with
+latitude, -0.42" per deg, -0.65 to -0.19, M4), about 3.6" (about 110 m) over the series, and the radial scale term is about
+-75 parts per million. Rotation is +8.9" and not excluded from zero; it is 46 m at 1,000 km.
+
+Sensitivity 2, old stored placement (n = 127): same pattern, larger: east on distance +0.89" per 100 km (+0.47 to +1.38),
+rotation +40" (+22 to +60), scale +3e-5 (-4e-5 to +1.3e-4), verdict kill. The old placement has per-sheet corner errors the
+grid placement removed (spread 103 against 66 m), so the grid placement is the cleaner set.
+
+**What it means, in plain words.**
+1. The east offset of the main body of the edition is a constant in arc-seconds: 17.5" (sd 1.7"), no trend with distance or
+   latitude. That is what an origin-longitude error predicts, and an azimuth or scale error of 2" or more would have shown.
+2. By the pre-set rule the claim still fails, because 13 sheets in southern Laos and the Annamite border sit 1 to 2 km east
+   (and some 0.5 to 1.6 km north or south), and they tilt every slope. This cluster is old news: those sheets are the
+   air-photo and sketch sheets of the "11 of 119" in the ledger; the origin error does not explain them, and nothing here
+   says what does.
+3. Without them a different pattern shows: north offset and the radial scale change with distance (3.6" north; -80 m
+   along the radius at 1,000 km). That is not an origin-longitude error. This is exploratory (found after the verdict
+   split), so it is a lead, not a result. Candidates, none tested here: the Clarke 1880 to WGS 84 ellipsoid change
+   (semi-major axes differ by about 17 parts per million, too small by itself), the Bonne parameters used for the grid, a
+   height-fit or DEM bias that varies with latitude, a north-south scale error in the triangulation.
+4. The tested sheets are upland only. The result does not speak for the deltas or the coast.
+
+---
+## Proposed for the paper (not applied to `draft.md`; another agent may be editing near it)
+
+**For §6 (cause of the shift), replacing the sentence that says the distance test was not run (draft line 442-443):**
+
+"We then tested the pattern an origin error predicts. On the grid placement the offsets of the 112 accepted sheets within 250
+m of the median are a constant 17.5" east (sd 1.7") with no trend with distance from Hanoi (+0.02" per 100 km, 95% interval
+-0.10 to +0.14) or with latitude, as an origin-longitude error predicts and an azimuth or scale error of 2" would not. Thirteen
+sheets in southern Laos and the Annamite border sit 1 to 2 km east; with them included the east offset does trend with
+distance (+0.43" per 100 km, 0.03 to 1.02) and the test, set beforehand, fails. Among the 112, the north offset rises 0.40"
+per 100 km (0.27 to 0.52) and the radial scale term is about -80 m at 1,000 km, so an origin longitude error is not the
+whole of the shift. These two trends were found after the sheets were split, and are leads. The tested sheets are upland only."
+
+**Claim-ledger rows (grade A: rerun by the script):**
+
+| Claim | Value | Command / source | Grade |
+|---|---|---|---|
+| Pattern set: grid-placement accepted sheets | 125; 112 within 250 m of the pooled median; pooled median +514.3, -24.1 m | `python3 scripts/indochine100k/origin_pattern_561.py` -> `work/indochine-100k/origin-pattern-561.json` (`primary_grid`, `no_far`, `pooled_median_m`) | A |
+| East offset, main body | 17.5" median, sd 1.7" (n = 112) | same, `no_far.east_as_median`, `east_as_sd` | A |
+| East on distance, main body | +0.02" per 100 km (-0.10 to +0.14), 5,000 resamples, seed 20261208 | same, `no_far.M1_east_on_dist100` | A |
+| East on distance, all 125 | +0.43" per 100 km (+0.03 to +1.02); rule outcome kill | same, `primary_grid.M1_east_on_dist100` | A |
+| North on distance, main body | +0.40" per 100 km (+0.27 to +0.52); 3.6" over the 5th-95th range | same, `no_far.M3_north_on_dist100` | A |
+| Radial scale, main body | -7.6e-5 (-1.0e-4 to -5.1e-5); -81 m at 1,067 km | same, `no_far.M5_rot_scale.scale` | A |
+| Rotation, main body | +8.9" (+4.0 to +13.7); 46 m at 1,067 km; unclear | same, `no_far.M5_rot_scale.theta_arcsec` | A |
+| Rule committed before data | `docs/research/origin-pattern-561.md`, commit f4a19440 | `git show f4a19440 --stat` | A |
