@@ -1,0 +1,237 @@
+{
+ "pp": [
+  {
+   "text": "a",
+   "score": 0.94,
+   "box": [
+    336,
+    185,
+    345,
+    194
+   ]
+  },
+  {
+   "text": "Les Travaux sur le Terrain ont été exécutés par M. M.:",
+   "score": 0.97,
+   "box": [
+    599,
+    176,
+    971,
+    197
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.978,
+   "box": [
+    402,
+    207,
+    420,
+    226
+   ]
+  },
+  {
+   "text": "Hamaïde Lt Infie Colal a. 1903-04  Bonnet L.t Infie Colal d 1903-0s",
+   "score": 0.917,
+   "box": [
+    506,
+    198,
+    1048,
+    223
+   ]
+  },
+  {
+   "text": "C",
+   "score": 0.644,
+   "box": [
+    341,
+    212,
+    354,
+    226
+   ]
+  },
+  {
+   "text": "e",
+   "score": 1.0,
+   "box": [
+    455,
+    212,
+    469,
+    225
+   ]
+  },
+  {
+   "text": "Martin",
+   "score": 1.0,
+   "box": [
+    507,
+    226,
+    565,
+    246
+   ]
+  },
+  {
+   "text": "d__bd_Musard_do__e_d_",
+   "score": 0.783,
+   "box": [
+    617,
+    225,
+    1042,
+    249
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.972,
+   "box": [
+    400,
+    256,
+    419,
+    276
+   ]
+  },
+  {
+   "text": "Civet",
+   "score": 0.997,
+   "box": [
+    506,
+    250,
+    548,
+    272
+   ]
+  },
+  {
+   "text": "cne_d_c_d",
+   "score": 0.789,
+   "box": [
+    585,
+    250,
+    763,
+    270
+   ]
+  },
+  {
+   "text": "c",
+   "score": 0.826,
+   "box": [
+    452,
+    259,
+    470,
+    277
+   ]
+  },
+  {
+   "text": "M. Bels Capitaine Légion Etrangère, Chef de Brigade.",
+   "score": 0.992,
+   "box": [
+    597,
+    277,
+    978,
+    302
+   ]
+  },
+  {
+   "text": "50",
+   "score": 0.503,
+   "box": [
+    299,
+    331,
+    318,
+    349
+   ]
+  },
+  {
+   "text": "Canal navigable",
+   "score": 1.0,
+   "box": [
+    400,
+    350,
+    524,
+    373
+   ]
+  },
+  {
+   "text": "Gare",
+   "score": 0.999,
+   "box": [
+    552,
+    363,
+    582,
+    379
+   ]
+  },
+  {
+   "text": "Echelle",
+   "score": 1.0,
+   "box": [
+    1187,
+    355,
+    1340,
+    403
+   ]
+  },
+  {
+   "text": "Canaux d'irrigation",
+   "score": 0.961,
+   "box": [
+    399,
+    393,
+    540,
+    416
+   ]
+  },
+  {
+   "text": "Commencement de la navigation",
+   "score": 0.987,
+   "box": [
+    615,
+    415,
+    816,
+    436
+   ]
+  },
+  {
+   "text": "景",
+   "score": 0.34,
+   "box": [
+    875,
+    418,
+    892,
+    436
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 0.978,
+   "box": [
+    927,
+    435,
+    959,
+    451
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 0.998,
+   "box": [
+    1338,
+    437,
+    1373,
+    454
+   ]
+  },
+  {
+   "text": "Edition de Décembre1904",
+   "score": 0.999,
+   "box": [
+    1247,
+    460,
+    1445,
+    483
+   ]
+  }
+ ],
+ "pp_secs": 8.5,
+ "qwen": "a | Hamaide | 1.° Inf. Col. al. | a 1903-04\nb | Martin | — d° — | b — d° —\nc | Givet | Cne — d° — | c — d° —\nd | Bonnet | 1.° Inf. Col. al. | d 1903-04\ne | Musard | — d° — | e — d° —\nM°. Bels Capitaine Légion Étrangère, Chef de Brigade.",
+ "qwen_secs": 14.5
+}

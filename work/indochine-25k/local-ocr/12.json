@@ -1,0 +1,387 @@
+{
+ "pp": [
+  {
+   "text": "Les Travaux sur le Terrain ont été exécutés par M. M.s",
+   "score": 0.977,
+   "box": [
+    540,
+    146,
+    912,
+    162
+   ]
+  },
+  {
+   "text": "N",
+   "score": 0.358,
+   "box": [
+    326,
+    165,
+    344,
+    183
+   ]
+  },
+  {
+   "text": "Vendt",
+   "score": 0.977,
+   "box": [
+    485,
+    162,
+    526,
+    181
+   ]
+  },
+  {
+   "text": "Lt Inf.Colº a 1901-02 Hamaide Lt Inf.ºCole e 1903-04",
+   "score": 0.907,
+   "box": [
+    566,
+    162,
+    976,
+    182
+   ]
+  },
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    304,
+    178,
+    317,
+    191
+   ]
+  },
+  {
+   "text": "b",
+   "score": 0.999,
+   "box": [
+    334,
+    186,
+    348,
+    203
+   ]
+  },
+  {
+   "text": "C",
+   "score": 0.884,
+   "box": [
+    393,
+    184,
+    407,
+    198
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.93,
+   "box": [
+    437,
+    178,
+    453,
+    198
+   ]
+  },
+  {
+   "text": "Laurent",
+   "score": 0.999,
+   "box": [
+    482,
+    180,
+    541,
+    201
+   ]
+  },
+  {
+   "text": "d° b 1902-03 |Martin",
+   "score": 0.905,
+   "box": [
+    592,
+    179,
+    791,
+    201
+   ]
+  },
+  {
+   "text": "do_ f _d_",
+   "score": 0.796,
+   "box": [
+    835,
+    179,
+    974,
+    202
+   ]
+  },
+  {
+   "text": "Richarmet",
+   "score": 0.955,
+   "box": [
+    484,
+    198,
+    562,
+    219
+   ]
+  },
+  {
+   "text": "d_c_d.",
+   "score": 0.799,
+   "box": [
+    575,
+    200,
+    711,
+    219
+   ]
+  },
+  {
+   "text": "Bonnet",
+   "score": 1.0,
+   "box": [
+    732,
+    201,
+    785,
+    218
+   ]
+  },
+  {
+   "text": "do",
+   "score": 0.731,
+   "box": [
+    838,
+    201,
+    867,
+    219
+   ]
+  },
+  {
+   "text": "§—d",
+   "score": 0.708,
+   "box": [
+    897,
+    198,
+    974,
+    221
+   ]
+  },
+  {
+   "text": "Carrier",
+   "score": 1.0,
+   "box": [
+    486,
+    219,
+    534,
+    234
+   ]
+  },
+  {
+   "text": "d°_d_d",
+   "score": 0.678,
+   "box": [
+    592,
+    216,
+    706,
+    236
+   ]
+  },
+  {
+   "text": "Musard",
+   "score": 1.0,
+   "box": [
+    734,
+    218,
+    793,
+    236
+   ]
+  },
+  {
+   "text": "do",
+   "score": 0.832,
+   "box": [
+    841,
+    218,
+    870,
+    237
+   ]
+  },
+  {
+   "text": "h_d°_",
+   "score": 0.756,
+   "box": [
+    898,
+    219,
+    973,
+    237
+   ]
+  },
+  {
+   "text": "e",
+   "score": 1.0,
+   "box": [
+    318,
+    238,
+    328,
+    249
+   ]
+  },
+  {
+   "text": "f",
+   "score": 1.0,
+   "box": [
+    363,
+    232,
+    376,
+    250
+   ]
+  },
+  {
+   "text": "g",
+   "score": 0.878,
+   "box": [
+    413,
+    235,
+    427,
+    255
+   ]
+  },
+  {
+   "text": "h",
+   "score": 1.0,
+   "box": [
+    441,
+    232,
+    459,
+    252
+   ]
+  },
+  {
+   "text": "M.Mr. Lafitte, Guillermin, Cnes Infe Cole, BeIs Cne Leon Etrangère",
+   "score": 0.877,
+   "box": [
+    481,
+    234,
+    975,
+    261
+   ]
+  },
+  {
+   "text": "Chefs des Brigades.",
+   "score": 0.993,
+   "box": [
+    639,
+    258,
+    784,
+    281
+   ]
+  },
+  {
+   "text": "5000",
+   "score": 0.768,
+   "box": [
+    279,
+    315,
+    299,
+    350
+   ]
+  },
+  {
+   "text": "45",
+   "score": 1.0,
+   "box": [
+    1277,
+    318,
+    1308,
+    338
+   ]
+  },
+  {
+   "text": "anau navigaoie",
+   "score": 0.891,
+   "box": [
+    399,
+    343,
+    511,
+    360
+   ]
+  },
+  {
+   "text": "Echelle",
+   "score": 1.0,
+   "box": [
+    1183,
+    340,
+    1339,
+    388
+   ]
+  },
+  {
+   "text": "Gare",
+   "score": 1.0,
+   "box": [
+    541,
+    352,
+    571,
+    367
+   ]
+  },
+  {
+   "text": "naux d'irrigation",
+   "score": 0.984,
+   "box": [
+    399,
+    382,
+    528,
+    402
+   ]
+  },
+  {
+   "text": "Commencement de la navigation",
+   "score": 0.999,
+   "box": [
+    605,
+    403,
+    801,
+    424
+   ]
+  },
+  {
+   "text": "1000",
+   "score": 1.0,
+   "box": [
+    925,
+    423,
+    957,
+    437
+   ]
+  },
+  {
+   "text": "300",
+   "score": 0.974,
+   "box": [
+    1029,
+    420,
+    1048,
+    432
+   ]
+  },
+  {
+   "text": "100",
+   "score": 0.999,
+   "box": [
+    1339,
+    422,
+    1364,
+    438
+   ]
+  },
+  {
+   "text": "Edition de Mai1905",
+   "score": 0.999,
+   "box": [
+    1251,
+    450,
+    1421,
+    474
+   ]
+  }
+ ],
+ "pp_secs": 10.5,
+ "qwen": "a | Vendt | L'Inf°Col°e | a 1901-02\nb | Laurent | d° | b 1902-03\nc | Richarmet | d° | c 1902-03\nd | Carrier | d° | d 1902-03\ne | M.M°s. Lafitte, Guillermin, Cnes Inf° Col°e, Bels Cne Lé'on Etrangères | Chefs des Brigades.",
+ "qwen_secs": 13.6
+}

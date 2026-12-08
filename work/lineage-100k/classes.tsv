@@ -1,0 +1,129 @@
+# Read by Claude from the margin crops, before looking at any sheet's height-fit shift. Rule: docs/research/lineage-100k.md.
+# Decision made while reading (before scoring): sheets mixing survey and air-photo sketch get class = largest part, mixed=1;
+# the test is reported with mixed sheets in and out. Photogrammetric restitution counts as survey. Semi-regular counts as S.
+idx	name	class	mixed	years	note
+000	An Diem (E)	SU	0	1937-38; upd 1952	hatched part updated
+001	An Diem (W)	M	0	1950	mosaic RAF 1:50k
+002	An Khe (W)	A	1	1908-09 20k; 1925-31 80k upd 1952; sketch 1950	c sketch largest
+003	Attopeu (E)	A	0	1950; IGN 1953	
+004	Attopeu (W)	A	0	1945, 1950, 1953	
+005	Bac-Kan (E)	S	0	1906-07; corr 1942	
+006	Bac-Kan (W)	S	0	1906-07; corr 1942	
+007	Ban Keng Say (E)	A	0	1950; IGN 1953	
+008	Ban Ko Kieng (E)	A	0	IGN 1952-54 1:40k	
+009	Ban Ko Kieng (W)	A	0	IGN 1954 1:40k	
+010	Ban Phone (E)	A	0	1950	
+011	Ban Sot (E)	A	0	IGN 1952 1:40k	
+012	Ban-Calan (E)	S	0	1934-35; corr 1942	
+013	Ban-Calan (W)	S	0	1934-35; corr 1942	
+014	Bao-Lac (E)	S	0	1904-06, rev 1913; corr 1943	
+015	Bao-Lac (W)	S	0	1904-06, rev 1913; corr 1943	
+016	Bassac (W)	SU	0	1930-31; upd 1952	hatched band
+017	Blao (E)	O	1	1949-50; 1952 survey+photos; sketch 1945-50	three parts, no clear largest
+018	Bong Son (W)	A	1	1920-25 upd 1952; sketch 1950	b sketch largest
+019	Borikhane (E)	A	0	IGN 1953-54; b 1930-32 tiny	
+020	Borikhane (W)	A	0	IGN 1953; b 1930-32 small	
+021	Bun-Tai (E)	S	0	semi-reg 1922-23; itin 1941; corr 1940	
+022	Bun Giang (E)	A	1	1936-38 80k; sketch 1950	a central part smaller
+023	Bun Giang (W)	A	0	1950	
+024	Cam Ranh (E)	SU	1	20k 1908-09/1940; restitution 1950; 80k 1924; upd 1951	
+025	Cam Ranh (W)	SU	0	20k 1908-09/1949-50; 80k 1924; upd 1952	
+026	Cheo Reo (E)	A	1	semi-reg 1929; recon 1927; sketch 1950	c largest
+027	Chhuk (W)	A	0	1945, 1950	
+028	Cua Rao (E)	S	0	1933-34; corr 1945	
+029	Cua Rao (W)	S	0	1933-34; corr 1945	
+030	Dak Sut (E)	SU	1	1936-37 upd 1952; sketch 1950	a largest
+031	Dak Sut (W)	A	0	1950	
+032	Dak To (E)	SU	0	1935-38; upd 1951	whole sheet updated
+033	Dalat (E)	S	0	10k 1947; 20k 1948-50; semi-reg 80k 1924-25	
+034	Dalat (W)	SU	0	1933-34; semi-reg 1924-25; upd 1950	
+035	Dien Bien Phu (E)	A	0	IGN 1954 1:40k	
+036	Djiring (E)	SU	0	1924-27, 20k 1911-12, 1926; upd 1950	hatched most
+037	Djiring (W)	SU	0	semi-reg 1924-26; upd 1950	
+038	Dong-Van (E)	S	0	1904-05; corr 1942	
+039	Dong-Van (W)	S	0	1904-05; corr 1942	
+040	Ha Tinh (E)	S	0	1909-11; 25k 1932; corr 1943	
+041	Haute Se Kong (E)	M	0	1950	mosaic
+042	Haute-Se Kong (W)	M	0	1950	mosaic
+043	Huong Khe (W)	A	0	IGN 1952-53 1:40k	
+044	Ha Giang (E)	S	0	1905-06; corr 1943	
+045	Ha Giang (W)	S	0	1905-06; corr 1943	
+046	Hoi Xuan (E)	A	0	IGN 1952-53 1:40k	
+047	Hoi Xuan (W)	A	0	IGN 1953-54 1:40k	
+048	Khang Khai (E)	A	0	IGN 1952 1:40k	
+049	Khe Kien (E)	A	0	IGN 1953-54 1:40k	
+050	Khe Kien (W)	A	0	IGN 1952; b 1937-38 small	
+051	Kon Plong (E)	A	0	1950	
+052	Kon Plong (W)	SU	1	1935-38 upd 1952; sketch 1950	a and b about equal; a taken
+053	Lai Chau (E)	S	0	1926-28; corr 1942	
+054	Lai Chau (W)	S	0	1926-28; corr 1942	
+055	Lao-Bao (E)	S	0	1911-13; corr 1943	
+056	Lao-Bao (W)	S	0	1911-13; corr 1943	
+057	Lao-Kay (E)	S	0	1905-07; corr 1944	
+058	Lao-Kay (W)	S	0	1905-07; corr 1944	
+059	Luang Prabang (E)	A	0	IGN 1954 1:45k; b 1943 small	
+060	Luc-An-Chau (E)	S	0	1906-07; corr 1942	
+061	Luc-An-Chau (W)	S	0	1906-07; corr 1943	
+062	Luan Chau (E)	A	0	IGN 1954 1:40k	
+063	Luan Chau (W)	A	0	IGN 1954 1:40k	
+064	Mon-Cay (W)	S	0	1903-05; corr 1943	
+065	Mu Gia (E)	S	0	1909-10, 1921-22; semi-reg 1928-29; corr 1943	
+066	Mu Gia (W)	A	0	IGN 1953 1:40k; b semi-reg 1927-28 small	
+067	Muong Het (E)	S	0	semi-reg 1928-29; corr 1936	
+068	Muong Het (W)	A	0	IGN 1954 1:40k	
+069	Muong Hun Xieng Hung (E)	A	0	IGN 1954 1:40k	
+070	Muong Hun Xieng Hung (W)	A	0	IGN 1954 1:40k	
+071	Muong Khoua (W)	A	0	IGN 1954 1:40k	
+072	Muong May (E)	A	0	IGN 1952 1:40k	
+073	Muong May (W)	S	0	1930-33; corr 1943	
+074	Muong Ou Tay (E)	S	0	1936-37; corr 1942	
+075	Muong Ou Tay (W)	S	0	1936-37; corr 1951	prints 'Carte de l'Indochine F. No 12 W'
+076	Muong Son (E)	A	0	IGN 1954 1:40k	
+077	Muong Son (W)	A	0	IGN 1954 1:40k	
+078	Muong Soui (E)	S	0	1903-04; irreg 1913-14, 1921; 1931-32; corr 1944	b irregular survey largest
+079	Muong Soui (W)	S	0	semi-reg 1921; 1931-32; 1942-43; corr 1944	
+080	Muong Vane (E)	A	0	IGN 1953-54 1:40k	
+081	Muong-Te (E)	S	0	1922-23; 1934-36; corr 1942-43	
+082	Muong-Te (W)	S	0	1922-23; 1934-36; corr 1942-43	
+083	Muong-Vane (W)	S	0	1939; 1942; 1943	
+084	Nape (W)	A	0	IGN 1952 1:40k	
+085	Nha Trang (W)	SU	0	1924-30; upd 1952	hatched whole
+086	Nong Het (E)	A	0	IGN 1954 1:40k	
+087	Nong-Het (W)	A	0	IGN 1952; b 1936-37 strip	
+088	Pa-Kha (E)	S	0	1905-06; corr 1942	
+089	Pa-Kha (W)	S	0	1905-06; corr 1942	
+090	Pak Seng (E)	A	0	IGN 1954 1:40k	
+091	Pak-Seng (W)	S	0	1942-43	
+092	Pha Bo (E)	A	0	IGN 1953 1:40k	
+093	Pha Bo (W)	A	0	IGN 1953 1:40k	
+094	Phan Rang (W)	SU	0	20k 1908-09; 80k 1924; upd 1950 photos, 1952 from 1:25k	
+095	Phong Tho (E)	S	0	1910, 1926-28; corr 1943	
+096	Phong Tho (W)	S	0	1910, 1926-28; corr 1943	
+097	Phu Nho Quan (W)	S	0	1908-09; corr 1943	
+098	Poste du Lac (E)	SU	0	1932-33; upd 1953	hatched part
+099	Quan-Ba (E)	S	0	1905-06; corr 1942	
+100	Qui Chau (E)	A	0	IGN 1952-54 1:40k	
+101	Qui Chau (W)	A	0	IGN 1953-54 1:40k	
+102	Qui Nhon (W)	M	1	1923 upd 1952 strip; mosaic 1950	b mosaic largest
+103	Russey Chrum (E)	A	0	1945, 1950	
+104	Sam Neua (W)	A	0	IGN 1954 1:40k	
+105	Sam Teu (W)	A	0	IGN 1953-54 1:40k	
+106	Sam-Neua (E)	S	0	1939; corr 1943	
+107	Saravane (E)	SU	0	1929-31; upd 1952	hatched most
+108	Saravane (W)	SU	0	1929-31; upd 1952	hatched most
+109	Son Ha (E)	A	1	20k 1905-06 upd 1952; sketch 1950	b largest
+110	Son Ha (W)	A	0	1950	
+111	Sop Cop (E)	A	0	IGN 1953-54 1:50k	
+112	Son La (W)	S	0	1908-09; MAJ 1944 by hand	
+113	Son-La (E)	S	0	1908-09; corr 1944	
+114	Song Cau (W)	SU	0	1923; semi-reg 1928-29; upd 1952	
+115	Tam Ky (W)	SU	1	20k 1906-07; 1914-20 upd 1952; sketch 1950	survey parts larger
+116	Than-Poun (E)	S	0	1904-05; irreg 1894; corr 1941	
+117	Thanh-Ba (W)	S	0	1907-08	
+118	Tourane (W)	SU	0	20k 1906-07; 1906-07, 1913-14; upd 1952 photos + 1:25k	
+119	Tu Le (E)	O	0	corr 1939	survey line cut off in the crop
+120	Van Gia (E)	SU	0	20k 1904-05; 1923; upd 1952	
+121	Vang Vieng (E)	S	0	irreg 1914; 1935-36; corr 1944	
+122	Vang Vieng (W)	S	0	1935-36	
+123	Xieng Khouang (E)	A	0	IGN 1952-53 1:40k	
+124	Xieng Khouang (W)	S	0	1903-04; irreg 1913-14; corr 1943	

@@ -1,0 +1,614 @@
+[
+ {
+  "draw": 5,
+  "slug": "phu-tien-hung-w",
+  "letter": "a",
+  "name": {
+   "card": "Hamaïde",
+   "qwen": "Hamaide",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "a 1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 5,
+  "slug": "phu-tien-hung-w",
+  "letter": "b",
+  "name": {
+   "card": "Martin",
+   "qwen": "Martin",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "b — d° —",
+   "agree": true
+  }
+ },
+ {
+  "draw": 5,
+  "slug": "phu-tien-hung-w",
+  "letter": "c",
+  "name": {
+   "card": "Civet",
+   "qwen": "Givet",
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "c — d° —",
+   "agree": true
+  }
+ },
+ {
+  "draw": 5,
+  "slug": "phu-tien-hung-w",
+  "letter": "d",
+  "name": {
+   "card": "Bonnet",
+   "qwen": "Bonnet",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "d 1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 5,
+  "slug": "phu-tien-hung-w",
+  "letter": "e",
+  "name": {
+   "card": "Musard",
+   "qwen": "Musard",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "e — d° —",
+   "agree": true
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "a",
+  "name": {
+   "card": "Babonneau",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "b",
+  "name": {
+   "card": "Molard",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "c",
+  "name": {
+   "card": "Crépin",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "d",
+  "name": {
+   "card": "Dubois",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "e",
+  "name": {
+   "card": "Bonnet",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "f",
+  "name": {
+   "card": "Goulet",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "g",
+  "name": {
+   "card": "Darc",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 7,
+  "slug": "gia-binh-w",
+  "letter": "h",
+  "name": {
+   "card": "Mazurel",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 8,
+  "slug": "sen-cu-w",
+  "letter": "a",
+  "name": {
+   "card": "Tujague",
+   "qwen": "Tuyague",
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 8,
+  "slug": "sen-cu-w",
+  "letter": "b",
+  "name": {
+   "card": "Dardenne",
+   "qwen": "Dardenne",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 8,
+  "slug": "sen-cu-w",
+  "letter": "c",
+  "name": {
+   "card": "Magnin",
+   "qwen": "Magnin",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 8,
+  "slug": "sen-cu-w",
+  "letter": "d",
+  "name": {
+   "card": "Musard",
+   "qwen": "Musard",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": "1903-04",
+   "agree": true
+  }
+ },
+ {
+  "draw": 9,
+  "slug": "lach-truong",
+  "letter": "a",
+  "name": {
+   "card": "Musard",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1902-03 (blurred)",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 9,
+  "slug": "lach-truong",
+  "letter": "b",
+  "name": {
+   "card": "Schnedecker",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1902-03 (d°, blurred)",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 9,
+  "slug": "lach-truong",
+  "letter": "c",
+  "name": {
+   "card": "Caillaud",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1902-03 (blurred)",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 9,
+  "slug": "lach-truong",
+  "letter": "d",
+  "name": {
+   "card": "Magnin",
+   "qwen": null,
+   "pp_has_card": false,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04 (blurred)",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 11,
+  "slug": "nam-dinh-w-1905",
+  "letter": "a",
+  "name": {
+   "card": "Hubert",
+   "qwen": "Hubert",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": "a 1901-02",
+   "agree": true
+  }
+ },
+ {
+  "draw": 11,
+  "slug": "nam-dinh-w-1905",
+  "letter": "b",
+  "name": {
+   "card": "Bels",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 11,
+  "slug": "nam-dinh-w-1905",
+  "letter": "c",
+  "name": {
+   "card": "Crépin",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 11,
+  "slug": "nam-dinh-w-1905",
+  "letter": "d",
+  "name": {
+   "card": "Dussault",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 11,
+  "slug": "nam-dinh-w-1905",
+  "letter": "e",
+  "name": {
+   "card": "Guillermin",
+   "qwen": "Crépin",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": false
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": "c d°",
+   "agree": true
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "a",
+  "name": {
+   "card": "Vendt",
+   "qwen": "Vendt",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1901-02",
+   "qwen": "a 1901-02",
+   "agree": true
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "b",
+  "name": {
+   "card": "Laurent",
+   "qwen": "Laurent",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1902-03",
+   "qwen": "b 1902-03",
+   "agree": true
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "c",
+  "name": {
+   "card": "Richarmet",
+   "qwen": "Richarmet",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1902-03",
+   "qwen": "c 1902-03",
+   "agree": true
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "d",
+  "name": {
+   "card": "Carrier",
+   "qwen": "Carrier",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1902-03",
+   "qwen": "d 1902-03",
+   "agree": true
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "e",
+  "name": {
+   "card": "Hamaïde",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "f",
+  "name": {
+   "card": "Martin",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "g",
+  "name": {
+   "card": "Bonnet",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 12,
+  "slug": "quynh-coi-w",
+  "letter": "h",
+  "name": {
+   "card": "Musard",
+   "qwen": null,
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1903-04",
+   "qwen": null,
+   "agree": false
+  }
+ },
+ {
+  "draw": 15,
+  "slug": "cua-day-w",
+  "letter": "a",
+  "name": {
+   "card": "Daumas",
+   "qwen": "Daumas",
+   "pp_has_card": true,
+   "pp_has_qwen": true,
+   "agree": true
+  },
+  "years": {
+   "card": "1904-05",
+   "qwen": "1904-05",
+   "agree": true
+  }
+ },
+ {
+  "draw": 15,
+  "slug": "cua-day-w",
+  "letter": "b",
+  "name": {
+   "card": "Rouvreau",
+   "qwen": "Rouureau",
+   "pp_has_card": true,
+   "pp_has_qwen": false,
+   "agree": false
+  },
+  "years": {
+   "card": "1904-05",
+   "qwen": "d° — b — d°",
+   "agree": true
+  }
+ }
+]

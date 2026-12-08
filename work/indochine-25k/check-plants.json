@@ -1,0 +1,150 @@
+{
+ "seed": "25k-stage0-plants-20261208",
+ "fraction": 0.1,
+ "items": 80,
+ "method": "random.Random(seed).sample of eligible items (every corner item, every lineage item with a block), resampled until no two plants are within 3 items; kind drawn per item; crosshair plants sit 15-40 px out on the next frame line",
+ "planted": [
+  {
+   "id": 4,
+   "kind": "letter swap",
+   "slug": "viet-tri-w-1906",
+   "swapped": [
+    "Boué",
+    "Landrodie"
+   ],
+   "true": [
+    "a  Belle, Adjt Légion étrangère, 1904-05",
+    "b  Landrodie, Cne? Inf. Col. (rank blurred), 1904-05 (d°)",
+    "c  Molinié, Sgt Inf. Col., 1904-05 (d°)",
+    "d  Boué, Lt Légion étrangère, 1900-05 (last digit unsure)",
+    "e  Dufaud, S-Lt Inf. Col., 1900-05 (d°)",
+    "f  Rudas, S-Lt Légion étrangère, 1904-05",
+    "g  Chenaf, Adjt Inf. Col., 1904-05 (d°)",
+    "h  Escalle, Lt Légion étrangère, 1900-01"
+   ],
+   "shown": [
+    "a  Belle, Adjt Légion étrangère, 1904-05",
+    "d  Landrodie, Cne? Inf. Col. (rank blurred), 1904-05 (d°)",
+    "c  Molinié, Sgt Inf. Col., 1904-05 (d°)",
+    "b  Boué, Lt Légion étrangère, 1900-05 (last digit unsure)",
+    "e  Dufaud, S-Lt Inf. Col., 1900-05 (d°)",
+    "f  Rudas, S-Lt Légion étrangère, 1904-05",
+    "g  Chenaf, Adjt Inf. Col., 1904-05 (d°)",
+    "h  Escalle, Lt Légion étrangère, 1900-01"
+   ]
+  },
+  {
+   "id": 26,
+   "kind": "crosshair next line out",
+   "slug": "phu-ly-e",
+   "corner": "NE",
+   "true": [
+    240.0,
+    239.5
+   ],
+   "shown": [
+    258.5,
+    224.5
+   ],
+   "off_px": 23.8
+  },
+  {
+   "id": 32,
+   "kind": "value digit",
+   "slug": "gia-binh-w",
+   "corner": "SE",
+   "axis": "lat",
+   "true": "23G,37'5",
+   "shown": "23G,37'3"
+  },
+  {
+   "id": 42,
+   "kind": "crosshair next line out",
+   "slug": "lach-truong",
+   "corner": "SE",
+   "true": [
+    299.5,
+    238.0
+   ],
+   "shown": [
+    330.0,
+    238.0
+   ],
+   "off_px": 30.5
+  },
+  {
+   "id": 47,
+   "kind": "crosshair next line out",
+   "slug": "vinh-yen-e-1919",
+   "corner": "SE",
+   "true": [
+    268.0,
+    240.5
+   ],
+   "shown": [
+    283.5,
+    258.0
+   ],
+   "off_px": 23.4
+  },
+  {
+   "id": 55,
+   "kind": "crosshair next line out",
+   "slug": "quynh-coi-w",
+   "corner": "NW",
+   "true": [
+    241.0,
+    239.5
+   ],
+   "shown": [
+    203.5,
+    239.5
+   ],
+   "off_px": 37.5
+  },
+  {
+   "id": 59,
+   "kind": "letter swap",
+   "slug": "quynh-coi-w",
+   "swapped": [
+    "Martin",
+    "Carrier"
+   ],
+   "true": [
+    "a  Vendt, Lt Inf. Col., 1901-02",
+    "b  Laurent, Lt Inf. Col. (d°), 1902-03",
+    "c  Richarmet, Lt Inf. Col. (d°), 1902-03 (d°)",
+    "d  Carrier, Lt Inf. Col. (d°), 1902-03 (d°)",
+    "e  Hamaïde, Lt Inf. Col., 1903-04",
+    "f  Martin, Lt Inf. Col. (d°), 1903-04 (d°)",
+    "g  Bonnet, Lt Inf. Col. (d°), 1903-04 (d°)",
+    "h  Musard, Lt Inf. Col. (d°), 1903-04 (d°)"
+   ],
+   "shown": [
+    "a  Vendt, Lt Inf. Col., 1901-02",
+    "b  Laurent, Lt Inf. Col. (d°), 1902-03",
+    "c  Richarmet, Lt Inf. Col. (d°), 1902-03 (d°)",
+    "f  Carrier, Lt Inf. Col. (d°), 1902-03 (d°)",
+    "e  Hamaïde, Lt Inf. Col., 1903-04",
+    "d  Martin, Lt Inf. Col. (d°), 1903-04 (d°)",
+    "g  Bonnet, Lt Inf. Col. (d°), 1903-04 (d°)",
+    "h  Musard, Lt Inf. Col. (d°), 1903-04 (d°)"
+   ]
+  },
+  {
+   "id": 76,
+   "kind": "crosshair next line out",
+   "slug": "cua-ba-lat-e",
+   "corner": "NE",
+   "true": [
+    240.0,
+    190.0
+   ],
+   "shown": [
+    275.0,
+    190.0
+   ],
+   "off_px": 35.0
+  }
+ ]
+}

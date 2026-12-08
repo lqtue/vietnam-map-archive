@@ -1,0 +1,64 @@
+[
+ {
+  "n": 1,
+  "sheet": "Gia Binh (W)",
+  "sector": "f",
+  "kind": "choice",
+  "shown": [
+   "Goulet",
+   "Goulut"
+  ],
+  "plant": false
+ },
+ {
+  "n": 2,
+  "sheet": "Gia Binh (W)",
+  "sector": "g",
+  "kind": "choice",
+  "shown": [
+   "Darc",
+   "Dare"
+  ],
+  "plant": false
+ },
+ {
+  "n": 3,
+  "sheet": "Lach Truong",
+  "sector": "b",
+  "kind": "yn",
+  "shown": "Schnedecker",
+  "plant": false
+ },
+ {
+  "n": 4,
+  "sheet": "Quynh Coi (W)",
+  "sector": "h",
+  "kind": "yn",
+  "shown": "Mussard",
+  "plant": true
+ },
+ {
+  "n": 5,
+  "sheet": "Lach Truong",
+  "sector": "c",
+  "kind": "yn",
+  "shown": "Caillaud",
+  "plant": false
+ },
+ {
+  "n": 6,
+  "sheet": "Lach Truong",
+  "sector": "a",
+  "kind": "yn",
+  "shown": "Musard",
+  "plant": false
+ },
+ {
+  "n": 7,
+  "sheet": "Lach Truong",
+  "sector": "d",
+  "kind": "yn",
+  "shown": "Magnin",
+  "plant": false
+ }
+]

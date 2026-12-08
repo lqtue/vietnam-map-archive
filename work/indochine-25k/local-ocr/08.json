@@ -1,0 +1,147 @@
+{
+ "pp": [
+  {
+   "text": "a",
+   "score": 1.0,
+   "box": [
+    311,
+    157,
+    328,
+    174
+   ]
+  },
+  {
+   "text": "Les Travaux sur le Terrain ont été exécutés par MMr.s.",
+   "score": 0.964,
+   "box": [
+    556,
+    155,
+    965,
+    176
+   ]
+  },
+  {
+   "text": "Tujague L.t Inf. Col.º a 1903-04 Magnin Lt Inf. Col.e c 1903-04",
+   "score": 0.896,
+   "box": [
+    489,
+    178,
+    1010,
+    204
+   ]
+  },
+  {
+   "text": "Dardenne_db—d_ Musard__d_d_d",
+   "score": 0.813,
+   "box": [
+    490,
+    208,
+    1000,
+    229
+   ]
+  },
+  {
+   "text": "d",
+   "score": 0.94,
+   "box": [
+    318,
+    235,
+    338,
+    253
+   ]
+  },
+  {
+   "text": "M.Mrs Péan Cne Inf. Cole, Bels Ce Léon Etrang,Chefs des Brigades.",
+   "score": 0.917,
+   "box": [
+    518,
+    233,
+    1002,
+    259
+   ]
+  },
+  {
+   "text": "2225",
+   "score": 0.828,
+   "box": [
+    280,
+    289,
+    301,
+    342
+   ]
+  },
+  {
+   "text": "nal navigable",
+   "score": 0.99,
+   "box": [
+    399,
+    352,
+    501,
+    374
+   ]
+  },
+  {
+   "text": "Echelle",
+   "score": 1.0,
+   "box": [
+    1182,
+    354,
+    1335,
+    403
+   ]
+  },
+  {
+   "text": "aux d'irrigation",
+   "score": 0.986,
+   "box": [
+    399,
+    395,
+    516,
+    416
+   ]
+  },
+  {
+   "text": "Commencemml de la navigation",
+   "score": 0.994,
+   "box": [
+    595,
+    417,
+    793,
+    437
+   ]
+  },
+  {
+   "text": "10on",
+   "score": 0.58,
+   "box": [
+    923,
+    436,
+    954,
+    451
+   ]
+  },
+  {
+   "text": "100",
+   "score": 1.0,
+   "box": [
+    1331,
+    438,
+    1356,
+    454
+   ]
+  },
+  {
+   "text": "Edition d'Août 1905",
+   "score": 0.994,
+   "box": [
+    1260,
+    465,
+    1446,
+    490
+   ]
+  }
+ ],
+ "pp_secs": 7.3,
+ "qwen": "a | Tuyague | Lb Infé Colé | 1903-04\nb | Dardenne | d° | 1903-04\nc | Magnin | Lb Infé Colé | 1903-04\nd | Musard | d° | 1903-04\nM. M°s Péan | Cne Infé Colé | Bels Cne Léon Etrangé | Chefs des Brigades",
+ "qwen_secs": 13.3
+}
