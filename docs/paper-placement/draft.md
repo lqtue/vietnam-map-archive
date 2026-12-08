@@ -1,6 +1,6 @@
-# Where the sheets sit: placing two editions of the Indochina 1:100,000 map, and testing the placement blind
+# Georeferencing the Indochina 1:100,000 map series (1900-1959) from its printed grid, with blind accuracy tests
 
-*Draft 2, 2026-12-07. Not for posting. Draft 1 is in git history (commit before this one). Every number has a row in
+*Draft 3, 2026-12-08 (method maths, appendices, 1:25,000 test). Not for posting. Draft 1 is in git history (commit before this one). Every number has a row in
 `claim-ledger.md`; literature claims rest on `lit-search/screen.md` and `writing-models.md`. **[CHECK]** = waits on a
 source read in full or a page image; **[PENDING]** = waits on a run or a decision.*
 
@@ -153,30 +153,91 @@ all (faint lines, sea, notched frames).
 
 ## 4 Method
 
-The method has five steps (Figure 1). Each test in §5 has a rule file in the repository, committed before the data it judges: what
-is drawn, what is clicked, how it is scored, and the pass marks. Where a rule was written after a result, we say so. One
-reader (the author) made every click.
+The method has five steps (Figure 1); Appendix A gives them as a pipeline with the gate that ends each step. Each test
+in §5 has a rule file in the repository, committed before the data it judges: what is drawn, what is clicked, how it is
+scored, and the pass marks. Where a rule was written after a result, we say so. One reader (the author) made every click.
 
-**4.1 Neatline corners.** A sheet's control points are the four corners of its inner neatline. On the second edition a
-corner finder proposed them; it was tested twice on fresh sheets (§6), refined, and then corrected by hand on 38 sheets
-(151 of 152 corners). On the first edition three finders were built and tested on fresh sheets; the third, which may
-decline to answer, passed, and each of its answers was checked by eye. All other corners were clicked.
+**4.1 Coordinates.** The sheets print angles in centesimal grades east of Paris. A printed longitude $G_\lambda$ and
+latitude $G_\varphi$ convert to degrees east of Greenwich as
 
-**4.2 The printed cell.** Each sheet's cell is read from the kilometre values printed at its corners. Odd frames, wider
-or taller than one cell, are placed by the values at their own corners.
+$$\lambda = 0.9\,G_\lambda + \lambda_P, \qquad \varphi = 0.9\,G_\varphi, \qquad \lambda_P = 2.3372291667^\circ ,$$
 
-**4.3 From cell to ground.** The four corners are fitted to the cell's corners on the Bonne grid and taken through the
-inverse projection to latitude and longitude. A rectangle on the Bonne grid is turned and sheared on the ground; we
-tested that hand points show the predicted turn (§5.1) before relying on it. Each placement is stored as a thin-plate
-spline through a 5 x 5 grid of points, with the printed neatline as its mask.
+where $\lambda_P$ is the longitude of the Paris meridian (2°20′14.025″). The kilometre values are coordinates on a Bonne
+projection of the Clarke 1880 (IGN) ellipsoid ($a = 6\,378\,249.2$ m, $1/f = 293.4660213$, $e^2 = 2f - f^2$) with
+central meridian $\lambda_0 = 115^\mathrm{g}$ east of Paris ($105.8372291667^\circ$ E) and standard parallel
+$\varphi_1 = 19^\mathrm{g} = 17.1^\circ$ N. With $m(\varphi) = \cos\varphi / \sqrt{1 - e^2 \sin^2\varphi}$ and $M(\varphi)$
+the meridian arc from the equator (Snyder 1987, pp. 138-140 **[CHECK]**),
 
-**4.4 One shift per edition.** All sheets of an edition take one horizontal shift, fixed before the blind test:
-+514 m east, -27 m north on the second edition (from the height fit, §5.2) and +480 m east, -26 m north on the first
-(from the second-edition map-feature clicks, both rounds pooled, 59 points, §5.2; the first edition was not assumed
-to share it and was tested for it, §5.3). No point used in a test enters the placement.
+$$\rho = \frac{a\,m(\varphi_1)}{\sin\varphi_1} + M(\varphi_1) - M(\varphi), \qquad
+\theta = \frac{a\,m(\varphi)\,(\lambda - \lambda_0)}{\rho},$$
+$$E = \rho \sin\theta, \qquad N = \frac{a\,m(\varphi_1)}{\sin\varphi_1} - \rho\cos\theta .$$
 
-**4.5 Joins.** Before any sheet moved, its edges were shown beside its placed neighbours and looked at by eye. This
-step was added after a correction failed at the edges (§6).
+The printed values are $X = E + x_0$ and $Y = N + y_0$ with $x_0 = 700$ km and $y_0 = 1\,000$ km, the offsets under
+which the second-edition corners fall on one lattice of $37.5 \times 50$ km cells (§5.1). The latitude and longitude
+values are used as printed: the Clarke 1880 graticule of the time is read as if it were WGS 84, and the difference
+between the two frames is left inside the measured shift (§4.5). The projection is computed with PROJ
+(`+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign`).
+
+**4.2 Neatline corners.** A sheet's control points are the four corners $\mathbf{p}_k$ ($k$ = NW, NE, SE, SW, in scan
+pixels) of its inner neatline. On the second edition a corner finder proposed them; it was tested twice on fresh sheets
+(§6), refined, and then corrected by hand on 38 sheets (151 of 152 corners). On the first edition three finders were
+built and tested on fresh sheets; the third, which may decline to answer, passed (it answered 9 of 15 test sheets, median
+error 1.6 px, worst 3.3 px, no wrong answer), and each of its answers was checked by eye. All other corners were clicked. A finder is accepted only if
+it passes a pixel bar on blind corner clicks; a refusal counts as no answer, never as an error.
+
+**4.3 The printed cell.** Each sheet's cell $[X_W, X_E] \times [Y_S, Y_N]$ is read from the kilometre values printed at
+its corners. A standard sheet satisfies $X_E - X_W = 37.5$ km and $Y_N - Y_S = 50$ km; odd frames, wider or taller than
+one cell, are placed by the values at their own corners. The cell read from the print is checked against the
+catalogue's cell and the neighbours' cells; a sheet whose printed cell differs from its catalogue cell is a filing fault
+(Table 1), fixed only with the person's yes.
+
+**4.4 From cell to ground.** For $(u, v) \in \{0, \tfrac14, \tfrac12, \tfrac34, 1\}^2$, the pixel point $\mathbf{p}(u,v)$
+is the bilinear blend of the four $\mathbf{p}_k$, and the grid point $\mathbf{g}(u,v) = (X_W + u(X_E - X_W),\;
+Y_N - v(Y_N - Y_S))$. Each grid point is taken through the inverse projection, $(\lambda, \varphi)(u,v) =
+\mathrm{Bonne}^{-1}(\mathbf{g}(u,v) - (x_0, y_0))$, and the shift of §4.5 is added. The 25 pairs
+$\mathbf{p}(u,v) \mapsto (\lambda, \varphi)(u,v)$ define the placement, stored as a thin-plate spline (Allmaps), with
+the neatline as its mask. A rectangle on the Bonne grid is turned and sheared on the ground by an angle that grows
+with $\lambda - \lambda_0$; that the grid placement should follow this, rather than a north-up box, was
+tested before use: the hand points show the predicted turn (§5.1).
+
+**4.5 One shift per edition.** Every sheet of an edition takes one horizontal translation $\boldsymbol{\delta} =
+(\delta_e, \delta_n)$ in metres, applied after the inverse projection, $\lambda \mathrel{+}= \delta_e / (R_N \cos\varphi)$,
+$\varphi \mathrel{+}= \delta_n / R_M$, with $R_N, R_M$ the prime-vertical and meridian radii. It was fixed before the
+blind test: $\boldsymbol\delta = (+514, -27)$ m on the second edition (from the height fit, §4.6, §5.2) and
+$(+480, -26)$ m on the first (from the second-edition map-feature clicks, both rounds pooled, 59 points, §5.2; the
+first edition was not assumed to share it and was tested for it, §5.3). No point used in a test enters the placement.
+A per-sheet translation or a three-parameter datum would fit better in-sample; each was tested against the flat shift
+with a bar set first and rejected (§5.2, §6).
+
+**4.6 The height witness.** For each hilly sheet the scan is reduced 3 times. A line field is built from the sheet's
+colours: with $c = R - B$ (red minus blue) and $\tilde c$ its local median (15 px), $d = c - \tilde c$ and
+$F = G_{2} * \max(d, 0) - G_{2} * \max(-d, 0)$, so brown relief lines are positive and blue drainage negative
+($G_\sigma$ a Gaussian of $\sigma$ reduced pixels); $F$ is kept inside the neatline, inset by 25 reduced pixels. The modern
+elevation $z$ (Copernicus GLO-30) is resampled into the sheet's pixel frame under its placement and band-passed,
+$D = G_4 * z - G_{12} * z$ (ridges positive, valleys negative). The sheet's own offset is the translation
+$\hat{\mathbf t} = \arg\max_{\|\mathbf t\|_\infty \le 80} \mathrm{NCC}(F, D_{\mathbf t})$, about $\pm 2$ km, converted to
+metres east and north. The fit is accepted only if its peak beats every null: the same search with $D$ displaced by
+6, 9 and 12 km in each of 8 directions (24 nulls; a null over sea or flat ground is skipped). The edition shift is the
+median of the accepted sheets' offsets, with a 95% interval from 5,000 bootstrap resamples of sheets.
+
+**4.7 The map-feature witness.** A reader clicks a feature on the sheet and the same feature on OpenStreetMap or
+imagery; the offset of each pair is $\mathbf{x}_\mathrm{ground} - \mathbf{x}_\mathrm{placed}$ in local metres. The
+written sources (§3) are the third witness. The three share no input: the first uses features and one reader, the
+second heights and no reader, the third neither.
+
+**4.8 Joins.** Before any sheet moved, its edges were shown beside its placed neighbours and looked at by eye. This
+step was added after a correction failed at the edges (§6). A machine score for joins was built and failed its own
+gate (Appendix A); joins stay a person's look.
+
+**4.9 Blind tests.** Sheets are drawn at random, with a committed seed, from those with no earlier click. For each
+sheet the reader clicks one feature in each of 3 randomly ordered quarters of the frame and the same feature on today's
+imagery, which opens at an offset of 0.8-2.0 km in a random direction so it cannot show the placement. A sheet's error
+is $e_s = \mathrm{median}_j \lVert \mathbf{x}_{sj}^\mathrm{ground} - \mathbf{x}_{sj}^\mathrm{placed} \rVert$ over its
+points; a sheet with fewer than 2 points is left and replaced from a reserve, and every verdict is also stated with the
+left sheets counted as failures. The test statistic is the median of $e_s$ over sheets, with a 95% interval from
+10,000 bootstrap resamples of sheets (seeded); the pass marks are on that median, its upper bound, the share of sheets
+over 600 m, and the share closer than the comparison placement. Repeat points, drawn from the reader's own earlier
+clicks and shown again later, measure the reader's repeatability. Appendix B lists every statistic and its rule file.
 
 ![Figure 1](figures/fig1.png)
 
@@ -227,7 +288,7 @@ correction is good to 50 m, failed: after correction the 90th percentile is abou
 
 *Heights.* Each hilly sheet's drawn relief was matched against a modern elevation model (Copernicus GLO-30). 127 of 131
 sheets beat all 24 null fits. Their pooled east shift is 471 m (455-498), or 16.0" of longitude (15.55-16.98), on the old placement; under the grid
-placement the same fit gives +514 m east, -27 m north, the shift used in §4.4 (Figure 2). The
+placement the same fit gives +514 m east, -27 m north, the shift used in §4.5 (Figure 2). The
 map-feature rounds gave 16.29" (14.95-17.15) and 17.66". Coastlines, a third check, failed their own rule (1 of 3
 sheets) and were dropped.
 
@@ -488,6 +549,8 @@ after 1931.
 
 - Affek, A. (2013). Georeferencing of historical maps using GIS, as exemplified by the Austrian Military Surveys of
   Galicia. *Geographia Polonica* 86(4): 375-390. https://doi.org/10.7163/GPol.2013.30
+- Allmaps contributors (2026). Allmaps: curating, georeferencing and exploring digitised maps (IIIF Georeference
+  Extension; transformation types incl. thin-plate spline). https://allmaps.org **[CHECK]** version used.
 - Allord, G. J., Walter, J. L., Fishburn, K. A., Shea, G. A. (2014). *Specification for the U.S. Geological Survey
   Historical Topographic Map Collection*. USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6
 - Barthelme, P., Darbyshire, E., Spracklen, D. V., Watmough, G. R. (2025). Large-scale historical land use mapping in
@@ -534,11 +597,15 @@ after 1931.
 - Molnár, G., Timár, G. (2009). Mosaicking of the 1:75 000 sheets of the Third Military Survey of the Habsburg Empire.
   *Acta Geodaetica et Geophysica Hungarica* 44(1). https://doi.org/10.1556/ageod.44.2009.1.11 (cited as summarised by
   Affek 2013; not read)
+- PROJ contributors (2026). PROJ coordinate transformation software library, `bonne` projection.
+  https://proj.org **[CHECK]** version used.
 - Ruiz-Lendínez, J. J., Ariza-López, F. J., Ureña-Cámara, M. A. (2019). Study of NSSDA variability by means of
   automatic positional accuracy assessment methods. *ISPRS IJGI* 8(12): 552. https://doi.org/10.3390/ijgi8120552
 - Service Géographique de l'Indochine (1931). *Service géographique de l'Indochine: son organisation, ses méthodes, ses
   travaux*. Gouvernement général de l'Indochine, Hanoi. Gallica ark:/12148/bpt6k9744970m (pp. 18-19, 34 read on the
   page images).
+- Snyder, J. P. (1987). *Map Projections: A Working Manual*. USGS Professional Paper 1395. Washington: US Government
+  Printing Office. https://doi.org/10.3133/pp1395 **[CHECK]** pages for the ellipsoidal Bonne.
 - Solichon (1939). Les travaux du Service géographique de l'Indochine depuis la guerre de 1914-1918. Typescript, Hanoi,
   20 November 1939. Gallica ark:/12148/btv1b108703022 (ff. 3-4 read).
 - Survey of India (1948). *Technical Report 1947, Part III: Geodetic Work*. Dehra Dun: Geodetic Branch, Survey of
@@ -559,3 +626,49 @@ after 1931.
   DOI per sheet (e.g. 10.34847/nkl.2decsq4u, 10.34847/nkl.c2e6722w), listed in each VMA record.
 - OpenStreetMap contributors (2026). OpenStreetMap data, ODbL 1.0. https://www.openstreetmap.org (accessed
   December 2026).
+
+## Appendix A: the method as a pipeline
+
+The steps of §4 are being packaged as one program (`vma-place`, repository `work/placement/`), so that a series is run
+by a configuration file and every number in a paper is rerun from a stored record. Each stage ends in a gate whose rule
+is committed before it runs; a stage may refuse, and a refusal routes the sheet to a person instead of guessing.
+
+| # | Stage | Automatic part | Gate (rule fixed first) | Person |
+|---|---|---|---|---|
+| 0 | Scout | a card per sheet: frame type, printed coordinates and their kind, survey note (lineage), edition, neighbours, oddities; route each group | cards against the person's reading on a random sample, with planted errors | one-field yes/no on doubtful fields; one-off sheets |
+| 1 | Place from the print | corner finder (may refuse); corners → printed values → placement (§4.2-4.4) | blind corner clicks: answered corners within a pixel bar | clicks or yes/no where the finder refuses |
+| 2 | Catalogue check | printed cell vs catalogue cell vs neighbours' cells | machine reads of printed values against blind typed labels | yes before any fault is fixed |
+| 3 | Witnesses | features (§4.7), heights (§4.6), written sources | each witness has its own rule (heights: beat 24 nulls) | clicks; source reading |
+| 4 | One correction | one shift per series (or per lineage group if stage 0 shows one) | joins on every shared edge before any sheet moves | look at the joins |
+| 5 | Blind test | random draw, page, score, both-ways count of left sheets (§4.9) | pass marks committed before the draw | blind clicks |
+
+**Publishing.** The writer refuses unless every gate passed, every input was made by a component version not older
+than the last one that passed its gate, a rollback snapshot of the live rows is written first, and the person says
+yes; after writing it reads back and compares.
+
+**Pages for people.** Every yes/no page carries planted wrong items (about one in ten, seeded, never sent to the
+browser), and a page whose plants were accepted is not used as evidence. This rule removed two pages from the record:
+a catalogue-value page (5 of 36 plants accepted) and a 1:25,000 survey-key page that showed 8-11 lines per item (both
+plants accepted; the answers checked only that a key was printed). Showing one field per item, boxed on the scan,
+worked: 7 items in 55 s, the plant refused.
+
+**Run record.** A run stores the code commit, the series configuration, the sha256 of every input and output, each
+gate's verdict with its rule file, and the page answers. `vma-place verify <run>` reruns every scorer from the stored
+inputs and fails if any number differs. One gate built for this package failed and is reported as such: a machine join
+score (profile cross-correlation along each shared edge, 12 px strips, lag ±60 px) left 52 of 81 good joins unscored
+and flagged 12 of the 29 it scored, against marks of at most 30% unscored and 10% false flags.
+
+## Appendix B: statistics and their rules
+
+| Quantity | Statistic | Interval or test | Rule file (committed before the data) |
+|---|---|---|---|
+| Edition shift from heights | median of accepted sheets' offsets | bootstrap, 5,000 resamples of sheets | `docs/research/terrain-coast-561.md` |
+| Height fit accepted | peak NCC above all 24 nulls (6, 9, 12 km × 8 directions) | per sheet | same |
+| Blind sheet error $e_s$ | median over the sheet's points | — | `blind-test-561.md`, `grid-test-325.md`, `blind-test-25k.md` |
+| Blind test | median of $e_s$ over sheets | bootstrap, 10,000 resamples of sheets, seeded | same |
+| Grid turn | slope of fitted against predicted turn | 95% interval; pass if it holds 1 and not 0 | `terrain-coast-561.md` ('Does the printed grid turn the sheets?') |
+| Three-parameter datum | leave-one-out error against the flat shift | bar: at least 10% lower | `terrain-coast-561.md` |
+| Lineage | residual of each sheet's offset from the edition shift | Mann-Whitney U, one-sided; pass $p < 0.05$ and median ratio ≥ 1.5 | `lineage-100k.md` |
+| Survey campaign (exploratory) | between-group share of variance of offsets | 1,000 label shuffles | same |
+| Reader repeatability | median distance between a click and its repeat | — | in each blind-test rule |
+

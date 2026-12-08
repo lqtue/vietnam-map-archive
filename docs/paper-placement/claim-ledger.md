@@ -97,6 +97,18 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Tail by class (exploratory) | over 300 m: S 1/49, SU 1/19, A 8/51, M 2/4; RAF sketches median 206 m (5/13 over 300), IGN 56 m (3/38) | `claims_25k.py` -> `claims.json` | A (exploratory) |
 | 1:25k shares the triangulation | not claimed; no source found | D: the draft states it as what the test checks | D |
 
+## Method constants and appendices (draft 3, 8 Dec)
+| Claim | Value | Source | Label |
+|---|---|---|---|
+| Grade to degree; Paris meridian | 0.9 G; 2.3372291667° | `scripts/indochine100k/grid_turn_561.py`, `grid_cells_561.py` constants | D |
+| Bonne parameters | clrk80ign, lon_0 105.8372291667, lat_1 17.1, x_0 700 km, y_0 1,000 km | `grid_cells_561.py` line 10, `serve_trial_561.py` line 40 (PROJ string) | A (code) |
+| Clarke 1880 IGN a, 1/f | 6,378,249.2 m; 293.4660213 | PROJ `clrk80ign` definition | C (PROJ docs) **[CHECK]** |
+| 5 x 5 TPS grid | linspace(0,1,5) both ways | `grid_trial_561.py` line 93 | A (code) |
+| Height fit constants | reduce 3; G2 line field from R-B minus 15 px median; DoG 4/12; inset 25; search ±80 px; nulls 6, 9, 12 km x 8; bootstrap 5,000 | `terrain_pool_561.py` lines 90-95, 166-181, 243-245 | A (code) |
+| Finder v3 on 1st edition | 9 of 15 answered, median 1.6 px, worst 3.3 px, no wrong answer | MAP 7 Dec; `docs/research/place-61-325.md` | B |
+| Join-score gate fail | 52 of 81 y-joins unscored, 12 of 29 scored flagged | `$WP/work/placement/runs/indochine-100k/2026-12-08/manifest.json`, `vma-place verify` | A |
+| One-field page | 7 items, 55 s, plant refused | `$W25/work/indochine-25k/field-check/answers.json` | B |
+
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
 - Survey of India page numbers: check against the page image before any quote leaves the repo.
