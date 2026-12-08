@@ -187,3 +187,45 @@ reader (needs a yes for the model calls). 5. Score once with `score.py`; write t
   with all 10 reserves about 0.56 GB;** the whole series about 4.3 GB. Free.
 - Tools on the working machine: GDAL 3.13.3 with Python bindings (`osgeo`), `pdfinfo`/`pdftoppm` (poppler); no `mutool`,
   no `qpdf`, no PyMuPDF. The existing finder `scripts/l7014/l7014_neatline.py` runs on numpy/scipy/GDAL.
+
+## Result (stage 2, run 9 December 2026; step (b) NOT RUN)
+
+Everything above this heading is unchanged. Scripts: `scripts/l7014_gates/{download,truth,extend_reserve,final_sample,run_finder,witness,read_corners,score}.py`.
+Data (PDFs, crops, finder and truth JSON) stay in git-ignored `work/l7014-gates/`.
+
+**Departures from the rule (plain).**
+1. **Reserve ran out.** 12 of the 50 sampled sheets had no truth (rule, Truth item 5): 1 with no XMP and no control points (L701465384),
+   1 with a geotransform but no control points (L701467404, so the XMP check cannot be made; treated as no truth), 10 whose XMP corners
+   differ from the nearest control point by 0.04 to 0.10 arc-minute (all but one on sheets whose control points carry an "unknown"
+   (WGS84-like) datum). The 10-sheet reserve gave only 7 usable sheets (3 reserve sheets failed truth too). I extended the same seeded
+   draw (`random.Random(20261212).sample(sorted_population, 80)`; ranks 1-60 checked equal to `draw.json`) and took ranks 61 on, in order:
+   L701460524, L701459272, L701462442, L701464433, L701466372 (L701459524, L701462303 failed truth and were skipped; L701466364 was
+   downloaded and has no XMP, not used). Final 50 = 38 original + 12 replacements (`final.json`). Replacements: 12.
+2. **"Control-point corners" read as the nearest control point (GCP) to each XMP corner**, converted to lon/lat in the GCP CRS's own geographic
+   system (no datum shift); tolerance 0.01 arc-minute plus 1e-6 of float noise (L701462442 sat at 0.01000002').
+3. **Witness check:** Claude only. Ten sheets (`random.Random(20261217)`), a 3x crop of each of the four NEATLINE truth corners, marked. All 40 corners
+   sat on the printed neatline corner within about 3 px by eye (the 1-in-40 allowance was not used). **Tuệ's look at 10 crops was not done**
+   (`work/l7014-gates/witness/*.png` are ready). The NEATLINE is therefore kept as the witness, but see the wrong accepts below.
+4. **No ANTHROPIC_API_KEY in the environment and no `ant` sign-in on this machine, so step (b) was not run** (no model call, $0 spent).
+   Crops (200 corner + 10 control, 800 x 800, opaque ids) are cut with `read_corners.py crops` and the reader, prompt and (b) scorer are
+   committed and tested on synthetic reads only. Price check (claude-api skill table, cached 3 Nov 2026): claude-sonnet-5-5 $2 in / $10 out per MTok.
+   Estimate: 210 calls x ~1,100 in / ~40 out tokens = 0.23 M in + 0.01 M out = **about $0.55** (under the $3 stop line).
+
+**Step (a): corner finder** (`corners()` at default GATE, `expect=None`, raster only; output written to `finder.json` before scoring).
+- Answered 26 of 50; refused 24 (13 quad check failed, 10 edge gate, 1 returned nothing). Corners passing the edge gate: 121 of 200.
+- Error over the 104 corners of the answered sheets: median 3.3 px = 19.8 m; p90 7.0 px = 41.9 m; max 11.8 px = 99.8 m.
+  Per corner (px, median / p90 / max): NW 2.7/5.0/11.8, NE 2.7/6.2/9.1, SE 3.8/7.0/10.4, SW 4.3/7.2/7.4.
+- **Wrong accepts at 50 m: 3 of 26 answered (3 of 50 sheets)**: L701464504 (99.8 m), L701461272 (62.3 m), L701457524 (60.7 m).
+  Exact one-sided 95% upper bound over 50 sheets: **14.8%**. Also reported: at 25 m 18 wrong accepts (bound 48.6%); at 85 m 1 (bound 9.1%).
+- **Verdict (a): FAILS the rule's pass marks** (coverage 26 >= 25 holds; wrong accepts 3 > 1).
+- Look at the wrong accepts, after scoring, unblind (`work/l7014-gates/wrong_accepts.png`): in all three the finder's corner is on the printed dark
+  corner of the neatline and the NEATLINE truth sits 6 to 12 px outside it (up-left in 464504, left-and-down in the other two). So the three look
+  like **truth offset (NEATLINE polygon on the outer edge of the printed line), not finder error**; the 10-sheet witness check did not show this.
+  The count is not changed. Note also that the finder's 19.8 m median is itself much of the same offset; with a bar of 6 px, the test is tight to
+  the truth's own slop.
+
+**Step (b): value reader: not run (departure 4).** Answered / wrong / bound / controls: none. Needs a key, then
+`python3 scripts/l7014_gates/read_corners.py read` and `python3 -I scripts/l7014_gates/score.py b`.
+
+**Run verdict: not final.** (a) does not pass; (b) is unrun, so the run is neither PASS nor KILL yet. If (b) is not run or fails, the rule's KILL applies.
+Actual API spend: **$0.00**.
