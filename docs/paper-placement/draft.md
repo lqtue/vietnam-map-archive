@@ -1,4 +1,4 @@
-# Geodetic accuracy of the Indochina 1:100,000 map series: a datum offset, assessed blind
+# Measuring the geodetic accuracy of the Indochina 1:100,000 map series
 
 *Draft 3, 2026-12-08 (method maths, appendices, 1:25,000 test). Not for posting. Draft 1 is in git history (commit before this one). Every number has a row in
 `claim-ledger.md`; literature claims rest on `lit-search/screen.md` and `writing-models.md`. **[CHECK]** = waits on a
