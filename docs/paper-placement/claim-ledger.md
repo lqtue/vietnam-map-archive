@@ -78,6 +78,25 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Source test applied to SGI value | rule written with only the Survey of India in hand; applied unchanged: 12.72" < 14", partly explained | `osm-check-561.md` rule; this row | D (stated in the draft) |
 | Solichon 1939 | "malheureusement ... partout la même valeur" | typescript f. 4 (Gallica btv1b108703022), page image | C |
 
+## 1:25,000 out-of-sample test and lineage check (8 Dec)
+`W25=<repo>/.claude/worktrees/placement-25k` (branch `placement-25k`, local, commit 860658f6). Rerun 8 Dec: both scorers' outputs byte-identical to the committed files.
+
+| Claim | Value | Source | Label |
+|---|---|---|---|
+| Rule fixed before the draw | pass: B closer on 8+ of 10 and median <= 150 m; kill: 5 or fewer | `$W25/docs/research/blind-test-25k.md`, commit ef53d5b1 | B |
+| Draw | 10 of 143 public half-sheets, seed 20261208 | `python3 $W25/scripts/indochine25k/blind_25k.py draw` -> `work/indochine-25k/draw.json` | B |
+| Corner sitting | 64 corners, 19 clicked, 4.5 min; plants: 5 of 5 crosshairs refused, 1 of 1 value accepted | `blind_25k.py checked` -> `work/indochine-25k/checked-log.json` | A |
+| Lach Truong E longitude | from the frame scale, not printed | `blind_25k.py place` -> `placement-A.json` notes | A |
+| Blind test | 10 scored (30 points), 1 left; A 534 m, B 77 m; B closer 10 of 10; fitted +505 / -16 | `blind_25k.py score` -> `work/indochine-25k/score.json` | A |
+| Interval, far sheets, points, repeat | 61-712 m; far sheets 712, 927, 1,216 m; 30 points median 75, 20 within 200, 8 over 500; repeat median 53 m, far 1.8 and 4.5 km | `python3 $W25/scripts/indochine25k/claims_25k.py` -> `work/indochine-25k/claims.json` | A |
+| "Wrong matches on flat delta ground" | per-point offsets disagree in direction within each far sheet | `blind-test-25k.md` exploratory note; read by eye | B (exploratory) |
+| Survey-key sitting not evidence | 16 of 16 yes, both plants accepted | `work/indochine-25k/check-answers.json`, `blind-test-25k.md` | B |
+| Lineage rule | classes and pass/kill fixed first | `$W25/docs/research/lineage-100k.md`, commit 2b71ef2f; classes committed 5bb63e19 before scoring | B |
+| Lineage test 1 | A+M 84 m vs S 64 m, ratio 1.31, p 0.070: unclear; mixed out 1.28, p 0.13 | `python3 $W25/scripts/indochine25k/lineage_100k.py score` -> `work/lineage-100k/score.json` | A |
+| Lineage test 2 | survey decade 0.4% of spread, shuffle p 1.0 | same | A |
+| Tail by class (exploratory) | over 300 m: S 1/49, SU 1/19, A 8/51, M 2/4; RAF sketches median 206 m (5/13 over 300), IGN 56 m (3/38) | `claims_25k.py` -> `claims.json` | A (exploratory) |
+| 1:25k shares the triangulation | not claimed; no source found | D: the draft states it as what the test checks | D |
+
 ## Removed or open
 - "Sheets fit their own print at median 31 m (p90 51 m)": the p90 had no source. Replaced by the grade-crossing row above.
 - Survey of India page numbers: check against the page image before any quote leaves the repo.
