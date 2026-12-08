@@ -6,6 +6,7 @@ for run evidence use [journals](../journals/README.md) and [image experiments](.
 
 | Record                                                   | Purpose                                               |
 | -------------------------------------------------------- | ----------------------------------------------------- |
+| [French series of Indochina](indochine-series.md) | **Index of all 1:100,000 and 1:25,000 placement work** |
 | [Two series without an Editor](allmaps-series-note.md)   | Dated survey georeferencing technical note            |
 | [Image processing](image-processing-record.md)           | Methods, measurements and original evidence locations |
 | [1882 feature-layer plan](../plans/image-processing-1882-plan.md) | Current delivery scope and verification gates |

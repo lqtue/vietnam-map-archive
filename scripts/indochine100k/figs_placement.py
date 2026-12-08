@@ -30,7 +30,7 @@ NEW, OLD = "#257de0", "#f47230"
 GREY = "#9a9a9a"
 RAMP = [(150, "#84b9f3", "up to 150 m"), (300, "#257de0", "150-300 m"), (600, "#0e3d7e", "300-600 m"), (1e9, OLD, "over 600 m (bad-sheet mark)")]
 J = lambda p: json.loads((T / p).read_text())
-W25 = Path.home() / "Work/Projects/vietnam-map-archive/.claude/worktrees/placement-25k/work/indochine-25k"   # 1:25k blind test (branch placement-25k)
+W25 = Path(__file__).resolve().parents[2] / "work/indochine-25k"   # 1:25k blind test (branch placement-25k)
 LIVE_NOW = J("first-325/live-after-write-2026-12-07.json")     # both editions as live after 7 Dec (2nd: public rows)
 LIVE_OLD = J("first-325/live-before-write-2026-12-07.json")
 
