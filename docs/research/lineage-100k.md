@@ -31,3 +31,25 @@ per series" (blind to local error) and "one shift per sheet" (broke the joins in
 ## 1st edition
 Same question later: its margins carry a survey-sector key (surveyors, years). No height fit was run on it; the
 error measure there would be the 20 blind-test sheets only (too few for a pass mark).
+
+## Result (8 Dec 2026)
+Notes read from margin crops for all 125 sheets with an accepted height fit, classes committed before any shift was
+looked at (`work/lineage-100k/classes.tsv`, 5bb63e19). Decisions made while reading, before scoring: a sheet mixing
+survey and air-photo sketch takes the class of its largest part (mixed = 1; tested in and out); photogrammetric
+restitution counts as survey; semi-regular and irregular ground surveys count as S. Classes: S 49, SU 19, A 51, M 4, O 2.
+
+**Test 1: unclear** (not pass, not kill). A+M median residual 84 m vs S 64 m, ratio 1.31, p = 0.070. Mixed sheets out:
+1.28, p = 0.13. The 27 blind-test sheets out: 1.31, p = 0.075. By class (median / p90 residual, m): S 64 / 126,
+SU 65 / 171, A 82 / 795, M 572 / 1,308.
+**Test 2 (survey campaign, exploratory):** among 68 S and SU sheets, survey decade explains 0.4% of the spread of own
+shifts; shuffle p = 1.0. No campaign effect: the ground surveys of 1903-43 share one origin error.
+
+**After the result (exploratory, not part of the test):** the classes differ in the tail, not the middle. Over 300 m
+from the shared shift: S 1 of 49, SU 1 of 19, A 8 of 51, M 2 of 4. Split A by source: sketches from RAF 1945-50
+photos at 1:50,000 (13 sheets, south Laos and the central highlands) median 206 m, 5 over 300 m; sketches from IGN
+1952-54 missions at 1:40,000 (38 sheets, north Laos and Tonkin) median 56 m, 3 over 300 m. A median test was the wrong
+statistic for a tail effect; a fresh rule would test the share over 300 m, RAF vs IGN vs survey, on sheets not used here
+(the 2nd edition has about 230 more without a height fit).
+
+**So what:** one shift per series holds for surveyed sheets and for most air-photo sheets. The far sheets are the
+mosaics and the RAF 1950 sketches: stage 0 should flag them for a person, not correct them as a group.

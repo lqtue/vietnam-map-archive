@@ -1,0 +1,1700 @@
+{
+ "test1": [
+  {
+   "set": "all",
+   "n_AM": 55,
+   "n_S": 49,
+   "median_AM": 84,
+   "median_S": 64,
+   "ratio": 1.31,
+   "p": 0.0697,
+   "verdict": "unclear"
+  },
+  {
+   "set": "mixed out",
+   "n_AM": 49,
+   "n_S": 49,
+   "median_AM": 82,
+   "median_S": 64,
+   "ratio": 1.28,
+   "p": 0.1323,
+   "verdict": "unclear"
+  },
+  {
+   "set": "blind-test sheets out",
+   "n_AM": 47,
+   "n_S": 45,
+   "median_AM": 84,
+   "median_S": 64,
+   "ratio": 1.31,
+   "p": 0.0753,
+   "verdict": "unclear"
+  }
+ ],
+ "by_class": {
+  "S": {
+   "n": 49,
+   "median_r": 64,
+   "p90_r": 126
+  },
+  "SU": {
+   "n": 19,
+   "median_r": 65,
+   "p90_r": 171
+  },
+  "A": {
+   "n": 51,
+   "median_r": 82,
+   "p90_r": 795
+  },
+  "M": {
+   "n": 4,
+   "median_r": 572,
+   "p90_r": 1308
+  },
+  "O": {
+   "n": 2,
+   "median_r": 100,
+   "p90_r": 124
+  }
+ },
+ "test2": {
+  "n": 68,
+  "groups": {
+   "190": 31,
+   "191": 5,
+   "192": 13,
+   "193": 17,
+   "194": 2
+  },
+  "share": 0.004,
+  "shuffle_p": 1.0
+ },
+ "sheets": [
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1937-38; upd 1952",
+   "name": "An Diêm (E)",
+   "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+   "own": [
+    515.7,
+    -2.4
+   ],
+   "r": 24.65866987491418,
+   "blind": false
+  },
+  {
+   "class": "M",
+   "mixed": false,
+   "years": "1950",
+   "name": "An Diêm (W)",
+   "sheet": "0c79071c-f21a-42cd-aeb6-f316bbae0779",
+   "own": [
+    428.3,
+    91.2
+   ],
+   "r": 145.99907533953768,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": true,
+   "years": "1908-09 20k; 1925-31 80k upd 1952; sketch 1950",
+   "name": "An Khê (W)",
+   "sheet": "0549534c-7354-412e-a940-0932e765932f",
+   "own": [
+    511.8,
+    -105.9
+   ],
+   "r": 78.93066577699697,
+   "blind": true
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950; IGN 1953",
+   "name": "Attopeu (E)",
+   "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
+   "own": [
+    1540.9,
+    435.5
+   ],
+   "r": 1126.2459145319906,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1945, 1950, 1953",
+   "name": "Attopeu (W)",
+   "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+   "own": [
+    1724.4,
+    76.0
+   ],
+   "r": 1214.7745305199644,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1906-07; corr 1942",
+   "name": "Bac-Kan (E)",
+   "sheet": "d7561735-d521-4aa7-ba74-de5b3e992789",
+   "own": [
+    449.9,
+    -30.3
+   ],
+   "r": 64.18488918740924,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1906-07; corr 1942",
+   "name": "Bac-Kan (W)",
+   "sheet": "287d7a08-d14e-4186-a0e3-e31c1456a4e2",
+   "own": [
+    404.3,
+    34.7
+   ],
+   "r": 125.86095502577437,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950; IGN 1953",
+   "name": "Ban Keng Say (E)",
+   "sheet": "543d4a4b-49f2-4648-80a8-1464284136cb",
+   "own": [
+    1922.7,
+    -681.1
+   ],
+   "r": 1553.152439395438,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952-54 1:40k",
+   "name": "Ban Ko Kieng (E)",
+   "sheet": "b0cc3cba-df54-42d8-80f0-5d9be95560ef",
+   "own": [
+    516.4,
+    -40.3
+   ],
+   "r": 13.514806694880981,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Ban Ko Kieng (W)",
+   "sheet": "f9dd1cd4-018d-4b59-acfa-7d5536ceb55c",
+   "own": [
+    362.5,
+    -28.6
+   ],
+   "r": 151.50844860931025,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950",
+   "name": "Ban Phone (E)",
+   "sheet": "6daf5d5b-f23f-4b55-8e35-5296a07cf9a9",
+   "own": [
+    1694.0,
+    -401.4
+   ],
+   "r": 1237.972277557135,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952 1:40k",
+   "name": "Ban Sot (E)",
+   "sheet": "10c5ebee-97b0-4dd8-a7f1-482442a60b9f",
+   "own": [
+    597.8,
+    26.7
+   ],
+   "r": 99.52954335271508,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1934-35; corr 1942",
+   "name": "Ban-Calan (E)",
+   "sheet": "db0171f6-564e-4d7c-94a6-cde0f8b4198f",
+   "own": [
+    521.1,
+    -89.9
+   ],
+   "r": 63.299447074994276,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1934-35; corr 1942",
+   "name": "Ban-Calan (W)",
+   "sheet": "dd424aed-fd34-4882-a2b7-6953ec6d82d9",
+   "own": [
+    556.2,
+    -152.8
+   ],
+   "r": 132.6894117855679,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1904-06, rev 1913; corr 1943",
+   "name": "Bao-Lac (E)",
+   "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+   "own": [
+    456.2,
+    -31.7
+   ],
+   "r": 57.99077512846333,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1904-06, rev 1913; corr 1943",
+   "name": "Bao-Lac (W)",
+   "sheet": "dd513b9b-d4de-439e-9a49-694827a647f6",
+   "own": [
+    450.4,
+    -50.9
+   ],
+   "r": 67.94240207705349,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1930-31; upd 1952",
+   "name": "Bassac (W)",
+   "sheet": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6",
+   "own": [
+    453.1,
+    125.8
+   ],
+   "r": 164.48905738680614,
+   "blind": false
+  },
+  {
+   "class": "O",
+   "mixed": true,
+   "years": "1949-50; 1952 survey+photos; sketch 1945-50",
+   "name": "Blao (E)",
+   "sheet": "ae657f84-69bf-497a-8fac-0ecb0e95cea5",
+   "own": [
+    404.4,
+    43.1
+   ],
+   "r": 130.1006149101533,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": true,
+   "years": "1920-25 upd 1952; sketch 1950",
+   "name": "Bong Son (W)",
+   "sheet": "f1730eb8-f52f-483d-a00c-dc1d9e29e648",
+   "own": [
+    494.0,
+    7.9
+   ],
+   "r": 40.22449502479801,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54; b 1930-32 tiny",
+   "name": "Borikhane (E)",
+   "sheet": "facf1520-9fbd-481c-914a-a7f55428972c",
+   "own": [
+    560.7,
+    -54.6
+   ],
+   "r": 54.246198023456024,
+   "blind": true
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953; b 1930-32 small",
+   "name": "Borikhane (W)",
+   "sheet": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b",
+   "own": [
+    466.1,
+    18.7
+   ],
+   "r": 66.20347422907652,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "semi-reg 1922-23; itin 1941; corr 1940",
+   "name": "Bun-Tai (E)",
+   "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+   "own": [
+    524.5,
+    -102.8
+   ],
+   "r": 76.52378715144722,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": true,
+   "years": "1936-38 80k; sketch 1950",
+   "name": "Bên Giang (E)",
+   "sheet": "6bd7a6dd-5863-44d0-9cf1-21940df72f24",
+   "own": [
+    493.6,
+    69.4
+   ],
+   "r": 98.5348669253681,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950",
+   "name": "Bên Giang (W)",
+   "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
+   "own": [
+    817.7,
+    426.3
+   ],
+   "r": 545.6322754383212,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": true,
+   "years": "20k 1908-09/1940; restitution 1950; 80k 1924; upd 1951",
+   "name": "Cam Ranh (E)",
+   "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+   "own": [
+    495.9,
+    -11.6
+   ],
+   "r": 23.764890069175593,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "20k 1908-09/1949-50; 80k 1924; upd 1952",
+   "name": "Cam Ranh (W)",
+   "sheet": "511cc2da-8cf7-40de-8fb9-abca8adb8388",
+   "own": [
+    529.4,
+    22.1
+   ],
+   "r": 51.45842982447093,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": true,
+   "years": "semi-reg 1929; recon 1927; sketch 1950",
+   "name": "Cheo Reo (E)",
+   "sheet": "f5f8e3ca-c814-4385-a0db-56fec17db2b0",
+   "own": [
+    597.3,
+    56.1
+   ],
+   "r": 117.66265337820658,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1945, 1950",
+   "name": "Chhuk (W)",
+   "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+   "own": [
+    541.6,
+    144.0
+   ],
+   "r": 173.21304800736002,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1933-34; corr 1945",
+   "name": "Cua Rao E (E)",
+   "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
+   "own": [
+    516.2,
+    -23.3
+   ],
+   "r": 4.304648650006199,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1933-34; corr 1945",
+   "name": "Cua Rao W (W)",
+   "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
+   "own": [
+    557.4,
+    38.9
+   ],
+   "r": 78.90735073489667,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": true,
+   "years": "1936-37 upd 1952; sketch 1950",
+   "name": "Dak Sut (E)",
+   "sheet": "bce71023-a522-4b30-91ea-d01602e1c50d",
+   "own": [
+    425.7,
+    29.6
+   ],
+   "r": 104.88303008590094,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950",
+   "name": "Dak Sut (W)",
+   "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+   "own": [
+    1097.1,
+    -566.8
+   ],
+   "r": 794.6003083311759,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1935-38; upd 1951",
+   "name": "Dak To (E)",
+   "sheet": "452e84c2-e679-4075-b281-bbe4aea41154",
+   "own": [
+    542.2,
+    -27.1
+   ],
+   "r": 28.20017730440719,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "10k 1947; 20k 1948-50; semi-reg 80k 1924-25",
+   "name": "Dalat (E)",
+   "sheet": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370",
+   "own": [
+    538.8,
+    13.8
+   ],
+   "r": 47.74599459640565,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1933-34; semi-reg 1924-25; upd 1950",
+   "name": "Dalat (W)",
+   "sheet": "a4851907-0882-4ab2-9e72-6009ac35f1be",
+   "own": [
+    573.9,
+    -2.1
+   ],
+   "r": 64.86925311732823,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Diên Biên Phu (E)",
+   "sheet": "8a876d4c-7193-461b-b60d-851df9542a1f",
+   "own": [
+    506.1,
+    -20.0
+   ],
+   "r": 10.555093557141008,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1924-27, 20k 1911-12, 1926; upd 1950",
+   "name": "Djiring (E)",
+   "sheet": "fcc45374-c84d-4901-89c8-bd7cc938791d",
+   "own": [
+    544.4,
+    93.2
+   ],
+   "r": 123.98467647253833,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "semi-reg 1924-26; upd 1950",
+   "name": "Djiring (W)",
+   "sheet": "c2e76617-25b2-46c9-ad2c-6944de3bfee9",
+   "own": [
+    529.0,
+    73.1
+   ],
+   "r": 101.21763680307893,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1904-05; corr 1942",
+   "name": "Dong-Van (E)",
+   "sheet": "52c814cf-0256-4369-8be6-30e3ba225468",
+   "own": [
+    522.2,
+    -189.6
+   ],
+   "r": 162.8066337714775,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1904-05; corr 1942",
+   "name": "Dong-Van (W)",
+   "sheet": "b4943ce2-14f7-40f4-a375-f9f0f5b4da5a",
+   "own": [
+    504.4,
+    2.4
+   ],
+   "r": 30.9276575252637,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1909-11; 25k 1932; corr 1943",
+   "name": "Ha Tinh (E)",
+   "sheet": "af1c3c1f-23e3-42ed-b1e7-817294de015e",
+   "own": [
+    525.7,
+    -2.2
+   ],
+   "r": 27.421342053225644,
+   "blind": false
+  },
+  {
+   "class": "M",
+   "mixed": false,
+   "years": "1950",
+   "name": "Haute Sé Kong (E)",
+   "sheet": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009",
+   "own": [
+    1450.8,
+    -278.1
+   ],
+   "r": 969.8687797841519,
+   "blind": false
+  },
+  {
+   "class": "M",
+   "mixed": false,
+   "years": "1950",
+   "name": "Haute-Sé Kong (W)",
+   "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
+   "own": [
+    1874.1,
+    -537.8
+   ],
+   "r": 1452.8553437971723,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952-53 1:40k",
+   "name": "Huong Khé (W)",
+   "sheet": "18cf8ecc-5dc4-410f-8507-14c2dd08151e",
+   "own": [
+    489.9,
+    -45.0
+   ],
+   "r": 30.080059840366026,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-06; corr 1943",
+   "name": "Hà Giang (E)",
+   "sheet": "b6db55fe-1f0d-444e-b06f-ebb883e56286",
+   "own": [
+    474.7,
+    -105.2
+   ],
+   "r": 87.51988345513264,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-06; corr 1943",
+   "name": "Hà Giang (W)",
+   "sheet": "5f5e9dde-4267-4b10-bd05-b8a55ab4c470",
+   "own": [
+    470.0,
+    -49.9
+   ],
+   "r": 49.60252009726925,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952-53 1:40k",
+   "name": "Hôi Xuân (E)",
+   "sheet": "9b67946f-3053-440b-9f05-ac07a1fb236b",
+   "own": [
+    444.3,
+    -71.0
+   ],
+   "r": 82.42627008423952,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:40k",
+   "name": "Hôi Xuân (W)",
+   "sheet": "42ac774a-ec13-4f0a-a9dc-0f6f72783d31",
+   "own": [
+    541.1,
+    -33.3
+   ],
+   "r": 27.822652641328094,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952 1:40k",
+   "name": "Khang Khai (E)",
+   "sheet": "c7b7949d-de54-4341-8616-a256dddd5771",
+   "own": [
+    544.9,
+    59.0
+   ],
+   "r": 91.38276642781176,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:40k",
+   "name": "Khê Kiên (E)",
+   "sheet": "6b40af90-88e3-444c-b8c8-1757809bbdc7",
+   "own": [
+    535.0,
+    -23.7
+   ],
+   "r": 21.25770448566825,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952; b 1937-38 small",
+   "name": "Khê Kiên (W)",
+   "sheet": "ec38e660-4e32-4a88-abc8-aaf4d591b34f",
+   "own": [
+    525.2,
+    7.6
+   ],
+   "r": 36.36756796927725,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950",
+   "name": "Kon Plong (E)",
+   "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+   "own": [
+    127.2,
+    -50.6
+   ],
+   "r": 387.51928984245416,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": true,
+   "years": "1935-38 upd 1952; sketch 1950",
+   "name": "Kon Plong (W)",
+   "sheet": "df533792-d419-4d30-bb4a-3db7f2778992",
+   "own": [
+    233.7,
+    -145.6
+   ],
+   "r": 304.3584235732601,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1926-28; corr 1942",
+   "name": "Lai Châu (E)",
+   "sheet": "a387ff3f-05c4-4d46-8470-079323555c40",
+   "own": [
+    412.1,
+    -49.6
+   ],
+   "r": 104.37609879661146,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1926-28; corr 1942",
+   "name": "Lai Châu (W)",
+   "sheet": "ab99db79-58e1-4535-928e-49fe6c7723e8",
+   "own": [
+    514.1,
+    41.1
+   ],
+   "r": 68.10007342139949,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1911-13; corr 1943",
+   "name": "Lao-Bao (E)",
+   "sheet": "b99455b8-0b70-4dee-9457-071f7cf6e73d",
+   "own": [
+    528.7,
+    -2.1
+   ],
+   "r": 28.915393824051595,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1911-13; corr 1943",
+   "name": "Lao-Bao (W)",
+   "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+   "own": [
+    518.4,
+    39.1
+   ],
+   "r": 66.24628291459075,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-07; corr 1944",
+   "name": "Lao-Kay (E)",
+   "sheet": "3b18064c-ed8d-4a6c-9a23-b32d720a3361",
+   "own": [
+    485.0,
+    -66.5
+   ],
+   "r": 49.002550954006466,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-07; corr 1944",
+   "name": "Lao-Kay (W)",
+   "sheet": "40648c8e-4104-499b-ab19-1d03882a316a",
+   "own": [
+    528.5,
+    -59.4
+   ],
+   "r": 35.49661955736067,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:45k; b 1943 small",
+   "name": "Luang Prabang (E)",
+   "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
+   "own": [
+    545.8,
+    -1.7
+   ],
+   "r": 40.6365598937705,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1906-07; corr 1942",
+   "name": "Luc-An-Chau (E)",
+   "sheet": "488d9453-88ba-4c6d-ade4-b221e95d735e",
+   "own": [
+    487.0,
+    -62.5
+   ],
+   "r": 44.60100895719737,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1906-07; corr 1943",
+   "name": "Luc-An-Chau (W)",
+   "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
+   "own": [
+    514.3,
+    -81.2
+   ],
+   "r": 54.200830251943565,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Luân Châu (E)",
+   "sheet": "b90ff4e3-f256-43f0-9316-52163827f955",
+   "own": [
+    511.6,
+    -43.4
+   ],
+   "r": 16.574679484080526,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Luân Châu (W)",
+   "sheet": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb",
+   "own": [
+    518.5,
+    -33.3
+   ],
+   "r": 7.742092740338362,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1903-05; corr 1943",
+   "name": "Mon-Cay (W)",
+   "sheet": "fadb82f8-32f1-4c82-93d2-2cffac7a3168",
+   "own": [
+    530.5,
+    -6.7
+   ],
+   "r": 26.159892966141893,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1909-10, 1921-22; semi-reg 1928-29; corr 1943",
+   "name": "Mu Gia (E)",
+   "sheet": "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a",
+   "own": [
+    714.9,
+    457.7
+   ],
+   "r": 524.6855248622741,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953 1:40k; b semi-reg 1927-28 small",
+   "name": "Mu Gia (W)",
+   "sheet": "b3b427b3-26d3-4646-9159-f6d09f6a54b1",
+   "own": [
+    1259.2,
+    1649.1
+   ],
+   "r": 1834.2939377319,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "semi-reg 1928-29; corr 1936",
+   "name": "Muong Het (E)",
+   "sheet": "b88f996a-4c14-4a61-b753-71a8b1a341b6",
+   "own": [
+    447.1,
+    -104.2
+   ],
+   "r": 102.15405033575514,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Het (W)",
+   "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+   "own": [
+    482.5,
+    -86.1
+   ],
+   "r": 66.97059056033476,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Hun Xieng Hung (E)",
+   "sheet": "0d026129-f521-48eb-8cd9-b86a1a256fa3",
+   "own": [
+    470.4,
+    -99.0
+   ],
+   "r": 84.17220443828236,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Hùn Xiêng Hung (W)",
+   "sheet": "8a518936-b23a-4f7d-983e-a12288fd2ffa",
+   "own": [
+    519.0,
+    -141.9
+   ],
+   "r": 115.0087387984061,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Khoua (W)",
+   "sheet": "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e",
+   "own": [
+    561.4,
+    5.2
+   ],
+   "r": 57.302704997233754,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952 1:40k",
+   "name": "Muong May (E)",
+   "sheet": "e89efc64-76cd-4eff-84c3-d92b12819c60",
+   "own": [
+    443.4,
+    15.3
+   ],
+   "r": 82.30218709123108,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1930-33; corr 1943",
+   "name": "Muong May (W)",
+   "sheet": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
+   "own": [
+    510.8,
+    -153.7
+   ],
+   "r": 126.74040397600126,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1936-37; corr 1942",
+   "name": "Muong Ou Tay (E)",
+   "sheet": "e7cc411f-63a5-46c8-81da-719ec613014b",
+   "own": [
+    519.6,
+    -19.4
+   ],
+   "r": 9.440338976964771,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1936-37; corr 1951",
+   "name": "Muong Ou Tay (W)",
+   "sheet": "65559440-3d12-4cfe-9d52-9e872564f3bd",
+   "own": [
+    552.8,
+    -129.2
+   ],
+   "r": 109.31733622806584,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Son (E)",
+   "sheet": "bd52c73f-56ac-4115-a562-cbe7ec3544be",
+   "own": [
+    541.7,
+    -41.0
+   ],
+   "r": 31.036913506339552,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Muong Son (W)",
+   "sheet": "5dfc24fb-b2c5-43fe-b74a-6d5abb564f62",
+   "own": [
+    458.9,
+    -50.5
+   ],
+   "r": 59.90208677500311,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1903-04; irreg 1913-14, 1921; 1931-32; corr 1944",
+   "name": "Muong Soui (E)",
+   "sheet": "c18b8494-09c5-43e6-bd9b-18f40696b32e",
+   "own": [
+    458.2,
+    -41.2
+   ],
+   "r": 57.57846819775602,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "semi-reg 1921; 1931-32; 1942-43; corr 1944",
+   "name": "Muong Soui (W)",
+   "sheet": "4e70153f-d765-4966-a794-e5d86c8fa6d8",
+   "own": [
+    495.8,
+    -79.0
+   ],
+   "r": 55.09301226108443,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:40k",
+   "name": "Muong Vène (E)",
+   "sheet": "ab1d3f59-f24f-4462-a398-24f53e7a0e66",
+   "own": [
+    540.4,
+    3.3
+   ],
+   "r": 40.1876846807576,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1922-23; 1934-36; corr 1942-43",
+   "name": "Muong-Tè (E)",
+   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+   "own": [
+    531.5,
+    -18.0
+   ],
+   "r": 19.67866865415443,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1922-23; 1934-36; corr 1942-43",
+   "name": "Muong-Tè (W)",
+   "sheet": "10e6a00f-2aea-42d1-8c41-370fc0993099",
+   "own": [
+    608.1,
+    25.5
+   ],
+   "r": 107.75462867088358,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1939; 1942; 1943",
+   "name": "Muong-Vène (W)",
+   "sheet": "83501380-a456-4687-a6b7-76f798925a7e",
+   "own": [
+    475.5,
+    -22.9
+   ],
+   "r": 38.717696212455614,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952 1:40k",
+   "name": "Napé (W)",
+   "sheet": "38518ffe-3e88-4469-a162-abd10c4a4b32",
+   "own": [
+    598.2,
+    39.1
+   ],
+   "r": 107.04601814173196,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1924-30; upd 1952",
+   "name": "Nha Trang (W)",
+   "sheet": "99aa654e-9c50-48b9-86d1-d246ac8520c4",
+   "own": [
+    527.8,
+    32.1
+   ],
+   "r": 60.68978497243172,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Nong Het (E)",
+   "sheet": "338188ee-186e-49c7-9857-338c7bd2c9fa",
+   "own": [
+    527.7,
+    -53.5
+   ],
+   "r": 29.83186216111896,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952; b 1936-37 strip",
+   "name": "Nong-Het (W)",
+   "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+   "own": [
+    514.3,
+    -46.1
+   ],
+   "r": 19.102355875650524,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-06; corr 1942",
+   "name": "Pa-Kha (E)",
+   "sheet": "45e9e857-f40a-494e-904a-3b2ef0bc0d7d",
+   "own": [
+    448.6,
+    -37.7
+   ],
+   "r": 66.2695254245871,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-06; corr 1942",
+   "name": "Pa-Kha (W)",
+   "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
+   "own": [
+    521.3,
+    -80.9
+   ],
+   "r": 54.39209501388966,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Pak Seng (E)",
+   "sheet": "03973ced-e945-4fa1-923b-b66a526eabf8",
+   "own": [
+    491.2,
+    -35.8
+   ],
+   "r": 24.439312592624212,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1942-43",
+   "name": "Pak-Seng (W)",
+   "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
+   "own": [
+    444.4,
+    -33.3
+   ],
+   "r": 69.88454764824627,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953 1:40k",
+   "name": "Pha Bo (E)",
+   "sheet": "4da1d33d-6b29-4fd7-a846-7e8473a449e4",
+   "own": [
+    600.0,
+    -59.3
+   ],
+   "r": 91.86560836352197,
+   "blind": true
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953 1:40k",
+   "name": "Pha Bo (W)",
+   "sheet": "57f24746-d879-45ae-9ce0-0b69b5e087a4",
+   "own": [
+    669.0,
+    -120.2
+   ],
+   "r": 180.8624892010502,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "20k 1908-09; 80k 1924; upd 1950 photos, 1952 from 1:25k",
+   "name": "Phan Rang (W)",
+   "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
+   "own": [
+    550.8,
+    166.8
+   ],
+   "r": 197.2629716900767,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1910, 1926-28; corr 1943",
+   "name": "Phong Thô (E)",
+   "sheet": "ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc",
+   "own": [
+    538.6,
+    -72.1
+   ],
+   "r": 51.372852753180844,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1910, 1926-28; corr 1943",
+   "name": "Phong Thô (W)",
+   "sheet": "fa43ed0f-d887-4564-a23e-9550cd87d25b",
+   "own": [
+    512.8,
+    -74.0
+   ],
+   "r": 47.015316653192926,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1908-09; corr 1943",
+   "name": "Phu Nho Quan (W)",
+   "sheet": "1422e188-1841-4c32-9061-7a43b835ccb5",
+   "own": [
+    501.8,
+    -49.5
+   ],
+   "r": 25.594726019240756,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1932-33; upd 1953",
+   "name": "Poste du Lac (E)",
+   "sheet": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1",
+   "own": [
+    483.6,
+    128.3
+   ],
+   "r": 158.2474328385772,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1905-06; corr 1942",
+   "name": "Quan-Ba (E)",
+   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
+   "own": [
+    447.1,
+    -43.4
+   ],
+   "r": 68.88083913542283,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952-54 1:40k",
+   "name": "Qui Chäu (E)",
+   "sheet": "16e9af6c-2c30-450e-8aaf-3dac8be15f62",
+   "own": [
+    430.3,
+    -89.3
+   ],
+   "r": 104.34069196626979,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:40k",
+   "name": "Qui Chäu (W)",
+   "sheet": "0e8e7be8-6d77-43f7-96a4-a53fc1c65368",
+   "own": [
+    477.0,
+    -46.3
+   ],
+   "r": 41.73116341536622,
+   "blind": false
+  },
+  {
+   "class": "M",
+   "mixed": true,
+   "years": "1923 upd 1952 strip; mosaic 1950",
+   "name": "Qui Nhon (W)",
+   "sheet": "da274467-2985-43b4-a0ae-dc6f2b64ef4a",
+   "own": [
+    556.2,
+    141.6
+   ],
+   "r": 173.8010356701018,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1945, 1950",
+   "name": "Russey Chrum (E)",
+   "sheet": "01d5110b-9f84-4e80-9d29-d92ec940db38",
+   "own": [
+    685.1,
+    87.7
+   ],
+   "r": 205.98859191712538,
+   "blind": true
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1954 1:40k",
+   "name": "Sam Neua (W)",
+   "sheet": "730b9c0f-734f-471c-93d3-319768a89930",
+   "own": [
+    484.5,
+    -25.6
+   ],
+   "r": 29.533201655086433,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:40k",
+   "name": "Sam Teu (W)",
+   "sheet": "8e4520ca-5fd9-457b-9647-8a1f374d68ea",
+   "own": [
+    528.0,
+    3.2
+   ],
+   "r": 33.28723479053194,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1939; corr 1943",
+   "name": "Sam-Neua (E)",
+   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
+   "own": [
+    498.7,
+    82.8
+   ],
+   "r": 110.86085873742815,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1929-31; upd 1952",
+   "name": "Saravane (E)",
+   "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+   "own": [
+    468.4,
+    -32.1
+   ],
+   "r": 45.884311044190284,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1929-31; upd 1952",
+   "name": "Saravane (W)",
+   "sheet": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0",
+   "own": [
+    484.7,
+    47.9
+   ],
+   "r": 80.4269855210302,
+   "blind": true
+  },
+  {
+   "class": "A",
+   "mixed": true,
+   "years": "20k 1905-06 upd 1952; sketch 1950",
+   "name": "Son Ha (E)",
+   "sheet": "8fa327fe-fb39-4258-835f-5a2e8ecd635b",
+   "own": [
+    438.8,
+    -187.0
+   ],
+   "r": 176.79094999461935,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "1950",
+   "name": "Son Ha (W)",
+   "sheet": "2293e554-3ee6-456f-a841-fde1d2a9580d",
+   "own": [
+    219.3,
+    6.2
+   ],
+   "r": 296.5642088991859,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1953-54 1:50k",
+   "name": "Sop Cop (E)",
+   "sheet": "70951e24-876e-4b5f-8a7b-1a440ec2fd37",
+   "own": [
+    526.9,
+    -113.3
+   ],
+   "r": 87.25881044341597,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1908-09; MAJ 1944 by hand",
+   "name": "Són La (W)",
+   "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
+   "own": [
+    474.7,
+    12.1
+   ],
+   "r": 55.43735202911482,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1908-09; corr 1944",
+   "name": "Són-La (E)",
+   "sheet": "f69076ab-fb15-4497-a411-d60d6cbb6b05",
+   "own": [
+    465.9,
+    -24.1
+   ],
+   "r": 48.18734273644898,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "1923; semi-reg 1928-29; upd 1952",
+   "name": "Söng Cau (W)",
+   "sheet": "5e57bfba-6492-454e-ba58-54cb26dbd3e7",
+   "own": [
+    510.4,
+    14.7
+   ],
+   "r": 41.85510721524914,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": true,
+   "years": "20k 1906-07; 1914-20 upd 1952; sketch 1950",
+   "name": "Tam Ky (W)",
+   "sheet": "0d2bc33e-f09b-4a3f-8263-075611bd265b",
+   "own": [
+    550.2,
+    -10.3
+   ],
+   "r": 39.86640189432705,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1904-05; irreg 1894; corr 1941",
+   "name": "Than-Poun (E)",
+   "sheet": "a8039626-c205-4a4d-a136-87acb33c2fc8",
+   "own": [
+    510.6,
+    -147.8
+   ],
+   "r": 120.8478382098745,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1907-08",
+   "name": "Thanh-Ba (W)",
+   "sheet": "c6e8df0d-5d66-4675-a9a0-c89c00ea87b2",
+   "own": [
+    508.5,
+    -93.3
+   ],
+   "r": 66.52773857572494,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "20k 1906-07; 1906-07, 1913-14; upd 1952 photos + 1:25k",
+   "name": "Tourane (W)",
+   "sheet": "d381f1c3-5d92-4b25-8e36-0106480d525e",
+   "own": [
+    510.7,
+    39.1
+   ],
+   "r": 66.18232392414156,
+   "blind": false
+  },
+  {
+   "class": "O",
+   "mixed": false,
+   "years": "corr 1939",
+   "name": "Tu Lê (E)",
+   "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
+   "own": [
+    488.0,
+    -91.7
+   ],
+   "r": 69.72868850050172,
+   "blind": false
+  },
+  {
+   "class": "SU",
+   "mixed": false,
+   "years": "20k 1904-05; 1923; upd 1952",
+   "name": "Van Gia (E)",
+   "sheet": "8be86779-1fe3-4aa6-a942-49ec733795e9",
+   "own": [
+    500.9,
+    7.9
+   ],
+   "r": 37.27760721934819,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "irreg 1914; 1935-36; corr 1944",
+   "name": "Vang Vieng (E)",
+   "sheet": "562fd87b-b04a-4d17-a06b-6f5f6b9e68d2",
+   "own": [
+    370.4,
+    10.9
+   ],
+   "r": 148.517238056732,
+   "blind": true
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1935-36",
+   "name": "Vang Vieng (W)",
+   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
+   "own": [
+    473.1,
+    87.0
+   ],
+   "r": 121.11486283689544,
+   "blind": false
+  },
+  {
+   "class": "A",
+   "mixed": false,
+   "years": "IGN 1952-53 1:40k",
+   "name": "Xieng Khouang est (E)",
+   "sheet": "435e35c6-d44e-446e-8999-a165ed0cbfcb",
+   "own": [
+    469.0,
+    -8.9
+   ],
+   "r": 48.50371119821658,
+   "blind": false
+  },
+  {
+   "class": "S",
+   "mixed": false,
+   "years": "1903-04; irreg 1913-14; corr 1943",
+   "name": "Xieng Khouang ouest (W)",
+   "sheet": "6e9b839f-2294-4307-b8f3-e38544e21907",
+   "own": [
+    533.5,
+    66.0
+   ],
+   "r": 95.02236578827113,
+   "blind": false
+  }
+ ]
+}
