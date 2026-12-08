@@ -45,3 +45,39 @@ Phat Diem (W), 1927, slug `phat-diem-w-1927`, scan 2686 x 3853 px (about 4.25 m/
 Status: rule set 8 Dec (Tuệ: "a" to the rule as written); committed before the sample is drawn.
 
 Rule section sha256 (first 16): ff4e396e36b8e9cf, recorded 2026-12-08 16:26 +07.
+
+## Result (8 Dec 2026, scored by `blind_25k.py score` against the rule above, unchanged)
+Corners: Tuệ's yes/no sitting on proposed corners (64 corners, 19 clicked; planted crosshairs 5 of 5 caught, the one
+planted value accepted, so values come from the cards, never from a yes). Lach Truong (draw #9) kept, as the rule says
+(no unreadable corner); its E longitude is not printed and comes from the frame's own scale. Placement A scale check:
+4.23-4.27 m/px across, 4.24-4.26 down on all 16 sheets.
+
+| Sheet | Points | A (print only) | B (+480 E, -26 N) |
+|---|---|---|---|
+| Hoai Duc Phu (E) | 3 | 1,183 | 927 |
+| Binh Xuyen (E) | 3 | 485 | 31 |
+| Yen Dinh (E) | 3 | 556 | 76 |
+| Phu Tien Hung (W) | 3 | 501 | 78 |
+| Phu Ly (E) | 3 | 482 | 50 |
+| Gia Binh (W) | 3 | 1,192 | 712 |
+| Sen Cu (W) | 3 | 512 | 72 |
+| Lach Truong | 3 | 625 | 320 |
+| Vinh Yen (E) | 3 | 498 | 64 |
+| Nam Dinh (W) (reserve, for Viet Tri) | 3 | 1,438 | 1,216 |
+
+- **Pass: the shift carries.** B closer on 10 of 10; median over sheets under B **77 m** (A: 534 m); bootstrap 95%
+  interval 61-712 m (wide: three sheets far off, see below).
+- Left: Viet Tri (W), 1 point (`x`, cannot find more). Counted as not closer, B is closer on 10 of 11: still a pass.
+- Reader repeat: 8 points, median 53 m; two repeats 4.5 km and 1.8 km from the first click (wrong matches).
+- Fitted shift (all points, median): **+505 E, -16 N**, against the prediction +480, -26 fixed before the draw, and the
+  2nd edition's +514, -27.
+
+**After the result (exploratory, not part of the test):** the three far sheets are not shifted as wholes. In each, one
+or two points sit 0.7-3 km off while the others sit within about 100 m, and the far points do not agree with each other
+in direction: wrong matches on flat delta ground (alike villages, moved canals), as the 4.5 and 1.8 km repeats also
+show. Point level: 30 points, median 75 m under B; 20 within 200 m, 8 over 500 m. The 22 points within 500 m of the
+prediction give a shift of +505, -12. A per-sheet median of three points does not survive two wrong matches; a future
+rule could drop a point that disagrees with the sheet's other points, fixed before its test, not applied here.
+
+**So what:** the same origin shift, predicted from the 1st-edition 1:100,000, is found blind on a different scale and
+print run (1:25,000, 1903-43) to within about 25 m. It is a property of the survey's origin, not of one series.
