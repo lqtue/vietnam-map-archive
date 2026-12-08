@@ -156,3 +156,18 @@ Derivations below use only the rows above. `python3` one-liners are in the Sourc
 | Vaienti, di Lenardo, Kaplan 2025b, ISPRS IJGI 14(3): 132, doi 10.3390/ijgi14030132 (local planimetric distortion in maps of Jerusalem) | | Crossref 8 Dec (title and bibliographic data only; paper not read) | C |
 | Jenny & Hurni 2011, Computers & Graphics 35(2): 402-411, doi 10.1016/j.cag.2011.01.005 | | Crossref 8 Dec (title and bibliographic data only; paper not read) | C |
 | 310 appears twice | 310 eligible second-edition sheets (no earlier ground click) and 310 sheets with no person on the corners (348 - 38) are two filters with the same count; whether the sets are equal was not checked, and the draft does not say they are | the two rows above | D |
+
+
+## Draft 5: origin-pattern test (9)
+
+| Claim | Value | Command / source | Grade |
+|---|---|---|---|
+| Pattern set: grid-placement accepted sheets | 125; 112 within 250 m of the pooled median; pooled median +514.3, -24.1 m | `python3 scripts/indochine100k/origin_pattern_561.py` -> `work/indochine-100k/origin-pattern-561.json` (`primary_grid`, `no_far`, `pooled_median_m`) | A |
+| East offset, main body | 17.5" median, sd 1.7" (n = 112) | same, `no_far.east_as_median`, `east_as_sd` | A |
+| East on distance, main body | +0.02" per 100 km (-0.10 to +0.14), 5,000 resamples, seed 20261208 | same, `no_far.M1_east_on_dist100` | A |
+| East on distance, all 125 | +0.43" per 100 km (+0.03 to +1.02); rule outcome kill | same, `primary_grid.M1_east_on_dist100` | A |
+| North on distance, main body | +0.40" per 100 km (+0.27 to +0.52); 3.6" over the 5th-95th range | same, `no_far.M3_north_on_dist100` | A |
+| Radial scale, main body | -7.6e-5 (-1.0e-4 to -5.1e-5); -81 m at 1,067 km | same, `no_far.M5_rot_scale.scale` | A |
+| Rotation, main body | +8.9" (+4.0 to +13.7); 46 m at 1,067 km; unclear | same, `no_far.M5_rot_scale.theta_arcsec` | A |
+| Rule committed before data | `docs/research/origin-pattern-561.md`, commit f4a19440 | `git show f4a19440 --stat` | A |
+| Model km reads saw the expected value (agree/disagree), not blind | contact sheets drew the expected km per row | `docs/research/km-read-blind-325.md` §Finding | A |
