@@ -173,3 +173,17 @@ reader (needs a yes for the model calls). 5. Score once with `score.py`; write t
 ## Draw record
 
 (added after the draw: counts, hashes and the sample list only)
+
+- Drawn 9 December 2026 with `scripts/l7014_gates/draw.py` at the rule commit `dc198044`; nothing downloaded except
+  headers; no model called; the draw was run once.
+- Population 462 (`catalogue.json` sha256 `6811461f6b45437d395d81d35c4ef8ff71c119faabb1aa81ad452ce7f3e3d801`; sorted sheet-code list sha256
+  `ddf712ea899326390270151ed1ecc63d8cfcba47b66c6f439030f33d52bbcc37`). Against the 6 Oct list: 20 codes added, 11 dropped (the store changed or the old
+  parse missed them); not used.
+- Seed 20261212: sample of 50 (in draw order):
+  L701460541, L701461294, L701461272, L701458524, L701468383, L701468353, L701459522, L701465384, L701465322, L701463291, L701465311, L701463503, L701464504, L701466392, L701455533, L701458483, L701459472, L701461523, L701466334, L701462523, L701460484, L701466333, L701467394, L701463294, L701467352, L701461534, L701461283, L701464313, L701463314, L701462454, L701463513, L701466383, L701463293, L701465341, L701460533, L701467404, L701461481, L701461441, L701464304, L701458522, L701458514, L701466403, L701465351, L701463524, L701466371, L701466304, L701466331, L701465331, L701460263, L701457524.
+- Reserve, used in this order only to replace a no-truth sheet:
+  L701461493, L701464523, L701459471, L701459502, L701467354, L701464512, L701464322, L701460494, L701455521, L701458533.
+- Size: 5 HEAD requests (seed 20261216) gave L701458471 8.6 MB, L701462492 10.4 MB, L701460294 9.2 MB, L701466344 8.8 MB, L701463514 9.6 MB; mean 9.4 MB. **50 sheets about 0.47 GB;
+  with all 10 reserves about 0.56 GB;** the whole series about 4.3 GB. Free.
+- Tools on the working machine: GDAL 3.13.3 with Python bindings (`osgeo`), `pdfinfo`/`pdftoppm` (poppler); no `mutool`,
+  no `qpdf`, no PyMuPDF. The existing finder `scripts/l7014/l7014_neatline.py` runs on numpy/scipy/GDAL.
