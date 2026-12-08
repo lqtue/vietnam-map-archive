@@ -581,15 +581,17 @@
     },
     {
      "letter": "f",
-     "surveyor": "Goulet",
+     "surveyor": "Goulut",
      "rank": "Adjt",
-     "years": "1901 (d°)"
+     "years": "1901 (d°)",
+     "checked": "Tuệ 8 Dec (field page item 1; was Goulet)"
     },
     {
      "letter": "g",
      "surveyor": "Darc",
      "rank": "Lt Tirailleurs algériens",
-     "years": "1901 (d°)"
+     "years": "1901 (d°)",
+     "checked": "Tuệ 8 Dec (field page item 2; local readers said Dare)"
     },
     {
      "letter": "h",
