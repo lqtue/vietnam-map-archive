@@ -19,6 +19,38 @@ A control-point residual cannot see an error that every sheet shares; on the Ind
 checks find such an error (a ~500 m datum offset), period sources explain most of it, and a blind test on randomly drawn
 sheets, on two editions and a second series, measures what remains (~200 m median per sheet).
 
+## Automation framing (added 8 Dec, after the round-3 search; `~/Work/knowledge/lit/automated-georef-landscape-2026-12-08.md`)
+**Where the field is (2019-2026).** Series are placed automatically by four routes: printed marks (USGS), reading
+printed coordinates (Heitzler 2018), sheet IDs or indexes (Gede 2022, MapEdge, Milleville 2022), content matching
+(Luft & Schiewe 2021, Vaienti et al. 2025, VLM-assisted control points, IJGIS 2026). They report read rates, residuals,
+leave-one-out at matched points, or a share of maps under a threshold. The newest (Vaienti 2025) already abstain
+(100 keypoints), but set the threshold on the evaluation set and do not measure the accepted maps afterwards. Crowd
+georeferencing (Allmaps mapathons) is checked by looking. Planted known answers are standard in annotation QA but
+not used in map georeferencing.
+
+**The paper's frame, one line:** an automatic placement is only as good as its unmeasured failures; we make every
+automatic step able to refuse, measure its wrong accepts on fresh blind data, send only refusals to a person (audited
+with planted errors), and end with a blind random test of the final placement.
+
+**What changes in the outline (no new maths):**
+- **Title:** "Automated georeferencing of the Indochina 1:100,000 map series using printed coordinates and blind
+  checks" (pattern: georef of … using …). Or keep "Accurate georeferencing …" if accuracy is the lead.
+- **§1:** one paragraph on scale (580 sheets, two editions, people time) and on why read rates and residuals are not
+  enough when the output goes unchecked; the shared datum offset is the worked example of an error a residual can't see.
+- **§2 (rewritten, 450):** (a) automatic series georeferencing, the four routes and their measures, Table 1 gains a
+  column "abstains?" and "threshold set on fresh data?"; (b) reading machines now: VLM fluent errors, small models,
+  abstention with a bound (Geifman & El-Yaniv; Learn-then-Test; risk control for VLM OCR); (c) accuracy assessment
+  and datum recovery (current a + b, shortened).
+- **§4:** each step gets one line "automatic / refuses when / measured wrong-accept rate / who handles refusals":
+  tick or corner reader (0 of 299; 9 of 15 answered, 0 wrong), catalogue check, height fit (accepted only above 24
+  displaced nulls; 127 of 131), one correction per edition, blind test. A small table, not prose.
+- **§5:** add one row group "automation yield": sheets placed with no person, sheets sent to a person and minutes
+  spent (corner clicks, the 49 s one-field page), planted errors caught.
+- **§6:** one paragraph: compare with Vaienti 2025 (threshold set on the evaluation set) and Heitzler 2018 (person on
+  every sheet). Where VLMs fit: helpers whose reads are witnesses, not accepts (our local-reader trial, one sentence).
+- **Decision 1 changes:** with this frame the pipeline is no longer "out"; its gates are the method. Keep the
+  package, run record and pages out (second paper), keep the gates in.
+
 ## Rule for maths
 An equation stays only if a reader needs it to reproduce a number or to judge a claim. Everything else goes to the code
 and the run record, cited by file.
@@ -100,6 +132,7 @@ These are a second paper's contribution ("a placement pipeline whose every stage
 sentence in §4 and one in §8.
 
 ## Decisions for Tuệ
-1. Pipeline and pages: out to a second paper (my pick), or kept as an appendix here?
+1. Pipeline: gates in §4 as a table, package/run record/pages out to a second paper (my pick, revised 8 Dec), or all of it in?
+4. Frame: automation with measured failures as the lead (my pick), or accuracy of one series as the lead with automation in §6?
 2. Lineage test: supplementary only (my pick), or a short paragraph in §6?
 3. 1:25k: in §5.4 as evidence for the cause (my pick), or in §6 as a transfer test?
