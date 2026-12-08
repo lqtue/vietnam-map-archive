@@ -248,3 +248,33 @@ Written and committed before any crop is sent to any model. The owner said (9 De
   the API's usage metadata (prompt tokens, and total minus prompt as billed output) times these prices.
 - **Prediction unchanged**, but a Flash model may be less careful than the named reader about the minute-digit and "none" cases; a control
   that returns a value is the likeliest failure.
+
+## Result, step (b) (run 9 December 2026, reader `gemini-3.8-flash` per the Amendment above)
+
+Command: `python3 scripts/l7014_gates/read_corners.py read --provider gemini` (run with `work/ocr/.venv/bin/python`), then
+`python3 -I scripts/l7014_gates/score.py b`. 210 crops, one call each, no HTTP errors, no retries needed. Data stay in git-ignored `work/l7014-gates/`.
+
+- **Answered 46 of 50 sheets; refused 4** (all four: the reader said "unreadable" or "none" for at least one corner label; 0 lattice failures).
+  Corner reads 195 of 200; wrong corner reads 1.
+- **Wrong accepts: 1 of 46 answered** (L701462442). Exact one-sided 95% bound over 50 sheets: **9.1%**.
+- **Controls:** 1 fabrication in 10 (L701464433: the reader returned 107 18' 45" and 17 8' 15" for an interior crop with no corner label). Void rule is 3 or
+  more, so (b) is **not void**.
+- **Verdict (b): PASSES** (46 >= 25 answered; 1 wrong accept <= 1; not void).
+- **Look at the wrong accept, after scoring, unblind:** the printed corner label in the crop reads `17°45'05.4"` for latitude; the reader returned exactly
+  that (17 45 5.4). The XMP truth for that corner is 17.751666667 degrees = 17°45'06.0", which is 0.01000002 arc-minute from the print, a hair over the
+  rule's 0.01 bar. So the wrong accept is a **truth value rounded to the whole second, not a misread**; the count is not changed (rule). The other seven
+  values of that sheet match truth. One more oddity: 1 call (L701464504 SW) hit the 4,000-token cap (thinking); its text was scored as returned.
+- **Prediction check:** predicted 35 to 45 answered and 0 to 1 wrong accepts; got 46 and 1. A fabrication on a control, the predicted weak point, did occur once.
+
+**Overall run verdict (rule: PASS if (a) or (b) passes): PASS, through (b)**, as predicted. (a) failed (26 answered, 3 wrong accepts at 50 m, mostly truth offset).
+This shows the value reader works on 46 of 50 sheets of the L7014 series on crops cut at the true corner, with a wrong-accept rate bounded at 9.1% (one-sided 95%),
+not 1%. It does not show the corner finder works (it does not pass), and it is one model, one prompt, a model other than the one the rule names.
+
+**Departures (plain).** (1) Reader changed to gemini-3.8-flash (Amendment, committed before any read, 93e48f8e). (2) Reads ran 8 calls in flight with request starts
+spaced at 1 per second (a call takes about 30 s with thinking, so strictly serial reads would take about 100 minutes); the first attempt, serial, was stopped after 18
+reads and the rest resumed in this form (same crops, same prompt, same model, no read repeated or redone). (3) The 8-in-flight run was started after an
+interrupted call or two in the serial attempt, which may have been billed and not recorded. (4) `score.py` cost now sums the per-call cost stored in `reads.json`.
+
+**Spend.** From usage metadata: 283,290 prompt tokens and 429,189 billed output tokens (total minus prompt, thinking included) x $0.75 / $3.75 per MTok =
+**$1.82** recorded, plus at most a few cents for the stopped serial attempt's in-flight calls; plus one synthetic-image smoke test before the run (about $0.01).
+Total about **$1.85 to $1.95**, under the $3 stop line. Anthropic spend $0.00.

@@ -93,7 +93,7 @@ def score_b():
     out = {"answered": len(ans), "refused": 50 - len(ans), "refused_unreadable": ref_unread, "refused_lattice": ref_lattice,
            "wrong_accepts": wrong, "bound95": cp_upper(len(wrong), 50), "corner_reads": corner_reads, "corner_wrong_reads": int(corner_wrong),
            "controls": 10, "fabrications": len(fab), "void": len(fab) >= 3, "tokens_in": ti, "tokens_out": to,
-           "cost_usd": ti / 1e6 * 2.0 + to / 1e6 * 10.0}
+           "cost_usd": sum(v.get("cost", 0) for v in R.values()), "models": sorted({v.get("model", "?") for v in R.values()})}
     out["passes"] = (not out["void"]) and len(ans) >= 25 and len(wrong) <= 1
     (W / "score_b.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 
