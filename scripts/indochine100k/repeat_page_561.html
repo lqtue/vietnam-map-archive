@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Repeat check</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+#head{display:flex;gap:16px;align-items:baseline;height:22px;white-space:nowrap}#name{font-weight:bold;font-size:18px}#msg{color:#a00}
+#do{font-size:20px;font-weight:bold;height:26px;white-space:nowrap;overflow:hidden}#row{flex:1;display:flex;gap:12px;min-height:0}
+.pane{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.map{flex:1;border:2px solid #999;background:#fff}
+.pane.on .map{border-color:#c00}.pane.on b{color:#c00}.leaflet-container{cursor:crosshair}
+.k{font:12px ui-monospace,monospace;background:#ddd;padding:1px 5px;border-radius:3px}
+</style></head><body>
+<div id="head"><span id="name"></span><span id="pos"></span><span id="msg"></span></div>
+<div id="do">Loading…</div>
+<div id="row">
+ <div class="pane" id="pl"><b>OLD SHEET</b><div class="map" id="old"></div></div>
+ <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
+</div>
+<div>TODAY moves with the old sheet but sits <b>0.8 to 2 km off</b>: drag TODAY until they match. The number under your mouse is today’s height. Pick the same kind of feature you would have picked, as before. Nothing of your first answer is shown.<br>
+<span class="k">u</span> undo · <span class="k">x</span> cannot tell which feature I picked here · <span class="k">s</span> satellite / contour map / street map / relief</div>
+<script>
+const $=id=>document.getElementById(id);
+const A=L.map('old',{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,zoomSnap:1,doubleClickZoom:false,attributionControl:false});
+const B=L.map('now',{zoomSnap:1,doubleClickZoom:false,zoomControl:false,scrollWheelZoom:'center',touchZoom:'center'});   // or zooming would shift the two apart
+const BASES=[['satellite',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'})],
+ ['contour map',L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)'})],
+ ['street map',L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})],
+ ['relief',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:15,attribution:'Esri World Hillshade'})]];
+BASES[0][1].addTo(B);B.setView([16,106],6);
+const ga=L.layerGroup().addTo(A), gb=L.layerGroup().addTo(B);
+const ll=xy=>L.latLng(-xy[1],xy[0]), xy=l=>[l.lng,-l.lat];          // picture pixels
+let S=null, pick=null, spot=0, base=0, sheet=null, shown='';
+const post=a=>fetch('/act',{method:'POST',body:JSON.stringify({id:S&&S.id,...a})}).then(r=>r.json());
+const dot=(g,at,c)=>L.circleMarker(at,{radius:8,color:c,weight:2,fill:false,interactive:false}).addTo(g);
+function picture(){
+ if(shown==S.id)return;shown=S.id;if(sheet)sheet.remove();
+ sheet=L.imageOverlay('/pic/'+S.id,[[-S.size[1],0],[0,S.size[0]]]).addTo(A);
+}
+// TODAY follows the old sheet, from a mapping the server has already moved 0.8-2 km. Dragging TODAY lines them up.
+let off=[0,0], lock=false;
+const under=c=>{const [x,y]=xy(c);return S.map.map(([a,b,k])=>a*x+b*y+k)};
+const locked=f=>{if(lock)return;lock=true;f();lock=false};
+const follow=()=>{if(!S||!S.map)return;const u=under(A.getCenter());B.setView([u[0]+off[0],u[1]+off[1]],A.getZoom()+13,{animate:false})};
+A.on('move',()=>locked(follow));
+B.on('moveend',()=>locked(()=>{if(!S||!S.map)return;A.setZoom(B.getZoom()-13,{animate:false});const u=under(A.getCenter()),c=B.getCenter();off=[c.lat-u[0],c.lng-u[1]]}));
+const tip=L.tooltip({direction:'top',offset:[0,-12]});let asking=false;
+B.on('mousemove',async e=>{
+ if(asking)return;asking=true;
+ try{const j=await (await fetch(`/height?lat=${e.latlng.lat}&lon=${e.latlng.lng}`)).json();
+  if(j.m==null)tip.remove();else tip.setLatLng(e.latlng).setContent(`${j.m} m`).addTo(B)}finally{asking=false}
+});
+B.on('mouseout',()=>tip.remove());
+function lookOld(){off=[0,0];A.setView(ll(S.quarter.spots[spot%S.quarter.spots.length]),1,{animate:false});follow()}
+async function load(){
+ S=null;$('do').textContent='Loading…';S=await (await fetch('/state')).json();pick=null;spot=0;ga.clearLayers();gb.clearLayers();$('msg').textContent='';
+ if(S.stage=='end'){$('do').textContent='All done. Tell Claude you are done.';$('name').textContent='';$('pos').textContent='';return}
+ if(S.stage=='missing'){$('do').textContent='The picture of '+S.name+' is not on disk. Tell Claude.';return}
+ $('name').textContent=S.name;A.invalidateSize();B.invalidateSize();picture();
+ if(S.stage=='click'){
+  $('pos').textContent=`repeat ${S.sheet} of ${S.of}`;
+  L.polygon(S.quarter.box.map(ll),{color:'#c00',weight:1,dashArray:'6 6',fill:false,interactive:false}).addTo(ga);
+  S.done.forEach(p=>dot(ga,ll(p),'#777'));lookOld();
+ }else{
+  $('pos').textContent=`second look ${S.n} of ${S.of}`;dot(ga,ll(S.mark),'#c00');off=[0,0];A.setView(ll(S.mark),1,{animate:false});follow();
+ }
+ say();
+}
+function say(){
+ const r=S.stage=='repeat';
+ $('pl').className='pane'+(!r&&!pick?' on':'');$('pr').className='pane'+(r||pick?' on':'');
+ $('do').textContent=r?'Find the red circle’s spot on TODAY and click it':pick?'Now click the SAME thing on TODAY (right)':
+   `Find the feature you picked here before (it is inside the red box) and click it on the OLD SHEET`;
+}
+A.on('click',e=>{
+ if(!S||S.stage!='click')return;
+ if(!L.polygon(S.quarter.box.map(ll)).getBounds().contains(e.latlng)){$('msg').textContent='that is outside the red box';return}
+ $('msg').textContent='';pick=xy(e.latlng);ga.eachLayer(l=>{if(l.options.color=='#c00'&&l.getRadius)ga.removeLayer(l)});dot(ga,e.latlng,'#c00');say();
+});
+B.on('click',async e=>{
+ if(!S||S.stage=='end'||S.stage=='missing')return;
+ if(S.stage=='click'&&!pick){$('msg').textContent='click the old sheet first';return}
+ const modern=[e.latlng.lat,e.latlng.lng], a={do:'point',modern,xy:pick};S.stage=='click'&&(pick=null);
+ dot(gb,e.latlng,'#00c8ff');await post(a);setTimeout(load,350);
+});
+document.addEventListener('keydown',async e=>{
+ if(e.metaKey||e.ctrlKey||!S)return;
+ if(e.key=='s'){B.removeLayer(BASES[base][1]);base=(base+1)%BASES.length;BASES[base][1].addTo(B);$('which').textContent=BASES[base][0];return}
+ if(e.key=='u'||e.key=='Backspace'){if(pick)return load();await post({do:'undo'});return load()}
+ if(S.stage!='click')return;
+ if(e.key=='x'){await post({do:'leave'});load()}
+},true);
+A.setView([0,0],0);A.keyboard.disable();B.keyboard.disable();load();
+</script></body></html>

@@ -65,3 +65,18 @@ As **reader noise**: one sentence and the cells now marked "not measured" in the
 with n = 20 and the median and p90. Not as a new verdict on the blind test and not as a change to its 201 m. If both
 parts pass: "the reader repeats to X m (n = 20)". If part 2 fails: the sentence says slips of 500 m or more happen, and the
 four sheets over 600 m are reported as possibly reader slips.
+
+## Draw (8 December 2026, made after the rule was committed, d11b976d; before any repeat click)
+`repeat_561.py draw`, seed `561:repeat`. Order of clicking is this order. Pictures copied from the blind test's (no fetch).
+Sheet (which of its points): 1 Chamnop (W) (1 of 3), 2 Srépok (W) (2 of 3), 3 Bô Kham (E) (1 of 3), 4 Ban Song Kon (W) (2 of 3),
+5 Khong (W) (3 of 3), 6 Kratié (E) (3 of 3), 7 Saravane (W) (2 of 3), 8 Cheo Reo (W) (2 of 3), 9 Thanh Hoa (E) (1 of 3),
+10 Dong-Van (W) (2 of 3), 11 Mahaxay (E) (2 of 3), 12 Ya Li (E) (3 of 3), 13 Borikhane (E) (3 of 3), 14 Pha Bo (E) (1 of 2),
+15 Ban-Calan (W) (2 of 3), 16 Russey Chrum (E) (2 of 3), 17 Hai Phong (W) (3 of 3), 18 Prek Preas (W) (3 of 3),
+19 Chhuk (W) (1 of 3), 20 An Khê (W) (2 of 3). Not drawn: Sam Teu (W), Phan Rang (W), Trapéang Chong (W), Son Tây (W),
+An Khê (E), Luang Prabang (E), Kompong Trabeck (W). By chance the draw holds all four sheets over 600 m (Chamnop, Srépok, Kratié, Pha Bo).
+
+## How to run
+Page `scripts/indochine100k/repeat_page_561.html`, code `scripts/indochine100k/repeat_561.py` (port 8812). Clicks and pictures
+stay in `work/indochine-100k/repeat-561/` (git-ignored, never committed). About 15 minutes (the first sitting: median 25 s
+between clicks; a box search takes longer). Score: `python3 scripts/indochine100k/repeat_561.py score` (run once, after the 20).
+Tested with a dummy click (stored, scored, removed) and a simulated file (4 px and 30 m noise: verdict path runs).
