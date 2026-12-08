@@ -1,6 +1,6 @@
 # Automated georeferencing of the Indochina 1:100,000 map series using printed coordinates and blind checks
 
-*Draft 4, 2026-12-08, written to `outline-v3.md` (automation framing; Tuệ agreed all four decisions). Not for posting.
+*Draft 4.1, 2026-12-08 ([CHECK]s cleared, prose tightened), written to `outline-v3.md` (automation framing; Tuệ agreed all four decisions). Not for posting.
 Draft 3 is in git (e60e9d16). Every number has a row in `claim-ledger.md`; literature rests on `lit-search/screen.md`,
 `lit-search/hits-auto.json` and `~/Work/knowledge/lit/automated-georef-landscape-2026-12-08.md` (private).
 **[CHECK]** = waits on a source read in full or a page image; **[PENDING]** = waits on a run or a decision. Maths moved
@@ -10,8 +10,8 @@ Lê Quang Tuệ (Vietnam Map Archive)
 
 ## Abstract
 
-Historical map series are now placed by machine, and the field judges the result by read rates, residuals at control
-points, or the share of maps under an error threshold. None of these counts how often an automatic step accepts a
+Historical map series are now placed by machine and judged by read rates, residuals at control points, or the share
+of maps under an error threshold. None of these counts how often an automatic step accepts a
 wrong answer, and none can see an error that every sheet shares. We placed both editions of the Service Géographique
 de l'Indochine 1:100,000 map (580 catalogue rows, 1900-59) with a pipeline in which each automatic step may refuse,
 each has a rule set before its test, and a person sees only what the machine refused or flagged. Reading the cell each
@@ -31,13 +31,13 @@ Old topographic series record a whole country's land at one date, and they are n
 pixel-to-pixel change statistics because remaining georeferencing error "can lead to overestimates of change". Placement
 error sets what change can be claimed.
 
-Placing a series by hand costs hours per sheet, so the field has automated it. Software finds printed control marks
+Series of hundreds of sheets are now placed by software. It finds printed control marks
 (Allord et al. 2014; Burt et al. 2019), reads printed coordinates (Heitzler et al. 2018) or sheet numbers (Gede et al.
 2022), or matches map content to modern data (Luft and Schiewe 2021; Milleville et al. 2022; Vaienti et al. 2025).
-The newest methods also decline to answer: Vaienti et al. accept a map only when it has at least 100 matched points.
-How these methods are judged has not kept pace. They report how much was read, residuals at the points that made the
-fit, or the share of test maps under an error threshold. A reader of their output needs a different number: how often
-a placement that no person checked is wrong.
+The newest also decline to answer: Vaienti et al. accept a map only with at least 100 matched points. The checks have
+not moved with the methods. Papers report how much was read, residuals at the points that made the fit, or the share
+of test maps under a threshold. A user of the output needs another number: how often a placement no person checked is
+wrong.
 
 Two kinds of error escape the usual checks. Following Blakemore and Harley (1980), Jongepier et al. (2016) separate a
 map's planimetric accuracy (shapes and distances within it) from its geodetic accuracy (where it sits on the earth). A
@@ -70,11 +70,11 @@ The searches behind this section are logged in `lit-search/` (OpenAlex, three ro
 found and tied to the coordinates the series defines (Allord et al. 2014; Burt et al. 2019). Printed coordinates are
 read: Heitzler et al. (2018) trained a per-symbol classifier on the Siegfried map and read 95.6% of symbols on 20
 random sheets, but every sheet went to a person, and 2 of 20 needed no fix. Sheet numbers or neatlines are found and
-the corners looked up in an index (Gede et al. 2022; Meijers and Schoonman 2024). Content is matched to modern data:
+the corners looked up in an index (Gede et al. 2022; Meijers and Schoonman 2025). Content is matched to modern data:
 symbols (Luft and Schiewe 2021), place names through a geocoder (Milleville et al. 2022), or keypoints propagated from
-maps placed by hand (Vaienti et al. 2025); recent work asks vision-language models to propose control points
-(IJGIS 2026 **[CHECK]** authors, full text). Where people place maps, as in Allmaps mapathons, the check is a look at
-the overlay and the organisers' later edits (Mapathon 1571, 2026 **[CHECK]** authors).
+maps placed by hand (Vaienti et al. 2025); Wu et al. (2026) add vision-language models to name road junctions as
+control points and report error at the points they matched (read from their code release, not the paper). Where people place maps,
+as in Allmaps mapathons, the check is a look at the overlay and the organisers' later edits (Trachet et al. 2026).
 
 *Table 1. How automated placements are judged. "Abstains" = the method can decline a map; "fresh" = its threshold
 was set before the test data; "independent random check" = check points drawn at random and not used by the method.*
@@ -86,16 +86,17 @@ was set before the test data; "independent random check" = check points drawn at
 | Gede et al. 2022 | sheet number | under 1% of sheet size on 89% | rejects unread IDs | - | no |
 | Milleville et al. 2022 | place names | 316 m mean at corners vs official outlines | no | - | no (outlines) |
 | Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
+| Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
 | Vaienti et al. 2025 | keypoints | RMSE under 1% of diagonal on 71 of 86 | yes (100 points) | no (set on the test maps) | no (hand placements) |
-| This paper | printed cell + heights | wrong accepts per step; blind median per sheet | yes, every step | yes | yes |
+| This paper | printed cell + heights | finder errors on blind clicks; blind median per sheet | yes (steps 1-3) | yes | yes |
 
 **Reading machines and abstention.** Vision-language models now read more text than classic OCR, but their errors are
-fluent and plausible, and character error rates hide them (`knowledge/lit/vlm-map-reading-2026-12-02.md` **[CHECK]**
-cite the papers). The answer in machine learning is selective prediction: a reader may abstain, and the error among
-what it accepts is bounded on held-out data (Geifman and El-Yaniv 2017; Angelopoulos et al. 2021); recent work applies
-this to VLM OCR **[CHECK]**. Our tick-reader study (Lê 2026b) applied it to printed map coordinates: 0 wrong accepts in
-299 blind labels, a 95% upper bound of 1.0%. In annotation, planted items with known answers are a standard check on
-people **[CHECK]** cite; we found no georeferencing work that uses them.
+fluent and plausible: all 15 models tested by Cheng et al. (2026) rewrote shown text into a more plausible word on
+some clear images. Machine learning's answer is selective prediction: a reader may abstain, and the error among what it accepts is
+bounded on held-out data (Geifman and El-Yaniv 2017; Angelopoulos et al. 2025); Gong et al. (2026) apply this to VLM
+OCR. Our tick-reader study (Lê 2026b) applied it to printed map coordinates: 0 wrong accepts in 299 blind labels, a
+95% upper bound of 1.0%. In crowdsourcing, planted items with known answers (gold questions) are "a fundamental and
+widely used quality control mechanism" (Hettiachchi et al. 2021, §2); we found no georeferencing work that uses them.
 
 **Datums and accuracy of historical series.** Where the native datum is unknown it is reconstructed from records
 (Timár 2023) or fitted to minimise misfit (Gede et al. 2022); omitting it "may be a shift of several hundred meters"
@@ -137,9 +138,9 @@ origin error; §5.4 tests that.
 
 ## 4 Method: a pipeline whose steps may refuse
 
-The placement runs in five steps (Table 2, Figure 1). Each automatic step either answers or refuses; a refusal or a
-flag sends the sheet to a person, never to a guess. Each step that makes a claim has a rule file in the repository,
-committed before the data it judges: what is drawn, how it is scored, and the pass marks. Where a rule came after a
+The placement runs in five steps (Table 2, Figure 1). An automatic step answers or refuses; a refusal or a flag sends the
+sheet to a person, never to a guess. Each test has a rule file in the repository, committed before the data it
+judges: what is drawn, how it is scored, the pass marks. Where a rule came after a
 result, we say so.
 
 *Table 2. The steps. "Gate" = the test the step must pass before its output is used; results in §5.*
@@ -164,18 +165,17 @@ degrees east of Greenwich as
 $$\lambda = 0.9\,G_\lambda + 2.3372291667^\circ, \qquad \varphi = 0.9\,G_\varphi, \tag{1}$$
 
 and the kilometre grid is the Bonne projection
-`+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign` (PROJ; Snyder 1987). The
-values were read from crops by a model (§8, Use of AI), so they are checked by structure, not trusted: a standard sheet
+`+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign`
+(PROJ contributors 2024; Snyder 1987, pp. 138-140). The kilometre values were read from crops by a model (§8, Use of AI), so they are checked by structure, not trusted: a standard sheet
 must span exactly one 37.5 x 50 km cell, and its cell must agree with its catalogue record and its neighbours. A
-disagreement is a filing fault or a misread, and goes to a person. The cell's grid points are taken through the
+disagreement is a filing fault or a misread; either goes to a person. The cell's grid points are taken through the
 inverse projection and stored as a thin-plate spline (Allmaps); a sheet on this grid turns on the ground with its
 distance from the central meridian, a prediction tested before use (§5.1). Details: Supplement S1.
 
 **Step 3: the shift.** The scan's brown relief and blue drainage are matched to a band-passed modern elevation model
 (Copernicus GLO-30) by searching translations of up to about ±2 km. A sheet's fit is accepted only if it beats the same
 search against 24 copies of the elevation model displaced by 6, 9 and 12 km; the edition's shift is the median over
-accepted sheets, with a bootstrap interval (Supplement S2). This check has no reader and uses no point the placement
-uses. Two others share no input with it: features clicked on the sheet and on OpenStreetMap or imagery, and the
+accepted sheets, with a bootstrap interval (Supplement S2). It has no reader and uses no point the placement uses. Two others share no input with it: features clicked on the sheet and on OpenStreetMap or imagery, and the
 written records of §3, judged by a window written before they were read (a source explains the shift if it gives
 14-20" in the measured direction).
 
@@ -199,7 +199,7 @@ reader. One reader (the author) made every click.
 
 **People's pages.** Where a person answers yes or no, the page carries planted wrong items (about one in ten, never
 sent to the browser), and a page whose plants were accepted is not used as evidence. The program that runs these steps
-(`work/placement/`) and its run record are described elsewhere [PENDING]; here they matter only as the reason every
+(`work/placement/`) and its run record will be described in a separate paper; here they matter only as the reason every
 number can be rerun (§8).
 
 ![Figure 1](figures/fig1.png)
@@ -307,7 +307,7 @@ the test: 10 sheets drawn at random from the 143 public half-sheets (seed 202612
 corners (A) and again with the first-edition shift of +480 / -26 m added (B). Pass: B closer than A on 8 or more of
 10, and a median under B of 150 m or less.
 
-Both automatic frame finders failed on these frames (the neatline runs past the corner into the margin), so an agent
+Both automatic frame finders failed on these frames (the neatline runs past the corner into the margin), so an AI agent
 proposed each corner and the author answered yes or no, clicking where the answer was no: 64 corners, 19 clicked,
 4.5 minutes. The page held planted wrong items: five wrong corner marks were all refused; one wrong value was
 accepted, which changes nothing here because corner values come from the sheet's transcription, never from a yes.
@@ -333,34 +333,37 @@ are wrong matches on flat delta ground, as the two far repeats also show.
 On the second edition no person touched the corners of 310 of 348 sheets, the shift came from a fit with no reader,
 and a person's work was the corners of 38 flagged sheets, a yes on each filing fault, and a look at the joins. On the
 first edition, placed before a finder passed, most corners were clicked; the cell of 217 of 220 sheets came from its own
-print. People's time was measured only on the 1:25,000 sitting (4.5 minutes for 64 corners) and on a one-field
-transcription page (7 items in 49 s, its planted item refused) [PENDING: corner-click minutes for the 1:100,000, if
-logged]. The blind audits are human by design. Both editions are live on maparchive.vn: all 360 second-edition rows
-(12 odd sizes as hidden drafts) and 219 of 220 first-edition rows; every write was read back against its file.
+print. The 38 flagged second-edition sheets took 187 answers over three rounds (median 2.5 s each; 11 minutes in
+all, leaving out one 14-minute pause). The 1:25,000 corners took 4.5 minutes for 64, and a one-field transcription
+page 49 s for 7 items, its planted item refused. First-edition corner clicks were not timed. The blind audits are
+human by design.
+
+Both editions are live on maparchive.vn: all 360 second-edition rows (12 odd sizes as hidden drafts) and 219 of 220
+first-edition rows; every write was read back against its file.
 
 ## 6 Discussion
 
 **What the usual checks would have shown.** Every sheet in Table 3 fits its catalogue cell, and every sheet, before
-the shift, fits its printed grid. A residual gate of the USGS kind would have passed all of them; so would a keypoint
-threshold, since a sheet in the wrong cell or 500 m west still matches its own content. The faults were found by
+the shift, fits its printed grid. A residual gate of the USGS kind would have passed all of them. Matching content to modern
+data would avoid both errors, but it judges itself at the points it matched, so it cannot show its own. The faults were found by
 reading the print against the lattice, and the shift by a check outside the map. This is the planimetric-geodetic
-split of Jongepier et al. (2016) at series scale, and it is the case for judging automation by its wrong accepts on
-independent data rather than by how well its output agrees with itself.
+split of Jongepier et al. (2016) at series scale, and the case for judging automation by its wrong accepts on independent data,
+not by how well its output agrees with itself.
 
 **Abstention needs a fresh threshold.** Vaienti et al. (2025) let their method decline maps with fewer than 100 matched
 points, which is the right design, but the threshold was chosen on the maps it was tested on, and the 86 new maps it
-accepted were not checked. Heitzler et al. (2018) read well but sent every sheet to a person. Our steps sit between:
-each refuses, its threshold is fixed before a fresh test, and only refusals go to a person. The cost is coverage. The
+accepted were not checked. Heitzler et al. (2018) read well but sent every sheet to a person. Our automatic steps sit
+between: each can refuse, its threshold is fixed before a fresh test, and only refusals go to a person. The cost is coverage. The
 refined corner finder failed its bar on a single corner and was used only behind a shape check; the first-edition
-finder answered 9 of 15 sheets. A finder that answers less but is never wrong is worth more to an unchecked archive
-than one that answers everything.
+finder answered 9 of 15 sheets. For an archive whose placements no one rechecks, a finder that answers less and is not
+wrong is the better trade.
 
 **Machines as witnesses.** The height fit is an automatic check with a null built in: a fit counts only if it beats
 the same search on displaced ground. It shares no input with the placement and no reader with the feature check, which
 is what let it find an error the placement could not see. Lieskovský et al. (2025) use lidar heights as control;
-used as a witness instead, heights test the placement. The same logic applies to new readers. A vision-language model
-reading a sheet's margin makes fluent errors; we used local models only as second readers whose agreement flags a
-field for a person, never as accepts, and we have not bounded their error.
+used as a witness instead, heights test the placement. A vision-language model reading a sheet's margin
+needs the same treatment: until its wrong accepts are bounded, its reads can flag a field for a person but not
+replace one.
 
 **Fitting the datum versus testing it.** Gede et al. (2022) chose datum parameters that reduce the misfit on the
 Hungarian series. That is the right repair when the source is known, but the fit cannot then be its own test. We took
@@ -371,8 +374,7 @@ belongs to the triangulation and is a prediction, to be tested, for any SGI seri
 
 **How the figures compare.** Our ~200 m is a median per sheet on random sheets, against today's imagery. Luft and
 Schiewe (2021) report 101 m measured at corners inside the assumed frame; Janata and Cajthaml (2020) about 250 m on
-held-out points; Milleville et al. (2022) 316 m against official sheet outlines, which would carry the same datum
-shift as the sheets. The figures measure different things and we do not rank them. On sheets with findable features,
+held-out points; Milleville et al. (2022) 316 m against official sheet outlines. The figures measure different things and we do not rank them. On sheets with findable features,
 half are within about 2 mm of the ground at map scale: enough for change at the scale of fields and villages, not
 pixels.
 
@@ -452,28 +454,34 @@ Warning notes are drafted, not yet shown on the site.
 
 - Affek, A. (2013). Georeferencing of historical maps using GIS, as exemplified by the Austrian Military Surveys of
   Galicia. *Geographia Polonica* 86(4): 375-390. https://doi.org/10.7163/GPol.2013.30
-- Allmaps contributors (2026). Allmaps. https://allmaps.org **[CHECK]** version used.
+- Allmaps contributors (2026). Allmaps, `@allmaps/transform` 1.0.0-beta.52 (thin-plate spline). https://allmaps.org
 - Allord, G. J., Walter, J. L., Fishburn, K. A., Shea, G. A. (2014). *Specification for the U.S. Geological Survey
   Historical Topographic Map Collection*. USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6
-- Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2021). Learn then Test: calibrating
-  predictive algorithms to achieve risk control. arXiv:2110.01052.
+- Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2025). Learn then test: calibrating
+  predictive algorithms to achieve risk control. *Annals of Applied Statistics* 19(2): 1641-1662. arXiv:2110.01052
 - Barthelme, P., Darbyshire, E., Spracklen, D. V., Watmough, G. R. (2025). Large-scale historical land use mapping in
   Vietnam and Laos using military topographic maps. *Environmental Research Letters* 20: 124014.
   https://doi.org/10.1088/1748-9326/ae1bbe
 - Blakemore, M. J., Harley, J. B. (1980). Concepts in the history of cartography: a review and perspective.
-  *Cartographica* 17(4), Monograph 26. **[CHECK]** year and pages.
+  *Cartographica* 17(4), Monograph 26, vi + 120 pp.
 - Burt, J. E., White, J., Allord, G. J., Then, K. M., Zhu, A.-X. (2019). Automated and semi-automated map
   georeferencing. *Cartography and Geographic Information Science* 47(1): 46-66.
   https://doi.org/10.1080/15230406.2019.1604161
+- Cheng, Y., Wu, Y., Chang, Y. (2026). When VLMs trust context: evaluating scene text recognition under misleading
+  context. arXiv:2609.34781 (abstract read).
 - Gede, M., Kerkovits, K., Varga, L. (2022). Automatic georeferencing of the 1951-53 topographic map series of Hungary.
   *e-Perimetron* 17(4): 192-202.
 - Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. *Advances in Neural
   Information Processing Systems* 30.
+- Gong, W., Lu, Z., Chen, M., Zuo, Y., He, X., Fan, W. (2026). Geometric risk control for vision-language model OCR.
+  arXiv:2603.19790 (abstract read).
+- Hettiachchi, D., Schaekermann, M., McKinney, T., Lease, M. (2021). The challenge of variable effort crowdsourcing
+  and how visible gold can help. *Proc. ACM Hum.-Comput. Interact.* 5(CSCW2): 1-26. https://doi.org/10.1145/3476073
 - Heitzler, M., Gkonos, C., Tsorlini, A., Hurni, L. (2018). A modular process to improve the georeferencing of the
   Siegfried map. *e-Perimetron* 13(2): 85-100.
-- IJGIS (2026). 'Give me a point and I will place the map': automated georeferencing historical maps using spatially
-  explicit AI. *International Journal of Geographical Information Science*. https://doi.org/10.1080/13658816.2026.2717326
-  **[CHECK]** authors; read in full.
+- Wu, Y., Yang, Y., Deng, C., Maxwell, A. E. (2026). 'Give me a point and I will place the map': automated
+  georeferencing historical maps using spatially explicit AI. *International Journal of Geographical Information
+  Science*, 1-35. https://doi.org/10.1080/13658816.2026.2717326; code and data https://doi.org/10.17605/osf.io/9y2bx
 - Janata, T., Cajthaml, J. (2020). Georeferencing of multi-sheet maps based on least squares with constraints: First
   Military Mapping Survey maps in the area of Czechia. *Applied Sciences* 11(1): 299. https://doi.org/10.3390/app11010299
 - Jongepier, I., Soens, T., Temmerman, S., Missiaen, T. (2016). Assessing the planimetric accuracy of historical maps
@@ -489,12 +497,14 @@ Warning notes are drafted, not yet shown on the site.
   https://doi.org/10.3390/ijgi14070274
 - Luft, J., Schiewe, J. (2021). Automatic content-based georeferencing of historical topographic maps. *Transactions in
   GIS* 25(6): 2888-2906. https://doi.org/10.1111/tgis.12794
-- Mapathon 1571 (2026). Mapathon 1571: building community cartography through collective georeferencing. Ghent
-  University. **[CHECK]** authors, venue.
-- Meijers, M., Schoonman, J. (2024). Mapping the edge: a novel approach to georeferencing historical map series. ICA
-  Commission on Cartographic Heritage into the Digital, Bologna, pp. 268-280. **[CHECK]** journal version.
+- Trachet, J., Craenhals, D. R., Walder, A., Claeys Boùùaert, M., Debrulle, R. (2026). Mapathon 1571: building
+  community cartography through collective georeferencing. Ghent University Academic Bibliography.
+  https://biblio.ugent.be/publication/01M84D5MN4SY9296BMFT8D04BY
+- Meijers, M., Schoonman, J. (2025). Mapping the edge: a novel approach to georeferencing historical map series.
+  *e-Perimetron* 20(1): 12-24. http://www.e-perimetron.org/Vol_20_1/Meijers_et_al.pdf
 - Milleville, K., Verstockt, S., Van de Weghe, N. (2022). Automatic georeferencing of topographic raster maps. *ISPRS
-  IJGI* 11(7): 387. https://doi.org/10.3390/ijgi11070387 **[CHECK]** authors.
+  IJGI* 11(7): 387. https://doi.org/10.3390/ijgi11070387
+- PROJ contributors (2024). PROJ 9.5.1, `bonne` projection (via pyproj 3.7.2). https://proj.org
 - Ruiz-Lendínez, J. J., Ariza-López, F. J., Ureña-Cámara, M. A. (2019). Study of NSSDA variability by means of
   automatic positional accuracy assessment methods. *ISPRS IJGI* 8(12): 552. https://doi.org/10.3390/ijgi8120552
 - Service Géographique de l'Indochine (1931). *Service géographique de l'Indochine: son organisation, ses méthodes, ses

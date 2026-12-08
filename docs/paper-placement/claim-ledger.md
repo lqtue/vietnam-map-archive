@@ -123,3 +123,8 @@ the committed files, except the two OSM scores (floating-point noise, largest di
 | Milleville et al. 2022: 316 m (1.67%) on 16 historical maps against correct corner coordinates | | Library PDF, abstract, §3 | read |
 | Heitzler et al. 2018: 95.6% of symbols; 2 of 20 sheets need no fix | | `~/Work/knowledge/lit/edge-read-lit-answers-2026-11-30.md` (pp. 93, 98) | read |
 | Mapathon 1571: QA by viewing overlays and organiser edits; no error rate | | ugent biblio PDF, p. ~105 | read |
+| 2nd-ed. hand corners: 187 answers, median 2.5 s, 11.1 min answer time without one 829 s pause | | `python3 -c` over `work/indochine-100k/corner-fix{,2,3}-561-answers.json` (field `secs`) | A |
+| Wu et al. 2026 judge by error at matched control points | | OSF code release README (`rmse_feet`, `hits_misses_control`); paper not read | C |
+| Hettiachchi et al. 2021: gold questions "a fundamental and widely used quality control mechanism in crowdsourcing" | | arXiv 2105.09457 §2 | read |
+| Cheng et al. 2026; Gong et al. 2026 | | abstracts only | C |
+| Meijers & Schoonman 2025 e-Perimetron 20(1) 12-24; Snyder 1987 Bonne pp. 138-140 (ellipsoid p. 140) | | PDFs checked 8 Dec | read |

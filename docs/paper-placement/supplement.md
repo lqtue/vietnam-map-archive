@@ -12,7 +12,7 @@ $\lambda_P = 2.3372291667^\circ$ (2°20′14.025″).
 **Bonne.** Clarke 1880 (IGN) ellipsoid ($a = 6\,378\,249.2$ m, $1/f = 293.4660213$, $e^2 = 2f - f^2$), central
 meridian $\lambda_0 = 115^\mathrm{g}$ east of Paris ($105.8372291667^\circ$ E), standard parallel
 $\varphi_1 = 19^\mathrm{g} = 17.1^\circ$ N. With $m(\varphi) = \cos\varphi / \sqrt{1 - e^2 \sin^2\varphi}$ and
-$M(\varphi)$ the meridian arc from the equator (Snyder 1987, pp. 138-140 **[CHECK]**):
+$M(\varphi)$ the meridian arc from the equator (Snyder 1987, pp. 138-140):
 
 $$\rho = \frac{a\,m(\varphi_1)}{\sin\varphi_1} + M(\varphi_1) - M(\varphi), \qquad
 \theta = \frac{a\,m(\varphi)\,(\lambda - \lambda_0)}{\rho},\qquad
