@@ -20,47 +20,86 @@ stops). Not a grid line running on into the margin, not an outer border line.
 
 ## Method
 
-All lengths in px of the full-resolution scan. Parameters are `P` in the script; set on the development data, frozen by a commit before the
-fresh test is fetched.
+All lengths in px of the full-resolution scan. Parameters are `P2` and `C25` in the script; set on the development data, frozen by a commit before
+the fresh test is fetched.
+
+**Finding on the development data (9 Dec, after the first commit of this file):** a frame side is not one straight line. Fitting one line over a whole
+side and extending it to the corner (what the side finder does, and what the first version of this rule said) misses the corner by a median of
+3 px, because the printed frame wanders a few px along a side. Lines fitted only on the 40 to 280 px next to a corner put the same corners within
+about 1 px of Tuệ's clicks. So v2 measures each corner from the lines **near that corner**, not from the whole side.
 
 **0. A prior for each side** (a line position good to about 15 px; the finder needs one to know where to look).
 - 1st edition: the live mask side (as in the side finder).
-- Series with no mask (the 1:25,000): one overview of the sheet at 1/4 scale (one crop, R2 tiles); each side's outermost long dark rule
-  (the thick outer border, where there is one) is found from its row or column ink profile and the prior is put 40 px inside it. Long strips
-  are then fetched along each side at full resolution, 160 px across, centred on the prior, over the whole length of the side.
+- Series with no mask (the 1:25,000): one overview of the sheet at 1/4 scale (one crop, R2 tiles); each side's outermost long dark rule (the thick
+  outer border: a row or column dark over 60% of the middle 60% of the sheet) is found, and the prior is put 84 px inside it (on the 16 checked sheets the
+  neat line lies 84 px (+-3) inside it). A side with no such rule (the cut edge of a half-sheet) takes the opposite side's prior + the frame size
+  (2210 x 2925 px; the 16 sheets: 2197 to 2225 and 2920 to 2932). A sheet with neither of two opposite sides found is refused.
+  Whole-side strips are then fetched at full resolution, 260 px across, centred on the prior (4 per sheet).
 
 **1. Pick the line** (inherited from the side finder, same functions and values: cross-profiles every 10 px, peaks, lines that run along the side
-in at least 3 pieces, map just inside and none just outside, innermost line of the frame group within 22 px). Output: a coarse line good to
-about 2 px. A side with no eligible line is refused (blank ground or sea along the whole side), as before; no answer is inferred from the opposite side.
+in at least 3 pieces, map just inside and none just outside, innermost line of the frame group within 22 px). Output per side: a rough line good to
+about 2 px at the middle of the side. A side with no eligible line is refused (blank ground or sea along the whole side), as before; no answer is
+inferred from the opposite side. **v2 does not change the line choice; its errors where the wrong line is picked (the 12 to 84 px misses of the side finder)
+remain.**
 
-**2. Measure the centre (new).** Around the coarse line, along the whole side, at a profile every 4 px along (each averaged over 8 px along):
-fit a model across the line, window +-5 px: `dark(x) = b0 + b1 (x - c) + A exp(-(x - mu)^2 / (2 s^2))`, a bump on a sloping background, by bounded
-least squares (mu within 4 px of the coarse line, s between 0.7 and 2.5 px). The centre is `mu`, to a fraction of a pixel. The line's width is
-`2.355 s`. A profile is dropped when A is under 15 darkness units, when the fit's residual is above 25% of A, or when a parameter sits on its
-bound. Samples fall in pieces (the pre-cut strips); the pieces are only a way of holding the pixels.
+**2. Measure the line near each corner (new).** The rough corner is where the two picked side lines cross. For each of its two sides, in the window
+40 to 280 px from that corner along the side: profiles every 4 px along (each averaged over 8 px along). The centre of each profile is found by fitting
+`dark(x) = b0 + b1 x + A exp(-(x - mu)^2 / (2 s^2))` (a bump on a sloping background) by least squares on a grid of widths and centres, then a parabola
+through the error curve for a fraction of a pixel. Pass A: window +-10 px, the line within 6 px of the rough line, robust line with a 1 px tolerance.
+Pass B: window +-7 px centred on pass A's line, centre within 2.5 px of it, robust line with a 0.6 px tolerance. A profile is dropped when the bump's height
+A is under 8 darkness units, when the residual is over 40% of A (pass A: 60%; a neighbouring line often sits in the window), or when the width or centre sits on its bound. The line width is `2.355 s`.
 
-**3. Robust line.** Over all kept (position along, mu) samples: RANSAC (tolerance 0.6 px, 300 draws from a fixed seed), then Huber
-re-weighted least squares on the inliers. Residual scale = 1.4826 x MAD of the inlier residuals. A line is `v = a + b t`.
+**2b. A double line (new).** Where the map's frame is drawn as two lines a few px apart, the side finder takes the outer one. After pass A, v2 looks 3 to
+11 px further inside, one px step at a time, for another straight line that is present in at least 60% of the window's profiles (and passes the same
+residual limit); the innermost such line is taken as the map's edge, repeating from the new line, 12 px in all at most. On the development data this
+fixed every wrong-line corner of the 1:25,000 (five of five: all 7 to 10 px) and 4 of the 1st edition's 14 to 15 px misses, and with a 3 to 18 px reach it
+spoiled 9 corners Tuệ had accepted (inner lines 14 to 18 px away that are not the edge); the reach was cut to 11 px for that reason. Not a general rule for
+frames: it is the 1:25,000's frame (a thin neat line with another 8 to 10 px outside it).
 
-**4. Corner and its uncertainty.** The corner is the crossing of one fitted horizontal and one fitted vertical line. Each line's standard
-error at the corner is the residual scale times sqrt(1/n_eff + (t_c - mean t)^2 / sum (t - mean t)^2), with n_eff = n inliers / 2 (profiles
-overlap along the side). The corner's standard error is the two combined in quadrature. Reported for every answer. A split-half corner (the
-samples cut into alternate 60 px blocks, two fits, two corners) gives a second, model-free read of consistency; its distance is reported.
+**2c. Prior fallback (1:25,000 only).** A side that the pick refuses ("no line has map inside and none outside": the graticule band beside the neat line
+carries ink), but whose prior came from a detected outer rule (good to +-3 px), is measured around the prior with the same two passes (pass A reaches 6 px).
+A side whose prior was derived from the opposite side (cut edge, +-15 px) is not.
 
-**Refusals.** A side is refused when: the pick stage refuses; fewer than 25 samples are kept, or under half of the profiles in the line's
-neighbourhood; the samples reach over less than 35% of the side; the residual scale is above 0.7 px; the line's width varies (MAD / median
-above 0.4); or the line's width is not between 1.5 and 9 px. A corner is refused when either side is, when its standard error is above 1.0 px,
-when its split-half distance is above 3 px, when opposite sides are not parallel within 0.006 or adjacent sides not square within 0.006
-(a failing pair refuses the corners that use it), or (1st edition) when it is more than 90 px from the live corner.
+**3. Robust line.** RANSAC (fixed seed) then Huber re-weighted least squares on the inliers; residual scale = 1.4826 x MAD of the inlier residuals.
+
+**4. Corner and its uncertainty.** The corner is the crossing of the two local lines. Standard error of each line at the corner: residual scale x
+sqrt(1/n_eff + (t_c - mean t)^2 / Sxx), n_eff = n inliers / 2; the corner's is the two in quadrature. This is the measurement's own noise only; on the development
+data it is about 0.1 px while the distance to Tuệ's points is about 1 px, so it **understates** the real error (the frame's own wander, the click's noise) and is
+reported, not relied on. A split-half corner (the samples cut into alternate 60 px blocks, two fits, two corners) gives a model-free consistency read; its
+distance is reported and used as a refusal.
+
+**Refusals.** A side near a corner is refused when: the pick stage refuses (and no prior fallback applies); fewer than 20 samples are kept; fewer than half of the window's profiles are on
+the line; the samples reach over less than 60% of the window; the residual scale is above 0.7 px; or the width is not between 1 and 9 px. (A limit on
+how much the width varies was tried and dropped: on the development set it refused 20 corners and did not predict error.) A corner is refused when either side is,
+when its local tilt differs from the picked side's by more than 0.01, when its standard error is above 1.0 px, when its split-half distance is above 2 px,
+when the picked sides are not parallel (opposite) or not square (adjacent) within 0.006, or (1st edition) when it is more than 90 px from the live corner.
+
+## Development results (9 December; NOT a test: v2's parameters were set on these corners)
+
+Final parameters as committed in the freeze commit. Distances in px of the full-resolution scan; truth as described below.
+
+| | 1st edition (Tuệ's y/n on the side finder's corners) | 1:25,000 (16 sheets, Tuệ's yes / clicks) |
+|---|---|---|
+| v2 corners answered | 188 of 203 (93%) | 57 of 64 (89%) |
+| v2 vs Tuệ's click, `n` corners | 66 of 71 answered: median **0.99**, p90 3.3, none above 3 px: 58, above 6 px: 5 | (clicked corners, 20): median 1.00, p90 1.4, max 1.6 |
+| side finder vs the same `n` corners | median **3.01**, p90 5.9, above 6 px: 7 | not run |
+| v2 vs an accepted `y` point (side finder's own) | 122: median 0.97, p90 1.95, above 3 px: 4, above 6 px: 2 | (proposals answered yes, 37): median 0.65, max 1.8 |
+| v2 split-half distance (consistency) | median 0.34, p90 0.73, max 1.6 | similar (reported in the run) |
+| v2 reported standard error | median 0.09 px (understates the real error, see Method 4) | same |
+
+The 5 misses above 6 px on the 1st edition's `n` corners are the wrong line (12 to 84 px): the pick stage is the side finder's, unchanged. The side finder's 3 px
+median against Tuệ's clicks became about 1 px once the line was measured near the corner. 1 px is also about what a click at 4x is good for, so v2 is at the
+truth's own noise: a second, finer truth would be needed to say more.
 
 ## Development data (this is NOT a blind test)
 
-- **1st edition, 25 sheets of cached strips.** Tuệ's yes/no answers on the side finder's corners: 198 corners shown. `y` means the cross was
-  on the centre, so the truth for a `y` corner is the shown point (the side finder's own, good to what a person sees at 4x, about 1 to 2 px).
-  `n` plus a click means the truth is the click (71 corners incl. 1 audit-finder corner). Tuệ saw these before v2 was written, the side finder's
-  points were the crosses shown, and v2's parameters are set on them. So: the `y` corners score the side finder at zero by construction, and the
-  honest comparison is on the `n` corners (truth independent of the side finder) plus how far v2 moves from an accepted `y` point.
-  Plants and `s` answers are left out. No number from this set is a test result.
+- **1st edition, 105 sheets of cached strips** (`work/indochine-100k/side-strips-325/`, and the corner windows of the audit). Tuệ's yes/no answers on the
+  side finder's corners: 198 corners shown (+ 10 shown from the audit finder), 21 plants, 5 `s`. `y` means the cross was on the centre, so the truth for a `y`
+  corner is the shown point (the side finder's own, good to what a person sees at 4x, about 1 to 2 px). `n` plus a click means the truth is the click
+  (71 corners). Tuệ saw these before v2 was written, the side finder's points were the crosses shown, and v2's parameters are set on them. So: the `y` corners
+  score the side finder at zero by construction, and the honest comparison is on the `n` corners (truth independent of the side finder) plus how far v2 moves
+  from an accepted `y` point. These 203 corners are also a selected set (corners where the side finder moved the live corner a lot or disagreed with the audit
+  finder or sat on a large seam), harder than average. Plants and `s` answers are left out. No number from this set is a test result.
 - **1:25,000, 16 sheets** (`work/indochine-25k/frames-checked.json`): corners found by the v3 proposer and answered yes or clicked by Tuệ
   on 480 px windows (64 corners, 19 clicked). Used to check that the whole pipeline (prior, strips, pick, measure) works on a second series. Seen,
   so also development, not a test. These 16 sheets are left out of the fresh draw.
@@ -76,29 +115,36 @@ committed (`work/indochine-25k/corner-v2/draw.json`) before any fetch. A sheet w
 shuffled order is taken; skips are reported.
 
 **Fetch:** R2 tile host only (`VMA_TILES_R2=1`), never the iiif Worker. Per sheet: 1 overview crop (1/4 scale) + 4 whole-side strips at full
-resolution = 5 crops; 30 sheets = 150 crops (the 16 development sheets another 80). Cached once, never refetched. Cap about 500 crops; tile requests
+resolution = 5 crops; 30 sheets = 150 crops (the 16 development sheets another 80). The look-page windows are cut from these strips: no further fetch. Cached once, never refetched. Cap about 500 crops; tile requests
 are counted and reported.
 
 **Run:** v2 frozen (parameters committed), run once on all 120 corners; the answered corners (and none of the refused) go to Tuệ's page.
 
-**The page** (port 8825, same as the audit page; smoke-tested on 8899 and stopped): 4x zoom of a 200 px window cut off-centre, a long red cross (arms
+**The page** (`corner_yn_v2.py`, port 8825; smoke-tested on 8899 and stopped): 4x zoom of a 200 px window cut off-centre, a long red cross (arms
 +-250 px in the 800 px view) on v2's corner; keys y (cross is on the centre of the crossing of the map's own edge lines) / n then click the right
 spot + Enter / s can't tell / z undo; time per item in ms. About 10% planted crosses 6 to 15 px off, each inserted 8 to 40 places after
 its source item. An accepted plant (`y`) **voids the sitting**: no result.
 
 **Pass marks (fixed now; computed on the corners v2 answers, a refused corner is not scored but counts against coverage):**
 1. **Coverage:** at least 80% of the 120 corners answered.
-2. **Right as seen:** at least 85% of answered corners (y/(y+n)) marked `y`.
-3. **Median:** the median of |v2 - Tuệ's point| at most 1.5 px (`y` = 0, `n` = distance to the click; `s` answers are counted as not right and not scored in the median, and reported).
+2. **Right as seen:** at least 85% of the answered corners shown to Tuệ marked `y` (y / (y + n + s); `s` counts as not right).
+3. **Median:** the median of |v2 - Tuệ's point| at most 1.5 px (`y` = 0, `n` = distance to the click; `s` answers are not scored here, and are reported).
 4. **No big miss:** no answered corner more than 6 px from Tuệ's point (a click).
-5. **Consistency without Tuệ:** the split-half distance median at most 1.0 px and none above 3 px (refusal makes the last one true by construction; it
-   is reported as the number of corners refused for it).
+5. **Consistency without Tuệ:** over the answered corners, the split-half distance median at most 1.0 px and none above 3 px (the refusal limit is 2 px, so the
+   last part holds by construction; the number refused for it is reported).
 6. **Plants:** none accepted.
 All six must pass. A fail is reported as a fail; nothing is changed after the read and re-scored on the same corners (a change makes version 3, tested
 on another fresh draw). Tuệ's clicks are good to 1 to 2 px at 4x, so mark 3 sits near the truth's own noise; a miss there may say as much about the
 clicks, and it is reported as a fail all the same.
 
 **Cost estimate for the page:** y about 1.4 s, a click about 9 s (audit page timings); with 100 answered corners + 10 plants and 15% `n`: about 6 to 9 minutes.
+
+## Departures from the first version of this rule (committed 4b3d3a42, before any v2 score)
+- A whole-side line replaced by lines measured in the 40 to 280 px next to each corner (the straight-side assumption failed on the development data: 3 px median).
+- Added the double-line step (2b) and, for the 1:25,000, the prior fallback (2c) and a +-25 px pick window (the prior is good to +-3 px).
+- Dropped the line-width-variation refusal; the bump height limit went from 15 to 8 and the residual limit from 25% to 40% of the height, the sample minimum
+  from 25 to 20, split-half refusal from 3 to 2 px; the development set was 105 sheets, not 25 as the first version said.
+- Marks 2 and 3 clarified (s counts as not right; s is not scored in the median). Pass marks and the draw are unchanged.
 
 ## What happens next
 If all marks pass, v2 may answer corners for the next series without a person; a corner is still never written without Tuệ's yes. If they fail,
