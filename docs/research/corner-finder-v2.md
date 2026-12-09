@@ -139,6 +139,26 @@ clicks, and it is reported as a fail all the same.
 
 **Cost estimate for the page:** y about 1.4 s, a click about 9 s (audit page timings); with 100 answered corners + 10 plants and 15% `n`: about 6 to 9 minutes.
 
+## Fresh test: run and page (9 December; Tuệ's sitting not done)
+
+**Fetch (R2 tile host only, no Worker call):** development sheets 78 crops (16 overviews + 62 strips), 1,634 tile requests; fresh sheets 140 crops
+(30 overviews + 110 strips; 10 sheets lacked a vertical outer rule, so some sides were not fetched), 2,977 tile requests; 218 crops in all (cap 500). No
+reserve sheet was needed: every drawn sheet answered its overview. Three fetch processes ran side by side (each sheet once, cached).
+
+**Run (once, frozen finder, `corner_finder_v2.py run25`; `work/indochine-25k/corner-v2/run-test.json`):** 30 sheets, 120 corners, **92 answered (77%)**, 28 refused.
+**Mark 1 (coverage at least 80%) fails** before Tuệ looks. Refusals: 20 corners on 5 sheets where the coarse stage found no outer rule on the left or right
+(4 sheets of 1905 to 1927 where the thick vertical border was not detected, and `quat-lam-e`, a double-resolution scan of 5,446 x 7,808 px for which the
+frame-size constants do not hold); 4 `no line has map inside and none outside` (not rescued by the prior fallback); 2 `no line seen in 3 pieces`;
+1 line missing along the window; 1 with too few samples. Split-half distance over the 92 answered: median 0.14 px, p90 0.29, max 0.75 (mark 5's number: would pass).
+Reported standard error median 0.05 px.
+
+**Page:** `corner_yn_v2.py draw` made `yn/items.json` and `plants.json` (git-tracked; crops are cut from the cached strips and not tracked):
+**101 items = 92 real corners + 9 plants** (6 to 15 px off, 8 to 40 places after their source), random order (seeds 20261211, 20261212). Smoke-tested on port 8899
+with a copy of the draw (y, n with a click, an `n` without a click refused, undo, `s`, plants answered `n`; the score command read it) and stopped; the copy was deleted.
+Not started on 8825.
+Start: `CORNER_YN_PORT=8825 python3 scripts/indochine100k/corner_yn_v2.py page 8825`, then `... score` after. Keys y / n + click + Enter / s / z / arrows.
+Estimate 5 to 8 minutes (101 items; y about 2 s, a click about 9 s; if 15% are `n`, about 5 minutes). Marks 2, 3, 4 and 6 wait on that sitting.
+
 ## Departures from the first version of this rule (committed 4b3d3a42, before any v2 score)
 - A whole-side line replaced by lines measured in the 40 to 280 px next to each corner (the straight-side assumption failed on the development data: 3 px median).
 - Added the double-line step (2b) and, for the 1:25,000, the prior fallback (2c) and a +-25 px pick window (the prior is good to +-3 px).
