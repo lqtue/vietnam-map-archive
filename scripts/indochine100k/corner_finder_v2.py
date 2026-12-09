@@ -677,8 +677,10 @@ def fetch_strips(T, sid):
     return got
 
 
-def fetch25(which, stage):
+def fetch25(which, stage, part=None):
     ids = dev25_ids() if which == "dev" else test25_ids()
+    if part:                       # "k/n": every n-th sheet from k, so several processes can share the list
+        k, n = map(int, part.split("/")); ids = ids[k::n]
     T, cnt = _tiles()
     crops = 0
     for sid in ids:
@@ -741,6 +743,38 @@ def run25(ids):
 SIDES_CORNERS = ("NW", "NE", "SE", "SW")
 
 
+def run25_test():
+    """The fresh test: v2 (frozen) on the 30 drawn sheets, once. Writes corner-v2/run-test.json (corners, picks, prior). Refuses to overwrite."""
+    out = V2 / "run-test.json"
+    if out.exists():
+        sys.exit("run-test.json exists: the fresh run is made once")
+    ids = test25_ids()
+    miss = [i for i in ids if not (V2 / "ov" / f"{i}.png").exists()]
+    if miss:
+        sys.exit(f"overview missing for {miss}: fetch first (or take a reserve sheet from draw.json and say so)")
+    res = run25(ids)
+    sheets = {}
+    for sid in ids:
+        r = res[sid]
+        cs = {}
+        for c_, cr in r["corners"].items():
+            cs[c_] = {k: (list(v) if k == "xy" else v) for k, v in cr.items()}
+        sheets[sid] = dict(corners=cs, prior={k: v for k, v in r["prior"].items() if k != "_derived"}, derived=sorted(r["prior"].get("_derived", [])),
+                           picks={k: {kk: vv for kk, vv in v.items()} for k, v in (r["picks"] or {}).items()})
+    out.write_text(json.dumps(dict(version="v2 frozen d554dc34 + fetch options", sheets=sheets), indent=1, default=float))
+    n = sum(len(v["corners"]) for v in sheets.values()); a = sum(1 for v in sheets.values() for c in v["corners"].values() if c["ok"])
+    print(len(ids), "sheets,", n, "corners,", a, "answered", f"({100 * a / n:.0f}%)")
+    why = {}
+    for v in sheets.values():
+        for c in v["corners"].values():
+            if not c["ok"]:
+                k = c["why"].split(":")[-1].strip()[:50]; why[k] = why.get(k, 0) + 1
+    print("refusals:", why)
+    hs = [c["half"] for v in sheets.values() for c in v["corners"].values() if c["ok"] and c.get("half") is not None]
+    if hs:
+        print("split-half distance: median %.2f p90 %.2f max %.2f" % (np.median(hs), pct(hs, .9), max(hs)))
+
+
 def dev25():
     """The 16 checked 1:25,000 sheets: Tuệ's corners (yes to a proposal, or clicked) against v2's."""
     F = json.loads((W25 / "frames-checked.json").read_text())
@@ -773,8 +807,10 @@ if __name__ == "__main__":
     elif cmd == "draw25":
         draw25()
     elif cmd == "fetch25":
-        fetch25(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "ov")
+        fetch25(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "ov", sys.argv[4] if len(sys.argv) > 4 else None)
     elif cmd == "dev25":
         dev25()
+    elif cmd == "run25":
+        run25_test()
     else:
         sys.exit(__doc__)

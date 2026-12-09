@@ -84,8 +84,8 @@ Final parameters as committed in the freeze commit. Distances in px of the full-
 | v2 vs Tuệ's click, `n` corners | 66 of 71 answered: median **0.99**, p90 3.3, none above 3 px: 58, above 6 px: 5 | (clicked corners, 20): median 1.00, p90 1.4, max 1.6 |
 | side finder vs the same `n` corners | median **3.01**, p90 5.9, above 6 px: 7 | not run |
 | v2 vs an accepted `y` point (side finder's own) | 122: median 0.97, p90 1.95, above 3 px: 4, above 6 px: 2 | (proposals answered yes, 37): median 0.65, max 1.8 |
-| v2 split-half distance (consistency) | median 0.34, p90 0.73, max 1.6 | similar (reported in the run) |
-| v2 reported standard error | median 0.09 px (understates the real error, see Method 4) | same |
+| v2 split-half distance (consistency) | median 0.34, p90 0.73, max 1.6 | median 0.13, p90 0.30, max 0.52 |
+| v2 reported standard error | median 0.09 px (understates the real error, see Method 4) | median 0.05 px |
 
 The 5 misses above 6 px on the 1st edition's `n` corners are the wrong line (12 to 84 px): the pick stage is the side finder's, unchanged. The side finder's 3 px
 median against Tuệ's clicks became about 1 px once the line was measured near the corner. 1 px is also about what a click at 4x is good for, so v2 is at the
@@ -145,6 +145,9 @@ clicks, and it is reported as a fail all the same.
 - Dropped the line-width-variation refusal; the bump height limit went from 15 to 8 and the residual limit from 25% to 40% of the height, the sample minimum
   from 25 to 20, split-half refusal from 3 to 2 px; the development set was 105 sheets, not 25 as the first version said.
 - Marks 2 and 3 clarified (s counts as not right; s is not scored in the median). Pass marks and the draw are unchanged.
+
+Added after the freeze commit (commands only, finder unchanged): `fetch25 ... k/n` (share the sheet list between processes), `run25` (writes `run-test.json`, refuses
+to overwrite), `corner_yn_v2.py` options for a trial copy.
 
 ## What happens next
 If all marks pass, v2 may answer corners for the next series without a person; a corner is still never written without Tuệ's yes. If they fail,
