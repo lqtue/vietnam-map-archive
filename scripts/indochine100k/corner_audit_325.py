@@ -367,15 +367,23 @@ def scales_and_ground(sid):
     return (float(np.mean(mx)) if mx else M_PER_PX, float(np.mean(my)) if my else M_PER_PX), gr
 
 
-def audit():
+def audit(which="all"):
+    """Every live corner -> audit.json. `audit dev` or `audit heldout` runs a subset into audit-<name>.json (a trial of the report code)."""
+    global AUDIT
     live = load_live()
+    ids = {"all": sorted(live), "dev": dev_ids(), "heldout": heldout_ids()}[which]
+    if which != "all":
+        AUDIT = D / f"audit-{which}.json"
     rows = []
-    for n, sid in enumerate(sorted(live)):
+    for n, sid in enumerate(ids):
         (mx, my), gr = scales_and_ground(sid)
         for c_ in CORNERS:
             if not (CROPS / f"{sid}_{c_}.png").exists():
                 sys.exit(f"missing crop {sid} {c_}: fetch all first")
-            r = find_corner(sid, c_)
+            try:
+                r = find_corner(sid, c_)
+            except Exception as e:      # a window the finder cannot read is a refusal, not a crash
+                r = dict(ok=False, why=f"error: {type(e).__name__}")
             lx, ly = live[sid]["corners"][c_]
             row = dict(sid=sid, name=live[sid]["name"], c=c_, live=[lx, ly], ok=r["ok"], why=r["why"], mx=mx, my=my, ground=gr[c_])
             if r["ok"]:
@@ -399,18 +407,23 @@ def blind_sets():
     W = ROOT / "work/indochine-100k"
     uu = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
     sets = {}
-    for label, f, keys in (("ground check (first-325)", "first-325/draw.json", ("sheets", "reserve")),
-                           ("grid placement test (grid-test-325)", "grid-test-325/draw.json", ("sheets", "reserve")),
-                           ("corner finder v3 test (v3-test-325)", "v3-test-325/draw.json", ("sheets", "reserve")),
-                           ("km read blind check (km-read-blind-325)", "km-read-blind-325/draw.json", ("sample",))):
-        d = json.loads((W / f).read_text())
-        sets[label] = set(uu.findall(json.dumps([d[k] for k in keys if k in d])))
+    for label, f in (("ground check (first-325): sheets with clicked points", "first-325/points.json"),
+                     ("grid placement test (grid-test-325): sheets with clicked points", "grid-test-325/points.json")):
+        P = json.loads((W / f).read_text())["sheets"]
+        sets[label] = {k for k, v in P.items() if v.get("pairs")}
+    d = json.loads((W / "v3-test-325/draw.json").read_text())
+    sets["corner finder v3 test (v3-test-325): the 15 drawn sheets"] = set(uu.findall(json.dumps(d["sheets"])))
+    d = json.loads((W / "km-read-blind-325/draw.json").read_text())
+    sets["km read blind check (km-read-blind-325): the 40 sampled sheets"] = set(uu.findall(json.dumps(d["sample"])))
     d = json.loads((W / "edge-test-325/edges.json").read_text())
-    sets["edge check of the left sheets (edge-test-325)"] = set(uu.findall(json.dumps([{"s": e["sheet"], "n": e["nb"].get("id")} for e in d])))
+    sets["edge check of the left sheets (edge-test-325): the sheet and its neighbour"] = set(uu.findall(json.dumps([{"s": e["sheet"], "n": e["nb"].get("id")} for e in d])))
     return sets
 
 
-def report():
+def report(which="all"):
+    global AUDIT
+    if which != "all":
+        AUDIT = D / f"audit-{which}.json"
     rows = json.loads(AUDIT.read_text())
     live = load_live()
     out = []
@@ -421,7 +434,8 @@ def report():
     why = collections.Counter()
     for r in ref:
         for part in r["why"].split(";"):
-            why[part.strip()[3:]] += 1
+            q = part.strip()
+            why[q[3:] if q[1:2] == ":" else q] += 1
     P("refusal reasons (a corner can have two): " + "; ".join(f"{k}: {v}" for k, v in why.most_common()))
     dp = [r["d_px"] for r in ans]; dm = [r["d_m"] for r in ans]
     P(f"|new - live| px: median {np.median(dp):.1f}, p90 {pct(dp, .9):.1f}, p99 {pct(dp, .99):.1f}, max {max(dp):.1f}")
@@ -475,7 +489,7 @@ def report():
         P(f"  {label}: {len(inn)} live sheets; with a flagged corner {len(hit)}; with a moved corner over {OVER_PX:.0f} px {len(hit6)}"
           + (": " + ", ".join(names[i] for i in hit6) if hit6 else ""))
     txt = "\n".join(out)
-    (D / "report.txt").write_text(txt + "\n")
+    (D / ("report.txt" if which == "all" else f"report-{which}.txt")).write_text(txt + "\n")
     print(txt)
 
 
@@ -497,9 +511,10 @@ def heldout():
     (D / "heldout.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 
 
-def overlay(n_show=12):
+def overlay(which="all"):
+    n_show = 12
     from PIL import Image, ImageDraw
-    rows = [r for r in json.loads(AUDIT.read_text()) if r["ok"]]
+    rows = [r for r in json.loads((AUDIT if which == "all" else D / f"audit-{which}.json").read_text()) if r["ok"]]
     rows.sort(key=lambda r: -r["d_px"])
     half, scale = 100, 3
     tiles = []
@@ -521,14 +536,14 @@ def overlay(n_show=12):
     W = Image.new("RGB", (cols * 2 * half * scale, rws * 2 * half * scale), "white")
     for i, t in enumerate(tiles):
         W.paste(t, ((i % cols) * 2 * half * scale, (i // cols) * 2 * half * scale))
-    path = D / "worst12.png"
+    path = D / ("worst12.png" if which == "all" else f"worst12-{which}.png")
     W.save(path); print(path, W.size)
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd in ("audit", "report", "heldout", "overlay"):
-        {"audit": audit, "report": report, "heldout": heldout, "overlay": overlay}[cmd]()
+        {"audit": audit, "report": report, "heldout": heldout, "overlay": overlay}[cmd](*sys.argv[2:])
     elif cmd == "dev":
         for r in dev():
             print(f"{r['name'][:22]:22} {r['c']} {'ok ' if r['ok'] else 'REF'} live {r.get('dlive', float('nan')):6.1f} click {r.get('dclick', float('nan')):6.1f}  {r['why']}")

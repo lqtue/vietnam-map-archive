@@ -1,0 +1,58 @@
+sheets 218; corners 872; answered 391 (45%); refused 481
+refusal reasons (a corner can have two): no map edge (low contrast): 698; map runs on beyond the line: 71; no line: 8; profiles do not agree on one line: 2; tilt too large: 2; window clipped: 1; ambiguous (two lines bound the map): 1
+|new - live| px: median 2.6, p90 11.0, p99 35.6, max 49.6
+|new - live| m:  median 22.2, p90 92.5, max 709.2
+flagged (> 3 px or refused): 648 corners = 167 moved + 481 refused; over 6 px: 80; over 10 px: 48; over 20 px: 10; over 100 m: 36
+sheets with a flagged corner 210; with a moved corner over 3 px 104; over 6 px 50
+
+worst corner per sheet (answered corners, px / m), top 25:
+  Oudong (W)                 NE    49.6 px     709 m   (dx -0.9, dy -49.6)
+  Hai -Phong (E)             NE    40.1 px     343 m   (dx +40.0, dy +3.4)
+  Van - Yên (W)              NW    37.7 px     321 m   (dx -37.6, dy +1.9)
+  Pho Bình Gia (W)           SE    35.6 px     304 m   (dx +35.3, dy +4.6)
+  Hai -Phong (W)             NE    34.6 px     294 m   (dx +34.0, dy +6.1)
+  Thanh -Hoa (W)             SE    27.9 px     237 m   (dx +27.8, dy -2.2)
+  Pak-Hin-Boun (E)           NE    25.6 px     211 m   (dx +0.0, dy -25.6)
+  Dong-Hoi (W)               SW    22.7 px     192 m   (dx +12.9, dy +18.8)
+  Phat -Diêm (W)             NE    21.5 px     182 m   (dx +18.0, dy +11.8)
+  Son - Tây (W)              NW    20.0 px     170 m   (dx -19.0, dy +6.2)
+  Són - La (W)               SW    18.4 px     155 m   (dx +10.0, dy +15.4)
+  Tourane (W)                SW    15.2 px     129 m   (dx -5.2, dy -14.3)
+  Bao- Lac (E)               NE    14.7 px     125 m   (dx -0.3, dy -14.7)
+  Hon-Gio                    SW    14.7 px     121 m   (dx -12.9, dy -7.0)
+  Nam - Dinh (E)             SE    14.7 px     124 m   (dx -14.7, dy +0.3)
+  Thanh-Ba (E)               NE    14.7 px     124 m   (dx +14.4, dy -2.6)
+  Phan - Rang (W)            SW    14.3 px     121 m   (dx +0.8, dy -14.3)
+  Yên - Minh (E)             SW    14.0 px     118 m   (dx -0.2, dy +14.0)
+  Tu - Lê (W)                NW    13.3 px     113 m   (dx -13.3, dy -1.1)
+  Yên -Bay (W)               SW    13.2 px     112 m   (dx -7.8, dy -10.7)
+  Borikhane (E)              SW    13.1 px     111 m   (dx -1.5, dy +13.0)
+  Huong Khé (E)              NW    13.0 px     110 m   (dx +1.3, dy -13.0)
+  Tam - Ky (E)               NW    12.9 px     109 m   (dx +1.0, dy +12.9)
+  Hà - Giang (W)             SW    12.9 px     109 m   (dx -12.4, dy -3.5)
+  Bac - Kan (W)              NW    12.8 px     108 m   (dx -9.5, dy +8.5)
+
+shared corner points (two sheets on one ground point within 50 m): 844 pairs; both corners answered: 310
+estimated live seam gap at those corners (m): median 37, p90 148, max 665; over 50 m: 128, over 100 m: 59, over 200 m: 19
+  Oudong (W) NE / Kompong - Chhnang (E) SW: 665 m (east -9, north +665)
+  An - Châu (E) SE / Hai -Phong (E) NE: 331 m (east -331, north +6)
+  Van - Yên (W) NW / Són - La (E) SE: 318 m (east -318, north -7)
+  Van - Yên (W) NW / Muong - Het (E) NE: 316 m (east -316, north -4)
+  Van - Yên (W) NW / Thanh-Ba (W) SW: 314 m (east -314, north -14)
+  Mon - Cay (W) SW / Hai -Phong (E) NE: 308 m (east -304, north +52)
+  Pho Bình Gia (E) SW / Pho Bình Gia (W) SE: 304 m (east -303, north +24)
+  Pho Bình Gia (E) NW / Pho Bình Gia (W) NE: 302 m (east -282, north +108)
+  Thât- Khê (W) SE / Pho Bình Gia (W) NE: 281 m (east -271, north +75)
+  An - Châu (E) SW / Hai -Phong (W) NE: 261 m (east -256, north +51)
+  Thât- Khê (E) SW / Pho Bình Gia (W) NE: 254 m (east -242, north +77)
+  Nam - Dinh (E) SW / Phat -Diêm (W) NE: 253 m (east -233, north +100)
+  Dong-Hoi (W) SW / Quang Tri (W) NW: 250 m (east +67, north -241)
+  Thanh -Hoa (W) SE / Thanh-Hoa (E) SW: 240 m (east +237, north -39)
+  Phu - Tinh - Gia (W) NE / Thanh -Hoa (W) SE: 239 m (east -238, north -19)
+
+flagged sheets in the paper's 1st-edition tests (report only):
+  ground check (first-325): sheets with clicked points: 24 live sheets; with a flagged corner 23; with a moved corner over 6 px 8: Trang - Bang (W), Van - Yên (W), Kompong -Cham (W), Tchépone (W), Pho Bình Gia (W), Dalat (W), Borikhane (E), Kompong - Chhnang (E)
+  grid placement test (grid-test-325): sheets with clicked points: 23 live sheets; with a flagged corner 23; with a moved corner over 6 px 1: Tu - Lê (W)
+  corner finder v3 test (v3-test-325): the 15 drawn sheets: 15 live sheets; with a flagged corner 15; with a moved corner over 6 px 2: Kompong -Cham (W), Thanh-Ba (E)
+  km read blind check (km-read-blind-325): the 40 sampled sheets: 40 live sheets; with a flagged corner 37; with a moved corner over 6 px 13: Pha-Lane (W), Hon-Gio, Pha-Lane (E), Mon - Cay (W), Yên -Bay (W), Quang Tri (W), Lang Son (W), Nha - Trang (W), Thanh -Hoa (W), Tourane (W), Huong Khé (E), Tu - Lê (E), Són - La (W)
+  edge check of the left sheets (edge-test-325): the sheet and its neighbour: 19 live sheets; with a flagged corner 19; with a moved corner over 6 px 1: Porong (E)

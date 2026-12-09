@@ -148,3 +148,68 @@ reads. Seeds are fixed in the script.
 
 Not in this task: Tuệ's sitting, any fix of the mask or the control points, any write to Allmaps or the site, any edit of the
 paper.
+
+## Result
+
+### Held-out check (9 December, run once after the freeze commit 5c193336)
+34 sheets, 136 corners, truth = Tuệ's clicks. The finder answered 62 (46%) and refused 74. On the 62 answers: median 1.98 px,
+90th percentile 3.92 px, worst 12.4 px. Bars: median at most 3 (pass), 90th percentile at most 6 (pass), answered at least 40%
+(pass), **none above 10 px: fail** (one corner).
+The one: Tu - Lê (W) NW, 12.4 px. The finder took a grid line 12 px west of the map's left edge; the map's thick edge line is
+15 px east of it, and the live corner (the click) sits on the map edge. A wrong answer the finder did not refuse. Looked at after
+the score; nothing changed. Per the rule the finder's corners are a "look here" list, and nothing moves because of them.
+Second look at the next worst, Saravane (E) NW (6.8 px): the finder is on the map's top edge line; the click is 5 px above it.
+Hand clicks on half-size pictures are good to about 3-5 px, so the finder is nearer the true corner than the clicks on the
+cases looked at (Bac - Ninh (E) SW, Thât-Khê (W) SW, Cao - Bang (W) SE: live 4-6 px off, finder on the crossing).
+
+### Audit over all live corners (9 December)
+`python3 scripts/indochine100k/corner_audit_325.py audit` then `report` (full text: `work/indochine-100k/corner-audit-325/report.txt`;
+per-corner rows: `audit.json`). 218 sheets, 872 corners, 872 crops fetched (tile host only; one crop re-fetched after a killed run
+left it half written).
+
+| | |
+|---|---|
+| Corners answered / refused | 391 (45%) / 481 (55%) |
+| Refusals | 698 line-readings with "no map edge (low contrast)" (sea, blank ground or wash at the corner), 71 "map runs on beyond the line", 8 no line, 2 fit disagrees, 2 tilt, 1 window clipped, 1 ambiguous |
+| New minus live, answered corners | median 2.6 px (22 m), 90th percentile 11.0 px (92 m), 99th 35.6 px, worst 49.6 px (709 m, one sheet with 14 m per px) |
+| Flagged (over 3 px, or refused) | 648 corners: 167 moved + 481 refused; 210 of 218 sheets have one |
+| Moved over 6 / 10 / 20 px | 80 / 48 / 10 corners; over 100 m: 36; sheets with a corner over 6 px: 50; over 3 px: 104 |
+
+Worst corner per sheet, top of the list (px, m): Oudong (W) NE 49.6, 709 (see below); Hai -Phong (E) NE 40.1, 343; Van - Yên (W) NW 37.7, 321;
+Pho Bình Gia (W) SE 35.6, 304; Hai -Phong (W) NE 34.6, 294; Thanh -Hoa (W) SE 27.9, 237; Pak-Hin-Boun (E) NE 25.6, 211; Dong-Hoi (W) SW 22.7, 192
+(the full top 25 is in `report.txt`). The picture `work/indochine-100k/corner-audit-325/worst12.png` shows the 12 worst, live red and new green.
+Seen by eye: in 11 of the 12 the new corner is on the crossing of the map's own edge lines and the live corner is not. In **Oudong (W) NE the
+finder is wrong** (a margin line 50 px above the map corner; the live corner is right): a second wrong answer the finder did not refuse. So the
+top of the list needs a person; the finder alone is not a corrector.
+
+**Read the 3 px flag with care.** On the 51 sheets whose corners Tuệ clicked, the live corner is a hand click good to 3-5 px, and the finder is
+nearer the true corner on the cases looked at. So many of the 167 "moved" corners at 3-6 px (87 of them) are click noise, not seams. The corners
+that matter for the seams are the 80 over 6 px.
+
+**Seams.** Pairs of corners on one ground point (control points within 50 m): 844 pairs (a four-way junction gives six), 310 with both corners
+answered. Estimated live gap there (difference of the two corners' errors): median 37 m, 90th percentile 148 m, worst 665 m (Oudong, the wrong
+finder answer above); over 50 m: 128 pairs; over 100 m: 59; over 200 m: 19. The big ones are the ones Tuệ saw: Hai -Phong (E) NE / An - Châu (E)
+SE 331 m; Pho Bình Gia (W) NE / Thât- Khê (W) SE 281 m; Hai -Phong (W) NE / An - Châu (E) SW 261 m; Van - Yên (W) NW against three neighbours
+314-318 m. This is an estimate: it uses finder corners, two of which are known wrong, and the sheets are not exactly north-up.
+Corners the finder refuses (55%) have no estimate; the real seam count is higher than the 310 pairs show.
+
+**Paper's 1st-edition blind tests (report only).** Sheets with a flagged corner are nearly all of them (a refusal flags a corner), so the useful
+count is sheets with a moved corner over 6 px: ground check (`first-325`, 24 sheets with clicks): 8 (Trang - Bang W, Van - Yên W, Kompong -Cham W,
+Tchépone W, Pho Bình Gia W, Dalat W, Borikhane E, Kompong - Chhnang E); grid placement test (23): 1 (Tu - Lê W, a known wrong finder answer);
+corner finder v3 test (15 drawn): 2 (Kompong -Cham W, Thanh-Ba E); km read blind check (40): 13; edge check of the left sheets (19): 1 (Porong E).
+The ground check measured sheet shifts of hundreds of metres, so 20-40 px (170-340 m) on a corner can matter to the points of those sheets;
+this is not assessed here.
+
+### Page and picture
+`scripts/indochine100k/corner_yn_325.py` (draw, page, score). `draw` made 713 items: 648 flagged corners (167 shown on the finder's corner, 481 on the
+live corner) plus 65 plants (6-15 px off). Smoke-tested on port 8897 with a trial draw: the state sent to the browser holds only item number, corner
+name, cross position and the answer; answers save to `yn/answers.json`; undo works; a "no" without a click is refused; a trial score voids the
+sitting when a plant is answered yes. Stopped again. Not started on 8822.
+Start: `python3 scripts/indochine100k/corner_yn_325.py page 8822` (run from the repo root with the OCR venv python). 713 items is a long sitting;
+the 80 corners over 6 px and the 481 refusals are two natural halves. Nothing in the rule says to cut it; that is Tuệ's call.
+
+### Departures from the rule
+- The held-out bar "none above 10 px" failed (Tu - Lê W NW, 12.4 px). The rule's consequence is applied: finder corners are a "look here" list.
+- Seam pairs: the rule says 50 m for a shared point; four-way junctions make several pairs per point, so 844 pairs are not 844 seams.
+- One crop file was half written when I restarted the parallel fetch; it was fetched again (873 fetches counted against the 1,000 cap).
+- The trial (dev-only) audit and yes/no draw used during testing were deleted; they never touched the 872-corner run.

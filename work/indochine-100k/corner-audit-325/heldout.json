@@ -1,0 +1,15 @@
+{
+ "sheets": 34,
+ "corners": 136,
+ "answered": 62,
+ "refused": 74,
+ "median": 1.982566789178005,
+ "p90": 3.922836934229834,
+ "max": 12.44643913822175,
+ "bars": {
+  "median_le_3": true,
+  "p90_le_6": true,
+  "max_le_10": false,
+  "answered_ge_40pct": true
+ }
+}

@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "work/indochine-100k/corner-audit-325"
-Y = D / "yn"
+NAME = os.environ.get("CORNER_AUDIT_NAME", "audit")      # a trial run uses audit-dev.json and its own folder yn-audit-dev
+Y = D / ("yn" if NAME == "audit" else "yn-" + NAME)
 ITEMS, PLANTS, ANSWERS, SCORE, CROPS = Y / "items.json", Y / "plants.json", Y / "answers.json", Y / "score.json", Y / "crops"
 SRC = D / "crops"
 SEED_WIN, SEED_PLANT, FRAC = 20261209, 20261210, 0.10
@@ -39,7 +40,7 @@ def draw():
     from PIL import Image
     if ITEMS.exists() or ANSWERS.exists():
         sys.exit("items or answers exist; the draw is made once")
-    rows = json.loads((D / "audit.json").read_text())
+    rows = json.loads((D / f"{NAME}.json").read_text())
     flagged = [r for r in rows if (not r["ok"]) or r["d_px"] > 3.0]
     rng = random.Random(SEED_WIN)
     items = []
@@ -76,7 +77,7 @@ def draw():
         x0, y0 = json.loads((SRC / f"{w['sheet']}_{w['corner']}.json").read_text())
         im = cache[key].crop((w["x0"] - x0, w["y0"] - y0, w["x0"] - x0 + WIN, w["y0"] - y0 + WIN))
         im.save(CROPS / f"{n}.png")
-    ITEMS.write_text(json.dumps({"seed": SEED_WIN, "seed_plant": SEED_PLANT, "size": WIN, "audit_sha256": sha(D / "audit.json"), "items": items}, indent=1))
+    ITEMS.write_text(json.dumps({"seed": SEED_WIN, "seed_plant": SEED_PLANT, "size": WIN, "audit_sha256": sha(D / f"{NAME}.json"), "items": items}, indent=1))
     PLANTS.write_text(json.dumps({"planted": [{"n": w["n"], "sheet": w["sheet"], "corner": w["corner"], "off_px": w["off_px"]} for w in items if w["plant"]]}, indent=1))
     print(len(items), "items,", len(plants), "plants,", sum(1 for w in items if not w["plant"] and w["src"] == "finder"), "finder-shown,",
           sum(1 for w in items if not w["plant"] and w["src"] == "live"), "live-shown")
@@ -156,7 +157,7 @@ class H(BaseHTTPRequestHandler):
 
 def score():
     meta = json.loads(ITEMS.read_text()); ans = json.loads(ANSWERS.read_text())
-    if sha(D / "audit.json") != meta["audit_sha256"]:
+    if sha(D / f"{NAME}.json") != meta["audit_sha256"]:
         sys.exit("audit.json changed since the items were drawn")
     plants = [w for w in meta["items"] if w["plant"]]
     pa = sum((ans.get(str(w["n"])) or {}).get("answer") == "y" for w in plants)
