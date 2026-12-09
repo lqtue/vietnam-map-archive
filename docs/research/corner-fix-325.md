@@ -81,4 +81,61 @@ Any write to Allmaps, Supabase, R2 or the site; a fresh live read; Tuệ's look 
 finders refuse and the many sides that stayed unviewed); an edit of the paper.
 
 ## Result
-(to be filled)
+
+Run 9 December 2026 (`corner_fix_325.py build`, `join`, `ground`, `figure`). Files (git-ignored): `work/indochine-100k/corner-fix-325/`
+(`ready/<id>.json` x 73, `held/` empty, `build.json`, `join.json`, `ground.json`, `before-after.png`).
+
+**What was built.** Of the 208 real corners looked at, 203 had a usable answer (132 `y`, 71 `n` with a click, 5 `s`). 153 of them
+move more than 3 px and are applied; 50 are under the noise floor and stay live. **73 sheets are rebuilt** (105 sheets had an answer;
+the 3 px floor leaves 73 with a corner to move). Corner moves: median 9.0 px (76 m), 90th percentile 18.6 px, largest 39.9 px (Hai -Phong (E)
+NE, 339 m); 119 over 6 px, 15 over 20 px. **0 held, 73 ready**: every sheet passes the mask, side-length, parallel/square, 100 px, control-point
+and fold checks. Pa -Kha (E) NE: the finder's cross was 84 px off; Tuệ's click is 6 px from the live corner, so the applied move is 6 px, on the
+crossing of the map's own edge lines (see the figure).
+
+**Join check (844 corner pairs on 552 neighbouring sheet pairs).**
+
+| Gap at a shared corner, m | before | after |
+|---|---|---|
+| All 844 pairs: median / p90 / max | 32.6 / 112.7 / 356.5 | 18.5 / 43.9 / 81.5 |
+| Over 50 / 100 / 200 m | 285 / 114 / 24 | 46 / 0 / 0 |
+| 552 sheet pairs (larger of the shared corners): median / p90 / max | 39.2 / 136.3 / 356.5 | 22.4 / 47.8 / 81.5 |
+| 52 pairs with both corners applied: median / p90 | 114 / 228 | 0 / 0 (by construction) |
+| 251 pairs with one corner applied: median / p90 / max | 80 / 175 / 357 | 14.5 / 36 / 49 |
+| 541 pairs with no corner applied: median / p90 | 21.3 / 47 | unchanged |
+
+The "before" here is not the audit's 42 / 144 m: `T` now holds Tuệ's answers and the 's' corners are left at live (below), and it covers all 844
+pairs. The "after" is zero only for the 52 pairs where both corners were applied. For the 541 untouched pairs `T` is the finder's unreviewed
+reading (a median 2.4 px off live), so their 21 m is the finder's own scatter, not a seam known to exist. Worst 15 after (all unchanged
+pairs, none touched by a fix): 61-82 m, led by Mu-Gia (W) SW / Pak-Hin-Boun (E) SE 82 m, Thakhek NE / Mu-Gia (W) SW 73, Hanoi (W) SE / Hanoi
+(E) SW 72, Kompong-Cham (W) NE / Krau-Chmar (W) SE 71 (full list in `join.json`).
+
+**Joins that get worse.** 14 corner pairs, by up to 38 m; **3 by more than 20 m**, so **pass rule (b) fails**: Lao-Kay (E) NE / Pa -Kha (E) SE
+10.6 -> 48.5 m; Luc-An-Chau (W) SW / Yên-Bay (W) NW 21.6 -> 45.9; Lai-Châu (W) NE / Lai-Châu (E) NW 16.3 -> 38.8. In each, Tuệ moved one side
+by 6-8 px, and the neighbour is a corner nobody looked at (the finder moved it under 6 px, so it was not on the page) whose finder reading sits
+4-6 px the other way. The two are now 40-50 m apart: within a click's noise, but not closed. Two sheet pairs get worse by more than 20 m. The
+fix: look at those neighbours, or accept the finder's small moves on corners next to an applied one.
+
+**Independent check (7 December ground-check clicks, 25 points on 10 rebuilt sheets).** Median error 197 m (live) -> 186 m (candidate);
+90th percentile 539 -> 544 m. Per sheet, change in median: Pho Bình Gia (W) 252 -> 66 m (three points, -91, -222, -186), Van - Yên (W)
+409 -> 456 (+47; points +47, -97, +63), Mahaxay (W) 115 -> 144 (+29), the other seven within 25 m. **Pass** by the rule (median rise at most
+20 m: it falls 11 m; worst sheet rise at most 100 m: +47 m). Weak: 25 points, 10 sheets, errors of hundreds of metres from other causes,
+and a point moves by a blend of corner moves, not by one: it neither confirms nor refutes the fix beyond "not worse", except on Pho Bình Gia (W).
+
+### Departures from the rule
+- **`s` corners use the live corner as the best-known corner `T`** (the rule said they count as no answer, falling back to the finder's reading).
+  Changed after the first join run: the 5 `s` corners (Pa -Kha (E) NW 75 px, Pha-Lane (W) NW 73 px and NE 62 px among them) had finder readings
+  60-80 px from live that were the very ones Tuệ could not confirm, and one such finder reading (Pa -Kha (E) NE, 84 px) was wrong. With the
+  finder's value as `T` they made seams of 470-640 m that no one believes. Not applied to any sheet; it changes only the join numbers.
+- 73 sheets, not about 100: the 3 px floor (in the rule) leaves 73 of the 105 sheets with an answer.
+- Fold check: the rule's "no fold" is done as the warp's local direction (east rises along x, north falls along y) on a 9 x 9 grid in the mask.
+- Not looked at: the 245 corners both finders refuse and the unlooked small moves; those stay live.
+
+### The write that would apply it (not run)
+After a fresh live read (the snapshot is the 7 December state), a dry run, and Tuệ's yes; from the repo root:
+
+    node --env-file=.env scripts/georef_write.mjs --origin script --method printed-corners --replace-public \
+      --method-ref corner_fix_325.py@<sha> work/indochine-100k/corner-fix-325/ready/*.json        # dry run: no --apply
+    ... the same with --apply added
+
+The 7 December write used `--origin script --method printed-corners --replace-public` (`dryrun-325/write-*.log`); whether it also passed
+`--datum` is not recorded in the logs and must be checked first. Rollback: the 73 annotations of `first-325/live-after-write-2026-12-07.json`.
