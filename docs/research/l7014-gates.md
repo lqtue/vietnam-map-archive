@@ -376,3 +376,7 @@ plants are the check on how far the anchor reaches. Still exploratory-confirmato
 
 **Tooling.** `scripts/l7014_gates/corner_yn.py` (`draw`, `crops`, `page`, `score`), port 8818, reusing the drawn windows and crops of `corner_clicks.py`; the draw is
 `work/l7014-gates/clicks-yn-draw.json` (git-ignored), with the sha256 of `clicks-draw.json`, `finder.json` and `truth.json` frozen in it.
+
+**Note on the switch (9 Dec, before any yes/no answer).** Tuệ began the blind click page (Amendment 2) and gave 16
+answers, then asked for the yes/no page (Amendment 3). The 16 blind answers are set aside unscored
+(`work/l7014-gates/clicks-answers-blind-11-setaside.json`, git-ignored); the yes/no sitting is the one scored.
