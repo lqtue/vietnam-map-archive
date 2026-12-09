@@ -116,6 +116,13 @@ that holds a title or legend box line the whole-edge finder locked onto.
 
 (added after the draw: counts, hashes and the sample list only)
 
+- Drawn and run 9 December 2026 at the rule commit `f335b268` (finder file sha256 unchanged, checked by the scripts). `scripts/l7014_gates/edge_fresh.py` (draw, download, run), `edge_yn.py` (items, crops, page, score).
+- Population 462; used sheets out 68; unused 394 (sorted code list sha256 `2070e76239ed860c5cd85c9feec12c9bf3eda7ae0c722faac2d4fbf854d8f3d9`; catalogue sha256 `6811461f6b45437d395d81d35c4ef8ff71c119faabb1aa81ad452ce7f3e3d801`). Seed 20261222, sample of 60 from the unused list.
+- Sample (50, in draw order): L701464294, L701460472, L701458542, L701464401, L701460512, L701463514, L701464421, L701465304, L701460264, L701466351, L701462501, L701459261, L701466382, L701460283, L701462291, L701465414, L701460282, L701466373, L701463521, L701460534, L701467353, L701458543, L701457504, L701463302, L701459271, L701460532, L701465514, L701460294, L701459483, L701468323, L701460273, L701466363, L701468352, L701466353, L701463512, L701468342, L701461532, L701461452, L701468334, L701459291, L701458474, L701466323, L701456524, L701465343, L701468384, L701454542, L701456533, L701455534, L701464312, L701459473.
+- Reserve (not used: every sample PDF downloaded and opened): L701465352, L701459501, L701458512, L701465324, L701464324, L701463502, L701463292, L701467362, L701460531, L701462494. Replacements: 0. Downloaded 50 PDFs, 457 MB, 1 request per second.
+- Finders run once on the raster only. Whole-edge finder answers **48 of 50** sheets (refuses L701464421: a side kept 4%, aspect 0.72; L701459291: a side kept 39%). Centre-corner finder answers **15 of 50** sheets (all four corners, quad ok, every line centred). Not scored: only the owner's yes/no sitting is truth. Output sha256: `finder-edge.json` `9e5c350c15429e7e9ba519b6388d80113a0833a7b8315ecc7c51f5059fdac973`, `finder-centre.json` `0835906edbc9bc2aa2ab482708bd22b2e84fbe68c8b319eac2dd30a8adb054c3`.
+- Items (seed 20261223 windows, 20261224 plants): **213 items = 194 real corners (all shown from the whole-edge finder; the centre-corner finder is never the only answer on this draw) + 19 plants** (60 m to 127 m off; offsets 68 to 121 m). `items.json` sha256 `c52ad0ef3ee82d19bc47b02d26d146c5acf2338a24906d16c2079fc1fe318e64`. Page tested with dummy answers, which were deleted; no real answer exists. Start: `python3 -I scripts/l7014_gates/edge_yn.py page 8819`, then http://localhost:8819 .
+
 ## Result
 
 (added after the sitting)
