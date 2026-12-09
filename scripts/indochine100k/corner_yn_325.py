@@ -110,8 +110,8 @@ const Z=4;let S=[],k=0,t0=0,click=null,mode='view';const $=i=>document.getElemen
 async function load(){S=await(await fetch('/state')).json();k=S.findIndex(o=>!o.a);if(k<0)k=0;show()}
 function put(el,l,t,w,h){el.style.left=l+'px';el.style.top=t+'px';el.style.width=w+'px';el.style.height=h+'px';el.style.display='block'}
 function marks(){const o=S[k];['rv','rh','gv','gh'].forEach(i=>$(i).style.display='none');if(!o)return;
- if(!click){put($('rv'),o.x*Z,o.y*Z-60,1,121);put($('rh'),o.x*Z-60,o.y*Z,121,1)}
- else{put($('gv'),click[0]*Z,click[1]*Z-30,1,61);put($('gh'),click[0]*Z-30,click[1]*Z,61,1)}}
+ if(!click){put($('rv'),o.x*Z,o.y*Z-250,1,501);put($('rh'),o.x*Z-250,o.y*Z,501,1)}
+ else{put($('gv'),click[0]*Z,click[1]*Z-150,1,301);put($('gh'),click[0]*Z-150,click[1]*Z,301,1)}}
 function show(){const o=S[k];mode='view';click=null;$('msg').textContent='';
  $('pos').textContent=(k+1)+' / '+S.length;$('c').textContent=o.corner+' corner';$('done').textContent=S.filter(o=>o.a).length+' answered';
  $('prev').textContent=o.a?'saved: '+o.a:'';$('img').onload=marks;$('img').src='/img/'+o.i;t0=performance.now();marks()}
