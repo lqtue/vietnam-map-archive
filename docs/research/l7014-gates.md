@@ -340,3 +340,39 @@ wrong accepts of (a) are mostly truth offset.
 
 **Tooling.** `scripts/l7014_gates/corner_clicks.py` (`draw`, `crops`, `page`, `score`), port 8818. Crops, draw file and answers stay in git-ignored
 `work/l7014-gates/`; none is committed. The script's sha256 is frozen in the draw file with the sha256 of `finder.json` and `truth.json`.
+
+## Amendment 3 (9 Dec, before any answer): step (a') becomes a yes/no page with planted wrong marks
+
+Written and committed before any answer exists (`clicks-answers.json` is absent; the blind click page was never sat). Tuệ asked for the old working page where he
+can press yes or no, then click and press Enter to save, for speed. This replaces the blind-click page of Amendment 2. Population (26 sheets, 104 corners),
+window size and jitter, the 10 repeats, the 50 m bar, the pass mark (at most 1 wrong-accept sheet among 26) and the prediction stand; what changes is below.
+
+**Page.** Each window is shown at 2x with a crosshair on the finder's corner, or, on a plant, a crosshair moved off it. Keys: **y** = the crosshair sits on
+the centre of the frame-line corner (where the centres of the two frame lines cross); **n** = it does not: click the centre, then Enter saves; **s** = can't tell;
+**z** undo; left and right move. Answers are written at once. Copied from the 1:25k page (`vma-indochine` `check_page_25k.py`). The browser is sent the window
+index, corner name, crosshair position and whether it is answered; never the sheet, the finder's values, the truth or the plant list.
+
+**Plants.** 10 extra windows (about 10% of the 104 corners), each on a distinct corner that is not one of the 10 repeated corners; seed `20261219`
+(`random.Random(seed).sample`); fresh window jitter as in the draw. The crosshair is moved off the finder's corner in a random direction by `d` full-resolution
+pixels, drawn uniformly from `[max(7.5, 60 / mpp), 15]`. That is 15 to 30 px at the shown 2x scale. In metres this is **60 to 127 m**: at 4.23 m per pixel `d` is 14.2 to
+15 px (60 to 63 m); at 8.48 m per pixel it is 7.5 to 15 px (64 to 127 m). Every plant is beyond the 50 m bar by at least 10 m. Total items: 104 + 10 repeats + 10 plants = 124,
+shuffled. The plant list is kept in git-ignored `work/l7014-gates/clicks-yn-plants.json` and is read only by `score`. The 10 repeats are repeats of the same yes/no
+item (finder crosshair, fresh window jitter).
+
+**House rule.** A sitting where **any plant is accepted (y)** is not used as evidence: (a') is then reported as no result, and the numbers are shown only as description.
+A plant marked s is counted as not caught. Plant windows are not scored against the finder.
+
+**Scoring, once.** A yes means the human accepts the finder's corner: distance 0 for that corner. A no gives the clicked distance to the finder's corner, in px and in
+metres (px times the sheet's `mpp`). A wrong accept is a corner judged wrong (n) with the click more than 50 m from the finder's corner (also reported at 25 m and
+85 m); a wrong-accept sheet and its bound are as in Amendment 2. s (can't tell) is unfound: left out and counted. **Truth-offset description** (not a verdict):
+the NEATLINE truth against the accepted or clicked point, same statistics, y taking the finder's corner as the point. **Repeats:** disagreement = one answer y and the
+other n with its click more than 50 m from the finder's corner; the click noise of n/n pairs is reported in px. No result if 3 or more of the 10 repeats disagree, or if
+more than 10 of the 104 corners are unfound.
+
+**Caveat, said plainly.** Yes/no answers anchor on the shown mark (the 1:25k survey-key sitting accepted both its planted wrongs). An accepted finder corner bounds
+the error only to what the eye catches, roughly the plant size (60 m and up), not to the 50 m bar's finer scale: a finder corner 30 to 50 m off may be accepted. A
+distance of 0 for a yes is a convention, not a measurement. The earlier blind click design, which has no anchor, was dropped at the owner's request for speed; the
+plants are the check on how far the anchor reaches. Still exploratory-confirmatory, not a fresh test, and it does not change the run verdict (PASS through (b)).
+
+**Tooling.** `scripts/l7014_gates/corner_yn.py` (`draw`, `crops`, `page`, `score`), port 8818, reusing the drawn windows and crops of `corner_clicks.py`; the draw is
+`work/l7014-gates/clicks-yn-draw.json` (git-ignored), with the sha256 of `clicks-draw.json`, `finder.json` and `truth.json` frozen in it.
