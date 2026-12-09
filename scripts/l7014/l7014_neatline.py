@@ -172,8 +172,12 @@ def fit(points):
     return m, c, float(np.median(np.abs(b[keep] - (m * a[keep] + c)))), int(keep.sum())
 
 
-def corners(path, expect=None, gate=None):
-    """`gate` overrides the module GATE for this call only -- e.g. to test a
+def corners(path, expect=None, gate=None, centre=False):
+    """`centre=True` moves each corner from the finder's edge reading to the centre
+    of the printed frame line (see refine_centre); the default leaves the old
+    output exactly as it was, and the old corner is kept as "px_edge".
+
+    `gate` overrides the module GATE for this call only -- e.g. to test a
     looser threshold against a population `validate` has no ground truth for
     (see scripts/l7014/l7014_autoplace.py). Never changes what `validate`/`propose`
     do by default."""
@@ -235,7 +239,124 @@ def corners(path, expect=None, gate=None):
     full = {k: {"m": v["m"], "c": v["c"] * sc, "ok": v["ok"],
                 "res": v["res"], "inliers": v["inliers"], "found": v["found"]}
             for k, v in lines.items()}
+    if centre:
+        refine_centre(path, out, full)
     return out, full, W, H, (good, why)
+
+
+# --- line-centre refinement -------------------------------------------------
+# The crossing walk above stops at the first pixel that is not margin, i.e. at the
+# outer or inner edge of the printed line, not at its middle. The printed frame
+# line is 2-5 px wide at full scale, so the corner can sit a few pixels off the
+# centre of the line, the same way on every corner. Same method as the 1:100k
+# refine (scripts/indochine100k/refine_corner_561.py, step 3): the line's centre
+# is the darkness-weighted mean within +-CENTRE_HALF px of the profile peak; the
+# corner is the crossing of the two centred lines.
+CENTRE_NEAR, CENTRE_FAR = 30, 230   # strip along the line, px inward of the corner
+CENTRE_REACH = 12                   # profile half-width across the line, px
+CENTRE_PICK = 8                     # the line must lie this near the finder's own
+CENTRE_HALF = 3
+CENTRE_MIN = 8.0                    # prominence, grey levels, for a peak to count
+CENTRE_STRONG = 0.5                 # of the strongest peak, to leave out map detail
+INWARD = {"NW": (1, 1), "NE": (-1, 1), "SE": (-1, -1), "SW": (1, -1)}
+
+
+def _line_profile(A, ox, oy, m, c, vertical, along):
+    """Darkness across a line, averaged over `along` (positions along the line).
+    The line is x = m*y + c (vertical) or y = m*x + c (horizontal), in sheet
+    pixels; (ox, oy) is the window origin. Rows are sheared to follow the slope.
+    Returns the profile at offsets -REACH..REACH from the finder's line."""
+    offs = np.arange(-CENTRE_REACH, CENTRE_REACH + 1)
+    Ah = A if vertical else A.T            # rows run along the line either way
+    o_across, o_along = (ox, oy) if vertical else (oy, ox)
+    acc = np.zeros(len(offs)); n = 0
+    for t in along:
+        r = int(t) - o_along
+        if not 0 <= r < Ah.shape[0]:
+            continue
+        pos = m * t + c - o_across + offs
+        i0 = np.floor(pos).astype(int); fr = pos - i0
+        if i0.min() < 0 or i0.max() + 1 >= Ah.shape[1]:
+            continue
+        acc += Ah[r, i0] * (1 - fr) + Ah[r, i0 + 1] * fr; n += 1
+    return (acc / n if n >= 40 else None), offs
+
+
+def _line_centre(prof, offs):
+    """Offset of the printed line's centre from the finder's line, or None.
+    Candidate = a peak with prominence over both shoulders; the one nearest the
+    finder's line is taken (the finder locked onto the outermost line, so a thin
+    inner neatline lies further in and is passed over). The centre is the
+    darkness-weighted mean within +-CENTRE_HALF of the peak, weighted by the
+    excess over the higher shoulder, so a tinted field beside the line adds
+    nothing."""
+    k = CENTRE_REACH
+    cands = []
+    for i in range(6, len(prof) - 6):
+        if prof[i] >= prof[i - 1] and prof[i] >= prof[i + 1]:
+            prom = prof[i] - max(prof[i - 5], prof[i + 5])
+            if prom > CENTRE_MIN:
+                cands.append((i, prom))
+    if not cands:
+        return None
+    top = max(p for _, p in cands)
+    cands = [i for i, p in cands if p >= CENTRE_STRONG * top and abs(offs[i]) <= CENTRE_PICK]
+    if not cands:
+        return None
+    i = min(cands, key=lambda j: abs(offs[j]))
+    # a flat-topped line: take the middle of the run within 15% of the peak
+    lo, hi = i, i
+    lim = prof[i] - 0.15 * (prof[i] - min(prof[i - 5], prof[i + 5]))
+    while lo > 0 and prof[lo - 1] >= lim: lo -= 1
+    while hi < len(prof) - 1 and prof[hi + 1] >= lim: hi += 1
+    mid = (lo + hi) / 2
+    base = max(prof[max(0, int(round(mid)) - 6)], prof[min(len(prof) - 1, int(round(mid)) + 6)])
+    w = np.arange(int(round(mid)) - CENTRE_HALF, int(round(mid)) + CENTRE_HALF + 1)
+    w = w[(w >= 0) & (w < len(prof))]
+    v = np.clip(prof[w] - base, 0, None)
+    if v.sum() <= 0:
+        return None
+    return float((offs[w] * v).sum() / v.sum())
+
+
+def refine_centre(path, out, lines):
+    """Move each corner in `out` to the crossing of its two lines' centres.
+    Keeps the edge reading as "px_edge"; "centred" says which lines were found
+    (a line not found keeps the finder's own position for that line)."""
+    ds = gdal.Open(str(path))
+    W, H = ds.RasterXSize, ds.RasterYSize
+    for k, cr in out.items():
+        sx, sy = INWARD[k]
+        x, y = cr["px"]
+        if not (0 <= x < W and 0 <= y < H):   # an edge that left the raster: nothing to centre
+            cr["px_edge"] = list(cr["px"]); cr["centred"] = {e: False for e in cr["edges"]}
+            continue
+        pad = CENTRE_FAR + CENTRE_REACH + 40
+        ox, oy = max(0, int(x) - pad), max(0, int(y) - pad)
+        w, h = min(W, int(x) + pad) - ox, min(H, int(y) + pad) - oy
+        a = ds.ReadAsArray(ox, oy, w, h).astype(float)
+        A = 255 - (a[:3].mean(0) if a.ndim == 3 else a)
+        found, newl = {}, {}
+        for side in cr["edges"]:
+            L = lines[side]
+            vertical = side in "LR"
+            if vertical:
+                a0, a1 = sorted((y + sy * CENTRE_NEAR, y + sy * CENTRE_FAR))
+            else:
+                a0, a1 = sorted((x + sx * CENTRE_NEAR, x + sx * CENTRE_FAR))
+            along = np.arange(max(0, int(a0)), int(a1))
+            prof, offs = _line_profile(A, ox, oy, L["m"], L["c"], vertical, along)
+            d = _line_centre(prof, offs) if prof is not None else None
+            found[side] = d is not None
+            # edge convention (pixel i spans [i, i+1)), as the finder and the GeoPDF use
+            c2 = L["c"] + (d if d is not None else 0.0) + (0.5 if d is not None else 0.0)
+            newl[side] = (L["m"], c2)
+        (vm, vc), (hm, hc) = newl[cr["edges"][0]], newl[cr["edges"][1]]
+        yy = (hm * vc + hc) / (1 - hm * vm)
+        cr["px_edge"] = list(cr["px"])
+        cr["px"] = [vm * yy + vc, yy]
+        cr["centred"] = found
+    return out
 
 
 def quad_ok(c, expect):
