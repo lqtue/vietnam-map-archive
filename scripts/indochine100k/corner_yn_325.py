@@ -48,8 +48,8 @@ def draw():
         x, y = r["new"] if r["ok"] else r["live"]
         x0, y0 = json.loads((SRC / f"{r['sid']}_{r['c']}.json").read_text())
         ox, oy, sx, sy = window(rng, x, y, x0, y0)
-        items.append(dict(sheet=r["sid"], corner=r["c"], src="finder" if r["ok"] else "live", live=r["live"],
-                          shown_full=[x, y], x0=x0 + ox, y0=y0 + oy, shown=[sx, sy], plant=False))
+        items.append(dict(sheet=r["sid"], corner=r["c"], src="finder" if r["ok"] else "live", kind=r.get("kind", "finder" if r["ok"] else "live"),
+                          prio=r.get("prio"), live=r["live"], shown_full=[x, y], x0=x0 + ox, y0=y0 + oy, shown=[sx, sy], plant=False))
     pr = random.Random(SEED_PLANT)
     plants = []
     for idx in sorted(pr.sample(range(len(items)), round(FRAC * len(items)))):
@@ -64,8 +64,20 @@ def draw():
             if 20 < sx < WIN - 20 and 20 < sy < WIN - 20:
                 break
         plants.append({**r, "plant": True, "x0": x0 + ox, "y0": y0 + oy, "shown": [sx, sy], "off_px": d})
-    items += plants
-    rng.shuffle(items)
+    if any(w["prio"] is not None for w in items):
+        # union page: real items in order of seam size (biggest first); each plant lands 8-40 places after the item it copies
+        items.sort(key=lambda w: -w["prio"])
+        pos = {(w["sheet"], w["corner"]): i for i, w in enumerate(items)}
+        for w in items:
+            w["_k"] = float(pos[(w["sheet"], w["corner"])])
+        for w in plants:
+            w["_k"] = pos[(w["sheet"], w["corner"])] + pr.uniform(8, 40)
+        items = sorted(items + plants, key=lambda w: w["_k"])
+        for w in items:
+            w.pop("_k")
+    else:
+        items += plants
+        rng.shuffle(items)
     CROPS.mkdir(parents=True, exist_ok=True)
     cache = {}
     for n, w in enumerate(items):
@@ -103,7 +115,7 @@ function marks(){const o=S[k];['rv','rh','gv','gh'].forEach(i=>$(i).style.displa
 function show(){const o=S[k];mode='view';click=null;$('msg').textContent='';
  $('pos').textContent=(k+1)+' / '+S.length;$('c').textContent=o.corner+' corner';$('done').textContent=S.filter(o=>o.a).length+' answered';
  $('prev').textContent=o.a?'saved: '+o.a:'';$('img').onload=marks;$('img').src='/img/'+o.i;t0=performance.now();marks()}
-async function post(a,x,y){const o=S[k];const b={n:o.n,a:a,secs:(performance.now()-t0)/1000};if(x!=null){b.x=x;b.y=y}
+async function post(a,x,y){const o=S[k];const b={n:o.n,a:a,ms:Math.round(performance.now()-t0)};if(x!=null){b.x=x;b.y=y}
  await fetch('/ans',{method:'POST',body:JSON.stringify(b)});return o}
 async function put_(a,x,y){const o=await post(a,x,y);o.a=a;if(k<S.length-1)k++;show()}
 $('wrap').addEventListener('click',e=>{if(mode!='click')return;const r=$('img').getBoundingClientRect();click=[(e.clientX-r.left)/Z,(e.clientY-r.top)/Z];marks()});
@@ -147,7 +159,7 @@ class H(BaseHTTPRequestHandler):
         elif b["a"] in ("y", "n", "s"):
             if b["a"] == "n" and b.get("x") is None:
                 return self.send(400, b"", "text/plain")
-            ans[key] = {"answer": b["a"], "secs": round(float(b["secs"]), 1), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            ans[key] = {"answer": b["a"], "ms": int(b["ms"]), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
                         **({"x": b["x"], "y": b["y"]} if b["a"] == "n" else {})}
         else:
             return self.send(400, b"", "text/plain")
@@ -161,11 +173,11 @@ def score():
         sys.exit("audit.json changed since the items were drawn")
     plants = [w for w in meta["items"] if w["plant"]]
     pa = sum((ans.get(str(w["n"])) or {}).get("answer") == "y" for w in plants)
-    rows = {"finder": {"y": 0, "n": 0, "s": 0, "none": 0, "miss_px": []}, "live": {"y": 0, "n": 0, "s": 0, "none": 0, "miss_px": []}}
+    rows = {k: {"y": 0, "n": 0, "s": 0, "none": 0, "miss_px": []} for k in sorted({w.get("kind", w["src"]) for w in meta["items"] if not w["plant"]})}
     for w in meta["items"]:
         if w["plant"]:
             continue
-        a = ans.get(str(w["n"])); r = rows[w["src"]]
+        a = ans.get(str(w["n"])); r = rows[w.get("kind", w["src"])]
         if not a:
             r["none"] += 1; continue
         r[a["answer"]] += 1
@@ -173,8 +185,8 @@ def score():
             r["miss_px"].append(math.dist((w["x0"] + a["x"], w["y0"] + a["y"]), w["shown_full"]))
     out = {"plants": len(plants), "plants_accepted_y": pa, "plants_caught_n": sum((ans.get(str(w["n"])) or {}).get("answer") == "n" for w in plants),
            "verdict": "no result: a plant was accepted (house rule); numbers are description only" if pa else "scored",
-           "shown_on_finder_corner": {k: v for k, v in rows["finder"].items() if k != "miss_px"},
-           "shown_on_live_corner_finder_refused": {k: v for k, v in rows["live"].items() if k != "miss_px"},
+           "shown_by_kind": {k: {kk: vv for kk, vv in v.items() if kk != "miss_px"} for k, v in rows.items()},
+           "ms_per_item": {"median": statistics.median(ms), "p90": sorted(ms)[int(0.9 * (len(ms) - 1))]} if (ms := [a["ms"] for a in ans.values() if "ms" in a]) else None,
            "no_click_distance_px": {k: ({"median": statistics.median(v["miss_px"]), "max": max(v["miss_px"])} if v["miss_px"] else None) for k, v in rows.items()}}
     SCORE.write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 

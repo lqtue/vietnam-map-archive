@@ -591,6 +591,75 @@ def propose():
     print(len(prop), "proposed;", len(sel), "page rows ->", CA.D / "side-finder.json")
 
 
+SEAM_LOOK_M = 100.0     # audit pairs with an estimated gap above this (m) put both their corners on the look page
+
+
+def seam_pairs(rows):
+    """Pairs of corners of two sheets on one ground point (control points within 50 m), as in report()."""
+    byg = [r for r in rows if r["ground"]]
+    out = []
+    for i, a in enumerate(byg):
+        for b in byg[i + 1:]:
+            if a["sid"] == b["sid"]:
+                continue
+            ga, gb = a["ground"], b["ground"]
+            if math.hypot((ga[0] - gb[0]) * 111320 * math.cos(math.radians(ga[1])), (ga[1] - gb[1]) * 110574) <= 50:
+                out.append((a, b))
+    return out
+
+
+def look():
+    """The one look page for Tuệ -> corner-audit-325/union.json (rows for corner_yn_325.py with CORNER_AUDIT_NAME=union CORNER_YN_MIN=-1).
+    Union of (a) corners where either finder moves the live corner by more than 6 px, (b) corners where the two finders differ by more than
+    3 px, (c) corners of the audit's worst seams (estimated gap over SEAM_LOOK_M). Shown: the side finder's corner where it answered, else the
+    corner-window finder's, else the live corner. prio = seam size in m (the larger of the corner's worst pair gap, audit or side finder, and its
+    own largest move), so the list starts with the corners that matter most."""
+    rows = json.loads(RUN.read_text())
+    gap = {}                                                       # (sid, c) -> worst pair gap in m
+    ngap_audit = 0
+    for a, b in seam_pairs(rows):
+        for tag, ga in (("old", a["old_ok"] and b["old_ok"]), ("new", a["ok"] and b["ok"])):
+            if not ga:
+                continue
+            pa = (a["old_new"] if tag == "old" else a["new"]); pb = (b["old_new"] if tag == "old" else b["new"])
+            e = ((pa[0] - a["live"][0]) * a["mx"] - (pb[0] - b["live"][0]) * b["mx"], -(pa[1] - a["live"][1]) * a["my"] + (pb[1] - b["live"][1]) * b["my"])
+            g = math.hypot(*e)
+            if tag == "old" and g > SEAM_LOOK_M:
+                ngap_audit += 1
+                for r in (a, b):
+                    gap.setdefault((r["sid"], r["c"]), {})["c"] = True
+            for r in (a, b):
+                k = gap.setdefault((r["sid"], r["c"]), {}); k["g"] = max(k.get("g", 0.0), g)
+    out, why = [], {"a": 0, "b": 0, "c": 0}
+    for r in rows:
+        k = gap.get((r["sid"], r["c"]), {})
+        mv_side = r["d_px"] if r["ok"] else 0.0
+        mv_old = math.hypot(r["old_new"][0] - r["live"][0], r["old_new"][1] - r["live"][1]) if r["old_ok"] else 0.0
+        a_ = mv_side > 6 or mv_old > 6
+        b_ = "d_old_px" in r and r["d_old_px"] > 3
+        c_ = bool(k.get("c"))
+        if not (a_ or b_ or c_):
+            continue
+        for key, v in (("a", a_), ("b", b_), ("c", c_)):
+            why[key] += v
+        if r["ok"]:
+            pos, kind = r["new"], "side"
+        elif r["old_ok"]:
+            pos, kind = r["old_new"], "window"
+        else:
+            pos, kind = r["live"], "live"
+        m = max(mv_side * r["mx"] if r["ok"] else 0.0, mv_old * r["mx"], k.get("g", 0.0))
+        d = math.hypot(pos[0] - r["live"][0], pos[1] - r["live"][1])
+        out.append(dict(sid=r["sid"], name=r["name"], c=r["c"], live=r["live"], ok=kind != "live", new=pos, d_px=d, kind=kind, prio=round(m, 1),
+                        in_a=a_, in_b=b_, in_c=c_))
+    out.sort(key=lambda r: -r["prio"])
+    (CA.D / "union.json").write_text(json.dumps(out))
+    kinds = {k: sum(r["kind"] == k for r in out) for k in ("side", "window", "live")}
+    print(f"union: {len(out)} corners (a {why['a']}, b {why['b']}, c {why['c']}); shown on {kinds}; "
+          f"audit seam pairs over {SEAM_LOOK_M:.0f} m (both audit answers): {ngap_audit}; sheets {len({r['sid'] for r in out})}")
+    print("prio m: ", [r["prio"] for r in out[:5]], "...", [r["prio"] for r in out[-3:]])
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     live = load_live()
@@ -600,7 +669,7 @@ if __name__ == "__main__":
         ids = dv if a == ["dev"] else ho if a == ["heldout"] else sorted(live) if a == ["all"] else \
             [i for i in sorted(live) if i not in dv and i not in ho] if a == ["rest"] else a
         fetch(ids)
-    elif cmd in ("heldout", "run", "report", "overlay", "propose"):
+    elif cmd in ("heldout", "run", "report", "overlay", "propose", "look"):
         globals()[cmd]()
     elif cmd == "dev":
         ids = [i for i in dev_set() if have_all(i)]

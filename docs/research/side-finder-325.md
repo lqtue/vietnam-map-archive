@@ -116,3 +116,54 @@ development ones. The finder was tuned for coverage on the development sheets; t
 The median (2.9 px) is also what the development set gave (3.4 px against the same kind of clicks): it sits at the clicks' own
 noise, so the 2 px bar was tight for this truth.
 
+
+### Run over all live sheets (9 December)
+Strips: 3,488 fetched (218 sheets x 16), tile host only, no Worker call; the fetch was one process, cached files skipped. Finder frozen
+(parameters unchanged since the freeze commit b95c3e8d); development check re-run first and reproduces the written figures (105 of 128, median
+3.4 px against clicks). `side_finder_325.py run` (3 workers, 1 min 46 s), then `report`, `overlay`, `propose`, `look`. Files (git-ignored):
+`work/indochine-100k/side-strips-325/{run.json,report.txt,moved12.png,proposed-corrections.json}`.
+
+| | side finder | corner-window finder (audit) |
+|---|---|---|
+| Corners answered / refused (of 872) | **627 (72%)** / 245 | 391 (45%) / 481 |
+| Sheets with all 4 corners answered / none | 115 / 9 | not counted |
+| New minus live, answered: median, p90, p99, max (px) | 2.8, 9.9, 35.6, 80.8 | 2.6, 11.0, 35.6, 49.6 |
+| In metres: median, p90, max | 24, 84, 684 | 22, 92, 709 |
+| Moved over 3 / 6 / 10 / 20 px | 290 / 123 / 62 / 21 | 167 / 80 / 48 / 10 |
+| Sheets with a corner moved over 6 px | 62 | 50 |
+| Shared-point pairs with both corners answered | 559 of 844 (217 with one side only) | 310 |
+| Estimated gap before moving, m: median / p90 / max | 42 / 144 / 637 | 37 / 148 / 665 |
+| Pairs over 50 / 100 / 200 m | 240 / 93 / 28 | 128 / 59 / 19 |
+| Gap after moving both corners to the finder's points | 0 by construction | 0 by construction |
+
+"After" is not an independent measure (both corners then sit on one grid corner); it says what moving would close, and only where the
+finder answered on both sides. Refusals (245 corners): 266 side-readings "no line has map inside and none outside", 10 "no line seen in 3
+pieces", 6 side-readings from a failed squareness check (adjacent sides 0.0066-0.0069 against the 0.006 limit); none from the 90 px or frame-size
+checks. Where both finders answer (352 corners) they differ by a median of 1.2 px, p90 3.3, max 49.8; over 3 px on 43, over 6 px on 20. The side
+finder answers 275 corners the audit refused; it refuses 39 the audit answered.
+By eye on `moved12.png` (12 random corners moved over 6 px, live red, side finder green): in 7 of 12 the green cross is clearly on the
+crossing of the map's own edge lines and the red one is off it; in 5 (Thanh-Hoa (E) SW, Phat-Diêm (W) NE, Phat-Diêm (E) NW, Thanh-Hoa (W) NE,
+Nam-Dinh (E) SW) the two crosses sit on different lines of a double or washed frame and I make no call. Two of the top answers move 74-81 px (Pa-Kha (E) NE 80.8 px, Pha-Lane (W) NW
+73.5 px); these are not looked at yet and may be wrong answers that were not refused, as Lai-Châu (E) NW (27 px, wrong on the held-out set) is
+again in the list. The side finder's p99 and max are larger than the audit's: its corner needs a person.
+
+### The look page for Tuệ (port 8823, not started)
+`python3 scripts/indochine100k/side_finder_325.py look` writes `corner-audit-325/union.json`; `corner_yn_325.py draw` makes the items.
+Union of (a) corners where either finder moves the live corner by more than 6 px (143), (b) corners where the two finders differ by more than
+3 px (43), (c) both corners of every audit seam pair with an estimated gap over 100 m (59 pairs; 93 corners); with overlaps **208 corners on 107
+sheets**, under the 250 aim. Shown: side finder's corner (198), else the audit's (10), else the live corner (0). Plants: 21 (10%, 6 to 15 px off,
+each inserted 8 to 40 places after its source item); **229 items**. Order: seam size, largest first (a corner's worst pair gap by either finder
+or its own largest move, in m), so the corners that matter most come first. Keys as on the audit page: `y` cross on the centre of the map's
+own edge-line crossing; `n` then click the right spot and Enter; `s` can't tell; `z` undo; an accepted plant (`y`) voids the sitting. Time per
+item is logged in ms. Estimate 15 to 25 minutes (y/n about 1.4 s, clicks about 9 s; if 40% are `n`, about 18 minutes).
+Start: `CORNER_AUDIT_NAME=union CORNER_YN_PORT=8823 python3 scripts/indochine100k/corner_yn_325.py page` (items already drawn in
+`corner-audit-325/yn-union/`; run `score` after). Smoke-tested on port 8899 with a copy of the draw (answers, a refused "n" without a click, undo,
+a plant answered `y` voiding the score, ms logged) and stopped; its files were deleted. Nothing proposed moves without his answers and a yes.
+
+### Departures
+- Finder logic and parameters unchanged. No bug in `run`, `report`, `overlay` or `propose` stopped the run.
+- Added after the freeze (not finder logic): the `look` command and `seam_pairs` helper in `side_finder_325.py`; in `corner_yn_325.py` an
+  ordering by seam size with plants spread after their source item (only when the rows carry `prio`), a `kind` field for the score, and time
+  logged in ms in place of seconds to one decimal. The audit page's own draw (`yn/`, 713 items) is unchanged and was not started.
+- Seam pairs: as in the audit, 844 pairs are not 844 seams (a four-way junction gives six).
+- Fetch: one background process, 3,488 crops in all (dev and held-out sets fetched earlier by the same command, nothing fetched twice).
