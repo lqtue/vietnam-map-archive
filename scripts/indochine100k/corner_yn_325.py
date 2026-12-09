@@ -21,7 +21,7 @@ SRC = D / "crops"
 SEED_WIN, SEED_PLANT, FRAC = 20261209, 20261210, 0.10
 S, WIN, JIT = 600, 200, 40            # source window, shown window, off-centre jitter (px)
 PLANT_LO, PLANT_HI = 6.0, 15.0        # a plant sits this many px from the corner it replaces
-PORT = 8822
+PORT = int(os.environ.get("CORNER_YN_PORT", 8822))
 
 
 def sha(p):
@@ -41,7 +41,7 @@ def draw():
     if ITEMS.exists() or ANSWERS.exists():
         sys.exit("items or answers exist; the draw is made once")
     rows = json.loads((D / f"{NAME}.json").read_text())
-    flagged = [r for r in rows if (not r["ok"]) or r["d_px"] > 3.0]
+    flagged = [r for r in rows if (not r["ok"]) or r["d_px"] > float(os.environ.get("CORNER_YN_MIN", 3.0))]   # the side-finder page sets CORNER_YN_MIN=-1 (its rows are already chosen)
     rng = random.Random(SEED_WIN)
     items = []
     for r in flagged:

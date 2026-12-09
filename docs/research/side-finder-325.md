@@ -101,4 +101,18 @@ answers and his yes, and a fresh live read first.
 To be listed in the Result section below.
 
 ## Result
-(written after the held-out read)
+
+### Held-out check (9 December, run once after the freeze commit b95c3e8d)
+33 sheets, 132 corners, truth = Tuệ's clicks. Answered 77 (**58%**), refused 55. On the 77 answers: median **2.92 px**, 90th percentile
+5.85 px, worst **26.8 px**, six above 6 px. Bars: median at most 2 px **fail**; none above 6 px **fail**; coverage at least 80%
+**fail**. All three bars fail. Per the rule the finder's corners are a "look here" list only: nothing moves because of them.
+The six above 6 px (px against the click): Lai-Châu (E) NW 26.8 (the finder sits 26 px inside the map corner, on a line well inside
+the thick edge; a wrong answer it did not refuse); Vientiane Ban Keun NW 15.8 and NE 11.3 (thick black outer band plus a thin
+inner line; Tuệ's click is on the thin inner line, the finder on the band's inner edge, about 11 px out); Bong - Son (W) SE 7.9;
+Phan - Rang (E) SW 7.1; Luc- An - Chau (W) SW 6.7. Looked at after the score; nothing changed.
+Coverage fell from 82% on the development set to 58%: most refusals are sides with blank ground or sea without wash along the
+whole side ("no line has map inside and none outside"), and the held-out sheets are more coastal and mountain-edge than the
+development ones. The finder was tuned for coverage on the development sheets; this is the honest held-out figure.
+The median (2.9 px) is also what the development set gave (3.4 px against the same kind of clicks): it sits at the clicks' own
+noise, so the 2 px bar was tight for this truth.
+

@@ -435,6 +435,162 @@ def summarize(rows, label):
     return out
 
 
+# ---------------------------------------------------------------- held-out, run, report, overlay, proposal, page rows
+RUN = D / "run.json"
+
+
+def heldout_set():
+    dv = set(dev_set())
+    return [i for i in heldout_ids() if i not in dv]
+
+
+def heldout():
+    """The held-out check, run once after the freeze commit: finder against Tuệ's clicks on the sheets kept back."""
+    ids = heldout_set()
+    assert all(have_all(i) for i in ids), "fetch heldout first"
+    rows = score(ids, "heldout")
+    res = summarize(rows, "heldout")
+    res["bars"] = dict(median_le_2=bool(res["median_click_px"] <= 2), none_over_6=bool(res["over6"] == 0), coverage_ge_80pct=bool(res["coverage"] >= 0.8))
+    worst = sorted((r for r in rows if "dclick" in r), key=lambda r: -r["dclick"])[:6]
+    res["worst"] = [dict(name=r["name"], c=r["c"], px=round(r["dclick"], 1)) for r in worst]
+    (D / "heldout.json").write_text(json.dumps(dict(summary=res, rows=rows), indent=1))
+    print(json.dumps(res, indent=1))
+
+
+def run():
+    """Every live sheet -> run.json (one row per corner)."""
+    from multiprocessing import Pool
+    live = load_live()
+    ids = sorted(live)
+    miss = [i for i in ids if not have_all(i)]
+    if miss:
+        sys.exit(f"{len(miss)} sheets lack strips: fetch first")
+    old = {(r["sid"], r["c"]): r for r in json.loads((CA.D / "audit.json").read_text())}
+    with Pool(3) as pool:
+        results = pool.map(find_sheet, ids, chunksize=2)
+    rows = []
+    for sid, res in zip(ids, results):
+        (mx, my), gr = CA.scales_and_ground(sid)
+        for c_ in CORNERS:
+            r = res["corners"][c_]; lx, ly = live[sid]["corners"][c_]; o = old[(sid, c_)]
+            row = dict(sid=sid, name=live[sid]["name"], c=c_, live=[lx, ly], ok=r["ok"], why=r["why"], mx=mx, my=my, ground=gr[c_],
+                       old_ok=o["ok"], old_new=o.get("new"))
+            if r["ok"]:
+                dx, dy = r["x"] - lx, r["y"] - ly
+                row.update(new=[r["x"], r["y"]], dx=dx, dy=dy, d_px=float(np.hypot(dx, dy)), d_m=float(np.hypot(dx * mx, dy * my)))
+                if o["ok"]:
+                    row["d_old_px"] = float(np.hypot(r["x"] - o["new"][0], r["y"] - o["new"][1]))
+            rows.append(row)
+    RUN.write_text(json.dumps(rows))
+    print(len(rows), "corners ->", RUN)
+
+
+def report():
+    import math, collections
+    rows = json.loads(RUN.read_text()); live = load_live()
+    out = []; W = out.append
+    n = len(rows); ans = [r for r in rows if r["ok"]]; ref = [r for r in rows if not r["ok"]]
+    W(f"sheets {len({r['sid'] for r in rows})}; corners {n}; answered {len(ans)} ({100 * len(ans) / n:.0f}%); refused {len(ref)}")
+    why = collections.Counter()
+    for r in ref:
+        for part in r["why"].split(";"):
+            q = part.strip(); why[q.split(": ", 1)[-1]] += 1
+    W("refusal reasons: " + "; ".join(f"{k}: {v}" for k, v in why.most_common()))
+    sh_all = collections.Counter(r["sid"] for r in ans)
+    W(f"sheets with all 4 corners answered {sum(1 for v in sh_all.values() if v == 4)}; with none {len(live) - len(sh_all)}")
+    dp = [r["d_px"] for r in ans]; dm = [r["d_m"] for r in ans]
+    W(f"|new - live| px: median {np.median(dp):.1f}, p90 {CA.pct(dp, .9):.1f}, p99 {CA.pct(dp, .99):.1f}, max {max(dp):.1f}")
+    W(f"|new - live| m:  median {np.median(dm):.1f}, p90 {CA.pct(dm, .9):.1f}, max {max(dm):.1f}")
+    W(f"moved over 3 / 6 / 10 / 20 px: {sum(v > 3 for v in dp)} / {sum(v > 6 for v in dp)} / {sum(v > 10 for v in dp)} / {sum(v > 20 for v in dp)}; over 100 m: {sum(v > 100 for v in dm)}")
+    W(f"sheets with a corner moved over 6 px: {len({r['sid'] for r in ans if r['d_px'] > 6})}")
+    both = [r for r in ans if "d_old_px" in r]
+    do = [r["d_old_px"] for r in both]
+    W(f"corner-window finder (audit) answered {sum(r['old_ok'] for r in rows)}; both finders answer {len(both)}: |new - old| median {np.median(do):.1f}, p90 {CA.pct(do, .9):.1f}, max {max(do):.1f}; over 3 px: {sum(v > 3 for v in do)}; over 6 px: {sum(v > 6 for v in do)}")
+    W(f"new answers where the audit refused: {sum(1 for r in ans if not r['old_ok'])}; audit answered, new refuses: {sum(1 for r in ref if r['old_ok'])}")
+    W("")
+    W("worst corner per sheet, top 20 (px / m):")
+    worst = {}
+    for r in ans:
+        if r["sid"] not in worst or r["d_px"] > worst[r["sid"]]["d_px"]:
+            worst[r["sid"]] = r
+    for r in sorted(worst.values(), key=lambda r: -r["d_px"])[:20]:
+        W(f"  {r['name']:26} {r['c']}  {r['d_px']:6.1f} px  {r['d_m']:6.0f} m   (dx {r['dx']:+.1f}, dy {r['dy']:+.1f})")
+    # seams
+    byg = [r for r in rows if r["ground"]]
+    pairs = []
+    for i, a in enumerate(byg):
+        for b in byg[i + 1:]:
+            if a["sid"] == b["sid"]:
+                continue
+            ga, gb = a["ground"], b["ground"]
+            d = math.hypot((ga[0] - gb[0]) * 111320 * math.cos(math.radians(ga[1])), (ga[1] - gb[1]) * 110574)
+            if d <= 50:
+                pairs.append((a, b))
+    gap = []
+    for a, b in pairs:
+        if a["ok"] and b["ok"]:
+            e = ((a["dx"] * a["mx"]) - (b["dx"] * b["mx"]), -(a["dy"] * a["my"]) + (b["dy"] * b["my"]))
+            gap.append(math.hypot(*e))
+    one = sum(1 for a, b in pairs if a["ok"] != b["ok"])
+    W("")
+    W(f"shared corner points: {len(pairs)} pairs; both corners answered by the new finder: {len(gap)}; only one answered: {one}")
+    if gap:
+        W(f"gap at those corners before moving (estimate: difference of the two corners' errors), m: median {np.median(gap):.0f}, p90 {CA.pct(gap, .9):.0f}, max {max(gap):.0f}; over 50 m: {sum(v > 50 for v in gap)}; over 100 m: {sum(v > 100 for v in gap)}; over 200 m: {sum(v > 200 for v in gap)}")
+        W("gap after moving both corners to the new points: 0 at the corner (both sit on the one grid corner); not an independent measure")
+    # corners the audit's finder answered on both for comparison of its seam estimate
+    gap_old = []
+    for a, b in pairs:
+        if a["old_ok"] and b["old_ok"]:
+            ea = ((a["old_new"][0] - a["live"][0]) * a["mx"], -(a["old_new"][1] - a["live"][1]) * a["my"])
+            eb = ((b["old_new"][0] - b["live"][0]) * b["mx"], -(b["old_new"][1] - b["live"][1]) * b["my"])
+            gap_old.append(math.hypot(ea[0] - eb[0], ea[1] - eb[1]))
+    W(f"for comparison, the audit's finder: {len(gap_old)} pairs, median {np.median(gap_old):.0f} m, p90 {CA.pct(gap_old, .9):.0f} m")
+    txt = "\n".join(out)
+    (D / "report.txt").write_text(txt + "\n"); print(txt)
+
+
+def overlay():
+    import random
+    from PIL import Image, ImageDraw
+    rows = [r for r in json.loads(RUN.read_text()) if r["ok"] and r["d_px"] > 6]
+    rows = random.Random(20261209).sample(rows, 12)
+    half, scale = 100, 3
+    tiles = []
+    for r in rows:
+        sid, c_ = r["sid"], r["c"]
+        im = Image.open(CA.CROPS / f"{sid}_{c_}.png").convert("RGB"); x0, y0 = json.loads((CA.CROPS / f"{sid}_{c_}.json").read_text())
+        mx_, my_ = (r["live"][0] + r["new"][0]) / 2, (r["live"][1] + r["new"][1]) / 2
+        ox, oy = int(min(max(0, mx_ - x0 - half), 600 - 2 * half)), int(min(max(0, my_ - y0 - half), 600 - 2 * half))
+        t = im.crop((ox, oy, ox + 2 * half, oy + 2 * half)).resize((2 * half * scale, 2 * half * scale), Image.LANCZOS)
+        d = ImageDraw.Draw(t)
+        for (x, y), col in ((r["live"], (230, 0, 0)), (r["new"], (0, 190, 0))):
+            X, Y = (x - x0 - ox) * scale, (y - y0 - oy) * scale
+            d.line([X - 14, Y, X + 14, Y], fill=col, width=2); d.line([X, Y - 14, X, Y + 14], fill=col, width=2)
+        d.rectangle([0, 0, 2 * half * scale, 16], fill=(255, 255, 255))
+        d.text((4, 2), f"{r['name']} {c_}: {r['d_px']:.0f} px, {r['d_m']:.0f} m", fill=(0, 0, 0))
+        tiles.append(t)
+    cols = 4; rws = 3
+    Wd = Image.new("RGB", (cols * 2 * half * scale, rws * 2 * half * scale), "white")
+    for i, t in enumerate(tiles):
+        Wd.paste(t, ((i % cols) * 2 * half * scale, (i // cols) * 2 * half * scale))
+    path = D / "moved12.png"; Wd.save(path); print(path, Wd.size)
+
+
+def propose():
+    """proposed-corrections.json (every answered corner) and side-finder.json (the rows the yes/no page draws from)."""
+    rows = json.loads(RUN.read_text())
+    prop = [dict(sheet=r["sid"], name=r["name"], corner=r["c"], live_px=[round(v, 1) for v in r["live"]], new_px=[round(v, 1) for v in r["new"]],
+                 distance_px=round(r["d_px"], 1), distance_m=round(r["d_m"], 1), old_finder_px=([round(v, 1) for v in r["old_new"]] if r["old_ok"] else None),
+                 on_page=bool(r["d_px"] > 6 or ("d_old_px" in r and r["d_old_px"] > 3)))
+            for r in rows if r["ok"]]
+    (D / "proposed-corrections.json").write_text(json.dumps(dict(
+        note="PROPOSAL ONLY. Needs Tuệ's page answers and his yes; read the live annotations afresh before any write. Nothing was written to Allmaps, Supabase or the site.",
+        snapshot="work/indochine-100k/first-325/live-after-write-2026-12-07.json", corrections=prop), indent=1))
+    sel = [r for r in rows if r["ok"] and (r["d_px"] > 6 or ("d_old_px" in r and r["d_old_px"] > 3))]
+    (CA.D / "side-finder.json").write_text(json.dumps(sel))
+    print(len(prop), "proposed;", len(sel), "page rows ->", CA.D / "side-finder.json")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     live = load_live()
@@ -444,6 +600,8 @@ if __name__ == "__main__":
         ids = dv if a == ["dev"] else ho if a == ["heldout"] else sorted(live) if a == ["all"] else \
             [i for i in sorted(live) if i not in dv and i not in ho] if a == ["rest"] else a
         fetch(ids)
+    elif cmd in ("heldout", "run", "report", "overlay", "propose"):
+        globals()[cmd]()
     elif cmd == "dev":
         ids = [i for i in dev_set() if have_all(i)]
         rows = score(ids, "dev")

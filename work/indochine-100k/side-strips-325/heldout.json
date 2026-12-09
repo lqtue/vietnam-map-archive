@@ -1,0 +1,1285 @@
+{
+ "summary": {
+  "set": "heldout",
+  "sheets": 33,
+  "corners": 132,
+  "answered": 77,
+  "coverage": 0.5833333333333334,
+  "with_click": 77,
+  "median_click_px": 2.923295707882405,
+  "p90_click_px": 5.853905547226243,
+  "max_click_px": 26.843101643172407,
+  "over6": 6,
+  "bars": {
+   "median_le_2": false,
+   "none_over_6": false,
+   "coverage_ge_80pct": false
+  },
+  "worst": [
+   {
+    "name": "Lai-Ch\u00e2u (E)",
+    "c": "NW",
+    "px": 26.8
+   },
+   {
+    "name": "Vientiane Ban Keun",
+    "c": "NW",
+    "px": 15.8
+   },
+   {
+    "name": "Vientiane Ban Keun",
+    "c": "NE",
+    "px": 11.3
+   },
+   {
+    "name": "Bong - Son (W)",
+    "c": "SE",
+    "px": 7.9
+   },
+   {
+    "name": "Phan - Rang (E)",
+    "c": "SW",
+    "px": 7.1
+   },
+   {
+    "name": "Luc- An - Chau (W)",
+    "c": "SW",
+    "px": 6.7
+   }
+  ]
+ },
+ "rows": [
+  {
+   "sid": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+   "name": "Battambang (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 302.48408992919127,
+   "y": 607.3556522401557,
+   "dlive": 0.8059324383351286,
+   "dclick": 0.8059324383351286
+  },
+  {
+   "sid": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+   "name": "Battambang (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4725.097967013576,
+   "y": 601.7452800963077,
+   "dlive": 3.1084211179536627,
+   "dclick": 3.1084211179536627
+  },
+  {
+   "sid": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+   "name": "Battambang (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4731.660830436832,
+   "y": 6481.820951031383,
+   "dlive": 4.260273922515674,
+   "dclick": 4.260273922515674
+  },
+  {
+   "sid": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+   "name": "Battambang (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 311.772882956786,
+   "y": 6488.127150244166,
+   "dlive": 3.7750248992818416,
+   "dclick": 3.7750248992818416
+  },
+  {
+   "sid": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+   "name": "Lai-Ch\u00e2u (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 236.4099433848783,
+   "y": 522.8028112843634,
+   "dlive": 27.039928409565217,
+   "dclick": 26.843101643172407
+  },
+  {
+   "sid": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+   "name": "Lai-Ch\u00e2u (E)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4636.233706431955,
+   "y": 523.2903814704779,
+   "dlive": 4.296742005119376,
+   "dclick": 5.295541029914983
+  },
+  {
+   "sid": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+   "name": "Lai-Ch\u00e2u (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4633.148042864114,
+   "y": 6411.405685923735,
+   "dlive": 3.528740745376051,
+   "dclick": 4.079293983106212
+  },
+  {
+   "sid": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+   "name": "Lai-Ch\u00e2u (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 208.47820081918962,
+   "y": 6408.968591316097,
+   "dlive": 4.9174082419528,
+   "dclick": 4.595441921101846
+  },
+  {
+   "sid": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+   "name": "Lao - Kay (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 391.3471640895681,
+   "y": 555.0071730233303,
+   "dlive": 2.0369748281877786,
+   "dclick": 3.077220225819906
+  },
+  {
+   "sid": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+   "name": "Lao - Kay (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+   "name": "Lao - Kay (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+   "name": "Lao - Kay (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 391.551152717969,
+   "y": 6443.734665167056,
+   "dlive": 0.6116959147305613,
+   "dclick": 1.5736827278826049
+  },
+  {
+   "sid": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+   "name": "Ma-Li-Po",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; left: no line has map inside and none outside"
+  },
+  {
+   "sid": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+   "name": "Ma-Li-Po",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+   "name": "Ma-Li-Po",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4743.24970220134,
+   "y": 6479.174630818981,
+   "dlive": 1.2618444892192735,
+   "dclick": 2.923295707882405
+  },
+  {
+   "sid": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+   "name": "Ma-Li-Po",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+   "name": "Cao -Bang (E)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+   "name": "Cao -Bang (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+   "name": "Cao -Bang (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4698.63767627697,
+   "y": 6776.73226788396,
+   "dlive": 6.310010399006336,
+   "dclick": 2.8056940004086957
+  },
+  {
+   "sid": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+   "name": "Cao -Bang (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 277.1462725542699,
+   "y": 6775.7506579598485,
+   "dlive": 3.38524541489122,
+   "dclick": 5.435892244628515
+  },
+  {
+   "sid": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+   "name": "Phong -Saly (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 196.7858669161943,
+   "y": 591.749682502242,
+   "dlive": 3.914308155713031,
+   "dclick": 1.9180656059218728
+  },
+  {
+   "sid": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+   "name": "Phong -Saly (E)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4612.5336420308095,
+   "y": 592.114632570242,
+   "dlive": 1.8419043027401785,
+   "dclick": 2.180927491727895
+  },
+  {
+   "sid": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+   "name": "Phong -Saly (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4620.3974296916,
+   "y": 6474.141378391728,
+   "dlive": 2.546546719060698,
+   "dclick": 1.900637956713964
+  },
+  {
+   "sid": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+   "name": "Phong -Saly (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 200.09391780339968,
+   "y": 6470.301603359234,
+   "dlive": 2.696116265438051,
+   "dclick": 4.105012492952247
+  },
+  {
+   "sid": "910f8bed-20da-4633-9130-65bb73f1dafe",
+   "name": "Ban - Tur (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 280.73244683498723,
+   "y": 682.5675401160547,
+   "dlive": 2.75662463378681,
+   "dclick": 3.3164748558546884
+  },
+  {
+   "sid": "910f8bed-20da-4633-9130-65bb73f1dafe",
+   "name": "Ban - Tur (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4709.798493095278,
+   "y": 659.7118436846505,
+   "dlive": 1.3038219684548475,
+   "dclick": 0.3516235127610947
+  },
+  {
+   "sid": "910f8bed-20da-4633-9130-65bb73f1dafe",
+   "name": "Ban - Tur (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4736.795360300117,
+   "y": 6567.941833434045,
+   "dlive": 3.6762508293051943,
+   "dclick": 3.7470565370224445
+  },
+  {
+   "sid": "910f8bed-20da-4633-9130-65bb73f1dafe",
+   "name": "Ban - Tur (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 310.83511840534595,
+   "y": 6587.3340497001955,
+   "dlive": 2.608589107649247,
+   "dclick": 3.5316903223438527
+  },
+  {
+   "sid": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+   "name": "Tu - L\u00ea (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 289.910594394789,
+   "y": 722.815846185847,
+   "dlive": 2.9164142981140517,
+   "dclick": 4.085947720679742
+  },
+  {
+   "sid": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+   "name": "Tu - L\u00ea (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+   "name": "Tu - L\u00ea (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+   "name": "Tu - L\u00ea (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 277.7467945837101,
+   "y": 6627.773953959813,
+   "dlive": 4.291522723234309,
+   "dclick": 2.24040040079211
+  },
+  {
+   "sid": "737a720f-65f9-4649-bf14-449237014ba2",
+   "name": "Song- Khone (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 528.3868581292642,
+   "y": 600.6138072765314,
+   "dlive": 2.2817976730873104,
+   "dclick": 1.7259739476144889
+  },
+  {
+   "sid": "737a720f-65f9-4649-bf14-449237014ba2",
+   "name": "Song- Khone (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4965.149285316513,
+   "y": 614.0760396176507,
+   "dlive": 2.241089086047532,
+   "dclick": 2.241089086047532
+  },
+  {
+   "sid": "737a720f-65f9-4649-bf14-449237014ba2",
+   "name": "Song- Khone (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4934.781428814758,
+   "y": 6527.641082140506,
+   "dlive": 1.8176307612996474,
+   "dclick": 1.8176307612996474
+  },
+  {
+   "sid": "737a720f-65f9-4649-bf14-449237014ba2",
+   "name": "Song- Khone (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 500.0677099969194,
+   "y": 6512.042983082523,
+   "dlive": 4.043550030511835,
+   "dclick": 4.043550030511835
+  },
+  {
+   "sid": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+   "name": "Vientiane Ban Keun",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 132.38735621007285,
+   "y": 634.4044156051266,
+   "dlive": 4.339632421654562,
+   "dclick": 15.796704102860412
+  },
+  {
+   "sid": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+   "name": "Vientiane Ban Keun",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 7537.250477018949,
+   "y": 623.3664487032943,
+   "dlive": 9.046108302733098,
+   "dclick": 11.268301575634863
+  },
+  {
+   "sid": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+   "name": "Vientiane Ban Keun",
+   "c": "SE",
+   "ok": false,
+   "why": "bottom: no line has map inside and none outside"
+  },
+  {
+   "sid": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+   "name": "Vientiane Ban Keun",
+   "c": "SW",
+   "ok": false,
+   "why": "bottom: no line has map inside and none outside"
+  },
+  {
+   "sid": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+   "name": "Y\u00ean - Minh (W)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+   "name": "Y\u00ean - Minh (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+   "name": "Y\u00ean - Minh (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4832.824720361215,
+   "y": 6503.1404290067,
+   "dlive": 4.30400215948676,
+   "dclick": 3.373867084489726
+  },
+  {
+   "sid": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+   "name": "Y\u00ean - Minh (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 412.1481222592348,
+   "y": 6508.726529627959,
+   "dlive": 2.2782905293723608,
+   "dclick": 2.267658382764634
+  },
+  {
+   "sid": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+   "name": "Phong -Saly (W)",
+   "c": "NW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+   "name": "Phong -Saly (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4813.229260208244,
+   "y": 664.0396506610904,
+   "dlive": 0.23266374450941535,
+   "dclick": 3.2295036255553558
+  },
+  {
+   "sid": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+   "name": "Phong -Saly (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4832.535742435418,
+   "y": 6548.127235302969,
+   "dlive": 2.623668207327445,
+   "dclick": 2.5824756048476982
+  },
+  {
+   "sid": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+   "name": "Phong -Saly (W)",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+   "name": "Poulo-Gambir",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 338.36398063880944,
+   "y": 596.6641508586031,
+   "dlive": 2.455504189295771,
+   "dclick": 2.455504189295771
+  },
+  {
+   "sid": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+   "name": "Poulo-Gambir",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+   "name": "Poulo-Gambir",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+   "name": "Poulo-Gambir",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 325.56165557881957,
+   "y": 6498.191345341646,
+   "dlive": 3.240392272374965,
+   "dclick": 2.2347573107466125
+  },
+  {
+   "sid": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+   "name": "Phan - Rang (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 273.3851665134557,
+   "y": 540.9685888883428,
+   "dlive": 1.1009823451525662,
+   "dclick": 1.147250910131378
+  },
+  {
+   "sid": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+   "name": "Phan - Rang (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+   "name": "Phan - Rang (E)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+   "name": "Phan - Rang (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 295.8476257852002,
+   "y": 6999.057934238116,
+   "dlive": 9.130944036241347,
+   "dclick": 7.0595788550668805
+  },
+  {
+   "sid": "683dad2d-faea-45f8-a848-aafc9bba2736",
+   "name": "Luc- An - Chau (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 304.16490922695834,
+   "y": 512.614244415424,
+   "dlive": 2.6549657655774785,
+   "dclick": 1.3955334439989813
+  },
+  {
+   "sid": "683dad2d-faea-45f8-a848-aafc9bba2736",
+   "name": "Luc- An - Chau (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "683dad2d-faea-45f8-a848-aafc9bba2736",
+   "name": "Luc- An - Chau (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "683dad2d-faea-45f8-a848-aafc9bba2736",
+   "name": "Luc- An - Chau (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 318.0973373062011,
+   "y": 6405.148854471351,
+   "dlive": 5.423060702354919,
+   "dclick": 6.7310142661508445
+  },
+  {
+   "sid": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+   "name": "Keng-Kabao",
+   "c": "NW",
+   "ok": false,
+   "why": "left: no line seen in 3 pieces"
+  },
+  {
+   "sid": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+   "name": "Keng-Kabao",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 5363.981162431979,
+   "y": 644.2463259901951,
+   "dlive": 1.6097696927966596,
+   "dclick": 2.2464049742188394
+  },
+  {
+   "sid": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+   "name": "Keng-Kabao",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 5381.665294560929,
+   "y": 6552.17917825291,
+   "dlive": 1.3539121850909797,
+   "dclick": 0.3796479649086529
+  },
+  {
+   "sid": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+   "name": "Keng-Kabao",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line seen in 3 pieces"
+  },
+  {
+   "sid": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+   "name": "Tourane (E)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+   "name": "Tourane (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+   "name": "Tourane (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4636.599658422985,
+   "y": 6400.908478398587,
+   "dlive": 0.9927771043826421,
+   "dclick": 1.0885417883373605
+  },
+  {
+   "sid": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+   "name": "Tourane (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 216.91181740616418,
+   "y": 6419.686323653172,
+   "dlive": 4.152592909309261,
+   "dclick": 3.7974192628833072
+  },
+  {
+   "sid": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+   "name": "Thanh-Ba (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 359.9969942022178,
+   "y": 603.3895244331056,
+   "dlive": 2.0346289901792547,
+   "dclick": 2.4328510011690243
+  },
+  {
+   "sid": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+   "name": "Thanh-Ba (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+   "name": "Thanh-Ba (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+   "name": "Thanh-Ba (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 383.97281734707167,
+   "y": 6504.94915248438,
+   "dlive": 1.0511990285885444,
+   "dclick": 1.0511990285885444
+  },
+  {
+   "sid": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+   "name": "Muong -Soui (W)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+   "name": "Muong -Soui (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; right: no line has map inside and none outside"
+  },
+  {
+   "sid": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+   "name": "Muong -Soui (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+   "name": "Muong -Soui (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 355.77532877486743,
+   "y": 6606.565032796507,
+   "dlive": 3.648368614779271,
+   "dclick": 3.11948481420053
+  },
+  {
+   "sid": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+   "name": "Mahaxay (E)",
+   "c": "NW",
+   "ok": false,
+   "why": "left: no line seen in 3 pieces"
+  },
+  {
+   "sid": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+   "name": "Mahaxay (E)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4770.601868075155,
+   "y": 486.3859041302486,
+   "dlive": 3.530192062657179,
+   "dclick": 2.6303306784990608
+  },
+  {
+   "sid": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+   "name": "Mahaxay (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4773.375172514951,
+   "y": 6562.091657361186,
+   "dlive": 3.1541646477389613,
+   "dclick": 4.139090400971903
+  },
+  {
+   "sid": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+   "name": "Mahaxay (E)",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line seen in 3 pieces"
+  },
+  {
+   "sid": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+   "name": "Qui - Nhon",
+   "c": "NW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+   "name": "Qui - Nhon",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 5628.554176306457,
+   "y": 671.6918343037131,
+   "dlive": 5.628897059316338,
+   "dclick": 5.008403764786487
+  },
+  {
+   "sid": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+   "name": "Qui - Nhon",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 5622.299200064487,
+   "y": 6571.516683203183,
+   "dlive": 1.513191791647471,
+   "dclick": 2.349450161766279
+  },
+  {
+   "sid": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+   "name": "Qui - Nhon",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+   "name": "Porong (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 319.3643345214045,
+   "y": 575.8283330680723,
+   "dlive": 3.6397160614213586,
+   "dclick": 3.207730400589617
+  },
+  {
+   "sid": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+   "name": "Porong (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+   "name": "Porong (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+   "name": "Porong (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 303.3862363319614,
+   "y": 6462.633034632059,
+   "dlive": 4.906041487609063,
+   "dclick": 3.7100716820543633
+  },
+  {
+   "sid": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+   "name": "Bong - Son (W)",
+   "c": "NW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+   "name": "Bong - Son (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4699.10568971027,
+   "y": 588.4746091816744,
+   "dlive": 1.5290478944392116,
+   "dclick": 1.8839763491160735
+  },
+  {
+   "sid": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+   "name": "Bong - Son (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4695.581559234908,
+   "y": 6489.496395264763,
+   "dlive": 8.833888624459071,
+   "dclick": 7.876852017133567
+  },
+  {
+   "sid": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+   "name": "Bong - Son (W)",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  },
+  {
+   "sid": "a94ca672-522c-41db-af6b-079062652a28",
+   "name": "Ke-Bang (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 306.9834360218767,
+   "y": 503.9554347528854,
+   "dlive": 1.3711316407062706,
+   "dclick": 2.9837688512821767
+  },
+  {
+   "sid": "a94ca672-522c-41db-af6b-079062652a28",
+   "name": "Ke-Bang (E)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4738.8589997936815,
+   "y": 499.4733885208741,
+   "dlive": 2.372077984879805,
+   "dclick": 1.7055070738605642
+  },
+  {
+   "sid": "a94ca672-522c-41db-af6b-079062652a28",
+   "name": "Ke-Bang (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4739.873781571623,
+   "y": 6422.0891749464145,
+   "dlive": 1.4484371669681806,
+   "dclick": 1.9149891584737797
+  },
+  {
+   "sid": "a94ca672-522c-41db-af6b-079062652a28",
+   "name": "Ke-Bang (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 312.55624362174115,
+   "y": 6428.766666916094,
+   "dlive": 2.6687374569121713,
+   "dclick": 0.9471985678628642
+  },
+  {
+   "sid": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+   "name": "Poulo - Canton (E)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; left: no line has map inside and none outside"
+  },
+  {
+   "sid": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+   "name": "Poulo - Canton (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; right: no line has map inside and none outside"
+  },
+  {
+   "sid": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+   "name": "Poulo - Canton (E)",
+   "c": "SE",
+   "ok": false,
+   "why": "bottom: no line has map inside and none outside; right: no line has map inside and none outside"
+  },
+  {
+   "sid": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+   "name": "Poulo - Canton (E)",
+   "c": "SW",
+   "ok": false,
+   "why": "bottom: no line has map inside and none outside; left: no line has map inside and none outside"
+  },
+  {
+   "sid": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+   "name": "Lao -Bao (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 521.7025843780262,
+   "y": 621.2987957071144,
+   "dlive": 2.3179555119203212,
+   "dclick": 1.3324137274183738
+  },
+  {
+   "sid": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+   "name": "Lao -Bao (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+   "name": "Lao -Bao (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+   "name": "Lao -Bao (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 517.0036654983296,
+   "y": 6518.580032406251,
+   "dlive": 1.087987689423207,
+   "dclick": 1.1592161251633322
+  },
+  {
+   "sid": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+   "name": "Phu My (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 197.52501503754183,
+   "y": 479.0944925815853,
+   "dlive": 3.242290816492247,
+   "dclick": 3.9625036153776048
+  },
+  {
+   "sid": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+   "name": "Phu My (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+   "name": "Phu My (E)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+   "name": "Phu My (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 221.9074859399437,
+   "y": 6368.286661067767,
+   "dlive": 5.414077676722842,
+   "dclick": 5.914436972223664
+  },
+  {
+   "sid": "c657b26a-a144-492f-8c91-4b573e8955c9",
+   "name": "Phan - Rang (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 311.00178462997025,
+   "y": 672.50639777214,
+   "dlive": 4.603754112850868,
+   "dclick": 3.0406798760657088
+  },
+  {
+   "sid": "c657b26a-a144-492f-8c91-4b573e8955c9",
+   "name": "Phan - Rang (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4721.459539925395,
+   "y": 678.9018926995637,
+   "dlive": 2.9517923931102477,
+   "dclick": 1.2239022573365719
+  },
+  {
+   "sid": "c657b26a-a144-492f-8c91-4b573e8955c9",
+   "name": "Phan - Rang (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4715.907468623147,
+   "y": 7130.84944315095,
+   "dlive": 5.019394335970761,
+   "dclick": 3.9987328877500468
+  },
+  {
+   "sid": "c657b26a-a144-492f-8c91-4b573e8955c9",
+   "name": "Phan - Rang (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 304.6055526016633,
+   "y": 7118.5043177422185,
+   "dlive": 14.508325129798479,
+   "dclick": 2.576490113967382
+  },
+  {
+   "sid": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+   "name": "Saigon -Thu-Duc (W)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 457.9180981793986,
+   "y": 628.9265696959254,
+   "dlive": 3.2181749848685173,
+   "dclick": 0.9301824066413815
+  },
+  {
+   "sid": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+   "name": "Saigon -Thu-Duc (W)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4883.489802991509,
+   "y": 635.8987456168588,
+   "dlive": 2.49186102875626,
+   "dclick": 0.5201475152090093
+  },
+  {
+   "sid": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+   "name": "Saigon -Thu-Duc (W)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4872.785976556701,
+   "y": 6521.5219980194615,
+   "dlive": 2.6867038874283793,
+   "dclick": 1.712961505384246
+  },
+  {
+   "sid": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+   "name": "Saigon -Thu-Duc (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 458.2965507723403,
+   "y": 6516.14694178828,
+   "dlive": 5.297581824757403,
+   "dclick": 4.157531545996749
+  },
+  {
+   "sid": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+   "name": "Saravane (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 175.02599354840447,
+   "y": 460.81293475486194,
+   "dlive": 5.2219719276088155,
+   "dclick": 5.6851541676144075
+  },
+  {
+   "sid": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+   "name": "Saravane (E)",
+   "c": "NE",
+   "ok": true,
+   "why": "",
+   "x": 4595.804525973307,
+   "y": 446.25297468127457,
+   "dlive": 0.8433612696180462,
+   "dclick": 0.31969717621131805
+  },
+  {
+   "sid": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+   "name": "Saravane (E)",
+   "c": "SE",
+   "ok": true,
+   "why": "",
+   "x": 4608.279807376442,
+   "y": 6339.360760254169,
+   "dlive": 0.45655243827958764,
+   "dclick": 0.6977962600655542
+  },
+  {
+   "sid": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+   "name": "Saravane (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 188.93521180777626,
+   "y": 6346.363226395868,
+   "dlive": 3.9456359938489736,
+   "dclick": 3.360728520379549
+  },
+  {
+   "sid": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+   "name": "Poulo - Canton (W)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside"
+  },
+  {
+   "sid": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+   "name": "Poulo - Canton (W)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; right: no line has map inside and none outside"
+  },
+  {
+   "sid": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+   "name": "Poulo - Canton (W)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+   "name": "Poulo - Canton (W)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 371.7734341576982,
+   "y": 6485.371196498718,
+   "dlive": 1.3783532234975986,
+   "dclick": 2.313652803108066
+  },
+  {
+   "sid": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+   "name": "Bong - Son (E)",
+   "c": "NW",
+   "ok": true,
+   "why": "",
+   "x": 224.30354570036877,
+   "y": 560.458002890311,
+   "dlive": 2.726186938168913,
+   "dclick": 3.368694257789636
+  },
+  {
+   "sid": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+   "name": "Bong - Son (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+   "name": "Bong - Son (E)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+   "name": "Bong - Son (E)",
+   "c": "SW",
+   "ok": true,
+   "why": "",
+   "x": 256.49864470517326,
+   "y": 6463.832629219644,
+   "dlive": 6.995052394763127,
+   "dclick": 5.853905547226243
+  },
+  {
+   "sid": "e178b85b-4722-461c-b006-7a11b541dc58",
+   "name": "Ba -Xa (E)",
+   "c": "NW",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; left: no line has map inside and none outside"
+  },
+  {
+   "sid": "e178b85b-4722-461c-b006-7a11b541dc58",
+   "name": "Ba -Xa (E)",
+   "c": "NE",
+   "ok": false,
+   "why": "top: no line has map inside and none outside; right: no line has map inside and none outside"
+  },
+  {
+   "sid": "e178b85b-4722-461c-b006-7a11b541dc58",
+   "name": "Ba -Xa (E)",
+   "c": "SE",
+   "ok": false,
+   "why": "right: no line has map inside and none outside"
+  },
+  {
+   "sid": "e178b85b-4722-461c-b006-7a11b541dc58",
+   "name": "Ba -Xa (E)",
+   "c": "SW",
+   "ok": false,
+   "why": "left: no line has map inside and none outside"
+  }
+ ]
+}
