@@ -43,3 +43,10 @@ small blind sample is enough to measure what remains.
 **Words used (one term per thing).** georeference · residual · printed coordinates · grid cell · cataloguing error (was filing fault) ·
 systematic offset (was shift) · relief matching (was height fit) · feature check · acceptance criteria (was pass marks) · planted error ·
 unscorable sheet (was left sheet) · edge matching (was joins) · operator (the person) · abstain (was refuse).
+
+## Draft 8 (10 Dec): paragraphs split so each has one job
+- §4: **Storage** (IIIF + annotation, why one correction re-places an edition) split from step 2; **Scoring** split from step 5 (statistic, unscorable rule, marks set after the 223 m pilot).
+- §5.1: **Check of the model's readings** and **Effect of the grid** split from Grid cells.
+- §5.3: **Verdicts and their uncertainty**, **Two robustness checks**, **Pull toward the imagery window**, **Scope**.
+- §6: **Evidence from outside the fit** split from the opening; **Our steps are poorly bounded** split from abstention; new **Sample size** (the 600 m share needs ~400 sheets).
+- §7: Cause leads with the primary 125-sheet result; Frame geometry numbers moved to S6.
