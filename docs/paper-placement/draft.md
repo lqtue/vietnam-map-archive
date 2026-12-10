@@ -149,7 +149,7 @@ The workflow has five steps (Table 2, Figure 1). Three design rules apply to all
 | Verdict | pass | pass |
 | Unscorable sheets | 8 of 35 | 8 of 28 |
 | Over 600 m if unscorable sheets count as failures | 12 of 35: **would fail** | 10 of 28: **would fail** |
-| Repeatability of the operator | not measured | median 60 m (8 points) |
+| Repeatability of the operator | median 56 m (20 points); 3 not repeated (§7) | median 60 m (8 points) |
 
 **Verdicts and their uncertainty.** Both editions meet the criteria (Figures 3 and 4). A median error of about 200 m equals 2 mm at map scale, or 0.4% of the height of a sheet. The criteria judged the share of sheets over 600 m by its point estimate. The upper ends of its exact intervals (34% and 32%) exceed the limit of 20%. These samples therefore cannot exclude a failure on that criterion.
 
@@ -255,7 +255,7 @@ These figures are estimates and probably too low. Page timers recorded only 193 
 
 ## 7 Limitations
 
-**One operator.** The author made every measurement and had seen the sheets during georeferencing. Repeatability was measured on the first edition and on the 1:25,000 series, but not on the second edition. A repeat test of the second edition has been drawn; by chance it includes all four sheets over 600 m, but it has not been run. Over the repeats held, 2 of 16 points lay more than 500 m from the first measurement (1.8 and 4.5 km), both on the 1:25,000 series. In the earlier first-edition test, two repeats lay 3.2 and 7.3 km away. The feature check and the blind tests also share the operator and the imagery, so they are not fully independent of each other. This matters most for the first edition, whose correction came from the feature check. A second operator could show how much of the 200 m is measurement error.
+**One operator.** The author made every measurement and had seen the sheets during georeferencing. We measured repeatability on all three series. On the second edition, a rule fixed in advance drew 20 points, one per sheet, and the author measured them again at least four days later without seeing the first measurement. The median distance between the two measurements was 56 m, which met its limit of 60 m. Three points did not repeat: two lay 653 and 882 m apart, and one feature could not be found again. This exceeded the limit of two, so the test failed. Three of the four sheets over 600 m repeated within 110 m, so their errors are not measurement noise. With the repeats in place of the first measurements, the median sheet error stayed at 201 m and the number of sheets over 600 m rose from 4 to 5 of 27, still under 20%. Over all repeats held, 7 of 44 points lay more than 500 m from the first measurement (16%, 95% interval 7-30%). A sheet with three or four points absorbs such a mismatch in its median, but the point errors in the tail include them. The feature check and the blind tests also share the operator and the imagery, so they are not fully independent of each other. This matters most for the first edition, whose correction came from the feature check. A second operator could show how much of the 200 m is measurement error.
 
 **Unscorable sheets.** About a quarter of the sampled sheets could not be scored, and they are not missing at random. The imagery window opens near a computed position. A sheet with a very large error is therefore harder to score and may be counted as unscorable. The reported medians hold only for sheets with identifiable features. Remote sheets need another test, for example relief matching alone.
 

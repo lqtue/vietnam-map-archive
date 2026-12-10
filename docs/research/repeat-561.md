@@ -80,3 +80,24 @@ Page `scripts/indochine100k/repeat_page_561.html`, code `scripts/indochine100k/r
 stay in `work/indochine-100k/repeat-561/` (git-ignored, never committed). About 15 minutes (the first sitting: median 25 s
 between clicks; a box search takes longer). Score: `python3 scripts/indochine100k/repeat_561.py score` (run once, after the 20).
 Tested with a dummy click (stored, scored, removed) and a simulated file (4 px and 30 m noise: verdict path runs).
+
+## Result (10 December 2026): FAIL on part 2
+Clicked by Tuệ on 10 December (one session, two days or more after the first). Scored once with
+`repeat_561.py score` (`work/indochine-100k/repeat-561/score.txt`, local).
+
+| Part | Result | Mark | |
+|---|---|---|---|
+| 1 Median repeat distance | **56 m** (19 answered) | at most 60 m | pass |
+| 2 Over 500 m | **3 of 20**: Hai Phong (W) 882 m, An Khê (W) 653 m, Srépok (W) `x` | at most 2 | **fail** |
+
+- p90 264 m, max 882 m. Old-sheet distance: median 61 m, max 1,092 m (Hai Phong (W): the reader picked a different
+  feature on the old sheet, so the two clicks mark different places).
+- Effect on the blind test (sensitivity, not a verdict): with the 20 repeats in place of the first clicks, the median
+  sheet error stays 201 m; sheets over 600 m go from 4 to 5 of 27 (19%, still under the 20% mark); 25 of 27 still closer.
+  Each sheet's median moves by 0 m typically, at most 88 m (Ban-Calan (W)).
+- The four sheets over 600 m: three repeat within 56 m (Pha Bo (E) 109 m, Kratié (E) 55 m, Chamnop (W) 27 m), so their large
+  errors are not reader noise; Srépok (W) could not be re-identified.
+- **Reading:** the typical point is repeatable to about 60 m, well under the 200 m sheet error, but some points are a
+  different feature. The sheet median absorbs these because a sheet has 3-4 points.
+- All four repeat sets held (this test 20; 1st-edition grid test 8; 1:25k 8; earlier 1st-edition test 8): **7 of 44 over
+  500 m (16%, exact 95% interval 7-30%)**.
