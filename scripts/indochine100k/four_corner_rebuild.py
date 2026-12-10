@@ -476,11 +476,14 @@ def score():
         g["pooled blind+osm"] = dict(points=len(a), live=st(a), cand=st(b), median_rise_m=round(float(np.median(b) - np.median(a)), 1), p90_rise_m=round(float(np.percentile(b, 90) - np.percentile(a, 90)), 1))
     out["c2"]["ground"] = g
     T2 = {(s, c): tuple(found[s][c]) for s in sids2 for c in CORN}
+    ov = json.loads((OUT / "t-override.json").read_text()) if (OUT / "t-override.json").exists() else {}   # round 2 only: corners Tuệ answered (four_corner_round2.py)
+    T2.update({tuple(k.split("|")): tuple(v) for k, v in ov.get("2", {}).items()})
     out["c2"]["joins"] = join_score(live2, cand2, reb2, T2, "2")
     g2 = {(s_, c): g for s_, a in live2.items() for c, g in corner_ground(a).items()}
     out["c2"]["control_ground_disagreement_at_shared_corners_m"] = st([float(m_between(np.array([g2[(p[0], p[1])]]), np.array([g2[(p[2], p[3])]]))[0]) for p in join_pairs(live2, T2)])
     cand2c, reb2c = cand_set(live2, "c2dec")
-    out["c2_sensitivity_decimal_pixels"] = dict(joins=join_score(live2, cand2c, reb2c, T2, "2c"), ground={nm: {k: v for k, v in ground_score(live2, cand2c, reb2c, P, "2c").items() if k != "_arrays"} for nm, P in sets.items()})
+    if (OUT / "c2dec").exists():
+      out["c2_sensitivity_decimal_pixels"] = dict(joins=join_score(live2, cand2c, reb2c, T2, "2c"), ground={nm: {k: v for k, v in ground_score(live2, cand2c, reb2c, P, "2c").items() if k != "_arrays"} for nm, P in sets.items()})
     # ======== 1st edition
     live1, names1 = load_live1()
     S = CF.tstate()
@@ -492,6 +495,7 @@ def score():
     for k, v in S.items():
         r = (v2.get(k[0]) or {}).get(k[1])
         T2b[k] = tuple(r["xy"]) if (k not in looked and r and r.get("ok")) else v["T"]
+    T1.update({tuple(k.split("|")): tuple(v) for k, v in ov.get("1", {}).items()}); T2b.update({tuple(k.split("|")): tuple(v) for k, v in ov.get("1", {}).items()})
     sids1 = sorted(live1)
     pts1 = {"first-325 (7 Dec ground check)": pts_first325("first-325/points.json"), "grid-test-325 (blind)": pts_first325("grid-test-325/points.json")}
     for tag in ("a", "b"):
@@ -529,11 +533,12 @@ def score():
     out["first_b"]["b_vs_a_on_the_sheets_a_rebuilt"] = ea
     # earlier first-order gap on candidate A, to reproduce the recorded 32.6 / 112.7 -> 18.5 / 43.9
     import io, contextlib
-    CF.OUT = OUT / "scratch-cf"; CF.OUT.mkdir(exist_ok=True)
-    with contextlib.redirect_stdout(io.StringIO()):
-        CF.join()
-    j = json.loads((CF.OUT / "join.json").read_text())["summary"]
-    out["first_a"]["earlier_first_order_join_rerun"] = dict(all_before=j["all_before"], all_after=j["all_after"], worse_over20=j["worse_over20"], sheet_pairs_before=j["sheet_pairs_before"], sheet_pairs_after=j["sheet_pairs_after"])
+    if not ov:    # the first-order rerun belongs to round 1 (candidate A as built there)
+        CF.OUT = OUT / "scratch-cf"; CF.OUT.mkdir(exist_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()):
+            CF.join()
+        j = json.loads((CF.OUT / "join.json").read_text())["summary"]
+        out["first_a"]["earlier_first_order_join_rerun"] = dict(all_before=j["all_before"], all_after=j["all_after"], worse_over20=j["worse_over20"], sheet_pairs_before=j["sheet_pairs_before"], sheet_pairs_after=j["sheet_pairs_after"])
     (OUT / "score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
