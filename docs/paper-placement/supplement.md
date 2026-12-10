@@ -86,7 +86,15 @@ over sheets, with a 95% interval from a seeded bootstrap over sheets (S3).
 east (sd 1.7"), with no trend with distance from Hanoi (+0.02" per 100 km, 95% interval -0.10 to +0.14) or with
 latitude, as an origin-longitude error predicts. With the 13 far sheets of southern Laos and the Annamite border
 included, the east offset trends with distance (+0.43" per 100 km, 0.03 to 1.02) and the test fails. Among the 112, the
-north offset rises 0.40" per 100 km (0.27 to 0.52), found after the split. An origin error is therefore not the whole explanation.
+north offset rises 0.40" per 100 km (0.27 to 0.52), found after the split.
+
+**Clarke 1880 read as WGS 84 (§7; rule and result `docs/research/review-analyses-2026-12-10.md`).** The sheets are placed by
+reading Clarke 1880 (`clrk80ign`) latitudes and longitudes as WGS 84. We modelled this as a local datum whose origin, the Mirador
+(taken as the Flag Tower of Hanoi, 21.0325 N, 105.8397 E), has the same coordinates and ellipsoidal height 0 on both ellipsoids,
+with the geocentric translation solved there. At the centres of the 112 sheets the model predicts east offsets of -9 to +8 m and
+north offsets of -13 to +80 m (5th-95th percentile), with slopes of +0.04" (east) and +0.32" (north) per 100 km from Hanoi, or
++0.30 to +0.34" for an origin height of -30 to +30 m. The same regression on the measured offsets gives +0.12" and +0.39". The
+change of ellipsoid explains the north trend but not the east remainder. Deflection of the vertical was not computed.
 
 **Rule and result files (§9)**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
 `osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,

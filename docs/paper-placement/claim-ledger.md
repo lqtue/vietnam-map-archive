@@ -232,3 +232,20 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 |---|---|---|---|
 | MapEdge on the round-2 sheets | 13 of 20 with four corners; checks accept 10 (4 with the point limit); 0 of 40 accepted corners over 12 px; all 6 corners over 12 px rejected; ours 1 px closer (median +0.99, 95% +0.73 to +1.64), answers 20 of 20, one corner 13.5 px | `docs/research/edge-finder-561.md` result (10 Dec, commit 68438225); `score_r2.py` -> `score_r2.json` beside the MapEdge checkout | A (scored once by the committed rule) |
 | Two of MapEdge's checks reconstructed by us | size and straightness | rule text, `run_mapedge.py` `checks()` | B |
+
+## Draft 7.2 (10 Dec): review analyses and wording
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Records explain 64-73% | 11.25/17.5 = 64%, 12.72/17.5 = 73%, 12.72/17.7 = 72%; remainder 4.8-5.0" (147-154 m); 16.0" (rectangle positions) dropped as superseded | `origin-pattern-561.json` `no_far.east_as_median` 17.48; feature round 2 17.7" | A |
+| View pull | 2nd -0.07 (-0.18 to 0.01); 1st 0.12 (-0.04 to 0.37); 1:25k 0.09 (0.00 to 0.21); pooled 0.02 | `python3 scripts/indochine100k/review_analyses.py` (from main checkout) -> `review-analyses.json`; rule commit 4f0cab11 | A |
+| Pool overlap | 10 of 27 scored in the 119 pool; outside 17 sheets 187 m (108-480), 3 over 600 | same | A |
+| Pool definition | accepted under both placements and frame within 2.5% of 37.5 x 50 km (125 -> 119) | `grid_terrain_read_561.py` lines 44-53 | A (code) |
+| Clarke-as-WGS84 field | north slope 0.32" (0.30-0.34), east 0.04"; measured 0.39", 0.12" | same script | A (model) |
+| Distribution-free median intervals | 2nd 110-316 (27), 1st 128-272 (20), 1:25k 50-927 (10); coverage >= 95% | order statistics on sheet errors from `score.txt`, `grid-test-325/score.json`, `indochine-25k/score.json` | A |
+| 1:25k B closer when east error > 240 m | B = A + (480, -26): closer iff projection on the shift > half its length | geometry | A |
+| Four planted km crops bound missed disagreements at 53% | 1 - 0.05^(1/4) | arithmetic | A |
+| 1st-edition correction source | +480 / -26 from both feature rounds pooled, n = 59 (option C) | `docs/research/osm-check-561.md` l. 427-436 | A |
+| Thanh Hoa latitude | 41 centesimal seconds (~13", ~410 m), redone 1924 | `osm-check-561.md` l. 438 (Survey of India 1947 Part III) | B (page image unchecked) |
+| Indian 1960 (EPSG:4131), Hanoi 1972 (EPSG:4147) belong to later networks | reviewer checked epsg.io; "later networks" from general knowledge | review `03-domain.md` | C (check before submission) |
+| Survey-key page in Table 7 | 16 of 16 yes, both plants accepted | `docs/research/blind-test-25k.md` l. 85-90 | A |

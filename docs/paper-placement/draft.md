@@ -11,11 +11,13 @@ records) with a semi-automated workflow. Its automatic steps could abstain. A hu
 flagged, which included most sheet corners of the first edition. We then measured positional error in blind tests on randomly
 sampled sheets, with acceptance criteria fixed in advance. Two types of error had been invisible to the residuals. Eleven sheets
 were catalogued in the wrong grid cell, 37.5 to 78 km away. Both editions also lay about 500 m west of the ground. Survey
-records account for 64-80% of this offset: the survey knew that its origin longitude was wrong and retained it. After one
-correction per edition, the median sheet error was 201 m (95% interval 123-304) on the second edition and 190 m (135-260) on the
-first. About a quarter of the sampled sheets had too few identifiable features to score. If these counted as failures, neither
-edition would meet the criteria. The same correction reduced the median error of a second series, the 1:25,000 map of Tonkin,
-from 534 to 77 m. Human answer time was about 0.8 minutes per sheet, an estimate that excludes the writing of rules and code.
+records explain 64-73% of this offset: the survey knew that its origin longitude was wrong and retained it. After one
+correction per edition, the median sheet error was 201 m (95% interval 123-304) on the second edition. On 20 first-edition sheets,
+drawn from the 46 whose grade lines fit within 30 m, it was 190 m (135-260). Each test met its criteria, but the share of sheets
+over 600 m met its limit of 20% only as a point estimate. The upper ends of its intervals were 34% and 32%. About a quarter of the
+sampled sheets had too few identifiable features to score. If these counted as failures, neither edition would meet the criteria.
+The same correction reduced the median error of a second series, the 1:25,000 map of Tonkin, from 534 to 77 m, but the interval
+was wide (50-927 m) and 3 of 10 sheets remained over 600 m. Human answer time was about 0.8 minutes per sheet, an estimate that excludes the writing of rules and code.
 
 ## 1 Introduction
 
@@ -34,14 +36,14 @@ points, or the difference from official sheet outlines or manual georeferencing.
 field. A review of 205 articles on historical aerial and satellite images found that "most studies report control-point residuals
 rather than independent checkpoint validation" (Liu and Yang 2026, p. 1). None of these measures tells the user of an automatically georeferenced series how often a sheet that nobody checked is wrong, or by how much.
 
-Residuals cannot answer this question when the control points use the map's own coordinates. Jongepier et al. (2016), following Blakemore
+Residuals cannot answer this question when the control points use the map's own coordinates. This limit is known in principle. Jongepier et al. (2016), following Blakemore
 and Harley (1980), distinguish planimetric accuracy, which concerns distances and angles within a map, from geodetic accuracy, which
 concerns its position on the earth. Residuals of this kind describe only the first. Two types of error escape them. If the survey's origin was
 wrong, every sheet carries the same offset and the residuals do not change. If the catalogue assigns a sheet to the wrong grid cell, the
-sheet fits that cell equally well.
+sheet fits that cell equally well. What is missing is a measured error for the sheets of a series that nobody checked.
 
-This study georeferences the two editions of the Indochina 1:100,000 map. We found no published datum parameters for this series, that is, no
-published link between its coordinates and the earth. The workflow combines automatic steps that can abstain with a human operator who
+This study georeferences the two editions of the Indochina 1:100,000 map. We found no published transformation between the survey network of this series and a modern datum. The datums
+published for the region, Indian 1960 and Hanoi 1972, belong to later networks. The workflow combines automatic steps that can abstain with a human operator who
 resolves the remaining cases. The final positions are then tested blind on randomly sampled sheets. We fixed the sampling, the scoring
 and the acceptance criteria before any test point was measured.
 
@@ -51,14 +53,15 @@ The paper makes three contributions:
    coordinates on each sheet revealed 11 cataloguing errors of 37.5-78 km.
 2. **Independent evidence reveals a systematic offset that residuals cannot show.** Relief matching against a modern elevation model
    measures an
-   offset of about 16" of longitude, or roughly 500 m. Map features measured by hand agree, and survey records account for 64-80% of it.
-3. **Blind tests measure the error that remains.** The median error is close to 200 m on both editions. The correction also transfers to a
-   second series that was not used to estimate it.
+   offset of about 17.5" of longitude, or roughly 500 m. Map features measured by hand agree. Survey records explain 64-73% of it, and the
+   reading of Clarke 1880 coordinates as WGS 84 explains its small north trend.
+3. **Blind tests measure the error that remains.** The median error is close to 200 m on both editions. The same correction also improves a
+   second series that was not used to estimate it, which is consistent with a common origin error.
 
 ## 2 Related work
 
 **Automated georeferencing of map series.** Published methods follow four main routes (Table 1). The first detects control marks or
-graticule intersections and assigns them the coordinates that define the series (Allord et al. 2014; Burt et al. 2019). The second reads
+graticule intersections and assigns them the coordinates that define the series (Allord et al. 2014; Burt et al. 2020). The second reads
 the printed coordinates. Heitzler et al. (2018) read 95.6% of coordinate symbols correctly on 20 random sheets of the Siegfried map, where 2 of
 the 20 needed no manual correction. The third identifies the sheet or its neatline and takes the corner coordinates from a sheet index (Gede et al. 2022; Meijers and
 Schoonman 2025). The fourth matches map content to a georeferenced source. It has used water symbols (Luft and Schiewe 2021), place
@@ -89,7 +92,8 @@ datum transformation "may be a shift of several hundred meters", an error often 
 reconstruct the original system from archival records (Timár 2023). Others adjust the parameters until the sheets fit (Gede et al. 2022).
 Jenny and Hurni (2011, quoted in Jongepier et al. 2016) hold that the geodetic system "can often be neglected" for old maps, because distortions within the
 map are usually larger. A systematic modern survey may be an exception. On the series studied here, the offset was larger than the median error that
-remained after its removal.
+remained after its removal. Studies of distortion within single maps (Vaienti et al. 2024, 2025b) concern planimetric accuracy,
+which a common offset does not affect.
 
 **Accuracy assessment.** Independent checks are an established principle. Accuracy standards require that the tested and reference data be produced
 independently (Ruiz-Lendínez et al. 2019). Favretto (2012) proposed measuring the distance between a georeferenced historical map and the ground at a set
@@ -112,7 +116,7 @@ values change by 37.5 km from west to east and by 50 km from north to south, so 
 surveyed: ground survey, sketch from air photographs, or photo mosaic.
 
 **The survey's own account.** The sheets do not help with the datum. We read the margins of three sheets for this purpose, and they name the ellipsoid but no datum or origin.
-The survey's own history is more informative (SGI 1931, pp. 18-19, 34). It places the origin at the Mirador of Hanoi, with a longitude carried from the Haiphong observatory. It
+The survey's own history is more informative (SGI 1931, pp. 18-19, 34). It places the geodetic origin at the Mirador of Hanoi (not to be confused with the origin of the Bonne projection, Supplement S1), with a longitude carried from the Haiphong observatory. It
 then reports that the Phu Liên observatory, whose position was fixed in 1928, shows that "la longitude du Mirador devrait subir une correction la reportant vers l'Est de
 0 seconde de temps 848, soit 400 mètres environ". The survey nevertheless retained "les longitudes primitivement adoptées", so as not to
 move the meridians of maps already published. The correction equals 12.72" of arc, or 367-386 m across the map area.
@@ -151,7 +155,10 @@ third could abstain and met its criteria, but it came late. Most first-edition c
 expected values. This was not an independent reading, because the model saw the expected value. We therefore tested it afterwards in a blind check on 40
 random corners (§5.1). The cell must also be consistent with the catalogue and with the neighbouring sheets, and each standard sheet must span exactly 37.5 by 50 km. A disagreement
 indicates a cataloguing error or a misreading, and it goes to the operator. The cell is then converted to geographic coordinates with the inverse Bonne projection (Snyder 1987, pp. 138-140;
-PROJ contributors 2024). A thin-plate spline links these coordinates to the scan (Allmaps contributors 2026; Supplement S1).
+PROJ contributors 2024). A thin-plate spline links these coordinates to the scan (Allmaps contributors 2026; Supplement S1). The scans themselves are
+never changed. They are served as IIIF images, and each placement is stored beside the image as a georeference annotation: control
+points in image pixels and a transformation, which Allmaps reads and draws. A correction of a whole edition is therefore a change
+to the control points, not a new set of rasters, and earlier versions remain available.
 
 **Step 3: systematic offset.** The offset is measured by relief matching. The brown relief and blue drainage of the scan are compared with a modern
 elevation model (Copernicus GLO-30) over displacements of up to about 2 km. The best match is accepted only if it exceeds the best matches obtained with 24 copies of the
@@ -159,12 +166,14 @@ model displaced by 6, 9 and 12 km. The offset of the edition is the median over 
 on the sheets and on OpenStreetMap or satellite imagery. The written records of §3 were compared with a range fixed before either source was read (14-20" in the measured direction).
 
 **Step 4: correction.** Every sheet of an edition receives the same translation. It is 514 m east and 27 m south for the second edition, from relief matching. It is 480 m east
-and 26 m south for the first edition, from features measured on the second. Both values were fixed before the blind tests that use them. More complex corrections were tested and rejected under criteria set in advance (§5.2, §6). The
+and 26 m south for the first edition, from the two feature rounds on the second edition, pooled (59 points). Both values were fixed before the blind tests that use them. More complex corrections were tested and rejected under criteria set in advance (§5.2, §6). The
 operator inspects the edges with neighbouring sheets before any sheet is moved. We added this rule after one correction failed at an edge (§6).
 
 **Step 5: blind test.** Sheets are drawn at random with a recorded seed. The second-edition sample comes from the 310 sheets without an earlier ground measurement. The first-edition sample comes from 46 sheets
 whose printed grade lines fit within 30 m. On each sheet, the operator selects one feature in each of three randomly chosen quarters and finds the same feature on
-current imagery. The imagery window follows the sheet, but it is displaced by 0.8-2.0 km in a new random direction for every point. The page shows no outline and no error. The error of a sheet is the median
+current imagery. The imagery window follows the sheet, but it is displaced by 0.8-2.0 km in a new random direction for every point. On the second
+edition the window followed the placement under test; on the first edition and the 1:25,000 series it followed the uncorrected
+placement. The page shows no outline and no error. The error of a sheet is the median
 distance between the measured and the computed positions of its points. The test statistic is the median over sheets, with a bootstrap interval. A sheet with fewer than two points is unscorable and is
 replaced from a reserve list. We also report each verdict with the unscorable sheets counted as failures.
 
@@ -190,8 +199,9 @@ small a sample, the one-sided 95% upper bound on its wrong-answer rate is still 
 
 **Grid cells.** The grid is regular. The centres of the 291 standard second-edition sheets lie a median of 15 m from one lattice of 37.5 by 50 km cells. The first
 edition uses the same lattice: 188 manually measured corners lie a median of 32 m east and 30 m north of a grid line. The kilometre values at the corners of 140 first-edition sheets gave the expected cell on
-139, and the remaining sheet had a cataloguing error. In the later blind check, 1 of 40 random corners disagreed with the model (95% upper bound 11%), and a second look at the print showed
-that the model was right. The check also caught all four crops with an altered digit. Georeferencing on the grid also improved positions. On 24 second-edition sheets with
+139, and the remaining sheet had a cataloguing error. In the later blind check of 40 corners drawn at random from 152 sheets, 1 disagreed with the model (95% upper bound 11%), and a second
+look at the print showed that the model was right. The check also caught all four crops with an altered digit, but four planted
+errors bound the rate of missed disagreements only at 53%. Georeferencing on the grid also improved positions. On 24 second-edition sheets with
 earlier ground points, the median point error fell from 266 to 173 m, and the sheets turned as the projection predicts (slope 1.13, 95% interval 0.99-1.78).
 
 **Cataloguing errors.** The printed coordinates revealed 11 sheets that were catalogued in the wrong cell (Table 3). Each lay one or two cells from its true position. All standard cells have the
@@ -210,16 +220,18 @@ same size, so the sheets would have produced small residuals in the wrong cells.
 
 **Relief matching.** This step is automatic. Of 131 hilly second-edition sheets, 127 matched the elevation model better than all 24 displaced copies. Their median
 offset is 471 m (95% interval 455-498), or 16.0" of longitude (15.55-16.98). These values refer to the earlier rectangular positions. After the sheets were moved to the printed grid, 125 of
-131 were accepted. A pool of 119 of them gives 514 m east and 27 m south, which is the correction used in step 4 (Figure 2). The offset is not uniform everywhere. Eleven of the 119
+131 were accepted. The pool keeps the 119 sheets that were accepted under both placements and whose frame lies within 2.5% of 37.5 by 50 km. It gives
+514 m east and 27 m south, which is the correction used in step 4 (Figure 2). We computed no interval for this value. The offset is not uniform everywhere. Eleven of the 119
 sheets lie more than 250 m from it, all in southern Laos and the adjacent central highlands.
 
 **Feature check.** A person can measure the same offset without the elevation model. In the first round, 41 features on 21 sheets placed the sheets 480 m west and 30 m north of the ground (16.29", 95% interval 14.95-17.15).
 A second round on new sheets tested the correction after it had been fixed. Its 18 points left a median offset of 43 m west and 22 m south, within the limit of 150 m set in advance. A stricter claim failed. The correction is not accurate to 50 m for every sheet, because the
 90th percentile of the remaining error is about 1 km. Coastlines were planned as a third check, but they met the criterion on only 1 of 3 sheets and were dropped.
 
-**Survey records.** Both written sources give the measured direction. The measured offsets range from 16.0" (relief matching) to
-17.7" (second feature round, with a wide interval). The correction stated by the SGI, 12.72", accounts for 72-80% of them. The value of the Survey of India, 11.25", accounts for 64-70%. A remainder of
-3.3-4.9" (about 95-145 m) is unexplained after the larger value. Both values lie below the range set in advance (14-20"), so by that rule the records explain the offset only in part.
+**Survey records.** Both written sources give the measured direction. On the grid placement the measured offset is 17.5" (relief
+matching, 112 sheets) to 17.7" (second feature round, with a wide interval). The correction stated by the SGI, 12.72", explains 72-73%
+of it. The value of the Survey of India, 11.25", explains 64%. A remainder of 4.8-5.0" (about 150 m) is unexplained after the larger
+value. Both values lie below the range set in advance (14-20"), so by that rule the records explain the offset only in part.
 
 **A single translation.** A three-parameter datum transformation fitted the relief data slightly better. It reduced the leave-one-out error by 9%, which is below the
 10% required in advance. We therefore retained the single translation. The north component remains uncertain (§7).
@@ -248,8 +260,16 @@ A second round on new sheets tested the correction after it had been fixed. Its 
 | Over 600 m if unscorable sheets count as failures | 12 of 35: **would fail** | 10 of 28: **would fail** |
 | Repeatability of the operator | not measured | median 60 m (8 points) |
 
-Both editions meet the criteria (Figures 3 and 4). The median error of about 200 m equals 2 mm at map scale, or 0.4% of the height of a sheet. Two of the second-edition sheets had cataloguing errors
-of about 75 km. Without them, 23 of 25 sheets are closer than before, and the verdict is unchanged.
+Both editions meet the criteria (Figures 3 and 4). The criteria judged the share of sheets over 600 m by its
+point estimate. The upper ends of its exact intervals (34% and 32%) exceed the limit of 20%, so these samples cannot exclude a failure
+on that criterion. Distribution-free 95% intervals of the median are 110-316 m on the second edition and 128-272 m on the first. The median error of about 200 m equals 2 mm at map scale, or 0.4% of the height of a sheet. Two of the second-edition sheets had cataloguing errors
+of about 75 km. Without them, 23 of 25 sheets are closer than before, and the verdict is unchanged. Ten of the 27 scored second-edition sheets had
+also contributed to the relief pool behind the correction. The other 17 give a median of 187 m (108-480), with 3 over 600 m.
+
+Because the imagery window follows a placement, the operator might be drawn toward it. We tested this after the fact by regressing
+each point's error on its hidden window displacement. No test showed a pull toward the placement under test. The estimate for the
+second edition pointed away from it (slope -0.07, 95% interval -0.18 to 0.01). On the 1:25,000 series there was a small pull toward
+the uncorrected placement (0.09, 0.00 to 0.21), which works against the correction. This test cannot reach the unscorable sheets.
 
 The result applies only to sheets with identifiable features. On the first edition, four of the unscorable sheets are mostly sea and four show remote hills. Six of these eight agree with their georeferenced
 neighbours at the edges (median gaps 32-101 m), but this does not test their position on the ground. The large errors also follow a pattern. All four second-edition sheets over 600 m state that they had no ground survey
@@ -280,14 +300,16 @@ corrected, in 4.5 minutes. Five planted corner errors were rejected, but one pla
 |---|---|
 | Sheets scored (points) | 10 (30); one sheet unscorable and replaced (§7) |
 | Median sheet error, printed coordinates only (A) | 534 m |
-| Median sheet error with the correction (B) | **77 m** (95% interval 61-712) |
+| Median sheet error with the correction (B) | **77 m** (bootstrap 95% interval 61-712; distribution-free 50-927) |
 | B closer than A (exact 95% interval) | **10 of 10** (69-100%) |
 | Sheets over 600 m under B (no criterion was set) | 3 of 10 (712, 927 and 1,216 m; exact 95% interval 7-65%) |
 | Offset fitted to these points | 505 m east, 16 m south (no interval); predicted 480 m east, 26 m south |
 | Repeatability of the operator | median 53 m (8 points); two repeats 1.8 and 4.5 km from the first measurement |
 | Verdict | pass |
 
-The series meets both criteria. The offset fitted to its points differs from the predicted offset by about 25 m. The confidence interval is wide because three sheets contain one or two
+The series meets both criteria, but the rule was weaker than those of the 1:100,000 tests. It set no limit on
+the upper end of the interval, and B, being A moved by 480 m, is closer than A whenever a sheet's error has an eastward component
+above about 240 m. The offset fitted to its points differs from the predicted offset by about 25 m. The confidence interval is wide because three sheets contain one or two
 points with errors of 0.7-3 km in inconsistent directions. We examined them after scoring. They are probably wrong matches on flat delta land, which the two distant repeats also suggest.
 
 ### 5.5 Automation and human time
@@ -319,8 +341,9 @@ to the positions.
 
 ## 6 Discussion
 
-**Can a placed map check itself?** It can check its fit to its own grid. It cannot check its position on the earth. Sheets of both editions fit their printed grid with or without the correction, and a
-residual threshold would accept both versions. Neighbouring sheets have the same limit. They reveal errors that differ between sheets, as Heitzler et al. (2018, Fig. 11) illustrate, but a common offset moves both sides of an
+**Can a placed map check itself?** It can check its fit to its own grid. It cannot check its position on the earth. Sheets of both editions fit their printed grid with or without the correction. In our workflow this holds by construction: a
+thin-plate spline through points derived from the corners leaves no residual, so no residual threshold could have rejected either
+version. The same is true of any fit whose control points take their coordinates from the map. Neighbouring sheets have the same limit. They reveal errors that differ between sheets, as Heitzler et al. (2018, Fig. 11) illustrate, but a common offset moves both sides of an
 edge together. A later experiment on the second edition shows this. Aligning each corner with its printed mark reduced the median gap between sheets from 7.0 to 2.5 m, while the median point error on the ground stayed at 209 m (§7). The errors were found
 with evidence from outside the fit: printed coordinates against the catalogue, relief against a modern elevation model, and measured points on current imagery. Methods that match map content to modern data use such evidence from the start. They still need a separate test,
 because the matches that position a map cannot also validate it.
@@ -329,10 +352,11 @@ because the matches that position a map cannot also validate it.
 keypoints. They derived it from their 86 evaluation maps and then applied it to 113 new maps, of which it accepted 86. The error of those accepted maps was not reported. A threshold can also be tested on a sample with known answers. We ran MapEdge (Meijers and Schoonman 2025) with our settings on 20 second-edition sheets with blind corner measurements. Its consistency checks, two of which we reconstructed from the paper, accepted 10 of the 20 sheets. None of the 40 measured corners on those sheets was more than 12 px wrong, and the checks rejected all six corners that were. Our detector was about 1 px more accurate and answered on every sheet, but it accepted one corner 13.5 px wrong. Our own steps are poorly bounded. The upper bounds on their wrong answers are wide: 28% for the first-edition corner detector and 11% for the reading of kilometre values (§5.1). For this reason we rely on the blind test of the final positions rather than on the single steps.
 
 **Testing a correction differs from fitting it.** Gede et al. (2022) adjusted datum parameters "to minimize the misplacement" of the Hungarian series. This is a sound repair, but the same fit cannot then
-serve as its test. We estimated the offset from one source of evidence, compared it with others, fixed it and tested it on new sheets. The transfer to the 1:25,000 series supports, but does not prove, a common origin error. Both series also share
+serve as its test. We estimated the offset from one source of evidence, compared it with others, fixed it and tested it on new sheets. The result on the 1:25,000 series is consistent with a common origin error, but it does not establish one. Both series also share
 the assumed longitude of Paris and the treatment of Clarke 1880 coordinates as WGS 84. Other SGI series computed from Hanoi may have the same offset, and this can be tested in the same way.
 
-**Use of the corrected maps.** A typical error of 200 m permits comparison at the scale of large fields, villages and districts. It does not permit pixel-based change detection. The distribution also has a long tail: on
+**Use of the corrected maps.** A typical error of 200 m permits comparison at the scale of large fields, villages and districts. It does not permit pixel-based change detection. The corrected positions are meant for research; they are not a
+basis for boundary questions, for which the original sheets and the treaties govern. The distribution also has a long tail: on
 the second edition, 10% of the points have errors above 1,061 m. Comparison with other studies is limited, because each reports a different quantity (Table 1). Janata and Cajthaml (2020) found median errors of about 250 m on held-out points, but for a much
 older survey without a geodetic basis.
 
@@ -353,6 +377,7 @@ edge matching failed its own test, so this inspection remains manual.
 | Corner detectors 1 and 2 | 1st | failed (median 8.1 px against 8; whole sheets missed) |
 | Ron (W) from grade crossings | 1st | failed: the page asked for a line outside the frame |
 | Automatic score for edge matching | both | failed: 52 of 81 good edges unscored, 12 of 29 wrongly flagged |
+| Survey keys transcribed by the model, checked yes or no | 1:25k | both planted errors accepted: not used as evidence |
 
 ![Figure 6](figures/figure6.png)
 
@@ -360,7 +385,7 @@ edge matching failed its own test, so this inspection remains manual.
 and with an individual offset that moves the lower sheet 1.26-1.35 km east and 540 m south.*
 
 **Implications for archives.** Four practices may be useful for other series, whatever method positions the sheets. Automatic steps should be able to abstain. Acceptance criteria should be written before the results are seen. Pages for
-human checks should contain planted errors. A small random sample should be tested blind against the ground. The result should then be published with the map, so that a user can see how a sheet was georeferenced, how many sheets were tested and with what error. Our own archive does
+human checks should contain planted errors. A small random sample should be tested blind against the ground. The result should then be published with the map, so that a user can see how a sheet was georeferenced, how many sheets were tested and with what error. The annotation that places each sheet could carry this record. Our own archive does
 not yet show this information. We have tested these practices only on maps of one survey, and their value elsewhere remains to be shown.
 
 **More than one operator.** All answers in this study are the author's. The work consists of short questions, each with an image crop and a record of the answer, so it could be shared. Two operators could answer
@@ -386,31 +411,34 @@ explicitly confirming its criteria. None of these departures changes a verdict.
 tested separately. The blind test covers the resulting positions but gives no error rate for the detector. The first-edition sample also came from only 46 of 219 sheets. Most of the
 published first-edition sheets were not eligible.
 
-**Cause of the offset.** The survey records leave 3.3-4.9" unexplained. Possible causes are the deflection of the vertical at the origin, the assumed longitude of Paris and measurement bias. We also tested the spatial pattern that an origin error predicts. The
+**Cause of the offset.** The survey records leave 4.8-5.0" of the east offset unexplained. Possible causes are the deflection of the vertical at the origin, the assumed longitude of Paris and measurement bias. We also tested the spatial pattern that an origin error predicts. The
 eastward offset is constant at 17.5" on the 112 accepted sheets within 250 m of the median, with no trend with distance from Hanoi or with latitude. If the 13 distant sheets are
-included, a trend appears and the test fails. On the 112 sheets, the north offset increases with distance, a pattern we found afterwards. An origin error is therefore not the whole explanation (Supplement S6).
+included, a trend appears and the test fails. On the 112 sheets, the north offset increases with distance (0.39" per 100 km), a pattern we found afterwards. Our method predicts it.
+We read Clarke 1880 coordinates as WGS 84. With a datum fixed at the Mirador, the change of ellipsoid alone gives 0.32" per 100 km
+in the north (0.30-0.34 for an origin height of -30 to +30 m) and less than 0.05" in the east (Supplement S6). The north trend
+therefore follows from the method, while the east remainder does not.
 
 **Frame geometry.** The published frames are parallelograms, but the printed frames are not exactly so. On the second edition, the printed corner lies a median of 12 m from the published one (90th percentile 25 m). On the first edition, a later review
 moved 153 corners on 73 of 218 sheets, by a median of 9 px and up to 40 px. Some corners had been placed on the wrong line of the frame. We rebuilt both editions from the printed corners after the blind tests. The gaps between sheets became smaller, and the ground error did not
 clearly change. It stayed at 209 m over the 80 points of the second edition and changed from 197 to 195 m over 50 points of the first. One of the two first-edition point sets became worse, from 198 to 220 m, and failed its criterion. These rebuilt versions
 are not published, and the figures in this paper do not refer to them.
 
-**Reference data.** Current imagery and OpenStreetMap are treated as correct, so their errors are part of our figures. The north component of the offset is also unresolved. Our estimates range from 27 m south to 43 m north. The Survey of India reports a latitude error of about 410 m at the Thanh
-Hoa base in 1924, which we did not examine. Neither source states which longitude the SGI used after 1931.
+**Reference data.** Current imagery and OpenStreetMap are treated as correct, so their errors are part of our figures. The north component of the offset is also unresolved. Our estimates range from 27 m south to 43 m north. The Survey of India also reports that the 1902 latitude of the Thanh Hoa base was
+about 13" (410 m) in error and was redone in 1924. Our north offsets are small, so the sheets do not carry an error of that size. Neither source states which longitude the SGI used after 1931.
 
 **Known large errors.** The sheets drawn from air photographs in southern Laos have internal errors of 0.5-1.7 km. Kompong Som (W) is about 1 km from the ground. The common offset does not describe these sheets. Warnings have been drafted for the website but are not yet published.
 
 ## 8 Conclusion
 
-A map georeferenced from its printed coordinates cannot check its own position on the earth. Both editions of the Indochina 1:100,000 map agreed with their printed grid and lay about 500 m west of the ground. The survey had recorded most of this
+A map georeferenced from its printed coordinates cannot check its own position on the earth. Both editions of the Indochina 1:100,000 map agreed with their printed grid and lay about 500 m west of the ground. The survey had recorded about two-thirds of this
 error and kept it. Eleven sheets would have fitted grid cells that were not theirs. Independent evidence revealed both errors. Printed coordinates corrected the catalogue, and a modern elevation model measured the offset. Blind tests on random sheets then
-measured the remaining error: about 200 m at the median on both editions, with a long tail and about a quarter of the sample unscorable. Each test took less than an hour of one person's answer time. For a series of several hundred sheets, this is a small cost for a published
+measured the remaining error: about 200 m at the median on both editions, with a long tail, a first-edition sample drawn from its best-fitting sheets and about a quarter of the sample unscorable. Each test took less than an hour of one person's answer time. For a series of several hundred sheets, this is a small cost for a published
 estimate of error.
 
 ## 9 Data and code
 
 - Positions: 337 second-edition sheets and 219 of 220 first-edition records are public on maparchive.vn. Another 11 georeferenced second-edition
-  sheets and 12 sheets of irregular size are held as drafts. The annotation of each sheet is available at `/api/maps/<id>/annotation`.
+  sheets and 12 sheets of irregular size are held as drafts. The annotation of each sheet (a IIIF georeference annotation) is available at `/api/maps/<id>/annotation`.
 - Code, rules and records: https://github.com/lqtue/vietnam-map-archive **[PENDING]** commit. Scripts are in
   `scripts/indochine100k/` and `scripts/indochine25k/`. Rules and results are in `docs/research/` (files listed in
   Supplement S6).
@@ -443,7 +471,7 @@ estimate of error.
   https://doi.org/10.1088/1748-9326/ae1bbe
 - Blakemore, M. J., Harley, J. B. (1980). Concepts in the history of cartography: a review and perspective.
   *Cartographica* 17(4), Monograph 26, vi + 120 pp.
-- Burt, J. E., White, J., Allord, G. J., Then, K. M., Zhu, A.-X. (2019). Automated and semi-automated map
+- Burt, J. E., White, J., Allord, G. J., Then, K. M., Zhu, A.-X. (2020). Automated and semi-automated map
   georeferencing. *Cartography and Geographic Information Science* 47(1): 46-66.
   https://doi.org/10.1080/15230406.2019.1604161
 - Cheng, Y., Wu, Y., Chang, Y. (2026). When VLMs trust context: evaluating scene text recognition under misleading
