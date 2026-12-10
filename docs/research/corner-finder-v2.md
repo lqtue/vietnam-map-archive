@@ -172,3 +172,19 @@ to overwrite), `corner_yn_v2.py` options for a trial copy.
 ## What happens next
 If all marks pass, v2 may answer corners for the next series without a person; a corner is still never written without Tuệ's yes. If they fail,
 v2's corners are a "look here" list as before.
+
+## Fresh test: Tuệ's sitting, scored (10 December 2026)
+**Verdict: FAIL by the rule, on coverage alone.** 101 of 101 items answered, 9.3 min, median 0.8 s per item. Plants: 9 of 9 caught, so the sitting counts.
+
+| Mark | Needed | Got | |
+|---|---|---|---|
+| 1 coverage | 80% | 92 of 120 (77%) | **fail** |
+| 2 marked `y` | 85% | 91 of 92 (99%) | pass |
+| 3 median miss | 1.5 px | 0 (a `y` counts as 0) | pass |
+| 4 worst miss | 6 px | 1.0 px | pass |
+| 5 split-half | 1.0 median, 3 max | 0.14, 0.75 | pass |
+| 6 plants accepted | 0 | 0 | pass |
+
+Corners more than 6 px off: 0 of 92, one-sided 95% bound 3.2% if corners are independent; corners of one sheet are not, and by sheet it is
+0 of 25, bound 11.3%. Limits: the plants were 6 to 15 px off, so the sitting does not show that a miss under 6 px would be seen; the cross was shown, which pulls
+towards `y`; one reader. On this series the finder is right where it answers; the 28 refused corners need a person. Nothing is changed or re-scored on these corners.
