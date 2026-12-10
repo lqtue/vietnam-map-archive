@@ -88,7 +88,7 @@ first-order gap (`corner_fix_325.join`, T1) is rerun and given beside, to reprod
 
 ## Ground check method
 
-Each point: scan pixel on the sheet, modern position clicked by Tuédl; error = ground distance between the annotation's warp at that pixel and the click (live and candidate
+Each point: scan pixel on the sheet, modern position clicked by Tuệ; error = ground distance between the annotation's warp at that pixel and the click (live and candidate
 the same). Scorers reused: `blind_561.py` (`warp`, the hand-point loader of `check_score`, `points.json`), `osm_check_561.py` (items, answers), `corner_fix_325.ground`
 (1st edition, `first-325/points.json`), `grid_test_325.py` (its points; the placement scored is the live annotation as it is, shift included, so no shift is subtracted).
 
