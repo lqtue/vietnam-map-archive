@@ -224,3 +224,11 @@ The rebuild keeps those ground positions, so when both corners are put on the pr
 The 10 m cut is a description fixed here, not a pass mark. Round 2 does not move any ground position, so these pairs are the part of the failure that the sitting leaves.
 
 **Not in this task**: any write to Allmaps, Supabase, R2 or the site; a fresh live read; a push; an edit of the paper draft or the claim ledger.
+
+### Round 2, note made during the sitting (10 Dec 2026, 12 of 60 answered; Tuệ's point)
+One wide item (Vang Vieng (W), NW) shows a **stepped frame**: the sheet runs past its standard cell on the left, below a step. The cross there is the corner of the
+box around the whole sheet, where nothing is printed. The printed crossing at the step carries `325K` and `1250K`: that is the corner of the standard grid cell,
+and it is where the live mask sits. So round 1's reading ("the finder's left edge is wrong") is right about the corner but misses why: the frame is a polygon with more than four corners.
+Answer agreed with Tuệ for the wide items: click the corner of the standard cell (the crossing with the two kilometre values) where it is printed; `s` where none is printed.
+This is guidance given mid-sitting on up to 4 wide items, none of them a plant; they are repairs, not evidence. A `y` on such a cross would fail the frame-shape check and leave the sheet as live.
+Not handled yet: the live mask hides the strip outside the standard cell. A stepped mask would show it. How many sheets have a step has not been counted.
