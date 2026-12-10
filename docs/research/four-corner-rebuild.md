@@ -389,3 +389,19 @@ From the main checkout root, after copying `work/indochine-100k/four-corner-roun
 - The printed reads were by an AI, not blind-tested; the 8 reads agree exactly with values the placement already used, so they test the reader on 8 edges and say nothing about the 16 unprinted ones.
 - The step survey is from overviews only; the proposed Vang Vieng (W) polygon is eyeballed.
 - C3 keeps one shared shift (514, -27) for all 347 sheets: the corners are exact on the grid, the grid is not exact on the ground (hundreds of metres, see the ground checks).
+
+## Round 4 (C4): half-kilometre edges and Bi-Nhi (W) (written 10 December 2026, before any tick was measured or C4 file built)
+Asked and agreed by Tuệ on 10 December. Two changes to C3, nothing else:
+1. **Edges.** The 16 outer edges with no printed kilometre value take the nearest 0.5 km. The idea came from seeing round 3's values, so it is not a prediction. Of the 16, two were already exact
+   by an earlier rule (Qui Nhon (E), Kompong Som (W)); the other 14 were measured from the scan, so only 14 carry evidence.
+2. **Bi-Nhi (W)** is built from the four corners Tuệ confirmed, as a named exception to the 0.01 squareness limit (0.0103). Mark (d) is still reported against the old limit.
+
+**Tick check on the edges.** On the two sides that run towards the outer edge, find each printed 0.1-grade tick (`tick_edges_561.tick_x`, its settings unchanged, transposed for latitude); turn each tick into km
+through the Bonne grid (no shift); fit km = k x pixel + b from the ticks alone; read off the outer corner and, as a control, the inner corner, whose km is known.
+- A side counts with 3 or more ticks and no residual over 5 px, and only if its control corner comes out within 125 m of its known value.
+- The edge value is the mean of the sides that count. **Confirmed:** within 125 m of the rounded value (a quarter of the step). **Contradicted:** further than that; the edge then stays as published and is listed.
+  **Not checked:** no side counts; the edge is rounded and flagged.
+- If more than 3 of the 16 are contradicted, the rounding is dropped for all.
+- This finder failed its own pair test on 4 December (76.8% against 80%), so it is a check that can contradict, not a measurement to publish. No label is read: a tick is taken for the nearest 0.1 grade (about 10 km), which the published frame already fixes.
+
+**Marks (a) to (d):** unchanged, same scorers, all reported. Corner joins stay circular. If (c) passes, that is after three repairs made on seen failures, and the text must say so.
