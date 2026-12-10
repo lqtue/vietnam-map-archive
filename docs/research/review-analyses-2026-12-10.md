@@ -62,3 +62,15 @@ offsets of -9 to +8 m (5th-95th percentile) and north offsets of -13 to +80 m, w
 and +0.39". **Reading: the ellipsoid explains the north trend** (0.32 lies inside 0.27-0.52). It explains almost none
 of the east remainder of 3.3-4.9" (about 100-150 m), which stays open (deflection of the vertical, Paris longitude,
 measurement bias; deflection not computed).
+
+# Round-3 analyses (rule, 10 Dec 2026, written before computing)
+
+Same data, same scripts' scoring; post hoc, reported beside the verdicts, never changing one.
+4. **Worst case for unscorable sheets.** Median sheet error with every unscorable sheet set to an infinite error
+   (2nd edition 27 + 8, 1st edition 20 + 8, 1:25k 10 + 1), and its bootstrap interval (same seeds).
+5. **Without two-point sheets.** Median, interval and count over 600 m over sheets scored on 3 points only.
+6. **Gross mismatch of the operator.** Share of repeated points more than 500 m from the first click, all repeats held
+   (1st edition, 1:25k), with an exact 95% interval.
+7. **Prediction bound for a new sheet.** For n scored sheets, the k-th smallest sheet error bounds a new sheet's error
+   with probability k/(n+1); report the k for 90% (or the nearest below) and its value, per test.
+Script: `scripts/indochine100k/review_analyses_r3.py` -> `work/indochine-100k/review-analyses-r3.json`.
