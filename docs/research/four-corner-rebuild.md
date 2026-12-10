@@ -250,3 +250,55 @@ Lai Châu (W) / Luân Châu and Chong Kal (E) / (W), 2 joins: long frames whose 
 1st edition, Stung-Treng (W) / Khong (W): fails with the old side finder as the yardstick at corners nobody looked at, none fails with v2 as the yardstick; the rule named both, so it stays a fail.
 Quan-Ba (E) is, like Vang Vieng (W), clicked by Tuệ at its live standard-cell corner, 168-171 px inside the found one.
 Live mask corners of the 2nd edition lie 3.8 m (median), 6.4 m (p90) from the exact grid corner, which is whole-pixel rounding.
+
+## Round 3 (C3): every printed corner at its exact grid corner (written 10 December 2026, before any C3 file is built)
+
+Rounds 1 and 2 moved the control points and **kept the live ground coordinates**. Those carry two faults the rebuild cannot remove:
+(i) whole-pixel rounding (live mask corners lie 3.8 m median, 6.4 m p90 from the exact grid corner), and (ii) on long frames, an outer edge sized from the
+scan's scale, not from a printed kilometre value (Lai Châu (W) / Luân Châu and Chong Kal (E) / (W) are failing joins for this reason). Round 3 builds the sheet
+from the grid itself. Round 3 is a **new candidate**, scored with the same marks. It does not edit rounds 1 and 2; their fails stay on record.
+Local only: nothing is written to Allmaps, Supabase, R2 or the site; no service key; `georef_write.mjs` is not run; nothing is pushed.
+Code: `scripts/indochine100k/four_corner_round3.py`. Files (git-ignored): `work/indochine-100k/four-corner-round3/`.
+
+### What was published (checked 10 Dec, before any build)
+Trial `4f8a9adeaf0d` (`grid-trial-561-hand.json`): shared shift **514 m east, -27 m north** for every sheet; **no sheet takes its own shift** (`own-shift-withdrawn-561.json`, no `shift_m`
+in the trial file, `OWN_SHIFT` empty); `ON_FRAME` = 7 sheets; ellipsoid Clarke 1880 IGN, Bonne `lat_1 = 17.1`, `lon_0 = 105.8372291667`, `x_0 = 700 km`, `y_0 = 1000 km`;
+`thinPlateSpline`; 9 control points, integer pixels, longitude and latitude to 6 decimals; `publish-561-verify.json`: live file equals the file for 348 of 348. The frame values
+(`rectangle()` and `frame()` of `grid_trial_561.py`, rebuilt with the same `ON_FRAME` and `use_corners` setup as `publish_561.py`) reproduce the trial file's `frame_km` to 0.005 km (its rounding).
+C3 uses the same shift and ellipsoid, and the same transformation.
+
+### Construction
+For each of the 348 sheets:
+1. **Pixel corners P** (NW, NE, SE, SW): the found corner (`corners-hand-561.json`); where Tuệ answered in round 2 (`four-corner-round2/round2-corners.json`), his answer (y = the cross, n = his click, s = the live mask corner).
+   So Vang Vieng (W) and Quan-Ba (E) take his clicks at the standard-cell corner on the left (`NW`, `SW`), and the found corner on the right.
+2. **Ground corners G**: the exact Bonne grid corners of the sheet's printed frame, in kilometres: the frame of `grid_trial_561.frame()` (standard cell; the published `rect` for the 24 sheets with a non-standard edge, see Printed values) shifted by 514 E, -27 N through the same
+   conversion as `grid_trial_561.placement` (Bonne to longitude, latitude; then metres to degrees at that latitude). Edges are **not rounded**.
+3. **Control points**: the 3 x 3 nodes `(u, v)` in `{0, 1/2, 1}^2`. Pixel = bilinear blend of P; ground = bilinear blend of G in kilometres, then the same conversion. The four corner nodes are P and G exactly; the other five lie on the straight lines between
+   the printed corners. Pixels are kept to **2 decimals** and longitude, latitude to 7 (the annotation format does: `georef_annotation.annotation(ndigits=2)` writes them, `@allmaps/annotation` `parseAnnotation` reads them back unchanged, which was run on a C2 sensitivity file;
+   `georef_write.mjs` calls that same parser and does no rounding of its own). Mask polygon = P (2 decimals), clipped to the scan as before.
+4. Same IIIF source, same size, `thinPlateSpline`, 9 control points, mask clipped to the scan.
+No sheet is left out for a found-corner problem. **Bi-Nhi (W)** is built as C3v only (below).
+
+### Printed values (the outer edges that are not on a standard cell)
+About 26 of the 348 sheets (all listed in the Result) have a frame that differs from the standard 37.5 x 50 km cell. For each outer edge that is **not on a standard cell**, the printed kilometre value at that edge is read from the image.
+- Order of work, to keep the check honest: (1) list the edges **without** the value the placement implies; (2) read the printed value at each end corner of the edge from cached pictures first (`corner-refine-561` windows, `trial-cache`), then
+  `fetch_crop` with `VMA_TILES_R2=1` only (the tiles host, never the IIIF Worker), **at most 150 crops in all**; (3) write the reads to `printed-reads.json` **before** looking at the implied value; (4) compare.
+- A read is used only if both end corners of the edge were read and agree with each other (within 0.1 km), and it lies **within 300 m** of the published edge value. Then the edge takes the printed value. Disagreement over 300 m, a value not printed or unreadable, or the two ends disagreeing: **flagged**, the edge stays as published.
+- The reader is an AI (me), **not blind-tested here**; a misread of a digit gives a flag, not a silent change, because of the 300 m cap. A read that agrees is no proof of the print: it shows that the scale-sized edge and the printed value agree to 300 m.
+- Stepped frames (frame with more than four corners): for the same sheets, plus Vang Vieng (W) and Quan-Ba (E), the overview of each sheet is looked at, and the sheets with a step are listed with the extra strip (km) that the live mask hides. For them a mask polygon that follows the step is **proposed, not applied** in C3.
+
+### Marks (a) to (d): unchanged, all reported
+Thresholds, sets and code are those of round 1 (`four_corner_rebuild.score` with `T` as in round 2: the found corner, or Tuệ's round 2 answer). Nothing is moved, loosened or dropped. (e) is for the 1st edition and does not apply.
+**Which marks are now circular.** C3 puts every corner on its exact grid corner, so:
+- (b) and (c), **corner pairs**: the gap at a shared corner is the distance between the two sheets' exact grid corners. It is **zero by construction** wherever both sheets are on standard cells (the neighbours' exact corners are the same point).
+  It stays above zero only where a neighbour has a non-standard edge, so it is informative only there (the failing joins of rounds 1 and 2).
+- (b) and (c), **side points**: the two ends are circular; the quarter, half and three-quarter points are not (they test the bilinear interpolation of two ends against the other sheet's). A fair test of the blend, not of the corners.
+- (a2), **blind corner clicks**: independent of the candidate (Tuệ's blind clicks of rounds 1 and 2, other windows). The C3 mask corners are the C2r corners (to rounding), so a2 is expected to equal C2r's, and this is not a new result.
+- (a1), **ground clicks** (`blind-561`, OSM rounds 1 and 2, pooled; the hand points are reported and not used): independent of the corners. This is the main test that C3 is not worse where it counts. Live ground coordinates change by rounding (about 4 m) and, on the sheets whose edge takes a printed value, by the edge move.
+- (d) frame sanity: same code, same limits. **The out-of-square limit (0.01) is not changed.** Bi-Nhi (W), whose four corners a person has confirmed (round 2: y on all four), is a sheet that **fails the old limit**: it is reported as failing, and C3 leaves it live (so C3's (d) reads "1 held", as C2r's). Separately a variant **C3v** builds Bi-Nhi (W) from its confirmed corners regardless of the limit, to show what the sheet's print does to the joins and to the ground check. C3v is **not** a candidate for writing: its sheet fails (d), and a pass of C3v on (b) or (c) does not turn the fail of (d) into a pass.
+- Sensitivity beside C3, not a candidate: the same C3 with integer pixels (the format of the live files), to say how much of the join gap is pixel rounding.
+
+Departures from the round 1 and 2 files (all reported, none a change of a mark): the join truth `T` is the pixel corner as before; join gaps use each annotation's own warp; ground for C3 is computed, not copied from live.
+
+### Not in this task
+Any write; any look by Tuệ at C3; a push; an edit of the paper draft or the claim ledger (rows that would change are only listed); a stepped mask in C3 (proposed only); a rebuild of the 1st edition (for Stung-Treng (W) / Khong (W) the corners Tuệ has not looked at are listed only); cross-edition joins; L7014.
