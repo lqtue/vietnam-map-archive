@@ -182,3 +182,27 @@ Inner rim corners, RANSAC limit 10 px (its own). Ours: `corner-refined-561.json`
 
 **Not equal, stated with any result:** our finder was developed on this series and starts from a rough corner found by an older detector (median 3.4 px off here), while MapEdge starts from nothing; the MapEdge settings are ours, not its authors'.
 One sheet, Kampot (E), was in October's MapEdge sample (no corners then); results are also given without it. One reader made all clicks.
+
+## MapEdge on the round-2 sheets: result (10 December 2026)
+One run, no tuning, scored once against the 77 blind clicks (`score_r2.py` -> `out/score_r2.json`, kept beside the MapEdge checkout, outside this repo).
+MapEdge took 183 s per sheet (median), 57 min in all. Kampot (E) gave no corners, so every figure is the same without it.
+
+| | MapEdge | Ours (refined finder), same corners |
+|---|---|---|
+| Sheets with four corners | 13 of 20 | 20 of 20 |
+| Accepted by the checks, with the point limit | 4 of 20 (16 clicked corners) | - |
+| Accepted by the checks, without the point limit | 10 of 20 (40 clicked corners) | - |
+| All answered corners (49): median / p90 / max | 2.1 / 68 / 2,595 px | 0.95 / 1.8 / 13.5 px |
+| Accepted, without the limit (40): median / p90 / max | 2.0 / 3.9 / 6.5 px | 0.9 / 1.6 / 13.5 px |
+| Wrong accepts (over 12 px) among accepted | **0** (with or without the limit) | 1 (the known 13.5 px corner) |
+| Difference, MapEdge minus ours, accepted without the limit | median +1.0 px (95% interval +0.7 to +1.6): **ours is closer** | |
+
+The same verdict holds on all answered corners (+1.35 px, +0.75 to +2.12) and on those accepted with the limit (+1.09, +0.83 to +1.83).
+
+**What it means.** Ours is about 1 px (about 8.5 m) closer where both answer, and it answers on every sheet. MapEdge answers less often, but its own
+checks rejected every one of its 6 corners over 12 px, so nothing it accepted was wrong. Ours accepted one corner at 13.5 px. On this sample, MapEdge
+behind its checks is the safer finder and ours is the more accurate and more complete one. With 0 wrong in 40, the one-sided 95% upper bound on
+MapEdge's wrong-accept rate per corner is 7.2% (corners on one sheet are not independent, so the bound per sheet, 0 of 10, is 26%).
+
+**Not equal (as stated in the rule).** Ours was developed on this series and starts from a rough corner (median 3.4 px off here); MapEdge starts from
+nothing, with our settings, not its authors'. The size check and the straightness check are our reconstruction of the paper's checks. One reader made all clicks.
