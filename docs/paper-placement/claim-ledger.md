@@ -249,3 +249,17 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Thanh Hoa latitude | 41 centesimal seconds (~13", ~410 m), redone 1924 | `osm-check-561.md` l. 438 (Survey of India 1947 Part III) | B (page image unchecked) |
 | Indian 1960 (EPSG:4131), Hanoi 1972 (EPSG:4147) belong to later networks | reviewer checked epsg.io; "later networks" from general knowledge | review `03-domain.md` | C (check before submission) |
 | Survey-key page in Table 7 | 16 of 16 yes, both plants accepted | `docs/research/blind-test-25k.md` l. 85-90 | A |
+
+## Draft 8 (10 Dec): full revision after the citation check
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Vaienti years by print issue | genealogies CaGIS 52(5) print 2025 (online 2024-11-26) -> 2025a; georeferencing CaGIS online 2025 -> 2025b; Jerusalem IJGI 2025 -> 2025c | Crossref API, 10 Dec | A |
+| Burt et al. 2020 | CaGIS 47(1) print 2020-01-02, online 2019-05-29 | Crossref API, 10 Dec | A |
+| Geifman & El-Yaniv arXiv:1705.08500 | title matches | arXiv API, 10 Dec | A |
+| Gede, Heitzler, Meijers e-Perimetron URLs | HTTP 200, application/pdf | curl, 10 Dec | A |
+| Pass marks set after the non-blind 223 m | 35 sheets, 223 m, written before the blind draw | `docs/research/blind-test-561.md` "Where the marks come from" | A |
+| Share over 600 m needs ~400 sheets | at 15%, exact upper bound: n 27 -> 33.7%, 200 -> 20.7%, 400 -> 18.9% | `scipy.stats.beta.ppf(.975, k+1, n-k)`, k = round(.15 n) | A |
+| Primary 125-sheet east trend | +0.43" per 100 km (0.03-1.02), fails | supplement S6 (`origin_pattern_561.py`) | A |
+| 2nd-edition repeat drawn, not run; holds all four >600 m sheets | 20 sheets, seed "561:repeat" | `docs/research/repeat-561.md` l. 18-20, 76 | A |
+| Lê 2026 (was 2026b) | only one Lê 2026 work is cited | draft reference list | A |

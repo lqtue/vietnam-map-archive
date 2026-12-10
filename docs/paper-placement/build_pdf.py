@@ -15,7 +15,7 @@ geometry: margin=2.3cm
 fontsize: 10.5pt
 mainfont: "Times New Roman"
 header-includes: |
-  \\usepackage{{fancyhdr}}\\pagestyle{{fancy}}\\fancyhead[L]{{\\footnotesize Non-peer-reviewed preprint submitted to EarthArXiv}}\\fancyhead[R]{{\\footnotesize Lê, Can a placed map check itself?}}
+  \\usepackage{{fancyhdr}}\\pagestyle{{fancy}}\\fancyhead[L]{{\\footnotesize Non-peer-reviewed preprint submitted to EarthArXiv}}\\fancyhead[R]{{\\footnotesize Lê, Human-in-the-loop georeferencing of the Indochina 1:100,000 series}}
   \\usepackage{{xurl}}
   \\usepackage{{float}}\\floatplacement{{figure}}{{H}}
 ---

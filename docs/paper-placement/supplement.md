@@ -96,6 +96,12 @@ north offsets of -13 to +80 m (5th-95th percentile), with slopes of +0.04" (east
 +0.30 to +0.34" for an origin height of -30 to +30 m. The same regression on the measured offsets gives +0.12" and +0.39". The
 change of ellipsoid explains the north trend but not the east remainder. Deflection of the vertical was not computed.
 
+**Frame geometry (§7).** On the second edition, the printed corner lies a median of 12 m from the published parallelogram
+corner (90th percentile 25 m). On the first edition, a later review moved 153 corners on 73 of 218 sheets, by a median of 9 px
+and up to 40 px. Rebuilt from the printed corners after the blind tests, the ground error stayed at 209 m over the 80 points of
+the second edition and changed from 197 to 195 m over 50 points of the first. One of the two first-edition point sets became
+worse, from 198 to 220 m, and failed its criterion.
+
 **Rule and result files (§9)**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
 `osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,
 `blind-test-25k.md`.
