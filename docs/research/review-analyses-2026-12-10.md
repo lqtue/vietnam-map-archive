@@ -85,3 +85,18 @@ Script: `scripts/indochine100k/review_analyses_r3.py` -> `work/indochine-100k/re
 
 The worst-case medians stay under 300 m, but their upper ends exceed the 400 m mark. Bootstrap seed 1210 (not the tests'
 own seeds). Repeats pooled over both tests: 2 of 16 over 500 m.
+
+# Deflection of the vertical at the Mirador (10 Dec 2026, post hoc estimate, no rule fixed before)
+Asked by the round-2 and round-3 domain review: the SGI's 12.72" correction is an astronomic longitude, so the
+deflection of the vertical at the origin enters the comparison with the measured (WGS 84) offset.
+`PROJ_NETWORK=ON python3 scripts/indochine100k/deflection_mirador.py` (EGM2008 2.5' grid via the PROJ CDN, a few tiles):
+geoid -28.25 m; xi +2.40", eta -3.87 to -3.91" (steps 0.02-0.1 deg). Astronomic minus geodetic longitude = eta sec phi =
+**-4.2"**: the astronomic longitude of the Mirador lies 4.2" west of its geodetic (WGS 84) longitude.
+
+**Reading.** If the survey took the astronomic longitude of its origin as geodetic, every sheet lies a further 4.2"
+west. Records plus this term: 11.25 + 4.2 = 15.4" and 12.72 + 4.2 = 16.9", against 17.65-17.7" measured: **87-96%**,
+remainder 0.7-2.3" (about 20-70 m). Both sums lie inside the range set before the records were read (14-20").
+The same model puts the astronomic latitude 2.4" (about 75 m) north of the geodetic one; the measured north offset is
+smaller (sheets about 27 m north of the ground), so the origin latitude cannot be treated the same way without more
+sources. Limits: post hoc; a global model whose detail is about 5' (9 km); assumes no deflection correction at the
+origin, which no source we read states either way.
