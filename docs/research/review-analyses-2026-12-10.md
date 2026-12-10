@@ -74,3 +74,14 @@ Same data, same scripts' scoring; post hoc, reported beside the verdicts, never 
 7. **Prediction bound for a new sheet.** For n scored sheets, the k-th smallest sheet error bounds a new sheet's error
    with probability k/(n+1); report the k for 90% (or the nearest below) and its value, per test.
 Script: `scripts/indochine100k/review_analyses_r3.py` -> `work/indochine-100k/review-analyses-r3.json`.
+
+## Round-3 results (run once after rule commit d4c85a84)
+| | 2nd edition | 1st edition | 1:25k |
+|---|---|---|---|
+| 4. Worst case (unscorable = infinite) | 266 m (187-1,050), 35 sheets | 260 m (175-761), 28 | 78 m (64-927), 11 |
+| 5. Three-point sheets only | 200 m (117-284), 26 sheets, 3 over 600 m (drops Pha Bo (E)) | unchanged (all 3-point) | unchanged |
+| 6. Repeats over 500 m | not measured | 0 of 8 (0-37%) | 2 of 8 (3-65%): 1,827 and 4,470 m |
+| 7. New-sheet bound | 1,380 m with probability 25/28 = 89% | 311 m, 18/21 = 86% | 927 m, 9/11 = 82% |
+
+The worst-case medians stay under 300 m, but their upper ends exceed the 400 m mark. Bootstrap seed 1210 (not the tests'
+own seeds). Repeats pooled over both tests: 2 of 16 over 500 m.
