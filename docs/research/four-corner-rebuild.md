@@ -405,3 +405,9 @@ through the Bonne grid (no shift); fit km = k x pixel + b from the ticks alone; 
 - This finder failed its own pair test on 4 December (76.8% against 80%), so it is a check that can contradict, not a measurement to publish. No label is read: a tick is taken for the nearest 0.1 grade (about 10 km), which the published frame already fixes.
 
 **Marks (a) to (d):** unchanged, same scorers, all reported. Corner joins stay circular. If (c) passes, that is after three repairs made on seen failures, and the text must say so.
+
+### Round 4 result (10 December 2026)
+**Ticks:** 14 of 16 edges confirmed, 1 contradicted (Thanh Hoa (E) E: ticks 713.128 against 713.0, 3 m over the 125 m limit; left as published, 713.099), 1 not checked (Phan Rang (W) S: rounded to 345.5, flagged).
+**Marks, C4 with Bi-Nhi (W) built (348 sheets):** (a1) pass, (a2) pass (-0.71 / -1.24 px), (b) pass, (c) **pass**: no join worse by over 20 m; side points 7.0 / 15.4 -> 2.5 / 4.3 m, largest 5.9 m, worst rise 3.7 m.
+Corner pairs 0.0 m by construction. (d) strictly still a fail: Bi-Nhi (W) is over the old limit and is built as the named exception.
+Ground error, blind-561: 209.3 -> 209.1 m median. (c) passes only after three repairs made on failures we had seen, so it shows the files are consistent, not that a fresh test was passed.
