@@ -32,3 +32,33 @@ distance from Hanoi against the measured north slope (+0.40" per 100 km, 0.27-0.
 Sensitivity: origin height +/-30 m. Reading fixed now: if the predicted north slope lies inside 0.27-0.52, the north
 trend is explained by the ellipsoid; if it is under 0.14 (half the lower bound), it is not. Deflection of the vertical
 is not computed (needs a gravity-model grid download).
+
+## Results (10 Dec 2026, run once after the rule commit 4f0cab11)
+`python3 scripts/indochine100k/review_analyses.py` (run from the main checkout, which holds the per-sheet frame files)
+-> `work/indochine-100k/review-analyses.json`.
+
+**1. Pull toward the view.** Slope b of click error on the hidden shift (95% interval over sheets):
+
+| Test (view base) | Points / sheets | b | Interval | Reading |
+|---|---|---|---|---|
+| 2nd edition (tested placement) | 80 / 27 | -0.07 | -0.18 to 0.01 | not resolved; the estimate points away from the view, not toward it |
+| 1st edition (unshifted) | 60 / 20 | 0.12 | -0.04 to 0.37 | not resolved |
+| 1:25k (unshifted A) | 30 / 10 | 0.09 | 0.00 to 0.21 | pull, under 0.10; toward A, so it works against B |
+| All three, each centred | 170 / 57 | 0.02 | -0.06 to 0.13 | not resolved |
+
+No test shows a pull toward the tested placement. On the 1:25k a small pull toward the unshifted comparison would make
+B-vs-A conservative. Limits: the last stored shift per point is taken as the one in use; unscorable sheets cannot be
+tested this way.
+
+**2. 2nd edition without the relief pool.** 10 of the 27 scored sheets were among the 119 pool sheets (Borikhane (E),
+Saravane (W), Sam Teu (W), Dong-Van (W), Russey Chrum (E), Chhuk (W), An Khê (W), Ban-Calan (W), Luang Prabang (E),
+Pha Bo (E)). Outside the pool: 17 sheets, median 187 m (bootstrap 108-480), 3 over 600 m. In the pool: 10 sheets,
+234 m (131-316), 1 over 600 m. The result does not rest on the pool sheets; the 17-sheet interval is wide.
+(The review counted 15 of 35 tried sheets; the count here is over scored sheets.)
+
+**3. Clarke 1880 read as WGS 84, datum fixed at the Mirador.** Over the 112 pattern sheets the model predicts east
+offsets of -9 to +8 m (5th-95th percentile) and north offsets of -13 to +80 m, with slopes of +0.04" (east) and +0.32"
+(north) per 100 km from Hanoi (+0.30 to +0.34 for origin height -30 to +30 m). Measured with the same regression: +0.12"
+and +0.39". **Reading: the ellipsoid explains the north trend** (0.32 lies inside 0.27-0.52). It explains almost none
+of the east remainder of 3.3-4.9" (about 100-150 m), which stays open (deflection of the vertical, Paris longitude,
+measurement bias; deflection not computed).
