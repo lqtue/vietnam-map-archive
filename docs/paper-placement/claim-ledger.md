@@ -207,3 +207,21 @@ Derivations below use only the rows above. `python3` one-liners are in the Sourc
 | Gede et al. 2022: under 1% on 89% is corner detection by side ratios, not error on the ground | p. 200 of the article | PDF | C |
 | Heitzler et al. 2018 Fig. 11: a stream across two adjacent sheets | shown as a sign of better placement | PDF page 13 | C |
 
+
+## Draft 7 (10 Dec): full revision for academic register and paragraph roles
+
+Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number changed. New or re-sourced statements:
+
+| Claim | Value | Source | Grade |
+|---|---|---|---|
+| Favretto 2012: check points against the ground, stored as metadata | *Cartographica* 47(3): 161-167, doi 10.3138/carto.47.3.1147 | Library PDF, abstract; pages from Crossref 10 Dec | C |
+| Jenny and Hurni 2011, p. 409, via Jongepier et al. 2016: the geodetic system "can often be neglected" because planimetric distortions are larger | quoted second-hand; draft says "quoted in Jongepier et al. 2016" | Jongepier PDF | C (second-hand) |
+| Offset larger than the remaining error | ~500 m against ~200 m median | rows above | D |
+| Heitzler et al. 2018: 20 randomly selected sheets; no ground error | "applied to 20 randomly selected Siegfried map sheets"; precision per module only | PDF p. 97 | C |
+| Hettiachchi et al. 2021 quote is in §2.3 (was §2) | "2.3 Gold Standard Questions" | arXiv PDF | C |
+| Records range written before either source was read | 14-20" rule in `osm-check-561.md` written 4 Dec before the Survey of India text; SGI 1931 read 7 Dec | `osm-check-561.md` "Source search, option B" | B |
+| Margins of three sheets name Bonne and Clarke, no datum or origin | Pursat (W), Qui Nhon (E), Muong Het (W) | `osm-check-561.md` "What the sheets print" | B (one reader) |
+| Answer time per blind test | 51 min (2nd), 36 (1st), 24 (1:25,000); gap basis, weak | `~/Work/knowledge/human-cost-sittings-2026-12-09.md` rows 561-blind, 325-gridtest, 25k-blind | B |
+| 23 of 25 closer without the two ~75 km sheets | | `blind-test-561.md` Result | B |
+| Upper bounds 28% (finder v3) and 11% (km reads) in §6 | | rows above | D |
+| Removed: Solichon 1939 (no longer cited); Kaim et al. 2014 and Gong et al. 2026 (no longer cited) | | | - |

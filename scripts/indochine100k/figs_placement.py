@@ -28,7 +28,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "axes.spine
 INK, INK2, GRID, LAND, COAST = "#191919", "#666666", "#d9d9d9", "#f2f2f2", "#bdbdbd"
 NEW, OLD = "#257de0", "#f47230"
 GREY = "#9a9a9a"
-RAMP = [(150, "#84b9f3", "up to 150 m"), (300, "#257de0", "150-300 m"), (600, "#0e3d7e", "300-600 m"), (1e9, OLD, "over 600 m (bad-sheet mark)")]
+RAMP = [(150, "#84b9f3", "up to 150 m"), (300, "#257de0", "150-300 m"), (600, "#0e3d7e", "300-600 m"), (1e9, OLD, "over 600 m")]
 J = lambda p: json.loads((T / p).read_text())
 W25 = Path(__file__).resolve().parents[2] / "work/indochine-25k"   # 1:25k blind test (branch placement-25k)
 LIVE_NOW = J("first-325/live-after-write-2026-12-07.json")     # both editions as live after 7 Dec (2nd: public rows)
@@ -58,10 +58,10 @@ def fig1():
     top, h = 0.80, 0.74                      # every panel hangs from the same top line
     xs = [(0.01, 0.15), (0.205, 0.20), (0.45, 0.22), (0.72, 0.27)]
     axs = [f.add_axes([x, top - h, w, h]) for x, w in xs]
-    steps = [("1", "Find the four corners", "inner neatline; finder or hand clicks"),
-             ("2", "Read the corner", "printed: 300 km W, 350 km S of the origin"),
-             ("3", "That names one cell", "Bonne grid, cells 37.5 x 50 km"),
-             ("4", "Place it on the ground", "inverse Bonne + one shift (+480 m E, -26 m N)")]
+    steps = [("1", "Locate the four corners", "inner neatline; detector or operator"),
+             ("2", "Read the coordinates", "printed: 300 km W, 350 km S of the origin"),
+             ("3", "Identify the grid cell", "Bonne grid, cells 37.5 x 50 km"),
+             ("4", "Georeference", "inverse Bonne + correction (+480 E, -26 N m)")]
     for (x, w), (n, t, sub) in zip(xs, steps):
         f.text(x, top + 0.095, f"{n}  {t}", fontsize=10, weight="bold", va="bottom")
         f.text(x, top + 0.03, sub, fontsize=7.5, color=INK2, va="bottom")
@@ -131,8 +131,8 @@ def fig2():
     g1 = J("grid-test-325/score.json")
     m1 = {s["id"]: s["candidate_m"] for s in g1["sheets"]}
     old1 = {r["id"]: r for r in LIVE_OLD["first"]}
-    panels = [("2nd edition (1947-59)", "27 sheets scored, 8 left", LIVE_NOW["second"], lambda r: m2.get(r["name"]), lambda r: r["name"] in left2),
-              ("1st edition (1900-47)", "20 sheets scored, 8 left", LIVE_NOW["first"], lambda r: m1.get(r["id"]), lambda r: r["name"] in g1["left"])]
+    panels = [("2nd edition (1947-59)", "27 sheets scored, 8 unscorable", LIVE_NOW["second"], lambda r: m2.get(r["name"]), lambda r: r["name"] in left2),
+              ("1st edition (1900-47)", "20 sheets scored, 8 unscorable", LIVE_NOW["first"], lambda r: m1.get(r["id"]), lambda r: r["name"] in g1["left"])]
     for ax, (title, sub, rows, miss, isleft) in zip(axs, panels):
         land.plot(ax=ax, color=LAND, edgecolor=COAST, lw=0.5)
         for r in rows:
@@ -168,7 +168,7 @@ def fig2():
     lab = [l for *_, l in RAMP]
     h += [Rectangle((0, 0), 1, 1, fc="white", ec="#c8c8c8"), Line2D([], [], ls="", marker="x", color=INK2, mew=1.3),
           Line2D([], [], color=INK, marker=">", ms=5, lw=1.2)]
-    lab += ["placed, not drawn for the test", "left: under 2 points found", "filing fault: catalogue cell (o) to printed cell"]
+    lab += ["georeferenced, not sampled", "unscorable: fewer than 2 points", "cataloguing error: catalogue cell (o) to printed cell"]
     f.legend(h, lab, loc="lower center", ncol=4, fontsize=7.5, frameon=False, title="Blind-test error, median per sheet",
              title_fontsize=8, bbox_to_anchor=(0.5, -0.04))
     f.savefig(OUT / "figure3.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
@@ -181,7 +181,7 @@ def fig3():
     pl = json.loads((W25 / "placement-A.json").read_text())
     lat25 = float(np.median([np.mean([g["lonlat"][1] for g in pl[x["id"]]["gcps"]]) for x in s25["sheets"]]))
     e25 = s25["best_median_shift_m"][0] / (30.87 * math.cos(math.radians(lat25)))      # 505 m at 20.5 N = 17.5"
-    rows = [("Heights, GLO-30: automatic (127 sheets)", t["east_arcsec"][0], t["east_arcsec"][1:]),
+    rows = [("Relief matching, automatic (127 sheets)", t["east_arcsec"][0], t["east_arcsec"][1:]),
             ("Features, round 1 (41 points)", -o["round1"]["median_arcsec_east"], [-x for x in o["round1"]["ci95"]]),
             ("Features, round 2, fresh sheets (18 points)", -o["round2"]["median_arcsec_east"], [-x for x in o["round2"]["ci95"]]),
             ("1:25,000, blind, other series (10 sheets)", e25, None)]
@@ -190,8 +190,8 @@ def fig3():
     ax.axvspan(0, src, color="#eef4fa"); ax.axvline(src, color=NEW, lw=1.2)
     sgi = 0.848 * 15  # SGI 1931 p. 19: "0 seconde de temps 848, soit 400 metres environ"
     ax.axvspan(src, sgi, color="#f4f8fc"); ax.axvline(sgi, color=NEW, lw=1.0, ls="--")
-    ax.text(src / 2, 3.75, "sourced: origin longitude\n11.25\" (Survey of India 1948, solid)\n12.72\" (SGI 1931, dashed)", ha="center", va="top", fontsize=7.5, color=INK2)
-    ax.text(sgi + 0.25, 3.75, "unsourced\nremainder", va="top", fontsize=7.5, color=GREY)
+    ax.text(src / 2, 3.75, "explained by records:\norigin longitude\n11.25\" (Survey of India 1948, solid)\n12.72\" (SGI 1931, dashed)", ha="center", va="top", fontsize=7.5, color=INK2)
+    ax.text(sgi + 0.25, 3.75, "unexplained", va="top", fontsize=7.5, color=GREY)
     for i, (lab, v, ci) in enumerate(rows):
         y = 3 - i
         if ci:
@@ -203,7 +203,7 @@ def fig3():
         ax.text(-0.3, y, lab, ha="right", va="center", fontsize=8)
     ax.axhline(0.5, color=GRID, lw=0.6)
     ax.set_xlim(0, 27); ax.set_ylim(-0.6, 3.9); ax.set_yticks([]); ax.spines["left"].set_visible(False)
-    ax.set_xlabel("sheets sit west of the ground by (arc-seconds of longitude; 95% intervals)")
+    ax.set_xlabel("offset of the sheets west of the ground (arc-seconds of longitude; 95% intervals)")
     sec = ax.secondary_xaxis("top", functions=(lambda s: s * 30.9 * math.cos(math.radians(16)), lambda m: m / (30.9 * math.cos(math.radians(16)))))
     sec.set_xlabel("metres at 16° N")
     f.savefig(OUT / "figure2.png", dpi=220, bbox_inches="tight"); plt.close(f)
@@ -214,15 +214,15 @@ def fig4():
     from matplotlib.lines import Line2D
     m2, b2, left2 = _blind_2nd()
     g1 = J("grid-test-325/score.json")
-    sets = [("2nd edition", "old placement, then as published", [(b2[n], m2[n]) for n in m2], 586, 201, len(left2), "4 of 27"),
-            ("1st edition", "no shift, then +480 / -26 m", [(s["unshifted_m"], s["candidate_m"]) for s in g1["sheets"]], 562, g1["median_candidate_m"], len(g1["left"]), f"{g1['over_600']} of 20")]
+    sets = [("2nd edition", "earlier position, then as published", [(b2[n], m2[n]) for n in m2], 586, 201, len(left2), "4 of 27"),
+            ("1st edition", "printed grid, then corrected", [(s["unshifted_m"], s["candidate_m"]) for s in g1["sheets"]], 562, g1["median_candidate_m"], len(g1["left"]), f"{g1['over_600']} of 20")]
     s25 = json.loads((W25 / "score.json").read_text())
-    sets.append(("1:25,000 (other series)", "print only, then + the 1:100,000 shift", [(x["A_m"], x["B_m"]) for x in s25["sheets"]],
+    sets.append(("1:25,000 (second series)", "printed grid, then corrected", [(x["A_m"], x["B_m"]) for x in s25["sheets"]],
                  s25["median_A_m"], s25["median_B_m"], len(s25["left"]), f"{sum(x['B_m'] > 600 for x in s25['sheets'])} of {len(s25['sheets'])}"))
     f, axs = plt.subplots(1, 3, figsize=(11.5, 4.2), sharey=True, gridspec_kw={"wspace": 0.12})
     for ax, (title, sub, pairs, mb, ma, nleft, over) in zip(axs, sets):
         ax.axhline(600, color=INK2, lw=0.8, ls=(0, (4, 3)), zorder=1)
-        ax.text(1.06, 600 * 1.06, "600 m mark", fontsize=7, color=INK2, va="bottom")
+        ax.text(1.06, 600 * 1.06, "600 m", fontsize=7, color=INK2, va="bottom")
         for a, b in sorted(pairs, key=lambda p: p[1] < p[0]):
             c = NEW if b < a else OLD
             ax.plot([0, 1], [a, b], color=c, lw=0.9, alpha=0.55 if b < a else 0.95, zorder=2)
@@ -233,12 +233,12 @@ def fig4():
         ax.set_yscale("log"); ax.set_xticks([0, 1], ["before", "after"]); ax.set_xlim(-0.3, 1.75)
         ax.set_title(title, fontsize=10, loc="left", weight="bold", pad=16)
         ax.text(0, 1.01, sub, transform=ax.transAxes, fontsize=8, color=INK2, va="bottom")
-        ax.text(1.06, 35, f"over 600 m: {over}\nleft: {nleft} sheet{'s' if nleft != 1 else ''},\nnot shown", fontsize=7.5, color=INK2, va="center")
+        ax.text(1.06, 35, f"over 600 m: {over}\nunscorable: {nleft}\n(not shown)", fontsize=7.5, color=INK2, va="center")
         ax.yaxis.grid(True, color=GRID, lw=0.5, which="major"); ax.set_axisbelow(True)
-    axs[0].set_ylabel("sheet error against today (m, log scale)")
-    axs[0].text(0.06, 75000, "two sheets filed\n~75 km off", fontsize=7, color=INK2, va="center")
+    axs[0].set_ylabel("median error per sheet (m, log scale)")
+    axs[0].text(0.06, 75000, "two sheets catalogued\n~75 km away", fontsize=7, color=INK2, va="center")
     f.legend([Line2D([], [], color=NEW), Line2D([], [], color=OLD), Line2D([], [], color=INK, lw=2.4)],
-             ["closer after", "further after", "median"], loc="lower center", ncol=3, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.06))
+             ["error reduced", "error increased", "median"], loc="lower center", ncol=3, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.06))
     f.savefig(OUT / "figure4.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
@@ -246,26 +246,26 @@ def fig5():
     """The withdrawn fix: a sheet's own height shift passed point tests inside the sheet and tore its join."""
     f, axs = plt.subplots(1, 2, figsize=(8.4, 3.9), gridspec_kw={"wspace": 0.02})
     W, Hh = 6, 4
-    cases = [("Shared shift: the sheets meet", NEW, 0.0, 0.0), ("Own height shift: the join tears", OLD, 1.3, -0.54)]
+    cases = [("Common offset: the edges match", NEW, 0.0, 0.0), ("Individual offset: the edges separate", OLD, 1.3, -0.54)]
     for ax, (title, col, dx, dy) in zip(axs, cases):
         ax.add_patch(Rectangle((0, 0), W, Hh, fc=LAND, ec=INK2, lw=0.8))
         ax.text(0.2, Hh - 0.25, "Lao-Bao (W)\nground survey", fontsize=7.5, va="top")
         if dx:
             ax.add_patch(Rectangle((0, -Hh), W, Hh, fc="none", ec=GREY, lw=0.8, ls=(0, (3, 2))))
-            ax.text(0.65, -2.3, "where it\nshould sit", fontsize=7, color=INK2, va="center", ha="center", rotation=90)
+            ax.text(0.65, -2.3, "position with\ncommon offset", fontsize=7, color=INK2, va="center", ha="center", rotation=90)
         ax.add_patch(Rectangle((dx, -Hh + dy), W, Hh, fc="white", ec=col, lw=1.6))
         ax.text(dx + 0.2, -Hh + dy + 0.25, "Haute-Sé Kong (W)", fontsize=7.5, va="bottom")
         ax.plot([2.5, 2.8, 3.0], [2.6, 1.1, 0], color=INK, lw=1.8, solid_capstyle="round")
         ax.plot(np.array([3.0, 3.3, 3.1]) + dx, np.array([0, -1.5, -3]) + dy, color=INK, lw=1.8, solid_capstyle="round")
         if dx:
             ax.annotate("", (3.0 + dx, dy), (3.0, 0), arrowprops=dict(arrowstyle="-|>", color=OLD, lw=1.4, shrinkA=0, shrinkB=0))
-            ax.text(W + dx + 0.3, dy - 0.3, "river jumps\n1.26-1.35 km E,\n540 m S", fontsize=7.5, va="top", ha="left")
+            ax.text(W + dx + 0.3, dy - 0.3, "river displaced\n1.26-1.35 km E,\n540 m S", fontsize=7.5, va="top", ha="left")
         else:
             ax.plot(3.0, 0, "o", ms=7, mfc="none", mec=NEW, mew=1.6)
-            ax.text(W + 0.3, 0, "river crosses\nthe join within\n12-105 m", fontsize=7.5, va="center")
+            ax.text(W + 0.3, 0, "river matches\nwithin 12-105 m", fontsize=7.5, va="center")
         ax.set_title(title, fontsize=10, loc="left", weight="bold")
         ax.set_xlim(-0.3, 9.6); ax.set_ylim(-5.0, 4.3); ax.set_aspect(1); ax.axis("off")
-    f.text(0.02, 0.0, "The own shift had passed two point tests inside the sheet; only the join showed the tear, and every own shift was withdrawn.\n"
+    f.text(0.02, 0.0, "The individual offset had passed two tests on points inside the sheet. Only the sheet edge showed the error.\n"
            "Schematic: the offsets are to scale relative to each other; the sheets (37.5 x 50 km) are not.", fontsize=7, color=INK2, va="top")
     f.savefig(OUT / "figure6.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
@@ -276,19 +276,19 @@ def figflow():
     f, ax = plt.subplots(figsize=(12, 3.7))
     ax.set_xlim(0, 12); ax.set_ylim(0, 3.75); ax.axis("off")
     MFC = "#e3effc"
-    ax.text(0.0, 2.75, "machine", fontsize=9, weight="bold", color=NEW, va="center")
-    ax.text(0.0, 0.95, "person", fontsize=9, weight="bold", color=INK2, va="center")
+    ax.text(0.0, 2.75, "automatic", fontsize=9, weight="bold", color=NEW, va="center")
+    ax.text(0.0, 0.95, "operator", fontsize=9, weight="bold", color=INK2, va="center")
     ax.plot([0.75, 11.95], [1.82, 1.82], color=GRID, lw=0.8, ls=(0, (2, 2)))
-    cols = [("1  Corners", "finder proposes the\nfour corners\n348 sheets", "310 sheets: no person",
-             "shape check flags 38:\nclicked, 187 answers,\n11 min"),
-            ("2  Cell", "read the printed km;\ncheck the lattice\n291 standard sheets", "7 filing faults found",
-             "yes before each\nfault is fixed"),
-            ("3  Shift", "fit relief to modern\nheights vs 24 decoys\n131 hilly sheets", "127 accepted, 4 refused:\n+514 E, -27 N m",
-             "confirm by features\nclicked on OSM\n41 + 18 points"),
-            ("4  Correct", "one shift for\nthe edition,\nfixed before testing", "",
-             "look at the joins\nbefore any\nsheet moves"),
-            ("5  Audit", "random draw (seeded);\nhidden-offset page;\nscoring", "",
-             "blind clicks: 35 tried,\n27 scored, 8 left\nmedian 201 m: pass")]
+    cols = [("1  Corners", "detector proposes\nfour corners\n348 sheets", "310 sheets: no operator",
+             "marks corners of 38\nflagged sheets\n(187 answers, 11 min)"),
+            ("2  Grid cell", "read printed km;\ncheck the grid\n291 standard sheets", "7 cataloguing errors",
+             "approves each\ncatalogue correction"),
+            ("3  Offset", "match relief to elevation\nvs 24 displaced copies\n131 hilly sheets", "127 accepted, 4 not;\n+514 E, -27 N m",
+             "measures features on\ncurrent imagery or OSM\n(41 + 18 points)"),
+            ("4  Correction", "one offset for\nthe edition,\nfixed before testing", "",
+             "inspects sheet edges\nbefore any\nsheet is moved"),
+            ("5  Blind test", "random sample (seeded);\ndisplaced imagery;\nscoring", "",
+             "measures points: 35 tried,\n27 scored, 8 unscorable\nmedian 201 m: pass")]
     w, gap, x0 = 1.95, 0.27, 0.85
     for i, (head, mach, out, pers) in enumerate(cols):
         x = x0 + i * (w + gap)
@@ -303,7 +303,7 @@ def figflow():
                                      color=INK2, lw=0.9, linestyle=(0, (3, 2))))
         if i < len(cols) - 1:
             ax.add_patch(FancyArrowPatch((x + w + 0.02, 2.75), (x + w + gap - 0.02, 2.75), arrowstyle="-|>", mutation_scale=10, color=INK, lw=1))
-    ax.text(x0, 0.12, "Dashed arrows: a refusal, a flag or a decision goes to the person; nothing is filled in by a guess. "
+    ax.text(x0, 0.12, "Dashed arrows: abstentions, flagged results and decisions go to the operator. "
             "Second edition (series 561), 348 placed sheets.", fontsize=7, color=INK2, va="bottom")
     f.savefig(OUT / "figure5.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
