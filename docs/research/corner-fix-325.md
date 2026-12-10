@@ -139,3 +139,13 @@ After a fresh live read (the snapshot is the 7 December state), a dry run, and T
 
 The 7 December write used `--origin script --method printed-corners --replace-public` (`dryrun-325/write-*.log`); whether it also passed
 `--datum` is not recorded in the logs and must be checked first. Rollback: the 73 annotations of `first-325/live-after-write-2026-12-07.json`.
+
+## Note, 10 December 2026: the printed frame is not an exact rectangle on the scan (Tuệ's point)
+Checked on the saved corners, nothing changed live. "Fourth-corner miss" = |NW + SE - NE - SW|: lay three corners, how far the fourth is off.
+- Live frames are exact parallelograms in both editions (miss 1 px, rounding): the placement was a first-order fit.
+- Found corners are not: miss 5.4 px median in the 2nd edition (348 sheets), 5.1 px in the 1st (115 sheets with four side-finder corners). Off square by 0.06 and 0.04 degrees median. No steady sign, so not a projection effect
+  (the sheets are rectangles on the Bonne kilometre grid); print, paper or scan. The three causes are not separated here.
+- Sides are close to straight: 367 sides of the 1st edition leave a straight line by 1.3 px peak to peak (median), 2.7 px (p90).
+- Cost, 2nd edition: live corner to found corner 12 m median, 25 m p90; at shared corners 14 m median, 27 m p90, 54 m max (1,163 pairs).
+  This is in the found corners' own error as well; it is not an independent measure.
+- The 1st-edition candidate moves each corner on its own (bilinear over the 25 points), so it already keeps a skewed frame.
