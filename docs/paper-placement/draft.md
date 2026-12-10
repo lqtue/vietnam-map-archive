@@ -282,7 +282,7 @@ A map georeferenced from its printed coordinates cannot check its own position o
 ## 9 Data and code
 
 - Positions: 337 second-edition sheets and 219 of 220 first-edition records are public on maparchive.vn. Another 11 georeferenced second-edition sheets and 12 sheets of irregular size are held as drafts. The annotation of each sheet (a IIIF georeference annotation) is available at `/api/maps/<id>/annotation`.
-- Code, rules and records: https://github.com/lqtue/vietnam-map-archive **[PENDING]** commit. Scripts are in `scripts/indochine100k/` and `scripts/indochine25k/`. Rules and results are in `docs/research/` (files listed in Supplement S6).
+- Code, rules and records: https://github.com/lqtue/vietnam-map-archive/tree/3cb0d704 (branch `tick-publish`, commit 3cb0d704). A DOI-versioned archive will follow. Scripts are in `scripts/indochine100k/` and `scripts/indochine25k/`. Rules and results are in `docs/research/` (files listed in Supplement S6).
 - Numbers: `docs/paper-placement/claim-ledger.md` lists the source of every number, with the command that reproduces it where one exists. Literature searches: `docs/paper-placement/lit-search/`.
 - Scans: IGN, Nakala, CC BY 4.0. Only Figure 1 reproduces part of a scan.
 
