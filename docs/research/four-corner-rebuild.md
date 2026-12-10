@@ -186,3 +186,41 @@ joins (b) and, for the 2nd edition, the blind corner clicks (a2): C2's corners l
 - v2's floor (1 px) and ceiling (6 px) were fixed in the rule; v2's accuracy on fresh 1st-edition sheets is still untested, and the four listed moves show it can pick a wrong line.
 - The 2nd-edition corner pair gap has a floor: neighbouring sheets' grid corners already disagree in live (5.9 m median, 71.6 m max at the mask corners). The rebuild cannot remove that.
 - Not done: cross-edition (no scorer), any look by Tuệ, any write.
+
+## Round 2: Tuệ's answer replaces the candidate corner (written 10 December 2026, before any corner is shown)
+
+Round 2 is a repair of the failing joins, not a new test. Tuệ looks only at corners that take part in a join that failed mark (c) in round 1, at the four v2 moves left for a look,
+and at the corners of the three sheets that C2 held or left out. Round 1's fails (C2: c and d; A: a1 and c; B: c) **stay on record as fails**. Nothing below can turn them into passes.
+Marks reported for C2r and Br are "round 2, repair", and a pass there is not an independent result: the corners that failed a check were looked at by the person whose answer is now the truth.
+
+**Page** (`scripts/indochine100k/four_corner_round2.py`, one sitting, port 8826 when Tuệ sits). The page shows one corner at a time, with no sheet name, edition, source or reason, and the browser receives
+only: the item number, the corner name, the picture, the window size, the cross position and the saved answer. Items, one per (sheet, corner), no repeat:
+1. both ends of every join pair and of every side point that failed (c): C2 (2nd edition, 7 corner pairs, 0 side points) and B (1st edition, 4 corner pairs and 4 side points under T1; 1 and 3 under T2; the union of both lists).
+   For a side point, the two corners at the ends of that side on both sheets.
+2. the four v2 moves over 6 px (Bac-Ninh (W) SE, Vientiane Ban Keun NW, Ha-Giang (E) NW, Khong (W) SW).
+3. all four corners of Bi-Nhi (W); NW and SW of Vang Vieng (W) and of Quan-Ba (E).
+
+The cross is the candidate's corner: C2's found corner, B's corner (Tuệ's round 1 answer, else v2, else live); for the four v2 corners, the v2 corner (B left them live); for group 3, the found corner.
+Window: 200 px of the scan at 4x, cut off centre by a random shift of up to 40 px, as before. For the left corners of Vang Vieng (W) and Quan-Ba (E), where the found corner is 165 to 1,139 px from the live mask corner,
+the window is wider (the distance between the two corners plus 300 px each side) and scaled to the same 800 px picture, centred on the midpoint of the two corners and shifted by a random amount, so that the
+centre gives no hint of where the printed corner is. About 10% of the items (at least 5) are plants: a cross 6 to 15 px off its corner, never on a wide window. Random order, fixed seed.
+Keys: y = the cross is on the crossing of the centres of the map's own edge lines; n = click the right spot, then Enter (Esc cancels); s = can't tell; z = undo.
+
+**What an answer does.** y = keep the candidate corner (for the four v2 corners: take the v2 corner); n = the click; s = the live mask corner. The answer replaces the candidate corner at that corner and nowhere else; a corner
+not shown keeps its round 1 candidate. Floors: for the 2nd edition none (as C2); for the 1st edition a click within 3 px of live is not applied (as A); a y keeps the candidate as it is.
+**Sheets**: C2r = C2 with the answers laid over it. A sheet C2 held or left out (Bi-Nhi (W); Vang Vieng (W); Quan-Ba (E)) starts from its live corners, and only the corners Tuệ answered move; the rest stay live. Br = B the same way. A (1st edition,
+Tuệ's round 1 answers only) is unchanged and used as before for mark (e). Frame sanity (d) is run on every rebuilt sheet, as in round 1.
+
+**Marks (a) to (e): the same thresholds, the same sets, the same code** (`four_corner_rebuild.py score`, pointed at `work/indochine-100k/four-corner-round2/`). One change in the truth `T` of the join check: at a corner Tuệ answered in
+round 2, `T` is his answer (y: the cross, n: the click, s: live), because it is now the best-known printed corner; everywhere else `T` is as in round 1. The join check at those corners is therefore circular for the candidate,
+as it was for A. The a2 blind corner clicks are untouched (they are Tuệ's round 1 and 2 clicks of other windows).
+
+**Refusal.** `score` and `rebuild` refuse to run if any item, real or plant, has no answer, or if any plant was accepted (answer y on a plant): the sitting is void and no corner is used (house rule). A plant answered n or s counts as caught.
+
+**What the sitting cannot settle: sheets whose ground corners already disagree in the live files.** At a corner shared by two sheets, each live annotation puts its own control-grid corner on the ground, and the two positions can differ.
+The rebuild keeps those ground positions, so when both corners are put on the printed corner, the join gap ends at that difference D, whatever Tuệ clicks. Of the 7 C2 corner pairs that failed (c), **6 have D over 10 m**
+(Haut-Donnaï (E)/Dalat (W) 10.1 m, Bi-Nhi (W)/Thât Khê (E) 16.4 and 16.5, Chong Kal (E)/(W) 11.6, Sam Teu (W)/Muong Vène (E) 12.9, Lai Châu (W)/Luân Châu 49.6; Tang Phloch (W)/Trapeang Kraleng (E) 9.6 is the seventh);
+**1 of 7 has D over 20 m** (Lai Châu (W)/Luân Châu, whose live gap at the found corner was already 52.5 m). For the 6, a fall in the gap to below the round 1 figure is possible only where the live gap at the printed corner was above D.
+The 10 m cut is a description fixed here, not a pass mark. Round 2 does not move any ground position, so these pairs are the part of the failure that the sitting leaves.
+
+**Not in this task**: any write to Allmaps, Supabase, R2 or the site; a fresh live read; a push; an edit of the paper draft or the claim ledger.
