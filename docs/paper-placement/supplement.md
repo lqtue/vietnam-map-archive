@@ -1,4 +1,4 @@
-# Supplementary material: Can a placed map check itself?
+# Supplementary material: Human-in-the-loop georeferencing of the Indochina 1:100,000 series
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 

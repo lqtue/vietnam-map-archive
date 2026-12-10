@@ -1,4 +1,4 @@
-# Can a placed map check itself? AI-assisted georeferencing of the Indochina 1:100,000 series, with blind human checks
+# Human-in-the-loop georeferencing of the Indochina 1:100,000 series: blind tests reveal what residuals cannot
 
 Lê Quang Tuệ (Vietnam Map Archive)
 
