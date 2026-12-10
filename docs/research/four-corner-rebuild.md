@@ -302,3 +302,90 @@ Departures from the round 1 and 2 files (all reported, none a change of a mark):
 
 ### Not in this task
 Any write; any look by Tuệ at C3; a push; an edit of the paper draft or the claim ledger (rows that would change are only listed); a stepped mask in C3 (proposed only); a rebuild of the 1st edition (for Stung-Treng (W) / Khong (W) the corners Tuệ has not looked at are listed only); cross-edition joins; L7014.
+
+### Round 3 result (10 December 2026)
+Run: `four_corner_round3.py build | score | causes`. Files (git-ignored, `work/indochine-100k/four-corner-round3/`): `printed-reads.json`, `c2/` (C3: 347 ready, 1 held), `c2v/` (C3v: 348), `c2dec/` (C3 with integer pixels),
+`build-c3.json`, `score-main/`, `score-v/` (`score.json`, `marks.txt`), `causes.json`, `overview/` (26 sheet overviews). The numbers below were reread from those files. Nothing was written anywhere else; no service key; no push.
+(The directory names `c2`, `c2v`, `c2dec` are the ones the round 1 scorer reads; they hold C3. The marks printout labels its 2nd-edition column "C2r": it is C3.)
+
+**Checked on the written files:** 347 C3 files, each 9 control points, `thinPlateSpline`, pixels with decimals; the four corner nodes and the warp at the four mask corners reproduce the exact grid corners to 0.007 m (the 7th decimal of longitude, latitude).
+The published setup was reproduced (shared shift 514 E / -27 N, no own shift, trial `4f8a9adeaf0d`); `frame()` matches the trial file to 0.005 km.
+
+#### Printed values (the 24 edges not on a standard cell)
+Edges listed first, reads written to `printed-reads.json`, then compared. **0 fresh crops for the corners** (all 48 corner windows were in the 600 px cache); 19 whole-sheet crops at one quarter size from the tiles host (679 tile requests, never the Worker) for the overviews. The reader is an AI, not blind-tested.
+- **Read and agreed, 8 edges, all exactly equal to the published value** (both ends read, both agree): Keng Kabao W 580; Savannakhet W 580.5; Tourakom (W) W 305; Phnom Leach E 475; Phu Diên Châu (E) E 710.5; Poste du Lac E 1000; Ron (E) E 790; Söng Cau (E) E 1085.
+  These are the sheets whose edge the placement already took from print (`PRINTED_X`), so no edge moved: the read confirms that rule, it did not change any value. Disagreements over 300 m: none.
+- **Not printed at the corner, 16 edges, left as published (flagged):** Anlong Veng (E) N, Cheom Ksan (E) N, Cheom Ksan (W) N, Chong Kal (E) N, Chong Kal (W) N, Kompong Som (W) W, Luân Châu W, Nha Trang (E) E, Phan Rang (W) S, Phan Thiet (E) S, Phan Thiet (W) S,
+  Quang Ngai E, Qui Nhon (E) E, Thanh Hoa (E) E, Vientiane Ban Keun (E) S, Vinh (E) E. These frames carry only the grade longitude and latitude ticks, no kilometre labels (the 1st-edition style of print is on the other 8). So the long-frame fault of
+  rounds 1 and 2 is **not removed**: those edges are still sized from the scan's scale.
+- Seen only after the reads: all 16 published values lie within 0.1 km of a multiple of 0.5 km (for example 710.005, 709.988, 709.955, 399.926, 1084.954, 345.476, 291.937, 713.099). Proposed, **not applied**: take the nearest 0.5 km for those 16 edges (or take the kilometre from the printed grade ticks through the Bonne grid), then read one corner of each against it.
+
+#### Stepped frames (looked at the overviews of the 26 odd sheets, which include Vang Vieng (W) and Quan-Ba (E))
+| Sheet | Step? | Strip hidden by the live mask |
+|---|---|---|
+| Vang Vieng (W) | **yes**, 8 corners (a tab on the left of the frame) | about **10 km wide x 26 km tall** (about 260 km2, 14% of the cell): its west edge lies about 10 km west of the cell edge, from about 4.4 km below the NW cell corner to about 30 km below it |
+| Vinh (E) | **yes**, small: a flap of sea with Hòn Mát and Hòn Truon crosses the east frame, which is broken for about 3 km | about **4 km wide (to the scan edge) x 3 km tall**, about 12 km2 |
+| Quan-Ba (E) | **no**: a plain frame with its corner labels (587K.5 / 1700K, 1650K) at the cell corner; the finder's left edge was the fault | none |
+| the other 23 | none seen (plain frames; Phnom Leach, Poste du Lac, Luân Châu are plain wide frames) | none |
+Limits: overview size (a step under about 1 km would not show); nothing outside these 26 sheets was looked at.
+**Proposed mask for Vang Vieng (W), not applied in C3** (full-scan pixels, eyeballed from the overview, each step corner needs a click): NW cell corner (1,463, 617) -> NE (5,868, 635) -> SE (5,848, 6,550) -> SW (1,437, 6,533) -> up the left edge to about (1,437, 4,100) -> out to about (230, 4,100) -> up to about (230, 1,070) -> in to about (1,463, 1,070). The control points would then need the left strip's ground from the print (the strip's west edge is a printed value, not a scan scale). For Vinh (E) the step is a notch of about 470 x 350 px (4 x 3 km at 8.5 m per px) at the east edge.
+
+#### Cause of the two unexplained joins (`causes.json`)
+Both pairs are standard cells whose **exact grid corners are the same point** (Haut-Donnaï (E) SE and Dalat (W) SW at (925, 400) km; Tang Phloch (W) SE and Trapeang Kraleng (E) NW at (512.5, 400) km, apart 0.0 m). In the live files, each sheet's control point at that corner sits off its exact grid corner:
+Haut-Donnaï (E) 3.9 m, Dalat (W) 9.8, Tang Phloch (W) 19.0, Trapeang Kraleng (E) 10.4. Cause: the live ground coordinates are the **least-squares first-order image of the found corners** (a parallelogram fitted to a frame that is not one: fourth-corner miss 1.8, 4.6, 5.4, 4.9 px found)
+and then whole-pixel rounding. Two such offsets in different directions make a gap of 10.1 and 9.6 m; C2 and C2r kept them, and exposed them once both corners were put on one printed point (27 and 23 m). C3 removes them (gap 0 by construction at these corners).
+Of the 6 round 2 fails, the other four are not of this kind: Lai Châu (W)/Luân Châu (exact corners 74.1 m apart, Luân Châu's west edge 399.926 against 400.000), Chong Kal (E)/(W) (exact corners 32.0 m apart: north edges 709.955 and 709.987) and Bi-Nhi (W)/Thât Khê (E) (the held sheet).
+
+#### 2nd edition, live / C2r / C3 / C3v
+| | live | C2r (round 2) | C3 (347 built, Bi-Nhi (W) live) | C3v (348, Bi-Nhi (W) built) |
+|---|---|---|---|---|
+| Fourth-corner miss, px median / p90 / max | 1.0 / 1.1 / 1.4 | 5.4 / 11.1 / 23.6 | 5.4 / 11.0 / 23.6 | 5.4 / 11.1 / 23.6 |
+| Blind corner clicks, round 2 (n 77), px median / p90 / max | 1.75 / 3.52 / 10.2 | rise -0.59 / -1.02 | 1.05 / 2.27 / 13.5 | 1.05 / 2.27 / 13.5 |
+| Blind corner clicks, round 1 (n 78, development) | 1.88 / 3.32 / 4.9 | | 1.11 / 2.38 / 3.2 | same |
+| Ground `blind-561` (80 points), m median / p90 | 209.3 / 1,061 | rise -2.2 / -0.7 | 209.1 / 1,058 (rise -0.2 / -2.8) | same |
+| Ground OSM round 1 (41) / round 2 (18), median rise | | -5.5 / -1.2 | -8.9 / +0.6 | same |
+| Ground pooled blind + OSM (139), median / p90 | 184.8 / 985 | rise -4.6 / +0.2 | 180.2 / 987 (rise -4.6 / +1.7) | same |
+| Ground hand points (not blind, 126), median | 223.0 | | 222.9 | same |
+| Corner-pair gap, 1,672 pairs, m median / p90 / max | 17.8 / 33.7 / 57.1 | 9.4 / 16.9 / 73.0 | **0.0 / 0.0 / 74.1** (integer pixels: 4.4 / 7.7 / 75.4) | 0.0 / 0.0 / 74.1 |
+| Side-point gap, 1,656 points | 7.0 / 15.4 / 29.4 | 5.3 / 9.7 / 27.5 | 2.5 / 4.4 / 27.0 (integer pixels: 4.4 / 7.7 / 27.7) | 2.5 / 4.4 / 25.8 |
+
+Marks (thresholds unchanged; live is the baseline, so it has no mark):
+| Mark | C2r | C3 | C3v |
+|---|---|---|---|
+| (a1) ground clicks, median <= +10 m, p90 <= +20 m, no sheet +50 m | pass | **pass** (largest median rise +0.6 m on OSM round 2; worst sheet +6.6 m) | pass (same files, one more sheet) |
+| (a2) blind corner clicks, round 2, median <= +0.5 px, p90 <= +1.0 px | pass (-0.59 / -1.02) | **pass** (-0.71 / -1.24; round 1: -0.76 / -0.94) | pass |
+| (b) joins improve at median and p90 | pass | **pass**, but the corner-pair fall is **circular** (0.0 by construction); side points 7.0 / 15.4 -> 2.5 / 4.4 | pass |
+| (c) no join worse by over 20 m | FAIL: 6 pairs, worst +28.0 | **FAIL: 4 corner pairs, worst +33.8 m**; 0 side points | **FAIL: 2 corner pairs, worst +22.0 m**; 0 side points |
+| (d) frame sanity, no sheet held | FAIL: Bi-Nhi (W) held | **FAIL** (strictly): Bi-Nhi (W) not square by 0.0103 (limit 0.01), left live | the sheet is built, so no sheet is held, but it **fails the old limit** and stays a fail of (d) |
+
+The four C3 pairs over 20 m: Bi-Nhi (W) / Thât Khê (E), two pairs (19.8 -> 42.6 and 14.2 -> 47.9 m; the left-live sheet next to a moved neighbour; both gone in C3v); Chong Kal (E) / (W) (10.0 -> 32.0 m) and Lai Châu (W) / Luân Châu (52.5 -> 74.1 m), both because the
+two sheets' exact grid corners differ (north edges 709.955 against 709.987; west edge 399.926 against 400.000): an edge sized from the scan, not from a print. **A fixed pass mark is not waived; the fail of (c) stands, and its cause is the unprinted long-frame edges.**
+Which marks are circular, as written in the rule: the corner-pair gap and its (b) fall; (a2) repeats C2r by construction. Not circular and passing: (a1) ground clicks, the side points.
+Effect of Bi-Nhi (W) (C3 against C3v): its four confirmed corners make the sheet out of square by 0.0103. Leaving it live next to a moved neighbour (C3) leaves two corner pairs over 20 m; building it (C3v) removes them, and no ground or click check changes by more than rounding. The effect is only on its own joins, and the print itself is out of square.
+Integer pixels (the live format): corner-pair gap 4.4 / 7.7 m, side points 4.4 / 7.7 m, still better than live on both; four corner pairs over 20 m as in the decimal C3. So whole-pixel rounding costs about 4 m median, and the rest of the gain is the exact corner.
+
+#### 1st edition (no rebuild). Stung-Treng (W) top side / Khong (W) bottom side
+The join that fails under the old side finder (side points at 1/2 and 3/4: 6.5 -> 28.0, 19.5 -> 45.2 m). Corners Tuệ has **not** looked at (round 1 audit, round 2): **Stung-Treng (W) NW and NE** (no answer in either sitting; the frozen v2 finder refuses both), and **Khong (W) SE** (v2 answers, no sitting).
+Khong (W) SW was looked at in round 2 (n, a click). Br is unchanged.
+
+#### Ledger rows that would change (not edited)
+2nd edition "Published, on hand points": 223.0 -> 222.9 m (126 points, 35 sheets) under C3. `ledger2` (the blind_561 own score: 201 m, 223 m, 565 -> 210 m) was not rerun for C3. New rows would be needed for the fourth-corner miss, the join gaps, and the corner-click distances (as in round 1).
+
+#### Apply command (a dry run; **not run**, it needs the service key; an apply needs Tuệ's yes)
+From the main checkout root, after copying `work/indochine-100k/four-corner-round3/c2/ready/` (347 files; Bi-Nhi (W) stays live), with the read-only guard as for the 5 Dec publish:
+
+    node --env-file=.env --import ~/Work/Projects/vma-indochine/scripts/indochine100k/guard_readonly_561.mjs \
+      scripts/georef_write.mjs --replace-public --origin script --method catalogue+calibration \
+      --method-ref scripts/indochine100k/four_corner_round3.py@<sha> \
+      --datum "Bonne grid as printed (Clarke 1880 IGN, lat_1 17.1, lon_0 105.8372291667), shared shift 514 m E, -27 m N; frame corners on the exact grid corners" \
+      ~/Work/Projects/vma-indochine/work/indochine-100k/four-corner-round3/c2/ready/*.json
+
+(no `--apply`, no `VMA_ALLOW_WRITES`; the apply is the same with `VMA_ALLOW_WRITES=1` and `--apply`, only with Tuệ's yes.)
+
+#### Doubts
+- (c) and (d) fail for C3 as for C2r; C3 does not turn them into passes. (c) fails for three causes the sitting and the build cannot fix: the unprinted long-frame edges (2 joins) and the confirmed out-of-square sheet (2 pairs, gone in C3v).
+- The 0.0 m corner-pair median is circular: it shows the construction works, not that the joins are right. The honest gain is in the side points (2.5 m median) and in the blind clicks and ground checks not getting worse.
+- The ground checks are hundreds of metres from other causes (datum, grid), so (a1) is a "not worse" check, not evidence of gain. The sets are small (80, 41, 18 points).
+- The printed reads were by an AI, not blind-tested; the 8 reads agree exactly with values the placement already used, so they test the reader on 8 edges and say nothing about the 16 unprinted ones.
+- The step survey is from overviews only; the proposed Vang Vieng (W) polygon is eyeballed.
+- C3 keeps one shared shift (514, -27) for all 347 sheets: the corners are exact on the grid, the grid is not exact on the ground (hundreds of metres, see the ground checks).
