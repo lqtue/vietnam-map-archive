@@ -279,3 +279,4 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Sample size | exact two-sided upper bound below 20% at n = 242 (k = 36) for a 15% share | `scipy.stats.beta` scan | A |
 | 152 km-read sheets | 96 + 44 (= the 140) + 12 name-check sheets | `docs/research/km-read-blind-325.md` l. 26-33 | A |
 | Indian 1960 / Hanoi 1972 sentence | removed (no source) | - | - |
+| Deflection at the Mirador | eta -3.9", astro minus geodetic longitude -4.2"; xi +2.4"; records + term 15.4-16.9" = 87-96% of 17.65-17.7"; remainder 0.7-2.3" | `PROJ_NETWORK=ON python3 scripts/indochine100k/deflection_mirador.py`; `docs/research/review-analyses-2026-12-10.md` | B (post hoc model estimate) |
