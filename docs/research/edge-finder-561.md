@@ -167,3 +167,18 @@ about 5×.
 **So what.** On fresh sheets the refined finder is good to about 10 m typical and 20 m at p90. One corner in 77 is about
 110 m off, on a sheet where a boundary line hugs the frame. A rule for "prefer the solid line over a dashed one" would be
 the next fix, and it would need a third round on fresh sheets (167 left).
+
+## MapEdge on the round-2 sheets: rule (written 10 December 2026, before MapEdge was run on them)
+**Question:** on the 20 fresh 2nd-edition sheets of round 2, how does MapEdge (Meijers and Schoonman 2024, code `f8a367d`) compare with our refined finder, against the same blind clicks (77 corners)?
+
+**Fixed:** MapEdge's detection code untouched; only its two image fetches are routed to our tiles host. Settings are the October file, written before any click on these sheets; no tuning, one run.
+Inner rim corners, RANSAC limit 10 px (its own). Ours: `corner-refined-561.json`, already scored on 3 December (median 1.0, p90 2.2, max 13.5 px), so only MapEdge's side is unknown.
+
+**Reported:**
+1. Coverage: sheets with four inner corners; sheets that also pass the checks its paper describes. The paper gives no limits for those, so the limits are ours (October), and the pass count is shown with and without the point-count limit (8 per side).
+2. Error against the clicks: median, p90, max, where MapEdge answers; ours on exactly the same corners.
+3. Wrong accepts: corners over 12 px among the accepted ones, for both.
+4. Difference in accuracy: per corner, MapEdge's error minus ours; the median, with a 95% interval from 5,000 resamples of sheets (seed 20261210). "Ours is closer" only if the interval is above 0; "MapEdge is closer" only if below; else "no difference shown".
+
+**Not equal, stated with any result:** our finder was developed on this series and starts from a rough corner found by an older detector (median 3.4 px off here), while MapEdge starts from nothing; the MapEdge settings are ours, not its authors'.
+One sheet, Kampot (E), was in October's MapEdge sample (no corners then); results are also given without it. One reader made all clicks.
