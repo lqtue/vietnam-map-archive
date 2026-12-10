@@ -263,3 +263,19 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Primary 125-sheet east trend | +0.43" per 100 km (0.03-1.02), fails | supplement S6 (`origin_pattern_561.py`) | A |
 | 2nd-edition repeat drawn, not run; holds all four >600 m sheets | 20 sheets, seed "561:repeat" | `docs/research/repeat-561.md` l. 18-20, 76 | A |
 | Lê 2026 (was 2026b) | only one Lê 2026 work is cited | draft reference list | A |
+
+## Draft 9 (10 Dec): round-3 fixes
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Records explain 64-72% | on the primary median 17.65" (125 sheets): 11.25/17.65 = 64%, 12.72/17.65 = 72%; 12.72/17.7 = 72%; remainder 4.9-5.0" | `origin-pattern-561.json` `primary_grid.east_as_median` | A |
+| Origin pattern: all models | primary KILL (M1, M2, M5 rotation killed); 112: M3 north and M5 scale killed | `docs/research/origin-pattern-561.md` l. 100-124 | A |
+| 11 of 119 far pool sheets are among the 13 of 125 | 11 / 13, intersection 11 | recomputed 10 Dec from `terrain-grid-561.part*.json` and `origin-pattern-561.json` | A |
+| Earlier 1st-edition test | 20 of 155 grade-line sheets; 512 -> 177 m (59 points); 18 of 20 closer; 18 of 25 if left count; p90 995 -> 1,015 | `docs/research/first-edition-325.md` Result; `first_325.py score` | A |
+| Worst-case medians | 266 (187-1,050), 260 (175-761) | `python3 scripts/indochine100k/review_analyses_r3.py` (main checkout); rule d4c85a84 | A |
+| Without Pha Bo (E) | 200 m (117-284), 26 sheets | same | A |
+| Repeats over 500 m | 2 of 16 (1:25k 1,827 and 4,470 m; 1st edition 0 of 8) | same | A |
+| New-sheet bounds | 2nd 1,380 m at 25/28 = 89%; 1st 311 m at 18/21 = 86% | same | A |
+| Sample size | exact two-sided upper bound below 20% at n = 242 (k = 36) for a 15% share | `scipy.stats.beta` scan | A |
+| 152 km-read sheets | 96 + 44 (= the 140) + 12 name-check sheets | `docs/research/km-read-blind-325.md` l. 26-33 | A |
+| Indian 1960 / Hanoi 1972 sentence | removed (no source) | - | - |

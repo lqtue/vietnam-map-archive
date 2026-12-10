@@ -1,4 +1,4 @@
-# Supplementary material: Human-in-the-loop georeferencing of the Indochina 1:100,000 series
+# Supplementary material: External evidence finds, blind tests measure
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
@@ -82,19 +82,32 @@ corner into the margin. An AI agent proposed each corner and the author accepted
 \mathbf{x}_{sj}^{\mathrm{placed}} \rVert$ over the points $j$ of sheet $s$; the test statistic is the median of $e_s$
 over sheets, with a 95% interval from a seeded bootstrap over sheets (S3).
 
-**Origin-error pattern (§7).** The rule was written in advance. The 112 accepted sheets within 250 m of the median sit at a constant 17.5"
-east (sd 1.7"), with no trend with distance from Hanoi (+0.02" per 100 km, 95% interval -0.10 to +0.14) or with
-latitude, as an origin-longitude error predicts. With the 13 far sheets of southern Laos and the Annamite border
-included, the east offset trends with distance (+0.43" per 100 km, 0.03 to 1.02) and the test fails. Among the 112, the
-north offset rises 0.40" per 100 km (0.27 to 0.52), found after the split.
+**Origin-error pattern (§7).** Rule fixed in advance (`docs/research/origin-pattern-561.md`). A model passes if its 95%
+interval includes 0 and both ends imply less than 2" (60 m) over the range of the data; it is killed if the interval excludes
+0 and the point estimate implies 2" or more. The pattern holds only if M1, M2, M3 and both terms of M5 pass. Verdict on the
+primary set: **kill**.
 
-**Clarke 1880 read as WGS 84 (§7; rule and result `docs/research/review-analyses-2026-12-10.md`).** The sheets are placed by
-reading Clarke 1880 (`clrk80ign`) latitudes and longitudes as WGS 84. We modelled this as a local datum whose origin, the Mirador
-(taken as the Flag Tower of Hanoi, 21.0325 N, 105.8397 E), has the same coordinates and ellipsoidal height 0 on both ellipsoids,
-with the geocentric translation solved there. At the centres of the 112 sheets the model predicts east offsets of -9 to +8 m and
-north offsets of -13 to +80 m (5th-95th percentile), with slopes of +0.04" (east) and +0.32" (north) per 100 km from Hanoi, or
-+0.30 to +0.34" for an origin height of -30 to +30 m. The same regression on the measured offsets gives +0.12" and +0.39". The
-change of ellipsoid explains the north trend but not the east remainder. Deflection of the vertical was not computed.
+| Model | Primary, 125 sheets | Status | Without the 13 far sheets, 112 | Status |
+|---|---|---|---|---|
+| M1 east on distance | +0.43" per 100 km (+0.03 to +1.02) | kill | +0.02" (-0.10 to +0.14) | pass |
+| M2 east on latitude | -0.49" per deg (-1.00 to -0.09) | kill | +0.003" (-0.09 to +0.10) | pass |
+| M3 north on distance | +0.23" per 100 km (-0.03 to +0.45) | unclear | +0.40" (+0.27 to +0.52) | kill |
+| M5 rotation | +27.0" (+11.5 to +47.0), 139 m at 1,058 km | kill | +8.9" (+4.0 to +13.7), 46 m | unclear |
+| M5 scale | -8e-6, -9 m at 1,058 km | unclear | -7.6e-5, -81 m at 1,067 km | kill |
+
+The 13 far sheets (over 250 m from the pooled median of the 125) lie in southern Laos and along the Annamite border. The
+112-sheet set is a sensitivity analysis chosen after the primary result. Eleven of the 119 pool sheets of §5.2 are among
+the 13; the two sets differ because the pool also requires acceptance under both placements and a standard frame.
+
+**Clarke 1880 read as WGS 84 (§7; post hoc, after the north trend was seen; `docs/research/review-analyses-2026-12-10.md`).**
+The sheets are placed by reading Clarke 1880 (`clrk80ign`) latitudes and longitudes as WGS 84. We modelled this as a local
+datum whose origin, the Mirador (taken as the Flag Tower of Hanoi, 21.0325 N, 105.8397 E), has the same coordinates and
+ellipsoidal height 0 on both ellipsoids, with the geocentric translation solved there. At the centres of the 112 sheets the
+model predicts east offsets of -9 to +8 m and north offsets of -13 to +80 m (5th-95th percentile), and a north slope of
++0.32" per 100 km from Hanoi (+0.30 to +0.34 for an origin height of -30 to +30 m), against the measured +0.40". Other
+models of the same substitution (for example, keeping geodesic distance and azimuth from the origin) give different
+slopes, and the effect follows change in latitude more than distance. The model is a candidate for the north trend, not a
+test of it. Deflection of the vertical was not computed.
 
 **Frame geometry (§7).** On the second edition, the printed corner lies a median of 12 m from the published parallelogram
 corner (90th percentile 25 m). On the first edition, a later review moved 153 corners on 73 of 218 sheets, by a median of 9 px
@@ -118,5 +131,5 @@ The full form of Table 1; column names as there.
 | Milleville et al. 2022 | place names | mean corner error 316 m against official outlines | no | - | no (official outlines) |
 | Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
 | Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
-| Vaienti et al. 2025a | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
+| Vaienti et al. 2025b | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
 | This paper | printed coordinates and relief | median ground error per sheet, blind | yes (steps 1-3) | yes for the blind test; mixed for single steps | yes |
