@@ -158,8 +158,8 @@ Ha-Giang (E) NW 6.2, Khong (W) SW 6.1.
 A reproduces the 9 Dec figures: first-order gap rerun 32.6 / 112.7 before, 18.5 / 43.9 after; ground check 196.8 -> 186.3 and 538.9 -> 544.4. Circular: A's looked corners (the candidate is the answer); B's v2 corners under T2.
 B on the same points as A (the 25 + 25 on A's sheets): B minus A median +4.3 m (`first-325`) and -0.9 m (`grid-test`), p90 +1.2 / +0.2 m.
 Pairs worse by more than 20 m (corner, side points): A 3, 3 (Lai-Châu (W) NE/(E) NW 16 -> 41, Luc-An-Chau (W) SW/Yên-Bay (W) NW 22 -> 43, Lao-Kay (E) NE/Pa-Kha (E) SE 11 -> 43: the three of 9 Dec); B 4, 4 under T1 (worst +25.0, +25.5 m: Phu-My (W)/Bong-Son (W), Savannakhet/Keng-Kabao,
-Pnom Koulen (E)/Angkor (E), Cheo-Reo (W)/Ban-Tur (E), and four side points); under T2 1 and 3, the corner pair being Bac-Ninh (W) SE / Hanoi (W) NE, 13 -> 121 m: the sheet whose 13.9 px v2 move was not applied while its neighbour's v2 move was.
-That pair is v2 disagreeing with itself by about 118 m across one shared corner, so one of the two v2 readings is a wrong line.
+Pnom Koulen (E)/Angkor (E), Cheo-Reo (W)/Ban-Tur (E), and four side points); under T2 1 and 3, the corner pair being Bac-Ninh (W) SE / Hanoi (W) NE, 13 -> 121 m: the corner whose 13.9 px v2 move was not applied.
+That pair is the unresolved piece: its neighbour Hanoi (W) NE moved 12.6 px west in B and v2 puts Bac-Ninh (W) SE 13.9 px west too (live 4727 -> 4713), so the move not applied looks plausible, and is the first corner to look at.
 
 ### Marks
 | Mark | C2 (2nd) | A (1st) | B (1st, provisional) |
