@@ -232,3 +232,21 @@ and it is where the live mask sits. So round 1's reading ("the finder's left edg
 Answer agreed with Tuệ for the wide items: click the corner of the standard cell (the crossing with the two kilometre values) where it is printed; `s` where none is printed.
 This is guidance given mid-sitting on up to 4 wide items, none of them a plant; they are repairs, not evidence. A `y` on such a cross would fail the frame-shape check and leave the sheet as live.
 Not handled yet: the live mask hides the strip outside the standard cell. A stepped mask would show it. How many sheets have a step has not been counted.
+
+### Round 2 result (10 December 2026)
+Sitting valid: 54 real items (38 y, 16 n, 0 s), 6 of 6 plants caught, median 1.8 s per item. Marks as `rebuild` printed them:
+
+| Mark | 2nd edition (C2r, 347 sheets ready) | 1st edition (Br, 202 sheets, provisional) |
+|---|---|---|
+| (a) ground and blind clicks not worse | pass | pass |
+| (b) joins, median / p90, m | pass: 17.8 / 33.7 -> 9.4 / 16.9 | pass: 33.4 / 111.8 -> 10.3 / 24.1 |
+| (c) no join worse by over 20 m | **fail**: 6 corner pairs, worst +28 | **fail**: 2 side points on one join, worst +25.7 |
+| (d) frame shape | **fail**: Bi-Nhi (W) held | pass |
+| (e) B close to A | - | pass |
+
+Causes found after scoring. Bi-Nhi (W), 2 joins: Tuệ said yes to all four corners, so the print itself is out of square past the 0.01 limit and the sheet stayed as live.
+Lai Châu (W) / Luân Châu and Chong Kal (E) / (W), 2 joins: long frames whose outer edge was sized from the scan's scale, not from a printed kilometre value (Luân Châu's west edge lies
+70 m off the grid; the two Chong Kal sheets disagree by about 30 m). Haut-Donnaï (E) / Dalat (W) and Tang Phloch (W) / Trapeang Kraleng (E), 2 joins: not explained.
+1st edition, Stung-Treng (W) / Khong (W): fails with the old side finder as the yardstick at corners nobody looked at, none fails with v2 as the yardstick; the rule named both, so it stays a fail.
+Quan-Ba (E) is, like Vang Vieng (W), clicked by Tuệ at its live standard-cell corner, 168-171 px inside the found one.
+Live mask corners of the 2nd edition lie 3.8 m (median), 6.4 m (p90) from the exact grid corner, which is whole-pixel rounding.
