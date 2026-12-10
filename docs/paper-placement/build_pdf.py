@@ -6,7 +6,7 @@ src = (H / "draft.md").read_text()
 title = re.search(r"^# (.+)$", src, re.M).group(1)
 body = "## Abstract" + src.split("## Abstract", 1)[1]
 body = re.sub(r"!\[Figure \d+\]\(([^)]+)\)\s*\n\s*\n\*Figure \d+\.\s*(.*?)\*\s*\n",
-              lambda m: f"![{' '.join(m.group(2).split())}]({m.group(1)})\n", body, flags=re.S)
+              lambda m: f"![{' '.join(m.group(2).split())}]({m.group(1)})\n\n", body, flags=re.S)
 head = f"""---
 title: "{title}"
 author: "Lê Quang Tuệ — Vietnam Map Archive (maparchive.vn) — ORCID: https://orcid.org/0009-0006-5863-6011"
@@ -15,7 +15,8 @@ geometry: margin=2.3cm
 fontsize: 10.5pt
 mainfont: "Times New Roman"
 header-includes: |
-  \\usepackage{{fancyhdr}}\\pagestyle{{fancy}}\\fancyhead[L]{{\\footnotesize Non-peer-reviewed preprint submitted to EarthArXiv}}\\fancyhead[R]{{\\footnotesize Lê, Indochina 1:100,000 placement}}
+  \\usepackage{{fancyhdr}}\\pagestyle{{fancy}}\\fancyhead[L]{{\\footnotesize Non-peer-reviewed preprint submitted to EarthArXiv}}\\fancyhead[R]{{\\footnotesize Lê, Can a placed map check itself?}}
+  \\usepackage{{xurl}}
   \\usepackage{{float}}\\floatplacement{{figure}}{{H}}
 ---
 
@@ -26,6 +27,7 @@ header-includes: |
 link = B / "figures"
 if not link.exists(): link.symlink_to(H / "figures")
 subprocess.run(["pandoc", "paper.md", "-o", "paper.pdf", "--pdf-engine=tectonic", "-V", "colorlinks=true"], cwd=B, check=True)
+assert not re.search(r"^#+ ", subprocess.run(["pdftotext", "paper.pdf", "-"], cwd=B, capture_output=True, text=True).stdout, re.M), "raw heading in PDF"
 print(B / "paper.pdf")
 
 # Supplement: same engine, its own PDF (build/supplement.pdf)

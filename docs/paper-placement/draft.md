@@ -1,34 +1,37 @@
-# Semi-automated georeferencing of the Indochina 1:100,000 map series using printed coordinates and blind checks
+# Can a placed map check itself? AI-assisted georeferencing of the Indochina 1:100,000 series, with blind human checks
 
 Lê Quang Tuệ (Vietnam Map Archive)
 
 ## Abstract
 
-Machines now place historical map series, and judge them by read rates, residuals at control points, or the share of
-maps under an error threshold. We found no study that tests the final placement on randomly drawn sheets under pass marks
-fixed beforehand, and none of these checks can see an error every sheet shares. We placed both editions of the Service
-Géographique de l'Indochine 1:100,000 map (580 rows) with a pipeline whose automatic steps may refuse,
-so a person sees only what the machine refused or flagged. The guarantee we measure is the end-to-end blind audit; wrong
-accepts of single steps are bounded only where measured (§5.1). Reading the cell each sheet prints moved 11 sheets filed 37.5-78 km away. A fit of the drawn relief to a modern
-elevation model, accepted only where it beat 24 displaced fits, found a shift of about 500 m east shared by the accepted
-sheets, apart from a south Laos cluster; clicked features and the survey's own records confirm it, and the records trace
-64-80% of it to an origin longitude known to be wrong in 1928-33 and kept. With one shift per edition fixed in advance,
-blind tests on random sheets gave median errors of 201 m (95% interval 123-304) on the second edition and 190 m (135-260)
-on the first; 4 of 27 and 2 of 20 sheets were over 600 m. Both tests would fail if the quarter of
-sheets without findable features counted as bad. The same shift passed a blind test on the 1:25,000 of Tonkin (closer on
-10 of 10 sheets; median 534 to 77 m).
+Archives can now place old maps on today's ground by machine, sheet after sheet. Most studies judge the result by how well each map
+fits its own control points, or the maps placed beside it. Such a check cannot see an error that every sheet shares. We placed both
+editions of the French 1:100,000 map of Indochina (580 catalogue rows) with steps that may decline to answer, and sent a person what
+the steps declined or flagged; on the first edition, that was most corners. We then tested the result blind, on sheets drawn at
+random, under pass marks written first. Two kinds of error had passed unseen. Eleven sheets were filed under the wrong place, 37.5 to
+78 km off; the coordinates printed on them gave them away. And nearly all sheets sat about 500 m west of the ground. Records explain 64-80%
+of that shift: the survey knew its origin longitude was wrong and kept it. After one correction per edition, the median error on
+random sheets is 201 m (95% interval 123-304) on the second edition and 190 m (135-260) on the first. A quarter of the sheets drawn
+had too little to click; if they counted as bad, both tests would fail. The same correction passed a blind test on a second series, the
+1:25,000 of Tonkin (median 534 to 77 m). The answers took about 0.8 minutes of one person's time per sheet, an estimate, and more of
+it went on checking than on fixing.
 
 ## 1 Introduction
 
-Old topographic series record a whole country's land at one date, and they are now read at scale. Barthelme et al.
-(2025) extracted land use from the US Army 1:50,000 sheets of Vietnam and Laos (1963-73) and held back their
+A sheet of the 1:100,000 map of Indochina can be placed so that its corners meet its neighbours', its printed coordinates read true,
+and its error report shows almost nothing, and still lie 500 metres from the ground it shows. The surveyors knew of most of it. In 1931 their own
+service wrote that the origin of the map should move east, and kept the old one (§3). A machine that places these sheets and checks
+its own fit would not find this. This paper asks what would.
+
+The answer matters because old topographic series record a whole country's land at one date, and they are now read at scale.
+Barthelme et al. (2025) extracted land use from the US Army 1:50,000 sheets of Vietnam and Laos (1963-73) and held back their
 pixel-to-pixel change statistics because georeferencing error "can lead to overestimates of change". Placement error
 sets what change can be claimed.
 
-Software now places series of hundreds of sheets (§2), and the newest methods decline to answer: Vaienti et al. (2025a)
+Software now places series of hundreds of sheets (§2), and the newest methods can decline to answer: Vaienti et al. (2025a)
 accept a map only with at least 100 matched points. The checks have not moved with the methods. Papers report how much was read,
-residuals at the points that made the fit, or the share of test maps under a threshold. A user needs another number: how
-often a placement no person checked is wrong, on sheets drawn at random.
+the misfit left at the points that made the placement (the residual), or the share of test maps under a threshold. A user needs
+another number: how often a placement no person checked is wrong, on sheets drawn at random.
 
 Two kinds of error escape the usual checks. Following Blakemore and Harley (1980), Jongepier et al. (2016) separate a
 map's planimetric accuracy (shapes and distances within it) from its geodetic accuracy (where it sits on the earth). A
@@ -37,8 +40,9 @@ not move; if the catalogue files a sheet under the wrong number, the sheet fits 
 placement agrees with itself and is wrong. Datum shifts of hundreds of metres are known in historical series (Affek 2013; Gede et al. 2022), but corrections are
 judged on the points that made them.
 
-This paper places the two editions of the Indochina 1:100,000 map, a series with no published datum, with a pipeline
-whose automatic steps may refuse; a person handles only refusals and flags, on pages with planted errors. The final
+This paper places the two editions of the Indochina 1:100,000 map, a series with no published datum (the tie between a map's
+coordinates and the earth), with a pipeline whose automatic steps may refuse; a person handles the refusals and flags, on pages
+with planted errors. The final
 placement is tested on randomly drawn sheets under a rule committed first. That audit is the guarantee we measure; wrong
 accepts of single steps are counted only where a test measured them (§5.1, §7). The paper makes three claims:
 
@@ -58,21 +62,19 @@ Heitzler et al. (2018) trained a per-symbol classifier on the Siegfried map and 
 but every sheet went to a person, and 2 of 20 needed no fix. Sheet numbers or neatlines are found and the corners looked
 up in an index (Gede et al. 2022; Meijers and Schoonman 2025). Content is matched to modern data: symbols (Luft and
 Schiewe 2021), place names through a geocoder (Milleville et al. 2022), keypoints propagated from maps placed by hand
-(Vaienti et al. 2025a), or road junctions named by vision-language models (Wu et al. 2026; error at the matched points,
+(Vaienti et al. 2025a, the design closest to ours: it needs no printed coordinates and declines weak matches), or road junctions named by vision-language models (Wu et al. 2026; error at the matched points,
 read from their code release, not the paper). Where people place maps, as in Allmaps mapathons, the check is a look at
 the overlay and later edits (Trachet et al. 2026).
 
 *Table 1. How automated placements are judged. "Abstains": can decline a map. "Fresh": threshold set before the test
-data. "Independent random check": random sheets, check points not used by the method.*
+data. "Independent random check": random sheets, check points not used by the method. One work per route; all eight are in
+Supplement S7.*
 
 | Work | Route | Reported quality | Abstains | Fresh threshold | Independent random check |
 |---|---|---|---|---|---|
 | Allord et al. 2014 (USGS) | control marks | residual under one line width | yes (fails gate) | yes | no |
 | Heitzler et al. 2018 | read coordinates | 95.6% of symbols; person checks every sheet | no | - | no |
-| Gede et al. 2022 | sheet number | under 1% of sheet size on 89% | rejects unread IDs | - | no |
 | Milleville et al. 2022 | place names | 316 m mean at corners vs official outlines | no | - | no (outlines) |
-| Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
-| Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
 | Vaienti et al. 2025a | keypoints | RMSE under 1% of diagonal on 71 of 86 | yes (100 points) | no (set on the test maps) | no (hand placements) |
 | This paper | printed cell + heights | blind median per sheet (end to end); finder errors on blind clicks | yes (steps 1-3), not each bounded | audit yes; step gates mixed | yes (random sheets) |
 
@@ -126,7 +128,8 @@ geodetic basis; §5.4 tests whether it shares the origin error.
 
 The placement runs in five steps (Table 2, Figure 1). An automatic step answers or refuses; a refusal or a flag sends the
 sheet to a person, never to a guess. Each test has a rule file in the repository, committed before the data it judges:
-what is drawn, how it is scored, the pass marks. Where a rule came after a result, we say so.
+what is drawn, how it is scored, the pass marks. Where a rule came after a result, we say so. "AI-assisted" means that a language
+model wrote the code and read printed values from crops; geometry places the sheets, and a person clicked all ground truth (Use of AI).
 
 *Table 2. The steps. "Gate": the test a step must pass before its output is used.*
 
@@ -309,13 +312,29 @@ The shift found blind on this series is within about 25 m of the one predicted f
 from three sheets with one or two points 0.7-3 km off in directions that do not agree; looked at after scoring, these
 are wrong matches on flat delta ground, as the two far repeats show.
 
-### 5.5 How much was automatic
+### 5.5 What was automatic, and what it cost a person
 
 On the second edition no person touched the corners of 310 of 348 sheets, the shift came from a fit with no reader,
 and a person's work was the corners of 38 flagged sheets, a yes on each filing fault, and a look at the joins (Figure 5).
 On the first edition, placed before a finder passed, most corners were clicked; the cell of 217 of 220 sheets came from
-its own print. The 38 flagged sheets took 187 answers (median 2.5 s each; 11 minutes in all); the 1:25,000 corners took
-4.5 minutes for 64. First-edition clicks were not timed.
+its own print.
+
+Table 6 adds up the answer files of all 52 sittings on the two editions: 3,716 answers in about 7.8 hours, or 0.8 minutes for each of
+the 567 placed sheets. Finding the error took longer than removing it. A yes or no took a median of 1-2 s, a typed value 2 s, and a blind
+click on the ground 9 s, the dearest answer and the only one that says where a sheet truly sits.
+
+*Table 6. One person's answer time on both editions, 1-9 December 2026. A pause counts for at most 120 s.*
+
+| Use of the time | Minutes |
+|---|---|
+| Fixing: corners and points that place sheets | 142 |
+| Checking the placement: blind tests, features, joins | 193 |
+| Checking the machine's readers and finders | 132 |
+| Total | 468 |
+
+The total is an estimate and a floor. Pages with their own timer give 193 of the 468 minutes; the rest is read from gaps between answers.
+The corner clicks of 51 first-edition sheets have no time at all, and the count leaves out writing rules and code, reading results, and the
+cost of the machine. It includes the tests of the tick reader of Lê (2026b), which did not feed the placement.
 
 ![Figure 5](figures/figure5.png)
 
@@ -324,11 +343,13 @@ person and why (bottom). A dashed arrow is a refusal, a flag or a decision; no s
 
 ## 6 Discussion
 
-**What the usual checks would have shown.** Every sheet in Table 3 fits its catalogue cell, and every sheet, before the
-shift, fits its printed grid, so a residual gate of the USGS kind would have passed them all. Matching content to modern
-data avoids both errors but judges itself at the points it matched, so it cannot show its own. The faults were found by
-reading the print against the lattice, and the shift by a check outside the map: the planimetric-geodetic split of
-Jongepier et al. (2016) at series scale, and the case for judging automation by an audit on independent data.
+**Can a placed map check itself?** Its fit to its own grid, yes; its place on the earth, no. Every sheet in Table 3 fits its catalogue
+cell, and every sheet, before the shift, fits its printed grid, so a residual gate of the USGS kind would have passed them all.
+Matching content to modern data avoids both errors but judges itself at the points it matched, so it cannot show its own. Neighbours
+do not help either: a shift that all sheets share moves both sides of a join alike. A later rebuild shows this on our own sheets. Setting
+each second-edition corner on its printed mark cut the median gap along shared sides from 7.0 to 2.5 m, and left the median error of the
+blind-test points at 209 m (§7). What found the faults came from outside the fit: the print read against the lattice, modern
+heights, and a person's blind clicks. This is the planimetric-geodetic split of Jongepier et al. (2016) at series scale.
 
 **Abstention needs a fresh threshold.** Vaienti et al. (2025a) let their method decline maps, the right design, but the threshold was set on the maps tested,
 and the 86 of 113 new maps it accepted were not checked. Heitzler et al. (2018) sent every sheet to a person. Our steps sit between: each can refuse, and only
@@ -347,20 +368,20 @@ run. That fits one triangulation or a shared origin but does not isolate the cau
 series share the Paris-Greenwich value, the reading of a Clarke 1880 graticule as WGS 84, and any datum offset at the
 origin. For other SGI series computed from Hanoi it is a prediction, to be tested, if the network is one piece.
 
-**How the figures compare.** Our ~200 m is a median per random sheet, against today's imagery. Table 1 lists what others
+**How the figures compare.** Our ~200 m is a median per random sheet, against today's imagery. Supplement S7 lists what others
 report, and Janata and Cajthaml (2020) give about 250 m on held-out points; these measure different things and we do not
 rank them. On sheets with findable features, half are within about 2 mm of the ground at map scale. The tail is
 heavier (90th percentile 1,061 m on the second edition, Table 4). That is enough for change at the scale
 of fields and villages on a typical sheet, not in the tail, and not for pixels (Supplement S5).
 
-**What failed.** Eight checks failed or were withdrawn (Table 6). The most useful is the per-sheet correction. After the
+**What failed.** Eight checks failed or were withdrawn (Table 7). The most useful is the per-sheet correction. After the
 shared shift, south Laos sheets sit 1.0-1.4 km off; we gave each its own shift from the heights, and it passed two point
 tests, one on fresh points. At the join of Haute-Sé Kong (W) and the ground-surveyed Lao-Bao (W), rivers that meet within
 12-105 m under the shared shift were torn 1.26-1.35 km apart (Figure 6): a point test inside a sheet cannot fail at its
 edge. We withdrew every per-sheet shift, and step 4 now looks at joins before any move. A machine score for joins failed
 its own gate, so a person looks at joins.
 
-*Table 6. Checks that failed or were withdrawn.*
+*Table 7. Checks that failed or were withdrawn.*
 
 | Check | Edition | Result |
 |---|---|---|
@@ -377,6 +398,19 @@ its own gate, so a person looks at joins.
 
 *Figure 6. The withdrawn correction, schematic: the join of Haute-Sé Kong (W) and Lao-Bao (W) under the shared shift,
 and under the sheet's own height shift, which moves the lower sheet 1.26-1.35 km east and 540 m south.*
+
+**What an archive could copy.** Four habits carry over to any series, whatever places the sheets: let each step decline; write the pass
+mark before looking; plant wrong items in every yes-or-no page; and keep a small random sample for a blind test against the ground. On
+our sheets that test cost 1.3-1.5 minutes per sheet drawn. The result should then travel with the map. A reader who opens a sheet
+should see how it was placed, when it was last tested, on how many sheets and with what error. Our archive does not show this yet.
+
+**More than one person.** All the answers here are the author's. The work is already cut into questions that take seconds, each with
+its crop, its key and its planted errors, so it could be shared: a step declines, two people answer apart, and a disagreement goes to a
+third. Two rules would have to hold. Planted items must be scored for each person, and those who fix a sheet must not test it. The same
+pages could serve the next step, outlining what a sheet shows, such as blocks, roads and fields, where a machine's outline also needs a
+yes, a no or a correction. We have built the pages, the rules and the record of every answer; we have not tested them with anyone else, and we
+do not know whether people would come back for work this repetitive. Trachet et al. (2026) gathered a crowd around one map; a series of hundreds of sheets is a
+different request. The first test is small: one more reader on one blind set.
 
 ## 7 Limits
 
@@ -411,6 +445,13 @@ Hanoi or with latitude. With the 13 far sheets of southern Laos and the Annamite
 with distance and the test fails. Among the 112, the north offset rises with distance (found after the split): an origin error is not the whole
 of the shift. Numbers: Supplement S6.
 
+*Corners as published.* The published frames are drawn as parallelograms, and the printed frames are not quite: on the second edition the
+printed corner lies a median 12 m (90th percentile 25 m) from the drawn one. On the first edition the author's later look moved 153 corners on
+73 of 218 sheets, by a median of 9 px and up to 40: some had been set on the wrong line of the frame. Both editions were rebuilt from the
+printed corners after the blind tests. Gaps at joins fell, and the ground error did not clearly move: on the second edition's 80 blind points 209 m
+before and after; on the first, 197 to 195 m over 50 points, while one of its two sets rose from 198 to 220 m and failed its mark. The rebuilds are not
+published, and every figure in this paper is for the published sheets or, on the first edition, the tested grid placement.
+
 *The reference.* Today's imagery and OpenStreetMap are treated as true; their error is inside our figures.
 
 *The north component* (-27, -26, +43 m) is not settled; the Survey of India also reports a 1924 latitude error at the
@@ -422,15 +463,16 @@ shared shift does not describe them. Warning notes are drafted, not yet on the s
 
 ## 8 Conclusion
 
-We placed both editions of the SGI 1:100,000 map from what each sheet prints. The print caught 11 filing faults; three
-checks agree on a shift of about 500 m east, which the records explain in part. Blind tests on random sheets gave median
-errors near 200 m on both editions and 77 m on a second series, with a quarter of sheets unscored and a heavy tail. The
-audit, not any single step, carries the guarantee.
+A placed map cannot check its own place on the earth. Both editions of the SGI 1:100,000 map fitted their own grid and sat about 500 m
+west of the ground, an error the survey knew in part and kept, and 11 sheets fitted cells that were not theirs. The print caught the
+filing faults; modern heights found the shift; blind clicks on random sheets measured what was left, near 200 m on both editions
+and 77 m on a second series, with a quarter of sheets unscored and a heavy tail. The test took one person a minute or two per sheet
+drawn. An archive that places maps by machine can afford it.
 
 ## 9 Data and code
 
-- Placements: all 360 second-edition rows (12 odd sizes as hidden drafts) and 219 of 220 first-edition rows are live on
-  maparchive.vn, each write read back against its file; each sheet's annotation is at `/api/maps/<id>/annotation`.
+- Placements: 337 second-edition sheets and 219 of 220 first-edition rows are public on maparchive.vn; 11 placed second-edition
+  sheets and 12 of odd size are held as drafts. Each write was read back against its file; each sheet's annotation is at `/api/maps/<id>/annotation`.
 - Code, rules and records: https://github.com/lqtue/vietnam-map-archive **[PENDING]** commit. Scripts in
   `scripts/indochine100k/` and `scripts/indochine25k/`; rules and results in `docs/research/` (files listed in
   Supplement S6).
@@ -442,8 +484,8 @@ audit, not any single step, carries the guarantee.
 
 - **Assistance.** Claude (Anthropic; Claude Code, Claude Opus 5.5, December 2026) wrote the placement, page and
   scoring code, ran the experiments, read the corner kilometre values and margin notes from crops, ran the literature
-  searches and drafted this text. The author set the questions, approved every rule before it was committed and every
-  write to the live site.
+  searches and drafted this text. The author set the questions, approved the rules (one set of pass marks by
+  implication, §7) and every write to the live site.
 - **No AI in the ground truth.** The author clicked every point in the blind tests, the feature rounds and the join checks,
   on pages that showed no placement and no error. Model reads of printed values are placement inputs,
   checked by the lattice, never test labels.

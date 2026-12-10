@@ -179,3 +179,20 @@ Derivations below use only the rows above. `python3` one-liners are in the Sourc
 | Km-read blind check | 40 sampled corners of 152 sheets; 36 agree, 3 swapped (agree), 1 disagree; bound 11.3%; plants 4/4 | `python3 scripts/indochine100k/km_read_blind_325.py score` (local answers) | A |
 | The disagreement | Kompong-Cham (E): print reads 550K = model; typed 500 = misread (third look, Tuệ) | `docs/research/km-read-blind-325.md` §Result | A |
 | Rule before data | `docs/research/km-read-blind-325.md`, commit 3c8f6f50 | `git show 3c8f6f50 --stat` | A |
+
+## Draft 6 (10 Dec): the question first, human time, corners as published
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Human answer time, both editions | 52 sittings, 3,716 answers, 468 min (7.8 h), 0.82 min per placed sheet (348 + 219 = 567); fix 142, check placement 193, check readers/finders 132 (parts round to 467) | `python3 ~/Work/knowledge/human-cost-sittings-2026-12-09.py` (private, reads the answer files; 120 s cap) | A (rerun 10 Dec: same totals) |
+| Timer share | 193 of 468 min from page timers; 275 from gaps | same | B |
+| Seconds per answer, medians | y/n 1.4 (with plants) and 2.0 (without); typed 2.2; blind click 9.0 | same, "By task type" | B |
+| Blind test cost | 1.5 min per sheet drawn (2nd), 1.3 (1st); 2.2 on the 1:25,000 | same, "Per sheet" | B |
+| Corner clicks with no time | 51 first-edition sheets | same, "Weak and missing" | B |
+| Printed against drawn corner, 2nd edition | 12 m median, 25 m p90 | `docs/research/corner-fix-325.md`, note 10 Dec | B |
+| Side gaps and blind points, 2nd edition rebuild | sides 7.0 -> 2.5 m median; blind points (80) 209.3 -> 209.1 m | `docs/research/four-corner-rebuild.md`, Round 4 result | B |
+| 1st-edition corners moved by the author's look | 153 corners on 73 of 218 sheets; median 9.0 px, max 39.9 | same, Round 1 "1st edition" (candidate A) | B |
+| 1st-edition ground after that fix | pooled 197.3 -> 194.6 m (50 points); `grid-test-325` 197.8 -> 219.7 m (25 points): mark failed | same, Round 1 table and marks | B |
+| Public on the site | 2nd: 337 public, 11 + 12 drafts; 1st: 219 | `docs/research/indochine-series.md` table; corrects draft 5.2 §9 ("all 360 rows live") | B |
+| A shared shift cancels at a join | both sides move by the same vector | logical | D |
+| Control points per published sheet | 2nd edition 9 (348 of 348 files); 1st edition 25 | `publish-561-live.json` counted 10 Dec; 1st: `four-corner-rebuild.md` §Why. Corrects the "5 x 5" row above for the 2nd edition | A / B |

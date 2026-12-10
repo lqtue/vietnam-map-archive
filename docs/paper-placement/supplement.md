@@ -1,4 +1,4 @@
-# Supplementary material: Semi-automated georeferencing of the Indochina 1:100,000 map series
+# Supplementary material: Can a placed map check itself?
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
@@ -21,10 +21,12 @@ Printed values are $X = E + 700$ km, $Y = N + 1\,000$ km. PROJ:
 `+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +x_0=700000 +y_0=1000000 +ellps=clrk80ign`. The Clarke 1880
 graticule of the time is read as if it were WGS 84; any part of the shift that comes from this is not separated from the measured shift.
 
-**From cell to ground.** For $(u, v) \in \{0, \tfrac14, \tfrac12, \tfrac34, 1\}^2$ the pixel point $\mathbf{p}(u,v)$
+**From cell to ground.** For $(u, v)$ on an even grid over the cell ($5 \times 5$ points on the first edition, $3 \times 3$ on the second) the pixel point $\mathbf{p}(u,v)$
 is the bilinear blend of the four neatline corners and the grid point is
 $\mathbf{g}(u,v) = (X_W + u(X_E - X_W),\; Y_N - v(Y_N - Y_S))$. Each grid point goes through the inverse projection and
-the edition shift; the 25 pairs are stored as a thin-plate spline (Allmaps) with the neatline as mask.
+the edition shift; the 25 or 9 pairs are stored as a thin-plate spline (Allmaps) with the neatline as mask. On the second edition the
+published ground points come from a first-order fit of the cell to the four found corners, so they leave the exact grid by a few metres
+(main text §7, *Corners as published*).
 
 **The shift** is applied after the inverse projection: $\lambda \mathrel{+}= \delta_e / (R_N \cos\varphi)$,
 $\varphi \mathrel{+}= \delta_n / R_M$, with $R_N, R_M$ the prime-vertical and meridian radii.
@@ -42,9 +44,9 @@ sheets. Code: `scripts/indochine100k/terrain_pool_561.py`.
 
 ## S3 Statistics and their rules
 
-| Quantity | Statistic | Interval or test | Rule file (committed before the data) |
+| Quantity | Statistic | Interval or test | Rule file in `docs/research/` (committed before the data) |
 |---|---|---|---|
-| Edition shift from heights | median of accepted sheets' offsets | bootstrap, 5,000 resamples of sheets | `docs/research/terrain-coast-561.md` |
+| Edition shift from heights | median of accepted sheets' offsets | bootstrap, 5,000 resamples of sheets | `terrain-coast-561.md` |
 | Height fit accepted | peak NCC above all 24 nulls | per sheet | same |
 | Blind sheet error $e_s$ | median over the sheet's points | - | `blind-test-561.md`, `grid-test-325.md`, `blind-test-25k.md` |
 | Blind test | median of $e_s$ over sheets | bootstrap, 10,000 resamples of sheets, seeded | same |
@@ -69,7 +71,7 @@ All four second-edition blind-test sheets over 600 m print that they have no gro
 two photo mosaics). Grouped by that note after scoring, the 11 ground-survey sheets have median 217 m and none over
 321 m; the three mosaics median 1,380 m. A lead for a fresh test, not a result.
 
-## S6 Detail moved from the main text (draft 5.2)
+## S6 Detail moved from the main text
 
 **Kilometre values (§4, step 2).** A model read the kilometre values from crops while seeing the expected value and
 answering agree or disagree, so those reads are not blind. A blind check afterwards, set first, had the author type the
@@ -95,3 +97,18 @@ north offset rises 0.40" per 100 km (0.27 to 0.52), found after the split: an or
 **Rule and result files (§9)**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
 `osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,
 `blind-test-25k.md`.
+
+## S7 How automated placements are judged, all eight works
+
+The full form of Table 1; column names as there.
+
+| Work | Route | Reported quality | Abstains | Fresh threshold | Independent random check |
+|---|---|---|---|---|---|
+| Allord et al. 2014 (USGS) | control marks | residual under one line width | yes (fails gate) | yes | no |
+| Heitzler et al. 2018 | read coordinates | 95.6% of symbols; person checks every sheet | no | - | no |
+| Gede et al. 2022 | sheet number | under 1% of sheet size on 89% | rejects unread IDs | - | no |
+| Milleville et al. 2022 | place names | 316 m mean at corners vs official outlines | no | - | no (outlines) |
+| Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
+| Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
+| Vaienti et al. 2025a | keypoints | RMSE under 1% of diagonal on 71 of 86 | yes (100 points) | no (set on the test maps) | no (hand placements) |
+| This paper | printed cell + heights | blind median per sheet (end to end); finder errors on blind clicks | yes (steps 1-3), not each bounded | audit yes; step gates mixed | yes (random sheets) |
