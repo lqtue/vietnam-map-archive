@@ -4,8 +4,9 @@ Lê Quang Tuệ (Vietnam Map Archive)
 
 ## Abstract
 
-Archives can now place old maps on today's ground by machine, sheet after sheet. Most studies judge the result by how well each map
-fits its own control points, or the maps placed beside it. Such a check cannot see an error that every sheet shares. We placed both
+Archives can now place old maps on today's ground by machine, sheet after sheet. The result is often judged by how well each map
+fits the points that placed it. Where those points take their coordinates from the map itself, such a check cannot see an error in the
+coordinates: every sheet can fit, and every sheet can be wrong. We placed both
 editions of the French 1:100,000 map of Indochina (580 catalogue rows) with steps that may decline to answer, and sent a person what
 the steps declined or flagged; on the first edition, that was most corners. We then tested the result blind, on sheets drawn at
 random, under pass marks written first. Two kinds of error had passed unseen. Eleven sheets were filed under the wrong place, 37.5 to
@@ -30,13 +31,16 @@ sets what change can be claimed.
 
 Software now places series of hundreds of sheets (§2), and the newest methods can decline to answer: Vaienti et al. (2025a)
 accept a map only with at least 100 matched points. The checks have not moved with the methods. Papers report how much was read,
-the misfit left at the points that made the placement (the residual), or the share of test maps under a threshold. A user needs
+the misfit left at the points that made the placement (the residual), or the share of test maps under a threshold. The habit is wider than
+maps: in a review of 205 articles on placing historical aerial and satellite images, "most studies report control-point residuals rather
+than independent checkpoint validation" (Liu and Yang 2026, p. 1). Automated map studies are mixed, and some do test against official
+outlines or placements made by hand (Table 1). A user needs
 another number: how often a placement no person checked is wrong, on sheets drawn at random.
 
 Two kinds of error escape the usual checks. Following Blakemore and Harley (1980), Jongepier et al. (2016) separate a
 map's planimetric accuracy (shapes and distances within it) from its geodetic accuracy (where it sits on the earth). A
-residual measures the first. If the survey's origin was wrong, every sheet carries the same error and the residuals do
-not move; if the catalogue files a sheet under the wrong number, the sheet fits its wrong cell perfectly. Either way the
+residual measures the first. When a sheet is placed by its own printed coordinates, the fit has the same numbers on both sides. If the
+survey's origin was wrong, every sheet carries the same error and the residuals do not move; if the catalogue files a sheet under the wrong number, the sheet fits its wrong cell perfectly. Either way the
 placement agrees with itself and is wrong. Datum shifts of hundreds of metres are known in historical series (Affek 2013; Gede et al. 2022), but corrections are
 judged on the points that made them.
 
@@ -266,8 +270,8 @@ on the 1:25,000 (§5.4; 505 m at 20.5°N). Against it, the origin longitude erro
 | Over 600 m if the left count as bad | 12 of 35: **would fail** | 10 of 28: **would fail** |
 | Reader repeat | not measured | median 60 m (8 points) |
 
-Both editions pass (Figures 3 and 4); a median of 200 m is about 0.4% of a sheet's 50 km height, the scale at which Gede
-et al. (2022) and Vaienti et al. (2025a) report errors. The left sheets on the first edition are four mostly sea and four remote hill
+Both editions pass (Figures 3 and 4); a median of 200 m is about 0.4% of a sheet's 50 km height; Vaienti et al.
+(2025a) report errors as a share of the map's diagonal. The left sheets on the first edition are four mostly sea and four remote hill
 sheets; six of them join their placed neighbours (median gaps 32-101 m; a rule-first check of neighbours, not of the
 ground). The four second-edition sheets over 600 m all
 print that they have no ground survey (Supplement S5, exploratory).
@@ -345,8 +349,9 @@ person and why (bottom). A dashed arrow is a refusal, a flag or a decision; no s
 
 **Can a placed map check itself?** Its fit to its own grid, yes; its place on the earth, no. Every sheet in Table 3 fits its catalogue
 cell, and every sheet, before the shift, fits its printed grid, so a residual gate of the USGS kind would have passed them all.
-Matching content to modern data avoids both errors but judges itself at the points it matched, so it cannot show its own. Neighbours
-do not help either: a shift that all sheets share moves both sides of a join alike. A later rebuild shows this on our own sheets. Setting
+Matching content to modern data avoids both errors, but a method that accepts a map on its own matches still needs a test from outside.
+Neighbours show errors that differ between sheets, as Heitzler et al. (2018, Fig. 11) use them, and not one that all sheets share: it moves
+both sides of a join alike. A later rebuild shows this on our own sheets. Setting
 each second-edition corner on its printed mark cut the median gap along shared sides from 7.0 to 2.5 m, and left the median error of the
 blind-test points at 209 m (§7). What found the faults came from outside the fit: the print read against the lattice, modern
 heights, and a person's blind clicks. This is the planimetric-geodetic split of Jongepier et al. (2016) at series scale.
@@ -535,6 +540,8 @@ drawn. An archive that places maps by machine can afford it.
 - Lieskovský, T., Kotleba, T., Šperka, J., Ďuračiová, R. (2025). Airborne lidar refines georeferencing
   Austro-Hungarian maps from the First and Second Military Surveys. *ISPRS IJGI* 14: 274.
   https://doi.org/10.3390/ijgi14070274
+- Liu, W., Yang, D. (2026). Century-scale Earth observation: systematic review of georeferencing methods for historical
+  aerial and satellite imagery. *Remote Sensing* 18(7): 1052. https://doi.org/10.3390/rs18071052
 - Luft, J., Schiewe, J. (2021). Automatic content-based georeferencing of historical topographic maps. *Transactions in
   GIS* 25(6): 2888-2906. https://doi.org/10.1111/tgis.12794
 - Meijers, M., Schoonman, J. (2025). Mapping the edge: a novel approach to georeferencing historical map series.

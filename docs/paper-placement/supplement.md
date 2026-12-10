@@ -106,7 +106,7 @@ The full form of Table 1; column names as there.
 |---|---|---|---|---|---|
 | Allord et al. 2014 (USGS) | control marks | residual under one line width | yes (fails gate) | yes | no |
 | Heitzler et al. 2018 | read coordinates | 95.6% of symbols; person checks every sheet | no | - | no |
-| Gede et al. 2022 | sheet number | under 1% of sheet size on 89% | rejects unread IDs | - | no |
+| Gede et al. 2022 | sheet number | corner detection, judged by the frame's own proportions: error under 1% of sheet size on 89% | rejects unread IDs | - | no |
 | Milleville et al. 2022 | place names | 316 m mean at corners vs official outlines | no | - | no (outlines) |
 | Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
 | Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |

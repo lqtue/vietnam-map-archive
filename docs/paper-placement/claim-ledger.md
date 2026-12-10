@@ -196,3 +196,14 @@ Derivations below use only the rows above. `python3` one-liners are in the Sourc
 | Public on the site | 2nd: 337 public, 11 + 12 drafts; 1st: 219 | `docs/research/indochine-series.md` table; corrects draft 5.2 §9 ("all 360 rows live") | B |
 | A shared shift cancels at a join | both sides move by the same vector | logical | D |
 | Control points per published sheet | 2nd edition 9 (348 of 348 files); 1st edition 25 | `publish-561-live.json` counted 10 Dec; 1st: `four-corner-rebuild.md` §Why. Corrects the "5 x 5" row above for the 2nd edition | A / B |
+
+## After Tuệ's question on the abstract's first claim (10 Dec)
+
+| Claim | Value | Source | Grade |
+|---|---|---|---|
+| "Most studies judge the result by how well each map fits its own control points" | removed: not true of the works in Table 1 (Milleville: official outlines; Vaienti 2025a: hand placements; Luft and Schiewe: corners in an assumed frame; Gede: frame proportions; Heitzler: share of symbols read) | PDFs; S7 | R |
+| "most studies report control-point residuals rather than independent checkpoint validation" | Liu and Yang 2026, *Remote Sensing* 18(7):1052, p. 1 (Highlights); same point in §3.3: residuals "typically represent internal fitting errors rather than independent validation". 205 articles, aerial and satellite images, **not maps**; the review gives no count behind "most" | PDF read 10 Dec (Highlights, §3.3, conclusions) | C |
+| A fit made with the map's own printed coordinates cannot show an error in them | the same constant is on both sides of the fit; a fit to points on modern imagery would absorb the shift, so the sentence is limited to printed coordinates | logic | D |
+| Gede et al. 2022: under 1% on 89% is corner detection by side ratios, not error on the ground | p. 200 of the article | PDF | C |
+| Heitzler et al. 2018 Fig. 11: a stream across two adjacent sheets | shown as a sign of better placement | PDF page 13 | C |
+
