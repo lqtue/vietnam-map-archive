@@ -6,7 +6,7 @@ Lê Quang Tuệ (Vietnam Map Archive)
 
 Historical map series can now be georeferenced automatically. The result is often evaluated by the residuals at its control
 points. When those points take their coordinates from the map itself, the residuals cannot reveal an error in the coordinates.
-This paper tests what evidence can. We georeferenced both editions of the French 1:100,000 map of Indochina (580 catalogue
+We test what evidence can. We georeferenced both editions of the French 1:100,000 map of Indochina (580 catalogue
 records) with a semi-automated workflow. Its automatic steps could abstain. A human operator handled the cases they declined or
 flagged, which included most sheet corners of the first edition. We then measured positional error in blind tests on randomly
 sampled sheets, with acceptance criteria fixed in advance. Two types of error had been invisible to the residuals. Eleven sheets
@@ -32,14 +32,13 @@ map series can support.
 Automated methods are evaluated in several ways (Table 1). Studies report the share of symbols read, the residuals at the control
 points, or the difference from official sheet outlines or manual georeferencing. Internal measures are also common in a related
 field. A review of 205 articles on historical aerial and satellite images found that "most studies report control-point residuals
-rather than independent checkpoint validation" (Liu and Yang 2026, p. 1). These measures are useful, but they leave one question open.
-A user of an automatically georeferenced series needs to know how often a sheet that nobody checked is wrong, and by how much.
+rather than independent checkpoint validation" (Liu and Yang 2026, p. 1). None of these measures tells the user of an automatically georeferenced series how often a sheet that nobody checked is wrong, or by how much.
 
 Residuals cannot answer this question when the control points use the map's own coordinates. Jongepier et al. (2016), following Blakemore
 and Harley (1980), distinguish planimetric accuracy, which concerns distances and angles within a map, from geodetic accuracy, which
 concerns its position on the earth. Residuals of this kind describe only the first. Two types of error escape them. If the survey's origin was
 wrong, every sheet carries the same offset and the residuals do not change. If the catalogue assigns a sheet to the wrong grid cell, the
-sheet fits that cell equally well. In both cases the result is internally consistent and geographically wrong.
+sheet fits that cell equally well.
 
 This study georeferences the two editions of the Indochina 1:100,000 map. We found no published datum parameters for this series, that is, no
 published link between its coordinates and the earth. The workflow combines automatic steps that can abstain with a human operator who
@@ -64,7 +63,7 @@ the printed coordinates. Heitzler et al. (2018) read 95.6% of coordinate symbols
 the 20 needed no manual correction. The third identifies the sheet or its neatline and takes the corner coordinates from a sheet index (Gede et al. 2022; Meijers and
 Schoonman 2025). The fourth matches map content to a georeferenced source. It has used water symbols (Luft and Schiewe 2021), place
 names (Milleville et al. 2022), road junctions (Wu et al. 2026) and image keypoints shared with manually georeferenced maps (Vaienti et al. 2025a).
-Our workflow belongs to the second and third routes. Its components are not the contribution; their evaluation is.
+Our workflow belongs to the second and third routes. Its contribution lies in how the result is evaluated.
 
 *Table 1. Evaluation of automated georeferencing, one study per route. "Abstains": the method can decline a map. "Threshold set in advance":
 the acceptance threshold was fixed before the test data were seen. Supplement S7 lists all eight studies.*
@@ -95,7 +94,7 @@ remained after its removal.
 **Accuracy assessment.** Independent checks are an established principle. Accuracy standards require that the tested and reference data be produced
 independently (Ruiz-Lendínez et al. 2019). Favretto (2012) proposed measuring the distance between a georeferenced historical map and the ground at a set
 of points, and storing the result as metadata. Janata and Cajthaml (2020) compared two mosaics on about 50 held-out points. Other studies use leave-one-out
-tests at the control points (Lieskovský et al. 2025). Our contribution is narrower. We found no study of a historical series that combined
+tests at the control points (Lieskovský et al. 2025). We found no study of a historical series that combined
 randomly sampled sheets, test points hidden from the georeferencing and acceptance criteria fixed before scoring. This statement rests on
 the searches documented in the repository (§9), and it may miss work that they did not reach.
 
@@ -218,11 +217,11 @@ sheets lie more than 250 m from it, all in southern Laos and the adjacent centra
 A second round on new sheets tested the correction after it had been fixed. Its 18 points left a median offset of 43 m west and 22 m south, within the limit of 150 m set in advance. A stricter claim failed. The correction is not accurate to 50 m for every sheet, because the
 90th percentile of the remaining error is about 1 km. Coastlines were planned as a third check, but they met the criterion on only 1 of 3 sheets and were dropped.
 
-**Survey records.** Both written sources give the measured direction, and both fall short of the measured size. The measured offsets range from 16.0" (relief matching) to
+**Survey records.** Both written sources give the measured direction. The measured offsets range from 16.0" (relief matching) to
 17.7" (second feature round, with a wide interval). The correction stated by the SGI, 12.72", accounts for 72-80% of them. The value of the Survey of India, 11.25", accounts for 64-70%. A remainder of
-3.3-4.9" (about 95-145 m) is unexplained after the larger value. Both values lie below the range set in advance (14-20"). The records therefore explain the offset only in part.
+3.3-4.9" (about 95-145 m) is unexplained after the larger value. Both values lie below the range set in advance (14-20"), so by that rule the records explain the offset only in part.
 
-**One offset rather than a new datum.** A three-parameter datum transformation fitted the relief data slightly better. It reduced the leave-one-out error by 9%, which is below the
+**A single translation.** A three-parameter datum transformation fitted the relief data slightly better. It reduced the leave-one-out error by 9%, which is below the
 10% required in advance. We therefore retained the single translation. The north component remains uncertain (§7).
 
 ![Figure 2](figures/figure2.png)
@@ -327,17 +326,17 @@ with evidence from outside the fit: printed coordinates against the catalogue, r
 because the matches that position a map cannot also validate it.
 
 **Abstention requires validation.** A method that can abstain is preferable to one that always answers, but only if its threshold is tested on new data. Vaienti et al. (2025a) introduced a clear criterion of this kind, at least 100 matched
-keypoints. They derived it from their 86 evaluation maps and then applied it to 113 new maps, of which it accepted 86. The error of those accepted maps was not reported. Our own workflow has a similar gap. The upper bounds on its wrong answers are wide: 28% for the first-edition corner detector and 11% for the reading of kilometre values (§5.1). For this reason we rely on the blind test of the final positions rather than on the single steps.
+keypoints. They derived it from their 86 evaluation maps and then applied it to 113 new maps, of which it accepted 86. The error of those accepted maps was not reported. A threshold can also be tested on a sample with known answers. We ran MapEdge (Meijers and Schoonman 2025) with our settings on 20 second-edition sheets with blind corner measurements. Its consistency checks, two of which we reconstructed from the paper, accepted 10 of the 20 sheets. None of the 40 measured corners on those sheets was more than 12 px wrong, and the checks rejected all six corners that were. Our detector was about 1 px more accurate and answered on every sheet, but it accepted one corner 13.5 px wrong. Our own workflow has a similar gap. The upper bounds on its wrong answers are wide: 28% for the first-edition corner detector and 11% for the reading of kilometre values (§5.1). For this reason we rely on the blind test of the final positions rather than on the single steps.
 
 **Testing a correction differs from fitting it.** Gede et al. (2022) adjusted datum parameters "to minimize the misplacement" of the Hungarian series. This is a sound repair, but the same fit cannot then
-serve as its test. We estimated the offset from one source of evidence, compared it with others, fixed it and tested it on new sheets. The transfer to the 1:25,000 series supports a common origin error. It does not prove one. Both series also share
+serve as its test. We estimated the offset from one source of evidence, compared it with others, fixed it and tested it on new sheets. The transfer to the 1:25,000 series supports, but does not prove, a common origin error. Both series also share
 the assumed longitude of Paris and the treatment of Clarke 1880 coordinates as WGS 84. Other SGI series computed from Hanoi may have the same offset, and this can be tested in the same way.
 
-**Use of the corrected maps.** A typical error of 200 m suits some studies and not others. It permits comparison at the scale of large fields, villages and districts. It does not permit pixel-based change detection. The distribution also has a long tail: on
+**Use of the corrected maps.** A typical error of 200 m permits comparison at the scale of large fields, villages and districts. It does not permit pixel-based change detection. The distribution also has a long tail: on
 the second edition, 10% of the points have errors above 1,061 m. Comparison with other studies is limited, because each reports a different quantity (Table 1). Janata and Cajthaml (2020) found median errors of about 250 m on held-out points, but for a much
 older survey without a geodetic basis.
 
-**A correction that failed.** Eight checks failed or were withdrawn (Table 7), and one is especially instructive. After the common correction, some sheets in southern Laos remained 1.0-1.4 km from the ground. We gave each its own offset from relief matching. The new
+**A correction that failed.** Eight checks failed or were withdrawn (Table 7). One of them shows why sheet edges must be inspected. After the common correction, some sheets in southern Laos remained 1.0-1.4 km from the ground. We gave each its own offset from relief matching. The new
 positions passed two tests on ground points, one of them on new points. They failed at the sheet edges. Between Haute-Sé Kong (W) and Lao-Bao (W), rivers that had met within 12-105 m were now
 separated by 1.26-1.35 km (Figure 6). Points inside a sheet did not reveal this. We withdrew all individual offsets and added the inspection of edges to step 4. An automatic score for
 edge matching failed its own test, so this inspection remains manual.

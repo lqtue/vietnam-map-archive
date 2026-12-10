@@ -225,3 +225,10 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | 23 of 25 closer without the two ~75 km sheets | | `blind-test-561.md` Result | B |
 | Upper bounds 28% (finder v3) and 11% (km reads) in §6 | | rows above | D |
 | Removed: Solichon 1939 (no longer cited); Kaim et al. 2014 and Gong et al. 2026 (no longer cited) | | | - |
+
+## Draft 7.1 (10 Dec): MapEdge sentence in §6; wording pass (no number changed)
+
+| Claim | Value | Source | Grade |
+|---|---|---|---|
+| MapEdge on the round-2 sheets | 13 of 20 with four corners; checks accept 10 (4 with the point limit); 0 of 40 accepted corners over 12 px; all 6 corners over 12 px rejected; ours 1 px closer (median +0.99, 95% +0.73 to +1.64), answers 20 of 20, one corner 13.5 px | `docs/research/edge-finder-561.md` result (10 Dec, commit 68438225); `score_r2.py` -> `score_r2.json` beside the MapEdge checkout | A (scored once by the committed rule) |
+| Two of MapEdge's checks reconstructed by us | size and straightness | rule text, `run_mapedge.py` `checks()` | B |
