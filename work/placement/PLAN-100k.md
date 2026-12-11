@@ -373,3 +373,7 @@ Kralanh (E) fails both of its 2 tested longitude ticks, below S12's minimum of 3
 20 of 21 harm, 13 false; **minimum 2 -> 21 of 21, 13 false**; minimum 1 -> 21, 15. Run 6 = run 5 with S12 minimum 2. This
 was chosen to catch the one remaining sheet, so it is overfit by construction; only a fresh series can test it. Run 6 then
 faces the same planted-fault test (`plant_test6_561.py`).
+**Run 6 result:** 21 of 21 harm caught (bar 1 pass), 13 of 326 false flags (4.0%, bound 6.3%; bar 2 pass), none unflagged
+over 50 m (bar 3 pass). All three bars pass on the development set. Planted faults: misfiles 1,272 of 1,308 (97.2%, miss
+bound 3.6%); corner slips 50 px 99.9%, 30 px 69%, 15 px 8%. Remaining blind spots: 36 planted misfiles on sheets with no
+readable ticks and no diagram verdict; corner slips under about 30 px.
