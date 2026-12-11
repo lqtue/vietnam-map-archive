@@ -288,3 +288,8 @@ Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than
 - Reading: MapEdge declines exactly where our finder is wrong, so it cannot disagree there. Its decline is itself a weak signal (7 of 7 shifted declined, but so did 11 of 20 normal), too unspecific to flag on.
 - fail_size assumes 300 dpi full sheets; no scored sheet depended on it.
 - Machine time: about 75 min, no cost; images via fetch_crop (R2 first).
+
+### The 7 "shifted" sheets looked at (11 Dec, development)
+- Not whole-frame shifts: on 6 of 7, one to three corners sit on a wrong line (published minus automatic: Phsar Oudong (E)/(W) about 52 px on 2-3 corners; Paksane (W) 57 px on SW; Pa-Kha (E)/(W) 14-18 px on NE; Thanh-Ba (W) 17 px on SW). Lang Son (E): three corners about 175 px off together.
+- New signal S10, opposite sides: max of |top-bottom|, |left-right|, |diag1-diag2| over their mean, from automatic corners only (no fetch). Across 348 sheets: median 0.14%, p90 0.27%.
+- Looked at with the labels in view, so the cut is development: at > 0.45%, 11 sheets flag, 8 of them harm sheets (Phsar Oudong (E)/(W), Paksane (W), Pa-Kha (E)/(W), Kompong-Cham (W), Ha-Lang (W), Kralanh (W)), 3 not (Bi-Nhi (W), Thât Khê (E), Ban Mé Thuot (E)). Misses Lang Son (E) (0.35%, three corners slipped together) and Thanh-Ba (W) (0.27%).
