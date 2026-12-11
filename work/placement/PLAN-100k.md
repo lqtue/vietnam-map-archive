@@ -25,7 +25,7 @@ A sheet is placed from **its corners and the values printed at them**; the catal
 
 ## How we know it works (fixed now)
 - 2nd edition: the package, run from cached inputs, must (a) place at least the 334 sheets the automatic rerun placed
-  within 50 m of the published position, (b) find all 7 misfiled 2nd-edition sheets by itself, (c) handle the 33 listed
+  within 50 m of the published position, (b) find all 7 misfiled 2nd-edition sheets by itself, (c) handle the 31 listed
   odd sheets without the lists, or decline them, and (d) give the same blind score (201 m) within 5 m.
 - 1st edition: report coverage (sheets placed with no person) and the blind score on the sheets it places; the target
   is coverage, since accuracy already matches the person's where the finder answers.
@@ -37,3 +37,26 @@ A sheet is placed from **its corners and the values printed at them**; the catal
 2. Frame extent from printed values; same comparison.
 3. Wire corners, cell, extent, shift, annotate into `vma_place` stages with a run record; check (a)-(d).
 4. 1st edition: same stages with its finder and a local km/grade reader; report coverage; then the 2-corner fallback.
+
+## Amendment (Tuệ, 11 Dec): odd sheets stay with a person; the machine must flag them
+"Human still needed to work on odd maps. What automation needs is to correctly flag these maps without compromising
+automated capability and correctness." So the package does not try to place odd sheets. It places the standard ones and
+**flags** the rest for a person. The central component is the flagger. Written before any flag is computed.
+
+**Signals** (all automatic, from cached outputs): frame size off the standard 37.5 x 50 km by more than 2.5%; frame not
+a clean four-sided shape; corner finder declines a corner; printed ticks support a cell other than the catalogue's, or
+no cell; tick edges disagree with the corners; relief match rejects or is missing. A sheet is flagged if any signal fires.
+
+**Labels, 2nd edition ("needed a person")**: the union of the hand lists in `grid_trial_561.py` (MOVED, SCAN_SIZE,
+CORNER_ERROR, PRINTED_X, Qui Nhon (E)) and the 14 sheets whose hand corners moved the placement by more than 50 m
+(`automatic-rerun-561.md`). These labels were made on the same sheets the signals were tuned on, so the 2nd edition is
+the **development** set.
+
+**Bars** (each reported with its count and exact 95% bound):
+1. **Catches**: every labelled sheet is flagged (0 missed).
+2. **Capability**: at most 10% of unlabelled sheets are flagged.
+3. **Correctness**: every unflagged sheet lies within 50 m of its published (person-checked) placement.
+
+**Test**: freeze the flagger, then run it once on the 1st edition, where "needed a person" = sheets whose corners a
+person fixed in `corner-audit-325`, sheets the finder declined, and misfiled sheets. Same three bars. A miss on bar 1 is
+the worst outcome: a wrong sheet published without a person seeing it.
