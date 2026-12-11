@@ -100,3 +100,11 @@ not 50 km within 0.2 km. Where the grid spacing cannot be measured, S6 gives no 
 dropped as flags. Relief (S5) becomes a warning ("placed, a witness disagrees"), not a flag. Correctness bar 3 stays
 at 50 m; the run also reports how many unflagged sheets lie 50-100 m away. Catalogue: never used to place; a
 mismatch with the print is a report to the holder.
+
+### S6 grid ruler, first try (11 Dec, development)
+Catches Cam Pha ouest (W): its own km grid (117 px per km) makes the frame 38.47 km wide, not 37.5. But only 3-4 of
+348 sheets give a measurement: a look at 16 random corner windows shows most 2nd-edition plates print **no km grid
+inside the map** near the corners, only grade ticks and crosses (every 0.1 grade, about 10 km) and, on some plates,
+km values at the corners. The 600 px corner windows are too small for a 10 km ruler. A ruler for these sheets needs
+the border ticks along whole edges (`tick_edges_561.py` method, which read 167 of 348 sheets) or new edge strips.
+`scripts/placement/grid_ruler_561.py`; output `grid-ruler-561.json`. Flagger not rerun yet.
