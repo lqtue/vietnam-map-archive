@@ -217,3 +217,13 @@ The 40-sheet test is spent; this is development. A fresh test set is drawn only 
   This rule was fitted on this run, so it needs a fresh test.
 - Still missing: 4 of the 7 moved sheets get no key (Ban Khana (W), Kralanh (E), Banteai Srei (W) and (E)): the fit
   abstains on them (few readable boxes, bis numbering). Coverage, not correctness, is now the gap.
+
+## Result, misfiling check dev run 4 (11 Dec; development): coverage fixes in the b area
+Changes: (1) the fit knows b pairs (a row runs n W, n E, nb W, nb E, n+1 W), so the neighbour of a b sheet can carry the
+same number; "b" columns also exist in the north (40b next to Mon-Cay); (2) empty boxes are never labelled (a box needs a
+digit-like read); (3) merged boxes whose read holds two numbers are cut into unit cells and read again (34 boxes).
+- Keys for 213 sheets (205 before); verdict on 176 (title-agreement rule now applied).
+- **Moved sheets found in the right cell: 4 of 7** (Khong (W), Kralanh (W), Ya Li (E), Banteai Srei (W)).
+  Banteai Srei (E) has a key but only one neighbour vote (pointing to its right cell), so no verdict.
+  Kralanh (E) (left column found as one tall box) and Ban Khana (W) (bold typeface the OCR misreads) get no key.
+- **False alarms: 0 of 172.**

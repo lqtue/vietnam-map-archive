@@ -32,10 +32,13 @@ def cells(B):
             out[(rc, rr)] = parse(b.get("text", ""))
     return out
 
-def expected(n, h, a, b, dc, dr):
+VAR = "std"   # 'std'; 'Wb' = own sheet is the W half of a b pair (left neighbour carries the same number);
+              # 'Eb' = a b pair follows the own E sheet (right neighbour carries the same number)
+def expected(n, h, a, b, dc, dr, v=None):
+    v = v or VAR
     m = n + {-1: -a, 0: 0, 1: b}[dr]
-    if h == "W": return {-1: (m - 1, "E"), 0: (m, "W"), 1: (m, "E")}[dc]
-    return {-1: (m, "W"), 0: (m, "E"), 1: (m + 1, "W")}[dc]
+    if h == "W": return {-1: (m if v == "Wb" else m - 1, "E"), 0: (m, "W"), 1: (m, "E")}[dc]
+    return {-1: (m, "W"), 0: (m, "E"), 1: (m if v == "Eb" else m + 1, "W")}[dc]
 
 def fit(B, name=None):
     t, th = title(name) if name else (None, None)
@@ -44,22 +47,22 @@ def fit(B, name=None):
     ns = {int(v) + d for v in C.values() if v for d in (-14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -1, 0, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14) if 1 <= int(v) + d <= 240} | ({t} if t else set())
     res = []
     for n in ns:
-        for h in "WE":
+        for h, var in (("W", "std"), ("E", "std"), ("W", "Wb"), ("E", "Eb")):
             for a in range(5, 15):
                 for bb in range(5, 15):
                     sc = co = 0; supa = supb = False
                     for (dc, dr), v in C.items():
                         if not v: continue
-                        e = str(expected(n, h, a, bb, dc, dr)[0])
+                        e = str(expected(n, h, a, bb, dc, dr, var)[0])
                         if v == e:
                             sc += 1; supa |= dr == -1; supb |= dr == 1
                         elif v in e: pass
                         else: co += 1
                     sc += (t == n) + (th == h) if t or th else 0           # the title line votes once for n and once for h
-                    res.append((sc, -co, n, h, a, bb, supa, supb))
+                    res.append((sc, -co, n, h, a, bb, supa, supb, var))
     if not res: return None
     res.sort(reverse=True)
-    sc, nco, n, h, a, bb, supa, supb = res[0]
+    sc, nco, n, h, a, bb, supa, supb, var = res[0]
     if sc < NEED or -nco > 1: return None
     ties = [r for r in res if r[:2] == res[0][:2]]
     if any((r[2], r[3]) != (n, h) for r in ties): return None
@@ -70,8 +73,9 @@ def fit(B, name=None):
     for bx in B:
         rc, rr = round(bx["dc"]), round(bx["dr"])
         if (rc, rr) in cells([bx]) or ((rc, rr) in C and rr in rows):
-            if (rc, rr) in C and rr in rows: lab[(rc, rr)] = expected(n, h, a, bb, rc, rr)
-    return {"n": n, "h": h, "a": a, "b": bb, "score": sc, "contra": -nco, "labels": lab}
+            vars_ = {r[8] for r in ties}
+            if (rc, rr) in C and rr in rows and (rc == 0 or len(vars_) == 1) and ((rc, rr) == (0, 0) or re.search(r"[0-9Il|O$S]", bx.get("text", ""))): lab[(rc, rr)] = expected(n, h, a, bb, rc, rr, var)
+    return {"n": n, "h": h, "a": a, "b": bb, "variant": var, "score": sc, "contra": -nco, "labels": lab}
 
 if sys.argv[1] == "score":
     K = json.loads((PL / "diagram-test-40-key.json").read_text())["key"]
