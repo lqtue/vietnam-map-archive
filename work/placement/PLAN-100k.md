@@ -330,3 +330,18 @@ before writing this. Added to run-3 signals as flagger run 4; same bars.
 - **Bar 2 FAIL by a hair: 35 false flags of 326 (10.7%, bound 14%)**; 24 from S11 frame shape alone, 7 new from S12.
 - Tried: using the diagram's own-box size as the expected frame shape. Dropped: whole sheets (Tourakom, Keng Kabao) measure
   1x1 there, so it cannot tell long sheets apart. S11 has no clean cut (harm 3-19%, false 1-50%).
+
+### Frozen test: planted faults (rule, 11 Dec, written before computing)
+Scoping: the 1st edition cannot host this flagger (its finder never returns 4 corners, so S10/S11 cannot run; its tick
+reader was closed for coverage). The 12 draft 2nd-edition sheets are all odd and lack margins and ticks. So the flagger
+is **frozen as run 4 (`flag4_561.py`, commit 75068fbb)** and tested on planted faults in the 326 sheets that are not harm
+sheets. Every signal stays as run 4; nothing is tuned after this line.
+- **P1 misfiled by one cell**, four plants per sheet: catalogue moved one column east, one west (longitude shift = 37.5 km
+  in grades at the sheet's latitude, rounded to 0.1), one row north, one south (0.5 grade). Caught if any run-4 signal
+  fires on the sheet: its existing signals, S7 (fires whenever the sheet has a diagram verdict, since the predicted cell no
+  longer equals the moved catalogue), or S12 computed offline from the cached v3 entries at the shifted targets
+  (`accept_v2`, as `sheet_gate.py`). **Bar: at least 90% of plants caught; report the one-sided 95% bound on misses.**
+- **P2 corner slip**: one corner moved outward along its diagonal by 15, 30 and 50 px (each corner in turn); caught by S10
+  or S11 on the moved corners, or an existing signal. S12 cannot be recomputed for slips (crops would move), so this
+  understates the flagger. **Bar at 50 px: at least 90% caught.** 15 and 30 px reported only.
+- False flags are not re-measured here (unchanged from run 4: 10.7%).
