@@ -147,3 +147,14 @@ neighbour numbers in the diagram (a lookup, no extrapolation).
   read, half) matches a trusted sheet votes for this sheet's cell = that sheet's cell minus the box offset. Accept the
   most common vote if at least 2 boxes give it and they are at least 2/3 of all votes; otherwise no verdict.
 - Same bars as run 1. Still development (the 7 are known; the reader was tuned on 20 margins that include them).
+
+## Result, margin witness run 2 (development, 11 Dec)
+- Run 2 as defined (`margin_cell2_561.py`, diagram read from the 2400 px margins): verdict on 44 of 347 only;
+  **0 false alarms of 43** (bound 6.7%); of the 7 moved sheets, Khong (W) found with the right cell, 6 no verdict.
+  Cause: the diagram's digits are ~8 px tall in the 2400 px margins; enlarging does not recover them.
+- Full-resolution diagram crops (`diagram_fetch_561.py`, 77 tile-host requests for 20 sheets) are clearly legible by eye.
+  Local PaddleOCR on them: whole-crop reading runs digits together across box borders; box-by-box reading
+  (`diagram_cells_561.py`) reads most neighbour boxes but drops digits ("15" for 151), misses the hatched centre box,
+  rarely reads W/E, and finds no 3x3 grid on 3 of 20 (whole-sheet diagrams have merged boxes).
+- So the general OCR model is the limit, not the witness. Next options: a small constrained reader for the diagram
+  (vocabulary = the series' sheet numbers, as the tick reader), or neighbour consistency as a check on the title read.
