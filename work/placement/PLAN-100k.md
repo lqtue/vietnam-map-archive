@@ -315,3 +315,9 @@ Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than
 ### Working rule (Tuệ, 11 Dec): run without asking unless a stop applies
 Stops: money; anything leaving the machine; fetch > ~2,000 requests or > 1 GB; needs Tuệ's eyes or clicks; changing a bar
 after results; deleting. Everything else in the plan's order goes ahead, rule-before-data, with a short note at milestones.
+
+### S12 printed ticks vs catalogue (rule, 11 Dec, before computing; development)
+The tick reader (v3, tick-v3-all) tests each printed 0.1-grade tick against the value the catalogue cell predicts. On a
+misfiled sheet the shifted axis should fail. **S12 fires when one axis has >= 3 tested ticks and 0 accepted while the
+other axis has >= 1 accepted** (so wholly unreadable sheets do not fire). Caveat: I saw that Khong (W) longitude is 0 of 4
+before writing this. Added to run-3 signals as flagger run 4; same bars.
