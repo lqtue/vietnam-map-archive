@@ -293,3 +293,12 @@ Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than
 - Not whole-frame shifts: on 6 of 7, one to three corners sit on a wrong line (published minus automatic: Phsar Oudong (E)/(W) about 52 px on 2-3 corners; Paksane (W) 57 px on SW; Pa-Kha (E)/(W) 14-18 px on NE; Thanh-Ba (W) 17 px on SW). Lang Son (E): three corners about 175 px off together.
 - New signal S10, opposite sides: max of |top-bottom|, |left-right|, |diag1-diag2| over their mean, from automatic corners only (no fetch). Across 348 sheets: median 0.14%, p90 0.27%.
 - Looked at with the labels in view, so the cut is development: at > 0.45%, 11 sheets flag, 8 of them harm sheets (Phsar Oudong (E)/(W), Paksane (W), Pa-Kha (E)/(W), Kompong-Cham (W), Ha-Lang (W), Kralanh (W)), 3 not (Bi-Nhi (W), Thât Khê (E), Ban Mé Thuot (E)). Misses Lang Son (E) (0.35%, three corners slipped together) and Thanh-Ba (W) (0.27%).
+
+### Flagger run 3 (rule, 11 Dec, written before running; development, 2nd edition)
+- Signals that stop a sheet: run-2 set (S3 declined, S6 grid ruler, S7 catalogue mismatch, S8 scan cut, S9 whole sheet)
+  plus **S10 opposite sides** (max of |top-bottom|, |left-right|, |diag1-diag2| over their mean > 0.45%) and **S11 frame
+  shape** (height/width of the automatic corners more than 1% from the median of all 348). Both from automatic corners only.
+- Bars (amendment 5): bar 1 = every harm sheet flagged (7 misfiled + sheets whose automatic placement is > 50 m from the
+  published one); bar 2 = false flags <= 10% of the other sheets; bar 3 = no unflagged sheet > 50 m off.
+- The S10 cut and S11 were chosen with the labels in view, so a pass here is not evidence; the frozen 1st-edition run is.
+- Scored once; hand-list catches reported, not a bar.
