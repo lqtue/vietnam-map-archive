@@ -22,7 +22,13 @@ flowchart LR
   subgraph S0["0 Scout and triage (part)"]
     MF["margin_fetch_561.py - main: margins-561/"] --> MR["margin_read_561.py (PP-OCRv5, local) - margin-reads-561.json"]
     MR --> CARD["scout_card_561.py - scout-cards-561.json"]
-    DF["diagram_fetch_561.py - main: diagrams-561/"] --> DB["diagram_boxes.py"] --> DO["diagram_box_ocr_561.py - diagram-box-reads-561.json"] --> FIT["diagram_fit_561.py - diagram-fit-561.json"]
+    DF["diagram_fetch_561.py - main: diagrams-561/"]
+    DB["diagram_boxes.py"]
+    DO["diagram_box_ocr_561.py - diagram-box-reads-561.json"]
+    FIT["diagram_fit_561.py - diagram-fit-561.json"]
+    DF --> DB
+    DB --> DO
+    DO --> FIT
   end
 
   subgraph S1["1 Frame corners (part)"]
@@ -54,7 +60,8 @@ flowchart LR
   IIIF --> MF
   IIIF --> DF
   IIIF --> RC
-  CAT --> GC --> GT
+  CAT --> GC
+  GC --> GT
   RC --> GT
   RC --> GR
   DEM --> TG
@@ -65,7 +72,9 @@ flowchart LR
   RC --> FL
   TG --> FL
   FL -- flagged --> P1
-  GT --> PB --> WR -.-> LIVE
+  GT --> PB
+  PB --> WR
+  WR -.-> LIVE
   GT --> BT
   IMG --> BT
   FIT -.-> MC
