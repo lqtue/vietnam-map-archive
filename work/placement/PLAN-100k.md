@@ -418,3 +418,10 @@ corner checks only. One run; `scripts/placement/flag_l7014.py`.
   value 0.29% (cut 0.45%); largest shape deviation 0.48% (cut 1%).
 - With the 1:25k result: on two fresh series the frozen corner checks flagged every bad frame (16 of 16) and no good
   frame (0 of 38). Small samples, corner checks only; the misfiling checks (S7, S12) have no fresh test yet.
+
+### First edition as a fresh test of the misfiling checks: not possible (11 Dec, 16 tile requests)
+Two 1st-edition top margins looked at (My-Tho (W), Kralanh (W)): **no 3x3 assembly diagram**, only a sources box ("a/b"
+survey parts) and the title; the frame corner prints its km values (e.g. "300 K", "550 K") and grade values. So S7 does
+not port, and S12's tick reader was closed for this edition. The 1st edition's own witness is the printed corner values,
+which already found and moved its misfiled sheets (place-61-325.md; blind gate km-read-blind-325.md). A fresh test of
+S7/S12 as built needs another series that prints the same diagram and ticks, e.g. other 2nd-edition-style French series.
