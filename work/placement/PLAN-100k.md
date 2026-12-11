@@ -196,3 +196,24 @@ With 5: 8 of 20 fitted, all right.
   without the "b"**. The western (Cambodia) column is numbered with a "b" (150b, 158b, 159b in the Kralanh and Banteai
   Srei diagrams); the reader drops the "b", so a Cambodian "158b" and An Khê "158" collide. The sheet key must be number
   + b + half, and the reader must read the "b".
+
+### Diagram reader step 1: the "b" and whole sheets (development, 11 Dec)
+The 40-sheet test is spent; this is development. A fresh test set is drawn only after the reader is frozen.
+- **Half letter:** a nearest-class-mean classifier on the bottom-line glyph (20x20 px + aspect), trained on 1,276 boxes
+  whose half the structure fit gives (40 test sheets left out). On the eye-read key of the 40: 88% per box; with
+  margin >= 4, 187 of 258 answered, 2 wrong. Per sheet the half is a vote over the boxes.
+- **Whole sheet:** a box whose glyphs sit on one line (no half letter) is a whole sheet.
+- **b:** the title line reads "b" on 9 sheets, all western Cambodia (150b, 151b E, 158b E, 159b W/E, 166b, 167b W/E,
+  174b). In the diagram the "b" is a small raised letter after the number, and it marks a whole column; it is voted
+  per column (diagram_glyphs.py).
+- Sheet key from here on: number + b + half (or whole).
+
+## Result, misfiling check dev run 3 (11 Dec; development, `margin_cell3_561.py`)
+- Keys (number + b + half) for 205 sheets; verdict on 183.
+- Moved sheets with a key: Khong (W), Kralanh (W), Ya Li (E): **all 3 flagged, each with the right cell**.
+- False alarms: 1 of 180, Tourane (W): the box finder took the wrong box as its own (rows one off), so the fit read
+  137 W for 132 W. **Rule added after seeing it:** abstain when the title number and the diagram's own number disagree.
+  Applied to the same output it drops Tourane (W) and Prek Preas (W) (title misread "1"): **0 false alarms of 178**.
+  This rule was fitted on this run, so it needs a fresh test.
+- Still missing: 4 of the 7 moved sheets get no key (Ban Khana (W), Kralanh (E), Banteai Srei (W) and (E)): the fit
+  abstains on them (few readable boxes, bis numbering). Coverage, not correctness, is now the gap.
