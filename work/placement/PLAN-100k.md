@@ -394,3 +394,12 @@ Tuệ (`frames-checked.json`, the truth), and printed values (grades) per sheet.
   height/width vs the printed values' height/width in km (scale k = median over the 16 sheets) > 1%.
 - **Bars as before:** every harm sheet flagged; false flags <= 10% of the others (with so few sheets, report counts);
   no unflagged sheet with a corner > 12 px off. One run; script `scripts/placement/flag25k.py`.
+
+### Fresh 1:25k test: result (run once, 11 Dec)
+(Code fix after the first run crashed, before any result: sheets with an unread printed value get no S11b verdict.)
+- **Every one of the 16 sheets is a harm sheet**: the automatic finder missed a corner on 10 and was more than 12 px off
+  on the other 6 (13.5 to 299 px). **All 16 flagged** (S3 on 10; S10 and S11b together on 6, including the small single-
+  corner faults Hoai Duc Phu (E) 13.5 px and Phu Tu Son (E) 14 px, at 0.66% and 0.61% opposite sides).
+- **No false-flag measure possible**: there is no correctly placed sheet. S11b's scale k came from bad sheets only.
+- Reading: on a fresh series the flagger did not let a bad automatic frame through, but the test cannot show whether it
+  would also leave good sheets alone. The 1:25k corner finder is the weak part there, not the flagger.
