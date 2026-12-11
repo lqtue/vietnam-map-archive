@@ -383,3 +383,14 @@ All 12 are refused before corners are found: the automatic stage rejects their c
 0.516 x 0.503 grades). So the frozen flagger routes 12 of 12 to a person by S3 alone, without fetching anything. This
 shows the chain does not silently place an odd catalogue entry; it says nothing about S7-S12. A real fresh test needs a
 series the signals were not tuned on.
+
+### Fresh test on the 1:25k Tonkin series (rule, 11 Dec, written before computing)
+Scope: only the corner checks port. The 1:25k has no diagram reads (S7) and no tick reader (S12); its catalogue cell is
+not used (each sheet is placed from its printed corner values). Material: the 16 sheets of the 8 Dec blind test, with
+automatic corner proposals (`corner-proposals-v3.json`, window offsets in `corner-windows.json`) and corners checked by
+Tuệ (`frames-checked.json`, the truth), and printed values (grades) per sheet.
+- **Harm sheet:** any automatic corner missing or more than 12 px (about 50 m at 4.25 m/px) from the checked corner.
+- **Signals, frozen from run 6, no 1:25k tuning:** S3 (a corner missing), S10 opposite sides > 0.45%, S11b measured
+  height/width vs the printed values' height/width in km (scale k = median over the 16 sheets) > 1%.
+- **Bars as before:** every harm sheet flagged; false flags <= 10% of the others (with so few sheets, report counts);
+  no unflagged sheet with a corner > 12 px off. One run; script `scripts/placement/flag25k.py`.
