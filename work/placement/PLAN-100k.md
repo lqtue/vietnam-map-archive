@@ -281,3 +281,10 @@ MapEdge (the benchmark setup, our settings, `settings-561.json`) runs on the 7 h
 corners and its own checks pass, flag the sheet if any MapEdge corner lies more than 12 px (scaled by scan width / 4,400)
 from our automatic corner. Where MapEdge declines or its checks fail, no verdict (reported separately).
 Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than 4 of 7, or more than 4 of 20.
+
+### MapEdge as a second corner finder: result (11 Dec, scored once by the rule in d99855ef)
+- **KILL.** Shifted sheets flagged: **0 of 7** (kill bar: fewer than 4). MapEdge returned no corners on all 7 (no errors; it declined).
+- Normal sheets: 9 of 20 got corners; 3 passed MapEdge's checks (Poste Deshayes (W), Bô Kham (E), Ban Phone (W)); all three agree with our corners within 4.1 px, so **0 of 20 flagged**. The 6 with failed checks give no verdict (Tri Binh (W) SE/SW 191 px, Pak-Seng (W) SW 590 px, Són-La (E) NW 130 px were all caught by MapEdge's own checks).
+- Reading: MapEdge declines exactly where our finder is wrong, so it cannot disagree there. Its decline is itself a weak signal (7 of 7 shifted declined, but so did 11 of 20 normal), too unspecific to flag on.
+- fail_size assumes 300 dpi full sheets; no scored sheet depended on it.
+- Machine time: about 75 min, no cost; images via fetch_crop (R2 first).
