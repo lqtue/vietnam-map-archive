@@ -302,3 +302,12 @@ Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than
   published one); bar 2 = false flags <= 10% of the other sheets; bar 3 = no unflagged sheet > 50 m off.
 - The S10 cut and S11 were chosen with the labels in view, so a pass here is not evidence; the frozen 1st-edition run is.
 - Scored once; hand-list catches reported, not a bar.
+
+### Flagger run 3: result (scored once, 11 Dec; development)
+- 44 of 347 sheets flagged. **Bar 1 FAIL: 16 of 21 harm sheets caught.** Missed: 3 misfiled (Ban Khana (W), Banteai Srei (E),
+  Kralanh (E)) and 2 corner faults (Lang Son (E) 189 m, Thanh-Ba (W) 113 m).
+- **Bar 2 pass: 28 false flags of 326 (8.6%, bound 11.6%)**; 25 of the 28 from S11 frame shape (mostly long or whole
+  sheets the automatic rule places right), 3 from S10.
+- **Bar 3 FAIL**: Lang Son (E) and Thanh-Ba (W) unflagged and over 50 m. The 3 missed misfiled sheets would be published
+  37.5-75 km off.
+- Catches by signal: S10 7, S11 7 (5 alone), S7 4, S6 1 (overlaps). Hand lists caught 26 of 42 (reported only).
