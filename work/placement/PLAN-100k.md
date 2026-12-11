@@ -321,3 +321,12 @@ The tick reader (v3, tick-v3-all) tests each printed 0.1-grade tick against the 
 misfiled sheet the shifted axis should fail. **S12 fires when one axis has >= 3 tested ticks and 0 accepted while the
 other axis has >= 1 accepted** (so wholly unreadable sheets do not fire). Caveat: I saw that Khong (W) longitude is 0 of 4
 before writing this. Added to run-3 signals as flagger run 4; same bars.
+
+### Flagger run 4 (run 3 + S12): result (scored once, 11 Dec; development)
+- **Bar 1: 20 of 21 harm sheets caught (FAIL by one: Kralanh (E), misfiled).** S12 fires on 15 sheets, 8 of them harm:
+  Ban Khana (W), Banteai Srei (E)/(W), Khong (W), Kralanh (W), Svay-Rieng (E), and the two corner faults Lang Son (E) and
+  Thanh-Ba (W) (their ticks no longer line up).
+- **Bar 3 pass**: no unflagged sheet over 50 m.
+- **Bar 2 FAIL by a hair: 35 false flags of 326 (10.7%, bound 14%)**; 24 from S11 frame shape alone, 7 new from S12.
+- Tried: using the diagram's own-box size as the expected frame shape. Dropped: whole sheets (Tourakom, Keng Kabao) measure
+  1x1 there, so it cannot tell long sheets apart. S11 has no clean cut (harm 3-19%, false 1-50%).
