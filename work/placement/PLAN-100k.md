@@ -122,3 +122,7 @@ edition and the lineage. Test whether the printed number alone finds the misfile
 - **Bars**: (1) all 7 moved sheets disagree and the predicted cell equals the printed-corner cell; (2) false alarms
   (disagree on a sheet whose catalogue cell is right) <= 2% of the read sheets, with exact bound; (3) report coverage.
 - Development run: the 7 are known. Not a test of the reader's error rate on new series.
+Note (11 Dec): the number parser was loosened on the first 20 margins (OCR look-alikes: I/1, O/0, `?`, `:`, `•`, `=`
+for °), which include the 7 moved sheets. So read coverage on those 7 is not a fair test; the cell verdicts are.
+Scout cards (`scout_card_561.py`) read the whole margin: number, half, bis, edition, lineage (survey kind, scale,
+years, update year, missions), projection note, triage category. Fields are drafts until a blind sample is checked.
