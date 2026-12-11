@@ -360,3 +360,4 @@ places them right. S11b compares the measured height/width (automatic corners, p
 height/width in km (`frame_km` of the trial row), scaled by the median px-per-km ratio of standard sheets; fires above 1%.
 A disagreement only flags; the catalogue still never places. Flagger run 5 = run 4 with S11b in place of S11. Same bars.
 The frozen planted-fault result stays tied to run 4.
+Run 5 is then put through the same planted-fault test (same rule, same plants; `plant_test5_561.py`), written before running.
