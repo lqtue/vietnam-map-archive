@@ -367,3 +367,9 @@ Run 5 is then put through the same planted-fault test (same rule, same plants; `
   (4.0%, bound 6.3%), bar 2 PASS.** Fails bar 1 by Kralanh (E) alone. S11b fires on 10 sheets.
 - **Planted faults on run 5:** misfiles 1,240 of 1,308 caught (94.8%, miss bound 6.3%), PASS; corner slips 50 px 99.9%
   (PASS), 30 px 69%, 15 px 8%. Slightly fewer catches than run 4, because fewer sheets carry false flags.
+
+### Flagger run 6 (11 Dec; development, tuned to one sheet: disclosed)
+Kralanh (E) fails both of its 2 tested longitude ticks, below S12's minimum of 3. Measured before adopting: minimum 3 ->
+20 of 21 harm, 13 false; **minimum 2 -> 21 of 21, 13 false**; minimum 1 -> 21, 15. Run 6 = run 5 with S12 minimum 2. This
+was chosen to catch the one remaining sheet, so it is overfit by construction; only a fresh series can test it. Run 6 then
+faces the same planted-fault test (`plant_test6_561.py`).
