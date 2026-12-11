@@ -261,3 +261,15 @@ Bar 1 is redefined by harm: **catch every sheet whose automatic placement would 
 the sheets whose automatic placement lies more than 50 m from the published one (14 on the 2nd edition; 21 in all).
 The hand lists (SCAN_SIZE, PRINTED_X, CORNER_ERROR, ON_FRAME) are reported, no longer a bar. Bars 2 (false flags <= 10%
 of the other sheets) and 3 (no unflagged sheet over 50 m) stay. Next signal: frame size from the border ticks.
+
+### Step 3, frame-size signals (11 Dec, development; nothing frozen)
+- **Border-tick ruler** (`scripts/placement/tick_ruler_561.py`, automatic corners only): on clean plates it finds the
+  0.1-grade ticks (Cheo Reo (E), Plei Ku (W): 3-4 ticks, spacing about 1,150 px, width/spacing 3.84-3.88), but it finds
+  none on the half-resolution scans (ticks under 1 px wide) or on Cam Pha, and the spacing varies by about 0.5% along an
+  edge. Not usable as a 0.5% frame test yet. 6 sheets fetched, about 12 new tile requests (the rest cached).
+- **Frame shape** (height / width from the automatic corners; scan resolution cancels): over 1% off catches 7 of the 21
+  harm sheets (Phu Diên Châu (E), Savannakhet, Svay-Rieng (E), Ha-Lang (W), Sam-Neua (E), Cam Pha ouest (W),
+  Kompong-Cham (W)) and flags 24 others, mostly long or whole sheets that the automatic rule already places right.
+- The remaining harm sheets have a normal frame shape: Phsar Oudong (E) 954 m, (W) 817 m, Paksane (W) 357 m, Lang Son
+  (E), Thanh-Ba (W), Pa-Kha (E)/(W). Same cell as published; only the automatic corners differ from the hand corners, by
+  a consistent shift. A frame-size test cannot see them; they need a check of where each corner sits.
