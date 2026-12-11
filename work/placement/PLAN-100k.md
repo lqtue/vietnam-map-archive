@@ -273,3 +273,11 @@ of the other sheets) and 3 (no unflagged sheet over 50 m) stay. Next signal: fra
 - The remaining harm sheets have a normal frame shape: Phsar Oudong (E) 954 m, (W) 817 m, Paksane (W) 357 m, Lang Son
   (E), Thanh-Ba (W), Pa-Kha (E)/(W). Same cell as published; only the automatic corners differ from the hand corners, by
   a consistent shift. A frame-size test cannot see them; they need a check of where each corner sits.
+
+### Second corner finder as a flag (rule, 11 Dec, before running; Tuệ's "ok")
+MapEdge (the benchmark setup, our settings, `settings-561.json`) runs on the 7 harm sheets with a normal frame shape
+(Phsar Oudong (E)/(W), Paksane (W), Lang Son (E), Thanh-Ba (W), Pa-Kha (E)/(W)) and 20 normal sheets drawn with seed
+1112 from the sheets with no label (`work/placement/mapedge-flag-sample.json`). Signal: where MapEdge returns four
+corners and its own checks pass, flag the sheet if any MapEdge corner lies more than 12 px (scaled by scan width / 4,400)
+from our automatic corner. Where MapEdge declines or its checks fail, no verdict (reported separately).
+Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than 4 of 7, or more than 4 of 20.
