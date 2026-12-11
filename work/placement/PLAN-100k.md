@@ -269,7 +269,7 @@ of the other sheets) and 3 (no unflagged sheet over 50 m) stay. Next signal: fra
   edge. Not usable as a 0.5% frame test yet. 6 sheets fetched, about 12 new tile requests (the rest cached).
 - **Frame shape** (height / width from the automatic corners; scan resolution cancels): over 1% off catches 7 of the 21
   harm sheets (Phu Diên Châu (E), Savannakhet, Svay-Rieng (E), Ha-Lang (W), Sam-Neua (E), Cam Pha ouest (W),
-  Kompong-Cham (W)) and flags 24 others, mostly long or whole sheets that the automatic rule already places right.
+  Kompong-Cham (W)) and flags 25 others, mostly long or whole sheets that the automatic rule already places right.
 - The remaining harm sheets have a normal frame shape: Phsar Oudong (E) 954 m, (W) 817 m, Paksane (W) 357 m, Lang Son
   (E), Thanh-Ba (W), Pa-Kha (E)/(W). Same cell as published; only the automatic corners differ from the hand corners, by
   a consistent shift. A frame-size test cannot see them; they need a check of where each corner sits.
