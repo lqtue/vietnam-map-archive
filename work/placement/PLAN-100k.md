@@ -158,3 +158,17 @@ neighbour numbers in the diagram (a lookup, no extrapolation).
   rarely reads W/E, and finds no 3x3 grid on 3 of 20 (whole-sheet diagrams have merged boxes).
 - So the general OCR model is the limit, not the witness. Next options: a small constrained reader for the diagram
   (vocabulary = the series' sheet numbers, as the tick reader), or neighbour consistency as a check on the title read.
+
+### Diagram reader (rule, 11 Dec, before training; Tuệ: "ok" to option 1)
+- **Data**: full-resolution diagram crops of all sheets (tile host). Boxes cut by the ruled-line finder.
+- **Test set, fixed now**: 40 sheets drawn at random (seed 1211) from those with a full-resolution diagram, held out
+  of all training. Answer key: Claude reads each box of those 40 diagrams by eye (number, b, W/E, or empty) before the
+  reader is trained, and the key is committed before the reader is scored. Not blind to the series, blind to the reader.
+- **Training labels** (no person): for every other sheet, the box at offset (dc, dr) should show the sheet whose
+  catalogue cell lies 37.5*dc km east and 50*dr km south of this one; its label is that sheet's title-line number and
+  its Ouest/Est half. Moved sheets use their printed-corner cell. Noisy by design; boxes whose expected sheet is
+  missing or unread are left out.
+- **Reader**: small local CNN/CRNN; output restricted to the series' sheet numbers (+ b) and W/E/none; abstains below
+  a confidence set on a validation split of the training sheets.
+- **Bars on the 40 test sheets**: (1) wrong accepted box reads <= 2% (exact 95% bound reported); (2) at least 80% of
+  boxes read; (3) centre box: right or abstained on every sheet. Scored once.
