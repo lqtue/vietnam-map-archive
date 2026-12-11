@@ -33,3 +33,20 @@ D1 errors are reported as measured, with the truth's outer-edge offset noted, no
 1. This rule. 2. Score M1 on D1 and M1, M2 on D2 (outputs exist). 3. MapEdge settings on D1 dev, commit, run on the 50.
 4. M3 after the yes. 5. Result section, once per method.
 Script: `scripts/benchmark/corners_v0.py` -> `work/benchmark/corners-v0.json`.
+
+## Result, step 2 (11 Dec 2026): methods whose outputs already existed
+Scoring fix found before reading any score: GDAL opens 17 of the D1 PDFs at half the finder's resolution (about 3,380
+against 6,760 px wide), so the truth is rescaled to each finder's pixel grid (finder W / GDAL W). Methods and truth unchanged.
+D1 has truth on **38 of 50** sheets: 11 fail the truth rule's own check (XMP corners and control points differ by
+0.02-0.1') and 1 has no XMP; they are left out for every method alike.
+
+| Dataset | Method | Corners answered | Wrong answers (95% upper bound) | Median error, answered | Sheets all four right |
+|---|---|---|---|---|---|
+| D1 L7014 (152 corners) | M1 whole-edge | 152 (98-100%) | 0 (2.0%) | 2.6 px, 11.0 m (p90 20.3 m) | 38 of 38 |
+| D1 L7014 | M1 centre-corner | 47 (24-39%) | 0 (6.2%) | 1.9 px, 11.6 m (p90 23.6 m) | 10 of 38 |
+| D2 Indochina (77 corners) | M1 refined | 77 (95-100%) | 1 (6.0%) | 0.9-1.0 px | 19 of 20 |
+| D2 Indochina | M2 MapEdge | 40 (40-64%) | 0 (7.2%) | 2.0 px | 10 of 20 |
+
+**Kill check: not met.** On each dataset, two methods' coverage intervals do not overlap (D1 98-100% vs 24-39%; D2
+95-100% vs 40-64%), so the benchmark separates methods; no dataset separates them on wrong answers yet (too few).
+D1 truth sits on the outer edge of the line, so its medians include 1-3 px of offset by construction.
