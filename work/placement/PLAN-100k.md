@@ -255,3 +255,9 @@ while looking at these sheets, so this is development, not a test.
   one-line test.
 - Label note: 21 of the 42 labels are sheets a person listed whose automatic placement is within 50 m of the published
   one (e.g. most SCAN_SIZE sheets). Missing them costs nothing on the ground; bar 3 is the bar that measures harm.
+
+### Amendment 5 (11 Dec, Tuệ's "ok"; written after run 2, so the frozen 1st-edition test is the real check)
+Bar 1 is redefined by harm: **catch every sheet whose automatic placement would be wrong** = the 7 misfiled sheets plus
+the sheets whose automatic placement lies more than 50 m from the published one (14 on the 2nd edition; 21 in all).
+The hand lists (SCAN_SIZE, PRINTED_X, CORNER_ERROR, ON_FRAME) are reported, no longer a bar. Bars 2 (false flags <= 10%
+of the other sheets) and 3 (no unflagged sheet over 50 m) stay. Next signal: frame size from the border ticks.
