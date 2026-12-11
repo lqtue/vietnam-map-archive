@@ -108,3 +108,17 @@ inside the map** near the corners, only grade ticks and crosses (every 0.1 grade
 km values at the corners. The 600 px corner windows are too small for a 10 km ruler. A ruler for these sheets needs
 the border ticks along whole edges (`tick_edges_561.py` method, which read 167 of 348 sheets) or new edge strips.
 `scripts/placement/grid_ruler_561.py`; output `grid-ruler-561.json`. Flagger not rerun yet.
+
+### Margin witness: printed sheet number -> cell (rule, 11 Dec, written before any number is read)
+Tuệ's idea: the margin prints the sheet number ("Carte de l'Indochine F^lle N° 159 W"), the assembly diagram, the
+edition and the lineage. Test whether the printed number alone finds the misfiled sheets.
+- **Read**: local PP-OCRv5 on the top-right margin (no paid model). Parse `N° <digits>[b] [W|E]`. A sheet whose number
+  cannot be parsed gives no verdict (reported as coverage).
+- **Scheme**: learned from the sheets *not* among the 7 moved ones: number + half -> cell (x_left, y_bottom). Each
+  sheet is checked leave-one-out: its cell is predicted from the other sheets with the same number (W = E - 37.5 km)
+  or, if none, from a row/column model fitted on the rest.
+- **Verdict per sheet**: "agrees" (predicted cell = catalogue cell), "disagrees" (flag; candidate cell reported), or
+  "no verdict".
+- **Bars**: (1) all 7 moved sheets disagree and the predicted cell equals the printed-corner cell; (2) false alarms
+  (disagree on a sheet whose catalogue cell is right) <= 2% of the read sheets, with exact bound; (3) report coverage.
+- Development run: the 7 are known. Not a test of the reader's error rate on new series.
