@@ -72,3 +72,22 @@ the worst outcome: a wrong sheet published without a person seeing it.
   reported, not hidden.
 - Signals used: S1 frame width or height (refined corners) off the median by > 2.5%; S2 skew |NW+SE-NE-SW| > 12 px;
   S3 any corner declined by the finder; S5 relief as above.
+
+## Result, flagger run 1 (2nd edition, development; run once after 9b444e4f): FAILS all three bars
+| Bar | Result | Verdict |
+|---|---|---|
+| 1 catches | 35 of 42 labelled sheets flagged; missed 7 (bound 29%): 6 misfiled sheets (no misfiling signal, as amendment 2 expected) and Cam Pha ouest (W) | FAIL |
+| 2 capability | 45 of 305 unlabelled sheets flagged (14.8%, bound 18.5%) | FAIL (bar 10%) |
+| 3 correctness | 268 unflagged; 1 over 50 m from the published placement: Cam Pha ouest (W), 81 m | FAIL |
+Signals fired: frame size 45, skew 33, corner declined 1, relief 19. Output `work/indochine-100k/flag-561.json`.
+
+What the "false" flags are (read after scoring, not used to change this verdict):
+- **Relief (14)**: Attopeu, Dak Sut, Kon Plong, Haute Sé Kong, Diên Biên Phu and others: these are the far sheets
+  (250 m to 1.9 km) of the paper. The person's lists do not hold them because nobody fixed them, but they are wrong,
+  so a person should see them. They are false only against the labels.
+- **Skew (21)**: mostly sheets in `corner-shape-561.json` "to_click" (Lao-Kay, Bi-Nhi, Luc-An-Chau ...), which a person
+  clicked and found within 50 m. Skew at 12 px is too strict as a flag on its own.
+- **Frame size (15)**: long or short frames (Phan Thiet, Thanh Hoa (E), Quang Ngai ...) that the automatic rule
+  "side from the stored record" already places within 50 m.
+Next (development, may tune): add the machine misfiling check; split flags into "person must place" and "placed,
+but a witness disagrees"; then a fresh test on the 1st edition with the flagger frozen.
