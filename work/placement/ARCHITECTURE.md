@@ -13,45 +13,47 @@ built · **[person]** a person by design.
 ```mermaid
 flowchart LR
   subgraph SRC["Sources (read only)"]
-    IIIF["Scans: IIIF via the R2 tile host only<br/>tiles.maparchive.vn<br/>vma_core.iiif.fetch_crop_level0"]
-    CAT["Catalogue record per sheet<br/>CartoMundi<br/>main: work/indochine-100k/&lt;id&gt;.json"]
-    DEM["Copernicus GLO-30 DEM<br/>dem-glo30/"]
-    IMG["Esri World Imagery<br/>(blind and measure pages)"]
+    IIIF["Scans: IIIF via the R2 tile host only - tiles.maparchive.vn - vma_core.iiif.fetch_crop_level0"]
+    CAT["Catalogue record per sheet - CartoMundi - main: work/indochine-100k/ID.json"]
+    DEM["Copernicus GLO-30 DEM - dem-glo30/"]
+    IMG["Esri World Imagery - (blind and measure pages)"]
   end
 
-  subgraph S0["0 Scout and triage [part]"]
-    MF["margin_fetch_561.py<br/>main: margins-561/"] --> MR["margin_read_561.py (PP-OCRv5, local)<br/>margin-reads-561.json"]
-    MR --> CARD["scout_card_561.py<br/>scout-cards-561.json"]
-    DF["diagram_fetch_561.py<br/>main: diagrams-561/"] --> DB["diagram_boxes.py"] --> DO["diagram_box_ocr_561.py<br/>diagram-box-reads-561.json"] --> FIT["diagram_fit_561.py<br/>diagram-fit-561.json"]
+  subgraph S0["0 Scout and triage (part)"]
+    MF["margin_fetch_561.py - main: margins-561/"] --> MR["margin_read_561.py (PP-OCRv5, local) - margin-reads-561.json"]
+    MR --> CARD["scout_card_561.py - scout-cards-561.json"]
+    DF["diagram_fetch_561.py - main: diagrams-561/"] --> DB["diagram_boxes.py"] --> DO["diagram_box_ocr_561.py - diagram-box-reads-561.json"] --> FIT["diagram_fit_561.py - diagram-fit-561.json"]
   end
 
-  subgraph S1["1 Frame corners [part]"]
-    RC["refine_corner_561.py, corners_all_561.py<br/>corners-refined-all-561.json"]
-    GR["grid_ruler_561.py<br/>grid-ruler-561.json [fail: few plates]"]
+  subgraph S1["1 Frame corners (part)"]
+    RC["refine_corner_561.py, corners_all_561.py - corners-refined-all-561.json"]
+    GR["grid_ruler_561.py - grid-ruler-561.json (fail, few plates)"]
   end
 
-  subgraph S3["3 Cell check [part]"]
-    GC["grid_cells_561.py<br/>grid-cells-561.json"]
-    MC["margin_cell_561.py, margin_cell2_561.py<br/>margin-cell2-561.json"]
+  subgraph S3["3 Cell check (part)"]
+    GC["grid_cells_561.py - grid-cells-561.json"]
+    MC["margin_cell_561.py, margin_cell2_561.py - margin-cell2-561.json"]
   end
 
-  subgraph S4["4 Shared correction [ok]"]
-    TG["grid_terrain_561.py (relief fit)<br/>terrain-grid-561.partK.json<br/>pooled +514 / -27 m"]
+  subgraph S4["4 Shared correction (ok)"]
+    TG["grid_terrain_561.py (relief fit) - terrain-grid-561.partK.json - pooled +514 / -27 m"]
   end
 
-  subgraph S6["6 Placement and package [ok]"]
-    GT["grid_trial_561.py<br/>grid-trial-561-refined.json"]
-    PB["publish_561.py<br/>publish-561/ready, held"]
-    WR["vma_place/writer.py<br/>refusing writer"]
+  subgraph S6["6 Placement and package (ok)"]
+    GT["grid_trial_561.py - grid-trial-561-refined.json"]
+    PB["publish_561.py - publish-561/ready, held"]
+    WR["vma_place/writer.py - refusing writer"]
   end
 
-  JS["5 Join gate: vma_place/joins.py [fail]"]
-  FL["flag_561.py: flagger [fail]<br/>flag-561.json"]
-  BT["blind_561.py + measure page [person]"]
-  P1["Person: odd sheets [person]"]
-  LIVE["Live site + Allmaps annotation<br/>only with Tuệ's yes"]
+  JS["5 Join gate: vma_place/joins.py (fail)"]
+  FL["flag_561.py: flagger (fail) - flag-561.json"]
+  BT["blind_561.py + measure page (person)"]
+  P1["Person: odd sheets (person)"]
+  LIVE["Live site + Allmaps annotation - only with yes from Tue"]
 
-  IIIF --> MF & DF & RC
+  IIIF --> MF
+  IIIF --> DF
+  IIIF --> RC
   CAT --> GC --> GT
   RC --> GT
   RC --> GR
@@ -80,21 +82,28 @@ built the cell table; the 1st edition runs its own chain (`corner_audit_325.py`,
 
 ```mermaid
 flowchart TD
-  A["Refined corners NW NE SE SW, scan px<br/>corners-refined-all-561.json"] --> L{"Which rule? (rectangle())"}
+  A["Refined corners NW NE SE SW, scan px - corners-refined-all-561.json"] --> L{"Which rule - rectangle"}
   L -- "ON_FRAME" --> R1["hand corners on the printed frame"]
   L -- "SCAN_SIZE" --> R2["whole cell"]
   L -- "CORNER_ERROR" --> R3["scale kept, one side held"]
   L -- "PRINTED_X" --> R4["printed kilometres"]
   L -- "Qui Nhon (E)" --> R5["printed ticks"]
-  L -- "frame within 2.5% of 37.5 x 50 km" --> R6["catalogue cell, or the MOVED cell<br/>(moved to its printed cell)"]
-  L -- "frame off by more than 2.5%" --> R7["long frame: side from the stored record"]
-  R1 & R2 & R3 & R4 & R5 & R6 & R7 --> M["mapping(): affine fit, 4 corners to Bonne km"]
+  L -- "frame within 2.5 pct of 37.5 x 50 km" --> R6["catalogue cell, or the MOVED cell - (moved to its printed cell)"]
+  L -- "frame off by more than 2.5 pct" --> R7["long frame: side from the stored record"]
+  M["mapping - affine fit, 4 corners to Bonne km"]
+  R1 --> M
+  R2 --> M
+  R3 --> M
+  R4 --> M
+  R5 --> M
+  R6 --> M
+  R7 --> M
   M --> P["Bonne km to lon/lat, ellps=clrk80ign (pyproj)"]
   P --> S["+ shift: OWN_SHIFT for the sheet, else pooled +514 m E, -27 m N"]
   S --> N["9 control points on a 3 x 3 grid"]
-  N --> T1["trial file: polynomial order 2<br/>(order-2 gap checked by warp_gap)"]
-  N --> T2["publish_561.py: thinPlateSpline<br/>(the site reads polynomial as order 1)"]
-  T2 --> I["IIIF Georeference Annotation<br/>scan never resampled"]
+  N --> T1["trial file: polynomial order 2 - (order-2 gap checked by warp_gap)"]
+  N --> T2["publish_561.py: thinPlateSpline - (the site reads polynomial as order 1)"]
+  T2 --> I["IIIF Georeference Annotation - scan never resampled"]
 ```
 
 ON_FRAME and OWN_SHIFT are empty in `grid_trial_561.py`; `publish_561.py` fills them from the trial file it
@@ -106,32 +115,37 @@ job is to find these sheets without the lists.
 ```mermaid
 flowchart LR
   subgraph SIG["Signals (all automatic)"]
-    s0["S0 margin: whole sheet, bis,<br/>provisional edition [part]"]
-    s1["S1 frame size off by more than 2.5%<br/>(dropped: false alarms)"]
-    s2["S2 skew over 12 px<br/>(dropped: false alarms)"]
+    s0["S0 margin: whole sheet, bis, - provisional edition (part)"]
+    s1["S1 frame size off by more than 2.5 pct - (dropped: false alarms)"]
+    s2["S2 skew over 12 px - (dropped: false alarms)"]
     s3["S3 corner declined by the finder"]
-    s5["S5 relief disagrees:<br/>a warning, not a stop"]
-    s6["S6 frame ruler in km [fail: few plates]<br/>next: border ticks"]
-    s7["printed number + b + half vs catalogue [part]<br/>own number: 26 right, 14 none, 0 wrong of 40"]
-    s8["scan cut by the image edge [not built]"]
+    s5["S5 relief disagrees: - a warning, not a stop"]
+    s6["S6 frame ruler in km (fail, few plates) - next: border ticks"]
+    s7["printed number + b + half vs catalogue (part) - own number: 26 right, 14 none, 0 wrong of 40"]
+    s8["scan cut by the image edge (not built)"]
   end
-  s0 & s3 & s6 & s7 & s8 --> F{"flag?"}
-  F -- yes --> P["Person places it<br/>(odd sheets stay human)"]
+  F{"flag?"}
+  s0 --> F
+  s3 --> F
+  s6 --> F
+  s7 --> F
+  s8 --> F
+  F -- yes --> P["Person places it - (odd sheets stay human)"]
   F -- no --> A["Automatic placement"]
   s5 --> W["Published with a warning"]
-  s7 -- mismatch --> H["Report to the holder<br/>(catalogue never used to place)"]
-  A --> B["Blind test on random sheets<br/>rules fixed first"]
+  s7 -- mismatch --> H["Report to the holder - (catalogue never used to place)"]
+  A --> B["Blind test on random sheets - rules fixed first"]
 ```
 
 ## 4. The package skeleton (`work/placement/vma_place`)
 
 ```mermaid
 flowchart LR
-  CLI["cli.py<br/>vma-place gate join-score<br/>vma-place verify &lt;run&gt;<br/>vma-place check-publish"] --> REC["record.py<br/>run manifest, sha256 of inputs and outputs"]
-  CLI --> JO["joins.py<br/>join score (gate run 1: FAIL)"]
-  CLI --> WRI["writer.py<br/>refusing writer, writes nothing live"]
+  CLI["cli.py - vma-place gate join-score - vma-place verify RUN - vma-place check-publish"] --> REC["record.py - run manifest, sha256 of inputs and outputs"]
+  CLI --> JO["joins.py - join score (gate run 1: FAIL)"]
+  CLI --> WRI["writer.py - refusing writer, writes nothing live"]
   REC --> RUN["runs/indochine-100k/2026-12-08"]
-  CLI -. "not yet wrapped" .-> STG["stages 0-3 and 6 still run as scripts<br/>in scripts/indochine100k and scripts/placement"]
+  CLI -. "not yet wrapped" .-> STG["stages 0-3 and 6 still run as scripts - in scripts/indochine100k and scripts/placement"]
 ```
 
 ## 5. Where each part stands (numbers from `PLAN-100k.md` and `COMPONENTS.md`)
