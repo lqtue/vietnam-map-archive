@@ -182,3 +182,6 @@ expected one; boxes whose read is a dropped-digit form of the expected number co
 least 4 boxes agree, at most 1 box contradicts, and no other fit scores as high; then label every regular box (one cell
 wide) from the fit; abstain on boxes that are not one cell wide and on every box when the fit is not accepted.
 Scored once on the 40 against the key with the bars above. The trained reader is built only if this fails.
+Development change before scoring (20 tuning sheets only): the title-line number and the Ouest/Est word each add one
+vote; a fit needs at least 5 votes (with 4, two of the 20 fitted wrongly: Mu Gia (E), Banteai Srei (E) "159b").
+With 5: 8 of 20 fitted, all right.
