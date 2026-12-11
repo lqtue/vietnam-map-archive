@@ -133,3 +133,19 @@ The full form of Table 1; column names as there.
 | Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
 | Vaienti et al. 2025b | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
 | This paper | printed coordinates and relief | median ground error per sheet, blind | yes (steps 1-3) | yes for the blind test; mixed for single steps | yes |
+
+## S8 Checks that failed or were withdrawn
+
+*Table S8. Checks that failed or were withdrawn (moved from the main text, draft 9.2).*
+
+| Check | Edition | Result |
+|---|---|---|
+| Corner detector, two rounds | 2nd | failed on the largest error (§5.1) |
+| Printed coordinate ticks as a second position | 2nd | 86 of 112 sheet pairs agree, 80% required: failed |
+| Coastlines as a check of the offset | 2nd | 1 of 3 sheets: dropped |
+| Individual offsets from relief, southern Laos | 2nd | passed two point tests, failed at the edges: withdrawn |
+| Local deformation of Kompong Som (W) to its points | 2nd | failed |
+| Corner detectors 1 and 2 | 1st | failed (median 8.1 px against 8; whole sheets missed) |
+| Ron (W) from grade crossings | 1st | failed: the page asked for a line outside the frame |
+| Automatic score for edge matching | both | failed: 52 of 81 good edges unscored, 12 of 29 wrongly flagged |
+| Survey keys transcribed by the model, checked yes or no | 1:25k | both planted errors accepted: not used as evidence |

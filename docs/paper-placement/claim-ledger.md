@@ -281,3 +281,17 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Indian 1960 / Hanoi 1972 sentence | removed (no source) | - | - |
 | Deflection at the Mirador | eta -3.9", astro minus geodetic longitude -4.2"; xi +2.4"; records + term 15.4-16.9" = 87-96% of 17.65-17.7"; remainder 0.7-2.3" | `PROJ_NETWORK=ON python3 scripts/indochine100k/deflection_mirador.py`; `docs/research/review-analyses-2026-12-10.md` | B (post hoc model estimate) |
 | Repeat test, 2nd edition | median 56 m (19 answered), 3 of 20 over 500 m (882, 653 m, 1 x): FAIL part 2; sheets over 600 m 4 -> 5 of 27; median sheet 201 -> 201 m; pooled repeats 7 of 44 (7-30%) | `python3 scripts/indochine100k/repeat_561.py score`; rule `docs/research/repeat-561.md` | A |
+
+## Draft 9.2 (11 Dec): automation results added
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| No-operator rerun, 2nd edition | blind 27 sheets: 201 m (123-304) both, 4 over 600 m both; 14 of 348 moved > 50 m, median 142 m; 3 at 817-1,179 m | `docs/research/automatic-rerun-561.md` Result; `work/indochine-100k/automatic-rerun-561.json` | A |
+| Expected misses in sample | 14/348 x 27 = 1.09 | arithmetic | A |
+| No-operator rerun, 1st edition | 9 of 20 placed; 142 vs 146 m on those 9 | `docs/research/automatic-rerun-325.md` Result | A |
+| Two witnesses flag all 7 2nd-edition misfiled sheets | each of the 7 carries S7 or S12 in run 6 | `work/indochine-100k/flag6-561.json` per_sheet; `work/placement/PLAN-100k.md` run 6 | A (development) |
+| Planted catalogue errors | 1,272 of 1,308 flagged (97.2%) | `work/indochine-100k/plant-test6-561.json`; rule bad79c91 | A |
+| 1:25k frame checks | 16 of 16 sheets bad (10 missing a corner, 6 > 12 px), all flagged | `work/indochine-25k/flag25k.json`; rule in PLAN-100k.md | A |
+| L7014 frame checks | 38 sheets, 0 bad, 0 flagged, bound 7.6% | `work/benchmark/flag-l7014.json`; `scripts/placement/flag_l7014.py` | A |
+| Slip detection | 30 px 69%, 15 px 8% (run 6); 30 px x 8.5 m/px = 255 m | `plant-test6-561.json`; 2nd-edition m/px from §4 | A |
+| Table 7 moved to Supplement S8 | unchanged content | `supplement.md` S8 | - |
