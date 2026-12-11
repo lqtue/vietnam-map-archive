@@ -1,0 +1,57 @@
+{
+ "1b8f2e92-c73b-43e9-9978-c9b913fbe0ed": {
+  "name": "hai-phong",
+  "col": 2,
+  "row": 1
+ },
+ "3d1abe3b-4f8b-4b52-ac3c-f940ad96406b": {
+  "name": "viet-tri",
+  "col": 0,
+  "row": 0
+ },
+ "3e37c90d-67f0-47d6-a734-f5fb42016e4e": {
+  "name": "hung-yen",
+  "col": 1,
+  "row": 1
+ },
+ "58e70e52-8de0-46ff-904a-739e9cca7749": {
+  "name": "bac-giang",
+  "col": 2,
+  "row": 0
+ },
+ "5c0eb469-7fa3-4666-8816-75da6a852c27": {
+  "name": "bui-chu",
+  "col": 2,
+  "row": 2
+ },
+ "8f5c901a-1b74-4107-a0cf-d48f9aea53dd": {
+  "name": "ninh-binh",
+  "col": 1,
+  "row": 2
+ },
+ "ac95a63b-8a3c-4cde-8814-4431ac319e5c": {
+  "name": "ha-noi",
+  "col": 1,
+  "row": 0
+ },
+ "e40584a2-08d7-4ffe-b718-3d2fea6f34bf": {
+  "name": "an-chau",
+  "col": 3,
+  "row": 0
+ },
+ "f0153ae6-4b5d-4f62-985b-c973aa7fdbac": {
+  "name": "quang-yen",
+  "col": 3,
+  "row": 1
+ },
+ "f35a6a76-c520-497e-9a57-204699185118": {
+  "name": "hoa-binh",
+  "col": 0,
+  "row": 1
+ },
+ "fc85abf6-f8e6-4025-97da-63e7ccc59ef2": {
+  "name": "vinh-bac-viet",
+  "col": 3,
+  "row": 2
+ }
+}
