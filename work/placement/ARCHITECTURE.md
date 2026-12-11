@@ -1,176 +1,241 @@
-# vma-place: technical design as built (11 Dec 2026)
+# vma-place: system design
 
-What runs today for the Indochina 1:100,000 series, which file does what, and where it stands. Contract: `DESIGN.md`.
-Work list and bars: `COMPONENTS.md`. Plan and every result: `PLAN-100k.md`. Paths: scripts under `scripts/`, data under
-`work/indochine-100k/` of this worktree (`~/Work/Projects/vma-indochine`, branch `tick-publish`) unless marked `main:`
-(= `~/Work/Projects/vietnam-map-archive`, where the cached third-party pictures live, never committed).
+11 December 2026. This describes the system as built for the Indochina 1:100,000 series (2nd edition as the
+development series), checked against the code. Companion files: `DESIGN.md` (the contract), `COMPONENTS.md` (bars per
+part), `PLAN-100k.md` (rules and every result).
 
-Status marks: **[ok]** measured and passes · **[part]** works with stated limits · **[fail]** fails its own gate or not
-built · **[person]** a person by design.
+## 1. What the system does
 
-## 1. Data flow (solid = wired today; dotted = built but not yet wired in)
+For each sheet of a printed map series, the system answers two questions:
 
-```mermaid
-flowchart LR
-  subgraph SRC["Sources (read only)"]
-    IIIF["Scans: IIIF via the R2 tile host only - tiles.maparchive.vn - vma_core.iiif.fetch_crop_level0"]
-    CAT["Catalogue record per sheet - CartoMundi - main: work/indochine-100k/ID.json"]
-    DEM["Copernicus GLO-30 DEM - dem-glo30/"]
-    IMG["Esri World Imagery - (blind and measure pages)"]
-  end
+1. **Where does this sheet lie on the ground?**
+2. **How sure can a reader be of that answer?**
 
-  subgraph S0["0 Scout and triage (part)"]
-    MF["margin_fetch_561.py - main: margins-561/"] --> MR["margin_read_561.py (PP-OCRv5, local) - margin-reads-561.json"]
-    MR --> CARD["scout_card_561.py - scout-cards-561.json"]
-    DF["diagram_fetch_561.py - main: diagrams-561/"]
-    DB["diagram_boxes.py"]
-    DO["diagram_box_ocr_561.py - diagram-box-reads-561.json"]
-    FIT["diagram_fit_561.py - diagram-fit-561.json"]
-    DF --> DB
-    DB --> DO
-    DO --> FIT
-  end
+It answers the first from the sheet alone: its frame, its printed coordinates and its margin. It answers the second
+with evidence the placement did not use: relief, the catalogue, neighbouring sheets and a blind test on random sheets.
 
-  subgraph S1["1 Frame corners (part)"]
-    RC["refine_corner_561.py, corners_all_561.py - corners-refined-all-561.json"]
-    GR["grid_ruler_561.py - grid-ruler-561.json (fail, few plates)"]
-  end
+Four rules shape the design:
 
-  subgraph S3["3 Cell check (part)"]
-    GC["grid_cells_561.py - grid-cells-561.json"]
-    MC["margin_cell_561.py, margin_cell2_561.py - margin-cell2-561.json"]
-  end
+| Rule | What it means in the system |
+|---|---|
+| **The sheet places itself** | Placement uses only what the sheet prints. The catalogue is a witness: a mismatch is reported to the holder, never used to place. |
+| **Every automatic step may abstain** | A step that is unsure says so. Its quality is two numbers: how often it answers, and how often an accepted answer is wrong (with an upper bound). |
+| **People handle the odd sheets** | Odd sheets (whole sheets, cut scans, misfiled sheets) go to a person. The machine's job is to find them reliably, not to place them. |
+| **Checks could have failed** | Every check has a rule written before it runs. The final error comes from a blind test on randomly drawn sheets. |
 
-  subgraph S4["4 Shared correction (ok)"]
-    TG["grid_terrain_561.py (relief fit) - terrain-grid-561.partK.json - pooled +514 / -27 m"]
-  end
-
-  subgraph S6["6 Placement and package (ok)"]
-    GT["grid_trial_561.py - grid-trial-561-refined.json"]
-    PB["publish_561.py - publish-561/ready, held"]
-    WR["vma_place/writer.py - refusing writer"]
-  end
-
-  JS["5 Join gate: vma_place/joins.py (fail)"]
-  FL["flag_561.py: flagger (fail) - flag-561.json"]
-  BT["blind_561.py + measure page (person)"]
-  P1["Person: odd sheets (person)"]
-  LIVE["Live site + Allmaps annotation - only with yes from Tue"]
-
-  IIIF --> MF
-  IIIF --> DF
-  IIIF --> RC
-  CAT --> GC
-  GC --> GT
-  RC --> GT
-  RC --> GR
-  DEM --> TG
-  TG -- shift --> GT
-  MR --> MC
-  GC --> MC
-  GT --> FL
-  RC --> FL
-  TG --> FL
-  FL -- flagged --> P1
-  GT --> PB
-  PB --> WR
-  WR -.-> LIVE
-  GT --> BT
-  IMG --> BT
-  FIT -.-> MC
-  GR -.-> FL
-  MC -.-> FL
-  CARD -.-> FL
-  GT -.-> JS
-```
-
-Not drawn: the 2nd-edition tick reader (`tick_v3.py` and siblings, 0 of 299 wrong) read the printed values that
-built the cell table; the 1st edition runs its own chain (`corner_audit_325.py`, `printkm_325.py`, `place_61_325.py`).
-
-## 2. The 2nd-edition placement, step by step (`grid_trial_561.py`, `grid_place_561.py`, `publish_561.py`)
-
-```mermaid
-flowchart TD
-  A["Refined corners NW NE SE SW, scan px - corners-refined-all-561.json"] --> L{"Which rule - rectangle"}
-  L -- "ON_FRAME" --> R1["hand corners on the printed frame"]
-  L -- "SCAN_SIZE" --> R2["whole cell"]
-  L -- "CORNER_ERROR" --> R3["scale kept, one side held"]
-  L -- "PRINTED_X" --> R4["printed kilometres"]
-  L -- "Qui Nhon (E)" --> R5["printed ticks"]
-  L -- "frame within 2.5 pct of 37.5 x 50 km" --> R6["catalogue cell, or the MOVED cell - (moved to its printed cell)"]
-  L -- "frame off by more than 2.5 pct" --> R7["long frame: side from the stored record"]
-  M["mapping - affine fit, 4 corners to Bonne km"]
-  R1 --> M
-  R2 --> M
-  R3 --> M
-  R4 --> M
-  R5 --> M
-  R6 --> M
-  R7 --> M
-  M --> P["Bonne km to lon/lat, ellps=clrk80ign (pyproj)"]
-  P --> S["Add shift: OWN_SHIFT for the sheet, else pooled +514 m E, -27 m N"]
-  S --> N["9 control points on a 3 x 3 grid"]
-  N --> T1["trial file: polynomial order 2 - (order-2 gap checked by warp_gap)"]
-  N --> T2["publish_561.py: thinPlateSpline - (the site reads polynomial as order 1)"]
-  T2 --> I["IIIF Georeference Annotation - scan never resampled"]
-```
-
-ON_FRAME and OWN_SHIFT are empty in `grid_trial_561.py`; `publish_561.py` fills them from the trial file it
-serves (`on_frame`, and per-sheet relief shifts). The hand lists (ON_FRAME, SCAN_SIZE, CORNER_ERROR, PRINTED_X, MOVED, Qui Nhon (E)) are the person's work; the flagger's
-job is to find these sheets without the lists.
-
-## 3. The flagger: signals, gates and who decides
+## 2. The system at a glance
 
 ```mermaid
 flowchart LR
-  subgraph SIG["Signals (all automatic)"]
-    s0["S0 margin: whole sheet, bis, - provisional edition (part)"]
-    s1["S1 frame size off by more than 2.5 pct - (dropped: false alarms)"]
-    s2["S2 skew over 12 px - (dropped: false alarms)"]
-    s3["S3 corner declined by the finder"]
-    s5["S5 relief disagrees: - a warning, not a stop"]
-    s6["S6 frame ruler in km (fail, few plates) - next: border ticks"]
-    s7["printed number + b + half vs catalogue (part) - own number: 26 right, 14 none, 0 wrong of 40"]
-    s8["scan cut by the image edge (not built)"]
-  end
-  F{"flag?"}
-  s0 --> F
-  s3 --> F
-  s6 --> F
-  s7 --> F
-  s8 --> F
-  F -- yes --> P["Person places it - (odd sheets stay human)"]
-  F -- no --> A["Automatic placement"]
-  s5 --> W["Published with a warning"]
-  s7 -- mismatch --> H["Report to the holder - (catalogue never used to place)"]
-  A --> B["Blind test on random sheets - rules fixed first"]
+  SCAN["Scan of one sheet"]
+  READ["1 Read the sheet - margin, corners, printed values"]
+  PLACE["2 Place from the print - cell, projection, control points"]
+  CHECK["3 Check against witnesses - catalogue, relief, neighbours"]
+  ROUTE{"4 Route - odd or disputed?"}
+  PERSON["Person places the sheet"]
+  MEASURE["5 Measure - blind test on random sheets"]
+  PUB["6 Publish with its record"]
+  HOLDER["Report to the catalogue holder"]
+
+  SCAN --> READ
+  READ --> PLACE
+  PLACE --> CHECK
+  CHECK --> ROUTE
+  ROUTE -- "odd" --> PERSON
+  ROUTE -- "normal" --> MEASURE
+  PERSON --> MEASURE
+  MEASURE --> PUB
+  CHECK -- "catalogue mismatch" --> HOLDER
+
+  classDef auto fill:#e8f0fe,stroke:#4a6fa5
+  classDef human fill:#fff2cc,stroke:#b08900
+  classDef out fill:#eeeeee,stroke:#777
+  class READ,PLACE,CHECK,ROUTE auto
+  class PERSON,MEASURE human
+  class PUB,HOLDER out
 ```
 
-## 4. The package skeleton (`work/placement/vma_place`)
+Blue steps run without a person. Yellow steps need one: the odd sheets, and the blind test (under an hour per series).
+
+## 3. Layers in detail
+
+### 3.1 Read the sheet
+
+The first layer turns pixels into facts. It reads three things, each with its own check.
 
 ```mermaid
-flowchart LR
-  CLI["cli.py - vma-place gate join-score - vma-place verify RUN - vma-place check-publish"] --> REC["record.py - run manifest, sha256 of inputs and outputs"]
-  CLI --> JO["joins.py - join score (gate run 1: FAIL)"]
-  CLI --> WRI["writer.py - refusing writer, writes nothing live"]
-  REC --> RUN["runs/indochine-100k/2026-12-08"]
-  CLI -. "not yet wrapped" .-> STG["stages 0-3 and 6 still run as scripts - in scripts/indochine100k and scripts/placement"]
+flowchart TB
+  SCAN["Scan, through the R2 tile host only"]
+  subgraph MARGIN["Margin"]
+    M1["Title line - sheet number, edition"]
+    M2["Assembly diagram - neighbours, sheet shape"]
+    M3["Notes - surveys, years, aerial missions"]
+  end
+  subgraph FRAME["Frame"]
+    F1["Four corners of the map frame"]
+    F2["Frame size in km - from the printed grid"]
+  end
+  subgraph VALUES["Printed values"]
+    V1["Border ticks and km labels"]
+  end
+  CARD["Scout card - number, half, bis, edition, lineage, triage class"]
+
+  SCAN --> M1
+  SCAN --> M2
+  SCAN --> M3
+  SCAN --> F1
+  F1 --> F2
+  SCAN --> V1
+  M1 --> CARD
+  M2 --> CARD
+  M3 --> CARD
 ```
 
-## 5. Where each part stands (numbers from `PLAN-100k.md` and `COMPONENTS.md`)
-
-| Part | Code | Measured | Status |
+| Part | Code | Result so far | State |
 |---|---|---|---|
-| Margin read | `margin_read_561.py` | number parsed on 329 of 347 margins | part |
-| Diagram reader | `diagram_boxes.py`, `diagram_box_ocr_561.py`, `diagram_fit_561.py` | 40 test sheets: own number 26 right, 14 abstain, 0 wrong; boxes 58% read, 2 of 200 wrong; does not read the "b" | part |
-| Scout card | `scout_card_561.py` | fields unmeasured | part |
-| Corners, 2nd ed. | `refine_corner_561.py`, `corners_all_561.py` | 77 of 77 answered, 1 wrong (12 px bar) | part |
-| Corners, 1st ed. | `corner_audit_325.py` | about 45% of corners answered | part |
-| Frame ruler | `grid_ruler_561.py` | measures 3-4 of 348 sheets | fail |
-| Tick reader v3 | `tick_v3.py` and siblings | 0 of 299 wrong (bound 1.0%), 2nd edition | ok |
-| Cell check | `margin_cell_561.py`, `margin_cell2_561.py` | run 1: 3 of 7 misfiled found, 19 of 316 false alarms; run 2: 0 of 43 false alarms, 44 verdicts | part |
-| Relief correction | `grid_terrain_561.py` | +514 / -27 m; automatic shift as good as the person's (186 vs 190 m, 1st ed.) | ok |
-| Join gate | `vma_place/joins.py` | run 1: verdict on 29 of 81, 12 false flags | fail |
-| Flagger | `flag_561.py` | run 1: missed 6 misfiled, 15% false flags | fail |
-| Placement | `grid_trial_561.py`, `publish_561.py` | 348 sheets; automatic rerun = published blind score (201 m) | ok |
-| Blind test | `blind_561.py` | 2nd ed. 201 m, 1st ed. 190 m (typical sheet error) | person |
+| Title line | `scripts/placement/margin_read_561.py` (local PaddleOCR) | number read on 329 of 347 margins | works, limits |
+| Assembly diagram | `diagram_boxes.py`, `diagram_box_ocr_561.py`, `diagram_fit_561.py` | 40 test sheets: own number 26 right, 14 abstain, 0 wrong; 58% of boxes read | works, limits; does not yet read the "b" |
+| Notes and scout card | `scout_card_561.py` | cards for 347 sheets | unmeasured |
+| Corners, 2nd edition | `scripts/indochine100k/refine_corner_561.py`, `corners_all_561.py` | 77 of 77 corners answered, 1 wrong | works, limits |
+| Corners, 1st edition | `corner_audit_325.py` | about 45% answered | weak |
+| Frame size from grid | `scripts/placement/grid_ruler_561.py` | measures 3 to 4 of 348 sheets | fails: few plates print a km grid |
+| Printed values | tick reader v3 (`tick_v3.py` and siblings) | 0 of 299 wrong, bound 1.0% | works |
+
+### 3.2 Place from the print
+
+The second layer is pure geometry, with no judgement in it.
+
+```mermaid
+flowchart LR
+  C["Frame corners, in scan pixels"]
+  K["Cell in Bonne km - 37.5 by 50 km"]
+  A["Affine fit, corners to km"]
+  P["Bonne to latitude and longitude - Clarke 1880"]
+  S["Shared correction - pooled shift"]
+  G["9 control points"]
+  T["Thin-plate spline annotation"]
+  C --> A
+  K --> A
+  A --> P
+  P --> S
+  S --> G
+  G --> T
+```
+
+- **Code:** `scripts/indochine100k/grid_place_561.py` (mapping, projection), `grid_trial_561.py` (rules, points), `publish_561.py` (annotation).
+- **Shared correction:** +514 m east, −27 m north for the 2nd edition, fitted to relief (`grid_terrain_561.py`). A sheet with its own trusted relief fit uses its own shift.
+- **Transform:** the trial file uses an order-2 polynomial. The published annotation uses a thin-plate spline, because the site reads "polynomial" as first order.
+- **The scan is never changed.** Placement is a IIIF Georeference Annotation, so one correction re-places a whole edition.
+- **Where people still enter:** `grid_trial_561.py` holds hand lists for the sheets a person fixed (ON_FRAME, SCAN_SIZE, CORNER_ERROR, PRINTED_X, MOVED). The goal of layers 3 and 4 is to find these sheets without the lists.
+
+### 3.3 Check against witnesses
+
+Each witness is independent of the placement. Each one can disagree.
+
+| Witness | What it catches | Code | State |
+|---|---|---|---|
+| Catalogue | sheet filed in the wrong cell (7 on the 2nd edition) | `margin_cell_561.py`, `margin_cell2_561.py` | run 1: 3 of 7 found, 6% false alarms; run 2: no false alarms, few verdicts |
+| Relief | a sheet far from where its hills are | `grid_terrain_561.py` | works; flat sheets have no witness |
+| Neighbours | edges that do not meet | `work/placement/vma_place/joins.py` | fails its gate (verdict on 29 of 81 joins) |
+
+### 3.4 Route
+
+The router decides which sheets a person must see. It is the part that lets the rest run alone.
+
+```mermaid
+flowchart TB
+  S0["Margin says whole, long or bis sheet"]
+  S1["Corner finder abstained"]
+  S2["Frame size disagrees with the printed grid"]
+  S3["Printed number disagrees with the catalogue"]
+  S4["Scan cut by the image edge"]
+  S5["Relief disagrees"]
+  R{"Any stop signal?"}
+  PERSON["Person places it"]
+  AUTO["Automatic placement stands"]
+  WARN["Published with a warning"]
+
+  S0 --> R
+  S1 --> R
+  S2 --> R
+  S3 --> R
+  S4 --> R
+  R -- "yes" --> PERSON
+  R -- "no" --> AUTO
+  S5 --> WARN
+
+  classDef weak fill:#fde2e1,stroke:#b03a2e
+  class S2,S4 weak
+```
+
+Red signals are not working yet. Relief is a warning, not a stop: a sheet can be placed correctly from its print and
+still disagree with relief, and the reader should see both.
+
+Its bars: catch every sheet a person had to fix, flag at most 10% of normal sheets, and leave no unflagged sheet more
+than 50 m from its published position. **Run 1 (`scripts/placement/flag_561.py`) failed all three**: it missed the 6
+misfiled sheets and flagged 15% of normal sheets.
+
+### 3.5 Measure
+
+A person clicks the same feature on the old sheet and on imagery, for points on randomly drawn sheets. The imagery
+view is shifted by a hidden amount, so the person cannot follow the tested placement. Rules and pass marks are
+committed before the draw (`scripts/indochine100k/blind_561.py`).
+
+| Series | Typical error of a sheet |
+|---|---|
+| 2nd edition | 201 m |
+| 1st edition | 190 m |
+| 1:25,000 | 77 m |
+
+### 3.6 Publish with a record
+
+```mermaid
+flowchart LR
+  RUN["Run record - code version, input hashes, gate verdicts"]
+  PKG["Publish package - ready and held sheets"]
+  W{"Refusing writer"}
+  LIVE["Live site and Allmaps"]
+  STOP["Refused, with the reason"]
+  RUN --> W
+  PKG --> W
+  W -- "all gates passed, rollback saved, person says yes" --> LIVE
+  W -- "otherwise" --> STOP
+```
+
+`work/placement/vma_place/` holds `record.py` (run record), `writer.py` (refuses unless every gate passed and a
+rollback snapshot exists) and `cli.py` (`vma-place verify`, `gate`, `check-publish`). The writer writes nothing live
+yet. Nothing reaches the site without Tuệ's yes.
+
+## 4. Where it stands
+
+```mermaid
+flowchart LR
+  L1["1 Read - works, limits"]
+  L2["2 Place - works"]
+  L3["3 Check - partial"]
+  L4["4 Route - fails"]
+  L5["5 Measure - works"]
+  L6["6 Publish - works, not wired to the router"]
+  L1 --> L2
+  L2 --> L3
+  L3 --> L4
+  L4 --> L5
+  L5 --> L6
+  classDef ok fill:#d9ead3,stroke:#38761d
+  classDef part fill:#fff2cc,stroke:#b08900
+  classDef bad fill:#fde2e1,stroke:#b03a2e
+  class L2,L5,L6 ok
+  class L1,L3 part
+  class L4 bad
+```
+
+The weak point is the router. Placement and measurement work; what is missing is a reliable way to say which sheets
+need a person. Most of the pieces exist as separate scripts and are not yet connected to it.
+
+**Next, in order:**
+1. Read the "b" and whole sheets in the assembly diagram, so the printed number identifies a sheet uniquely.
+2. Feed the diagram reader and the cell check into the router, and rerun it on the 2nd edition (development).
+3. Measure frame size from the border ticks, so the frame check works on plates without a km grid.
+4. Add the scan-cut check.
+5. Freeze the router and test it once on the 1st edition.
+6. Transfer test on a new French series (Sénégal 1:100,000).
