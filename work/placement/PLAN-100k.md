@@ -172,3 +172,13 @@ neighbour numbers in the diagram (a lookup, no extrapolation).
   a confidence set on a validation split of the training sheets.
 - **Bars on the 40 test sheets**: (1) wrong accepted box reads <= 2% (exact 95% bound reported); (2) at least 80% of
   boxes read; (3) centre box: right or abstained on every sheet. Scored once.
+
+### Diagram reader, amendment (11 Dec, after the key was committed, before any reader ran on the test 40)
+Reading the key showed that a regular diagram is set by four numbers: own number n, half h, and the row steps a (up)
+and b (down): middle row (n-1)E nW nE for a W sheet, nW nE (n+1)W for an E sheet; the rows above and below repeat the
+pattern with n-a and n+b. First reader to score, **no training**: OCR each found box (local PaddleOCR), then fit
+(n, h, a, b) over n from any read, h in {W, E}, a and b in 5..14, maximising boxes whose read number equals the
+expected one; boxes whose read is a dropped-digit form of the expected number count as neither. Accept the fit if at
+least 4 boxes agree, at most 1 box contradicts, and no other fit scores as high; then label every regular box (one cell
+wide) from the fit; abstain on boxes that are not one cell wide and on every box when the fit is not accepted.
+Scored once on the 40 against the key with the bars above. The trained reader is built only if this fails.
