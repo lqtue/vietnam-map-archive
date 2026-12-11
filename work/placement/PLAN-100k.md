@@ -377,3 +377,9 @@ faces the same planted-fault test (`plant_test6_561.py`).
 over 50 m (bar 3 pass). All three bars pass on the development set. Planted faults: misfiles 1,272 of 1,308 (97.2%, miss
 bound 3.6%); corner slips 50 px 99.9%, 30 px 69%, 15 px 8%. Remaining blind spots: 36 planted misfiles on sheets with no
 readable ticks and no diagram verdict; corner slips under about 30 px.
+
+### Fresh check on the 12 draft sheets (11 Dec): trivial pass, little evidence
+All 12 are refused before corners are found: the automatic stage rejects their catalogue span ("abnormal span", e.g.
+0.516 x 0.503 grades). So the frozen flagger routes 12 of 12 to a person by S3 alone, without fetching anything. This
+shows the chain does not silently place an odd catalogue entry; it says nothing about S7-S12. A real fresh test needs a
+series the signals were not tuned on.
