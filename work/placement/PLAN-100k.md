@@ -185,3 +185,14 @@ Scored once on the 40 against the key with the bars above. The trained reader is
 Development change before scoring (20 tuning sheets only): the title-line number and the Ouest/Est word each add one
 vote; a fit needs at least 5 votes (with 4, two of the 20 fitted wrongly: Mu Gia (E), Banteai Srei (E) "159b").
 With 5: 8 of 20 fitted, all right.
+
+## Result, diagram reader on the 40 test sheets (scored once, 11 Dec): bar 3 passes, bars 1 and 2 fail
+- Own box (number + half): **right on 26 of 40, abstained on 14, wrong on 0** (bar 3 pass).
+- All boxes: 200 accepted of 345 non-empty key boxes (**coverage 58%**, bar 80%: FAIL); **2 wrong** (bound 3.1%, bar 2%:
+  FAIL), both on Muong Song Khone (W): whole-sheet boxes 116 and 121 labelled "116E", "121E" (number right, half wrong:
+  the fit assumes every one-cell box is a half sheet).
+- On all 347 (development use of the fitted numbers): 205 fitted. Using "same printed number -> same cell" found Ya Li (E)
+  (right cell) but gave 9 false alarms, e.g. Pailin (E) and Sông Cau (W) both fitted "174": **the numbers are not unique
+  without the "b"**. The western (Cambodia) column is numbered with a "b" (150b, 158b, 159b in the Kralanh and Banteai
+  Srei diagrams); the reader drops the "b", so a Cambodian "158b" and An Khê "158" collide. The sheet key must be number
+  + b + half, and the reader must read the "b".

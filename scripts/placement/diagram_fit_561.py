@@ -57,6 +57,7 @@ def fit(B, name=None):
                         else: co += 1
                     sc += (t == n) + (th == h) if t or th else 0           # the title line votes once for n and once for h
                     res.append((sc, -co, n, h, a, bb, supa, supb))
+    if not res: return None
     res.sort(reverse=True)
     sc, nco, n, h, a, bb, supa, supb = res[0]
     if sc < NEED or -nco > 1: return None
