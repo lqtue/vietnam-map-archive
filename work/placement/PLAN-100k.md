@@ -361,3 +361,9 @@ height/width in km (`frame_km` of the trial row), scaled by the median px-per-km
 A disagreement only flags; the catalogue still never places. Flagger run 5 = run 4 with S11b in place of S11. Same bars.
 The frozen planted-fault result stays tied to run 4.
 Run 5 is then put through the same planted-fault test (same rule, same plants; `plant_test5_561.py`), written before running.
+
+### Flagger run 5: result (scored once, 11 Dec; development) and its planted-fault test
+- **Run 5 (S11b in place of S11): 20 of 21 harm caught (only Kralanh (E) missed), bar 3 pass, false flags 13 of 326
+  (4.0%, bound 6.3%), bar 2 PASS.** Fails bar 1 by Kralanh (E) alone. S11b fires on 10 sheets.
+- **Planted faults on run 5:** misfiles 1,240 of 1,308 caught (94.8%, miss bound 6.3%), PASS; corner slips 50 px 99.9%
+  (PASS), 30 px 69%, 15 px 8%. Slightly fewer catches than run 4, because fewer sheets carry false flags.
