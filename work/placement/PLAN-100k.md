@@ -311,3 +311,7 @@ Pass: at least 5 of the 7 flagged, at most 2 of the 20 flagged. Kill: fewer than
 - **Bar 3 FAIL**: Lang Son (E) and Thanh-Ba (W) unflagged and over 50 m. The 3 missed misfiled sheets would be published
   37.5-75 km off.
 - Catches by signal: S10 7, S11 7 (5 alone), S7 4, S6 1 (overlaps). Hand lists caught 26 of 42 (reported only).
+
+### Working rule (Tuệ, 11 Dec): run without asking unless a stop applies
+Stops: money; anything leaving the machine; fetch > ~2,000 requests or > 1 GB; needs Tuệ's eyes or clicks; changing a bar
+after results; deleting. Everything else in the plan's order goes ahead, rule-before-data, with a short note at milestones.
