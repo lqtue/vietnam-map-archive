@@ -139,3 +139,11 @@ Keng Kabao, Kas Moul). The printed number is the right witness; this reader and 
 Fixes to try (development): read the number twice (title line and the hatched centre box of the diagram) and accept only
 when both agree; take the half from the "Ouest"/"Est" line under the title; replace the row model by the printed
 neighbour numbers in the diagram (a lookup, no extrapolation).
+
+### Margin witness run 2 (development; defined before running)
+- Own number: the title-line read and the centre box of the diagram must agree; otherwise no verdict.
+- Half: the "Ouest" / "Est" word under the title; no such word = whole sheet (half None).
+- Cell: each diagram box is one half-sheet column (37.5 km) and one row (50 km). Every box whose number (and, where
+  read, half) matches a trusted sheet votes for this sheet's cell = that sheet's cell minus the box offset. Accept the
+  most common vote if at least 2 boxes give it and they are at least 2/3 of all votes; otherwise no verdict.
+- Same bars as run 1. Still development (the 7 are known; the reader was tuned on 20 margins that include them).
