@@ -353,3 +353,10 @@ sheets. Every signal stays as run 4; nothing is tuned after this line.
 - **P2 corner slip: 50 px 100% (PASS); 30 px 72%; 15 px 14%.** S12 is not counted for slips, so these understate the flagger.
 - Limits: plants move the catalogue cell but not the tick crops, so S12 sees a cleaner case than a real misfile (where crops
   also sit elsewhere). Slips are outward along the diagonal only. False flags stay at run 4's 10.7% (bar 2 fails).
+
+### S11b frame shape vs the catalogue's recorded size (rule, 11 Dec, before computing; development)
+S11 compares each frame's height/width with the median sheet, so long and whole sheets fire although the automatic rule
+places them right. S11b compares the measured height/width (automatic corners, px) with the catalogue record's own
+height/width in km (`frame_km` of the trial row), scaled by the median px-per-km ratio of standard sheets; fires above 1%.
+A disagreement only flags; the catalogue still never places. Flagger run 5 = run 4 with S11b in place of S11. Same bars.
+The frozen planted-fault result stays tied to run 4.
