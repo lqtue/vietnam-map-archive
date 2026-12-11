@@ -91,3 +91,12 @@ What the "false" flags are (read after scoring, not used to change this verdict)
   "side from the stored record" already places within 50 m.
 Next (development, may tune): add the machine misfiling check; split flags into "person must place" and "placed,
 but a witness disagrees"; then a fresh test on the 1st edition with the flagger frozen.
+
+### Amendment 3 (11 Dec, development; Tuệ's look at run 1): the sheet's own km grid checks the frame
+Tuệ found Cam Pha ouest (W) NE and SE on the outer border line, not the frame (+2.0% wide, under the 2.5% S1 limit).
+New signal **S6 grid ruler**: in each corner window, find the printed km grid lines inside the map, measure their
+spacing (px per km, per axis, per sheet), and express the frame in km: flag if the width is not 37.5 km or the height
+not 50 km within 0.2 km. Where the grid spacing cannot be measured, S6 gives no verdict. S1 (2.5%) and S2 (skew) are
+dropped as flags. Relief (S5) becomes a warning ("placed, a witness disagrees"), not a flag. Correctness bar 3 stays
+at 50 m; the run also reports how many unflagged sheets lie 50-100 m away. Catalogue: never used to place; a
+mismatch with the print is a report to the holder.
