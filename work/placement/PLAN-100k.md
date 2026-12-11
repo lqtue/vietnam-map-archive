@@ -227,3 +227,17 @@ digit-like read); (3) merged boxes whose read holds two numbers are cut into uni
   Banteai Srei (E) has a key but only one neighbour vote (pointing to its right cell), so no verdict.
   Kralanh (E) (left column found as one tall box) and Ban Khana (W) (bold typeface the OCR misreads) get no key.
 - **False alarms: 0 of 172.**
+
+### Flagger run 2 (rule, 11 Dec, written before running; development on the 2nd edition)
+Stop signals (any one sends the sheet to a person):
+- **S3** corner finder declined a corner (as run 1).
+- **S6** frame size from the sheet's own km grid off by more than 0.2 km (only where measured; amendment 3).
+- **S7** catalogue mismatch: the misfiling check (`margin_cell3_561.py`, run 4 output) gives a verdict and it differs
+  from the catalogue cell.
+- **S8** scan cut: a refined corner lies within 40 px of the image edge (image sizes from publish-561-sizes.json).
+- **S9** whole sheet from the margin: the diagram's own box holds one line only (no half letter), and the title line
+  gives a number but no half.
+Warning, not a stop: **S5** relief disagrees (as run 1). Dropped: S1 frame size by px, S2 skew (amendment 3).
+Labels and bars as run 1: catch every labelled sheet; false flags <= 10% of unlabelled sheets; no unflagged sheet more
+than 50 m from its published position (also report 50-100 m). Bars and labels are unchanged; the signals were built
+while looking at these sheets, so this is development, not a test.
