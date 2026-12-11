@@ -241,3 +241,17 @@ Warning, not a stop: **S5** relief disagrees (as run 1). Dropped: S1 frame size 
 Labels and bars as run 1: catch every labelled sheet; false flags <= 10% of unlabelled sheets; no unflagged sheet more
 than 50 m from its published position (also report 50-100 m). Bars and labels are unchanged; the signals were built
 while looking at these sheets, so this is development, not a test.
+
+## Result, flagger run 2 (11 Dec, run once; development): bar 2 passes, bars 1 and 3 FAIL
+- Flagged 6 of 348. **False flags 0 of 305** (bound 1.0%): bar 2 pass.
+- **Caught 6 of 42 labelled sheets** (S7 catalogue 4, S3 1, S6 1): bar 1 FAIL.
+- **13 unflagged sheets lie over 50 m from the published placement** (59 m to 1,179 m): bar 3 FAIL. They are corner
+  errors (Ha-Lang (W), Lang Son (E), Sam-Neua (E), Svay-Rieng (E), Phu Diên Châu (E), Savannakhet), small or skewed
+  scans (Kompong-Cham (W) 1,179 m, Phsar Oudong (E) 954 m, (W) 817 m) and Paksane (W), Pa-Kha (E)/(W), Thanh-Ba (W).
+- Why: run 1 caught these through S1/S2 (frame size and skew in pixels), dropped in amendment 3 for their false flags.
+  Their replacement, the km ruler, measures almost no sheet. **S8 scan cut** fired on none: the SCAN_SIZE sheets are
+  not cut, they are scans at another resolution (e.g. Tang Phloch (E) 2,986 x 4,405 px). **S9 whole sheet** fired on
+  none: the title gives no half on Keng Kabao, Savannakhet, Tourakom (W), but the hatching in the own box defeats the
+  one-line test.
+- Label note: 22 of the 42 labels are sheets a person listed whose automatic placement is within 50 m of the published
+  one (e.g. most SCAN_SIZE sheets). Missing them costs nothing on the ground; bar 3 is the bar that measures harm.
