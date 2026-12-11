@@ -108,7 +108,7 @@ flowchart TD
   R6 --> M
   R7 --> M
   M --> P["Bonne km to lon/lat, ellps=clrk80ign (pyproj)"]
-  P --> S["+ shift: OWN_SHIFT for the sheet, else pooled +514 m E, -27 m N"]
+  P --> S["Add shift: OWN_SHIFT for the sheet, else pooled +514 m E, -27 m N"]
   S --> N["9 control points on a 3 x 3 grid"]
   N --> T1["trial file: polynomial order 2 - (order-2 gap checked by warp_gap)"]
   N --> T2["publish_561.py: thinPlateSpline - (the site reads polynomial as order 1)"]
