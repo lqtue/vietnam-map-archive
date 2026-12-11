@@ -253,5 +253,5 @@ while looking at these sheets, so this is development, not a test.
   not cut, they are scans at another resolution (e.g. Tang Phloch (E) 2,986 x 4,405 px). **S9 whole sheet** fired on
   none: the title gives no half on Keng Kabao, Savannakhet, Tourakom (W), but the hatching in the own box defeats the
   one-line test.
-- Label note: 22 of the 42 labels are sheets a person listed whose automatic placement is within 50 m of the published
+- Label note: 21 of the 42 labels are sheets a person listed whose automatic placement is within 50 m of the published
   one (e.g. most SCAN_SIZE sheets). Missing them costs nothing on the ground; bar 3 is the bar that measures harm.
