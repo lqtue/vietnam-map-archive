@@ -411,3 +411,10 @@ from run 6: S3, S10 > 0.45%, S11b with the recorded size = the nominal 15' x 15'
 latitude from the key's centre, which only sets the cosine), k = median over the 38. Report false flags among the
 non-harm sheets with an exact 95% bound, and catches if any harm exists. Different maker (US Army), so this tests the
 corner checks only. One run; `scripts/placement/flag_l7014.py`.
+
+### Fresh L7014 false-flag test: result (run once, 11 Dec)
+(Fix before the first run: latitude taken from the key's XMP corners, as the rule says "key's centre".)
+- 38 sheets, **0 harm** (every corner within 50 m), **0 false flags (exact 95% bound 7.6%)**. Largest opposite-sides
+  value 0.29% (cut 0.45%); largest shape deviation 0.48% (cut 1%).
+- With the 1:25k result: on two fresh series the frozen corner checks flagged every bad frame (16 of 16) and no good
+  frame (0 of 38). Small samples, corner checks only; the misfiling checks (S7, S12) have no fresh test yet.
