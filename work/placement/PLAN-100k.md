@@ -345,3 +345,11 @@ sheets. Every signal stays as run 4; nothing is tuned after this line.
   or S11 on the moved corners, or an existing signal. S12 cannot be recomputed for slips (crops would move), so this
   understates the flagger. **Bar at 50 px: at least 90% caught.** 15 and 30 px reported only.
 - False flags are not re-measured here (unchanged from run 4: 10.7%).
+
+### Frozen test: planted faults, result (run once, 11 Dec, after rule commit bad79c91)
+- 327 non-harm sheets (one more than 326 in run 4: a duplicate sheet name counted once there).
+- **P1 misfiled by one cell: 1,248 of 1,308 plants caught (95.4%; miss bound 5.7%). PASS.** By signal: S12 1,180, S7 660,
+  existing flags 140. Misses fall on 20 sheets (no readable ticks on the moved axis and no diagram verdict).
+- **P2 corner slip: 50 px 100% (PASS); 30 px 72%; 15 px 14%.** S12 is not counted for slips, so these understate the flagger.
+- Limits: plants move the catalogue cell but not the tick crops, so S12 sees a cleaner case than a real misfile (where crops
+  also sit elsewhere). Slips are outward along the diagonal only. False flags stay at run 4's 10.7% (bar 2 fails).
