@@ -403,3 +403,11 @@ Tuệ (`frames-checked.json`, the truth), and printed values (grades) per sheet.
 - **No false-flag measure possible**: there is no correctly placed sheet. S11b's scale k came from bad sheets only.
 - Reading: on a fresh series the flagger did not let a bad automatic frame through, but the test cannot show whether it
   would also leave good sheets alone. The 1:25k corner finder is the weak part there, not the flagger.
+
+### Fresh false-flag test on L7014 (rule, 11 Dec, written before computing)
+The 38 fresh L7014 sheets with a valid GeoPDF answer key (benchmark v0, D1), whole-edge finder corners
+(`finder-edge.json`). Harm = a corner missing or more than 50 m from the answer key (the benchmark's bar). Signals frozen
+from run 6: S3, S10 > 0.45%, S11b with the recorded size = the nominal 15' x 15' quad (height/width = 1/cos(latitude);
+latitude from the key's centre, which only sets the cosine), k = median over the 38. Report false flags among the
+non-harm sheets with an exact 95% bound, and catches if any harm exists. Different maker (US Army), so this tests the
+corner checks only. One run; `scripts/placement/flag_l7014.py`.
