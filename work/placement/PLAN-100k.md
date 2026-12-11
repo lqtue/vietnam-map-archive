@@ -60,3 +60,15 @@ the **development** set.
 **Test**: freeze the flagger, then run it once on the 1st edition, where "needed a person" = sheets whose corners a
 person fixed in `corner-audit-325`, sheets the finder declined, and misfiled sheets. Same three bars. A miss on bar 1 is
 the worst outcome: a wrong sheet published without a person seeing it.
+
+### Amendment 2 (11 Dec, before any flag is computed): signals that leak the person's work are dropped
+- **Tick reader accepts** (`tick-v3-all`): the expected tick values were taken from the live placement, which already
+  carries the person's fixes (e.g. moved cells), so they cannot flag a misfiled sheet. Dropped from this run.
+- **Tick edges** (`tick-edges-561.json`): measured against the stored, person-checked corners. Dropped.
+- **Relief**: fitted on 131 hilly sheets only; "missing" cannot be a flag (217 flat sheets would all be flagged). Used:
+  relief fitted and (not accepted, or own shift more than 250 m from the pooled +514 / -27 m).
+- So this run has **no misfiling signal**. A machine misfiling check (printed values vs catalogue, cell hypothesis test)
+  is a separate component; until it exists, bar 1 is expected to miss misfiled sheets that look standard, and this is
+  reported, not hidden.
+- Signals used: S1 frame width or height (refined corners) off the median by > 2.5%; S2 skew |NW+SE-NE-SW| > 12 px;
+  S3 any corner declined by the finder; S5 relief as above.
