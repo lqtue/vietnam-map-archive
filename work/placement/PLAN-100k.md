@@ -126,3 +126,16 @@ Note (11 Dec): the number parser was loosened on the first 20 margins (OCR look-
 for °), which include the 7 moved sheets. So read coverage on those 7 is not a fair test; the cell verdicts are.
 Scout cards (`scout_card_561.py`) read the whole margin: number, half, bis, edition, lineage (survey kind, scale,
 years, update year, missions), projection note, triage category. Fields are drafts until a blind sample is checked.
+
+## Result, margin witness run 1 (11 Dec; 347 margins, 3,313 tile-host requests; scored once): FAILS both bars
+- Read: number parsed on 329 of 347 (18 not parsed); verdict on 321.
+- Bar 1 (all 7 moved sheets found, right cell): **3 of 7** (Khong (W), Ban Khana (W), Ya Li (E): flagged, predicted cell =
+  printed-corner cell). Kralanh (W), (E) "agree" with the wrong catalogue cell; Banteai Srei (W), (E) (159b) no verdict.
+- Bar 2 (false alarms <= 2%): **19 of 316 (6.0%, bound 8.7%)**.
+Causes, read after scoring: (a) OCR drops a leading digit (Bô Kham and Battambang (W) read "9", Pailin (W) and Prek
+Preas (W) "1", Ha-Lang (W) "10"); (b) the half is often not parsed (Cam Ranh, Ban Don, Nam Dinh (E) read with no W/E,
+then paired with their own other half); (c) the "75 km per number" row model is wrong in places (Kralanh, Savannakhet,
+Keng Kabao, Kas Moul). The printed number is the right witness; this reader and this scheme are not yet good enough.
+Fixes to try (development): read the number twice (title line and the hatched centre box of the diagram) and accept only
+when both agree; take the half from the "Ouest"/"Est" line under the title; replace the row model by the printed
+neighbour numbers in the diagram (a lookup, no extrapolation).
