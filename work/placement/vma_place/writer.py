@@ -42,3 +42,34 @@ def check(run: Run, package: list[Path], needs_gates: list[str], rollback: Path 
     if not rollback or not Path(rollback).exists():
         why.append("no rollback snapshot of the live rows")
     return why
+
+
+# ---- PACKAGE.md step 6: write annotation files for the placed sheets (files only; nothing goes to the site) ----
+WRITE_VERSION = "0.1.0"
+
+
+def write_files(run_root: Path, published: Path) -> dict:
+    """One Allmaps annotation per placed sheet in <run>/annotations/<sheet>.json, built by scripts/lib/georef_annotation.py
+    with a thin-plate spline (the site draws polynomial order 2 as order 1). Image id and size come from the published
+    file of the same sheet in `published`. Loading any of them anywhere needs the person's yes; this writes files only."""
+    import json, sys
+    repo = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(repo / "scripts/lib"))
+    import georef_annotation as GA
+    run = Run(run_root)
+    routing = json.loads((Path(run_root) / "routing.json").read_text())
+    trial = {s["sheet"]: s for s in json.loads((repo / "work/indochine-100k/grid-trial-561-refined.json").read_text())["sheets"]}
+    out_dir = Path(run_root) / "annotations"; out_dir.mkdir(exist_ok=True)
+    same, differ, written = 0, [], 0
+    for name, p in sorted(routing["placed"].items()):
+        sid = p["sheet"]; pub = json.loads((Path(published) / f"{sid}.json").read_text())
+        src = pub["items"][0]["target"]["source"]
+        c = trial[sid]["corners"]
+        ann = GA.annotation(src["id"], src["width"], src["height"], [(g["pixel"], g["lonlat"]) for g in p["gcps"]],
+                            [c[k] for k in ("NW", "NE", "SE", "SW")], {"type": "thinPlateSpline"})
+        f = out_dir / f"{sid}.json"; f.write_text(json.dumps(ann, ensure_ascii=False))
+        run.add_output(f, "write", "writer", WRITE_VERSION); written += 1
+        if ann["items"][0]["body"] == pub["items"][0]["body"]: same += 1
+        else: differ.append(name)
+    run.save()
+    return {"written": written, "points_same_as_published": same, "points_differ": len(differ)}

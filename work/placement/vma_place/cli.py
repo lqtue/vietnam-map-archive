@@ -29,6 +29,7 @@ def main(argv=None):
     p = sub.add_parser("run-561"); p.add_argument("run")
     r = sub.add_parser("run"); r.add_argument("--series", required=True); r.add_argument("run")
     sub.add_parser("series")
+    wr = sub.add_parser("write"); wr.add_argument("run"); wr.add_argument("--published", required=True)
     c = sub.add_parser("check-publish"); c.add_argument("--run", required=True); c.add_argument("--package", nargs="*", default=[])
     c.add_argument("--needs", nargs="*", default=[]); c.add_argument("--rollback")
     a = ap.parse_args(argv)
@@ -63,6 +64,8 @@ def main(argv=None):
         bad = record.verify(Path(a.run))
         print("verified: every gate reproduced" if not bad else "\n".join(bad))
         return 0 if not bad else 1
+    if a.cmd == "write":
+        print(json.dumps(writer.write_files(Path(a.run), Path(a.published)))); return 0
     if a.cmd == "check-publish":
         why = writer.check(record.Run(Path(a.run)), [Path(p) for p in a.package], a.needs,
                            Path(a.rollback) if a.rollback else None)
