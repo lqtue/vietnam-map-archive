@@ -475,3 +475,15 @@ is suspect. Independent of ticks (S12) and diagram (S7); the catalogue never pla
   <= 5% of sheets with a verdict. Kill if false flags > 10% or it flags none of the 4.
 - Nothing is tuned after scoring. If it passes, it joins the flagger as S13 in run 8 (frozen), for misfiles like
   Kralanh (E) that S12 and S7 miss.
+
+### S13 name witness: result (scored once, 12 Dec; `scripts/placement/s13_names.py` -> `s13-names.json`): **KILL**
+- 2nd edition (dev): misfiled flagged 6 of 6 with a verdict (Ya Li (E) no match), incl. Kralanh (E); but false flags
+  115 of 316 (36%).
+- **1st edition (fresh): misfiled flagged 1 of 3 with a verdict (Kralanh (W)); Phu-Diên (W) and Xieng-Khouang (W)
+  "agree" (W/E halves exchanged: the name lies in the neighbouring half, within the grown cell); false flags 73 of 182
+  (40%, upper 46%). Kill bar (> 10%) hit.**
+- Planted moves: 79% of plants with a verdict flagged.
+- Why (read after scoring, not acted on): a title names a place that is often in the other half of the sheet (Hanoi (E),
+  Hai Phong (E)), at the edge, or a common name with no entry near the sheet; GeoNames coordinates for French-era
+  names are rough. A whole-sheet version would need a new fresh test set; both editions are now used. Not pursued.
+- Kralanh (E)-type misfiles therefore stay a known gap of the flagger (held-out catch 19 of 21).
