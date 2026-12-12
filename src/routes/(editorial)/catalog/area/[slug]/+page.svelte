@@ -34,10 +34,14 @@
     <svelte:fragment slot="title">{copy.title}</svelte:fragment>
   </PageHero>
   <main class="editorial-main area">
-    <a href={`${vietnamese ? '/vi' : ''}/catalog?area=${encodeURIComponent(data.area.name)}`}
-      >{vietnamese ? 'Tìm kiếm và lọc bản đồ' : 'Search and filter these maps'}</a
-    >
-    <h2>{vietnamese ? 'Bản đồ theo trình tự thời gian' : 'Maps in chronological order'}</h2>
+    <div class="list-head">
+      <h2>{vietnamese ? 'Bản đồ theo trình tự thời gian' : 'Maps in chronological order'}</h2>
+      <a
+        class="btn is-sm"
+        href={`${vietnamese ? '/vi' : ''}/catalog?area=${encodeURIComponent(data.area.name)}`}
+        >{vietnamese ? 'Tìm kiếm và lọc' : 'Search and filter'}</a
+      >
+    </div>
     <ul id="area-maps">
       {#each data.maps as map (map.id)}
         <li>
@@ -93,6 +97,15 @@
   .area h2,
   .area ul {
     margin: 0;
+  }
+  /* The filter link belongs to the list it filters: beside its heading, wrapping
+     under it where a phone has no room for both. */
+  .list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
   }
   ul {
     list-style: none;
