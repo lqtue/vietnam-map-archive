@@ -10,7 +10,7 @@ from PIL import Image
 from paddleocr import PaddleOCR
 D = Path("/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561")
 F = Path("work/indochine-100k/diagram-box-reads-561.json")
-IDS = json.loads(Path("/private/tmp/claude-501/s/783858484331/scratchpad/margin-all.json").read_text())
+IDS = json.loads((Path(__file__).resolve().parents[2] / "work/placement/inputs/margin-ids-561.json").read_text())
 R = json.loads(F.read_text())
 bak = F.with_suffix(".presplit.json")
 if not bak.exists(): shutil.copy(F, bak)

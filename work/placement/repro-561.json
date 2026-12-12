@@ -8,5 +8,37 @@
   "identical": true,
   "minutes": 14.5,
   "error": null
+ },
+ "relief-0": {
+  "identical": true,
+  "minutes": 21.7,
+  "error": null
+ },
+ "relief-1": {
+  "identical": true,
+  "minutes": 22.4,
+  "error": null
+ },
+ "margin-read": {
+  "identical": false,
+  "minutes": 32.7,
+  "error": null,
+  "note": "content identical to the saved file (all 347 sheets, once diagram_read + diagram_cells are replayed on the 20 in inputs/margin-pick-20-561.json); bytes differ only in key order (sheet order; diagram_src/diagram_boxes swapped on 20). Flagger reads the saved file."
+ },
+ "diagram-box-ocr": {
+  "identical": false,
+  "minutes": 19.1,
+  "error": null,
+  "note": "OCR alone = the .presplit.json byte for byte; with diagram_split_561.py the saved file byte for byte. Wired as one stage diagram-boxes (scripts/placement/diagram_boxes_chain_561.py)."
+ },
+ "diagram-fit": {
+  "identical": true,
+  "minutes": 0.3,
+  "error": null
+ },
+ "margin-cell3": {
+  "identical": true,
+  "minutes": 8.8,
+  "error": null
  }
 }

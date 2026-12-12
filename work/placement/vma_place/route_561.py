@@ -35,6 +35,24 @@ def run(root: Path) -> Run:
                  [W / "corners-refined-all-561.json"], roots, ["refine"])
     stage.script(R, "trial-refined", "trial-refined", S / "corners_all_561.py", MAIN,
                  [W / "grid-trial-561-refined.json", W / "corners-all-check-561.json"], roots, ["trial"])
+    # upstream witnesses the flagger reads (tools/repro_561.py: each reproduced byte for byte, 13 Dec).
+    # The margin reads (margin_read + diagram_read + diagram_cells) reproduce in content but not in bytes (key order),
+    # so the flagger still reads that saved file.
+    MW, PL, IX = MAIN / "work/indochine-100k", REPO / "scripts/placement", REPO / "scripts/indochine100k"
+    TRAIN = str(MAIN / "work/ocr/.venv-train/bin/python")
+    stage.script(R, "grid-ruler", "S6-grid-ruler", PL / "grid_ruler_561.py", REPO, [W / "grid-ruler-561.json"], roots)
+    stage.script(R, "ticks", "tick-reader-v3", IX / "run_v3_all.py", MAIN, [MW / "tick-v3-all/accepts.json"], roots,
+                 [str(MW / "tick-harvest-all"), str(MW / "tick-v3-all/accepts.json")], python=TRAIN,
+                 env={"NN_WEIGHTS": str(MW / "tick-nn3/weights.pt")})
+    for k in (0, 1):
+        stage.script(R, f"relief-{k}", "relief-fit", IX / "grid_terrain_561.py", MAIN, [W / f"terrain-grid-561.part{k}.json"],
+                     roots, ["fit", "--shard", str(k), "2"])
+    VLM = str(MAIN / "work/ocr/.venv-local-vlm/bin/python")
+    stage.script(R, "diagram-boxes", "diagram-box-reader+split", PL / "diagram_boxes_chain_561.py", REPO,
+                 [W / "diagram-box-reads-561.json", W / "diagram-box-reads-561.presplit.json"], roots,
+                 [str(REPO / "work/placement/inputs/margin-ids-561.json")], python=VLM)
+    stage.script(R, "diagram-fit", "diagram-fit", PL / "diagram_fit_561.py", REPO, [W / "diagram-fit-561.json"], roots, ["fit"])
+    stage.script(R, "margin-cell3", "misfile-check-3", PL / "margin_cell3_561.py", REPO, [W / "margin-cell3-561.json"], roots)
     stage.script(R, "flag", "flagger-run7", REPO / "scripts/placement/flag7_561.py", REPO, [W / "flag7-561.json"], roots)
     stage.script(R, "place", "automatic-chain", REPO / "scripts/indochine100k/automatic_rerun_561.py", MAIN,
                  [W / "automatic-rerun-561.json"], roots)
