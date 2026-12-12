@@ -456,3 +456,22 @@ Why: run 6's cut-offs (S10 0.45%, S11b 1%, S12 min 2 ticks) were picked while lo
 - Next by the standing rule: freeze the CV choice (S10 0.45%, S11b 2.0%, S12 min 2) as run 7; no more tuning on
   2nd-edition labels; the misfile gap (Kralanh (E)-type: a misfile with only 2 readable ticks) needs a new witness,
   tested on plants or a fresh series, not a lower cut.
+
+### S13 name witness (rule, 12 Dec, written before fetching the gazetteer or computing)
+Idea: the catalogue's sheet title names a place. If no place of that name lies in or near the catalogue cell, the cell
+is suspect. Independent of ticks (S12) and diagram (S7); the catalogue never places a sheet, it is only checked.
+- **Gazetteer:** GeoNames country dumps VN, LA, KH, TH (download.geonames.org/export/dump, CC BY 4.0; local copy only).
+- **Match:** title without "(W)/(E)", brackets and accents, lower case, spaces/hyphens/apostrophes removed; equal to a
+  GeoNames name, asciiname or alternate name normalised the same way. No fuzzy matching.
+- **Verdict:** no match anywhere -> abstain. A match within the catalogue cell grown by 5 km -> agree. Matches only
+  outside -> **flag**.
+- **Tests, each scored once:**
+  1. 2nd edition (development data, but this signal was not tuned on it): catch of the 7 misfiled sheets; false flags
+     among the others; coverage.
+  2. **1st edition, fresh** (catalogue cells = CartoMundi boxes in `grid-325/halves.geojson`; misfiled = the 4 of
+     Table 3): catch of the 4; false flags among the rest.
+  3. Planted: each 2nd-edition sheet's catalogue cell moved +-1 column and +-1 row; share flagged.
+- **Bars (fresh 1st-edition test):** pass if it flags >= 3 of the 4 misfiled sheets that get a verdict, and false flags
+  <= 5% of sheets with a verdict. Kill if false flags > 10% or it flags none of the 4.
+- Nothing is tuned after scoring. If it passes, it joins the flagger as S13 in run 8 (frozen), for misfiles like
+  Kralanh (E) that S12 and S7 miss.
