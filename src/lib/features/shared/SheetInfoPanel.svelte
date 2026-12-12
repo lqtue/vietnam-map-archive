@@ -5,12 +5,13 @@
   second right-side tab strip does not re-derive `infoRows`.
 -->
 <script lang="ts">
-  import { t } from '$lib/core/i18n';
+  import { t, locale } from '$lib/core/i18n';
   import { createEventDispatcher } from 'svelte';
   import type { MapListItem } from '$lib/data/maps/types';
   import TopSheetActions from './TopSheetActions.svelte';
   import SheetEditions from './SheetEditions.svelte';
   import { yearLine } from './catalogFilters';
+  import { mapTypeShortLabel } from '$lib/core/mapTaxonomy';
 
   const dispatch = createEventDispatcher<{ toggleVectors: { mapId: string } }>();
 
@@ -26,7 +27,7 @@
         ['Year', yearLine(map.year, map.year_label, $t('print'))],
         ['Creator', map.creator ?? ''],
         ['Collection', map.collection ?? map.holding_institution ?? ''],
-        ['Type', map.map_type ?? ''],
+        ['Type', mapTypeShortLabel(map.map_type, $locale)],
         ['Place', map.location ?? ''],
       ].filter(([, v]) => !!v) as [string, string][])
     : [];
