@@ -57,6 +57,114 @@ flowchart LR
 
 Blue steps run without a person. Yellow steps need one: the odd sheets, and the blind test (under an hour per series).
 
+## 2b. Order of work: what needs what
+
+Each component needs some inputs before it can run. Components in the same wave need nothing from each other, so they
+run in parallel, sheet by sheet. Three steps are **barriers**: they need many placed sheets at once (the shared shift,
+the join check, the blind test), so they wait for the whole series.
+
+```mermaid
+flowchart TB
+  subgraph W0["Wave 0 - inputs"]
+    IMG["Scan and image size"]
+    CAT["Catalogue record - witness only"]
+  end
+  subgraph W1["Wave 1 - read the image, in parallel"]
+    MARGIN["Margin reader - number, half, edition, lineage"]
+    DIAG["Diagram reader - neighbours, own box"]
+    CORN["Corner finder - frame corners"]
+  end
+  subgraph W2["Wave 2 - needs the corners, in parallel"]
+    TICK["Tick reader - printed grades along the edges"]
+    KM["Corner-value reader - km at the corners"]
+    FRAME["Frame checks - declined corner, opposite sides"]
+  end
+  subgraph W3["Wave 3 - decide the cell"]
+    CELL["Cell from the print - number, diagram, ticks, corner values"]
+    MIS["Misfile and misprint checks - print against catalogue, print against itself"]
+    SHAPE["Shape against the cell's size"]
+  end
+  subgraph W4["Wave 4 - place one sheet"]
+    PLACE["Place - projection, control points"]
+    ROUTE{"Route - odd or disputed?"}
+  end
+  subgraph W5["Wave 5 - series barriers"]
+    SHIFT["Shared shift from relief - all hilly sheets"]
+    JOIN["Join check - neighbours placed"]
+    BLIND["Blind test - random sample, a person"]
+  end
+  PUB["Publish with the card and the measured error"]
+  HOLDER["Report to the holder - catalogue errors, misprints"]
+  PERSON["Person places the odd sheet"]
+
+  IMG --> MARGIN
+  IMG --> DIAG
+  IMG --> CORN
+  CORN --> TICK
+  CORN --> KM
+  CORN --> FRAME
+  MARGIN --> CELL
+  DIAG --> CELL
+  TICK --> CELL
+  KM --> CELL
+  CAT --> MIS
+  CELL --> MIS
+  CELL --> SHAPE
+  CORN --> SHAPE
+  CELL --> PLACE
+  CORN --> PLACE
+  FRAME --> ROUTE
+  MIS --> ROUTE
+  SHAPE --> ROUTE
+  PLACE --> ROUTE
+  ROUTE -- "odd" --> PERSON
+  ROUTE -- "normal" --> SHIFT
+  PERSON --> SHIFT
+  SHIFT --> JOIN
+  JOIN --> BLIND
+  BLIND --> PUB
+  MIS --> HOLDER
+
+  classDef auto fill:#e8f0fe,stroke:#4a6fa5
+  classDef human fill:#fff2cc,stroke:#b08900
+  classDef barrier fill:#ead1dc,stroke:#741b47
+  class MARGIN,DIAG,CORN,TICK,KM,FRAME,CELL,MIS,SHAPE,PLACE,ROUTE auto
+  class PERSON,BLIND human
+  class SHIFT,JOIN barrier
+```
+
+| Component | Needs | Runs in parallel with | Per sheet or series | State |
+|---|---|---|---|---|
+| Margin reader | scan | diagram reader, corner finder | per sheet | number read on 329 of 347; lineage not measured |
+| Diagram reader (2nd edition only) | scan | margin reader, corner finder | per sheet | own number 26 of 40 right, 0 wrong |
+| Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition all 4 corners on only 23 of 218 sheets |
+| Tick reader | corners | corner-value reader, frame checks | per sheet | 2nd edition 0 of 299 wrong; 1st edition closed (coverage) |
+| Corner-value reader | corners | tick reader, frame checks | per sheet | local reader in development (0 wrong so far); 1st edition still uses Claude's reads |
+| Frame checks | corners | tick and corner-value readers | per sheet | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged |
+| Cell and misfile checks | all readers; catalogue as witness | shape check | per sheet | held-out 19 of 21 harm sheets caught, 3.7% false flags (2nd edition) |
+| Place | cell, corners | other sheets | per sheet | built |
+| Shared shift | many placed hilly sheets | none | **series barrier** | automatic value as good as the person's |
+| Join check | neighbours placed | none | **series barrier** | failed its first test; needs a fix |
+| Blind test | placed series | none | **series barrier**, a person | under an hour per series |
+
+**What the order means in practice:**
+- **The corner finder is the critical path.** Half the readers wait for it, and on the 1st edition it is the main reason
+  sheets go to a person. Work on it pays twice.
+- **The margin and diagram readers need no corners.** They can run first on a new series as the scout, before any
+  placement work, and tell us what kind of sheets we have.
+- **The catalogue enters only at wave 3, as a witness.** Nothing upstream reads it, so a wrong record cannot steer a reading.
+- **A misprint shows as the print disagreeing with itself** (one label against the opposite edge, the neighbours or the
+  relief). It goes to the holder report, kept apart from catalogue errors.
+
+### How sheets flow through it
+
+![Waterfall of sheets through the pipeline](figures/waterfall-2026-12-12.png)
+
+2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size). Of the 347 read, 1 goes
+to a person at the corners, 17 at the frame checks and 15 at the cell checks; 314 are placed automatically. Each sheet
+counts at the first stage that stops it. 1st edition (planned): only 65 sheets have 3 or 4 corners; a 2-corner fallback
+could add up to 56 if it passes its own test. Figure script: `figures/waterfall.py`.
+
 ## 3. Layers in detail
 
 ### 3.1 Read the sheet
@@ -206,16 +314,16 @@ flowchart LR
 rollback snapshot exists) and `cli.py` (`vma-place verify`, `gate`, `check-publish`). The writer writes nothing live
 yet. Nothing reaches the site without Tuệ's yes.
 
-## 4. Where it stands
+## 4. Where it stands (12 Dec)
 
 ```mermaid
 flowchart LR
   L1["1 Read - works, limits"]
   L2["2 Place - works"]
-  L3["3 Check - partial"]
-  L4["4 Route - fails"]
+  L3["3 Check - works on the 2nd edition"]
+  L4["4 Route - passes held-out, 2nd edition"]
   L5["5 Measure - works"]
-  L6["6 Publish - works, not wired to the router"]
+  L6["6 Publish - packaged, no writer to the site"]
   L1 --> L2
   L2 --> L3
   L3 --> L4
@@ -223,19 +331,21 @@ flowchart LR
   L5 --> L6
   classDef ok fill:#d9ead3,stroke:#38761d
   classDef part fill:#fff2cc,stroke:#b08900
-  classDef bad fill:#fde2e1,stroke:#b03a2e
-  class L2,L5,L6 ok
-  class L1,L3 part
-  class L4 bad
+  class L2,L4,L5 ok
+  class L1,L3,L6 part
 ```
 
-The weak point is the router. Placement and measurement work; what is missing is a reliable way to say which sheets
-need a person. Most of the pieces exist as separate scripts and are not yet connected to it.
+- **2nd edition:** one command (`vma-place run-561`) places 314 sheets and sends 33 to a person; its gate passes and
+  reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
+- **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
+  misfile checks have no fresh-series test.
+- **1st edition:** plan and rule written (`PLAN-325.md`); limited by the corner finder; its cell needs a local reader
+  (in development, `docs/research/km-reader-local-325.md`).
 
-**Next, in order:**
-1. Read the "b" and whole sheets in the assembly diagram, so the printed number identifies a sheet uniquely.
-2. Feed the diagram reader and the cell check into the router, and rerun it on the 2nd edition (development).
-3. Measure frame size from the border ticks, so the frame check works on plates without a km grid.
-4. Add the scan-cut check.
-5. Freeze the router and test it once on the 1st edition.
-6. Transfer test on a new French series (Sénégal 1:100,000).
+**Next, in dependency order:**
+1. Local corner-value reader: freeze, then score once on the 44 blind-typed crops.
+2. 1st-edition run with the 2-corner fallback, scored once (`PLAN-325.md`).
+3. Cataloguer: one card per sheet from the wave-1 readers, with a misprint field; measure each field on a blind sample.
+4. Corner finder for the 1st edition (the critical path).
+5. Fix the join check.
+6. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels.
