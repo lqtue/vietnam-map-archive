@@ -83,3 +83,12 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 - **Verdict by the amended rule: PASS on all three bars**, narrowly: one more wrong corner would fail.
 - **Caveat, reported not rescored:** one filler (Thanh-Hoa (W) NE: model 4 px from live) has Tuệ's click 14 px from both. The rule re-judges only disputed corners; counted as wrong it would be 8 (2.09%), a fail. The bound (3.4%) is the honest headline.
 - **Side finding:** about 19 of 392 test corners (and 2 of 80 validation) have live corners 12-33 px (about 100-270 m) from the map corner Tuệ clicks; the model finds the right one. Live 1st-edition placements on those sheets may carry that error.
+
+## Why the 30 frame-checked sheets stop (run v0.3, 12 Dec, development look)
+- **Scale vs edition (S14), 18 sheets:** the frames are fine. 15 sheets come from a second scan batch at about 121.5 px/km (the bulk is 117-118), and Kompong-Cham (W) is a low-resolution scan (70 px/km). S14 was meant to catch a wrong frame size, which would show as a scale off by a whole cell (tens of %), not 3%. Stopped by S14 alone: Kon-tum (W), Mu-Gia (W), Ha-Tinh (E), Oudong (E), Pak-Hin-Boun (E).
+- **Shape vs record (S11b), 6 sheets:** the catalogue size disagrees with the frame: Phan-Rang (W)/(E) and Phan-Thiet (W)/(E) are taller sheets (54-58 km), and the Cao-Bang catalogue outlines are broken. Odd frames: stay with a person.
+- **Opposite sides (S10), 8 sheets** (picture: model, prediction from the other three corners, live):
+  - 3 have a corner the model got wrong (Ron (W) SW, Mu-Gia (E) NE, Ban Sot (E) SW); the prediction from the other three corners lands on the real corner.
+  - 4 have right corners on a frame that is not a rectangle in the scan (paper stretch): Thât-Khê (E), Viêt-Trì (W), Tourane (W), Pho Bình Gia (W).
+  - Quang Ngai: odd-size sheet; the model sits on the frame corner and live is 50 px off in blank paper.
+- **Second pass tried** (`scripts/indochine100k/corner_second_pass_325.py`): re-centring the model on the predicted corner does not move it; searching only within 15 px of the prediction always finds a point and makes the sides agree by construction, and on Pho Bình Gia it would move a right corner 28 px onto a neighbouring line. **Not used:** S10 already sends all 3 real misses to a person, which is the right outcome.
