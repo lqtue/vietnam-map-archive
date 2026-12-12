@@ -236,7 +236,12 @@
     font-weight: var(--font-bold);
     color: var(--sb-accent);
   }
-  .col-name {
+  /* `width: 100%` with `max-width: 0` is the table idiom for "take what the other
+     columns leave and wrap inside it": without it a long title sets the table
+     wider than its scroll box and the line is cut at the edge mid-word. */
+  .amr :global(.col-name) {
+    width: 100%;
+    max-width: 0;
     min-width: 0;
   }
   .title {
