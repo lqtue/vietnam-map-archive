@@ -24,6 +24,7 @@
     layersStore,
     toHistoricalRef,
     isSheetLayer,
+    hasSavedLayers,
     type SeriesRef,
   } from '$lib/map/stores/layersStore';
   import { fetchPublicStories } from '$lib/data/supabase/stories';
@@ -361,6 +362,20 @@
     gpsActive = true;
     requestTour();
   }
+  /** The plan a first-time phone visitor sees already on the map (by slug, so no id is kept here). */
+  const FEATURED_SLUG = 'do-thanh-sai-gon';
+  /**
+   * A phone's cold start: a bare modern basemap shows nothing the archive holds,
+   * so open on one plan, centred where chooseShowAll put the camera. Only for a
+   * visitor with no link, no camera in the URL and no stack saved from before —
+   * and it is not a choice, so it writes no `?map=` and is not tallied as an open.
+   */
+  async function openFeaturedSheet() {
+    if (hasDeeplink || hasSavedLayers() || hasHashCamera(location.hash)) return;
+    const map = await runtime.ensure(FEATURED_SLUG);
+    // The visitor may have picked something while it loaded.
+    if (map && $layersStore.overlays.length === 0) addMapOverlay(map);
+  }
   /** `quiet`: the phone start, which takes the default view without a word and without the tour over it. */
   function chooseShowAll(quiet = false) {
     choseMode = true;
@@ -368,7 +383,8 @@
     gpsAllowed = false;
     gpsActive = false;
     mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM });
-    if (!quiet) requestTour();
+    if (quiet) void openFeaturedSheet();
+    else requestTour();
   }
 
   // ── Sheet CTAs ─────────────────────────────────────────────────
