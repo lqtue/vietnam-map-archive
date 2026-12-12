@@ -30,4 +30,3 @@ coverage bar on the 1st edition. This version reuses its scoring on pixels alrea
   20261212). Warned on at least 80% of scored planted pairs.
 - **Coverage:** reported; fail if fewer than 50% of clean pairs are scored.
 - Pass = all three. If it fails, it is still written to the record as "join check: not validated", and reported.
-EOF

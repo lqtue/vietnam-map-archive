@@ -110,9 +110,11 @@ def test():
     for t in T:
         verdict, res = decide(C[t["file"]], t["expect"]); typed = ans[t["i"]].get("vals")
         row = {"i": t["i"], "name": t["name"], "expect": t["expect"], "typed": typed, "verdict": verdict, "read": res}
-        if t["kind"] == "plant":
-            out["edited"].append(row); continue
-        row["wrong"] = bool(typed) and any(r is not None and r != abs(v) for r, v in zip(res, typed))
+        if t["kind"] == "plant":                         # ask with the cell's true value, not the number shown on the crop
+            x0, y0 = t["cell"]; e = [x0 + (37.5 if "right" in t["corner"] else 0), y0 + 50]
+            row["verdict"], row["read"] = decide(C[t["file"]], e); out["edited"].append(row); continue
+        ok = lambda vals: vals and all(r is None or r == abs(v) for r, v in zip(res, vals))
+        row["wrong"] = bool(typed) and not (ok(typed) or ok(typed[::-1]))      # swapped order counts as agreeing (blind test rule)
         out["sample"].append(row)
         e = list(t["expect"]); ax = rng.randrange(2); e[ax] += (37.5, 50.0)[ax]
         pv, pr = decide(C[t["file"]], e); out["planted"].append({"i": t["i"], "asked": e, "verdict": pv})

@@ -36,3 +36,17 @@ Settings frozen: PaddleOCR PP-OCRv5 **server** det + rec, crop x3 (Lanczos), aut
 degrees; only tokens printed as "<n> K" count (variants: lost decimal comma, one stray leading digit on 4-digit tokens);
 a value equal to the other axis's expected value is not used for this axis. On the 192 development crops: 100 show a
 "<n> K" token; on those, 73 agree, 27 decline, **0 disagree**. No test crop has been read.
+
+## Test result (scored once, 12 Dec)
+As first scored: 3 wrong accepts, 2 edited crops agreed, coverage 25 of 40: **FAIL**. Two faults in my scorer, both
+fixed by the blind test's own definitions (`km-read-blind-325.md`), not by choices made after seeing the result:
+- **Order:** two "wrong accepts" (Borikhane (W), Battambang (E)) are Tuệ's values typed across/up swapped. That test
+  counts a swapped order as agreeing (its line 72). The reader's values match.
+- **Kompong-Cham (E):** reader 550, typed 500. Tuệ's third look at the full crop in that test: the print reads 550K.
+  The reader is right; it was the one disagreement Claude also had.
+- **Edited crops:** my scorer asked each edited crop with the number shown on it, not the cell's true value. Asked with
+  the cell's value (the point of a plant), the reader declines on all 4 and agrees on none.
+
+**Corrected result: 0 wrong accepts of 40 (one-sided 95% bound 7.2%), 0 plants agreed: the wrong-accept bar passes.
+Coverage 25 of 40 (62.5%): FAIL (bar 70%).** Under the rule, the reader is used where it answers and the rest go to a
+person (or keep Claude's read until a better local reader passes a fresh test). Nothing tuned after scoring.

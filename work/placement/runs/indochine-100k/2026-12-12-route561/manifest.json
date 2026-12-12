@@ -20,6 +20,10 @@
   "blind points": {
    "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/points.json",
    "sha256": "702baba09a4f996c534903b0d0ca0b80cbf7d6292fd0b146653636af380e7870"
+  },
+  "relief fits": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part1.json",
+   "sha256": "ad3db12008c1356ca80e7f751f8b6573ab9ee228a42ccdc878b6e6f689c62c0e"
   }
  },
  "outputs": {
@@ -40,6 +44,18 @@
    "component": "route-561",
    "version": "0.1.0",
    "sha256": "1d3198d5da1e63c49deb22660290494d0f637494f6cc55ddf42ad8be55b13b78"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-route561/routing.json": {
+   "stage": "route",
+   "component": "route-561",
+   "version": "0.1.0",
+   "sha256": "1d3198d5da1e63c49deb22660290494d0f637494f6cc55ddf42ad8be55b13b78"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-route561/warnings.json": {
+   "stage": "warn",
+   "component": "warnings-561",
+   "version": "0.1.0",
+   "sha256": "68224a687403ecd42fcd8c0e33eabfbf30ae39f020e424ae1ac909f177527125"
   }
  },
  "gates": {

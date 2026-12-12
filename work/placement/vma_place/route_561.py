@@ -36,6 +36,16 @@ def run(root: Path) -> Run:
     R.add_output(W / "flag7-561.json", "flag", "flagger-run7", VERSION)
     R.add_output(W / "automatic-rerun-561.json", "place", "automatic-chain", VERSION)
     R.add_output(out, "route", "route-561", VERSION)
+    # steps 5 and 6: join check and relief check, warnings only (rule: gates/warnings-561.md); labels used only to score the test
+    import sys, contextlib, io
+    from . import warnings_561 as Wn
+    sys.path.insert(0, str(REPO / "scripts/placement"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        import flag3_561 as F3
+    for f in sorted(W.glob("terrain-grid-561.part*.json")): R.add_input(f, "relief fits")
+    wout = Path(root) / "warnings.json"
+    wout.write_text(json.dumps(Wn.run(W / "grid-trial-561-refined.json", out, W, F3.harm), indent=1, ensure_ascii=False))
+    R.add_output(wout, "warn", "warnings-561", VERSION)
     R.save()
     return R
 
