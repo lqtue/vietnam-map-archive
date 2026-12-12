@@ -28,6 +28,20 @@ from .paths import ENV_FILE, TILE_CACHE
 CACHE_DIR = TILE_CACHE
 
 
+_LOG_LOCK = threading.Lock()
+
+
+def _log(*fields) -> None:
+    """One line per crop, tile, region or info.json request when VMA_TILE_LOG names a file (vma_place step logs).
+    Kinds: crop hit|miss <base> <x> <y> <w> <h> <size> <quality>; tile hit|net|fail <url>; region net|fail <url>;
+    info hit|net <url>. 'net' is one request to the tile host; 'hit' costs nothing."""
+    path = os.environ.get("VMA_TILE_LOG")
+    if not path:
+        return
+    with _LOG_LOCK, open(path, "a") as f:
+        f.write("\t".join(str(x) for x in fields) + "\n")
+
+
 def _r2_tile_url(url: str) -> str:
     """Our tiles also sit on an R2 custom domain that does not go through the
     Worker, so it does not count against the Worker's daily request quota.
@@ -130,11 +144,14 @@ def fetch_crop(
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     if cache_path.exists():
+        _log("crop", "hit", iiif_base, x, y, w, h, size_param, quality)
         return Image.open(cache_path).convert("RGB")
+    _log("crop", "miss", iiif_base, x, y, w, h, size_param, quality)
 
     def _try_region():
         try:
             resp = _vma_get(region_url, timeout=30)
+            _log("region", "net" if resp.ok else "fail", region_url)
             if resp.ok:
                 img = Image.open(BytesIO(resp.content)).convert("RGB")
                 img.save(cache_path)
@@ -280,6 +297,7 @@ def fetch_crop_level0(
     indistinguishable from blank paper once written to disk, and one bad run
     would otherwise poison every later one.
     """
+    _log("asm", "-", iiif_base, x, y, w, h, size, quality)
     info = _cached_info(iiif_base)
     full_w, full_h = info["width"], info["height"]
     ts = info.get("tile_size", 256)
@@ -305,7 +323,9 @@ def fetch_crop_level0(
             cpath = CACHE_DIR / f"l0_{hashlib.md5(url.encode()).hexdigest()}.jpg"
             if cpath.exists():
                 try:
-                    return Image.open(cpath).convert("RGB"), at
+                    img = Image.open(cpath).convert("RGB")
+                    _log("tile", "hit", url)
+                    return img, at
                 except Exception:
                     cpath.unlink(missing_ok=True)  # truncated write, refetch
 
@@ -314,6 +334,7 @@ def fetch_crop_level0(
             for attempt in range(3):
                 try:
                     resp = _vma_get(_r2_tile_url(url), timeout=10)
+                    _log("tile", "net" if resp.ok else "fail", url)
                     if not resp.ok:
                         break
                     tile_img = Image.open(BytesIO(resp.content)).convert("RGB")
@@ -889,6 +910,12 @@ def get_image_info(iiif_base: str, retries: int = 3) -> dict:
     scale_factors describe the tile pyramid: factor N means full_w // N pixels wide.
     """
     url = _r2_tile_url(f"{iiif_base}/info.json")  # R2 route when VMA_TILES_R2=1: no Worker quota
+    # info.json of a mirrored pyramid does not change: keep it on disk so a rerun asks for it once.
+    info_path = CACHE_DIR / f"info_{hashlib.md5(iiif_base.encode()).hexdigest()}.json"
+    if info_path.exists():
+        import json as _json
+        _log("info", "hit", url)
+        return _json.loads(info_path.read_text())
     for attempt in range(retries):
         try:
             resp = _vma_get(url, timeout=45)
@@ -924,7 +951,8 @@ def get_image_info(iiif_base: str, retries: int = 3) -> dict:
                 scale_factors = [int(f) for f in tiles_arr[0].get("scaleFactors", [])]
                 tile_size = int(tiles_arr[0].get("width", 256))
 
-            return {
+            _log("info", "net", url)
+            out = {
                 "width": int(data.get("width", 0)),
                 "height": int(data.get("height", 0)),
                 "version": version,
@@ -933,6 +961,12 @@ def get_image_info(iiif_base: str, retries: int = 3) -> dict:
                 "scale_factors": scale_factors,
                 "tile_size": tile_size,
             }
+            if out["width"] and out["height"]:
+                import json as _json
+                CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                tmp = info_path.with_name(info_path.name + ".part")
+                tmp.write_text(_json.dumps(out)); tmp.replace(info_path)
+            return out
         except Exception as e:
             if attempt < retries - 1:
                 time.sleep(5 * (attempt + 1))

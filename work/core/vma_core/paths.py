@@ -18,4 +18,6 @@ OUTPUTS = REPO_ROOT / "work" / "ocr" / "outputs"
 ENV_FILE = REPO_ROOT / ".env"
 
 # Disk cache of fetched IIIF crops and level-0 tiles (large; keep the folder).
-TILE_CACHE = REPO_ROOT / ".tile_cache" / "ocr"
+# VMA_TILE_CACHE points every checkout at one cache, so a tile is fetched once (vma_place, PACKAGE step 2).
+import os as _os
+TILE_CACHE = Path(_os.environ["VMA_TILE_CACHE"]) if _os.environ.get("VMA_TILE_CACHE") else REPO_ROOT / ".tile_cache" / "ocr"
