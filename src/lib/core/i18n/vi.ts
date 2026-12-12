@@ -586,7 +586,7 @@ export const vi: Record<string, string> = {
   Basemap: 'Bản đồ nền',
   'View mode': 'Kiểu hiển thị',
   'Find a place': 'Tìm địa điểm',
-  'Reset view': 'Đặt lại khung nhìn',
+  'Whole map': 'Cả tờ bản đồ',
   You: 'Bạn',
   'Your location': 'Vị trí của bạn',
   'Nothing stacked yet. Pick a map under Find maps.':

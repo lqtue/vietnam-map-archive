@@ -26,7 +26,7 @@ export interface QuickLabels {
   basemap: string;
   mode: string;
   findPlace: string;
-  reset: string;
+  whole: string;
   you: string;
   locate: string;
 }
@@ -46,7 +46,8 @@ export interface QuickActionContext {
   controls: (part: 'base' | 'display') => void;
   /** The Controls drawer on the place search alone. */
   findPlace: () => void;
-  resetView: () => void;
+  /** Fit the top sheet to the screen; the default view when none is open. */
+  wholeMap: () => void;
   locate: () => void;
 }
 
@@ -104,7 +105,7 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
         { id: 'basemap', label: l.basemap, icon: 'basemap', run: () => c.controls('base') },
         { id: 'mode', label: l.mode, icon: 'compare', run: () => c.controls('display') },
         { id: 'findplace', label: l.findPlace, icon: 'compass', run: c.findPlace },
-        { id: 'reset', label: l.reset, icon: 'reset', run: c.resetView },
+        { id: 'whole', label: l.whole, icon: 'fit', run: c.wholeMap },
       ],
     },
     {

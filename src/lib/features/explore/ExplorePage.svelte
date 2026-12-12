@@ -424,7 +424,7 @@
       basemap: $t('Basemap'),
       mode: $t('View mode'),
       findPlace: $t('Find a place'),
-      reset: $t('Reset view'),
+      whole: $t('Whole map'),
       you: $t('You'),
       locate: $t('Your location'),
     },
@@ -455,15 +455,23 @@
       rightSidebarCollapsed = false;
       void openPane('controls', { selector: '.sb-search-input', focus: true });
     },
-    // Also north-up: the phone has no rotate button, so this is the way back
-    // from a two-finger twist.
-    resetView: () =>
+    // Fit the top sheet to the screen (owner, 13 Dec); with no sheet, the
+    // default Saigon view. North-up either way.
+    wholeMap: async () => {
+      const top = sheetOverlays[0]?.ref.mapId;
+      const m = top ? await runtime.ensure(top) : null;
+      if (m) {
+        mapStore.setView({ rotation: 0 });
+        void zoomToMap(m, { force: true });
+        return;
+      }
       mapStore.setView({
         lng: SAIGON_CENTER[0],
         lat: SAIGON_CENTER[1],
         zoom: SAIGON_DEFAULT_ZOOM,
         rotation: 0,
-      }),
+      });
+    },
     locate: locateMe,
   });
 
