@@ -1,0 +1,99 @@
+"""1st-edition cell step: local corner-km reader v3 (frozen, passed its fresh blind test, docs/research/km-reader-local-325.md).
+Hypothesis = the catalogue's cell; the reader fixes it, contradicts it, or declines. Crops are cut at the corner finder's
+top corners (or, where the finder declined, where its other corners put them); tiles host only; cached locally.
+
+    VMA_TILES_R2=1 python3 -m vma_place.cell_325 fetch     # crops not yet cached
+    <ocr venv>/python -m vma_place.cell_325 read          # OCR (frozen settings), writes cells-325.json"""
+from __future__ import annotations
+import json, os, sys
+from pathlib import Path
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[3]
+W = REPO / "work/indochine-100k"
+OUT = W / "km-cells-325"
+BOX = {"NW": (-280, -180, 800, 260), "NE": (-520, -180, 800, 280)}
+sys.path.insert(0, str(REPO / "scripts/indochine100k"))
+
+def targets():
+    from . import route_325 as M
+    S = M.sheets(); out = {}
+    for sid, s in S.items():
+        f, ok = M.place(s)
+        if f is None: continue
+        rec = s["record_nw"]
+        if rec is None: continue
+        pts = {c: np.array(v, float) for c, v in ok.items()}
+        A = np.array([[*pts[c], 1] for c in sorted(pts)]); B = np.array([s["rect"][c] for c in sorted(pts)])
+        if len(pts) >= 3: Minv = np.linalg.lstsq(np.c_[B, np.ones(len(B))], A[:, :2], rcond=None)[0]
+        else:
+            Minv = None
+        crops = {}
+        for c in ("NW", "NE"):
+            if c in pts: px = pts[c]
+            elif Minv is not None: px = np.array([*s["rect"][c], 1]) @ Minv
+            else:
+                # 2 corners: move by the known frame size along the fitted axes
+                a, b = sorted(pts); pa, pb = pts[a], pts[b]; ga, gb = np.array(s["rect"][a]), np.array(s["rect"][b])
+                ex = (pb - pa) / np.linalg.norm(gb - ga)                     # px per metre along a-b
+                rot = np.array([[0, 1], [-1, 0]]) if True else None
+                gv = np.array(s["rect"][c]) - ga; u = (gb - ga) / np.linalg.norm(gb - ga); v = np.array([-u[1], u[0]])
+                pu = ex; pv = np.array([pu[1], -pu[0]])                      # pixel y points down
+                px = pa + (gv @ u) * pu + (gv @ v) * pv
+            crops[c] = [float(px[0]), float(px[1])]
+        x0, y1 = rec
+        out[sid] = dict(name=s["name"], crops=crops, expect={"NW": [x0, y1], "NE": [x0 + s["record_wkm"], y1]})
+    return out
+
+def fetch():
+    assert os.environ.get("VMA_TILES_R2") == "1", "set VMA_TILES_R2=1"
+    import requests
+    sys.path.insert(0, str(REPO / "work/core"))
+    from vma_core import iiif as I
+    real, n = I._vma_get, [0]
+    def only(url, *a, **k):
+        assert url.startswith("https://tiles.maparchive.vn/"), f"refused: {url}"; n[0] += 1; return real(url, *a, **k)
+    I._vma_get = only
+    L = json.loads((W / "first-325/live-after-write-2026-12-07.json").read_text()); base = {s["id"]: s["iiif_image"] for s in L["first"]}
+    (OUT / "crops").mkdir(parents=True, exist_ok=True); (OUT / ".gitignore").write_text("*\n")
+    T = targets(); (OUT / "targets.json").write_text(json.dumps(T, indent=1, ensure_ascii=False))
+    for sid, t in T.items():
+        info = None
+        for c, (x, y) in t["crops"].items():
+            out = OUT / "crops" / f"{sid}.{c}.jpg"
+            if out.exists(): continue
+            info = info or I.get_image_info(base[sid]); Wd, H = info["width"], info["height"]
+            dx, dy, w, h = BOX[c]; X0, Y0 = max(0, int(x + dx)), max(0, int(y + dy)); X1, Y1 = min(Wd, int(x + dx + w)), min(H, int(y + dy + h))
+            I.fetch_crop_level0(base[sid], X0, Y0, X1 - X0, Y1 - Y0, (X1 - X0) // 2).convert("RGB").save(out, quality=92)
+    print("sheets", len(T), "| tile requests", n[0])
+
+def read():
+    import km_reader3_325 as V
+    from PIL import Image, ImageOps, ImageFilter
+    from paddleocr import PaddleOCR
+    T = json.loads((OUT / "targets.json").read_text()); cache = OUT / "ocr.json"
+    texts = json.loads(cache.read_text()) if cache.exists() else {}
+    ocr = PaddleOCR(text_detection_model_name="PP-OCRv5_server_det", text_recognition_model_name="PP-OCRv5_server_rec",
+                    use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False)
+    for sid in T:
+        for c in ("NW", "NE"):
+            f = f"{sid}.{c}.jpg"
+            if f in texts or not (OUT / "crops" / f).exists(): continue
+            im = Image.open(OUT / "crops" / f).convert("RGB"); im = im.resize((im.width * 3, im.height * 3), Image.LANCZOS)
+            im = ImageOps.autocontrast(im.convert("L")).filter(ImageFilter.SHARPEN).convert("RGB")
+            R = []
+            for rot in (0, 90, 270): R += [str(t) for t in ocr.predict(np.asarray(im.rotate(rot, expand=True)))[0]["rec_texts"]]
+            texts[f] = R; cache.write_text(json.dumps(texts, ensure_ascii=False))
+    cells = {}
+    for sid, t in T.items():
+        vt = []
+        for c in ("NW", "NE"):
+            f = f"{sid}.{c}.jpg"
+            if f in texts: vt.append((V.decide(texts[f], [abs(v) for v in t["expect"][c]])[0], texts[f]))
+        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(vt) if vt else "decline", expect=t["expect"])
+    (W / "cells-325.json").write_text(json.dumps(cells, indent=1, ensure_ascii=False))
+    from collections import Counter
+    print(Counter(v["verdict"] for v in cells.values()))
+
+if __name__ == "__main__":
+    {"fetch": fetch, "read": read}[sys.argv[1]]()

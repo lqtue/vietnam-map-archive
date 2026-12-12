@@ -9,7 +9,7 @@ from scipy.interpolate import LinearNDInterpolator
 from .record import Run
 from .series import load
 
-COMPONENT, VERSION = "route-325", "0.1.0"
+COMPONENT, VERSION = "route-325", "0.2.0"
 REPO = Path(__file__).resolve().parents[3]
 W = REPO / "work/indochine-100k"
 MAIN = Path("/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k")
@@ -49,7 +49,7 @@ def sheets():
         if not f.get("geometry"): continue
         ring = np.array(f["geometry"]["coordinates"][0][:4]); m = bonne(ring)
         for mid in f["properties"]["map_ids"]:
-            cat[mid] = (np.ptp(m[:, 0]), np.ptp(m[:, 1]))
+            cat[mid] = (np.ptp(m[:, 0]), np.ptp(m[:, 1]), m[:, 0].min() / 1000, m[:, 1].max() / 1000)
     sh = np.array(P["compare_shift_m"])
     out = {}
     for sid, ann in L["ann"].items():
@@ -59,8 +59,11 @@ def sheets():
         x0, x1 = np.round(gm[:, 0].min() / 100) * 100, np.round(gm[:, 0].max() / 100) * 100
         y0, y1 = np.round(gm[:, 1].min() / 100) * 100, np.round(gm[:, 1].max() / 100) * 100
         rect = {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}
+        c = cat.get(sid)
+        nw = None if c is None else (round(c[2] / 37.5) * 37.5, round(c[3] / 50) * 50)
         out[sid] = dict(name=names.get(sid, sid), px=px, ground=gm + sh, rect=rect, audit=audit.get(sid, {}),
-                        record=cat.get(sid))
+                        record=None if c is None else c[:2], record_nw=nw,
+                        record_wkm=None if c is None else round(c[0] / 1000 / 37.5) * 37.5)
     return out
 
 def place(s):
@@ -68,8 +71,15 @@ def place(s):
     if len(ok) < P["corners"]["min_corners"]: return None, ok
     cs = sorted(ok); return fit([ok[c] for c in cs], [s["rect"][c] for c in cs]), ok
 
+CELLS = W / "cells-325.json"
+
 def checks(s, ok, med_ppk):
     sig = []
+    if CELLS.exists():
+        v = json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict", "decline")
+        if v == "disagree": sig.append("S15 print contradicts catalogue cell")
+        elif v == "odd frame": sig.append("S15 odd frame (off-lattice km)")
+        elif v != "fixed": sig.append("S15 cell not read")
     if len(ok) < P["checks"]["S3_min_corners"]: return ["S3 fewer than 2 corners"]
     w_km = s["rect"]["NE"][0] - s["rect"]["NW"][0]; h_km = s["rect"]["NW"][1] - s["rect"]["SW"][1]
     pts = {c: np.array(v, float) for c, v in ok.items()}
@@ -94,6 +104,7 @@ def run(root: Path) -> Run:
                     (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
                     (W / "grid-test-325/points.json", "blind points")):
         R.add_input(p, role)
+    if CELLS.exists(): R.add_input(CELLS, "cell (local reader v3)")
     S = sheets(); placed = {}; to_person = {}
     ppks = []
     for sid, s in S.items():
