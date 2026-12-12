@@ -42,7 +42,7 @@ def sheets():
     L = json.loads((W / "first-325/live-after-write-2026-12-07.json").read_text())
     names = {s["id"]: s["name"] for s in L["first"]}
     audit = {}
-    for a in json.loads((W / "corner-audit-325/audit.json").read_text()):
+    for a in json.loads((W / P["corners"].get("file", "corner-audit-325/audit.json")).read_text()):
         audit.setdefault(a["sid"], {})[a["c"]] = a
     cat = {}
     for f in json.loads((MAIN / "grid-325/halves.geojson").read_text())["features"]:
@@ -100,7 +100,7 @@ def checks(s, ok, med_ppk):
 def run(root: Path) -> Run:
     R = Run(root)
     for p, role in ((W / "first-325/live-after-write-2026-12-07.json", "reference (live, Tuệ's corners)"),
-                    (W / "corner-audit-325/audit.json", "corners (frozen finder)"),
+                    (W / P["corners"].get("file", "corner-audit-325/audit.json"), "corners: " + P["corners"]["source"]),
                     (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
                     (W / "grid-test-325/points.json", "blind points")):
         R.add_input(p, role)

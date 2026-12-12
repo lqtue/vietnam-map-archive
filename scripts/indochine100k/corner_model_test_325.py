@@ -35,13 +35,22 @@ for r in audit:
         if f"{name}.jpg" in M.LAB:
             L = M.LAB[f"{name}.jpg"]; rows.append(math.hypot(L["x"] - lx, L["y"] - ly))
         continue
-    if sid in dev_sids: continue
+    if sid in dev_sids and mode != "all": continue
     img = flip(np.asarray(Image.open(D / f"crops/{name}.png").convert("RGB")), c)
     x, y, sp, ht = M.predict(model, img)
+    if mode == "all":
+        wx, wy = fl(c, x, y)
+        rows.append(dict(r, ok=sp <= SPREAD, new=[o[0] + wx, o[1] + wy], spread=sp, height=ht,
+                         d_px=math.hypot(x - lx, y - ly), why="" if sp <= SPREAD else f"spread {sp:.1f} px > {SPREAD}",
+                         finder="v2 model (frozen 511c6ebe)", in_training=sid in dev_sids))
+        continue
     rows.append(dict(sheet=sid, name=r["name"], c=c, x=x, y=y, live=[lx, ly], spread=sp, height=ht,
                      err=math.hypot(x - lx, y - ly), answered=sp <= SPREAD))
 if mode == "check":
     print("dev labels vs audit live: n", len(rows), "max diff px", round(max(rows), 3)); sys.exit()
+if mode == "all":
+    json.dump(rows, open(D / "model-v2/corners-all.json", "w"), indent=1)
+    print("corners", len(rows), "answered", sum(r["ok"] for r in rows)); sys.exit()
 ans = [r for r in rows if r["answered"]]
 over = [r for r in ans if r["err"] > 12]
 res = dict(corners=len(rows), sheets=len({r["sheet"] for r in rows}), answered=len(ans),

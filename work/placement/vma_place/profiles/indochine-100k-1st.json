@@ -1,7 +1,7 @@
 {
  "series": "indochine-100k-1st",
  "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
- "status": "development: routing v0.1 KILL (harm vs live); v0.2 adds the local cell reader (v5)",
+ "status": "development: v0.3 = v0.2 with corner finder v2",
  "grid": {
   "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
   "cell_km": [
@@ -33,9 +33,10 @@
   "corner_values": "local reader v5 (km_reader5_325; development: 0 of 2,676 planted wrong cells, 61% fixed; v3 passed the fresh blind test but accepts ~0.4% of wrong cells); GPU texts from Colab; cell step vma_place.cell_325"
  },
  "corners": {
-  "source": "corner-audit-325/audit.json (frozen finder, 9 Dec)",
+  "source": "corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)",
   "min_corners": 2,
-  "two_corner_fallback": "similarity, untested"
+  "two_corner_fallback": "similarity, untested",
+  "file": "corner-audit-325/model-v2/corners-all.json"
  },
  "checks": {
   "S3_min_corners": 2,
