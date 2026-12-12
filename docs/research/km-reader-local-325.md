@@ -161,3 +161,10 @@ Tuệ typed 58 crops (median 2.4 s); the 4 repeats match the v3 test exactly. GP
 
 - **Ban Sot (E), the plant:** a real fault in the v3 rules, not in the GPU. The top-left text holds one bare "150" (and "187 8", which no pattern reads). The plant moved the across value to 150, so the cell to check became 150 / 150, and the bare-number fallback matched that one token for both axes. The fix (one token may serve one axis only) needs a fresh test; the CPU reader runs the same rules, so its pass on 40 sheets did not meet this case.
 - **Pnom Koulen (E):** the reader read 150 / 350 on the top-right; Tuệ typed 150 / 550. The top-left has no label. Not settled: this is the same 350/550 pair as the Haut-Donnaï slip, so a third look could show either a reader misread or a typing slip. It would not change the verdict, since the plant alone fails the test.
+
+## Reader v4 and its planted-fault check (rule, 12 Dec, written before computing; Tuệ's "ok 1")
+- **Change (v4 = v3 + one rule):** if both axes of a corner resolve to the same number, that corner declines. One number can no longer count for both axes. Nothing else changes.
+- **Why not a fresh test:** every 1st-edition sheet has now been used (development, v1, v2, v3 and GPU tests). So the wrong-read rate of v4 cannot be measured fresh on this edition. v4 stays *development* for the 1st edition; its fresh test moves to the next series.
+- **What is tested:** acceptance of wrong cells, on every typed sheet (development 96, v1 test, v2 40, v3 40, GPU 27; CPU texts, and GPU texts for the GPU set). For each sheet, plant every wrong cell within two steps: each axis ±1 and ±2 steps, plus the 4 diagonals (12 plants per sheet). The whole sheet is shifted; the sheet rule decides.
+- **Bar:** v4 fixes **0** plants. Any planted fix = FAIL. v3 counts are reported beside it.
+- **Reported, not a bar** (labels already used): cells fixed by v4 vs v3 on each set, and wrong sheets against Tuệ's typed values (after the third looks).
