@@ -24,7 +24,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("gate"); g.add_argument("name", choices=GATES); g.add_argument("--run", required=True)
     g.add_argument("--data", default="")
-    v = sub.add_parser("verify"); v.add_argument("run")
+    v = sub.add_parser("verify"); v.add_argument("run", nargs="?"); v.add_argument("--all", action="store_true")
+    v.add_argument("--series", nargs="*")
     p = sub.add_parser("run-561"); p.add_argument("run")
     r = sub.add_parser("run"); r.add_argument("--series", required=True); r.add_argument("run")
     sub.add_parser("series")
@@ -55,6 +56,9 @@ def main(argv=None):
     if a.cmd == "run-561":
         from . import route_561
         route_561.run(Path(a.run)); print("ran; routing.json written"); return 0
+    if a.cmd == "verify" and a.all:
+        from . import check_all
+        return check_all.main(a.series)
     if a.cmd == "verify":
         bad = record.verify(Path(a.run))
         print("verified: every gate reproduced" if not bad else "\n".join(bad))
