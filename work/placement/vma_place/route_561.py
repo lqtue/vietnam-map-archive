@@ -5,7 +5,7 @@ import json, subprocess, sys
 from pathlib import Path
 from .record import Run
 
-VERSION = "0.2.0"   # 0.2: stages run through stage.py (traced reads, cache)
+VERSION = "0.3.0"   # 0.2: stages through stage.py; 0.3: grid trial, corner refine and refined trial are stages too
 REPO = Path(__file__).resolve().parents[3]                   # vma-indochine
 MAIN = Path.home() / "Work/Projects/vietnam-map-archive"      # main checkout (cached sheet files, blind points)
 W = REPO / "work/indochine-100k"
@@ -28,6 +28,13 @@ def run(root: Path) -> Run:
         R.add_input(p, role)
     from . import stage
     roots = [REPO, MAIN]
+    S = REPO / "scripts/indochine100k"
+    stage.script(R, "grid-trial", "grid-trial-561", S / "grid_trial_561.py", MAIN,
+                 [W / "grid-trial-561.json", W / "grid-trial-test-561.json"], roots)
+    stage.script(R, "corners-refine", "refine-frozen", S / "corners_all_561.py", MAIN,
+                 [W / "corners-refined-all-561.json"], roots, ["refine"])
+    stage.script(R, "trial-refined", "trial-refined", S / "corners_all_561.py", MAIN,
+                 [W / "grid-trial-561-refined.json", W / "corners-all-check-561.json"], roots, ["trial"])
     stage.script(R, "flag", "flagger-run7", REPO / "scripts/placement/flag7_561.py", REPO, [W / "flag7-561.json"], roots)
     stage.script(R, "place", "automatic-chain", REPO / "scripts/indochine100k/automatic_rerun_561.py", MAIN,
                  [W / "automatic-rerun-561.json"], roots)
