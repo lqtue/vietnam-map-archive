@@ -1,4 +1,4 @@
-# Supplementary material: External evidence finds, blind tests measure
+# Supplementary material: What fit residuals miss
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 

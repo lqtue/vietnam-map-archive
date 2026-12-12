@@ -1,4 +1,4 @@
-# External evidence finds, blind tests measure: positional error in the georeferenced Indochina 1:100,000 series
+# What fit residuals miss: positional error in the georeferenced Indochina 1:100,000 series
 
 Lê Quang Tuệ (Vietnam Map Archive)
 
