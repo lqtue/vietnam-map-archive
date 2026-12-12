@@ -221,3 +221,11 @@ v5 accepts no planted wrong cell and fixes no sheet the typing contradicts, but 
 - **Expected:** longitude of the catalogue corner (profile's Bonne projection, Paris grades).
 - **Rule:** a grade reading counts only within 1.0 g of the expected value (misreads like 3/5 are ignored, as v5 ignores K values beyond two cells). Within 0.05 g it fixes the across axis; between 0.05 and 1.0 g it is a disagreement. It never fixes the up axis. The rest is v6.
 - **Checks (development):** (1) exhaustive plants on the typed sets: 0 accepted; (2) plants on run v0.3's 196 sheets (12 per sheet): 0 accepted; (3) no v5-fixed sheet turns into a disagreement except where the print really contradicts the catalogue (to be listed). If (1) or (2) fails, v7 is dropped.
+
+### v7 result (12 Dec, development, run once): FAIL by its written rule; dropped unless Tuệ changes the check
+- Typed sets: 1 plant accepted (GPU set, Bao-Lac (E) [0, -2]). Run v0.3: 8 plants accepted. **Total 9 → FAIL as written.**
+- **What the 9 are:** every one lands on the cell the print supports, not a wrong cell.
+  - Run v0.3: the 7 sheets whose print already contradicts the catalogue (3 swapped half pairs, Kralanh (E)) plus Cao-Bang (W); each accepted plant is the catalogue moved to where the print's K and grade labels put it. The plant check assumes the catalogue is right, which fails exactly on these sheets.
+  - Bao-Lac (E): the typed sets store km values unsigned, so west of the origin the "expected" longitude is wrong; the accepted plant is the true signed cell.
+- Coverage gain is small: run v0.3 5 sheets (Quang Tri (W), Phong-Saly (E), Viêt-Trì (W), Borikhane (W), Borikhane (E)) decline → fixed, 1 new disagreement (Cao-Bang (W)). On the typed sets v7 loses 1-3 sheets per set to the unsigned-value artifact.
+- **Side finding:** the grade labels independently confirm the 3 swapped half pairs and put Kralanh (E) two cells (75 km) west of its catalogue cell, as its K label does.
