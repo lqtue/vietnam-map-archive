@@ -201,3 +201,8 @@ Tuệ typed 58 crops (median 2.4 s); the 4 repeats match the v3 test exactly. GP
 | Fixed sheets your typed values contradict (v2, v3, GPU sets) | n/a | n/a | 0 |
 
 v5 accepts no planted wrong cell and fixes no sheet the typing contradicts, but it fixes far fewer sheets: 61% overall, and only 44% on the three blind sets (46 of 104 readable), against 70% or more before. The fallback and the mirror zone were carrying many sheets. These numbers are development: the plants shaped v5.
+
+### GPU test: Pnom Koulen (E) settled (12 Dec)
+- **CPU read of the 4 crops of Ban Sot (E) and Pnom Koulen (E)** (43 s, frozen settings on CPU): Pnom Koulen top-right reads "350K" twice, the same as the GPU. Ban Sot top-right: the CPU reads "150" where the GPU read a stray "50"; v3 on the CPU text accepts 150 / 150 from bare numbers; v5 declines both.
+- **Third look (Tuệ, 3 crops, Pnom Koulen hidden among 2 typed fillers):** Pnom Koulen top-right typed 150 / 350 (first entry 150 / 550); both fillers typed the same as before. **The first entry was a slip; the reader was right.**
+- **GPU test, settled:** 0 wrong sheets; it still **fails** on the planted Ban Sot (E) cell, which is a fault in the v3 rules, fixed in v5 (development only).
