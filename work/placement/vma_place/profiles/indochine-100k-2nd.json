@@ -1,0 +1,15 @@
+{
+ "series": "indochine-100k-2nd",
+ "title": "Carte de l'Indochine 1:100,000, 2nd edition (1947-59)",
+ "status": "tested: router held-out 19 of 21 harm sheets, 3.7% false flags",
+ "grid": {"projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
+          "cell_km": [37.5, 50.0], "false_origin_km": null},
+ "shift_m": [514.0, -27.0],
+ "readers": {"margin": true, "assembly_diagram": true, "ticks": true, "corner_values": false},
+ "checks": {"S3_corner_declined": "route", "S10_opposite_sides_pct": 0.45, "S11b_shape_vs_record_pct": 2.0,
+            "S12_tick_min_failed": 2, "S6_grid_ruler": "route", "S7_diagram_cell": "route",
+            "join": "warn (not validated)", "relief_far_m": 250},
+ "frozen_at": {"router": "flag7_561.py (run 7, cut-offs from nested CV, 05b22e2d)", "warnings": "3fdb642b"},
+ "runner": "vma_place.route_561:run",
+ "gate": "route-561"
+}
