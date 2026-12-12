@@ -183,3 +183,21 @@ Tuệ typed 58 crops (median 2.4 s); the 4 repeats match the v3 test exactly. GP
 - **The earlier "0 planted fixes" understated v3.** Each blind test planted one random neighbour per sheet; trying every neighbour finds 9 real wrong cells v3 accepts (0.4%), most through one token serving both axes. v4 removes 8 of the 9 for a loss of 4 + 2 + 2 fixed sheets.
 - **The last real one is the bare-number fallback.** Ban Sot (E) top-right (GPU text) reads "150", "150" and a stray "50": the fallback takes the bare 50 as the up value of the cell 100 km south.
 - **Mirror cells (12) cannot be told apart by any reader of these numbers.** The 1st edition prints km values without a sign, so the cell at y = +50 and the one at y = −50 print the same labels. Telling them apart needs another witness (the grade ticks, the catalogue, the sheet's place names). This is a limit of the print, not of the reader, but the bar as written counts them.
+
+## Reader v5 (12 Dec, development; Tuệ's "ok 1"; checked on the same plants that shaped it)
+- **Change 1:** no fallback for numbers read without their K. Only K-marked values count.
+- **Change 2 (mirror zone):** a corner whose value on an axis is within one step of the origin line (0 < |value| ≤ 37.5 across, ≤ 50 up) cannot agree; it declines. The catalogue cannot break this tie, as first proposed: in the plant model the catalogue is the thing that is wrong, so a mirror misfile and the catalogue say the same.
+- v4's one-number-one-axis rule stays.
+- **Reported:** planted fixes (mirror and real) and cells fixed per set, beside v3 and v4. Because these plants shaped v5, the numbers are development, not a test. The fresh test is the next series.
+
+### v5 result (development, 12 Dec; `work/indochine-100k/km-plant5-325.json`)
+
+| | v3 | v4 | v5 |
+|---|---|---|---|
+| Real wrong cells accepted (of 2,676 plants) | 9 | 1 | **0** |
+| Mirror cells accepted | 12 | 12 | **0** |
+| Sheets fixed: development / v1 / v2 / v3 / GPU sets | 85 / 31 / 27 / 29 / 21 | 81 / 29 / 27 / 27 / 21 | 68 / 21 / 14 / 17 / 15 |
+| Sheets fixed, all 223 | 193 (87%) | 185 (83%) | **135 (61%)** |
+| Fixed sheets your typed values contradict (v2, v3, GPU sets) | n/a | n/a | 0 |
+
+v5 accepts no planted wrong cell and fixes no sheet the typing contradicts, but it fixes far fewer sheets: 61% overall, and only 44% on the three blind sets (46 of 104 readable), against 70% or more before. The fallback and the mirror zone were carrying many sheets. These numbers are development: the plants shaped v5.
