@@ -1,6 +1,6 @@
 <!--
   ExploreOpacityButton.svelte — the phone's opacity control for the sheet on top:
-  one button at the bottom right of the map, above the quick-actions bar. Each
+  one icon button at the bottom right of the map, above the quick-actions bar. Each
   tap steps to the next preset, 100 → 75 → 50 → 25 → 100 (owner, 13 Dec: a
   slider is hard to drag on a phone). A value set elsewhere steps to the next
   preset below it.
@@ -27,14 +27,25 @@
   }
 </script>
 
+<!-- Icon only (owner, 13 Dec: no number). The front sheet is drawn at the
+     current opacity over the one behind it, and four bars fill like a signal
+     meter, one per preset. The number stays in the accessible name. -->
 <button
   type="button"
   class="opacity-btn"
   aria-label="{$t('Sheet opacity')} {pct}%"
+  title="{$t('Sheet opacity')} {pct}%"
   on:click={() => layersStore.setOpacity(layerId, nextPreset(opacity))}
 >
-  <span class="swatch" style:--fill="{pct}%" aria-hidden="true"></span>
-  <span class="pct" aria-hidden="true">{pct}%</span>
+  <svg class="sheets" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+    <rect class="behind" x="2" y="2" width="17" height="17" rx="2" />
+    <rect class="front" x="9" y="9" width="17" height="17" rx="2" style:fill-opacity={opacity} />
+  </svg>
+  <span class="meter" aria-hidden="true">
+    {#each PRESETS.slice().reverse() as step (step)}
+      <span class="bar" class:on={opacity >= step - 0.01} style:--h="{step * 100}%"></span>
+    {/each}
+  </span>
 </button>
 
 <style>
@@ -55,7 +66,7 @@
     gap: 0.5rem;
     box-sizing: border-box;
     height: 48px;
-    padding: 0 0.9rem 0 0.7rem;
+    padding: 0 0.85rem 0 0.7rem;
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-thin);
@@ -72,19 +83,37 @@
     outline: 2px solid var(--sb-accent);
     outline-offset: 2px;
   }
-  /* A small square filled from the bottom to the current opacity. */
-  .swatch {
-    width: 1.25rem;
-    height: 1.25rem;
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
-    background: linear-gradient(to top, var(--sb-accent) var(--fill), transparent var(--fill));
+  .sheets {
+    flex: none;
+    overflow: visible;
   }
-  .pct {
-    min-width: 4ch;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    font-size: var(--text-sm);
-    font-weight: var(--font-extrabold);
+  /* Today's map, behind: an outline. */
+  .behind {
+    fill: var(--sb-card-bg);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+  }
+  /* The old sheet, in front, filled at the current opacity. */
+  .front {
+    fill: var(--sb-accent);
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .meter {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 20px;
+  }
+  .bar {
+    width: 5px;
+    height: var(--h);
+    border: 1.5px solid currentColor;
+    border-radius: 1px;
+    box-sizing: border-box;
+  }
+  .bar.on {
+    background: currentColor;
   }
 </style>

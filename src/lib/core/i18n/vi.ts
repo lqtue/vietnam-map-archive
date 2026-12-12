@@ -575,6 +575,7 @@ export const vi: Record<string, string> = {
   'Centre the map on where you are and list the maps that cover it.':
     'Đưa bản đồ về nơi bạn đang đứng và liệt kê các bản đồ bao phủ nơi đó.',
   'Tap to see quick actions': 'Chạm để xem thao tác nhanh',
+  'Tap to hide quick actions': 'Chạm để ẩn thao tác nhanh',
   'Tap to go back to quick actions': 'Chạm để quay lại thao tác nhanh',
   'Quick actions': 'Thao tác nhanh',
   'Find maps': 'Tìm bản đồ',

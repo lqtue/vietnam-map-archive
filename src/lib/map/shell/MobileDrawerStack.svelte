@@ -185,7 +185,7 @@
         </button>
       {:else}
         <button type="button" class="quick-bar" aria-expanded={quickShown} on:click={toggleQuick}>
-          <span>{$t('Tap to see quick actions')}</span>
+          <span>{quickShown ? $t('Tap to hide quick actions') : $t('Tap to see quick actions')}</span>
           <QuickIcon name={quickShown ? 'chevron-down' : 'chevron-up'} size={18} />
         </button>
       {/if}
