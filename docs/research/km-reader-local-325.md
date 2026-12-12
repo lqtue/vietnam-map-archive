@@ -61,3 +61,25 @@ Judged per sheet: the cell is fixed when at least one corner agrees on both axes
 - One fault found and fixed during development: when both printed values are equal (150 / 150), the bare fallback
   took a stray number; the fallback now runs only if no K-marked candidate was seen.
 - **Not yet tested.** The 44 blind crops are spent (v1 was scored on them). v2 needs a fresh blind set.
+
+## Fresh blind test of v2 (rule, 12 Dec, written before the draw)
+**A disclosure about the v1 test above:** 29 of its 44 crops came from sheets that were also development sheets
+(the same corner crops). The labels were Tuệ's blind typing and v1 was never tuned on them, but the images were not
+fresh. This test fixes that.
+- **Population:** the 107 live 1st-edition sheets used neither in development (`offgrid-325/printkm`) nor in the first
+  blind test. **Sample:** 40, `random.Random(20261212).sample` over the sorted ids (`km_read_blind2_325.py draw`).
+- **Crops:** both top corners of each sample sheet (80 crops), cut at the live corner with the same box as before
+  (800 x 260/280 full-resolution px), tiles host only. Expected km from the live corner's ground position, rounded to the
+  printed lattice (checked: matches all 186 ordinary development corners; false-origin sheets follow the print).
+- **Repeats (in place of edited plants):** 4 crops Tuệ already typed in the first test, shuffled in, not marked. They
+  measure typing consistency.
+- **The page** shows only the crop; never a model value, sheet name, cell or file name. Keys: type "across up", Enter;
+  `n` = no km label in the crop; `u` = can't read.
+- **Score (once, after the sitting, v2 frozen at commit d9a46b49):** per sheet, v2's verdict on its two crops.
+  - **Wrong accept:** v2 accepts a value on a crop that differs from Tuệ's readable typed value there (order-insensitive),
+    or v2 fixes a cell that Tuệ's typed values contradict.
+  - **Planted:** each sample sheet asked again with a neighbouring cell (x +-37.5 or y +-50, seed 20261213): v2 must
+    not fix it.
+  - **Coverage:** sheets v2 fixes, out of sheets where Tuệ typed at least one readable pair.
+- **Bars:** 0 wrong accepts (one-sided 95% bound reported) and 0 planted fixes; coverage at least 70%.
+  Pass: v2 replaces Claude's read on the 1st edition. Coverage fail with no wrong accepts: used where it answers.
