@@ -1,0 +1,42 @@
+# 1st-edition packaged run (plan and rule, 12 Dec 2026, written before any 1st-edition routing number is computed)
+
+Goal: the same shape as the 2nd-edition run (`vma-place run-561`): place what the machine can place safely, route the
+rest to a person with reasons, and measure the routing on sheets that never tuned it. Nothing goes live.
+
+## What the 1st edition has, and lacks
+- **No assembly diagram** and too few readable ticks, so the 2nd-edition misfile checks (S7, S12) cannot run.
+  Its cell comes from the **printed corner values** (km and grade), already read for every sheet (cached model reads;
+  139 of 140 agree with the grid; blind check 1 of 40 disagreed, and the model was right). Not local or free: a gap
+  for new series, not for this run.
+- **Corners:** the 9 Dec finder (`corner-audit-325/audit.json`, frozen; the one scored in the paper's no-operator
+  rerun) answers 391 of 872 corners. Per sheet (218): 4 corners 23, 3 corners 42, 2 corners 56, 1 corner 61, none 36.
+- **Reference positions:** the live 1st edition after the 7 Dec write (`first-325/live-after-write-2026-12-07.json`,
+  218 sheets, corners looked at by Tuệ). These are the labels; they were not used to build the finder's answers.
+
+## Stages
+1. **Corners:** cached finder answers. A sheet with fewer than 2 answered corners goes to a person (S3).
+2. **Cell:** from the cached printed-value reads (catalogue only checked).
+3. **Place:** 3-4 corners: affine fit, as in the paper's rerun. **2 corners (new, never scored): a similarity fit**
+   (scale, rotation, shift) in Bonne metres from the two corners, which fixes the other two corners from the known
+   cell; then the same fit.
+4. **Shift:** +514 / -27 m (the automatic relief value; it did as well as the operator's on this edition).
+5. **Route** (cut-offs frozen from the 2nd edition, never tuned here):
+   - S3: fewer than 2 answered corners.
+   - S11b: with 3-4 corners, frame height/width off the recorded cell by more than 2%, pixel aspect k = 1.0055 (2nd edition).
+   - S10: with 4 corners, opposite sides differ by more than 0.45%.
+   - S14 (new): pixels per km from the answered corners off the edition median (median over this run's own placed
+     sheets, no labels used) by more than 2%.
+
+## Labels and measures
+- **Harm:** a placed sheet whose automatic position is more than 50 m from the reference at the four corners or the
+  centre (both with the same shift).
+- Report: coverage (sheets placed and not routed, of 218); routed by reason; catch of harm among placed sheets;
+  false flags among unharmed placed sheets; the same split for 3-4-corner and 2-corner sheets.
+- Blind check: on the 20 blind sheets of the paper (`grid-test-325`), median error over sheets placed and not routed,
+  against the reference on the same sheets.
+
+## Bars (a fresh test of the routing; the finder may have seen some sheets during its own tuning)
+- **Pass:** catch >= 80% of harmed placed sheets; false flags <= 10%; blind median within 30 m of the reference.
+- **Kill (routing):** false flags > 20% or catch < 50%. **Kill (2-corner fallback):** its sheets harmed at more than
+  twice the rate of 3-4-corner sheets, or its blind sheets worse than the reference by more than 50 m.
+- Score once. No cut-off changes after scoring; a failed signal is reported, and any new version needs another set.
