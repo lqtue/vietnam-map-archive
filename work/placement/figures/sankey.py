@@ -61,13 +61,13 @@ sankey(a2, {
     "Cell not fixed by reader v5: to a person": (2, ORANGE), "Print contradicts catalogue: to a person": (2, ORANGE),
     "Too few corners: to a person": (2, ORANGE)},
     [("Live sheets", "3-4 corners", 215), ("Live sheets", "2 corners", 2), ("Live sheets", "0 or 1 corner", 1),
-     ("3-4 corners", "Placed automatically", 107),
-     ("3-4 corners", "Frame checks: to a person", 29), ("2 corners", "Frame checks: to a person", 1),
-     ("3-4 corners", "Cell not fixed by reader v5: to a person", 72), ("2 corners", "Cell not fixed by reader v5: to a person", 1),
+     ("3-4 corners", "Placed automatically", 111),
+     ("3-4 corners", "Frame checks: to a person", 16), ("2 corners", "Frame checks: to a person", 1),
+     ("3-4 corners", "Cell not fixed by reader v5: to a person", 81), ("2 corners", "Cell not fixed by reader v5: to a person", 1),
      ("3-4 corners", "Print contradicts catalogue: to a person", 7),
      ("0 or 1 corner", "Too few corners: to a person", 1)],
-    "1st edition: run v0.3 with corner finder v2 and reader v5 (12 Dec, development)",
-    "107 placed automatically, 111 to a person. Each sheet counted at the first check that stops it. The 7 contradictions are 3 half-sheet "
+    "1st edition: run v0.4 (corner finder v2, reader v5, scale check for two scan batches) (12 Dec, development)",
+    "111 placed automatically, 107 to a person. Each sheet counted at the first check that stops it. The 7 contradictions are 3 half-sheet "
     "pairs swapped in the catalogue (the live site has them right) and Kralanh (E). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
 fig.tight_layout(h_pad=4)
 fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-12.png"), dpi=150, bbox_inches="tight")

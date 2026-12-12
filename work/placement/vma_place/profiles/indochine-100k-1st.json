@@ -1,7 +1,7 @@
 {
  "series": "indochine-100k-1st",
  "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
- "status": "development: v0.3 = v0.2 with corner finder v2",
+ "status": "development: v0.4 = v0.3 with S14 accepting two scan batches",
  "grid": {
   "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
   "cell_km": [
@@ -44,7 +44,12 @@
   "S11b_shape_vs_record_pct": 2.0,
   "S11b_pixel_aspect": 1.0055,
   "S14_px_per_km_vs_median_pct": 2.0,
-  "S15_reader_cell": "route unless v5 fixes the catalogue cell"
+  "S15_reader_cell": "route unless v5 fixes the catalogue cell",
+  "S14_scan_px_per_km": [
+   117.9,
+   121.5
+  ],
+  "S14_note": "amended 12 Dec after seeing run v0.3 (Tuệ's ok): two scan batches, pass within 2% of either"
  },
  "frozen_at": {
   "plan": "0469b709"

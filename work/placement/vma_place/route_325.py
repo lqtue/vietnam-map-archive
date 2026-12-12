@@ -94,7 +94,8 @@ def checks(s, ok, med_ppk):
         pairs = [(d("NW", "NE"), d("SW", "SE")), (d("NW", "SW"), d("NE", "SE")), (d("NW", "SE"), d("NE", "SW"))]
         if max(abs(a - b) / ((a + b) / 2) for a, b in pairs) * 100 > P["checks"]["S10_opposite_sides_pct"]: sig.append("S10 opposite sides")
     ppk = [x / (w_km / 1000) for x in ws] + [x / (h_km / 1000) for x in hs]
-    if ppk and med_ppk and abs(np.mean(ppk) / med_ppk - 1) * 100 > P["checks"]["S14_px_per_km_vs_median_pct"]: sig.append("S14 scale vs edition")
+    modes = P["checks"].get("S14_scan_px_per_km") or [med_ppk]
+    if ppk and med_ppk and min(abs(np.mean(ppk) / m - 1) for m in modes) * 100 > P["checks"]["S14_px_per_km_vs_median_pct"]: sig.append("S14 scale vs edition")
     return sig
 
 def run(root: Path) -> Run:

@@ -175,9 +175,10 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (run v0.3, 12 Dec, development, corner finder v2): of 218 sheets, 107 are placed
-automatically and 111 go to a person: 1 has fewer than 2 corners, 30 fail the frame checks, 73 have a cell reader v5
-will not fix, and 7 have a print that contradicts the catalogue (3 swapped half pairs, plus Kralanh (E)). Both charts
+caught, 3.7% false flags). 1st edition (run v0.4, 12 Dec, development, corner finder v2, scale check for two scan batches): of 218 sheets,
+111 are placed automatically and 107 go to a person: 1 has fewer than 2 corners, 17 fail the frame checks, 82 have a
+cell reader v5 will not fix, and 7 have a print that contradicts the catalogue (3 swapped half pairs, plus Kralanh (E),
+confirmed by Tuệ's look). Both charts
 show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
@@ -386,8 +387,8 @@ flowchart LR
   its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
   misfile checks have no fresh-series test; the join check fails its own test.
-- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.3 places 107 and
-  routes 111, with corner finder v2 and corner-value reader v5. It found 3 pairs of half sheets swapped in the
+- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.4 places 111 and
+  routes 107, with corner finder v2 and corner-value reader v5. It found 3 pairs of half sheets swapped in the
   catalogue, which the live site already has right, and flags Kralanh (E) (NE prints 225 K, catalogue says 150). The run
   is development: the harm definition is still open, and the cell reader is now the main limit. Corner finder v2 also
   shows that about 5% of live 1st-edition corners sit 12-33 px (100-270 m) from the map corner.

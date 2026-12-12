@@ -1,0 +1,34 @@
+{
+ "created": "2026-12-12T22:23:14",
+ "inputs": {
+  "reference (live, Tuệ's corners)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/first-325/live-after-write-2026-12-07.json",
+   "sha256": "630d6f52232f2c1a60a15b10fb34251ae2882d270d7fd5a274ca25dbc4a28438"
+  },
+  "corners: corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corner-audit-325/model-v2/corners-all.json",
+   "sha256": "807f294e5f1223ad1d9df6f444748c3c039bac84b3a2003b23eac92722fcd7ed"
+  },
+  "catalogue boxes (record size)": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/grid-325/halves.geojson",
+   "sha256": "a95ef48f9235ba7b616667e3ded28f115b4f31d04addb5ce4ae324f1b2de140e"
+  },
+  "blind points": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-test-325/points.json",
+   "sha256": "b6b781f14065a8eff2c25327f9308ce99da6365bd44c998648b97c13d51ea970"
+  },
+  "cell (local reader v3)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/cells-325.json",
+   "sha256": "f3a9340b1f8c4bbbe76b4232322a59e4552313c6792d4f112e946299ccb43287"
+  }
+ },
+ "outputs": {
+  "work/placement/runs/indochine-100k/2026-12-12-route325-v3corners/routing.json": {
+   "stage": "route",
+   "component": "route-325",
+   "version": "0.2.0",
+   "sha256": "e9a157f056267cfce1ca132dfdea053af533dd3a8c7a476cb7acdae2fb58a64f"
+  }
+ },
+ "gates": {}
+}

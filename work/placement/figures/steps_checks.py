@@ -65,12 +65,12 @@ draw(a1, 359, [
      "(about 200 m).")
 draw(a2, 218, [
         ("Find the corners", "at least 2 corners?\n(S3; finder v2)", 1, "0 or 1 corner found", True),
-        ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 30, "not scored for harm", True),
-        ("Read the cell", "reader v5 fixes the\ncatalogue cell? (S15)", 80, "73 not read,\n7 print contradicts catalogue", True),
+        ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 17, "not scored for harm", True),
+        ("Read the cell", "reader v5 fixes the\ncatalogue cell? (S15)", 89, "82 not read,\n7 print contradicts catalogue", True),
         ("Place the sheet", "3-4 corners, or the\n2-corner fallback", 0, None, True)],
-     "placed\nautomatically", "1st edition: run v0.3 with corner finder v2 and reader v5 (12 Dec, development)",
+     "placed\nautomatically", "1st edition: run v0.4 (12 Dec, development)",
      "Corner finder v2 answers 97% of corners (test: 7 of 382 wrong after blind clicks, bound 3.4%), so only 1 sheet stops at the corners "
-     "(97 before). Of the 107 placed, 102 have 4 corners and 5 have 3. The cell reader is now the main stop. Harm is not scored: "
+     "(97 before). Of the 111 placed, 106 have 4 corners and 5 have 3. The scale check now accepts both scan batches (117.9 and 121.5 px/km; changed after seeing run v0.3). The cell reader is now the main stop. Harm is not scored: "
      "the definition for this edition is still open.")
 fig.tight_layout(h_pad=3)
 fig.savefig(__file__.replace("steps_checks.py", "steps-checks-2026-12-12.png"), dpi=150, bbox_inches="tight")

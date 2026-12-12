@@ -77,3 +77,6 @@ Not scored: the harm definition for this edition is still open (v0.1 KILL measur
 - Run `runs/indochine-100k/2026-12-12-route325-v3corners`, verify passes. **Placed 107** (102 with 4 corners, 5 with 3), **to a person 111**: corners 1, frame 30 (S14 18, S10 8, S11b 6; Ron (W), the model's 140 px miss, is caught by S10), cell not read 73, print contradicts catalogue 7.
 - New contradiction: **Kralanh (E)**, NE corner prints 225 K across where the catalogue cell gives 150 (NW declines). Live sits in the catalogue cell. Not judged; goes to a person.
 - Placed vs live: median 29 m, 5 over 200 m, max 323 m. Not harm (definition still open).
+
+## Run v0.4 (12 Dec, development; Tuệ's "ok"; S14 changed after seeing run v0.3)
+- S14 now passes a sheet within 2% of either scan scale seen in the edition: 117.9 or 121.5 px/km (was: within 2% of the median). Reason: 15 sheets come from a second scan batch at 121.5 px/km with sound frames (`docs/research/corner-finder2-325.md`, frame-stop look).
