@@ -1,6 +1,6 @@
 """Each processing step with its check (a gate). Sheets that pass a gate go right to the next step; sheets it stops go
 down to a person. 2nd edition: packaged run 2026-12-12-route561, each sheet counted at the first gate that stops it;
-'wrong' = automatic placement >50 m off or in the wrong cell (in-sample). 1st edition: corner-audit-325, planned."""
+'wrong' = automatic placement >50 m off or in the wrong cell (in-sample). 1st edition: run 2026-12-12-route325-v5."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -64,12 +64,13 @@ draw(a1, 359, [
      "19 of 21 with 3.7% false flags). After the last step, a blind test on a random sample measures the error that remains "
      "(about 200 m).")
 draw(a2, 218, [
-        ("Find the corners", "at least 2 corners?", 97, "0 or 1 corner found", True),
-        ("Place from corners", "3-4 corners, or\n2-corner fallback passes?", 56, "2 corners; back only if\nthe fallback passes its test", True),
-        ("Measure the frame", "sides match, shape fits?", 0, None, False),
-        ("Read the cell", "printed values agree?", 0, None, False)],
-     "to normal\nplacement", "1st edition: planned run (not scored)",
-     "Corners from the frozen finder (corner-audit-325). The 2-corner fallback has not been tested yet, so its 56 sheets are "
-     "shown with the person for now. The frame and cell checks have not been run on this edition.")
+        ("Find the corners", "at least 2 corners?\n(S3)", 97, "0 or 1 corner found", True),
+        ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 9, "not scored for harm", True),
+        ("Read the cell", "reader v5 fixes the\ncatalogue cell? (S15)", 46, "40 not read,\n6 print contradicts catalogue", True),
+        ("Place the sheet", "3-4 corners, or the\n2-corner fallback", 0, None, True)],
+     "placed\nautomatically", "1st edition: run v0.2 with reader v5 (12 Dec, development)",
+     "Of the 66 placed, 37 have 3 or 4 corners and 29 use the 2-corner fallback, which passed its own check. The 6 contradictions are 3 "
+     "half-sheet pairs swapped in the catalogue; the live site already has them right. Reader v5 accepted 0 of 2,676 planted wrong cells "
+     "(development). Harm is not scored: the definition for this edition is still open.")
 fig.tight_layout(h_pad=3)
 fig.savefig(__file__.replace("steps_checks.py", "steps-checks-2026-12-12.png"), dpi=150, bbox_inches="tight")

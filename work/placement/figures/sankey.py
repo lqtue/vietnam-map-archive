@@ -1,5 +1,5 @@
 """Sankey of sheets through vma-place. 2nd edition: packaged run 2026-12-12-route561 (first stage that stops a sheet;
-harm = would be placed wrong, run 7 in-sample). 1st edition: frozen corner finder coverage (corner-audit-325), planned."""
+harm = would be placed wrong, run 7 in-sample). 1st edition: run 2026-12-12-route325-v5 (reader v5 cell step), first stage that stops a sheet."""
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -56,13 +56,18 @@ sankey(a1, {
     "3.7% false flags. The 12 drafts stop before reading, because the catalogue gives them an odd size, and go to a person.", 1 / 470, GAP=0.075)
 sankey(a2, {
     "Live sheets": (0, BLUE),
-    "3-4 corners": (1, GREEN), "2 corners": (1, GREY), "1 corner": (1, ORANGE), "No corner": (1, ORANGE),
-    "Normal placement, then routing": (2, GREEN), "2-corner fallback (untested)": (2, GREY), "To a person": (2, ORANGE)},
-    [("Live sheets", "3-4 corners", 65), ("Live sheets", "2 corners", 56), ("Live sheets", "1 corner", 61), ("Live sheets", "No corner", 36),
-     ("3-4 corners", "Normal placement, then routing", 65), ("2 corners", "2-corner fallback (untested)", 56),
-     ("1 corner", "To a person", 61), ("No corner", "To a person", 36)],
-    "1st edition, planned run (not scored)",
-    "Corners from the frozen finder (corner-audit-325). The fallback places 2-corner sheets only if it passes its own test; the "
-    "routing checks will then send some of the 65 to a person too. The cell comes from the printed corner values (local reader under test).", 1 / 260)
+    "3-4 corners": (1, GREEN), "2 corners": (1, GREEN), "0 or 1 corner": (1, ORANGE),
+    "Placed automatically": (2, GREEN), "Frame checks: to a person": (2, ORANGE),
+    "Cell not fixed by reader v5: to a person": (2, ORANGE), "Print contradicts catalogue: to a person": (2, ORANGE),
+    "Too few corners: to a person": (2, ORANGE)},
+    [("Live sheets", "3-4 corners", 65), ("Live sheets", "2 corners", 56), ("Live sheets", "0 or 1 corner", 97),
+     ("3-4 corners", "Placed automatically", 37), ("2 corners", "Placed automatically", 29),
+     ("3-4 corners", "Frame checks: to a person", 5), ("2 corners", "Frame checks: to a person", 4),
+     ("3-4 corners", "Cell not fixed by reader v5: to a person", 21), ("2 corners", "Cell not fixed by reader v5: to a person", 19),
+     ("3-4 corners", "Print contradicts catalogue: to a person", 2), ("2 corners", "Print contradicts catalogue: to a person", 4),
+     ("0 or 1 corner", "Too few corners: to a person", 97)],
+    "1st edition: run v0.2 with corner-value reader v5 (12 Dec, development)",
+    "66 placed automatically, 152 to a person. Each sheet counted at the first check that stops it. The 6 contradictions are 3 half-sheet "
+    "pairs swapped in the catalogue (the live site has them right). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
 fig.tight_layout(h_pad=4)
 fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-12.png"), dpi=150, bbox_inches="tight")

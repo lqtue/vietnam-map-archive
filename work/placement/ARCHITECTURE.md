@@ -176,8 +176,7 @@ cell checks. Of those 33, 21 would have been placed wrong (13 caught by the fram
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
 caught, 3.7% false flags). 1st edition (run v0.2, 12 Dec, development): of 218 sheets, 66 are placed automatically
 and 152 go to a person: 97 have fewer than 2 corners, 42 have a cell reader v5 will not fix, 6 have a print that
-contradicts the catalogue (3 swapped half pairs), and 9 fail the frame checks. The chart above shows the plan, not
-this run. Figure script: `figures/sankey.py`.
+contradicts the catalogue (3 swapped half pairs), and 9 fail the frame checks (both charts show this run). Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
 
