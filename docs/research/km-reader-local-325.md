@@ -126,3 +126,14 @@ Tuệ typed all 84 crops (51 values, 33 "no label"; median 2.3 s). The 4 repeats
   v3 accepted 37.5 / 200 on a crop Tuệ now calls unlabelled (its OCR read "37K500"); counted, not hidden.
 - **Settled against the print: 0 wrong sheets in 40 (one-sided 95% bound 7.2%), 0 planted fixes, coverage 72.5%: v3
   passes both bars** with this third look, as the v1 result was settled by its third look. As first scored: FAIL.
+
+## The same reader on a Colab GPU (12 Dec): not identical, so it is a different reader
+Tuệ asked to move the reading off the laptop (about 10 s per crop on the 8 GB Mac). The frozen v3 settings (server
+models, x3, contrast, 3 angles) ran on a Colab T4 with PaddlePaddle-GPU 3.3.1 / PaddleOCR 3.7.0: 396 crops in 191 s
+(0.5 s each). Job script and texts in `work/indochine-100k/km-cells-325/gpu/` (local). Test of sameness, on the 160
+labelled crops of the v2 and v3 tests and the 55 crops already read on the Mac:
+- **Identical text on 82 of 215 crops only; crop verdict differs on 9, sheet verdict on 6.** The GPU is not a copy of
+  the CPU reader, so the v3 test result does not carry over to it.
+- Against Tuệ's typed values the GPU reads were not worse: no wrong accept beyond the two typing slips both readers
+  share (settled by the third look); it agrees on 61 crops against the CPU's 59. These labels were already used, so
+  this is development evidence, not a test.
