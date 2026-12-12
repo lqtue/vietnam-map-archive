@@ -295,3 +295,19 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | L7014 frame checks | 38 sheets, 0 bad, 0 flagged, bound 7.6% | `work/benchmark/flag-l7014.json`; `scripts/placement/flag_l7014.py` | A |
 | Slip detection | 30 px 69%, 15 px 8% (run 6); 30 px x 8.5 m/px = 255 m | `plant-test6-561.json`; 2nd-edition m/px from §4 | A |
 | Table 7 moved to Supplement S8 | unchanged content | `supplement.md` S8 | - |
+
+## Draft 9.3 (12 Dec): round-4 fixes
+
+| Claim | Value | Source / rerun | Grade |
+|---|---|---|---|
+| Deflection at Phu Liên (EGM2008) | astronomic minus geodetic longitude -8.9" (steps 0.02-0.1 deg: -8.89 to -9.00") | `scripts/indochine100k/deflection_phulien.py` (station 20.8058 N, 106.6300 E, OSM, `osm-check-561.md` l. 150) | A (model) |
+| Records + Phu Liên term | 11.25 + 8.9 = 20.15"; 12.72 + 8.9 = 21.62" | arithmetic | A |
+| Longitude carried from Haiphong; 1930/33 radio fix at Phu Liên | | `docs/research/osm-check-561.md` l. 384-395 (Survey of India 1948, ch. II §4) | B (secondary) |
+| Network never adjusted; misclosures 1/6,000 scale, 30" azimuth | | `osm-check-561.md` l. 397 (Survey of India 1948, ch. II §4); page image not checked | B [CHECK page] |
+| The one first-edition disagreement among 140 | Kralanh (W) | `docs/research/place-61-325.md` l. 344 | A |
+| Sheets needed for the 600 m share bound < 20% | about 140 of 310 (hypergeometric, two-sided exact, k = 15%: n = 135 -> 20.0%, 140 -> 20.0%, 150 -> 19.4%); binomial gave 242 | scipy, 12 Dec (in review notes) | A |
+| Hours for 140 sheets | 51 min / 27 sheets x 140 = 264 min (about 4.5 h) | arithmetic | A (estimate) |
+| None of the 14 moved sheets drawn | P = 0.33 (hypergeometric, 12 eligible of 310, 27 drawn); 3 large: 0.76 | scipy, 12 Dec | A |
+| Mismatches alone over 600 m | p = 0.16 per point, 3-point sheet median off if >= 2 of 3: 3p^2(1-p)+p^3 = 0.069; x 27 = 1.9 | arithmetic | A (approx.) |
+| Constant angle vs metres | 17.65" = 538 m at 9 N, 502 m at 23 N: about +-18 m | arithmetic (30.87 m per arc-second x cos lat) | A |
+| Indian 1954 and Indian 1960 in modern datum tables | | NIMA TR8350.2 (2000), from memory | [CHECK before submission] |

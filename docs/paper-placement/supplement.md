@@ -119,6 +119,10 @@ worse, from 198 to 220 m, and failed its criterion.
 `osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,
 `blind-test-25k.md`.
 
+**Clarke 1880 read as WGS 84 (§7).** After seeing the north trend, we modelled one possible cause: our method reads Clarke 1880 coordinates as WGS 84. With a datum fixed at the Mirador, this substitution gives 0.32" per 100 km in the north (0.30-0.34 for an origin height of -30 to +30 m), close to the measured trend. Its size depends on how the substitution is modelled, so it remains a candidate, not an explanation.
+
+**Frame geometry (§7).** The printed frames are not exact parallelograms, although the published frames are. On the second edition, the printed corner lies a median of 12 m from the published one. On the first edition, a later review moved 153 corners on 73 of 218 sheets, some of which had been placed on the wrong line of the frame. We rebuilt both editions from the printed corners after the blind tests. The gaps between sheets became smaller, but the ground error did not clearly change (Supplement S6). These rebuilt versions are not published, and the figures in this paper do not refer to them.
+
 ## S7 Evaluation of automated georeferencing, all eight studies
 
 The full form of Table 1; column names as there.
@@ -149,3 +153,15 @@ The full form of Table 1; column names as there.
 | Ron (W) from grade crossings | 1st | failed: the page asked for a line outside the frame |
 | Automatic score for edge matching | both | failed: 52 of 81 good edges unscored, 12 of 29 wrongly flagged |
 | Survey keys transcribed by the model, checked yes or no | 1:25k | both planted errors accepted: not used as evidence |
+
+
+## S9 An earlier first-edition test
+
+Before the grid placement, a blind test drew 20 sheets from the 155 first-edition sheets then published from their grade lines. The same correction reduced the median point error from 512 to 177 m and was closer on 18 of 20 sheets, which met its criteria. The 90th percentile did not improve (995 to 1,015 m). With its unscorable sheets counted as not closer, the result was 18 of 25, which would have failed. The rule is in `docs/research/first-edition-325.md`.
+
+
+## S10 Pull toward the imagery window, and departures from the rules
+
+**Pull toward the imagery window (§5.3).** Because the imagery window follows a placement, the operator might be drawn toward it. We tested this after the fact. We regressed each point's error on the hidden displacement of its window. No test showed a pull toward the placement under test. On the second edition the estimate pointed away from it (slope -0.07, 95% interval -0.18 to 0.01). On the 1:25,000 series there was a small pull toward the uncorrected placement (0.09, 0.00 to 0.21), which works against the correction. This test cannot reach the unscorable sheets.
+
+**Departures from the rules (§7).** Four departures occurred. (1) The second-edition test stopped at 27 scored sheets. The rule required three more reserve sheets, but their images had not been prepared. The decision was recorded before any error was computed, and 27 exceeds the required minimum of 25. (2) On the 1:25,000 series, the rule allowed replacement only for an unreadable corner. Viet Tri (W) had one usable point and was replaced by Nam Dinh (W). If Viet Tri counts as not closer, the result is 10 of 11. (3) The 1:25,000 corner page was used although its single planted value error was accepted. The values came from a separate transcription, not from that page. (4) The author began the first-edition test without explicitly confirming its criteria. None of these departures changes a verdict.
