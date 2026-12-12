@@ -1,0 +1,150 @@
+<!--
+  SheetBadge.svelte — what is on the map, and the way to the same place in
+  another year.
+
+  With a sheet open the map fills the screen and nothing said which sheet it
+  was or when it was drawn. This pill names the top sheet (year first, which is
+  how the archive is read); tapping the name opens its details, and the arrows
+  step to the previous / next dated sheet of the same place — the sheets the
+  parent got from `placeMaps.ts`. The arrows are absent until that list is
+  known, and disabled at either end, so a reader sees both that there is more
+  and where it stops.
+
+  It sits at the top centre, between the zoom buttons (left) and the
+  compass / locate button (right); `inset` leaves those two their room.
+-->
+<script lang="ts">
+  import { t } from '$lib/core/i18n';
+  import { createEventDispatcher } from 'svelte';
+  import type { MapListItem } from '$lib/data/maps/types';
+
+  const dispatch = createEventDispatcher<{ details: void; step: { direction: -1 | 1 } }>();
+
+  /** The sheet on top of the stack. */
+  export let map: MapListItem | null = null;
+  /** Dated sheets either side of it in this place; null at an end or while unknown. */
+  export let previous: MapListItem | null = null;
+  export let next: MapListItem | null = null;
+  /** True once the place's sheets are known, so a missing neighbour means "end", not "not yet". */
+  export let known = false;
+
+  const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
+</script>
+
+{#if map}
+  <div class="badge-row">
+    <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
+      {#if known && (previous || next)}
+        <button
+          type="button"
+          class="step"
+          disabled={!previous}
+          aria-label={previous ? `${$t('Previous year')}: ${label(previous)}` : $t('Previous year')}
+          title={previous
+            ? `${$t('Previous year')}: ${label(previous)}`
+            : $t('No earlier map of this place')}
+          on:click={() => dispatch('step', { direction: -1 })}>‹</button
+        >
+      {/if}
+      <button
+        type="button"
+        class="name"
+        title={$t('Details of this sheet')}
+        on:click={() => dispatch('details')}
+      >
+        {#if map.year != null}<span class="year">{map.year}</span>{/if}
+        <span class="title">{map.name}</span>
+      </button>
+      {#if known && (previous || next)}
+        <button
+          type="button"
+          class="step"
+          disabled={!next}
+          aria-label={next ? `${$t('Next year')}: ${label(next)}` : $t('Next year')}
+          title={next ? `${$t('Next year')}: ${label(next)}` : $t('No later map of this place')}
+          on:click={() => dispatch('step', { direction: 1 })}>›</button
+        >
+      {/if}
+    </div>
+  </div>
+{/if}
+
+<style>
+  /* Full-width track, so the pill centres between the corner controls. */
+  .badge-row {
+    position: absolute;
+    top: 0.75rem;
+    left: 4rem;
+    right: 4rem;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .badge {
+    pointer-events: auto;
+    display: flex;
+    align-items: stretch;
+    max-width: 100%;
+    background: var(--sb-card-bg);
+    color: var(--sb-text);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-solid-xs);
+    overflow: hidden;
+  }
+  .badge button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .badge button:hover:not(:disabled) {
+    background: var(--sb-row-hover);
+  }
+  .step {
+    flex: none;
+    width: 2.5rem;
+    min-height: 2.5rem;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .step:disabled {
+    color: var(--sb-text-muted);
+    opacity: 0.4;
+    cursor: default;
+  }
+  .step:first-child {
+    border-right: var(--border-thin);
+  }
+  .step:last-child {
+    border-left: var(--border-thin);
+  }
+  .name {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    text-align: left;
+  }
+  .year {
+    flex: none;
+    font-weight: var(--font-extrabold);
+    color: var(--sb-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .title {
+    min-width: 0;
+    /* Two lines: a plan's name is most of what says which plan it is. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    font-weight: var(--font-bold);
+  }
+</style>

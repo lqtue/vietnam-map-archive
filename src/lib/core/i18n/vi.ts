@@ -559,4 +559,14 @@ export const vi: Record<string, string> = {
   'Click on sheet': 'Nhấp trên tờ bản đồ',
   'Could not load maps.': 'Không thể tải bản đồ.',
   'Could not load maps covering this spot.': 'Không thể tải bản đồ bao phủ vị trí này.',
+  'Sheet on the map': 'Tờ bản đồ đang hiển thị',
+  'Previous year': 'Năm trước',
+  'Next year': 'Năm sau',
+  'No earlier map of this place': 'Không có bản đồ nào sớm hơn của nơi này',
+  'No later map of this place': 'Không có bản đồ nào muộn hơn của nơi này',
+  'Details of this sheet': 'Chi tiết tờ bản đồ này',
+  'Maps of this place': 'Bản đồ của nơi này',
+  'Not now': 'Để sau',
+  'Centre the map on where you are and list the maps that cover it.':
+    'Đưa bản đồ về nơi bạn đang đứng và liệt kê các bản đồ bao phủ nơi đó.',
 };

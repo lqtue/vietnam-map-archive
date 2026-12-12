@@ -20,7 +20,7 @@
   import { get, writable } from 'svelte/store';
   import { layersStore } from '$lib/map/stores/layersStore';
   import { fetchMapSeries } from '$lib/data/maps/service';
-  import type { MapSeries } from '$lib/data/maps/types';
+  import type { MapListItem, MapSeries } from '$lib/data/maps/types';
   import { buildSeriesRows } from './seriesRows';
   import type { SeriesRow } from './seriesRows';
   import { getSupabaseContext } from '$lib/data/supabase/context';
@@ -35,6 +35,13 @@
   export let coverageLoading = false;
   export let coverageError = false;
   export let coveragePage = 1;
+  /**
+   * The sheets of the place the reader is looking at — the open sheet's, or the
+   * map's centre — oldest first (`placeMaps.ts`). They sit above the survey
+   * rows because "this city in another year" is what most readers come for;
+   * the surveys are the way into the rest of the archive.
+   */
+  export let placeMaps: MapListItem[] = [];
   // Admins/mods may browse draft maps in the viewer; everyone else is
   // capped to public/featured (mirrors /catalog's role gating).
   export let role: 'user' | 'mod' | 'admin' = 'user';
@@ -187,6 +194,18 @@
 </script>
 
 <div class="ebp">
+  {#if placeMaps.length > 1 && !typing}
+    <!-- Open on a phone, where this is the point of the Browse tab; shut in the
+         300px desktop rail, where the survey list is the main content. -->
+    <details class="place" open={!compact}>
+      <summary>
+        <strong class="title">{$t('Maps of this place')}</strong>
+        <span class="place-count">{placeMaps.length}</span>
+      </summary>
+      <ArchiveMapRows rows={placeMaps} on:pick on:remove />
+    </details>
+  {/if}
+
   <ul class="series">
     {#each visibleSeries as s (s.key)}
       {@const on = seriesOn.has(s.ref.mapId)}
@@ -386,6 +405,27 @@
     gap: 0.55rem;
     padding: 0.6rem 0.7rem 0.8rem;
     font-family: var(--sb-font-base);
+  }
+  .place summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.2rem 0 0.4rem;
+  }
+  /* A bare heading does not say it opens; the chevron turns with it. */
+  .place summary::after {
+    content: '▸';
+    margin-left: auto;
+    color: var(--sb-text-muted);
+  }
+  .place[open] summary::after {
+    content: '▾';
+  }
+  .place-count {
+    font-size: 0.75rem;
+    color: var(--sb-text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .head {
     display: flex;

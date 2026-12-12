@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
+  import { get } from 'svelte/store';
   import { page } from '$app/stores';
   import type Map from 'ol/Map';
 
@@ -52,6 +53,8 @@
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
+  import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
+  import { createPlaceMaps, neighbours } from '$lib/features/explore/placeMaps';
   import ExploreTour, { shouldShowTour } from '$lib/features/explore/ExploreTour.svelte';
   import type { MapListItem } from '$lib/data/maps/types';
   import {
@@ -191,6 +194,57 @@
   const handleInspectSeries = (event: CustomEvent<{ ref: SeriesRef; tab: 'info' | 'legend' }>) =>
     void inspection.inspectSeries(event.detail);
   onDestroy(inspection.destroy);
+
+  // ── Other maps of this place, by date ──────────────────────────
+  // One lookup per place (placeMaps.ts). Follows the sheet on top; with none
+  // open, the map's own centre, once the Browse pane can show it. Stepping
+  // through the years keeps the list: a neighbour already in it does not
+  // re-anchor the place on the neighbour's own (different) centre.
+  const place = createPlaceMaps();
+  onDestroy(place.destroy);
+  let placeFor = '';
+  $: if (mounted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
+    placeFor = activeOverlayMap.id;
+    if (!get(place).maps.some((m) => m.id === activeOverlayMap?.id)) place.load(activeOverlayMap);
+  }
+  $: if (mounted && !activeOverlayMapId && !hasDeeplink && (!isMobile || openDrawer === 'browse')) {
+    placeFor = '';
+    const { lng, lat } = get(mapStore);
+    place.loadAt([lng, lat]);
+  }
+  $: placeSheets = $place.maps;
+  $: placeKnown = !!activeOverlayMapId && placeSheets.some((m) => m.id === activeOverlayMapId);
+  // Neighbours that also hold the spot the reader is looking at, not just the
+  // first sheet's centre.
+  $: placeSteps = placeKnown
+    ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
+    : { previous: null, next: null };
+
+  /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
+  function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
+    // A refused add (the sheet is already on the stack) must not remove anything:
+    // swapping a sheet for nothing is worse than not swapping.
+    if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return false;
+    layersStore.removeOverlayByMapId(top.ref.mapId);
+    // The stack carries the id, the page the row: keep it for the Info tab.
+    runtime.remember(next);
+    syncMapParam(mapRef(next));
+    tallyMapOpen(next.id);
+    trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+    return true;
+  }
+  /** The badge's arrows: the camera stays put, as with the keys. */
+  function stepPlace(direction: -1 | 1): boolean {
+    const top = sheetOverlays[0];
+    const next = direction < 0 ? placeSteps.previous : placeSteps.next;
+    return !!top && !!next && swapTopSheet(top, next);
+  }
+  function openSheetDetails() {
+    inspectorTab = 'info';
+    if (isMobile) openDrawer = 'layers';
+    else rightSidebarCollapsed = false;
+  }
+
   let showLegendPoints = false;
   /** The spot a search hit sent us to, pulsed once so it is findable. */
   let focusPoint: { lng: number; lat: number } | null = null;
@@ -307,13 +361,14 @@
     gpsActive = true;
     requestTour();
   }
-  function chooseShowAll() {
+  /** `quiet`: the phone start, which takes the default view without a word and without the tour over it. */
+  function chooseShowAll(quiet = false) {
     choseMode = true;
     mode = 'all';
     gpsAllowed = false;
     gpsActive = false;
     mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM });
-    requestTour();
+    if (!quiet) requestTour();
   }
 
   // ── Sheet CTAs ─────────────────────────────────────────────────
@@ -390,17 +445,15 @@
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = await runtime.step(top.ref.mapId, e.key === 'ArrowLeft' ? -1 : 1);
+      const direction = e.key === 'ArrowLeft' ? -1 : 1;
+      // The same place first; the archive-wide year order only until the place is known.
+      if (placeKnown) {
+        stepPlace(direction);
+        return;
+      }
+      const next = await runtime.step(top.ref.mapId, direction);
       if (!next || $layersStore.overlays.find(isSheetLayer)?.id !== top.id) return;
-      // Add first, then drop the old one, so the map never renders bare. A
-      // refused add (the map is already
-      // on) must not remove anything: swapping a sheet for nothing is worse
-      // than not swapping.
-      if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return;
-      layersStore.removeOverlayByMapId(top.ref.mapId);
-      syncMapParam(mapRef(next));
-      tallyMapOpen(next.id);
-      trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+      swapTopSheet(top, next);
       return;
     }
 
@@ -515,6 +568,7 @@
         coverageLoading={$coverage.loading}
         coverageError={$coverage.error}
         coveragePage={$coverage.page}
+        placeMaps={placeSheets}
         on:nextCoverage={() => runtime.nextCoverage()}
         on:retryCoverage={() => runtime.resetCoverage()}
         {role}
@@ -631,6 +685,7 @@
           coverageLoading={$coverage.loading}
           coverageError={$coverage.error}
           coveragePage={$coverage.page}
+          placeMaps={placeSheets}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
           {role}
@@ -687,6 +742,14 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      <SheetBadge
+        map={activeOverlayMap}
+        previous={placeSteps.previous}
+        next={placeSteps.next}
+        known={placeKnown}
+        on:details={openSheetDetails}
+        on:step={(e) => stepPlace(e.detail.direction)}
+      />
       {#if choseMode && mode === 'location' && userPosition && !loading && !$coverage.error && matches.length === 0 && stackCount === 0}
         <ExploreSheet userLocation={userPosition} on:jumpToSaigon={jumpToSaigon} />
       {/if}
@@ -719,7 +782,10 @@
   </MapWorkspace>
 
   {#if !hasDeeplink}
-    <ExplorePrivacyNotice on:allow={chooseLocation} on:skip={chooseShowAll} />
+    <ExplorePrivacyNotice
+      on:allow={chooseLocation}
+      on:skip={(e) => chooseShowAll(e.detail.quiet)}
+    />
   {/if}
   <ExploreTour
     open={tourOpen}
