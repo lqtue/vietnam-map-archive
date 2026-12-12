@@ -106,3 +106,14 @@ one development fix while building it ("512K5" = 512.5, the half printed after t
 `random.Random(20261214)`; both top corners; 4 repeat crops from the v2 test (Tuệ's values known). Same page, same
 scoring as the v2 test, with v3's sheet rule. Bars: 0 wrong sheets and 0 planted fixes; coverage at least 70%.
 Odd-frame sheets count as "to a person": neither fixed nor wrong.
+
+## Reader v3 fresh blind test: result (scored once, 12 Dec)
+Tuệ typed all 84 crops (51 values, 33 "no label"; median 2.3 s). The 4 repeats match the v2 test exactly.
+- **Coverage: 29 of 40 sheets fixed (72.5%): pass.** 0 of 40 planted neighbour cells fixed. Paksé (41 K) went to a person
+  as an odd frame, as designed.
+- **Wrong: 2 sheets (Cua-Sot, Haut-Donnaï), bound 20.2%: FAIL as scored.**
+- **Both conflicts are on a value the two top corners share.** Cua-Sot: top-left typed 0 / 200, top-right typed
+  37.5 / 300; v3 read 200 on both. Haut-Donnaï: top-left typed 550 / 150, top-right typed 350 / 225; v3 read 550.
+  On a sheet the two top corners print the same up value, so in each case one of Tuệ's two typed values must be a slip,
+  and the reader agrees with the other. Settling it needs Tuệ's look at those two crops (as for Kompong-Cham in the
+  first test); the verdict stays FAIL until then and is not changed by this note.
