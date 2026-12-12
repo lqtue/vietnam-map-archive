@@ -96,3 +96,13 @@ Tuệ typed all 84 crops (49 values, 35 "no label"; median 2.5 s per crop). The 
 - **Verdict: FAIL on wrong accepts.** The fault is the sheet rule for odd frames, not the reading. A v3 that sends a
   sheet to a person when any corner shows a K-marked value off the lattice needs another fresh test (67 unused sheets
   remain). Nothing is changed in v2 after scoring.
+
+## Reader v3 and its fresh blind test (rule, 12 Dec, written before the draw)
+v3 (`km_reader3_325.py`) = v2's reading unchanged + a sheet rule: a sheet goes to a person ("odd frame") if any corner
+shows a K-marked value off the printed lattice in every reading variant (x: multiples of 37.5, or 25 more for the
++700 km false origin; y: multiples of 50). Development: 85 of 96 sheets fixed, 0 conflicts, 0 sheets flagged odd;
+one development fix while building it ("512K5" = 512.5, the half printed after the K). Frozen at the commit below.
+**Fresh test:** the 67 live 1st-edition sheets used in none of development, the first test or the v2 test; sample 40,
+`random.Random(20261214)`; both top corners; 4 repeat crops from the v2 test (Tuệ's values known). Same page, same
+scoring as the v2 test, with v3's sheet rule. Bars: 0 wrong sheets and 0 planted fixes; coverage at least 70%.
+Odd-frame sheets count as "to a person": neither fixed nor wrong.
