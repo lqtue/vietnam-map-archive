@@ -27,9 +27,9 @@
   }
 </script>
 
-<!-- Icon only (owner, 13 Dec: no number). The front sheet is drawn at the
-     current opacity over the one behind it, and four bars fill like a signal
-     meter, one per preset. The number stays in the accessible name. -->
+<!-- Icon only (owner, 13 Dec: no number; the usual opacity droplet, as in
+     Material and Figma). The droplet fills from the bottom to the current
+     opacity. The number stays in the accessible name and title. -->
 <button
   type="button"
   class="opacity-btn"
@@ -37,15 +37,21 @@
   title="{$t('Sheet opacity')} {pct}%"
   on:click={() => layersStore.setOpacity(layerId, nextPreset(opacity))}
 >
-  <svg class="sheets" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-    <rect class="behind" x="2" y="2" width="17" height="17" rx="2" />
-    <rect class="front" x="9" y="9" width="17" height="17" rx="2" style:fill-opacity={opacity} />
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+    <defs>
+      <linearGradient id="opacity-btn-fill" x1="0" y1="1" x2="0" y2="0">
+        <stop offset={opacity} stop-color="currentColor" />
+        <stop offset={opacity} stop-color="currentColor" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M12 2.5C12 2.5 5.5 9.4 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 9.4 12 2.5 12 2.5z"
+      fill="url(#opacity-btn-fill)"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
   </svg>
-  <span class="meter" aria-hidden="true">
-    {#each PRESETS.slice().reverse() as step (step)}
-      <span class="bar" class:on={opacity >= step - 0.01} style:--h="{step * 100}%"></span>
-    {/each}
-  </span>
 </button>
 
 <style>
@@ -63,14 +69,15 @@
     z-index: 45;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
     box-sizing: border-box;
+    justify-content: center;
+    width: 48px;
     height: 48px;
-    padding: 0 0.85rem 0 0.7rem;
+    padding: 0;
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-thin);
-    border-radius: 24px;
+    border-radius: 50%;
     box-shadow: var(--shadow-solid-xs);
     cursor: pointer;
     touch-action: manipulation;
@@ -82,38 +89,5 @@
   .opacity-btn:focus-visible {
     outline: 2px solid var(--sb-accent);
     outline-offset: 2px;
-  }
-  .sheets {
-    flex: none;
-    overflow: visible;
-  }
-  /* Today's map, behind: an outline. */
-  .behind {
-    fill: var(--sb-card-bg);
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-dasharray: 3 2;
-  }
-  /* The old sheet, in front, filled at the current opacity. */
-  .front {
-    fill: var(--sb-accent);
-    stroke: currentColor;
-    stroke-width: 1.5;
-  }
-  .meter {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 20px;
-  }
-  .bar {
-    width: 5px;
-    height: var(--h);
-    border: 1.5px solid currentColor;
-    border-radius: 1px;
-    box-sizing: border-box;
-  }
-  .bar.on {
-    background: currentColor;
   }
 </style>
