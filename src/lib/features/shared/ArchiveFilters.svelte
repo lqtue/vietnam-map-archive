@@ -24,6 +24,7 @@
   import type { CatalogSearchController } from '$lib/features/shared/catalogSearch';
   import FilterBar from './FilterBar.svelte';
   import YearTimeline from './YearTimeline.svelte';
+  import QuickIcon from '$lib/ui/QuickIcon.svelte';
 
   /** The search engine this bar drives. Created by the caller, because the
    *  point of the component is that several lists can share one. */
@@ -48,6 +49,13 @@
   export let extraChips: { label: string; clear: () => void }[] = [];
   /** The phone's Search maps pane: the field and what is set, without the "+ Filter" menu or the timeline. */
   export let searchOnly = false;
+  /**
+   * The phone's presentation of the same filters: the field and one 44px filter
+   * button share a row (the field takes the free width, the button carries the
+   * count), the selects and the From / To years open under it, and the timeline
+   * is the touch one with two handles. State and logic are the same.
+   */
+  export let phone = false;
 
   const {
     query,
@@ -125,13 +133,16 @@
     ...($selected.year?.length
       ? [{ key: 'year', facet: 'Year', label: `${yFrom || '…'}–${yTo || '…'}` }]
       : []),
-  ].map((c) => {
-    const label = c.label || $selected[c.key][0];
-    return {
-      label: 'facet' in c ? `${$t(c.facet as string)}: ${label}` : label,
-      clear: () => (c.key === 'year' ? setYears('', '') : search.setSingle(c.key, '')),
-    };
-  });
+  ]
+    // The phone's timeline states the range and clears it, so a chip would say it twice.
+    .filter((c) => !(phone && !searchOnly && c.key === 'year'))
+    .map((c) => {
+      const label = c.label || $selected[c.key][0];
+      return {
+        label: 'facet' in c ? `${$t(c.facet as string)}: ${label}` : label,
+        clear: () => (c.key === 'year' ? setYears('', '') : search.setSingle(c.key, '')),
+      };
+    });
   $: allChips = [...chips, ...extraChips];
 
   /** A "what" value is `series:<key>` or `type:<t>`; set that key, clear the other. */
@@ -149,6 +160,11 @@
     search.setSingle('area', group === 'area' ? value : '');
   }
 
+  /** The timeline's first and last year, for the From / To placeholders. */
+  $: yearBounds = $yearBins.length
+    ? [$yearBins[0].decade, $yearBins[$yearBins.length - 1].decade + 9]
+    : ['', ''];
+
   /** The "+ Filter" menu: a native <details>, closed after a pick or a click outside it. */
   let menuOpen = false;
   let menu: HTMLDetailsElement;
@@ -160,7 +176,8 @@
     (showWhat && (seriesOpts.length > 1 || (staff && $typeChoices.length > 0))) ||
     (showWhere && ($areaChoices.length > 0 || $regionChoices.length > 0)) ||
     (showInstitution && $institutionChoices.length > 1) ||
-    (!!$$slots.default && !extraActive);
+    (!!$$slots.default && !extraActive) ||
+    phone;
 
   function resetFilters() {
     query.set('');
@@ -168,14 +185,30 @@
   }
 </script>
 
+<!-- The phone's menu is opened by its own button, outside the menu: a click there is not "outside". -->
 <svelte:window
   on:click={(e) => {
-    if (menuOpen && menu && !menu.contains(e.target as Node)) menuOpen = false;
+    if (!phone && menuOpen && menu && !menu.contains(e.target as Node)) menuOpen = false;
   }}
 />
 
-<FilterBar bind:query={$query} placeholder={$t('Search maps…')} {showSearch} flat>
-  <div class="primary" class:is-hidden={searchOnly}>
+<FilterBar bind:query={$query} placeholder={$t('Search maps…')} {showSearch} {phone} flat>
+  <svelte:fragment slot="before">
+    {#if phone && !searchOnly}
+      <button
+        type="button"
+        class="filter-btn"
+        class:is-on={menuOpen || activeFacets > 0}
+        aria-expanded={menuOpen}
+        aria-label={activeFacets ? `${$t('Filters')} · ${activeFacets}` : $t('Filters')}
+        on:click={() => (menuOpen = !menuOpen)}
+      >
+        <QuickIcon name="filter" size={20} />
+        {#if activeFacets}<span class="badge" aria-hidden="true">{activeFacets}</span>{/if}
+      </button>
+    {/if}
+  </svelte:fragment>
+  <div class="primary" class:is-hidden={searchOnly || (phone && !menuOpen)} class:is-phone={phone}>
     {#if hasKinds}
       <div class="kinds">
         <Tabs
@@ -263,18 +296,46 @@
           {#if $$slots.default && !extraActive}
             <label>{$t('Work')} <slot /></label>
           {/if}
+          {#if phone}
+            <!-- The exact-year path behind the button; the timeline above is the quick one. -->
+            <div class="years">
+              <label
+                >{$t('From')}
+                <input
+                  type="number"
+                  inputmode="numeric"
+                  placeholder={String(yearBounds[0])}
+                  value={yFrom}
+                  on:change|stopPropagation={(e) => setYears(e.currentTarget.value, String(yTo))}
+                /></label
+              >
+              <label
+                >{$t('To')}
+                <input
+                  type="number"
+                  inputmode="numeric"
+                  placeholder={String(yearBounds[1])}
+                  value={yTo}
+                  on:change|stopPropagation={(e) => setYears(String(yFrom), e.currentTarget.value)}
+                /></label
+              >
+            </div>
+          {/if}
         </div>
       </details>
     {/if}
   </div>
   <svelte:fragment slot="more">
     {#if $yearBins.length && !searchOnly}
-      <YearTimeline
-        bins={$yearBins}
-        from={yFrom}
-        to={yTo}
-        on:change={(e) => setYears(...e.detail)}
-      />
+      <div class="timeline-row">
+        <YearTimeline
+          {phone}
+          bins={$yearBins}
+          from={yFrom}
+          to={yTo}
+          on:change={(e) => setYears(...e.detail)}
+        />
+      </div>
     {/if}
   </svelte:fragment>
 </FilterBar>
@@ -362,8 +423,101 @@
     padding: 0 0.2rem;
   }
 
+  /* In the phone's wrapping row the timeline takes a line of its own. */
+  .timeline-row {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
   .primary.is-hidden {
     display: none;
+  }
+
+  /* Phone: the button, the open panel. The summary is not drawn: the button opens the menu. */
+  .filter-btn {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--sb-card-bg);
+    color: var(--sb-text);
+    border: var(--border-thin);
+    border-radius: var(--sb-radius-sm);
+    box-shadow: 1px 1px 0 var(--shadow-ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .filter-btn.is-on {
+    background: var(--sb-accent-yellow);
+  }
+  .filter-btn:focus-visible {
+    outline: 2px solid var(--sb-accent);
+    outline-offset: 2px;
+  }
+  .badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    background: var(--sb-accent);
+    color: var(--color-on-accent);
+    border-radius: 9px;
+    font-size: 0.7rem;
+    font-weight: var(--font-extrabold);
+    line-height: 1;
+  }
+  .primary.is-phone {
+    padding: 0.6rem;
+    background: var(--sb-card-bg);
+    border: var(--border-thin);
+    border-radius: var(--sb-radius-sm);
+  }
+  .primary.is-phone .add-filter summary {
+    display: none;
+  }
+  .primary.is-phone .menu {
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .primary.is-phone .menu label {
+    flex: none;
+    font-size: 0.78rem;
+  }
+  .primary.is-phone .menu :global(select),
+  .years input {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    font-size: 1rem;
+  }
+  .years {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .primary.is-phone .menu .years label {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.78rem;
+    font-weight: var(--font-bold);
+  }
+  .years input {
+    padding: 0.3rem 0.45rem;
+    font-family: inherit;
+    background: var(--sb-card-bg);
+    border: var(--border-thin);
+    border-radius: var(--sb-radius-sm);
   }
   .primary {
     display: flex;

@@ -255,7 +255,7 @@
         <p class="empty-state">{$t('Loading maps…')}</p>
       {/if}
     {:else if view === 'search'}
-      <ArchiveFilters search={engine} searchOnly />
+      <ArchiveFilters search={engine} searchOnly phone />
       {#if typing}
         <ArchiveBrowser
           sortRows={byYear}
@@ -270,7 +270,7 @@
         <p class="empty-state">{$t('Type a title, place or year to search the archive.')}</p>
       {/if}
     {:else}
-      <ArchiveFilters search={engine} />
+      <ArchiveFilters search={engine} phone />
       <ArchiveBrowser
         sortRows={byYear}
         search={engine}

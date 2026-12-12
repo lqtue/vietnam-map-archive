@@ -1,6 +1,6 @@
 <!--
   QuickIcon.svelte — the small line icons of the phone quick-actions sheet and
-  the locate button. Nothing else in the chrome uses one (design-system.md,
+  the phone filter button. Nothing else in the chrome uses one (design-system.md,
   "There is no icon set": this is the one exception, asked for by the owner).
 
   One name → one path on a 24 × 24 grid, drawn in `currentColor` at 1.75
@@ -23,6 +23,7 @@
     reset: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
     locate:
       'M19 12a7 7 0 10-14 0 7 7 0 0014 0zM14.2 12a2.2 2.2 0 10-4.4 0 2.2 2.2 0 004.4 0zM12 2v3M12 19v3M2 12h3M19 12h3',
+    filter: 'M4 5h16l-6 7.2V19l-4 2v-8.8z',
     'chevron-up': 'M6 15l6-6 6 6',
     'chevron-down': 'M6 9l6 6 6-6',
     'chevron-left': 'M15 6l-6 6 6 6',
@@ -32,7 +33,7 @@
 
 <script lang="ts">
   export let name: QuickIconName;
-  /** Side in px; the tiles use 20, the locate button 22. */
+  /** Side in px; the tiles use 20. */
   export let size = 20;
 </script>
 
