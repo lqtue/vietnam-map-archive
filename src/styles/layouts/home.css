@@ -190,6 +190,13 @@
   transition: color 0.15s ease;
 }
 
+/* The field's `width: min(30rem, 100%)` resolves against this wrapper, which
+   shrinks to its content, so on its own the plate collapsed to ~280px and cut
+   the placeholder. The wrapper takes the same width and the field fills it. */
+.home-page .hero-search-slot {
+  width: min(30rem, 100%);
+}
+
 .home-page .hero-search:hover,
 .home-page .hero-search:focus-within {
   color: var(--color-text);

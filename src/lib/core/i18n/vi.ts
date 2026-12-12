@@ -71,6 +71,7 @@ export const vi: Record<string, string> = {
   'Admin console': 'Quản trị',
   'Design system': 'Hệ thống thiết kế',
   'All pages': 'Tất cả trang',
+  'Analytics choices': 'Tuỳ chọn phân tích',
   'Where to start': 'Hướng dẫn bắt đầu',
   Staff: 'Đội ngũ',
   Everything: 'Tất cả',

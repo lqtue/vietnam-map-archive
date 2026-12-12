@@ -42,6 +42,7 @@
   import NavDropdown from './NavDropdown.svelte';
   import { page } from '$app/stores';
   import { openPalette, pageOwnsSearch } from '$lib/core/utils/commandPalette';
+  import { measurementOffered, reopenMeasurementChoices } from '$lib/core/utils/measurementChoices';
   import { theme, setTheme, nextTheme, themeLabel } from '$lib/core/utils/theme';
 
   // ui/ is domain-free (layering rule): the layout that mounts NavBar passes
@@ -174,6 +175,11 @@
 
       <span class="dropdown-rule" role="separator"></span>
       <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages</a>
+      {#if $measurementOffered}
+        <button type="button" class="dropdown-item is-quiet" on:click={reopenMeasurementChoices}
+          >{$t('Analytics choices')}</button
+        >
+      {/if}
     </NavDropdown>
 
     <a href="/blog" class="nav-link" class:active={activeBlog}>{$t('Blog')}</a>
@@ -356,6 +362,16 @@
 
       <p class="drawer-section-label">{$t('Everything')}</p>
       <a href="/directory" class="drawer-link" on:click={closeDrawer}>{$t('All pages')}</a>
+      {#if $measurementOffered}
+        <button
+          type="button"
+          class="drawer-link drawer-quiet"
+          on:click={() => {
+            closeDrawer();
+            reopenMeasurementChoices();
+          }}>{$t('Analytics choices')}</button
+        >
+      {/if}
     </nav>
 
     <div class="drawer-footer">
@@ -460,6 +476,13 @@
   .dropdown-item.is-quiet {
     color: var(--color-gray-500);
     font-size: 0.8rem;
+  }
+
+  button.dropdown-item {
+    width: 100%;
+    text-align: left;
+    background: none;
+    cursor: pointer;
   }
 
   /* ── Dropdown item (inside NavDropdown panel) ── */
@@ -614,6 +637,17 @@
     transition:
       background 0.12s,
       border-color 0.12s;
+  }
+  /* "Analytics choices" is a button, so it needs the reset an <a> gets free. */
+  button.drawer-link {
+    width: 100%;
+    text-align: left;
+    background: none;
+    cursor: pointer;
+  }
+  .drawer-quiet {
+    font-size: 0.9rem;
+    color: var(--color-gray-500);
   }
   .drawer-sublink {
     margin-left: 1rem;

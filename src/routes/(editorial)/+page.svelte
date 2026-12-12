@@ -393,7 +393,7 @@
       </p>
       <!-- The field is a paper plate sitting on the masthead's dark ground, so
            `on-light-plate` inside the component keeps it off the paper ink. -->
-      <div bind:this={heroSearch}>
+      <div class="hero-search-slot" bind:this={heroSearch}>
         <PaletteSearchField kbd={paletteKey} />
       </div>
 
