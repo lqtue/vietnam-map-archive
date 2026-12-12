@@ -229,3 +229,8 @@ v5 accepts no planted wrong cell and fixes no sheet the typing contradicts, but 
   - Bao-Lac (E): the typed sets store km values unsigned, so west of the origin the "expected" longitude is wrong; the accepted plant is the true signed cell.
 - Coverage gain is small: run v0.3 5 sheets (Quang Tri (W), Phong-Saly (E), Viêt-Trì (W), Borikhane (W), Borikhane (E)) decline → fixed, 1 new disagreement (Cao-Bang (W)). On the typed sets v7 loses 1-3 sheets per set to the unsigned-value artifact.
 - **Side finding:** the grade labels independently confirm the 3 swapped half pairs and put Kralanh (E) two cells (75 km) west of its catalogue cell, as its K label does.
+
+### v7 check, amended (12 Dec, Tuệ's "1-3"; made after seeing the v7 result, before rescoring)
+1. **Typed sets:** expected values get their signs back from the sheet's catalogue cell (each typed value matched to the signed corner value with the same size).
+2. **Run v0.3:** plants are not counted on the 7 sheets whose K labels already contradict the catalogue under v5 (decided before v7 existed): Phu-Diên (W)/(E), Vang-Vieng (W)/(E), Xieng-Khouang (W), Xieng-Thouang (E), Kralanh (E). Every other accepted plant counts as wrong, **Cao-Bang (W) included** (its only witness against the catalogue is v7's own grade reading).
+3. Pass: 0 counted plants. Rescored once.
