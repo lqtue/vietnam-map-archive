@@ -32,7 +32,7 @@ def fetch(box, sids=None, outdir=None, only=("SW", "SE")):
             if out.exists(): continue
             info = info or I.get_image_info(base[sid]); Wd, H = info["width"], info["height"]
             dx, dy, w, h = box[c]; X0, Y0 = max(0, int(x + dx)), max(0, int(y + dy)); X1, Y1 = min(Wd, int(x + dx + w)), min(H, int(y + dy + h))
-            I.fetch_crop_level0(base[sid], X0, Y0, X1 - X0, Y1 - Y0, (X1 - X0) // 2).convert("RGB").save(out, quality=92)
+            I.fetch_crop_level0(base[sid], X0, Y0, X1 - X0, Y1 - Y0, (X1 - X0) // 2, max_workers=4).convert("RGB").save(out, quality=92)
     print("tile requests", n[0])
 
 if __name__ == "__main__":
