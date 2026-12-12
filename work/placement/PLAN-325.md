@@ -70,3 +70,10 @@ Reader v5 on the Colab GPU texts of the 236 top-corner crops (`vma_place.cell_32
 **The 6 contradictions are 3 swapped half-sheet pairs in the catalogue:** Phu-Diên (W)/(E), Vang-Vieng (W)/(E), Xieng-Khouang (W) / Xieng-Thouang (E). In each pair the catalogue puts the E half west of the W half. The print says the opposite, and the live placement (from the printed values, 7 Dec) agrees with the print: each W half sits about 0.36° (one half-sheet) west of its E half. So the reader found catalogue errors that the live placement had already fixed by hand. They go in the report to the holder.
 
 Not scored: the harm definition for this edition is still open (v0.1 KILL measured disagreement with live, not harm).
+
+## Run v0.3 (12 Dec, development; Tuệ's "wire it into the 1st ed run")
+- Corners: corner finder v2 (`corner-audit-325/model-v2/corners-all.json`, frozen 511c6ebe; 855 of 872 corners answered). Sheets 1-120 of the dev split were its training data, so their corners are in-sample.
+- Cell step: crops fetched for the 99 sheets never read (157 tile requests), read on a Colab T4 (71 s); reader v5 now covers 196 sheets: 120 fixed, 68 decline, 8 disagree.
+- Run `runs/indochine-100k/2026-12-12-route325-v3corners`, verify passes. **Placed 107** (102 with 4 corners, 5 with 3), **to a person 111**: corners 1, frame 30 (S14 18, S10 8, S11b 6; Ron (W), the model's 140 px miss, is caught by S10), cell not read 73, print contradicts catalogue 7.
+- New contradiction: **Kralanh (E)**, NE corner prints 225 K across where the catalogue cell gives 150 (NW declines). Live sits in the catalogue cell. Not judged; goes to a person.
+- Placed vs live: median 29 m, 5 over 200 m, max 323 m. Not harm (definition still open).

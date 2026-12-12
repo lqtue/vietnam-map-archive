@@ -148,8 +148,9 @@ flowchart TB
 | Blind test | placed series | none | **series barrier**, a person | under an hour per series |
 
 **What the order means in practice:**
-- **The corner finder is the critical path.** Half the readers wait for it, and on the 1st edition it is the main reason
-  sheets go to a person. Work on it pays twice.
+- **The corner finder is the critical path.** Half the readers wait for it. On the 1st edition it was the main reason
+  sheets went to a person until corner finder v2 (12 Dec): a small U-Net, trained on 100 sheets, that answers 97% of
+  corners (test: 7 of 382 wrong after Tuệ's blind clicks, bound 3.4%; `docs/research/corner-finder2-325.md`).
 - **The margin and diagram readers need no corners.** They can run first on a new series as the scout, before any
   placement work, and tell us what kind of sheets we have.
 - **The catalogue enters only at wave 3, as a witness.** Nothing upstream reads it, so a wrong record cannot steer a reading.
@@ -174,9 +175,10 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (run v0.2, 12 Dec, development): of 218 sheets, 66 are placed automatically
-and 152 go to a person: 97 have fewer than 2 corners, 42 have a cell reader v5 will not fix, 6 have a print that
-contradicts the catalogue (3 swapped half pairs), and 9 fail the frame checks (both charts show this run). Figure script: `figures/sankey.py`.
+caught, 3.7% false flags). 1st edition (run v0.3, 12 Dec, development, corner finder v2): of 218 sheets, 107 are placed
+automatically and 111 go to a person: 1 has fewer than 2 corners, 30 fail the frame checks, 73 have a cell reader v5
+will not fix, and 7 have a print that contradicts the catalogue (3 swapped half pairs, plus Kralanh (E)). Both charts
+show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
 
@@ -384,10 +386,11 @@ flowchart LR
   its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
   misfile checks have no fresh-series test; the join check fails its own test.
-- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.2 places 66 and
-  routes 152, with corner-value reader v5 as its cell step. It found 3 pairs of half sheets swapped in the catalogue,
-  which the live site already has right. The run is development: the harm definition is still open (v0.1 measured
-  disagreement with the live placement, not harm), and the corner finder is the main limit.
+- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.3 places 107 and
+  routes 111, with corner finder v2 and corner-value reader v5. It found 3 pairs of half sheets swapped in the
+  catalogue, which the live site already has right, and flags Kralanh (E) (NE prints 225 K, catalogue says 150). The run
+  is development: the harm definition is still open, and the cell reader is now the main limit. Corner finder v2 also
+  shows that about 5% of live 1st-edition corners sit 12-33 px (100-270 m) from the map corner.
 - **Corner-value reader history** (`docs/research/km-reader-local-325.md`): v1 failed on coverage; v2 failed on an odd
   frame (Ya Li); v3 passed its fresh test after Tuệ's third look; the GPU test failed on a planted cell, and the
   exhaustive plant check showed v3 accepts 9 real wrong cells and 12 mirror cells; v4 and then v5 removed them.

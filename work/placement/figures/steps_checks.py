@@ -64,13 +64,13 @@ draw(a1, 359, [
      "19 of 21 with 3.7% false flags). After the last step, a blind test on a random sample measures the error that remains "
      "(about 200 m).")
 draw(a2, 218, [
-        ("Find the corners", "at least 2 corners?\n(S3)", 97, "0 or 1 corner found", True),
-        ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 9, "not scored for harm", True),
-        ("Read the cell", "reader v5 fixes the\ncatalogue cell? (S15)", 46, "40 not read,\n6 print contradicts catalogue", True),
+        ("Find the corners", "at least 2 corners?\n(S3; finder v2)", 1, "0 or 1 corner found", True),
+        ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 30, "not scored for harm", True),
+        ("Read the cell", "reader v5 fixes the\ncatalogue cell? (S15)", 80, "73 not read,\n7 print contradicts catalogue", True),
         ("Place the sheet", "3-4 corners, or the\n2-corner fallback", 0, None, True)],
-     "placed\nautomatically", "1st edition: run v0.2 with reader v5 (12 Dec, development)",
-     "Of the 66 placed, 37 have 3 or 4 corners and 29 use the 2-corner fallback, which passed its own check. The 6 contradictions are 3 "
-     "half-sheet pairs swapped in the catalogue; the live site already has them right. Reader v5 accepted 0 of 2,676 planted wrong cells "
-     "(development). Harm is not scored: the definition for this edition is still open.")
+     "placed\nautomatically", "1st edition: run v0.3 with corner finder v2 and reader v5 (12 Dec, development)",
+     "Corner finder v2 answers 97% of corners (test: 7 of 382 wrong after blind clicks, bound 3.4%), so only 1 sheet stops at the corners "
+     "(97 before). Of the 107 placed, 102 have 4 corners and 5 have 3. The cell reader is now the main stop. Harm is not scored: "
+     "the definition for this edition is still open.")
 fig.tight_layout(h_pad=3)
 fig.savefig(__file__.replace("steps_checks.py", "steps-checks-2026-12-12.png"), dpi=150, bbox_inches="tight")

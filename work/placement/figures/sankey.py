@@ -60,14 +60,14 @@ sankey(a2, {
     "Placed automatically": (2, GREEN), "Frame checks: to a person": (2, ORANGE),
     "Cell not fixed by reader v5: to a person": (2, ORANGE), "Print contradicts catalogue: to a person": (2, ORANGE),
     "Too few corners: to a person": (2, ORANGE)},
-    [("Live sheets", "3-4 corners", 65), ("Live sheets", "2 corners", 56), ("Live sheets", "0 or 1 corner", 97),
-     ("3-4 corners", "Placed automatically", 37), ("2 corners", "Placed automatically", 29),
-     ("3-4 corners", "Frame checks: to a person", 5), ("2 corners", "Frame checks: to a person", 4),
-     ("3-4 corners", "Cell not fixed by reader v5: to a person", 21), ("2 corners", "Cell not fixed by reader v5: to a person", 19),
-     ("3-4 corners", "Print contradicts catalogue: to a person", 2), ("2 corners", "Print contradicts catalogue: to a person", 4),
-     ("0 or 1 corner", "Too few corners: to a person", 97)],
-    "1st edition: run v0.2 with corner-value reader v5 (12 Dec, development)",
-    "66 placed automatically, 152 to a person. Each sheet counted at the first check that stops it. The 6 contradictions are 3 half-sheet "
-    "pairs swapped in the catalogue (the live site has them right). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
+    [("Live sheets", "3-4 corners", 215), ("Live sheets", "2 corners", 2), ("Live sheets", "0 or 1 corner", 1),
+     ("3-4 corners", "Placed automatically", 107),
+     ("3-4 corners", "Frame checks: to a person", 29), ("2 corners", "Frame checks: to a person", 1),
+     ("3-4 corners", "Cell not fixed by reader v5: to a person", 72), ("2 corners", "Cell not fixed by reader v5: to a person", 1),
+     ("3-4 corners", "Print contradicts catalogue: to a person", 7),
+     ("0 or 1 corner", "Too few corners: to a person", 1)],
+    "1st edition: run v0.3 with corner finder v2 and reader v5 (12 Dec, development)",
+    "107 placed automatically, 111 to a person. Each sheet counted at the first check that stops it. The 7 contradictions are 3 half-sheet "
+    "pairs swapped in the catalogue (the live site has them right) and Kralanh (E). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
 fig.tight_layout(h_pad=4)
 fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-12.png"), dpi=150, bbox_inches="tight")
