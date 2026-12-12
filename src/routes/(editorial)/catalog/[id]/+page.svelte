@@ -159,7 +159,6 @@
     ? `https://editor.allmaps.org/#/collection?url=${encodeURIComponent(editorSource)}`
     : null;
 
-  let zoom: SheetZoom | undefined;
   let copied = false;
   async function copyTileUrl() {
     if (!tileUrl) return;
@@ -233,18 +232,13 @@
 </svelte:head>
 
 <div class="page">
-  <!-- The actions sit in the title block so they are on the first phone screen;
-       the same two buttons stay under the description for a reader who has read
-       it through. -->
+  <!-- Open on the map sits in the title block so it is on the first phone screen;
+       the scan's own Zoom button is right below it, and both stay under the
+       description for a reader who has read it through. -->
   <PageHero eyebrow="Archive" title={map.name} sub={subtitle} compact>
     <svelte:fragment slot="actions">
       {#if map.georef_done}
         <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
-      {/if}
-      {#if map.iiif_image}
-        <a class="btn" href="#scan" on:click|preventDefault={() => zoom?.open()}
-          >{$t('Zoom into the scan')}</a
-        >
       {/if}
     </svelte:fragment>
   </PageHero>
@@ -258,7 +252,7 @@
       </p>
     {/if}
 
-    <SheetZoom bind:this={zoom} iiifImage={map.iiif_image} preview={shareImage} title={map.name} />
+    <SheetZoom iiifImage={map.iiif_image} preview={shareImage} title={map.name} />
 
     {#each paragraphs as para, i (i)}
       <p class="share-blurb">{para}</p>
