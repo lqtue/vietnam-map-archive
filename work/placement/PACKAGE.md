@@ -1,0 +1,44 @@
+# Packaging every stage into `vma_place` (plan, 12 Dec 2026)
+
+Goal (Tuệ, 12 Dec: "prepare to package all"): one package that runs a French series from scans to placements and a list for a person. Today it does not. `vma-place run --series <name>` runs the routing and placement, but it **reads the cached output of separate scripts**. This file lists what is in the package, what is not, and the order for bringing each piece in. The design is in `ARCHITECTURE.md` and the work list in `COMPONENTS.md`.
+
+## What the package holds now
+| Part | File | State |
+|---|---|---|
+| Command line, series list, profiles | `cli.py`, `series.py`, `profiles/*.json` | done: 2 profiles (1st and 2nd edition) |
+| Run record and `verify` | `record.py` | done: every run reproduces its gates |
+| 2nd-edition routing and placement | `route_561.py` | done; reads cached flagger and corner outputs |
+| 2nd-edition warnings (steps 5, 6) | `warnings_561.py`, `joins.py` | wired as warnings; join check fails its own test |
+| 1st-edition routing and placement | `route_325.py` | development (v0.2): places 66, routes 152 |
+| 1st-edition cell step | `cell_325.py` | reader v5 on GPU texts (development) |
+| Writer | `writer.py` | builds annotations in memory; writes nothing to the site |
+
+## What still lives outside, as cached files the runners read
+| Stage | Script(s) now | Cached output read | Tested? |
+|---|---|---|---|
+| Margin and diagram reader (scout) | `scripts/placement/margin_*`, `diagram_*` | `margin-reads-561.json`, `diagram-box-reads-561.json` | diagram: 26 right, 0 wrong of 40 |
+| Corner finder (2nd edition) | `scripts/indochine100k/corners_all_561.py`, `refine_corner_561.py` | `corners-refined-all-561.json`, `grid-trial-561-refined.json` | 1 of 77 wrong |
+| Corner finder (1st edition) | `corner-audit-325` scripts | `corner-audit-325/audit.json` | 45% of corners answered |
+| Tick reader | `scripts/indochine100k/tick_*` | `tick-v3-all/accepts.json` | 0 of 299 wrong |
+| Flagger (2nd edition) | `scripts/placement/flag7_561.py` | `flag7-561.json` | held-out 19 of 21, 3.7% false flags |
+| Relief match | `terrain_fit_561.py`, `terrain_pool_561.py` | relief pool files | 127 of 131 accepted |
+| OCR on Colab | `km-cells-325/gpu/job.py` run by hand | `gpu/texts-gpu.json` | GPU reads as CPU on typed crops |
+| Tile fetching | each script fetches its own crops | crop folders | no shared cache, no per-step log |
+
+## Order of work (each step has a gate: same output as the cached file, byte for byte or to the stated tolerance)
+1. **One stage interface.** Each stage is a function `(sheet, inputs, profile) -> output + record`. Its cache is keyed by a hash of its inputs and its version. Gate: the 2nd-edition run gives identical routing when the runners read through this interface.
+2. **One tile fetcher.** Every stage asks for regions; the fetcher fetches the union once, caches tiles and logs requests per stage. Tile host only. Gate: a dry run counts tiles per stage and the union, fetching nothing (`ARCHITECTURE.md` §4).
+3. **One OCR backend.** `ocr(images, settings, device)` with `cpu` or `colab`; the Colab path uploads crops, runs the frozen settings and brings back text only. Gate: the GPU texts of the 1st-edition cell crops reproduce `texts-gpu.json`.
+4. **Bring the stages in, nearest first:** corner finders, tick reader, flagger, cell step, margin and diagram reader, relief match. Gate for each: its packaged output equals the cached file the runner reads now; then the runner switches to the stage.
+5. **A third profile: Tonkin 1:25k.** Its own grid and frame; frozen cut-offs only. Gate: `run` and `verify` pass; no tuning on its labels.
+6. **Writer to files.** Allmaps annotations for the placed sheets, written to a folder, never to the site. Loading them needs Tuệ's yes each time.
+7. **One test command.** `vma-place verify --all` reruns every series and checks every gate.
+
+## Stops (under the working rule)
+- Loading annotations to Allmaps or the site, a push, and Colab spend beyond a few units each: ask first.
+- Any step that changes a frozen cut-off or reader: it becomes a new version with its own test.
+
+## Open, not packaging
+- 1st edition: the harm definition (needs fresh blind ground clicks).
+- 2nd edition: the join check fails its own test (warning only).
+- Readers v5 and the flagger need their fresh test on the next series.
