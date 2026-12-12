@@ -16,7 +16,7 @@ OUT = W / "km-cells-325"
 BOX = {"NW": (-280, -180, 800, 260), "NE": (-520, -180, 800, 280)}
 sys.path.insert(0, str(REPO / "scripts/indochine100k"))
 
-def targets():
+def targets(corners=("NW", "NE")):
     from . import route_325 as M
     S = M.sheets(); out = {}
     for sid, s in S.items():
@@ -30,7 +30,7 @@ def targets():
         else:
             Minv = None
         crops = {}
-        for c in ("NW", "NE"):
+        for c in corners:
             if c in pts: px = pts[c]
             elif Minv is not None: px = np.array([*s["rect"][c], 1]) @ Minv
             else:
@@ -43,7 +43,9 @@ def targets():
                 px = pa + (gv @ u) * pu + (gv @ v) * pv
             crops[c] = [float(px[0]), float(px[1])]
         x0, y1 = rec
-        out[sid] = dict(name=s["name"], crops=crops, expect={"NW": [x0, y1], "NE": [x0 + s["record_wkm"], y1]})
+        hkm = round((s["record"][1] if s["record"] else 50000) / 1000 / 50) * 50 or 50      # sheet height, 50 km
+        ex = {"NW": [x0, y1], "NE": [x0 + s["record_wkm"], y1], "SW": [x0, y1 - hkm], "SE": [x0 + s["record_wkm"], y1 - hkm]}
+        out[sid] = dict(name=s["name"], crops=crops, expect={c: ex[c] for c in corners})
     return out
 
 def fetch():
