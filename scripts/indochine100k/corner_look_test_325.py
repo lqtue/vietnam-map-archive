@@ -8,17 +8,19 @@ D = Path(__file__).resolve().parents[2] / "work/indochine-100k/corner-audit-325/
 N = len(json.loads((D / "key.json").read_text()))
 A = D / "answers.json"
 PAGE = """<!doctype html><meta charset=utf-8><title>Corner look</title>
-<style>body{font:15px system-ui;margin:12px;background:#222;color:#eee}#w{position:relative;display:inline-block;cursor:crosshair}
+<style>body{font:15px system-ui;margin:12px;background:#222;color:#eee}#w{position:relative;display:inline-block;cursor:none;overflow:hidden}.ln{position:absolute;background:#f0f;pointer-events:none;display:none}#lh{left:0;width:100%;height:1px}#lv{top:0;height:100%;width:1px}
 img{width:900px;height:900px;image-rendering:pixelated;display:block}#m{position:absolute;width:14px;height:14px;margin:-8px;border:2px solid #0ff;border-radius:50%;display:none;pointer-events:none}</style>
 <p>Click the exact <b>corner of the map</b> (where the two map edges meet). Click again to move it.
 <b>Enter</b> = save and next · <b>n</b> = no corner visible · ←/→ move. <span id=s></span></p>
-<div id=w><img id=im><div id=m></div></div>
+<div id=w><img id=im><div id=m></div><div id=lh class=ln></div><div id=lv class=ln></div></div>
 <script>
 let i=0,N=NNN,ans={},cur=null;const S=900/600;
 fetch('/a').then(r=>r.json()).then(a=>{ans=a;show()});
 function show(){im.src='/img/'+i+'.png';cur=ans[i]&&ans[i].xy?ans[i].xy:null;mark();
  s.textContent=(i+1)+' of '+N+(ans[i]?' (saved)':'')+' · done '+Object.keys(ans).length;}
 function mark(){if(!cur){m.style.display='none';return}m.style.display='block';m.style.left=cur[0]*S+'px';m.style.top=cur[1]*S+'px'}
+w.onmousemove=e=>{const r=w.getBoundingClientRect();lh.style.display=lv.style.display='block';lh.style.top=(e.clientY-r.top)+'px';lv.style.left=(e.clientX-r.left)+'px'};
+w.onmouseleave=()=>{lh.style.display=lv.style.display='none'};
 w.onclick=e=>{const r=im.getBoundingClientRect();cur=[(e.clientX-r.left)/S,(e.clientY-r.top)/S];mark()};
 function save(v){ans[i]=v;fetch('/save',{method:'POST',body:JSON.stringify({i,v})});if(i<N-1)i++;show()}
 onkeydown=e=>{if(e.key=='Enter'&&cur)save({xy:cur});else if(e.key=='n')save({status:'none'});
