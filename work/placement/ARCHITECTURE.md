@@ -175,10 +175,10 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (run v0.4, 12 Dec, development, corner finder v2, scale check for two scan batches): of 218 sheets,
-111 are placed automatically and 107 go to a person: 1 has fewer than 2 corners, 17 fail the frame checks, 82 have a
-cell reader v5 will not fix, and 7 have a print that contradicts the catalogue (3 swapped half pairs, plus Kralanh (E),
-confirmed by Tuệ's look). Both charts
+caught, 3.7% false flags). 1st edition (run v0.6, 12 Dec, development, corner finder v2, scale check for two scan batches, cell reader v10 on
+all four corners): of 218 sheets, 142 are placed automatically and 76 go to a person: 1 has fewer than 2 corners, 17
+fail the frame checks, 50 have a cell the reader will not fix, and 8 have a print that contradicts the catalogue (3
+swapped half pairs, Kralanh (E), Oudong (E), Battambang (E), Cao-Bang (E)). Both charts
 show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
@@ -224,7 +224,7 @@ flowchart TB
 | Corners, 1st edition | `corner_audit_325.py` | about 45% answered | weak |
 | Frame size from grid | `scripts/placement/grid_ruler_561.py` | measures 3 to 4 of 348 sheets | fails: few plates print a km grid |
 | Printed values, 2nd edition | tick reader v3 (`tick_v3.py` and siblings) | 0 of 299 wrong, bound 1.0% | works |
-| Printed values, 1st edition | corner-km reader v5 (`km_reader5_325.py`), cell step `vma_place/cell_325.py` | 0 of 2,676 planted wrong cells; 61% of sheets fixed (development) | works, limits: no fresh test left on this edition |
+| Printed values, 1st edition | corner-km reader v10 on four corners (`km_reader10_325.py`), cell step `vma_place/cell_325.py` | 0 planted wrong cells (plant check amended after results); 149 of 196 run sheets fixed (development) | works, limits: no fresh test left on this edition |
 
 ### 3.2 Place from the print
 
@@ -387,8 +387,9 @@ flowchart LR
   its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
   misfile checks have no fresh-series test; the join check fails its own test.
-- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.4 places 111 and
-  routes 107, with corner finder v2 and corner-value reader v5. It found 3 pairs of half sheets swapped in the
+- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.6 places 142 and
+  routes 76, with corner finder v2 and corner-value reader v10 on all four corners (bottom corners and strict K
+  look-alikes added; passes the plant check amended after results; development). It found 3 pairs of half sheets swapped in the
   catalogue, which the live site already has right, and flags Kralanh (E) (NE prints 225 K, catalogue says 150). The run
   is development: the harm definition is still open, and the cell reader is now the main limit. Corner finder v2 also
   shows that about 5% of live 1st-edition corners sit 12-33 px (100-270 m) from the map corner.

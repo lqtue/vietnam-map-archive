@@ -30,7 +30,7 @@
   "margin": false,
   "assembly_diagram": false,
   "ticks": false,
-  "corner_values": "local reader v9b (km_reader9b_325 = v6 pooled axes + printed longitude fixes the across sign in the mirror zone; development, passes 0 planted wrong cells, same 120 of 196 sheets fixed on run v4); v5 base (km_reader5_325; development: 0 of 2,676 planted wrong cells, 61% fixed; v3 passed the fresh blind test but accepts ~0.4% of wrong cells); GPU texts from Colab; cell step vma_place.cell_325"
+  "corner_values": "local reader v10 on all four corners (km_reader10_325: v9b + bottom corners + strict K look-alikes; passes the plant check amended after results (Kralanh (W), Pnom Koulen (E) skipped, both confirmed misfiled by a blind look), 149 of 196 fixed; development); before: v9b (km_reader9b_325 = v6 pooled axes + printed longitude fixes the across sign in the mirror zone; development, passes 0 planted wrong cells, same 120 of 196 sheets fixed on run v4); v5 base (km_reader5_325; development: 0 of 2,676 planted wrong cells, 61% fixed; v3 passed the fresh blind test but accepts ~0.4% of wrong cells); GPU texts from Colab; cell step vma_place.cell_325"
  },
  "corners": {
   "source": "corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)",

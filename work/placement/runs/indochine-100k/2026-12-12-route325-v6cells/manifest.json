@@ -1,0 +1,121 @@
+{
+ "created": "2026-12-12T23:20:00",
+ "inputs": {
+  "reference (live, Tuệ's corners)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/first-325/live-after-write-2026-12-07.json",
+   "sha256": "630d6f52232f2c1a60a15b10fb34251ae2882d270d7fd5a274ca25dbc4a28438"
+  },
+  "corners: corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corner-audit-325/model-v2/corners-all.json",
+   "sha256": "807f294e5f1223ad1d9df6f444748c3c039bac84b3a2003b23eac92722fcd7ed"
+  },
+  "catalogue boxes (record size)": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/grid-325/halves.geojson",
+   "sha256": "a95ef48f9235ba7b616667e3ded28f115b4f31d04addb5ce4ae324f1b2de140e"
+  },
+  "blind points": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-test-325/points.json",
+   "sha256": "b6b781f14065a8eff2c25327f9308ce99da6365bd44c998648b97c13d51ea970"
+  },
+  "cell (local reader v3)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/cells-325.json",
+   "sha256": "75316d581f0dee2d2e287896d4cf07e836321de7be9bef6b2c74b533ce408ce9"
+  }
+ },
+ "outputs": {
+  "work/placement/runs/indochine-100k/2026-12-12-route325-v6cells/routing.json": {
+   "stage": "route",
+   "component": "route-325",
+   "version": "0.2.0",
+   "sha256": "ad6e83319037329a795644a923984c1408ec93bfe5593aaada13c60c3e984d10"
+  }
+ },
+ "gates": {
+  "route-325": {
+   "rule": "/Users/airm1/Work/Projects/vma-indochine/work/placement/PLAN-325.md",
+   "rule_sha256": "3723cfbb98d911cd3f204e9022ac434f32136af6f3fd29dd54294b62e785a490",
+   "scorer": "vma_place.route_325:gate",
+   "kwargs": {
+    "routing": "/Users/airm1/Work/Projects/vma-indochine/work/placement/runs/indochine-100k/2026-12-12-route325-v6cells/routing.json"
+   },
+   "result": {
+    "live": 218,
+    "placeable": 217,
+    "placed_auto": 142,
+    "to_person": 76,
+    "harmed": 63,
+    "caught": 21,
+    "catch_share": 0.333,
+    "false_flags": 54,
+    "false_share": 0.351,
+    "three_four": {
+     "sheets": 215,
+     "harmed": 61,
+     "harm_rate": 0.284,
+     "routed": 73
+    },
+    "two": {
+     "sheets": 2,
+     "harmed": 2,
+     "harm_rate": 1.0,
+     "routed": 2
+    },
+    "blind": {
+     "placed_scored": 16,
+     "median_auto": 242.0,
+     "median_ref_same": 217.5
+    },
+    "missed": [
+     "Tam - Ky (E)",
+     "Porong (E)",
+     "Trang - Bang (W)",
+     "Dong-Hoi (W)",
+     "Pha-Lane (W)",
+     "Van - Yên (W)",
+     "Tam - Ky (W)",
+     "Phu - Nho-Quan (E)",
+     "Bac - Ninh (W)",
+     "Trang- Bang (E)",
+     "Nam- Dinh (W)",
+     "Xuyên- Moc (W)",
+     "Nam - Dinh (E)",
+     "Hon -Dau (W)",
+     "Ban - Mé - Thuot (W)",
+     "Mon - Cay (W)",
+     "Hà - Giang (W)",
+     "Yên -Bay (W)",
+     "Bac - Kan (W)",
+     "Pak-Hin-Boun (W)",
+     "Son - Tây (E)",
+     "Kompong-Cham (E)",
+     "Hai -Phong (E)",
+     "Hanoi (W)",
+     "Kam-Keut (W)",
+     "Luc- An- Chau (E)",
+     "Hon - Dau (E)",
+     "Kompong Thom (W)",
+     "Van - Yên (E)",
+     "Thanh -Hoa (W)",
+     "Pa -Kha (E)",
+     "Tu - Lê (E)",
+     "Phat -Diêm (W)",
+     "Thanh-Hoa (E)",
+     "Pak-Hin-Boun (E)",
+     "Phnom - Penh (E)",
+     "Phu - Nho-Quan (W)",
+     "Dalat (W)",
+     "Són - La (W)",
+     "Kompong - Chhnang (E)",
+     "Xuyên- Moc (E)",
+     "Hai -Phong (W)"
+    ],
+    "verdict": "KILL",
+    "two_corner_fallback": "KILL"
+   },
+   "component": "route-325",
+   "version": "0.2.0",
+   "code": "24910f31b0c87f3525705ea1c07c41a53d7aa138+dirty",
+   "at": "2026-12-12T23:20:06"
+  }
+ }
+}

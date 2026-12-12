@@ -1,4 +1,4 @@
-"""1st-edition cell step: local corner-km reader (v9b now; rules and results in docs/research/km-reader-local-325.md).
+"""1st-edition cell step: local corner-km reader (v10 on four corners now; rules and results in docs/research/km-reader-local-325.md).
 Hypothesis = the catalogue's cell; the reader fixes it, contradicts it, or declines. Crops are cut at the corner finder's
 top corners (or, where the finder declined, where its other corners put them); tiles host only; cached locally.
 
@@ -91,16 +91,17 @@ def read():
 
 def gpu():
     """Decide from the Colab GPU texts (same frozen OCR settings, device gpu:0); no OCR here."""
-    T = json.loads((OUT / "targets.json").read_text())
-    g = json.loads((OUT / "gpu" / "texts-gpu.json").read_text())
-    decide(T, {k[2:]: v for k, v in g.items() if k.startswith("c_")}, "gpu")
+    T = json.loads((OUT / "bottom" / "targets4.json").read_text())        # all four corners (top + bottom)
+    texts = {k[2:]: v for k, v in json.loads((OUT / "gpu" / "texts-gpu.json").read_text()).items() if k.startswith("c_")}
+    texts.update({k[2:]: v for k, v in json.loads((OUT / "bottom" / "texts-gpu.json").read_text()).items() if k.startswith("c_")})
+    decide(T, texts, "gpu")
 
 def decide(T, texts, source):
-    import km_reader9b_325 as V      # reader v9b (12 Dec): v6 pooled axes over the top corners (K only, one number one axis, mirror zone) + a grade label fixes the across sign in the mirror zone; development
+    import km_reader10_325 as V      # reader v10 on all four corners (12 Dec): v9b + bottom corners + strict K look-alikes; passes the amended plant check (0 of all plants), 149 of 196 fixed; development
     cells = {}
     for sid, t in T.items():
-        cs = [(texts[f"{sid}.{c}.jpg"], t["expect"][c]) for c in ("NW", "NE") if f"{sid}.{c}.jpg" in texts]
-        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(cs) if cs else "decline", expect=t["expect"], reader="v9b", texts=source)
+        cs = [(texts[f"{sid}.{c}.jpg"], t["expect"][c]) for c in ("NW", "NE", "SW", "SE") if f"{sid}.{c}.jpg" in texts]
+        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(cs) if cs else "decline", expect=t["expect"], reader="v10-4c", texts=source)
     (W / "cells-325.json").write_text(json.dumps(cells, indent=1, ensure_ascii=False))
     from collections import Counter
     print(Counter(v["verdict"] for v in cells.values()))
