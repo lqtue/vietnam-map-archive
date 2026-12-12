@@ -583,5 +583,12 @@ export const vi: Record<string, string> = {
   'Your location': 'Vị trí của bạn',
   'Nothing stacked yet. Pick a map under Find maps.':
     'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tìm bản đồ.',
+  '1 map of this place': '1 bản đồ của nơi này',
+  '{N} maps of this place': '{N} bản đồ của nơi này',
+  'No maps for this place yet. Open a sheet or move the map.':
+    'Chưa có bản đồ nào cho nơi này. Mở một tờ bản đồ hoặc di chuyển bản đồ.',
+  '{N} series': '{N} bộ bản đồ',
+  'Type a title, place or year to search the archive.':
+    'Nhập tên, địa danh hoặc năm để tìm trong kho bản đồ.',
   'Analytics choices': 'Tuỳ chọn phân tích',
 };

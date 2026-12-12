@@ -286,10 +286,12 @@
   .drawer-stack.open.is-expanded .drawer-body {
     max-height: 90vh;
   }
-  /* With the back row inside the body, the 90vh snap would slide it under the
-     page's top nav; stop short of it (the nav is about 3.5rem). */
+  /* The quick-actions panes keep part of the map in view: no snap to 90vh when
+     scrolled (it hid nearly all of it), a cap of about 70vh, and the back row,
+     which sits above the scrolling pane, stays at the top. */
+  .drawer-stack.is-quick.open .drawer-body,
   .drawer-stack.is-quick.open.is-expanded .drawer-body {
-    max-height: calc(100dvh - 4.5rem - var(--tab-h) - env(safe-area-inset-bottom));
+    max-height: 70dvh;
   }
   .drawer-stack.open.is-picking .drawer-body {
     max-height: 24vh;

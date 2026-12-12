@@ -17,6 +17,8 @@ export interface SeriesRow {
   /** Sheets held, for the one-line rail count. */
   sheetCount: number;
   note: string;
+  /** First year the survey covers, for the phone's list, which draws a series as a row with a year. */
+  firstYear?: number;
   /**
    * The survey's `map_series.key`, which is also its `series_sheets.series_key`
    * and so the address of its coverage page at `/catalog/series/<key>`.
@@ -87,6 +89,7 @@ export function buildSeriesRows(db: MapSeries[], canSeeDrafts: boolean): SeriesR
         : count(s.sheets, s.surveySheets),
     sheetCount: s.sheets,
     note: seriesNote(s, canSeeDrafts),
+    firstYear: s.firstYear,
     seriesKey: s.surveySheets ? s.key : undefined,
   }));
 }

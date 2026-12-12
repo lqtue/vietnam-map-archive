@@ -46,6 +46,8 @@
   export let extraActive = 0;
   /** Removable chips for filters the caller owns (the slot's), drawn after the facets' own. */
   export let extraChips: { label: string; clear: () => void }[] = [];
+  /** The phone's Search maps pane: the field and what is set, without the "+ Filter" menu or the timeline. */
+  export let searchOnly = false;
 
   const {
     query,
@@ -173,7 +175,7 @@
 />
 
 <FilterBar bind:query={$query} placeholder={$t('Search maps…')} {showSearch} flat>
-  <div class="primary">
+  <div class="primary" class:is-hidden={searchOnly}>
     {#if hasKinds}
       <div class="kinds">
         <Tabs
@@ -266,7 +268,7 @@
     {/if}
   </div>
   <svelte:fragment slot="more">
-    {#if $yearBins.length}
+    {#if $yearBins.length && !searchOnly}
       <YearTimeline
         bins={$yearBins}
         from={yFrom}
@@ -360,6 +362,9 @@
     padding: 0 0.2rem;
   }
 
+  .primary.is-hidden {
+    display: none;
+  }
   .primary {
     display: flex;
     flex-wrap: wrap;

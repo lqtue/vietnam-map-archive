@@ -363,12 +363,10 @@
   // One bar at the foot of the phone opens a sheet of tiles (`exploreQuickActions.ts`);
   // each tile opens one of the three drawers, on the tab or the part it names.
   let privacy: ExplorePrivacyNotice | undefined;
-  const BROWSE_PART: Record<BrowseTarget, { selector: string; focus?: boolean }> = {
-    place: { selector: '.place' },
-    all: { selector: '.count-row' },
-    search: { selector: '.sb-search-input', focus: true },
-    series: { selector: '.series' },
-  };
+  /** Which Find maps tile opened the Browse pane; the pane shows only that list. */
+  let browseView: BrowseTarget | null = null;
+  /** Only the search tile lands the cursor in a field; the other panes start at their top. */
+  const SEARCH_FIELD = { selector: '.sb-search-input', focus: true };
   /** Open a drawer, then bring a part of it into reach once it has slid up. */
   async function openPane(
     pane: 'browse' | 'layers' | 'controls',
@@ -421,7 +419,17 @@
     },
     hasSheet: !!inspectionMapId,
     hasStack: stackCount > 0,
-    browse: (target) => void openPane('browse', BROWSE_PART[target]),
+    browse: (target) => {
+      browseView = target;
+      // One scroller serves every list: a new tile starts at the top of its own,
+      // once the new list is in the page (before that the old height holds the offset).
+      void tick().then(() => {
+        const pane = document.querySelector<HTMLElement>('[data-tour="browse-mobile"]');
+        if (pane) pane.scrollTop = 0;
+        if (pane?.parentElement) pane.parentElement.scrollTop = 0;
+      });
+      void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
+    },
     sheetTab: openSheetTab,
     layers: () => void openPane('layers'),
     sheetPage: () => void goto(`/catalog/${sheetRef()}`),
@@ -794,6 +802,7 @@
           coverageError={$coverage.error}
           coveragePage={$coverage.page}
           placeMaps={placeSheets}
+          phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
           {role}
