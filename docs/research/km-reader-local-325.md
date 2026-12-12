@@ -1,0 +1,32 @@
+# Local reader for the printed corner km, 1st edition (rule, 12 Dec 2026, written before any local read)
+
+**Question.** Can a free local reader replace Claude's reading of the printed kilometre values at the frame corners
+of the 1st edition, with no more wrong accepts? **Bet.** 2 (measured gates). **Why:** the 1st-edition cells rest on
+Claude's reads (not local, not free); a new French series needs a local reader.
+
+## Reader (hypothesis test, as the tick reader v3)
+- Local OCR (PaddleOCR PP-OCRv5 mobile det + rec, CPU) on the corner crop at 0 and 90 degrees (the x value is printed
+  vertically). Numbers are taken from the recognised text (digits, optional ",5" / ".5", optional "K").
+- Candidates per axis: the expected absolute km of the corner for the given cell, and the values of the cells up to
+  two steps away (x +-37.5, +-75; y +-50, +-100).
+- **Per axis:** answer a value only if exactly one candidate occurs among the numbers read; otherwise decline.
+- **Per corner:** "agree" if the expected value is answered on both axes; "disagree" if any axis answers another
+  candidate; "decline" otherwise.
+
+## Data
+- **Development (tuning allowed):** the cached 1st-edition corner crops `offgrid-325/printkm/*.jpg` (about 200 crops,
+  ~100 sheets), expected values from `offgrid-325/placed-cells.json`; Claude's readings agree with these cells except
+  the known moved sheets. Only parsing, rotation and crop handling may be tuned here.
+- **Test (never looked at by the reader before scoring; score once):** the 44 crops of `km-read-blind-325`
+  (40 random corners + 4 crops with an edited digit), against Tuệ's blind typed values (`answers.json`).
+  Planted: for each of the 40 sample crops, ask again with the expected value of a neighbouring cell (x +37.5 or
+  y +50 at random, seed 20261212): the reader must not answer "agree".
+
+## Bars (test)
+- **Wrong accepts:** answers that contradict Tuệ's typed value (on either axis), plus "agree" on a planted neighbour
+  or an edited crop. Pass if 0 wrong accepts on the 40 sample crops (one-sided 95% bound 7.2%) and no plant or
+  edited crop agreed.
+- **Coverage:** pass if at least 70% of the 40 sample corners get a full "agree" or "disagree" answer.
+- Claude's reading on the same 40: 1 disagreement with Tuệ, where the print showed Claude was right.
+- If it passes: it replaces Claude in the 1st-edition run (cell = at least 2 corners agreeing, none disagreeing).
+  If coverage fails but wrong accepts pass: it is used where it answers, and the rest go to a person.
