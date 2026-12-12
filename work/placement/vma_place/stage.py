@@ -17,12 +17,12 @@ def _same(files: dict) -> bool:
 
 
 def script(R: Run, name: str, version: str, path: Path, cwd: Path, outputs: list[Path], roots: list[Path],
-           args: list[str] = ()) -> str:
+           args: list[str] = (), python: str | None = None) -> str:
     """Run `path` as stage `name`. Returns 'hit' or 'ran'."""
     CACHE.mkdir(exist_ok=True)
     entry = CACHE / f"{name}.json"
     c = json.loads(entry.read_text()) if entry.exists() else None
-    if c and c["version"] == version and c["script"] == str(path) and _same(c["reads"]) and _same(c["outputs"]):
+    if c and c["version"] == version and c["script"] == str(path) and c.get("args", []) == list(args) and _same(c["reads"]) and _same(c["outputs"]):
         status = "hit"
     else:
         with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as t: log = t.name
@@ -30,12 +30,12 @@ def script(R: Run, name: str, version: str, path: Path, cwd: Path, outputs: list
         tlog = CACHE / f"{name}.tiles.tsv"; tlog.unlink(missing_ok=True)
         env = {**__import__("os").environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
                "VMA_TILE_LOG": str(tlog), "VMA_TILE_CACHE": str(tiles.cache_dir()), "VMA_TILES_R2": "1"}
-        r = subprocess.run([sys.executable, "-m", "vma_place.trace", log, ":".join(map(str, roots)), str(path), *args],
+        r = subprocess.run([python or sys.executable, "-m", "vma_place.trace", log, ":".join(map(str, roots)), str(path), *args],
                            cwd=cwd, capture_output=True, text=True, env=env)
         if r.returncode: raise RuntimeError(f"stage {name} failed:\n{r.stderr[-2000:]}")
         outs = {str(o) for o in outputs}
         reads = [p for p in json.loads(Path(log).read_text()) if p not in outs]
-        c = {"version": version, "script": str(path), "reads": {p: sha256(Path(p)) for p in reads},
+        c = {"version": version, "script": str(path), "args": list(args), "reads": {p: sha256(Path(p)) for p in reads},
              "outputs": {str(o): sha256(Path(o)) for o in outputs}, "tiles": tiles.summary(tlog)}
         entry.write_text(json.dumps(c, indent=1))
         status = "ran"

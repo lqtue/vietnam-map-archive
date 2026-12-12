@@ -105,7 +105,13 @@ def run(root: Path) -> Run:
                     (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
                     (W / "grid-test-325/points.json", "blind points")):
         R.add_input(p, role)
-    if CELLS.exists(): R.add_input(CELLS, "cell (local reader v3)")
+    from . import stage                     # PACKAGE step 4: the corner model and the cell step run as stages
+    MAIN_CO = Path.home() / "Work/Projects/vietnam-map-archive"
+    TRAIN_PY = str(MAIN_CO / "work/ocr/.venv-train/bin/python")
+    MD = W / "corner-audit-325/model-v2"
+    stage.script(R, "corners-model", "corner-finder-v2", REPO / "scripts/indochine100k/corner_model_test_325.py", REPO,
+                 [MD / "corners-all.json"], [REPO, MAIN_CO], [str(MD / "train-data"), "all"], python=TRAIN_PY)
+    stage.script(R, "cell", "reader-v10-4c", Path(__file__).with_name("cell_325.py"), REPO, [CELLS], [REPO, MAIN_CO], ["gpu"])
     S = sheets(); placed = {}; to_person = {}
     ppks = []
     for sid, s in S.items():
