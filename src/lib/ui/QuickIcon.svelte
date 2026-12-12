@@ -4,7 +4,7 @@
   "There is no icon set": this is the one exception, asked for by the owner).
 
   One name → one path on a 24 × 24 grid, drawn in `currentColor` at 1.75
-  stroke. No icon library: the set is the sixteen paths below.
+  stroke. No icon library: the set is the paths below.
 -->
 <script context="module" lang="ts">
   const PATHS = {
@@ -15,9 +15,7 @@
     info: 'M21 12a9 9 0 10-18 0 9 9 0 0018 0zM12 11v5M12 7.6v.01',
     legend: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
     layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
-    traced: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z',
-    studio: 'M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19zM14.5 6.5l3 3',
-    share: 'M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7',
+    page: 'M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M9 13h6M9 17h6',
     basemap:
       'M21 12a9 9 0 10-18 0 9 9 0 0018 0zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18',
     compare: 'M4 5h16v14H4zM12 5v14',

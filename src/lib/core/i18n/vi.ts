@@ -581,6 +581,7 @@ export const vi: Record<string, string> = {
   'Reset view': 'Đặt lại khung nhìn',
   You: 'Bạn',
   'Your location': 'Vị trí của bạn',
-  Traced: 'Đã số hóa',
+  'Nothing stacked yet. Pick a map under Find maps.':
+    'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tìm bản đồ.',
   'Analytics choices': 'Tuỳ chọn phân tích',
 };

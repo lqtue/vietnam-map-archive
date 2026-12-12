@@ -193,7 +193,7 @@
   );
 </script>
 
-<div class="ebp">
+<div class="ebp" class:is-phone={!compact}>
   {#if placeMaps.length > 1 && !typing}
     <!-- Open on a phone, where this is the point of the Browse tab; shut in the
          300px desktop rail, where the survey list is the main content. -->
@@ -206,6 +206,10 @@
     </details>
   {/if}
 
+  <!-- The phone's list has no rail above it to say what it is. -->
+  {#if !compact && visibleSeries.length}
+    <strong class="title">{$t('Series')}</strong>
+  {/if}
   <ul class="series">
     {#each visibleSeries as s (s.key)}
       {@const on = seriesOn.has(s.ref.mapId)}
@@ -436,5 +440,16 @@
     font-family: var(--sb-font-display);
     font-size: var(--text-base);
     font-weight: var(--font-extrabold);
+  }
+  /* Phone: every section of the pane opens with the same small caption, as the
+     quick-actions sheet's groups do, not one big heading and two bare lists. */
+  .is-phone .title {
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-gray-500);
+  }
+  .is-phone .place summary {
+    padding: 0 0 0.4rem;
   }
 </style>

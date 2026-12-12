@@ -32,6 +32,10 @@
   export let showSearch: boolean = true;
   /** Render the GPS toggle. False where the caller already has one. */
   export let showGps: boolean = true;
+  /** Render the Display row and the Base row. The phone shows one of them per pane, and then drops
+   *  the row's leader: the tile that opened the pane already names it. */
+  export let showDisplay: boolean = true;
+  export let showBase: boolean = true;
 
   const dispatch = createEventDispatcher<{
     changeViewMode: { mode: ViewMode };
@@ -83,38 +87,42 @@
 </script>
 
 <div class="mcp">
-  <div class="mcp-row">
-    <span class="mcp-leader">{$t('Display')}</span>
-    <div class="sb-pill-row mcp-grow">
-      {#each DISPLAY_MODES as m (m.mode)}
-        <button
-          type="button"
-          class="sb-pill is-compact"
-          class:is-on={viewMode === m.mode}
-          title={m.label}
-          aria-label={m.label}
-          on:click={() => dispatch('changeViewMode', { mode: m.mode })}
-          >{m.icon} <span class="mcp-lbl">{m.label}</span></button
-        >
-      {/each}
+  {#if showDisplay}
+    <div class="mcp-row">
+      {#if showBase}<span class="mcp-leader">{$t('Display')}</span>{/if}
+      <div class="sb-pill-row mcp-grow">
+        {#each DISPLAY_MODES as m (m.mode)}
+          <button
+            type="button"
+            class="sb-pill is-compact"
+            class:is-on={viewMode === m.mode}
+            title={m.label}
+            aria-label={m.label}
+            on:click={() => dispatch('changeViewMode', { mode: m.mode })}
+            >{m.icon} <span class="mcp-lbl">{m.label}</span></button
+          >
+        {/each}
+      </div>
     </div>
-  </div>
+  {/if}
 
-  <div class="mcp-row">
-    <span class="mcp-leader">Base</span>
-    <div class="sb-pill-row mcp-grow mcp-base">
-      {#each BASE_CHOICES as c (c.key)}
-        <button
-          type="button"
-          class="sb-pill is-compact"
-          class:is-on={currentBaseKey === c.key}
-          on:click={() => setBase(c.key)}>{c.label}</button
-        >
-      {/each}
+  {#if showBase}
+    <div class="mcp-row">
+      {#if showDisplay}<span class="mcp-leader">Base</span>{/if}
+      <div class="sb-pill-row mcp-grow mcp-base">
+        {#each BASE_CHOICES as c (c.key)}
+          <button
+            type="button"
+            class="sb-pill is-compact"
+            class:is-on={currentBaseKey === c.key}
+            on:click={() => setBase(c.key)}>{c.label}</button
+          >
+        {/each}
+      </div>
     </div>
-  </div>
+  {/if}
 
-  {#if currentBaseKey === 'g-custom'}
+  {#if showBase && currentBaseKey === 'g-custom'}
     <div class="mcp-row mcp-custom">
       <span class="mcp-leader">URL</span>
       <input

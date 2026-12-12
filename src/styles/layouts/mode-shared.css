@@ -252,6 +252,11 @@
   padding: var(--space-2);
 }
 
+/* A strip of buttons under a phone pane's list, on the list's own side margins. */
+.explore-mode .pane-actions {
+  padding: 0 0.6rem 0.6rem;
+}
+
 .explore-mode .resolving {
   position: absolute;
   top: var(--space-3);

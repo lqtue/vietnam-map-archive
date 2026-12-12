@@ -21,9 +21,7 @@ export interface QuickLabels {
   info: string;
   legend: string;
   layers: string;
-  traced: string;
-  studio: string;
-  share: string;
+  sheetPage: string;
   view: string;
   basemap: string;
   mode: string;
@@ -35,19 +33,19 @@ export interface QuickLabels {
 
 export interface QuickActionContext {
   l: QuickLabels;
-  /** A sheet is on top of the stack (or inspected): Info, Legend, Traced, Studio, Share need it. */
+  /** A sheet is on top of the stack (or inspected): Info, Legend, Sheet page need it. */
   hasSheet: boolean;
   /** Anything is stacked: the Layers drawer (opacity, order) has something to show. */
   hasStack: boolean;
-  tracedOn: boolean;
   browse: (target: BrowseTarget) => void;
   sheetTab: (tab: 'info' | 'legend') => void;
   layers: () => void;
-  traced: () => void;
-  studio: () => void;
-  share: () => void;
-  /** Controls drawer, Control tab; `place` lands on its place search. */
-  controls: (focus?: 'place') => void;
+  /** Open the sheet's catalogue page. */
+  sheetPage: () => void;
+  /** The Controls drawer on the Basemap (`base`) or the View mode (`display`) part. */
+  controls: (part: 'base' | 'display') => void;
+  /** The Controls drawer on the place search alone. */
+  findPlace: () => void;
   resetView: () => void;
   locate: () => void;
 }
@@ -91,35 +89,21 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
           run: c.layers,
         },
         {
-          id: 'traced',
-          label: l.traced,
-          icon: 'traced',
+          id: 'sheetpage',
+          label: l.sheetPage,
+          icon: 'page',
           disabled: !c.hasSheet,
-          pressed: c.tracedOn,
-          run: c.traced,
+          run: c.sheetPage,
         },
-        {
-          id: 'studio',
-          label: l.studio,
-          icon: 'studio',
-          disabled: !c.hasSheet,
-          run: c.studio,
-        },
-        { id: 'share', label: l.share, icon: 'share', disabled: !c.hasSheet, run: c.share },
       ],
     },
     {
       id: 'view',
       title: l.view,
       tiles: [
-        { id: 'basemap', label: l.basemap, icon: 'basemap', run: () => c.controls() },
-        { id: 'mode', label: l.mode, icon: 'compare', run: () => c.controls() },
-        {
-          id: 'findplace',
-          label: l.findPlace,
-          icon: 'compass',
-          run: () => c.controls('place'),
-        },
+        { id: 'basemap', label: l.basemap, icon: 'basemap', run: () => c.controls('base') },
+        { id: 'mode', label: l.mode, icon: 'compare', run: () => c.controls('display') },
+        { id: 'findplace', label: l.findPlace, icon: 'compass', run: c.findPlace },
         { id: 'reset', label: l.reset, icon: 'reset', run: c.resetView },
       ],
     },

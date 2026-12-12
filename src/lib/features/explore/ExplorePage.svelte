@@ -169,7 +169,9 @@
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
     : null;
-  let inspectorTab: 'info' | 'legend' | 'control' = 'info';
+  let inspectorTab: 'info' | 'legend' | 'control' | 'place' = 'info';
+  /** On the phone, which control the Control pane shows: the Basemap and View mode tiles each own one. */
+  let controlPart: 'all' | 'base' | 'display' = 'all';
   const inspection = createExploreInspection({
     supabase,
     maps: () => mapList,
@@ -383,7 +385,7 @@
     el?.scrollIntoView({ block: part.focus ? 'center' : 'start', behavior: 'smooth' });
     if (part.focus) el?.focus({ preventScroll: true });
   }
-  function openSheetTab(tab: 'info' | 'legend' | 'control') {
+  function openSheetTab(tab: 'info' | 'legend') {
     inspectorTab = tab;
     rightSidebarCollapsed = false;
     void openPane('controls');
@@ -409,9 +411,7 @@
       info: $t('Sheet info'),
       legend: $t('Legend'),
       layers: $t('Layers'),
-      traced: $t('Traced'),
-      studio: $t('Studio'),
-      share: $t('Share'),
+      sheetPage: $t('Sheet page'),
       view: $t('View'),
       basemap: $t('Basemap'),
       mode: $t('View mode'),
@@ -422,20 +422,20 @@
     },
     hasSheet: !!inspectionMapId,
     hasStack: stackCount > 0,
-    tracedOn: !!inspectionMapId && vectorMapIds.includes(inspectionMapId),
     browse: (target) => void openPane('browse', BROWSE_PART[target]),
     sheetTab: openSheetTab,
     layers: () => void openPane('layers'),
-    traced: () => inspectionMapId && toggleVectors(inspectionMapId),
-    studio: () => void goto(`/explore?mode=studio&map=${sheetRef()}`),
-    share: () => void goto(`/catalog/${sheetRef()}`),
-    controls: (focus) => {
+    sheetPage: () => void goto(`/catalog/${sheetRef()}`),
+    controls: (part) => {
       inspectorTab = 'control';
+      controlPart = part;
       rightSidebarCollapsed = false;
-      void openPane(
-        'controls',
-        focus === 'place' ? { selector: '.sb-search-input', focus: true } : undefined
-      );
+      void openPane('controls');
+    },
+    findPlace: () => {
+      inspectorTab = 'place';
+      rightSidebarCollapsed = false;
+      void openPane('controls', { selector: '.sb-search-input', focus: true });
     },
     resetView: () =>
       mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM }),
@@ -725,6 +725,7 @@
     <svelte:fragment slot="mobile-layers">
       <div class="mobile-pane" data-tour="layers-mobile">
         <LayerStackPanel
+          phone
           inspectionInRail={true}
           {viewMode}
           {mapList}
@@ -732,13 +733,15 @@
           on:inspectMap={handleInspectMap}
           on:inspectSeries={handleInspectSeries}
         />
-        <TopSheetActions
-          mapId={inspectionMapId}
-          slug={inspectionMap?.slug ?? null}
-          published={inspectionMap?.status === 'public' || inspectionMap?.status === 'featured'}
-          vectorsOn={!!inspectionMapId && vectorMapIds.includes(inspectionMapId)}
-          on:toggleVectors={handleToggleVectors}
-        />
+        <div class="pane-actions">
+          <TopSheetActions
+            mapId={inspectionMapId}
+            slug={inspectionMap?.slug ?? null}
+            published={inspectionMap?.status === 'public' || inspectionMap?.status === 'featured'}
+            vectorsOn={!!inspectionMapId && vectorMapIds.includes(inspectionMapId)}
+            on:toggleVectors={handleToggleVectors}
+          />
+        </div>
       </div>
     </svelte:fragment>
 
@@ -746,6 +749,7 @@
       <div class="mobile-pane" data-tour="controls-mobile">
         <ExploreRightSidebar
           embedded
+          {controlPart}
           {viewMode}
           {gpsActive}
           mapId={inspectionMapId}
@@ -907,6 +911,10 @@
       // The drawers are the mobile face of the same three panes; on desktop the
       // Browse and Layers steps live in the left rail's two tabs.
       if (isMobile) openDrawer = e.detail.drawer;
+      if (isMobile && e.detail.drawer === 'controls') {
+        inspectorTab = 'control';
+        controlPart = 'all';
+      }
       if (e.detail.drawer === 'browse') sidebarTab = 'all';
       else if (e.detail.drawer === 'layers') sidebarTab = 'picked';
     }}
