@@ -1,0 +1,168 @@
+"""1st-edition run (development). Rule: ../PLAN-325.md (committed 0469b709 before any number was computed).
+Inputs are cached; nothing is fetched. The cell (printed frame) still rests on Claude's reads of the corner km,
+taken here from the live placement those reads produced; the local reader replaces it only after a version passes."""
+from __future__ import annotations
+import json
+from pathlib import Path
+import numpy as np
+from scipy.interpolate import LinearNDInterpolator
+from .record import Run
+from .series import load
+
+COMPONENT, VERSION = "route-325", "0.1.0"
+REPO = Path(__file__).resolve().parents[3]
+W = REPO / "work/indochine-100k"
+MAIN = Path("/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k")
+P = load("indochine-100k-1st")
+
+def _tr():
+    from pyproj import Transformer
+    ll = "+proj=longlat +ellps=clrk80ign +no_defs"
+    return (Transformer.from_crs(ll, P["grid"]["projection"], always_xy=True),
+            Transformer.from_crs(P["grid"]["projection"], ll, always_xy=True))
+FWD, INV = _tr()
+
+def bonne(lonlat):
+    a = np.asarray(lonlat, float); x, y = FWD.transform(a[..., 0], a[..., 1]); return np.stack([x, y], -1)
+
+def fit(src, dst):
+    """pixel -> metres. 3+ points: affine. 2 points: similarity (scale, rotation, shift)."""
+    src = np.asarray(src, float); dst = np.asarray(dst, float)
+    if len(src) >= 3:
+        X = np.c_[src, np.ones(len(src))]; M = np.linalg.lstsq(X, dst, rcond=None)[0]
+        return lambda p: np.c_[np.asarray(p, float), np.ones(len(p))] @ M
+    zs = src[:, 0] - 1j * src[:, 1]; zd = dst[:, 0] + 1j * dst[:, 1]
+    a = (zd[1] - zd[0]) / (zs[1] - zs[0]); b = zd[0] - a * zs[0]
+    def f(p):
+        z = a * (np.asarray(p, float)[:, 0] - 1j * np.asarray(p, float)[:, 1]) + b
+        return np.c_[z.real, z.imag]
+    return f
+
+def sheets():
+    L = json.loads((W / "first-325/live-after-write-2026-12-07.json").read_text())
+    names = {s["id"]: s["name"] for s in L["first"]}
+    audit = {}
+    for a in json.loads((W / "corner-audit-325/audit.json").read_text()):
+        audit.setdefault(a["sid"], {})[a["c"]] = a
+    cat = {}
+    for f in json.loads((MAIN / "grid-325/halves.geojson").read_text())["features"]:
+        if not f.get("geometry"): continue
+        ring = np.array(f["geometry"]["coordinates"][0][:4]); m = bonne(ring)
+        for mid in f["properties"]["map_ids"]:
+            cat[mid] = (np.ptp(m[:, 0]), np.ptp(m[:, 1]))
+    sh = np.array(P["compare_shift_m"])
+    out = {}
+    for sid, ann in L["ann"].items():
+        feats = ann["items"][0]["body"]["features"]
+        px = np.array([f["properties"]["resourceCoords"] for f in feats], float)
+        gm = bonne([f["geometry"]["coordinates"] for f in feats]) - sh            # live, shift removed
+        x0, x1 = np.round(gm[:, 0].min() / 100) * 100, np.round(gm[:, 0].max() / 100) * 100
+        y0, y1 = np.round(gm[:, 1].min() / 100) * 100, np.round(gm[:, 1].max() / 100) * 100
+        rect = {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}
+        out[sid] = dict(name=names.get(sid, sid), px=px, ground=gm + sh, rect=rect, audit=audit.get(sid, {}),
+                        record=cat.get(sid))
+    return out
+
+def place(s):
+    ok = {c: a["new"] for c, a in s["audit"].items() if a.get("ok") and a.get("new")}
+    if len(ok) < P["corners"]["min_corners"]: return None, ok
+    cs = sorted(ok); return fit([ok[c] for c in cs], [s["rect"][c] for c in cs]), ok
+
+def checks(s, ok, med_ppk):
+    sig = []
+    if len(ok) < P["checks"]["S3_min_corners"]: return ["S3 fewer than 2 corners"]
+    w_km = s["rect"]["NE"][0] - s["rect"]["NW"][0]; h_km = s["rect"]["NW"][1] - s["rect"]["SW"][1]
+    pts = {c: np.array(v, float) for c, v in ok.items()}
+    def d(a, b): return float(np.hypot(*(pts[a] - pts[b])))
+    ws = [d(a, b) for a, b in (("NW", "NE"), ("SW", "SE")) if a in pts and b in pts]
+    hs = [d(a, b) for a, b in (("NW", "SW"), ("NE", "SE")) if a in pts and b in pts]
+    if ws and hs:
+        rec = s["record"] or (w_km, h_km)
+        ratio = (np.mean(hs) / np.mean(ws)) / ((rec[1] / rec[0]) * P["checks"]["S11b_pixel_aspect"])
+        if abs(ratio - 1) * 100 > P["checks"]["S11b_shape_vs_record_pct"]: sig.append("S11b shape vs record")
+    if len(pts) == 4:
+        pairs = [(d("NW", "NE"), d("SW", "SE")), (d("NW", "SW"), d("NE", "SE")), (d("NW", "SE"), d("NE", "SW"))]
+        if max(abs(a - b) / ((a + b) / 2) for a, b in pairs) * 100 > P["checks"]["S10_opposite_sides_pct"]: sig.append("S10 opposite sides")
+    ppk = [x / (w_km / 1000) for x in ws] + [x / (h_km / 1000) for x in hs]
+    if ppk and med_ppk and abs(np.mean(ppk) / med_ppk - 1) * 100 > P["checks"]["S14_px_per_km_vs_median_pct"]: sig.append("S14 scale vs edition")
+    return sig
+
+def run(root: Path) -> Run:
+    R = Run(root)
+    for p, role in ((W / "first-325/live-after-write-2026-12-07.json", "reference (live, Tuệ's corners)"),
+                    (W / "corner-audit-325/audit.json", "corners (frozen finder)"),
+                    (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
+                    (W / "grid-test-325/points.json", "blind points")):
+        R.add_input(p, role)
+    S = sheets(); placed = {}; to_person = {}
+    ppks = []
+    for sid, s in S.items():
+        f, ok = place(s); s["fit"], s["ok"] = f, ok
+        if f is not None and len(ok) >= 2:
+            pts = {c: np.array(v, float) for c, v in ok.items()}
+            w_km = (s["rect"]["NE"][0] - s["rect"]["NW"][0]) / 1000
+            for a, b in (("NW", "NE"), ("SW", "SE")):
+                if a in pts and b in pts: ppks.append(np.hypot(*(pts[a] - pts[b])) / w_km)
+    med = float(np.median(ppks)) if ppks else None
+    sh_cmp = np.array(P["compare_shift_m"])
+    rows = {}
+    for sid, s in S.items():
+        sig = checks(s, s["ok"], med)
+        harm, dev = None, None
+        if s["fit"] is not None:
+            live = LinearNDInterpolator(s["px"], s["ground"])
+            corner_px = [s["audit"][c]["live"] for c in ("NW", "NE", "SE", "SW") if c in s["audit"]]
+            probe = np.array(corner_px + [np.mean(corner_px, 0)], float)
+            auto = s["fit"](probe) + sh_cmp; ref = live(probe)
+            good = ~np.isnan(ref).any(1)
+            dev = float(np.max(np.hypot(*(auto[good] - ref[good]).T))) if good.any() else None
+            harm = dev is not None and dev > 50
+        rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm)
+        if sig: to_person[s["name"]] = sig
+        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]))
+    out = Path(root) / "routing.json"
+    out.write_text(json.dumps(dict(placed=placed, to_person=to_person, rows=rows, median_px_per_km=med), indent=1, ensure_ascii=False))
+    R.add_output(out, "route", COMPONENT, VERSION); R.save()
+    return R
+
+def blind(rows: dict, S=None) -> dict:
+    """Blind check (PLAN-325): median ground error on the blind sheets placed and not routed, auto vs reference."""
+    S = S or sheets(); P0 = json.loads((W / "grid-test-325/points.json").read_text())["sheets"]
+    sh = np.array(P["shift_m"]); out = []
+    for sid, v in P0.items():
+        if not v["pairs"] or sid not in S: continue
+        s = S[sid]; name = s["name"]; r = rows.get(name, {})
+        f, ok = place(s)
+        pix = np.array([p["pixel"] for p in v["pairs"]], float)
+        modern = bonne(np.array([[p["modern"][1], p["modern"][0]] for p in v["pairs"]]))
+        ref = LinearNDInterpolator(s["px"], s["ground"])(pix)
+        e_ref = float(np.nanmedian(np.hypot(*(modern - ref).T)))
+        e_auto = None if (f is None or r.get("signals")) else float(np.median(np.hypot(*(modern - (f(pix) + sh)).T)))
+        out.append(dict(name=name, corners=len(ok), routed=bool(r.get("signals")), ref_m=round(e_ref), auto_m=None if e_auto is None else round(e_auto)))
+    both = [o for o in out if o["auto_m"] is not None]
+    return dict(sheets=out, placed_scored=len(both),
+                median_auto=float(np.median([o["auto_m"] for o in both])) if both else None,
+                median_ref_same=float(np.median([o["ref_m"] for o in both])) if both else None)
+
+def gate(routing: str) -> dict:
+    d = json.loads(Path(routing).read_text()); rows = d["rows"]
+    placed = [r for r in rows.values() if r["harm"] is not None]
+    harmed = [r for r in placed if r["harm"]]; clean = [r for r in placed if not r["harm"]]
+    caught = sum(bool(r["signals"]) for r in harmed); false = sum(bool(r["signals"]) for r in clean)
+    def by(n_min, n_max):
+        g = [r for r in placed if n_min <= r["corners"] <= n_max]
+        return dict(sheets=len(g), harmed=sum(r["harm"] for r in g), harm_rate=round(sum(r["harm"] for r in g) / max(1, len(g)), 3),
+                    routed=sum(bool(r["signals"]) for r in g))
+    b = blind(rows)
+    res = dict(live=len(rows), placeable=len(placed), placed_auto=len(d["placed"]), to_person=len(d["to_person"]),
+               harmed=len(harmed), caught=caught, catch_share=round(caught / max(1, len(harmed)), 3),
+               false_flags=false, false_share=round(false / max(1, len(clean)), 3),
+               three_four=by(3, 4), two=by(2, 2), blind=dict(placed_scored=b["placed_scored"], median_auto=b["median_auto"], median_ref_same=b["median_ref_same"]),
+               missed=[n for n, r in rows.items() if r["harm"] and not r["signals"]])
+    ok_route = res["catch_share"] >= .8 and res["false_share"] <= .10 and (b["median_auto"] is None or b["median_auto"] - b["median_ref_same"] <= 30)
+    kill_route = res["false_share"] > .2 or res["catch_share"] < .5
+    t, f2 = res["three_four"], res["two"]
+    kill_two = f2["sheets"] and t["sheets"] and f2["harm_rate"] > 2 * t["harm_rate"]
+    res["verdict"] = "pass" if ok_route else ("KILL" if kill_route else "FAIL")
+    res["two_corner_fallback"] = "KILL" if kill_two else "kept"
+    return res

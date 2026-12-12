@@ -1,0 +1,30 @@
+{
+ "created": "2026-12-12T13:36:30",
+ "inputs": {
+  "reference (live, Tuệ's corners)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/first-325/live-after-write-2026-12-07.json",
+   "sha256": "630d6f52232f2c1a60a15b10fb34251ae2882d270d7fd5a274ca25dbc4a28438"
+  },
+  "corners (frozen finder)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corner-audit-325/audit.json",
+   "sha256": "787b595e96e343e64b2a52ce8e82492f574eba29ee51d204ba6133690a5dad42"
+  },
+  "catalogue boxes (record size)": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/grid-325/halves.geojson",
+   "sha256": "a95ef48f9235ba7b616667e3ded28f115b4f31d04addb5ce4ae324f1b2de140e"
+  },
+  "blind points": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-test-325/points.json",
+   "sha256": "b6b781f14065a8eff2c25327f9308ce99da6365bd44c998648b97c13d51ea970"
+  }
+ },
+ "outputs": {
+  "work/placement/runs/indochine-100k/2026-12-12-profile-1st/routing.json": {
+   "stage": "route",
+   "component": "route-325",
+   "version": "0.1.0",
+   "sha256": "939f90f544aaa4cf7e2b5f924318cc9a25971b33d4f257324768348ddaa2a8b6"
+  }
+ },
+ "gates": {}
+}

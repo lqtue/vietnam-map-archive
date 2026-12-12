@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 GATES = {
     "join-score": dict(rule=HERE.parent / "gates/join-score.md", scorer="vma_place.joins:gate",
                        component="join-score", version_from="vma_place.joins"),
+    "route-325": dict(rule=HERE.parent / "PLAN-325.md", scorer="vma_place.route_325:gate",
+                      component="route-325", version_from="vma_place.route_325"),
     "route-561": dict(rule=HERE.parent / "gates/route-561.md", scorer="vma_place.route_561:gate",
                       component="route-561", version_from="vma_place.route_561"),
 }
@@ -21,7 +23,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="vma-place")
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("gate"); g.add_argument("name", choices=GATES); g.add_argument("--run", required=True)
-    g.add_argument("--data", required=True)
+    g.add_argument("--data", default="")
     v = sub.add_parser("verify"); v.add_argument("run")
     p = sub.add_parser("run-561"); p.add_argument("run")
     r = sub.add_parser("run"); r.add_argument("--series", required=True); r.add_argument("run")
@@ -35,7 +37,8 @@ def main(argv=None):
         import importlib
         version = importlib.import_module(spec["version_from"]).VERSION
         kwargs = ({"routing": str(Path(a.run).resolve() / "routing.json"), "rerun": str(Path(a.data).resolve())}
-                  if a.name == "route-561" else {"data": str(Path(a.data).resolve())})
+                  if a.name == "route-561" else {"routing": str(Path(a.run).resolve() / "routing.json")}
+                  if a.name == "route-325" else {"data": str(Path(a.data).resolve())})
         res = record.call(spec["scorer"], kwargs)
         run = record.Run(Path(a.run))
         run.gate(a.name, spec["rule"], spec["scorer"], kwargs, res, spec["component"], version)
