@@ -139,7 +139,7 @@ flowchart TB
 | Diagram reader (2nd edition only) | scan | margin reader, corner finder | per sheet | own number 26 of 40 right, 0 wrong |
 | Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition all 4 corners on only 23 of 218 sheets |
 | Tick reader | corners | corner-value reader, frame checks | per sheet | 2nd edition 0 of 299 wrong; 1st edition closed (coverage) |
-| Corner-value reader | corners | tick reader, frame checks | per sheet | local v1 tested: 0 wrong against the print, coverage 62.5% (fails 70%); v2 (development: 85 of 96 sheets, 0 wrong) in a fresh blind test; 1st edition still uses Claude's reads |
+| Corner-value reader (1st edition) | corners | tick reader, frame checks | per sheet | in the run: v5 (development): 0 of 2,676 planted wrong cells, 61% of sheets fixed. v3 passed its fresh blind test (0 wrong of 40, 72.5%) but accepts about 0.4% of planted wrong cells. Reads on Colab GPU or CPU |
 | Frame checks | corners | tick and corner-value readers | per sheet | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged |
 | Cell and misfile checks | all readers; catalogue as witness | shape check | per sheet | held-out 19 of 21 harm sheets caught, 3.7% false flags (2nd edition) |
 | Place | cell, corners | other sheets | per sheet | built |
@@ -174,8 +174,10 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (planned): only 65 sheets have 3 or 4 corners; a 2-corner fallback could add
-up to 56 if it passes its own test; 97 go to a person. Figure script: `figures/sankey.py`.
+caught, 3.7% false flags). 1st edition (run v0.2, 12 Dec, development): of 218 sheets, 66 are placed automatically
+and 152 go to a person: 97 have fewer than 2 corners, 42 have a cell reader v5 will not fix, 6 have a print that
+contradicts the catalogue (3 swapped half pairs), and 9 fail the frame checks. The chart above shows the plan, not
+this run. Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
 
@@ -219,7 +221,8 @@ flowchart TB
 | Corners, 2nd edition | `scripts/indochine100k/refine_corner_561.py`, `corners_all_561.py` | 77 of 77 corners answered, 1 wrong | works, limits |
 | Corners, 1st edition | `corner_audit_325.py` | about 45% answered | weak |
 | Frame size from grid | `scripts/placement/grid_ruler_561.py` | measures 3 to 4 of 348 sheets | fails: few plates print a km grid |
-| Printed values | tick reader v3 (`tick_v3.py` and siblings) | 0 of 299 wrong, bound 1.0% | works |
+| Printed values, 2nd edition | tick reader v3 (`tick_v3.py` and siblings) | 0 of 299 wrong, bound 1.0% | works |
+| Printed values, 1st edition | corner-km reader v5 (`km_reader5_325.py`), cell step `vma_place/cell_325.py` | 0 of 2,676 planted wrong cells; 61% of sheets fixed (development) | works, limits: no fresh test left on this edition |
 
 ### 3.2 Place from the print
 
@@ -338,7 +341,14 @@ Every image the pipeline reads comes from the tile host (never the Worker). Requ
 | Tick crops, relief | not logged | ? | |
 | Join check, old design | ~50,000 (never run) | ~145 | replaced |
 | Join check, new design | 0 | 0 | reuses the corner windows |
-| 1st edition corner-km crops (fresh test) | 160 | 4 | 40 sheets, both top corners |
+| 1st edition corner-km crops (three fresh tests) | 428 | 4 | v2 40, v3 40, GPU 27 sheets, both top corners |
+| 1st edition cell step | 236 | 2 | top corners of the 118 sheets that can be placed |
+
+**Where the OCR runs.** The frozen OCR (PaddleOCR PP-OCRv5 server models, crop x3, three angles) takes about 10 s per
+crop on the Mac (one core, half the memory). On a Colab T4 it takes about 0.5 s (54 crops in 25 s). GPU text is not
+identical to CPU text, but on every typed crop it made no wrong read. Only crops go up and only text comes back; the VM
+is stopped after each job. Cost: about 4 compute units on 12 Dec. Setup: `paddlepaddle-gpu` 3.3.1 (cu126), torch
+removed, modelscope kept.
 
 **Plan:** each step declares the tiles it needs; the run fetches the union once into the shared tile cache and logs
 requests per step. A dry run (counts only, no fetch) comes first to measure the saving.
@@ -350,7 +360,7 @@ with planted items to measure each person's accuracy, as the blind tests already
 VMA's own IIIF and Allmaps records, each load only after Tuệ's yes. Parked on 10 Dec for lack of people; kept here as
 a design option, not built.
 
-## 6. Where it stands (12 Dec)
+## 6. Where it stands (12 Dec, evening)
 
 ```mermaid
 flowchart LR
@@ -375,14 +385,24 @@ flowchart LR
   its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
   misfile checks have no fresh-series test; the join check fails its own test.
-- **1st edition:** plan and rule written (`PLAN-325.md`); limited by the corner finder; its cell needs a local reader
-  (v2 in a fresh blind test, `docs/research/km-reader-local-325.md`).
+- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.2 places 66 and
+  routes 152, with corner-value reader v5 as its cell step. It found 3 pairs of half sheets swapped in the catalogue,
+  which the live site already has right. The run is development: the harm definition is still open (v0.1 measured
+  disagreement with the live placement, not harm), and the corner finder is the main limit.
+- **Corner-value reader history** (`docs/research/km-reader-local-325.md`): v1 failed on coverage; v2 failed on an odd
+  frame (Ya Li); v3 passed its fresh test after Tuệ's third look; the GPU test failed on a planted cell, and the
+  exhaustive plant check showed v3 accepts 9 real wrong cells and 12 mirror cells; v4 and then v5 removed them.
+  Every 1st-edition sheet is now used, so v5's fresh test is the next series.
+- **One package, one profile per series** (`series.py`, `profiles/*.json`); the plan to bring every stage in is
+  `PACKAGE.md`.
 
-**Next, in dependency order:**
-1. Score corner-value reader v2 once, after Tuệ's blind typing.
-2. 1st-edition run with the 2-corner fallback, scored once (`PLAN-325.md`).
-3. Tile dry run: union of tiles per sheet, then per-step logging in the package.
-4. Cataloguer: one card per sheet from the wave-1 readers, with a misprint field; measure each field on a blind sample.
-5. Corner finder for the 1st edition (the critical path).
-6. A join check that passes: fewer false warnings (longer profiles or a second end), new test on fresh pairs.
-7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels.
+**Next, in dependency order** (steps 1 to 7 of `PACKAGE.md` first):
+1. One stage interface, then one tile fetcher (with a dry run of the union), then one OCR backend (CPU or Colab).
+2. Bring the stages into the package, nearest first; each must reproduce its cached output.
+3. A third profile, Tonkin 1:25k, then a writer to annotation files (never to the site).
+4. 1st edition: a harm definition, which needs fresh blind ground clicks from Tuệ.
+5. Cataloguer: one card per sheet, with a misprint field and the report back to the holder (7 misfiled 2nd-edition
+   sheets, 3 swapped 1st-edition pairs so far).
+6. Corner finder for the 1st edition (the critical path); a join check that passes.
+7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels: the fresh test of reader v5 and
+   the flagger.
