@@ -36,3 +36,11 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 - So "the" frame line is not fixed by one hand rule. Each rule above picks a neighbouring line on a different subset of sheets.
 
 **Not frozen; test not scored.** No v2 exists yet that is worth a test.
+
+## v2 = a small corner-pointing model (rule, 12 Dec, written before training; Tuệ: "ok 1, train on colab")
+- **Model:** a small U-Net that outputs a heat map of the inner map corner. Input is a 384 x 384 full-resolution colour cut from the 600 px window. Each window is flipped so the map lies to the lower right (one model for all four corners). The corner is the peak of the heat map, refined to sub-pixel by a weighted mean over 7 x 7.
+- **No centre prior:** in training, each cut is placed at random, so the corner can be anywhere from 40 to 344 px in the cut. At inference the model runs on 4 cuts whose centres sit 50 px apart diagonally around the window centre, and their answers are averaged.
+- **Labels:** the live corners (as in the rule above).
+- **Training data:** development sheets only. They split once by sheet (seed 20261217) into 100 for training and the rest for validation. Training uses random flips of colour, contrast and blur, never a flip that changes which side the map is on.
+- **Decline:** the model answers only when the 4 cut answers lie within **S** px of their mean and the mean peak height is at least **H**. S and H are chosen on the validation sheets only, as the loosest values that keep validation answers within 12 px of live with none over. Then the model, S and H are frozen and committed.
+- **Test:** the 98 test sheets, scored once against the bars above. Compute: Colab T4; only crops of development sheets go up for training; test crops are read after freezing.
