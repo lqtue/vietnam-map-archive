@@ -247,10 +247,14 @@
     const next = direction < 0 ? placeSteps.previous : placeSteps.next;
     return !!top && !!next && swapTopSheet(top, next);
   }
+  // The year bar's name: the sheet's Info, on a phone as on a desktop (owner,
+  // 13 Dec: it used to open Layers on a phone).
   function openSheetDetails() {
-    inspectorTab = 'info';
-    if (isMobile) openDrawer = 'layers';
-    else rightSidebarCollapsed = false;
+    if (isMobile) openSheetTab('info');
+    else {
+      inspectorTab = 'info';
+      rightSidebarCollapsed = false;
+    }
   }
 
   let showLegendPoints = false;
