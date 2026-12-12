@@ -159,6 +159,7 @@
     ? `https://editor.allmaps.org/#/collection?url=${encodeURIComponent(editorSource)}`
     : null;
 
+  let zoom: SheetZoom | undefined;
   let copied = false;
   async function copyTileUrl() {
     if (!tileUrl) return;
@@ -232,7 +233,21 @@
 </svelte:head>
 
 <div class="page">
-  <PageHero eyebrow="Archive" title={map.name} sub={subtitle} />
+  <!-- The actions sit in the title block so they are on the first phone screen;
+       the same two buttons stay under the description for a reader who has read
+       it through. -->
+  <PageHero eyebrow="Archive" title={map.name} sub={subtitle} compact>
+    <svelte:fragment slot="actions">
+      {#if map.georef_done}
+        <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
+      {/if}
+      {#if map.iiif_image}
+        <a class="btn" href="#scan" on:click|preventDefault={() => zoom?.open()}
+          >{$t('Zoom into the scan')}</a
+        >
+      {/if}
+    </svelte:fragment>
+  </PageHero>
 
   <main class="editorial-main share-page">
     {#if !published}
@@ -243,7 +258,7 @@
       </p>
     {/if}
 
-    <SheetZoom iiifImage={map.iiif_image} preview={shareImage} title={map.name} />
+    <SheetZoom bind:this={zoom} iiifImage={map.iiif_image} preview={shareImage} title={map.name} />
 
     {#each paragraphs as para, i (i)}
       <p class="share-blurb">{para}</p>
@@ -255,7 +270,7 @@
          the scan is on this page — the button existed for a week, pointing at
          /scan?map=, and that address now redirects back here. -->
       {#if map.georef_done}
-        <a class="btn" href={exploreHref(map)}>{$t('Open on the map')}</a>
+        <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
       {/if}
       <a class="btn" href="/catalog">{$t('Browse the archive')}</a>
       {#if published}<FavoriteButton mapId={map.id} signInLink />{/if}
@@ -449,6 +464,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+  /* A long holder name ("View the original at American Geographical Society
+     Library, University of Wisconsin-Milwaukee") must wrap inside the column:
+     `.btn` is nowrap, and one overlong button widened the whole page on phones. */
+  .share-actions :global(.btn) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .share-facts {

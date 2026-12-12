@@ -60,6 +60,16 @@
     zoomed = true;
   }
 
+  let figure: HTMLElement;
+
+  /** For a button elsewhere on the page (the record's title block). */
+  export async function open() {
+    if (!infoUrl) return;
+    openZoom();
+    await tick();
+    figure?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
   function closeZoom() {
     zoomed = false;
     full = false;
@@ -86,7 +96,7 @@
 
 <svelte:window on:keydown={onKeydown} />
 
-<figure class="sheet-zoom" class:is-full={full}>
+<figure id="scan" class="sheet-zoom" class:is-full={full} bind:this={figure}>
   {#if zoomed && infoUrl}
     <div class="sheet-zoom-frame">
       {#await shellPromise}
@@ -139,6 +149,7 @@
 <style>
   .sheet-zoom {
     margin: 0;
+    scroll-margin-top: 4.5rem; /* clear the sticky nav when the title block scrolls here */
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
