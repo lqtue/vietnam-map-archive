@@ -158,12 +158,14 @@ flowchart TB
 
 ### How sheets flow through it
 
-![Waterfall of sheets through the pipeline](figures/waterfall-2026-12-12.png)
+![Sankey of sheets through the pipeline](figures/sankey-2026-12-12.png)
 
-2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size). Of the 347 read, 1 goes
-to a person at the corners, 17 at the frame checks and 15 at the cell checks; 314 are placed automatically. Each sheet
-counts at the first stage that stops it. 1st edition (planned): only 65 sheets have 3 or 4 corners; a 2-corner fallback
-could add up to 56 if it passes its own test. Figure script: `figures/waterfall.py`.
+2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size) and go to a person. Of
+the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
+cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
+are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
+caught, 3.7% false flags). 1st edition (planned): only 65 sheets have 3 or 4 corners; a 2-corner fallback could add
+up to 56 if it passes its own test; 97 go to a person. Figure script: `figures/sankey.py`.
 
 ## 3. Layers in detail
 
