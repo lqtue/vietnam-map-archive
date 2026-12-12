@@ -147,3 +147,17 @@ all 27 taken (seed 20261215 only orders the crops). Both top corners; 4 repeat c
 **Score (once):** as in the v3 test. Bars: 0 wrong sheets and 0 planted fixes; coverage at least 70%. With 27 sheets a
 pass bounds the wrong-sheet rate at about 10.5% on its own; pooled with the CPU v3 test it is reported side by side,
 not merged, because the two readers differ.
+
+### GPU fresh test: result (scored once, 12 Dec)
+Tuệ typed 58 crops (median 2.4 s); the 4 repeats match the v3 test exactly. GPU job: 54 crops in 25 s on a T4.
+
+| | Result | Bar | |
+|---|---|---|---|
+| Cells fixed (of 26 readable sheets) | 20 (76.9%) | ≥ 70% | pass |
+| Wrong sheets | 1 (Pnom Koulen (E)), bound 20.7% | 0 | **FAIL** |
+| Planted wrong cells accepted | 1 of 27 (Ban Sot (E)) | 0 | **FAIL** |
+
+**Verdict: FAIL as scored.** The GPU reader is not validated.
+
+- **Ban Sot (E), the plant:** a real fault in the v3 rules, not in the GPU. The top-left text holds one bare "150" (and "187 8", which no pattern reads). The plant moved the across value to 150, so the cell to check became 150 / 150, and the bare-number fallback matched that one token for both axes. The fix (one token may serve one axis only) needs a fresh test; the CPU reader runs the same rules, so its pass on 40 sheets did not meet this case.
+- **Pnom Koulen (E):** the reader read 150 / 350 on the top-right; Tuệ typed 150 / 550. The top-left has no label. Not settled: this is the same 350/550 pair as the Haut-Donnaï slip, so a third look could show either a reader misread or a typing slip. It would not change the verdict, since the plant alone fails the test.
