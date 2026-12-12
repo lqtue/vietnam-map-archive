@@ -62,3 +62,8 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 | **disputed NW** | **12.0** | **1.9** | 13.3 |
 - **By the written rule the label stays:** one filler click is over 6 px from live, so the look counts as too coarse. The decision goes back to Tuệ.
 - **What the clicks show:** on all 6 windows Tuệ's blind click is within 2.3 px of the model; on two windows (the disputed one and a filler) it is about 12 px from live. Live corners on these sheets seem to sit on another mark (the printed arrow tip) about 12 px from the map corner. The filler case was not foreseen by the rule: it was meant to measure click spread, and instead found a second live-label error.
+
+### Amendment (12 Dec, Tuệ's "ok 1", made after the validation result and the blind look, before any test run)
+1. **Decline rule:** answer when the 4 cuts agree within 3 px (spread ≤ 3); no height cut. On validation: 80 of 80 answered, 1 over 12 px (the disputed corner), median 2.5 px. This replaces "none over 12 on validation, loosest", which gave 18 of 80.
+2. **Disputed test corners:** every answered test corner over 12 px from live goes to Tuệ as a blind click, hidden among other test corners (no marks). It counts as **right** only if the click is within 4 px of the model; otherwise it counts as wrong. Bars unchanged (coverage ≥ 80%, wrong ≤ 2% with bound, median ≤ 4 px). The result is reported both as scored against live and after the clicks.
+- **Frozen:** model.pt sha256 4eb1496b8ea58627… (git-ignored, kept in `model-v2/`), `scripts/indochine100k/corner_model_325.py`, scorer `scripts/indochine100k/corner_model_test_325.py`. Test sheets = the 98 not in train or val.
