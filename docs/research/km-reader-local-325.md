@@ -235,3 +235,8 @@ v5 accepts no planted wrong cell and fixes no sheet the typing contradicts, but 
 2. **Run v0.3:** plants are not counted on the 7 sheets whose K labels already contradict the catalogue under v5 (decided before v7 existed): Phu-Diên (W)/(E), Vang-Vieng (W)/(E), Xieng-Khouang (W), Xieng-Thouang (E), Kralanh (E). Every other accepted plant counts as wrong, **Cao-Bang (W) included** (its only witness against the catalogue is v7's own grade reading).
 3. Pass: 0 counted plants. Rescored once.
 - **Rescore result (once): FAIL by one plant.** Typed sets (signed): 0 plants; v7 fixes 130 typed sheets against v6's 119. Run v0.3: 1 counted plant, Cao-Bang (W) moved one cell east, where its grade label puts it. Fixed on the run: 125 against 120. v7 stays dropped. Whether Cao-Bang (W) is a misfile or a misread label is unsettled; only a look at its print would tell.
+
+### Look at the two catalogue suspects (12 Dec, Tuệ, 8 crops blind: both top corners of each, 4 fillers)
+- Fillers: 3 typed, all equal to their catalogue cell; 1 "no label".
+- **Kralanh (E): confirmed misfiled.** NE typed 225 / 350 where the catalogue cell gives 150 / 350 (the sheet sits 75 km west of its catalogue cell, as its grade label also says). NW: no label. The 2nd-edition Kralanh (E) was misfiled by 75 km too.
+- **Cao-Bang (W): not misfiled.** NW typed 0 / 650, the catalogue cell. The v7 "plant" came from broken catalogue geometry: the catalogue polygons of Cao-Bang (W) and (E) are 10 × 60 km and 12.5 × 10 km, so the expected NE value was wrong (width rounds to 0) and the grade label 115.4 g is in fact right for the NE corner. A catalogue size error to report, not a position error. With it explained, v7's only counted plant is an artifact; v7 still stays dropped by its rule.
