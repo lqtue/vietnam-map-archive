@@ -50,3 +50,15 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 - **Fillers:** they measure Tuệ's click spread against live. If any filler click is over 6 px from live, the look is too coarse to settle anything and the label stays.
 - **Disputed corner:** if the click is within 4 px of the model and over 8 px from live, the live label was wrong. The validation label becomes the click, and the decline cut-offs are chosen again by the written rule (none over 12, loosest). Any other outcome: the live label stands and the decision goes back to Tuệ (keep the rule, or change it).
 - The test sheets are not touched by this look.
+
+### Look result (12 Dec, scored once by the rule above; `look-v2/result.json`, local)
+| Window | Click to live | Click to model | Model to live |
+|---|---|---|---|
+| filler SW | 5.2 | 1.1 | 4.2 |
+| filler NW | 2.4 | 1.5 | 3.0 |
+| filler SE | 0.0 | 2.0 | 2.0 |
+| filler NW | 1.3 | 0.6 | 0.7 |
+| filler NW | **12.4** | 2.3 | 10.4 |
+| **disputed NW** | **12.0** | **1.9** | 13.3 |
+- **By the written rule the label stays:** one filler click is over 6 px from live, so the look counts as too coarse. The decision goes back to Tuệ.
+- **What the clicks show:** on all 6 windows Tuệ's blind click is within 2.3 px of the model; on two windows (the disputed one and a filler) it is about 12 px from live. Live corners on these sheets seem to sit on another mark (the printed arrow tip) about 12 px from the map corner. The filler case was not foreseen by the rule: it was meant to measure click spread, and instead found a second live-label error.
