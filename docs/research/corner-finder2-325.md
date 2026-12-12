@@ -18,3 +18,21 @@
 3. Median distance from the live corner of the answered: at most **4 px**.
 Reported, not bars: sheets with at least 2 and at least 3 corners answered; what each refusal says.
 Any bar missed = FAIL as scored; no retuning on test.
+
+## Development log (12 Dec; development sheets only, test untouched)
+Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
+
+| Try | Rule | Answered (480 dev corners) | Median from live | Over 12 px |
+|---|---|---|---|---|
+| old finder | map ink inside, none outside | 45% (all sheets) | 2.6 px | |
+| 1 | fixed offset from the darkest line | not built: the darkest line sits at about 75, 145 or 190 px out, by sheet | | |
+| 2 | first line inside the high-variation band | 61% | 32 px | 94% |
+| 3 | line with even paper outside, band starting 61-82 px out | 3% | | |
+| 4 | line with empty paper 22-62 px out, band 64-92 px out (innermost / outermost) | 39% | 18-19 px | 68-79% |
+
+**What the profiles show.** Across development corners, the band usually starts 62-78 px outside the map edge. But the frames are not one design:
+- Some sheets have two thin lines near the edge (for example 0 and +21 px out on Vang-Vieng (W)), others a line about 16 px inside the live edge, others no band near the corner at all (Phu-Gia).
+- The live corner often sits on the edge of the printed line, not its centre (Phu-Gia SE: line centre 3 px out).
+- So "the" frame line is not fixed by one hand rule. Each rule above picks a neighbouring line on a different subset of sheets.
+
+**Not frozen; test not scored.** No v2 exists yet that is worth a test.
