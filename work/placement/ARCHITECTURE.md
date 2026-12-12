@@ -139,12 +139,12 @@ flowchart TB
 | Diagram reader (2nd edition only) | scan | margin reader, corner finder | per sheet | own number 26 of 40 right, 0 wrong |
 | Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition all 4 corners on only 23 of 218 sheets |
 | Tick reader | corners | corner-value reader, frame checks | per sheet | 2nd edition 0 of 299 wrong; 1st edition closed (coverage) |
-| Corner-value reader | corners | tick reader, frame checks | per sheet | local reader in development (0 wrong so far); 1st edition still uses Claude's reads |
+| Corner-value reader | corners | tick reader, frame checks | per sheet | local v1 tested: 0 wrong against the print, coverage 62.5% (fails 70%); v2 (development: 85 of 96 sheets, 0 wrong) in a fresh blind test; 1st edition still uses Claude's reads |
 | Frame checks | corners | tick and corner-value readers | per sheet | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged |
 | Cell and misfile checks | all readers; catalogue as witness | shape check | per sheet | held-out 19 of 21 harm sheets caught, 3.7% false flags (2nd edition) |
 | Place | cell, corners | other sheets | per sheet | built |
-| Shared shift | many placed hilly sheets | none | **series barrier** | automatic value as good as the person's |
-| Join check | neighbours placed | none | **series barrier** | failed its first test; needs a fix |
+| Shared shift and relief check | many placed hilly sheets | none | **series barrier** | automatic shift as good as the person's; relief check wired as a warning: 18 far-off sheets |
+| Join check | neighbours placed | none | **series barrier** | rebuilt from cached corner windows (0 tile requests); wired as a warning; fails its test (26% false warnings, limit 10%) |
 | Blind test | placed series | none | **series barrier**, a person | under an hour per series |
 
 **What the order means in practice:**
@@ -159,7 +159,8 @@ flowchart TB
 ### Each step and its check
 
 Every processing step has a check (a gate) right after it. Sheets that pass go on to the next step; sheets a check
-stops go to a person, with the reason. Dashed checks are built but not yet in the run.
+stops go to a person, with the reason. Purple checks write a warning on the sheet's record and do not stop it. Dashed
+checks are built but not yet in the run.
 
 ![Each step with its check](figures/steps-checks-2026-12-12.png)
 
@@ -325,7 +326,31 @@ flowchart LR
 rollback snapshot exists) and `cli.py` (`vma-place verify`, `gate`, `check-publish`). The writer writes nothing live
 yet. Nothing reaches the site without Tuệ's yes.
 
-## 4. Where it stands (12 Dec)
+## 4. Tile load
+
+Every image the pipeline reads comes from the tile host (never the Worker). Requests per step, 2nd edition:
+
+| Step | Tile requests | Per sheet | Note |
+|---|---|---|---|
+| Margins (scout) | 3,439 | ~10 | logged |
+| Assembly diagram | 1,535 | ~4.4 | inside the margin area: the same tiles fetched twice |
+| Corner windows (4 x 600 px) | about 7,000 (estimate) | ~20 | not logged |
+| Tick crops, relief | not logged | ? | |
+| Join check, old design | ~50,000 (never run) | ~145 | replaced |
+| Join check, new design | 0 | 0 | reuses the corner windows |
+| 1st edition corner-km crops (fresh test) | 160 | 4 | 40 sheets, both top corners |
+
+**Plan:** each step declares the tiles it needs; the run fetches the union once into the shared tile cache and logs
+requests per step. A dry run (counts only, no fetch) comes first to measure the saving.
+
+## 5. Proposed: a contributor lane
+
+The "to a person" lane can be served to outside contributors as small tasks (a corner to click, a value to type),
+with planted items to measure each person's accuracy, as the blind tests already do. Results would be written to
+VMA's own IIIF and Allmaps records, each load only after Tuệ's yes. Parked on 10 Dec for lack of people; kept here as
+a design option, not built.
+
+## 6. Where it stands (12 Dec)
 
 ```mermaid
 flowchart LR
@@ -346,17 +371,18 @@ flowchart LR
   class L1,L3,L6 part
 ```
 
-- **2nd edition:** one command (`vma-place run-561`) places 314 sheets and sends 33 to a person; its gate passes and
-  reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
+- **2nd edition:** `vma-place run-561` places 314 sheets, sends 33 to a person, and writes warnings (join, relief);
+  its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
-  misfile checks have no fresh-series test.
+  misfile checks have no fresh-series test; the join check fails its own test.
 - **1st edition:** plan and rule written (`PLAN-325.md`); limited by the corner finder; its cell needs a local reader
-  (in development, `docs/research/km-reader-local-325.md`).
+  (v2 in a fresh blind test, `docs/research/km-reader-local-325.md`).
 
 **Next, in dependency order:**
-1. Local corner-value reader: freeze, then score once on the 44 blind-typed crops.
+1. Score corner-value reader v2 once, after Tuệ's blind typing.
 2. 1st-edition run with the 2-corner fallback, scored once (`PLAN-325.md`).
-3. Cataloguer: one card per sheet from the wave-1 readers, with a misprint field; measure each field on a blind sample.
-4. Corner finder for the 1st edition (the critical path).
-5. Fix the join check.
-6. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels.
+3. Tile dry run: union of tiles per sheet, then per-step logging in the package.
+4. Cataloguer: one card per sheet from the wave-1 readers, with a misprint field; measure each field on a blind sample.
+5. Corner finder for the 1st edition (the critical path).
+6. A join check that passes: fewer false warnings (longer profiles or a second end), new test on fresh pairs.
+7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels.

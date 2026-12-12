@@ -29,9 +29,13 @@ def draw(ax, start, steps, end_text, title, note):
         arrow(ax, x - X + (0.95 if i == 0 else W / 2), 1.9, x - W / 2, 1.9, GREEN, str(level))
         box(ax, x, 1.9, W, 0.9, f"Step {i + 1}\n{step}", LIGHT, BLUE)
         arrow(ax, x, 1.45, x, 1.05, BLUE if active else GREY)
-        box(ax, x, 0.55, W, 0.95, f"Check\n{check}", "white" if active else "#f6f6f6", ORANGE if active else GREY,
+        ec = "#a64d79" if active == "warn" else (ORANGE if active else GREY)
+        box(ax, x, 0.55, W, 0.95, f"Check\n{check}", "white" if active else "#f6f6f6", ec,
             ls="-" if active else "--", color="black" if active else "#777", size=8.5)
-        if stopped:
+        if active == "warn":
+            arrow(ax, x, 0.07, x, -0.45, "#a64d79")
+            box(ax, x, -0.95, W, 0.9, detail, "#f4e1ec", "#a64d79", size=8.5)
+        elif stopped:
             arrow(ax, x, 0.07, x, -0.45, ORANGE)
             box(ax, x, -0.95, W, 0.9, f"{stopped} to a person\n{detail}" if detail else f"{stopped} to a person",
                 PALE, ORANGE, size=8.5)
@@ -52,10 +56,10 @@ draw(a1, 359, [
         ("Find the corners", "all four found?\n(S3)", 1, "1 fine", True),
         ("Measure the frame", "sides match, shape fits?\n(S10, S11b, S6)", 17, "13 would be wrong, 4 fine", True),
         ("Read the cell", "print matches catalogue?\n(S7, S12)", 15, "8 would be wrong, 7 fine", True),
-        ("Place the sheet", "neighbours join?\n(join check)", 0, None, False),
-        ("Shared shift", "relief agrees?\n(warning only)", 0, None, False)],
+        ("Place the sheet", "neighbours join?\n(join check)", 0, "warning, not validated\n(26% false warnings)", "warn"),
+        ("Shared shift", "relief agrees?", 0, "18 warnings\n(far-off sheets)", "warn")],
      "placed\nautomatically", "2nd edition: packaged run (12 Dec)",
-     "Green numbers = sheets passing to the next step. Each sheet counts at the first check that stops it. 'Would be wrong' = "
+     "Green numbers = sheets passing to the next step. Purple = warnings written on the record; they do not send a sheet to a person. Each sheet counts at the first check that stops it. 'Would be wrong' = "
      "the automatic placement would be more than 50 m off or in the wrong cell: 21 sheets, all caught here (in-sample; held out, "
      "19 of 21 with 3.7% false flags). After the last step, a blind test on a random sample measures the error that remains "
      "(about 200 m).")
