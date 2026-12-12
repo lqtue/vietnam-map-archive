@@ -425,3 +425,21 @@ survey parts) and the title; the frame corner prints its km values (e.g. "300 K"
 not port, and S12's tick reader was closed for this edition. The 1st edition's own witness is the printed corner values,
 which already found and moved its misfiled sheets (place-61-325.md; blind gate km-read-blind-325.md). A fresh test of
 S7/S12 as built needs another series that prints the same diagram and ticks, e.g. other 2nd-edition-style French series.
+
+### Tuning without overfitting (rule, 12 Dec, written before computing; Tuệ: "fine tune and not overfitting")
+Why: run 6's cut-offs (S10 0.45%, S11b 1%, S12 min 2 ticks) were picked while looking at all 2nd-edition sheets, so
+21 of 21 and 4.0% are in-sample. This measures how optimistic that is, and sets the procedure for all later tuning.
+- **Procedure (nested cross-validation).** 5 folds over the 2nd-edition sheets, stratified so the 21 harm sheets spread
+  evenly; repeated with 20 seeds (20261212 + i). In each training part, pick the cut-offs from a fixed grid by a fixed
+  rule; score them once on the held-out fold. The S11b scale k is also computed from the training part only.
+- **Grid:** S10 cut 0.30-0.80% in steps of 0.05; S11b cut 0.50, 0.75, 1.00, 1.25, 1.50, 2.00%; S12 minimum 1, 2, 3.
+- **Selection rule:** most harm sheets caught on the training part, subject to false flags <= 5% there; ties go to fewer
+  false flags, then to larger cut-offs (fewer flags).
+- **Report:** pooled held-out catch rate of harm sheets and false-flag rate, with intervals over seeds and exact bounds,
+  next to the in-sample 21/21 and 4.0%; how often each cut-off was chosen.
+- **What it cannot fix:** which signals exist, and the diagram reader (S7), were designed on these sheets. CV corrects
+  for threshold tuning only. The fresh-series test stays the real check.
+- **Standing rule for later tuning:** no cut-off is chosen on the sheets it is scored on. Tune by CV or on a split;
+  freeze; then one scored run on held-out or fresh data.
+- **Kill / meaning:** if the held-out catch rate falls below 18 of 21 equivalent (86%) or held-out false flags exceed 10%,
+  run 6's numbers are reported as overfit and the cut-offs are replaced by the most often chosen CV values.
