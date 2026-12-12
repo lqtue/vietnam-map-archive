@@ -47,6 +47,17 @@ fixed by the blind test's own definitions (`km-read-blind-325.md`), not by choic
 - **Edited crops:** my scorer asked each edited crop with the number shown on it, not the cell's true value. Asked with
   the cell's value (the point of a plant), the reader declines on all 4 and agrees on none.
 
-**Corrected result: 0 wrong accepts of 40 (one-sided 95% bound 7.2%), 0 plants agreed: the wrong-accept bar passes.
+**Corrected result: 1 wrong accept of 40 against the typed values (Kompong-Cham (E); bound 11.3%), 0 against the print as settled by Tuệ's third look (bound 7.2%); 0 plants agreed.
 Coverage 25 of 40 (62.5%): FAIL (bar 70%).** Under the rule, the reader is used where it answers and the rest go to a
 person (or keep Claude's read until a better local reader passes a fresh test). Nothing tuned after scoring.
+
+## Reader v2 (development, 12 Dec; v1 stays as tested above)
+Why v1 declines (development crops only): 92 of 192 crops show no printed value at all (one top corner of most
+sheets prints nothing; no OCR can help), and 27 have the value in a form v1 missed ("112 K 500" for 112.5, a number
+read without its K). v2 (`km_reader2_325.py`, same OCR cache): reads "n K 500" as n.5; if an axis has no K-marked
+candidate at all, it may use a bare 2-4 digit number (not starting with 0) that is exactly one candidate.
+Judged per sheet: the cell is fixed when at least one corner agrees on both axes and no corner disagrees.
+- Development: 85 of 96 sheets fixed (v1: 73), 0 disagreements; planted wrong cells (6 per crop, 1,152 asks): 0 agreed.
+- One fault found and fixed during development: when both printed values are equal (150 / 150), the bare fallback
+  took a stray number; the fallback now runs only if no K-marked candidate was seen.
+- **Not yet tested.** The 44 blind crops are spent (v1 was scored on them). v2 needs a fresh blind set.
