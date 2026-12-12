@@ -137,3 +137,13 @@ labelled crops of the v2 and v3 tests and the 55 crops already read on the Mac:
 - Against Tuệ's typed values the GPU reads were not worse: no wrong accept beyond the two typing slips both readers
   share (settled by the third look); it agrees on 61 crops against the CPU's 59. These labels were already used, so
   this is development evidence, not a test.
+
+## Fresh blind test of v3 on the GPU (rule, 12 Dec, written before the draw)
+**Reader under test:** v3's rules (`km_reader3_325`, unchanged) on text from the Colab GPU job
+(`work/indochine-100k/km-cells-325/gpu/job.py`: PP-OCRv5 server det+rec, x3, autocontrast + sharpen, 0/90/270 degrees,
+PaddlePaddle-GPU 3.3.1, PaddleOCR 3.7.0, T4). Frozen now.
+**Population:** all 27 live 1st-edition sheets used in none of development, the first test, the v2 test or the v3 test;
+all 27 taken (seed 20261215 only orders the crops). Both top corners; 4 repeat crops from the v3 test.
+**Score (once):** as in the v3 test. Bars: 0 wrong sheets and 0 planted fixes; coverage at least 70%. With 27 sheets a
+pass bounds the wrong-sheet rate at about 10.5% on its own; pooled with the CPU v3 test it is reported side by side,
+not merged, because the two readers differ.
