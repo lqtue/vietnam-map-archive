@@ -12,8 +12,8 @@
   Opt-in `quickActions` (only /explore passes it): the three tabs are replaced
   by one full-width bar, "Tap to see quick actions". It opens a sheet of icon
   tiles in at most four groups; a tile opens one of the same drawers (the
-  caller's `run` sets `openDrawer`), and an open drawer carries a way back to
-  the sheet. Without the prop nothing here changes.
+  caller's `run` sets `openDrawer`); while a drawer is open the bar reads "Tap to
+  go back to quick actions" and returns to the sheet. Without the prop nothing here changes.
 
   Slots: layers · controls · browse · legacy
 -->
@@ -139,12 +139,6 @@
   {/if}
   <!-- Shared body: shows the active drawer's content. Hidden when closed. -->
   <div class="drawer-body" aria-hidden={openDrawer === 'none'} on:scroll|capture={onDrawerScroll}>
-    {#if quickActions && openDrawer !== 'none'}
-      <button type="button" class="drawer-back" on:click={backToQuick}>
-        <QuickIcon name="chevron-left" size={16} />
-        {$t('Quick actions')}
-      </button>
-    {/if}
     {#if hasLayers}
       <div
         class="drawer-pane"
@@ -182,10 +176,19 @@
   {#if quickActions}
     <!-- One bar instead of the tab row; keeps `.drawer-tabs` and its height, which the consent bar lifts above. -->
     <div class="drawer-tabs">
-      <button type="button" class="quick-bar" aria-expanded={quickShown} on:click={toggleQuick}>
-        <span>{$t('Tap to see quick actions')}</span>
-        <QuickIcon name={quickShown ? 'chevron-down' : 'chevron-up'} size={18} />
-      </button>
+      <!-- With a pane open, the bar is the way back to the tiles (owner, 13 Dec:
+           no back row at the top of the pane). -->
+      {#if openDrawer !== 'none'}
+        <button type="button" class="quick-bar" on:click={backToQuick}>
+          <QuickIcon name="chevron-left" size={18} />
+          <span>{$t('Tap to go back to quick actions')}</span>
+        </button>
+      {:else}
+        <button type="button" class="quick-bar" aria-expanded={quickShown} on:click={toggleQuick}>
+          <span>{$t('Tap to see quick actions')}</span>
+          <QuickIcon name={quickShown ? 'chevron-down' : 'chevron-up'} size={18} />
+        </button>
+      {/if}
     </div>
   {:else}
     <!-- Tab row: horizontal, equal-width. -->
@@ -446,25 +449,5 @@
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  /* The way back from an open drawer to the sheet. */
-  .drawer-back {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    min-height: 40px;
-    padding: 0 var(--space-3);
-    background: var(--color-white);
-    color: var(--color-text);
-    border: none;
-    border-bottom: var(--border-thin);
-    font: inherit;
-    font-family: var(--font-family-base);
-    font-size: 0.8125rem;
-    font-weight: var(--font-bold);
-    cursor: pointer;
-    text-align: left;
   }
 </style>
