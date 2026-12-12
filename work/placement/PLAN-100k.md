@@ -443,3 +443,16 @@ Why: run 6's cut-offs (S10 0.45%, S11b 1%, S12 min 2 ticks) were picked while lo
   freeze; then one scored run on held-out or fresh data.
 - **Kill / meaning:** if the held-out catch rate falls below 18 of 21 equivalent (86%) or held-out false flags exceed 10%,
   run 6's numbers are reported as overfit and the cut-offs are replaced by the most often chosen CV values.
+
+### Tuning without overfitting: result (scored once, 12 Dec; `scripts/placement/flag_cv_561.py` -> `flag-cv-561.json`)
+- In-sample run 6 reproduced: 21 of 21 harm, 13 false flags (of 327 sheets by id).
+- **Held out (5-fold, 20 seeds): 19 of 21 harm caught (range 18-19; 90%), false flags 12 of 327 (3.7%, upper 5.9%).**
+  Verdict by the rule: run 6 holds (catch >= 86%, false <= 10%), but its 21 of 21 is optimistic by about 2 sheets.
+- Missed when held out: **Kralanh (E) 20 of 20** (misfiled 75 km; caught in-sample only by S12 min 2, chosen to catch it),
+  **Pa-Kha (W) 20 of 20** (115 m; opposite sides 0.46%, just over the 0.45% cut set while looking at it), Pa-Kha (E)
+  7 of 20 (87 m). Exactly the two cut-offs picked by eye: CV confirms they were fitted to those sheets.
+- Chosen cut-offs: S10 0.45% (most often), S12 min 2 (62+11+7 of 100) or 3; **S11b at 2.0%, the top of the grid, in
+  every fold**: the shape check is wanted only for gross frame errors; the 1% cut was looser than needed.
+- Next by the standing rule: freeze the CV choice (S10 0.45%, S11b 2.0%, S12 min 2) as run 7; no more tuning on
+  2nd-edition labels; the misfile gap (Kralanh (E)-type: a misfile with only 2 readable ticks) needs a new witness,
+  tested on plants or a fresh series, not a lower cut.
