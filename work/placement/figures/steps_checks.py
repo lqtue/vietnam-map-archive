@@ -1,0 +1,71 @@
+"""Each processing step with its check (a gate). Sheets that pass a gate go right to the next step; sheets it stops go
+down to a person. 2nd edition: packaged run 2026-12-12-route561, each sheet counted at the first gate that stops it;
+'wrong' = automatic placement >50 m off or in the wrong cell (in-sample). 1st edition: corner-audit-325, planned."""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+BLUE, LIGHT, ORANGE, PALE, GREEN, GREY = "#4a6fa5", "#eef3fb", "#d9902f", "#fbe9cf", "#5f9e6e", "#9a9a9a"
+
+def box(ax, x, y, w, h, text, fc, ec, ls="-", color="black", size=9, bold=False):
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.03", fc=fc, ec=ec, ls=ls, lw=1.3))
+    ax.text(x, y, text, ha="center", va="center", fontsize=size, color=color, fontweight="bold" if bold else "normal")
+
+def arrow(ax, x0, y0, x1, y1, color, label=None, lpos="above"):
+    ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=color, lw=1.6, shrinkA=0, shrinkB=0))
+    if label:
+        dy = 0.13 if lpos == "above" else -0.13
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2 + dy, label, ha="center", va="bottom" if dy > 0 else "top",
+                fontsize=9.5, fontweight="bold", color=GREEN)
+
+def draw(ax, start, steps, end_text, title, note):
+    """steps: (step text, check text, stopped, stopped detail, active)."""
+    X = 3.0; W = 2.5
+    box(ax, -X, 1.9, 1.9, 0.9, f"{start}\nsheets", "white", BLUE, bold=True, size=10)
+    level = start
+    for i, (step, check, stopped, detail, active) in enumerate(steps):
+        x = i * X
+        arrow(ax, x - X + (0.95 if i == 0 else W / 2), 1.9, x - W / 2, 1.9, GREEN, str(level))
+        box(ax, x, 1.9, W, 0.9, f"Step {i + 1}\n{step}", LIGHT, BLUE)
+        arrow(ax, x, 1.45, x, 1.05, BLUE if active else GREY)
+        box(ax, x, 0.55, W, 0.95, f"Check\n{check}", "white" if active else "#f6f6f6", ORANGE if active else GREY,
+            ls="-" if active else "--", color="black" if active else "#777", size=8.5)
+        if stopped:
+            arrow(ax, x, 0.07, x, -0.45, ORANGE)
+            box(ax, x, -0.95, W, 0.9, f"{stopped} to a person\n{detail}" if detail else f"{stopped} to a person",
+                PALE, ORANGE, size=8.5)
+        elif not active:
+            ax.text(x, -0.1, "built, not yet in the run", ha="center", va="top", fontsize=8, color="#777", style="italic")
+        # pass line from check back up to the main row
+        level -= stopped
+    xe = len(steps) * X
+    arrow(ax, xe - X + W / 2, 1.9, xe - 1.1, 1.9, GREEN, str(level))
+    box(ax, xe, 1.9, 2.2, 0.9, f"{level}\n{end_text}", "#e3f0e6", GREEN, bold=True, size=10)
+    ax.set_xlim(-X - 1.2, xe + 1.3); ax.set_ylim(-1.6, 2.6); ax.axis("off"); ax.set_aspect("equal")
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
+    ax.text(0, -0.02, note, transform=ax.transAxes, fontsize=8.5, color="#555", va="top", wrap=True)
+
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(16, 10.5))
+draw(a1, 359, [
+        ("Take in the record", "catalogue size\nsensible?", 12, "drafts, not scored", True),
+        ("Find the corners", "all four found?\n(S3)", 1, "1 fine", True),
+        ("Measure the frame", "sides match, shape fits?\n(S10, S11b, S6)", 17, "13 would be wrong, 4 fine", True),
+        ("Read the cell", "print matches catalogue?\n(S7, S12)", 15, "8 would be wrong, 7 fine", True),
+        ("Place the sheet", "neighbours join?\n(join check)", 0, None, False),
+        ("Shared shift", "relief agrees?\n(warning only)", 0, None, False)],
+     "placed\nautomatically", "2nd edition: packaged run (12 Dec)",
+     "Green numbers = sheets passing to the next step. Each sheet counts at the first check that stops it. 'Would be wrong' = "
+     "the automatic placement would be more than 50 m off or in the wrong cell: 21 sheets, all caught here (in-sample; held out, "
+     "19 of 21 with 3.7% false flags). After the last step, a blind test on a random sample measures the error that remains "
+     "(about 200 m).")
+draw(a2, 218, [
+        ("Find the corners", "at least 2 corners?", 97, "0 or 1 corner found", True),
+        ("Place from corners", "3-4 corners, or\n2-corner fallback passes?", 56, "2 corners; back only if\nthe fallback passes its test", True),
+        ("Measure the frame", "sides match, shape fits?", 0, None, False),
+        ("Read the cell", "printed values agree?", 0, None, False)],
+     "to normal\nplacement", "1st edition: planned run (not scored)",
+     "Corners from the frozen finder (corner-audit-325). The 2-corner fallback has not been tested yet, so its 56 sheets are "
+     "shown with the person for now. The frame and cell checks have not been run on this edition.")
+fig.tight_layout(h_pad=3)
+fig.savefig(__file__.replace("steps_checks.py", "steps-checks-2026-12-12.png"), dpi=150, bbox_inches="tight")

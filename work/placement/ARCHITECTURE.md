@@ -156,6 +156,15 @@ flowchart TB
 - **A misprint shows as the print disagreeing with itself** (one label against the opposite edge, the neighbours or the
   relief). It goes to the holder report, kept apart from catalogue errors.
 
+### Each step and its check
+
+Every processing step has a check (a gate) right after it. Sheets that pass go on to the next step; sheets a check
+stops go to a person, with the reason. Dashed checks are built but not yet in the run.
+
+![Each step with its check](figures/steps-checks-2026-12-12.png)
+
+Figure script: `figures/steps_checks.py`.
+
 ### How sheets flow through it
 
 ![Sankey of sheets through the pipeline](figures/sankey-2026-12-12.png)
