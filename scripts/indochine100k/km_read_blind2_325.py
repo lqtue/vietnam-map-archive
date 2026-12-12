@@ -10,13 +10,14 @@
 import hashlib, json, os, random, sys, tempfile, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from pyproj import Transformer
 
 HERE = Path(__file__).resolve(); sys.path.insert(0, str(HERE.parent))
 ROOT = HERE.parents[2] / "work/indochine-100k"
 OUT = ROOT / "km-read-blind2-325"
 SEED, N = 20261212, 40
-BONNE = Transformer.from_crs("+proj=longlat +ellps=clrk80ign +no_defs",
+def _bonne():
+    from pyproj import Transformer
+    return Transformer.from_crs("+proj=longlat +ellps=clrk80ign +no_defs",
                              "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs", always_xy=True)
 BOX = {"top_left": (-280, -180, 800, 260), "top_right": (-520, -180, 800, 280)}   # full px: dx, dy, w, h (= printkm_325 x2)
 FALSE_ORIGIN = {"Borikhane (W)", "Borikhane (E)", "Battambang (E)"}
@@ -31,7 +32,7 @@ def corners(a):
     return {"top_left": tl, "top_right": tr}
 
 def expect(name, lonlat):
-    x, y = BONNE.transform(*lonlat); x /= 1000; y /= 1000
+    x, y = _bonne().transform(*lonlat); x /= 1000; y /= 1000
     x = round(x / 37.5) * 37.5; y = round(y / 50) * 50          # nearest printed corner (absorbs the shift)
     if " ".join(name.split()) in FALSE_ORIGIN: return [x + 700, y + 1000]
     return [abs(x), abs(y)]
@@ -146,4 +147,63 @@ def serve():
     print(f"http://localhost:{port}"); ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
 
 if __name__ == "__main__":
-    {"check": check, "draw": draw, "fetch": fetch, "serve": serve}[sys.argv[1]]()
+    if sys.argv[1] != "score": {"check": check, "draw": draw, "fetch": fetch, "serve": serve}[sys.argv[1]]()
+
+def score():
+    """Once, after the sitting. v2 frozen at d9a46b49 (km_reader2_325.decide); OCR settings as frozen (server, x3, contrast)."""
+    import numpy as np, random as R
+    from collections import defaultdict
+    from PIL import Image, ImageOps, ImageFilter
+    from paddleocr import PaddleOCR
+    from scipy.stats import beta
+    import km_reader2_325 as V2
+    key = json.loads((OUT / "key.json").read_text()); ans = {a["i"]: a for a in json.loads((OUT / "answers.json").read_text())}
+    cache = OUT / "ocr.json"; texts = json.loads(cache.read_text()) if cache.exists() else {}
+    ocr = PaddleOCR(text_detection_model_name="PP-OCRv5_server_det", text_recognition_model_name="PP-OCRv5_server_rec",
+                    use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False)
+    for k in key:
+        if k["kind"] != "sample" or k["file"] in texts: continue
+        im = Image.open(OUT / "crops" / k["file"]).convert("RGB"); im = im.resize((im.width * 3, im.height * 3), Image.LANCZOS)
+        im = ImageOps.autocontrast(im.convert("L")).filter(ImageFilter.SHARPEN).convert("RGB")
+        T = []
+        for rot in (0, 90, 270): T += [str(t) for t in ocr.predict(np.asarray(im.rotate(rot, expand=True)))[0]["rec_texts"]]
+        texts[k["file"]] = T; cache.write_text(json.dumps(texts, ensure_ascii=False))
+    sheets = defaultdict(list); rows = []
+    for k in key:
+        a = ans.get(k["i"], {})
+        if k["kind"] == "repeat":
+            rows.append(dict(kind="repeat", name=k["name"], before=k["typed_before"], now=a.get("vals"), status=a.get("status"))); continue
+        v, res = V2.decide(texts[k["file"]], k["expect"])
+        typed = a.get("vals") if a.get("status") == "typed" else None
+        ok = lambda vals: all(r is None or r == abs(x) for r, x in zip(res, vals))
+        wrong = bool(typed) and len(typed) == 2 and not (ok(typed) or ok(typed[::-1]))
+        contra = bool(typed) and len(typed) == 2 and sorted(map(abs, typed)) != sorted(map(abs, k["expect"]))
+        r = dict(kind="sample", name=k["name"], corner=k["corner"], expect=k["expect"], typed=typed, status=a.get("status"),
+                 verdict=v, read=res, wrong=wrong, typed_contradicts_cell=contra)
+        rows.append(r); sheets[k["id"]].append(r)
+    rng = R.Random(20261213); S = []
+    for sid, rs in sheets.items():
+        fixed = any(r["verdict"] == "agree" for r in rs) and not any(r["verdict"] == "disagree" for r in rs)
+        readable = any(r["typed"] for r in rs)
+        wrong = any(r["wrong"] for r in rs) or (fixed and any(r["typed_contradicts_cell"] for r in rs if r["typed"]))
+        ks = [k for k in key if k["id"] == sid]; ax = rng.randrange(2); step = (37.5, 50.0)[ax]; sg = rng.choice((-1, 1))
+        pv = []
+        for k in ks:
+            e = list(k["expect"]); e[ax] += sg * step; pv.append(V2.decide(texts[k["file"]], e)[0])
+        planted_fixed = "agree" in pv and "disagree" not in pv
+        S.append(dict(id=sid, name=rs[0]["name"], fixed=fixed, readable=readable, wrong=wrong, planted_fixed=planted_fixed))
+    n_fixed = sum(s["fixed"] for s in S); n_read = sum(s["readable"] for s in S); n_wrong = sum(s["wrong"] for s in S)
+    summ = dict(sheets=len(S), readable_sheets=n_read, fixed=n_fixed, fixed_on_readable=sum(s["fixed"] and s["readable"] for s in S),
+                coverage=round(sum(s["fixed"] and s["readable"] for s in S) / max(1, n_read), 3), wrong=n_wrong,
+                wrong_upper95=round(float(beta.ppf(.95, n_wrong + 1, max(1, n_fixed) - n_wrong)), 3) if n_fixed else None,
+                planted_fixed=sum(s["planted_fixed"] for s in S),
+                crop_wrong_accepts=sum(r["wrong"] for r in rows if r["kind"] == "sample"),
+                repeats=[(r["name"], r["before"], r["now"]) for r in rows if r["kind"] == "repeat"],
+                median_secs=float(np.median([a["secs"] for a in ans.values() if "secs" in a])))
+    summ["verdict_wrong"] = "pass" if n_wrong == 0 and summ["planted_fixed"] == 0 else "FAIL"
+    summ["verdict_coverage"] = "pass" if summ["coverage"] >= .7 else "FAIL"
+    (OUT / "score.json").write_text(json.dumps(dict(summary=summ, sheets=S, rows=rows), indent=1, ensure_ascii=False))
+    print(json.dumps(summ, indent=1, ensure_ascii=False))
+
+if __name__ == "__main__" and sys.argv[1] == "score":
+    score()

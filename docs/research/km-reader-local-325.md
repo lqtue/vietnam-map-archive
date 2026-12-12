@@ -83,3 +83,16 @@ fresh. This test fixes that.
   - **Coverage:** sheets v2 fixes, out of sheets where Tuệ typed at least one readable pair.
 - **Bars:** 0 wrong accepts (one-sided 95% bound reported) and 0 planted fixes; coverage at least 70%.
   Pass: v2 replaces Claude's read on the 1st edition. Coverage fail with no wrong accepts: used where it answers.
+
+## Fresh blind test of v2: result (scored once, 12 Dec)
+Tuệ typed all 84 crops (49 values, 35 "no label"; median 2.5 s per crop). The 4 repeats match the first test exactly.
+- **Coverage: 28 of 38 readable sheets fixed (73.7%): pass** (bar 70%).
+- **Crop level: 0 wrong accepts in 80 crops**; 0 of 40 planted neighbour cells fixed.
+- **Sheet level: 1 wrong (Ya Li), bound 15.9%: FAIL** (bar: 0). Ya Li's top-right corner agreed with the lattice cell,
+  so v2 fixed the cell; its top-left prints **171 K**, not 187.5, because the frame is wider than a standard cell. v2
+  declined that corner correctly, but the sheet rule ("one corner agrees, none disagrees") does not treat a K-marked
+  value off the lattice as a warning. Four other off-lattice prints (Bô-Kham 171, Qui-Nhon 330, Quang Ngai 341) were
+  declined and their sheets not fixed, as they should be.
+- **Verdict: FAIL on wrong accepts.** The fault is the sheet rule for odd frames, not the reading. A v3 that sends a
+  sheet to a person when any corner shows a K-marked value off the lattice needs another fresh test (67 unused sheets
+  remain). Nothing is changed in v2 after scoring.
