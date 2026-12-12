@@ -80,3 +80,13 @@ Not scored: the harm definition for this edition is still open (v0.1 KILL measur
 
 ## Run v0.4 (12 Dec, development; Tuệ's "ok"; S14 changed after seeing run v0.3)
 - S14 now passes a sheet within 2% of either scan scale seen in the edition: 117.9 or 121.5 px/km (was: within 2% of the median). Reason: 15 sheets come from a second scan batch at 121.5 px/km with sound frames (`docs/research/corner-finder2-325.md`, frame-stop look).
+
+## Run v0.5 / `2026-12-12-route325-v5cells` (12 Dec, development; coverage fixes for the cell step)
+Three fixes were tried on the 82 sheets v5 leaves open (rules and results: `docs/research/km-reader-local-325.md`, "Three coverage fixes"). Bar for each: 0 accepted planted wrong cells (typed sets, signed; run's 196 sheets) and 0 fixed sheets contradicted by typed values.
+| Version | What | Plants (typed / run) | Run fixed (of 196) |
+|---|---|---|---|
+| v8 | SW + SE corners read too (392 crops, Colab T4 211 s) | 0 / 1 (Kralanh (W)) **FAIL** | 120 -> 143 |
+| v9 | across sign from the printed longitude, K value required | 0 / 0 pass | 120 (no gain) |
+| v9b | across sign from the printed longitude alone (mirror zone) | 0 / 0 pass | 120 (no gain; +2 typed sheets) |
+| v10 | K look-alikes (π, 年, 元, ...) equal to the expected value | 0 / 1 (Pnom Koulen (E)) **FAIL** | 120 -> 128 |
+Both failing plants are print-supported cells on sheets the hand `printfix` had already moved (Kralanh (W) to -300, Pnom Koulen (E) to -187.5), not yet in the plant skip list. v9b passes, so it is the cell step now (`vma_place/cell_325.py`, reader `km_reader9b_325`); it fixes the same 120 sheets: run `2026-12-12-route325-v5cells` = placed 111, to a person 107 (cell not read 89, print contradicts catalogue 8, frame checks 17, fewer than 2 corners 1), identical to v4; `vma_place.cli verify` passes.

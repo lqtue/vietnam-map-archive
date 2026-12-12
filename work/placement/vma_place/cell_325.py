@@ -1,4 +1,4 @@
-"""1st-edition cell step: local corner-km reader v3 (frozen, passed its fresh blind test, docs/research/km-reader-local-325.md).
+"""1st-edition cell step: local corner-km reader (v9b now; rules and results in docs/research/km-reader-local-325.md).
 Hypothesis = the catalogue's cell; the reader fixes it, contradicts it, or declines. Crops are cut at the corner finder's
 top corners (or, where the finder declined, where its other corners put them); tiles host only; cached locally.
 
@@ -96,14 +96,11 @@ def gpu():
     decide(T, {k[2:]: v for k, v in g.items() if k.startswith("c_")}, "gpu")
 
 def decide(T, texts, source):
-    import km_reader5_325 as V      # reader v5 (12 Dec): K-only, one number one axis, mirror zone; development
+    import km_reader9b_325 as V      # reader v9b (12 Dec): v6 pooled axes over the top corners (K only, one number one axis, mirror zone) + a grade label fixes the across sign in the mirror zone; development
     cells = {}
     for sid, t in T.items():
-        vt = []
-        for c in ("NW", "NE"):
-            f = f"{sid}.{c}.jpg"
-            if f in texts: vt.append((V.decide(texts[f], [abs(v) for v in t["expect"][c]])[0], texts[f]))
-        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(vt) if vt else "decline", expect=t["expect"], reader="v5", texts=source)
+        cs = [(texts[f"{sid}.{c}.jpg"], t["expect"][c]) for c in ("NW", "NE") if f"{sid}.{c}.jpg" in texts]
+        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(cs) if cs else "decline", expect=t["expect"], reader="v9b", texts=source)
     (W / "cells-325.json").write_text(json.dumps(cells, indent=1, ensure_ascii=False))
     from collections import Counter
     print(Counter(v["verdict"] for v in cells.values()))
