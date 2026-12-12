@@ -168,3 +168,18 @@ Tuệ typed 58 crops (median 2.4 s); the 4 repeats match the v3 test exactly. GP
 - **What is tested:** acceptance of wrong cells, on every typed sheet (development 96, v1 test, v2 40, v3 40, GPU 27; CPU texts, and GPU texts for the GPU set). For each sheet, plant every wrong cell within two steps: each axis ±1 and ±2 steps, plus the 4 diagonals (12 plants per sheet). The whole sheet is shifted; the sheet rule decides.
 - **Bar:** v4 fixes **0** plants. Any planted fix = FAIL. v3 counts are reported beside it.
 - **Reported, not a bar** (labels already used): cells fixed by v4 vs v3 on each set, and wrong sheets against Tuệ's typed values (after the third looks).
+
+### Planted-fault check of v4: result (run once, 12 Dec)
+223 typed sheets, 12 plants each (2,676 tries; `work/indochine-100k/km-plant4-325.json`).
+
+| | v3 | v4 |
+|---|---|---|
+| Plants fixed (the bar: 0) | 21 | **13: FAIL** |
+| of which mirror cells (same printed numbers, other side of the origin line) | 12 | 12 |
+| of which real wrong cells | 9 | **1** (Ban Sot (E), GPU texts) |
+| Cells fixed, development / v1 / v2 / v3 / GPU sets | 85 / 31 / 27 / 29 / 21 | 81 / 29 / 27 / 27 / 21 |
+
+**Verdict: FAIL as scored.** What it shows:
+- **The earlier "0 planted fixes" understated v3.** Each blind test planted one random neighbour per sheet; trying every neighbour finds 9 real wrong cells v3 accepts (0.4%), most through one token serving both axes. v4 removes 8 of the 9 for a loss of 4 + 2 + 2 fixed sheets.
+- **The last real one is the bare-number fallback.** Ban Sot (E) top-right (GPU text) reads "150", "150" and a stray "50": the fallback takes the bare 50 as the up value of the cell 100 km south.
+- **Mirror cells (12) cannot be told apart by any reader of these numbers.** The 1st edition prints km values without a sign, so the cell at y = +50 and the one at y = −50 print the same labels. Telling them apart needs another witness (the grade ticks, the catalogue, the sheet's place names). This is a limit of the print, not of the reader, but the bar as written counts them.
