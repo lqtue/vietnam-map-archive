@@ -17,6 +17,7 @@
   import { t } from '$lib/core/i18n';
   import { createEventDispatcher } from 'svelte';
   import type { MapListItem } from '$lib/data/maps/types';
+  import { displayName } from '$lib/core/utils/displayName';
 
   const dispatch = createEventDispatcher<{ details: void; step: { direction: -1 | 1 } }>();
 
@@ -28,6 +29,7 @@
   /** True once the place's sheets are known, so a missing neighbour means "end", not "not yet". */
   export let known = false;
 
+  /** The full name, for labels a screen reader or a hover reads; the short one is only the pill. */
   const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
 </script>
 
@@ -49,11 +51,12 @@
       <button
         type="button"
         class="name"
-        title={$t('Details of this sheet')}
+        title={`${$t('Details of this sheet')}: ${map.name}`}
+        aria-label={`${$t('Details of this sheet')}: ${map.name}`}
         on:click={() => dispatch('details')}
       >
         {#if map.year != null}<span class="year">{map.year}</span>{/if}
-        <span class="title">{map.name}</span>
+        <span class="title">{displayName(map)}</span>
       </button>
       {#if known && (previous || next)}
         <button

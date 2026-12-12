@@ -60,6 +60,7 @@ export interface MapListItem {
   allmaps_id?: string; // 16-char Allmaps image ID (or null until derived)
   annotation_url?: string; // Optional override URL to the annotation JSON
   name: string;
+  short_name?: string | null; // optional short display name for tight places (mig 127); read it through `displayName`
   location?: string; // city / region (renamed from `type`)
   regions?: string[] | null; // modern provinces covered by the bbox (mig 111)
   regions_2025?: string[] | null;

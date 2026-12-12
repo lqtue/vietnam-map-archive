@@ -30,6 +30,7 @@
   import DataTable, { type TableColumn } from '$lib/ui/DataTable.svelte';
   import { atWidth, stepDown } from '$lib/core/iiif/thumbUrl';
   import { applySort, type SortState } from '$lib/core/utils/tableSort';
+  import { displayName } from '$lib/core/utils/displayName';
   import { sheetLabel, seriesShort } from '$lib/features/shared/catalogFilters';
 
   export let rows: any[] = [];
@@ -144,7 +145,7 @@
         </td>
         <td class="col-year num">{m.year ?? '—'}</td>
         <td class="col-name">
-          <span class="title">{m.name || '—'}</span>
+          <span class="title">{(phone ? displayName(m) : m.name) || '—'}</span>
           {#if subOf(m)}<span class="sub">{subOf(m)}</span>{/if}
         </td>
         {#if hasLast}

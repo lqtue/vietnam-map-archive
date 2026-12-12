@@ -30,6 +30,7 @@ export function toMapListItem(row: DbRow): MapListItem {
     allmaps_id: row.allmaps_id ?? undefined,
     annotation_url: row.annotation_url ?? undefined,
     name: row.name,
+    short_name: row.short_name ?? undefined,
     location: row.location ?? undefined,
     region: row.region,
     regions: row.regions,
