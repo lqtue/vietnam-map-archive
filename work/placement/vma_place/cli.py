@@ -24,6 +24,8 @@ def main(argv=None):
     g.add_argument("--data", required=True)
     v = sub.add_parser("verify"); v.add_argument("run")
     p = sub.add_parser("run-561"); p.add_argument("run")
+    r = sub.add_parser("run"); r.add_argument("--series", required=True); r.add_argument("run")
+    sub.add_parser("series")
     c = sub.add_parser("check-publish"); c.add_argument("--run", required=True); c.add_argument("--package", nargs="*", default=[])
     c.add_argument("--needs", nargs="*", default=[]); c.add_argument("--rollback")
     a = ap.parse_args(argv)
@@ -40,6 +42,13 @@ def main(argv=None):
         run.save()
         print(json.dumps({k: v for k, v in res.items() if k not in ("n_pairs", "s_pairs")}, ensure_ascii=False))
         return 0 if res["verdict"] == "pass" else 1
+    if a.cmd == "series":
+        from . import series
+        for n in series.names(): print(n, "|", series.load(n)["status"])
+        return 0
+    if a.cmd == "run":
+        from . import series
+        series.run(a.series, Path(a.run)); print("ran", a.series, "->", a.run); return 0
     if a.cmd == "run-561":
         from . import route_561
         route_561.run(Path(a.run)); print("ran; routing.json written"); return 0

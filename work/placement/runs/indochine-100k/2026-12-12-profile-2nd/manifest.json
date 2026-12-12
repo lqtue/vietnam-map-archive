@@ -1,0 +1,86 @@
+{
+ "created": "2026-12-12T13:34:59",
+ "inputs": {
+  "trial (automatic chain)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json",
+   "sha256": "2239492a1be8368a4410b322a6a3028e96c302931636d1246f00f7437ad81ac1"
+  },
+  "corners (automatic)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corners-refined-all-561.json",
+   "sha256": "dc134b8245bb181ba13fcb69d86fe57246a2a632652df537ab2bf611f537a109"
+  },
+  "catalogue cells": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-cells-561.json",
+   "sha256": "738d619f121e7a776f2a3937bd31cb446bae65fefe8341d15a31adc09d929b18"
+  },
+  "tick accepts": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/tick-v3-all/accepts.json",
+   "sha256": "92d69d8c8ba7a221b95cc0302da4cbc4b5417da95574a1ec3e5b34ba49181ad3"
+  },
+  "blind points": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/points.json",
+   "sha256": "702baba09a4f996c534903b0d0ca0b80cbf7d6292fd0b146653636af380e7870"
+  },
+  "relief fits": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part1.json",
+   "sha256": "ad3db12008c1356ca80e7f751f8b6573ab9ee228a42ccdc878b6e6f689c62c0e"
+  }
+ },
+ "outputs": {
+  "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/flag7-561.json": {
+   "stage": "flag",
+   "component": "flagger-run7",
+   "version": "0.1.0",
+   "sha256": "60c6a077238caca3d2b148f065272652196c15f4e8e518cf41ce111a4429253a"
+  },
+  "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json": {
+   "stage": "place",
+   "component": "automatic-chain",
+   "version": "0.1.0",
+   "sha256": "78328f6a4eec8c5e3e1babf946670eada9a4368a7de08e59869ae5f1ab6ffae0"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-profile-2nd/routing.json": {
+   "stage": "route",
+   "component": "route-561",
+   "version": "0.1.0",
+   "sha256": "1d3198d5da1e63c49deb22660290494d0f637494f6cc55ddf42ad8be55b13b78"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-profile-2nd/warnings.json": {
+   "stage": "warn",
+   "component": "warnings-561",
+   "version": "0.1.0",
+   "sha256": "68224a687403ecd42fcd8c0e33eabfbf30ae39f020e424ae1ac909f177527125"
+  }
+ },
+ "gates": {
+  "route-561": {
+   "rule": "/Users/airm1/Work/Projects/vma-indochine/work/placement/gates/route-561.md",
+   "rule_sha256": "cd5be86fbb32ff3ed236c74002b7c0e0c12d24fd6002b2c68a81cecda0e19aec",
+   "scorer": "vma_place.route_561:gate",
+   "kwargs": {
+    "routing": "/Users/airm1/Work/Projects/vma-indochine/work/placement/runs/indochine-100k/2026-12-12-profile-2nd/routing.json",
+    "rerun": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json"
+   },
+   "result": {
+    "placed": 314,
+    "to_person": 33,
+    "reasons": {
+     "S10 opposite sides": 11,
+     "S11b shape vs record": 8,
+     "S12 ticks vs catalogue": 16,
+     "S3 corner declined": 1,
+     "S6 grid ruler": 1,
+     "S7 catalogue mismatch": 4
+    },
+    "a_placed_over_50m": [],
+    "b_misfiled_not_routed": [],
+    "d_blind_changed_over_5m": [],
+    "verdict": "pass"
+   },
+   "component": "route-561",
+   "version": "0.1.0",
+   "code": "8c966af9f2ae03a06f448501d3870e6cb85f0cb2+dirty",
+   "at": "2026-12-12T13:35:17"
+  }
+ }
+}
