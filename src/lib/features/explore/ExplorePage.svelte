@@ -47,7 +47,6 @@
   import PressPanel from '$lib/features/explore/PressPanel.svelte';
   import StoryPlayback from '$lib/features/stories/shared/StoryPlayback.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
-  import TopSheetActions from '$lib/features/shared/TopSheetActions.svelte';
 
   import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
@@ -733,15 +732,8 @@
           on:inspectMap={handleInspectMap}
           on:inspectSeries={handleInspectSeries}
         />
-        <div class="pane-actions">
-          <TopSheetActions
-            mapId={inspectionMapId}
-            slug={inspectionMap?.slug ?? null}
-            published={inspectionMap?.status === 'public' || inspectionMap?.status === 'featured'}
-            vectorsOn={!!inspectionMapId && vectorMapIds.includes(inspectionMapId)}
-            on:toggleVectors={handleToggleVectors}
-          />
-        </div>
+        <!-- Phone: no Traced / Studio / Share strip (owner, 13 Dec). The sheet's
+             catalogue page is the "Sheet page" quick action; desktop keeps the strip. -->
       </div>
     </svelte:fragment>
 
