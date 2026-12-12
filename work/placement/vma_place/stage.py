@@ -17,7 +17,7 @@ def _same(files: dict) -> bool:
 
 
 def script(R: Run, name: str, version: str, path: Path, cwd: Path, outputs: list[Path], roots: list[Path],
-           args: list[str] = (), python: str | None = None) -> str:
+           args: list[str] = (), python: str | None = None, env: dict | None = None) -> str:
     """Run `path` as stage `name`. Returns 'hit' or 'ran'."""
     CACHE.mkdir(exist_ok=True)
     entry = CACHE / f"{name}.json"
@@ -29,7 +29,7 @@ def script(R: Run, name: str, version: str, path: Path, cwd: Path, outputs: list
         from . import tiles
         tlog = CACHE / f"{name}.tiles.tsv"; tlog.unlink(missing_ok=True)
         env = {**__import__("os").environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-               "VMA_TILE_LOG": str(tlog), "VMA_TILE_CACHE": str(tiles.cache_dir()), "VMA_TILES_R2": "1"}
+               "VMA_TILE_LOG": str(tlog), "VMA_TILE_CACHE": str(tiles.cache_dir()), "VMA_TILES_R2": "1", **(env or {})}
         r = subprocess.run([python or sys.executable, "-m", "vma_place.trace", log, ":".join(map(str, roots)), str(path), *args],
                            cwd=cwd, capture_output=True, text=True, env=env)
         if r.returncode: raise RuntimeError(f"stage {name} failed:\n{r.stderr[-2000:]}")

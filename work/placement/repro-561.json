@@ -1,0 +1,12 @@
+{
+ "grid-ruler": {
+  "identical": true,
+  "minutes": 0.3,
+  "error": null
+ },
+ "ticks": {
+  "identical": true,
+  "minutes": 14.5,
+  "error": null
+ }
+}
