@@ -16,10 +16,12 @@
   import LocationSearch from '$lib/ui/LocationSearch.svelte';
 
   type Pick = { lat: number; lng: number; label: string; bbox?: [number, number, number, number] };
-  const dispatch = createEventDispatcher<{ pickLocation: Pick }>();
+  const dispatch = createEventDispatcher<{ pickLocation: Pick; clearPlace: void }>();
 
   /** Overrides the default. Blank takes the translated one below. */
   export let placeholder = '';
+  /** A place picked from here is marked on the map: the × then clears the pin too, and a chip offers the same. */
+  export let marked = false;
 
   // The field takes a typed position as well as a name — decimal, DMS, or the
   // `XS 8965 4123` grid off a US Army sheet. Nobody tries that unless the
@@ -61,15 +63,23 @@
       aria-activedescendant={activeResult}
       on:keydown={(e) => places?.keydown(e)}
     />
-    {#if query}
+    {#if query || marked}
       <button
         type="button"
         class="sb-search-clear"
-        on:click={() => (query = '')}
-        aria-label={$t('Clear')}>×</button
+        on:click={() => {
+          query = '';
+          if (marked) dispatch('clearPlace');
+        }}
+        aria-label={marked ? $t('Clear place') : $t('Clear')}>×</button
       >
     {/if}
   </label>
+  {#if marked}
+    <button type="button" class="chip clear-place" on:click={() => dispatch('clearPlace')}
+      >× {$t('Clear place')}</button
+    >
+  {/if}
   <LocationSearch
     bind:this={places}
     bind:activeId={activeResult}
@@ -80,6 +90,9 @@
 </div>
 
 <style>
+  .clear-place {
+    align-self: flex-start;
+  }
   .psb {
     display: flex;
     flex-direction: column;

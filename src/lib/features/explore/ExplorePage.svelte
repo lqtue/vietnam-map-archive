@@ -54,6 +54,8 @@
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
+  import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
+  import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacitySlider from '$lib/features/explore/ExploreOpacitySlider.svelte';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
@@ -254,6 +256,14 @@
   let showLegendPoints = false;
   /** The spot a search hit sent us to, pulsed once so it is findable. */
   let focusPoint: { lng: number; lat: number } | null = null;
+  /** The place a search or label pick marked: it stays on the map until cleared (`clearPlace`). */
+  let placeMark: { lng: number; lat: number; label?: string } | null = null;
+  /** Take the pin, its pulse and `?at=` away. */
+  function clearPlace() {
+    placeMark = null;
+    focusPoint = null;
+    syncAtParam(null);
+  }
   /** Which legend row is lit, bound from the right rail so Escape clears it. */
   let legendN: number | null = null;
   /** Overlay maps whose reviewed footprints are drawn on the ground. */
@@ -295,6 +305,7 @@
       setView: (v) => {
         mapStore.setView(v);
         focusPoint = { lng: v.lng, lat: v.lat };
+        placeMark = { lng: v.lng, lat: v.lat };
       },
       startStory: (story) => {
         activeStory = story;
@@ -497,9 +508,9 @@
 
   // ── Catalog / sidebar event handlers ───────────────────────────
   function handlePickLocation(
-    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number }>
+    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number; label?: string }>
   ) {
-    const { lat, lng, bbox, zoom } = e.detail;
+    const { lat, lng, bbox, zoom, label } = e.detail;
     if (!reveal(bbox ?? [lng, lat, lng, lat])) {
       if (bbox) setViewFromBounds(bbox);
       else mapStore.setView({ lng, lat, zoom: zoom ?? 15 });
@@ -508,6 +519,10 @@
     // under the crosshair they searched for — the same reason a label hit
     // pulses. A bbox pick pulses at its centre, which is where it centred.
     focusPoint = { lng, lat };
+    // The pulse is a moment; the pin stays, with the name a result is listed
+    // under (its first part: "Bến Thành, Quận 1, …" is too long for a pill).
+    placeMark = { lng, lat, label: label?.split(',')[0]?.trim() || undefined };
+    syncAtParam(focusPoint);
   }
 
   // Additive: tap a row → add to stack (if not on) + zoom to it. Never
@@ -536,6 +551,7 @@
         mapStore.setView({ lng: h.lng, lat: h.lat, zoom: LABEL_ZOOM });
       }
       focusPoint = { lng: h.lng, lat: h.lat };
+      placeMark = { lng: h.lng, lat: h.lat, label: h.text };
       syncAtParam(focusPoint);
       // The label names the place, the sheet it came from dates it.
       pressFor = { q: h.text, year: h.year ?? map.year ?? null };
@@ -551,8 +567,9 @@
   async function handleKeydown(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
 
-    // Escape puts out whatever is lit: the pulse and the legend row behind it.
+    // Escape puts out whatever is lit: the pulse, the pin and the legend row behind it.
     if (e.key === 'Escape') {
+      if (placeMark) clearPlace();
       focusPoint = null;
       legendN = null;
       return;
@@ -705,6 +722,8 @@
 
     <svelte:fragment slot="right-sidebar">
       <ExploreRightSidebar
+        placeMarked={!!placeMark}
+        on:clearPlace={clearPlace}
         {viewMode}
         {gpsActive}
         mapId={inspectionMapId}
@@ -756,6 +775,8 @@
       <div class="mobile-pane" data-tour="controls-mobile">
         <ExploreRightSidebar
           embedded
+          placeMarked={!!placeMark}
+          on:clearPlace={clearPlace}
           {controlPart}
           {viewMode}
           {gpsActive}
@@ -829,6 +850,10 @@
       {/each}
       <GpsDot position={userPosition} />
       <FocusPulse point={focusPoint} />
+      <PlaceMarker point={placeMark} on:remove={clearPlace} />
+      {#if placeMark}
+        <PlaceMarkPill label={placeMark.label} on:clear={clearPlace} />
+      {/if}
       <FootprintsLayer mapIds={vectorMapIds} />
       {#if activeStory}
         <StoryMarkers

@@ -62,6 +62,7 @@
     toggleGps: void;
     toggleLegendPoints: void;
     clearFocus: void;
+    clearPlace: void;
     toggleVectors: { mapId: string };
     inspectMap: { mapId: string; tab: 'info' | 'legend' };
   }>();
@@ -77,6 +78,8 @@
   export let showLegendPoints = false;
   /** Whether the top sheet's traced fabric is drawn — owned by the page. */
   export let vectorsOn = false;
+  /** A searched place is marked on the map: the search field offers to clear it. */
+  export let placeMarked = false;
 
   type Tab = 'info' | 'legend' | 'control' | 'place';
   const TABS: { key: Tab; label: string }[] = [
@@ -144,12 +147,20 @@
 
   {#if phonePlace}
     <div class="sb-rail-filters">
-      <PlaceSearchBar on:pickLocation={(e) => dispatch('pickLocation', e.detail)} />
+      <PlaceSearchBar
+        marked={placeMarked}
+        on:pickLocation={(e) => dispatch('pickLocation', e.detail)}
+        on:clearPlace={() => dispatch('clearPlace')}
+      />
     </div>
   {:else}
     {#if !embedded}
       <div class="sb-rail-filters">
-        <PlaceSearchBar on:pickLocation={(e) => dispatch('pickLocation', e.detail)} />
+        <PlaceSearchBar
+          marked={placeMarked}
+          on:pickLocation={(e) => dispatch('pickLocation', e.detail)}
+          on:clearPlace={() => dispatch('clearPlace')}
+        />
         <button
           type="button"
           class="sb-more-btn"

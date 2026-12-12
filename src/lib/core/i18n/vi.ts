@@ -367,6 +367,8 @@ export const vi: Record<string, string> = {
   'All years': 'Mọi năm',
   'From year': 'Từ năm',
   'To year': 'Đến năm',
+  'Clear place': 'Bỏ ghim địa điểm',
+  'Place on the map': 'Địa điểm trên bản đồ',
   'Sheet opacity': 'Độ mờ của tờ bản đồ',
   'This sheet': 'Bản đồ này',
   'Add a map layer to see its details.': 'Thêm lớp bản đồ để xem chi tiết.',
