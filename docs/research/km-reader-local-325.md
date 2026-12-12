@@ -30,3 +30,9 @@ Claude's reads (not local, not free); a new French series needs a local reader.
 - Claude's reading on the same 40: 1 disagreement with Tuệ, where the print showed Claude was right.
 - If it passes: it replaces Claude in the 1st-edition run (cell = at least 2 corners agreeing, none disagreeing).
   If coverage fails but wrong accepts pass: it is used where it answers, and the rest go to a person.
+
+## Development result and freeze (12 Dec, before the test is read)
+Settings frozen: PaddleOCR PP-OCRv5 **server** det + rec, crop x3 (Lanczos), autocontrast + sharpen, read at 0/90/270
+degrees; only tokens printed as "<n> K" count (variants: lost decimal comma, one stray leading digit on 4-digit tokens);
+a value equal to the other axis's expected value is not used for this axis. On the 192 development crops: 100 show a
+"<n> K" token; on those, 73 agree, 27 decline, **0 disagree**. No test crop has been read.
