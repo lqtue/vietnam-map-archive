@@ -1,0 +1,56 @@
+"""Packaged 2nd-edition run: place what the frozen flagger (run 7) leaves unflagged, route the rest to a person.
+Stages call the existing scripts (from cached inputs) and record every input, output and gate. Rule: gates/route-561.md."""
+from __future__ import annotations
+import json, subprocess, sys
+from pathlib import Path
+from .record import Run
+
+VERSION = "0.1.0"
+REPO = Path(__file__).resolve().parents[3]                   # vma-indochine
+MAIN = Path.home() / "Work/Projects/vietnam-map-archive"      # main checkout (cached sheet files, blind points)
+W = REPO / "work/indochine-100k"
+MISFILED = {"Kralanh (W)", "Kralanh (E)", "Banteai Srei (W)", "Banteai Srei (E)", "Khong (W)", "Ya Li (E)", "Ban Khana (W)"}
+
+
+def _sh(cmd, cwd):
+    r = subprocess.run([sys.executable, *cmd], cwd=cwd, capture_output=True, text=True)
+    if r.returncode: raise RuntimeError(f"{cmd[0]} failed:\n{r.stderr[-2000:]}")
+
+
+def run(root: Path) -> Run:
+    """Run the stages and write routing.json. Inputs are cached outputs of earlier steps; nothing is fetched."""
+    R = Run(root)
+    for role, p in {"trial (automatic chain)": W / "grid-trial-561-refined.json",
+                    "corners (automatic)": W / "corners-refined-all-561.json",
+                    "catalogue cells": W / "grid-cells-561.json",
+                    "tick accepts": MAIN / "work/indochine-100k/tick-v3-all/accepts.json",
+                    "blind points": W / "blind-561/points.json"}.items():
+        R.add_input(p, role)
+    _sh(["scripts/placement/flag7_561.py"], REPO)                                   # stage: flag (frozen run 7)
+    _sh([str(REPO / "scripts/indochine100k/automatic_rerun_561.py")], MAIN)        # stage: place (automatic vs published)
+    flags = json.loads((W / "flag7-561.json").read_text())["per_sheet"]
+    trial = {s["name"]: s for s in json.loads((W / "grid-trial-561-refined.json").read_text())["sheets"]}
+    routing = {"placed": {n: {"sheet": trial[n]["sheet"], "gcps": trial[n]["gcps"]} for n, sig in flags.items() if not sig and n in trial},
+               "to_person": {n: sig for n, sig in flags.items() if sig}}
+    out = Path(root) / "routing.json"; out.write_text(json.dumps(routing, indent=1, ensure_ascii=False))
+    R.add_output(W / "flag7-561.json", "flag", "flagger-run7", VERSION)
+    R.add_output(W / "automatic-rerun-561.json", "place", "automatic-chain", VERSION)
+    R.add_output(out, "route", "route-561", VERSION)
+    R.save()
+    return R
+
+
+def gate(routing: str, rerun: str) -> dict:
+    ro = json.loads(Path(routing).read_text()); rr = json.loads(Path(rerun).read_text())
+    placed, routed = set(ro["placed"]), set(ro["to_person"])
+    far = {n: d for n, d in rr["2_all_sheets"]["list"]}
+    a_bad = sorted(n for n in placed if n in far)
+    b_bad = sorted(MISFILED - routed)
+    d_bad = sorted(r[0] for r in rr["1_blind"]["changed"] if r[0] in placed and abs(r[1] - r[2]) > 5)
+    reasons = {}
+    for sig in ro["to_person"].values():
+        for s in sig: reasons[s] = reasons.get(s, 0) + 1
+    ok = not (a_bad or b_bad or d_bad)
+    return {"placed": len(placed), "to_person": len(routed), "reasons": dict(sorted(reasons.items())),
+            "a_placed_over_50m": a_bad, "b_misfiled_not_routed": b_bad, "d_blind_changed_over_5m": d_bad,
+            "verdict": "pass" if ok else "fail"}

@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 GATES = {
     "join-score": dict(rule=HERE.parent / "gates/join-score.md", scorer="vma_place.joins:gate",
                        component="join-score", version_from="vma_place.joins"),
+    "route-561": dict(rule=HERE.parent / "gates/route-561.md", scorer="vma_place.route_561:gate",
+                      component="route-561", version_from="vma_place.route_561"),
 }
 
 
@@ -21,6 +23,7 @@ def main(argv=None):
     g = sub.add_parser("gate"); g.add_argument("name", choices=GATES); g.add_argument("--run", required=True)
     g.add_argument("--data", required=True)
     v = sub.add_parser("verify"); v.add_argument("run")
+    p = sub.add_parser("run-561"); p.add_argument("run")
     c = sub.add_parser("check-publish"); c.add_argument("--run", required=True); c.add_argument("--package", nargs="*", default=[])
     c.add_argument("--needs", nargs="*", default=[]); c.add_argument("--rollback")
     a = ap.parse_args(argv)
@@ -29,13 +32,17 @@ def main(argv=None):
         spec = GATES[a.name]
         import importlib
         version = importlib.import_module(spec["version_from"]).VERSION
-        kwargs = {"data": str(Path(a.data).resolve())}
+        kwargs = ({"routing": str(Path(a.run).resolve() / "routing.json"), "rerun": str(Path(a.data).resolve())}
+                  if a.name == "route-561" else {"data": str(Path(a.data).resolve())})
         res = record.call(spec["scorer"], kwargs)
         run = record.Run(Path(a.run))
         run.gate(a.name, spec["rule"], spec["scorer"], kwargs, res, spec["component"], version)
         run.save()
         print(json.dumps({k: v for k, v in res.items() if k not in ("n_pairs", "s_pairs")}, ensure_ascii=False))
         return 0 if res["verdict"] == "pass" else 1
+    if a.cmd == "run-561":
+        from . import route_561
+        route_561.run(Path(a.run)); print("ran; routing.json written"); return 0
     if a.cmd == "verify":
         bad = record.verify(Path(a.run))
         print("verified: every gate reproduced" if not bad else "\n".join(bad))

@@ -487,3 +487,13 @@ is suspect. Independent of ticks (S12) and diagram (S7); the catalogue never pla
   Hai Phong (E)), at the edge, or a common name with no entry near the sheet; GeoNames coordinates for French-era
   names are rough. A whole-sheet version would need a new fresh test set; both editions are now used. Not pursued.
 - Kralanh (E)-type misfiles therefore stay a known gap of the flagger (held-out catch 19 of 21).
+
+### Packaged run, 2nd edition (12 Dec; `vma-place run-561` + gate `route-561`): **pass**
+- `vma-place run-561 runs/indochine-100k/2026-12-12-route561` runs the flag stage (frozen run 7) and the place stage
+  (automatic chain) from cached inputs, writes `routing.json` and a run record with input hashes.
+- Gate route-561: **314 sheets placed, 33 routed to a person** (347 names; one name is shared by two ids); placed
+  sheets all within 50 m of the published position (a); all 7 misfiled routed (b); no placed blind sheet changed by
+  more than 5 m (d); `vma-place verify` reproduces it (e).
+- In-sample: this checks the packaging. The routing's honest accuracy is the held-out CV figure (19 of 21).
+- Not yet in the package: the corner finder and tick reader run live (they are read from cache), the 1st edition, and
+  any writer to the site.
