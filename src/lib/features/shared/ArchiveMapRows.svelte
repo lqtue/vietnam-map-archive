@@ -48,6 +48,8 @@
   export let showLayerActions = true;
   /** A paginated query owns ordering across pages; column sorting would reorder only one page. */
   export let serverOrdered = false;
+  /** The phone's panes: the table's sort header goes (year order is the default) and the rows breathe. */
+  export let phone = false;
 
   const dispatch = createEventDispatcher<{
     pick: { map: any };
@@ -69,16 +71,22 @@
   /** The line under a title: the sheet number (46 names repeat) and the survey it belongs to; a
    *  plan, which has neither, gets its province. */
   const subOf = (m: any) =>
+    m._sub ??
     [sheetLabel(m), m.series_key ? seriesShort(m.collection) : m.region]
       .filter(Boolean)
       .join(' · ');
 
   $: hasLast = Object.keys(badges).length > 0;
+  /** A row that carries `_href` (a series: its coverage page) gets a link at its right edge. */
+  $: hasLink = rows.some((m) => m._href);
   $: columns = [
     { key: 'pick', label: '', klass: 'col-pick', srLabel: 'Sheet', sortable: false },
     { key: 'year', label: 'Year', klass: 'col-year num', sortable: !serverOrdered },
     { key: 'name', label: 'Title', klass: 'col-name', sortable: !serverOrdered },
     ...(hasLast ? [{ key: 'type', label: '', klass: 'col-type' }] : []),
+    ...(hasLink
+      ? [{ key: 'go', label: '', klass: 'col-go', srLabel: 'Open', sortable: false }]
+      : []),
   ] satisfies TableColumn[];
 
   function onRowClick(map: any) {
@@ -92,7 +100,7 @@
   }
 </script>
 
-<div class="amr">
+<div class="amr" class:is-phone={phone}>
   <DataTable {columns} klass="is-dense" bind:sort>
     {#each sorted as m (m.id)}
       {@const on = stackedIds.has(m.id)}
@@ -146,6 +154,20 @@
             {/if}
           </td>
         {/if}
+        {#if hasLink}
+          <td class="col-go">
+            {#if m._href}
+              <!-- Beside the row's tap, never inside it: the row puts the sheet or survey on the map. -->
+              <a
+                class="go"
+                href={m._href}
+                title={m._hrefTitle}
+                aria-label={m._hrefTitle}
+                on:click|stopPropagation><span aria-hidden="true">›</span></a
+              >
+            {/if}
+          </td>
+        {/if}
       </tr>
     {/each}
   </DataTable>
@@ -170,6 +192,32 @@
     width: 1%;
     white-space: nowrap;
     text-align: right;
+  }
+
+  .amr :global(.col-go) {
+    width: 1%;
+    padding-right: 0.35rem;
+  }
+  .go {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 2rem;
+    color: var(--sb-text-muted);
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+
+  /* Phone: no table header (the list is already oldest first), and a row tall enough to tap. */
+  .is-phone :global(thead) {
+    display: none;
+  }
+  .is-phone :global(td) {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+  .is-phone :global(.col-pick) {
+    padding-left: 0;
   }
 
   tr {
@@ -236,7 +284,12 @@
     font-weight: var(--font-bold);
     color: var(--sb-accent);
   }
-  .col-name {
+  /* `width: 100%` with `max-width: 0` is the table idiom for "take what the other
+     columns leave and wrap inside it": without it a long title sets the table
+     wider than its scroll box and the line is cut at the edge mid-word. */
+  .amr :global(.col-name) {
+    width: 100%;
+    max-width: 0;
     min-width: 0;
   }
   .title {

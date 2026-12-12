@@ -11,8 +11,11 @@
   Deeplinks bypass the welcome modal entirely.
 -->
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy, tick } from 'svelte';
+  import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import { t } from '$lib/core/i18n';
   import type Map from 'ol/Map';
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
@@ -23,6 +26,7 @@
     layersStore,
     toHistoricalRef,
     isSheetLayer,
+    hasSavedLayers,
     type SeriesRef,
   } from '$lib/map/stores/layersStore';
   import { fetchPublicStories } from '$lib/data/supabase/stories';
@@ -43,7 +47,6 @@
   import PressPanel from '$lib/features/explore/PressPanel.svelte';
   import StoryPlayback from '$lib/features/stories/shared/StoryPlayback.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
-  import TopSheetActions from '$lib/features/shared/TopSheetActions.svelte';
 
   import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
@@ -51,7 +54,13 @@
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
+  import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
+  import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
+  import ExploreOpacitySlider from '$lib/features/explore/ExploreOpacitySlider.svelte';
+  import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
+  import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
+  import { createPlaceMaps, neighbours } from '$lib/features/explore/placeMaps';
   import ExploreTour, { shouldShowTour } from '$lib/features/explore/ExploreTour.svelte';
   import type { MapListItem } from '$lib/data/maps/types';
   import {
@@ -161,7 +170,9 @@
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
     : null;
-  let inspectorTab: 'info' | 'legend' | 'control' = 'info';
+  let inspectorTab: 'info' | 'legend' | 'control' | 'place' = 'info';
+  /** On the phone, which control the Control pane shows: the Basemap and View mode tiles each own one. */
+  let controlPart: 'all' | 'base' | 'display' = 'all';
   const inspection = createExploreInspection({
     supabase,
     maps: () => mapList,
@@ -191,9 +202,68 @@
   const handleInspectSeries = (event: CustomEvent<{ ref: SeriesRef; tab: 'info' | 'legend' }>) =>
     void inspection.inspectSeries(event.detail);
   onDestroy(inspection.destroy);
+
+  // ── Other maps of this place, by date ──────────────────────────
+  // One lookup per place (placeMaps.ts). Follows the sheet on top; with none
+  // open, the map's own centre, once the Browse pane can show it. Stepping
+  // through the years keeps the list: a neighbour already in it does not
+  // re-anchor the place on the neighbour's own (different) centre.
+  const place = createPlaceMaps();
+  onDestroy(place.destroy);
+  let placeFor = '';
+  $: if (mounted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
+    placeFor = activeOverlayMap.id;
+    if (!get(place).maps.some((m) => m.id === activeOverlayMap?.id)) place.load(activeOverlayMap);
+  }
+  $: if (mounted && !activeOverlayMapId && !hasDeeplink && (!isMobile || openDrawer === 'browse')) {
+    placeFor = '';
+    const { lng, lat } = get(mapStore);
+    place.loadAt([lng, lat]);
+  }
+  $: placeSheets = $place.maps;
+  $: placeKnown = !!activeOverlayMapId && placeSheets.some((m) => m.id === activeOverlayMapId);
+  // Neighbours that also hold the spot the reader is looking at, not just the
+  // first sheet's centre.
+  $: placeSteps = placeKnown
+    ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
+    : { previous: null, next: null };
+
+  /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
+  function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
+    // A refused add (the sheet is already on the stack) must not remove anything:
+    // swapping a sheet for nothing is worse than not swapping.
+    if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return false;
+    layersStore.removeOverlayByMapId(top.ref.mapId);
+    // The stack carries the id, the page the row: keep it for the Info tab.
+    runtime.remember(next);
+    syncMapParam(mapRef(next));
+    tallyMapOpen(next.id);
+    trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+    return true;
+  }
+  /** The badge's arrows: the camera stays put, as with the keys. */
+  function stepPlace(direction: -1 | 1): boolean {
+    const top = sheetOverlays[0];
+    const next = direction < 0 ? placeSteps.previous : placeSteps.next;
+    return !!top && !!next && swapTopSheet(top, next);
+  }
+  function openSheetDetails() {
+    inspectorTab = 'info';
+    if (isMobile) openDrawer = 'layers';
+    else rightSidebarCollapsed = false;
+  }
+
   let showLegendPoints = false;
   /** The spot a search hit sent us to, pulsed once so it is findable. */
   let focusPoint: { lng: number; lat: number } | null = null;
+  /** The place a search or label pick marked: it stays on the map until cleared (`clearPlace`). */
+  let placeMark: { lng: number; lat: number; label?: string } | null = null;
+  /** Take the pin, its pulse and `?at=` away. */
+  function clearPlace() {
+    placeMark = null;
+    focusPoint = null;
+    syncAtParam(null);
+  }
   /** Which legend row is lit, bound from the right rail so Escape clears it. */
   let legendN: number | null = null;
   /** Overlay maps whose reviewed footprints are drawn on the ground. */
@@ -235,6 +305,7 @@
       setView: (v) => {
         mapStore.setView(v);
         focusPoint = { lng: v.lng, lat: v.lat };
+        placeMark = { lng: v.lng, lat: v.lat };
       },
       startStory: (story) => {
         activeStory = story;
@@ -299,6 +370,103 @@
     gpsError = null;
   }
 
+  // ── Phone quick actions ────────────────────────────────────────
+  // One bar at the foot of the phone opens a sheet of tiles (`exploreQuickActions.ts`);
+  // each tile opens one of the three drawers, on the tab or the part it names.
+  let privacy: ExplorePrivacyNotice | undefined;
+  /** Which Find maps tile opened the Browse pane; the pane shows only that list. */
+  let browseView: BrowseTarget | null = null;
+  /** Only the search tile lands the cursor in a field; the other panes start at their top. */
+  const SEARCH_FIELD = { selector: '.sb-search-input', focus: true };
+  /** Open a drawer, then bring a part of it into reach once it has slid up. */
+  async function openPane(
+    pane: 'browse' | 'layers' | 'controls',
+    part?: { selector: string; focus?: boolean }
+  ) {
+    if (pane === 'browse') sidebarTab = 'all';
+    openDrawer = pane;
+    if (!part) return;
+    await tick();
+    await new Promise((done) => setTimeout(done, 300));
+    const el = document.querySelector<HTMLElement>(`[data-tour="${pane}-mobile"] ${part.selector}`);
+    // 'center' for the search field: 'start' would tuck it under the drawer's back row.
+    el?.scrollIntoView({ block: part.focus ? 'center' : 'start', behavior: 'smooth' });
+    if (part.focus) el?.focus({ preventScroll: true });
+  }
+  function openSheetTab(tab: 'info' | 'legend') {
+    inspectorTab = tab;
+    rightSidebarCollapsed = false;
+    void openPane('controls');
+  }
+  const sheetRef = () =>
+    inspectionMapId ? mapRef({ id: inspectionMapId, slug: inspectionMap?.slug ?? null }) : null;
+  /** The phone's locate button and tile: ask the first time, re-centre once there is a fix. */
+  function locateMe() {
+    if (gpsActive && userPosition) {
+      mapStore.setView({ lng: userPosition[0], lat: userPosition[1], zoom: 15 });
+    } else if (!gpsActive) {
+      privacy?.ask();
+    }
+  }
+  $: quickGroups = buildQuickGroups({
+    l: {
+      find: $t('Find maps'),
+      place: $t('Maps of this place'),
+      all: $t('Browse all'),
+      search: $t('Search maps'),
+      series: $t('Series'),
+      sheet: $t('This sheet'),
+      info: $t('Sheet info'),
+      legend: $t('Legend'),
+      layers: $t('Layers'),
+      sheetPage: $t('Sheet page'),
+      view: $t('View'),
+      basemap: $t('Basemap'),
+      mode: $t('View mode'),
+      findPlace: $t('Find a place'),
+      reset: $t('Reset view'),
+      you: $t('You'),
+      locate: $t('Your location'),
+    },
+    hasSheet: !!inspectionMapId,
+    hasStack: stackCount > 0,
+    browse: (target) => {
+      browseView = target;
+      // One scroller serves every list: a new tile starts at the top of its own,
+      // once the new list is in the page (before that the old height holds the offset).
+      void tick().then(() => {
+        const pane = document.querySelector<HTMLElement>('[data-tour="browse-mobile"]');
+        if (pane) pane.scrollTop = 0;
+        if (pane?.parentElement) pane.parentElement.scrollTop = 0;
+      });
+      void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
+    },
+    sheetTab: openSheetTab,
+    layers: () => void openPane('layers'),
+    sheetPage: () => void goto(`/catalog/${sheetRef()}`),
+    controls: (part) => {
+      inspectorTab = 'control';
+      controlPart = part;
+      rightSidebarCollapsed = false;
+      void openPane('controls');
+    },
+    findPlace: () => {
+      inspectorTab = 'place';
+      rightSidebarCollapsed = false;
+      void openPane('controls', { selector: '.sb-search-input', focus: true });
+    },
+    // Also north-up: the phone has no rotate button, so this is the way back
+    // from a two-finger twist.
+    resetView: () =>
+      mapStore.setView({
+        lng: SAIGON_CENTER[0],
+        lat: SAIGON_CENTER[1],
+        zoom: SAIGON_DEFAULT_ZOOM,
+        rotation: 0,
+      }),
+    locate: locateMe,
+  });
+
   // ── Welcome chooser ────────────────────────────────────────────
   function chooseLocation() {
     choseMode = true;
@@ -307,13 +475,29 @@
     gpsActive = true;
     requestTour();
   }
-  function chooseShowAll() {
+  /** The plan a first-time phone visitor sees already on the map (by slug, so no id is kept here). */
+  const FEATURED_SLUG = 'do-thanh-sai-gon';
+  /**
+   * A phone's cold start: a bare modern basemap shows nothing the archive holds,
+   * so open on one plan, centred where chooseShowAll put the camera. Only for a
+   * visitor with no link, no camera in the URL and no stack saved from before —
+   * and it is not a choice, so it writes no `?map=` and is not tallied as an open.
+   */
+  async function openFeaturedSheet() {
+    if (hasDeeplink || hasSavedLayers() || hasHashCamera(location.hash)) return;
+    const map = await runtime.ensure(FEATURED_SLUG);
+    // The visitor may have picked something while it loaded.
+    if (map && $layersStore.overlays.length === 0) addMapOverlay(map);
+  }
+  /** `quiet`: the phone start, which takes the default view without a word and without the tour over it. */
+  function chooseShowAll(quiet = false) {
     choseMode = true;
     mode = 'all';
     gpsAllowed = false;
     gpsActive = false;
     mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM });
-    requestTour();
+    if (quiet) void openFeaturedSheet();
+    else requestTour();
   }
 
   // ── Sheet CTAs ─────────────────────────────────────────────────
@@ -324,9 +508,9 @@
 
   // ── Catalog / sidebar event handlers ───────────────────────────
   function handlePickLocation(
-    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number }>
+    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number; label?: string }>
   ) {
-    const { lat, lng, bbox, zoom } = e.detail;
+    const { lat, lng, bbox, zoom, label } = e.detail;
     if (!reveal(bbox ?? [lng, lat, lng, lat])) {
       if (bbox) setViewFromBounds(bbox);
       else mapStore.setView({ lng, lat, zoom: zoom ?? 15 });
@@ -335,6 +519,10 @@
     // under the crosshair they searched for — the same reason a label hit
     // pulses. A bbox pick pulses at its centre, which is where it centred.
     focusPoint = { lng, lat };
+    // The pulse is a moment; the pin stays, with the name a result is listed
+    // under (its first part: "Bến Thành, Quận 1, …" is too long for a pill).
+    placeMark = { lng, lat, label: label?.split(',')[0]?.trim() || undefined };
+    syncAtParam(focusPoint);
   }
 
   // Additive: tap a row → add to stack (if not on) + zoom to it. Never
@@ -363,6 +551,7 @@
         mapStore.setView({ lng: h.lng, lat: h.lat, zoom: LABEL_ZOOM });
       }
       focusPoint = { lng: h.lng, lat: h.lat };
+      placeMark = { lng: h.lng, lat: h.lat, label: h.text };
       syncAtParam(focusPoint);
       // The label names the place, the sheet it came from dates it.
       pressFor = { q: h.text, year: h.year ?? map.year ?? null };
@@ -378,8 +567,9 @@
   async function handleKeydown(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
 
-    // Escape puts out whatever is lit: the pulse and the legend row behind it.
+    // Escape puts out whatever is lit: the pulse, the pin and the legend row behind it.
     if (e.key === 'Escape') {
+      if (placeMark) clearPlace();
       focusPoint = null;
       legendN = null;
       return;
@@ -390,17 +580,15 @@
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = await runtime.step(top.ref.mapId, e.key === 'ArrowLeft' ? -1 : 1);
+      const direction = e.key === 'ArrowLeft' ? -1 : 1;
+      // The same place first; the archive-wide year order only until the place is known.
+      if (placeKnown) {
+        stepPlace(direction);
+        return;
+      }
+      const next = await runtime.step(top.ref.mapId, direction);
       if (!next || $layersStore.overlays.find(isSheetLayer)?.id !== top.id) return;
-      // Add first, then drop the old one, so the map never renders bare. A
-      // refused add (the map is already
-      // on) must not remove anything: swapping a sheet for nothing is worse
-      // than not swapping.
-      if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return;
-      layersStore.removeOverlayByMapId(top.ref.mapId);
-      syncMapParam(mapRef(next));
-      tallyMapOpen(next.id);
-      trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+      swapTopSheet(top, next);
       return;
     }
 
@@ -411,12 +599,12 @@
     }
   }
 
-  function handleToggleVectors(e: CustomEvent<{ mapId: string }>) {
-    const { mapId } = e.detail;
+  function toggleVectors(mapId: string) {
     vectorMapIds = vectorMapIds.includes(mapId)
       ? vectorMapIds.filter((id) => id !== mapId)
       : [...vectorMapIds, mapId];
   }
+  const handleToggleVectors = (e: CustomEvent<{ mapId: string }>) => toggleVectors(e.detail.mapId);
 
   function handleRemoveOverlay(e: CustomEvent<{ mapId: string }>) {
     // A removed sheet takes its fabric with it.
@@ -495,6 +683,7 @@
     {mapStore}
     {layerStore}
     tabOrder={['browse', 'layers', 'controls']}
+    quickActions={quickGroups}
     {dualPaneActive}
     loadCatalog={false}
     {mapList}
@@ -515,6 +704,7 @@
         coverageLoading={$coverage.loading}
         coverageError={$coverage.error}
         coveragePage={$coverage.page}
+        placeMaps={placeSheets}
         on:nextCoverage={() => runtime.nextCoverage()}
         on:retryCoverage={() => runtime.resetCoverage()}
         {role}
@@ -532,6 +722,8 @@
 
     <svelte:fragment slot="right-sidebar">
       <ExploreRightSidebar
+        placeMarked={!!placeMark}
+        on:clearPlace={clearPlace}
         {viewMode}
         {gpsActive}
         mapId={inspectionMapId}
@@ -566,6 +758,7 @@
     <svelte:fragment slot="mobile-layers">
       <div class="mobile-pane" data-tour="layers-mobile">
         <LayerStackPanel
+          phone
           inspectionInRail={true}
           {viewMode}
           {mapList}
@@ -573,13 +766,8 @@
           on:inspectMap={handleInspectMap}
           on:inspectSeries={handleInspectSeries}
         />
-        <TopSheetActions
-          mapId={inspectionMapId}
-          slug={inspectionMap?.slug ?? null}
-          published={inspectionMap?.status === 'public' || inspectionMap?.status === 'featured'}
-          vectorsOn={!!inspectionMapId && vectorMapIds.includes(inspectionMapId)}
-          on:toggleVectors={handleToggleVectors}
-        />
+        <!-- Phone: no Traced / Studio / Share strip (owner, 13 Dec). The sheet's
+             catalogue page is the "Sheet page" quick action; desktop keeps the strip. -->
       </div>
     </svelte:fragment>
 
@@ -587,6 +775,9 @@
       <div class="mobile-pane" data-tour="controls-mobile">
         <ExploreRightSidebar
           embedded
+          placeMarked={!!placeMark}
+          on:clearPlace={clearPlace}
+          {controlPart}
           {viewMode}
           {gpsActive}
           mapId={inspectionMapId}
@@ -631,6 +822,8 @@
           coverageLoading={$coverage.loading}
           coverageError={$coverage.error}
           coveragePage={$coverage.page}
+          placeMaps={placeSheets}
+          phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
           {role}
@@ -657,6 +850,10 @@
       {/each}
       <GpsDot position={userPosition} />
       <FocusPulse point={focusPoint} />
+      <PlaceMarker point={placeMark} on:remove={clearPlace} />
+      {#if placeMark}
+        <PlaceMarkPill label={placeMark.label} on:clear={clearPlace} />
+      {/if}
       <FootprintsLayer mapIds={vectorMapIds} />
       {#if activeStory}
         <StoryMarkers
@@ -687,6 +884,14 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      <SheetBadge
+        map={activeOverlayMap}
+        previous={placeSteps.previous}
+        next={placeSteps.next}
+        known={placeKnown}
+        on:details={openSheetDetails}
+        on:step={(e) => stepPlace(e.detail.direction)}
+      />
       {#if choseMode && mode === 'location' && userPosition && !loading && !$coverage.error && matches.length === 0 && stackCount === 0}
         <ExploreSheet userLocation={userPosition} on:jumpToSaigon={jumpToSaigon} />
       {/if}
@@ -718,9 +923,19 @@
     </svelte:fragment>
   </MapWorkspace>
 
-  {#if !hasDeeplink}
-    <ExplorePrivacyNotice on:allow={chooseLocation} on:skip={chooseShowAll} />
+  <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
+       the "Your location" tile of the quick-actions sheet. -->
+  {#if isMobile && sheetOverlays[0] && openDrawer === 'none'}
+    <ExploreOpacitySlider layerId={sheetOverlays[0].id} opacity={sheetOverlays[0].opacity} />
   {/if}
+  <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
+       link only switches off its arrival behaviour (`auto`). -->
+  <ExplorePrivacyNotice
+    bind:this={privacy}
+    auto={!hasDeeplink}
+    on:allow={chooseLocation}
+    on:skip={(e) => chooseShowAll(e.detail.quiet)}
+  />
   <ExploreTour
     open={tourOpen}
     {mapStore}
@@ -731,6 +946,10 @@
       // The drawers are the mobile face of the same three panes; on desktop the
       // Browse and Layers steps live in the left rail's two tabs.
       if (isMobile) openDrawer = e.detail.drawer;
+      if (isMobile && e.detail.drawer === 'controls') {
+        inspectorTab = 'control';
+        controlPart = 'all';
+      }
       if (e.detail.drawer === 'browse') sidebarTab = 'all';
       else if (e.detail.drawer === 'layers') sidebarTab = 'picked';
     }}

@@ -62,6 +62,8 @@
   export let coverageLoading = false;
   export let coverageError = false;
   export let coveragePage = 1;
+  /** Sheets of the place on screen, oldest first — the Browse pane's first list. */
+  export let placeMaps: MapListItem[] = [];
   export let role: 'user' | 'mod' | 'admin' = 'user';
   /** True while the product tour is pending or open. It sets `tab` itself, per
    *  step, so the auto-switch below must stand aside for it. */
@@ -204,6 +206,7 @@
           {coverageLoading}
           {coverageError}
           {coveragePage}
+          {placeMaps}
           on:nextCoverage
           on:retryCoverage
           on:pick={(e) => pickMap(e.detail)}

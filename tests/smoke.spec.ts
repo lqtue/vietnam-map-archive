@@ -180,7 +180,9 @@ test('picking a map writes ?map= and tallies the open', async ({ page }) => {
 
   // The browse rows are `ArchiveMapRows` — the catalog table with four columns
   // dropped (Sept 2026), so a row is a `<tr>`, not the `<button>` it was.
-  const row = page.locator('.ebp .amr tbody tr').first();
+  // `:visible`, because "Maps of this place" (Dec 2026) sits above the list as a
+  // closed <details> on desktop, and its rows come first in the DOM.
+  const row = page.locator('.ebp .amr tbody tr:visible').first();
   await expect(row).toBeVisible({ timeout: 20_000 });
   await row.click();
 

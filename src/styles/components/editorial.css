@@ -163,6 +163,44 @@
   margin: 0 0 2rem 0;
   text-align: left; /* Keep the paragraph text left-aligned for readability while the container is centered */
 }
+/* A shorter plate for record pages (a sheet, a list of sheets): the title and
+   the one action still lead, but the content under it must start in the first
+   phone screen. Opt in with <PageHero compact>. */
+.editorial-hero.is-compact {
+  padding: 2.5rem 2rem;
+}
+.editorial-hero.is-compact .hero-title {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  margin-bottom: 0.9rem;
+}
+.editorial-hero.is-compact .label-chip {
+  margin-bottom: 0.9rem;
+}
+.editorial-hero.is-compact .hero-sub {
+  font-size: 1rem;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+}
+.editorial-hero.is-compact .hero-actions {
+  gap: 0.5rem;
+}
+@media (max-width: 600px) {
+  .editorial-hero.is-compact {
+    padding: 1.25rem 1rem;
+  }
+  .editorial-hero.is-compact .label-chip {
+    display: none;
+  }
+  .editorial-hero.is-compact .hero-title {
+    margin-bottom: 0.6rem;
+  }
+  .editorial-hero.is-compact .hero-sub {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    padding: 0.5rem 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+}
 /* White text with bold stroke — used for hero title highlights */
 .text-highlight {
   color: var(--color-white);

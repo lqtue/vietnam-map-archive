@@ -37,6 +37,7 @@
   import { createMapList } from '$lib/map/shell/useMapList';
   import { setShellContext } from '$lib/map/shell/context';
 
+  import type { QuickGroup } from '$lib/map/shell/quickActions';
   import ToolLayout from '$lib/map/shell/ToolLayout.svelte';
   import MapShell from '$lib/map/shell/MapShell.svelte';
   import LayerRenderer from '$lib/map/shell/LayerRenderer.svelte';
@@ -73,6 +74,8 @@
   export let rightSidebarCollapsed: boolean = false;
   /** Forwarded to ToolLayout — mobile tab order. */
   export let tabOrder: Array<'layers' | 'controls' | 'browse'> = ['layers', 'controls', 'browse'];
+  /** Forwarded to ToolLayout — phone quick-actions tiles (opt-in). */
+  export let quickActions: QuickGroup[] | null = null;
   /** Mobile drawer open state — bindable so callers can drive tabs. */
   export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'legacy' = 'none';
   /** Reactive map list. */
@@ -132,6 +135,7 @@
   bind:rightSidebarCollapsed
   hasRightSidebar={!!$$slots['right-sidebar']}
   {tabOrder}
+  {quickActions}
   bind:openDrawer
 >
   <svelte:fragment slot="sidebar">

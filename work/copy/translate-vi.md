@@ -669,6 +669,30 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Click on sheet | Nhấp trên tờ bản đồ |
 | Could not load maps. | Không thể tải bản đồ. |
 | Could not load maps covering this spot. | Không thể tải bản đồ bao phủ vị trí này. |
+| Sheet on the map | Tờ bản đồ đang hiển thị |
+| Previous year | Năm trước |
+| Next year | Năm sau |
+| No earlier map of this place | Không có bản đồ nào sớm hơn của nơi này |
+| No later map of this place | Không có bản đồ nào muộn hơn của nơi này |
+| Details of this sheet | Chi tiết tờ bản đồ này |
+| Maps of this place | Bản đồ của nơi này |
+| Not now | Để sau |
+| Centre the map on where you are and list the maps that cover it. | Đưa bản đồ về nơi bạn đang đứng và liệt kê các bản đồ bao phủ nơi đó. |
+| Tap to see quick actions | Chạm để xem thao tác nhanh |
+| Quick actions | Thao tác nhanh |
+| Find maps | Tìm bản đồ |
+| Browse all | Xem tất cả |
+| Search maps | Tìm bản đồ theo tên |
+| Sheet info | Thông tin tờ |
+| View | Chế độ xem |
+| Basemap | Bản đồ nền |
+| View mode | Kiểu hiển thị |
+| Find a place | Tìm địa điểm |
+| Reset view | Đặt lại khung nhìn |
+| You | Bạn |
+| Your location | Vị trí của bạn |
+| Traced | Đã số hóa |
+| Analytics choices | Tuỳ chọn phân tích |
 
 # PENDING — translated, not yet wired
 

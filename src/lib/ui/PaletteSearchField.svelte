@@ -21,7 +21,7 @@
   export let variant = '';
   /** The shortcut to advertise, or null to show none. The bottom field shows none. */
   export let kbd: string | null = null;
-  export let placeholder = 'Search a place, a sheet, a name off a map';
+  export let placeholder = 'Search a place, sheet or name';
 
   let draft = '';
 

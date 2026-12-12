@@ -232,7 +232,16 @@
 </svelte:head>
 
 <div class="page">
-  <PageHero eyebrow="Archive" title={map.name} sub={subtitle} />
+  <!-- Open on the map sits in the title block so it is on the first phone screen;
+       the scan's own Zoom button is right below it, and both stay under the
+       description for a reader who has read it through. -->
+  <PageHero eyebrow="Archive" title={map.name} sub={subtitle} compact>
+    <svelte:fragment slot="actions">
+      {#if map.georef_done}
+        <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
+      {/if}
+    </svelte:fragment>
+  </PageHero>
 
   <main class="editorial-main share-page">
     {#if !published}
@@ -255,7 +264,7 @@
          the scan is on this page — the button existed for a week, pointing at
          /scan?map=, and that address now redirects back here. -->
       {#if map.georef_done}
-        <a class="btn" href={exploreHref(map)}>{$t('Open on the map')}</a>
+        <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
       {/if}
       <a class="btn" href="/catalog">{$t('Browse the archive')}</a>
       {#if published}<FavoriteButton mapId={map.id} signInLink />{/if}
@@ -449,6 +458,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+  /* A long holder name ("View the original at American Geographical Society
+     Library, University of Wisconsin-Milwaukee") must wrap inside the column:
+     `.btn` is nowrap, and one overlong button widened the whole page on phones. */
+  .share-actions :global(.btn) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .share-facts {

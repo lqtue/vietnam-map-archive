@@ -6,6 +6,8 @@
     title    — main heading text (required); wrap a word in <span class="text-highlight"> for stroke effect
     sub      — subtitle / description paragraph (optional)
     badges   — array of { label, color } badge chips to show below sub (optional)
+    compact  — a shorter plate for record pages, where the content under it is what
+               the reader came for (optional; styles in editorial.css)
 
   Usage:
     <PageHero eyebrow="About" title="Vietnam Map Archive" sub="...">
@@ -22,9 +24,10 @@
   export let title: string = '';
   export let sub: string = '';
   export let badges: { label: string; color?: string }[] = [];
+  export let compact = false;
 </script>
 
-<section class="editorial-hero">
+<section class="editorial-hero" class:is-compact={compact}>
   <div class="hero-inner">
     {#if $$slots.eyebrow}
       <span class="label-chip"><slot name="eyebrow" /></span>

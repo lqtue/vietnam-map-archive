@@ -814,6 +814,16 @@
 
         <div class="sc-item">
           <div class="sc-item-head">
+            <code class="sc-code">QuickIcon</code>
+            <span class="sc-role">
+              The line icons of /explore's phone quick-actions sheet and locate button, the one
+              place the chrome carries icons (design-system.md). Not rendered here.
+            </span>
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
             <code class="sc-code">NavBar</code> ·
             <code class="sc-code">EditorialFooter</code>
             <span class="sc-role">

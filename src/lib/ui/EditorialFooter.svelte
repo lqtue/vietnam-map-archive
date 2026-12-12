@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/core/i18n';
+  import { measurementOffered, reopenMeasurementChoices } from '$lib/core/utils/measurementChoices';
 </script>
 
 <!--
@@ -22,6 +23,11 @@
       <a href="https://github.com/lqtue/vietnam-map-archive" target="_blank" rel="noopener"
         >GitHub</a
       >
+      {#if $measurementOffered}
+        <button type="button" class="footer-link-button" on:click={reopenMeasurementChoices}
+          >{$t('Analytics choices')}</button
+        >
+      {/if}
     </div>
     <p>
       {$t('Built openly with')}
@@ -32,3 +38,17 @@
     <p><a href="mailto:vietnamma.project@gmail.com">vietnamma.project@gmail.com</a></p>
   </div>
 </footer>
+
+<style>
+  /* A button that looks like its neighbours in the link row. */
+  .footer-link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-yellow);
+    font: inherit;
+    font-weight: var(--font-bold);
+    font-family: var(--font-family-display);
+    cursor: pointer;
+  }
+</style>

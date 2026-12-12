@@ -13,6 +13,12 @@
   export let bins: { decade: number; count: number }[];
   export let from = '';
   export let to = '';
+  /**
+   * Phone: full-width bars, two handles you can grab (44px touch areas) in place of
+   * the era bands and the From / To boxes (those move behind the filter button), one
+   * readable range label, and a tick only every 50 years. The same `change` event.
+   */
+  export let phone = false;
 
   const dispatch = createEventDispatcher<{ change: [string, string] }>();
 
@@ -53,9 +59,58 @@
       }
     : null;
   // Every 40 years, plus the first bar when a tick is not already within 20 years of it.
-  $: ticks = bins.filter((b, i) =>
-    i === 0 ? (40 - (start % 40)) % 40 === 0 || (40 - (start % 40)) % 40 >= 20 : b.decade % 40 === 0
-  );
+  $: ticks = phone
+    ? bins.filter((b) => b.decade % 50 === 0)
+    : bins.filter((b, i) =>
+        i === 0
+          ? (40 - (start % 40)) % 40 === 0 || (40 - (start % 40)) % 40 >= 20
+          : b.decade % 40 === 0
+      );
+
+  // The phone's handles: the ends of the chosen range, or of the whole chart when none is chosen.
+  $: lo = sel ? sel[0] : start;
+  $: hi = sel ? sel[1] : end - 1;
+  let edge: 'lo' | 'hi' | null = null;
+  function edgeDown(e: PointerEvent, which: 'lo' | 'hi') {
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    edge = which;
+    draft = [lo, hi];
+  }
+  function edgeMove(e: PointerEvent) {
+    // The chart under the handle also listens for pointer moves: keep them from it.
+    e.stopPropagation();
+    if (!edge || !draft) return;
+    const y = yearAt(e.clientX);
+    draft = edge === 'lo' ? [Math.min(y, draft[1]), draft[1]] : [draft[0], Math.max(y, draft[0])];
+  }
+  function edgeUp(e: PointerEvent) {
+    e.stopPropagation();
+    if (!edge || !draft) return;
+    const [a, b] = draft;
+    draft = null;
+    edge = null;
+    // Both handles back at the ends is "no range".
+    if (a <= start && b >= end - 1) dispatch('change', ['', '']);
+    else commit(a, b);
+  }
+  function edgeKey(e: KeyboardEvent, which: 'lo' | 'hi') {
+    const step =
+      e.key === 'ArrowLeft' || e.key === 'ArrowDown'
+        ? -1
+        : e.key === 'ArrowRight' || e.key === 'ArrowUp'
+          ? 1
+          : 0;
+    const big = e.key === 'PageDown' ? -10 : e.key === 'PageUp' ? 10 : 0;
+    const d = step || big;
+    if (!d) return;
+    e.preventDefault();
+    const clamp = (y: number) => Math.min(end - 1, Math.max(start, y));
+    const a = which === 'lo' ? clamp(Math.min(lo + d, hi)) : lo;
+    const b = which === 'hi' ? clamp(Math.max(hi + d, lo)) : hi;
+    if (a <= start && b >= end - 1) dispatch('change', ['', '']);
+    else commit(a, b);
+  }
 
   const yearAt = (x: number) => {
     const r = chart.getBoundingClientRect();
@@ -92,7 +147,7 @@
 </script>
 
 <div class="timeline">
-  <p class="readout" aria-live="polite">
+  <p class="readout" class:phone-readout={phone} aria-live="polite">
     {#if hoverBin && !draft}
       <b>{hoverBin.decade}s</b>
       {hoverBin.count.toLocaleString()}
@@ -102,6 +157,8 @@
       {#if !draft}<button type="button" class="link" on:click={() => dispatch('change', ['', ''])}
           >{$t('Clear')}</button
         >{/if}
+    {:else if phone}
+      <span class="hint">{$t('All years')}</span>
     {:else}
       <span class="hint">{$t('Drag across the timeline to pick a range')}</span>
     {/if}
@@ -111,6 +168,7 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     class="chart"
+    class:is-phone={phone}
     class:has-sel={!!sel}
     bind:this={chart}
     on:pointerdown={down}
@@ -119,7 +177,7 @@
     on:pointercancel={() => (draft = null)}
     on:pointerleave={() => (hover = null)}
   >
-    <div class="bands">
+    <div class="bands" class:is-hidden={phone}>
       {#each bands as e (e.i)}
         {@const on = from === String(Math.max(e.a, start)) && to === String(Math.min(e.b, end - 1))}
         <button
@@ -156,6 +214,32 @@
       <span class="sel" style:left="{selStyle.left * 100}%" style:width="{selStyle.width * 100}%"
       ></span>
     {/if}
+    {#if phone}
+      {#each [['lo', lo, $t('From year')], ['hi', hi, $t('To year')]] as [which, year, name] (which)}
+        {@const at = which === 'lo' ? (lo - start) / span : (hi + 1 - start) / span}
+        <!-- A slider by pointer or by arrow keys (PageUp / PageDown: ten years). -->
+        <div
+          class="handle"
+          role="slider"
+          tabindex="0"
+          aria-label={String(name)}
+          aria-valuemin={start}
+          aria-valuemax={end - 1}
+          aria-valuenow={Number(year)}
+          style:left="{at * 100}%"
+          on:pointerdown={(e) => edgeDown(e, which === 'lo' ? 'lo' : 'hi')}
+          on:pointermove={edgeMove}
+          on:pointerup={edgeUp}
+          on:pointercancel={() => {
+            draft = null;
+            edge = null;
+          }}
+          on:keydown={(e) => edgeKey(e, which === 'lo' ? 'lo' : 'hi')}
+        >
+          <span class="knob"></span>
+        </div>
+      {/each}
+    {/if}
     <div class="axis" aria-hidden="true">
       {#each ticks as b (b.decade)}
         <span style:left="{((b.decade - start) / span) * 100}%">{b.decade}</span>
@@ -163,7 +247,7 @@
     </div>
   </div>
 
-  <div class="controls">
+  <div class="controls" class:is-hidden={phone}>
     <div class="span">
       <label
         >{$t('From')}
@@ -203,6 +287,9 @@
   }
   .hint {
     opacity: 0.7;
+  }
+  .phone-readout .link {
+    padding: 0.5rem 0.25rem;
   }
   .link {
     margin-left: auto;
@@ -289,6 +376,64 @@
   }
   .axis span:first-child {
     transform: none;
+  }
+
+  /* Phone: tall bars the full width of the pane, inset by half a handle so a handle
+     at either end stays inside it, and the handles themselves. */
+  .chart.is-phone {
+    margin-inline: 22px;
+    padding-bottom: 1.3rem;
+    cursor: default;
+  }
+  .chart.is-phone .bars {
+    height: 3.75rem;
+  }
+  .chart.is-phone .sel {
+    top: 0;
+    height: 3.75rem;
+    border: none;
+    background: color-mix(in srgb, var(--sb-accent) 14%, transparent);
+  }
+  .chart.is-phone .axis {
+    font-size: 0.7rem;
+  }
+  .phone-readout {
+    font-size: 0.9rem;
+  }
+  .handle {
+    position: absolute;
+    top: 0;
+    width: 44px;
+    height: 3.75rem;
+    margin-left: -22px;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    cursor: ew-resize;
+    z-index: 2;
+    /* The line down the edge of the range; the knob is what the thumb finds. */
+    background: linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat;
+  }
+  .knob {
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    background: var(--sb-card-bg);
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    box-shadow: var(--shadow-solid-xs);
+  }
+  .handle:focus-visible {
+    outline: none;
+  }
+  .handle:focus-visible .knob {
+    outline: 2px solid var(--sb-accent);
+    outline-offset: 2px;
+  }
+
+  .controls.is-hidden,
+  .bands.is-hidden {
+    display: none;
   }
   .controls {
     display: flex;
