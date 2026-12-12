@@ -128,3 +128,6 @@ docs/paper-ticks/fig1-label-forms.png
 # Placement preprint figures: made by scripts/indochine100k/figs_placement.py, kept local
 docs/paper-placement/figures/
 docs/paper-placement/build/
+
+# vma_place stage cache (hashes of traced reads; local)
+work/placement/cache/

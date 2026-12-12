@@ -5,7 +5,7 @@ import json, subprocess, sys
 from pathlib import Path
 from .record import Run
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"   # 0.2: stages run through stage.py (traced reads, cache)
 REPO = Path(__file__).resolve().parents[3]                   # vma-indochine
 MAIN = Path.home() / "Work/Projects/vietnam-map-archive"      # main checkout (cached sheet files, blind points)
 W = REPO / "work/indochine-100k"
@@ -26,15 +26,16 @@ def run(root: Path) -> Run:
                     "tick accepts": MAIN / "work/indochine-100k/tick-v3-all/accepts.json",
                     "blind points": W / "blind-561/points.json"}.items():
         R.add_input(p, role)
-    _sh(["scripts/placement/flag7_561.py"], REPO)                                   # stage: flag (frozen run 7)
-    _sh([str(REPO / "scripts/indochine100k/automatic_rerun_561.py")], MAIN)        # stage: place (automatic vs published)
+    from . import stage
+    roots = [REPO, MAIN]
+    stage.script(R, "flag", "flagger-run7", REPO / "scripts/placement/flag7_561.py", REPO, [W / "flag7-561.json"], roots)
+    stage.script(R, "place", "automatic-chain", REPO / "scripts/indochine100k/automatic_rerun_561.py", MAIN,
+                 [W / "automatic-rerun-561.json"], roots)
     flags = json.loads((W / "flag7-561.json").read_text())["per_sheet"]
     trial = {s["name"]: s for s in json.loads((W / "grid-trial-561-refined.json").read_text())["sheets"]}
     routing = {"placed": {n: {"sheet": trial[n]["sheet"], "gcps": trial[n]["gcps"]} for n, sig in flags.items() if not sig and n in trial},
                "to_person": {n: sig for n, sig in flags.items() if sig}}
     out = Path(root) / "routing.json"; out.write_text(json.dumps(routing, indent=1, ensure_ascii=False))
-    R.add_output(W / "flag7-561.json", "flag", "flagger-run7", VERSION)
-    R.add_output(W / "automatic-rerun-561.json", "place", "automatic-chain", VERSION)
     R.add_output(out, "route", "route-561", VERSION)
     # steps 5 and 6: join check and relief check, warnings only (rule: gates/warnings-561.md); labels used only to score the test
     import sys, contextlib, io

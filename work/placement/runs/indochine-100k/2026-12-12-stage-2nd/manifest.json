@@ -1,0 +1,1618 @@
+{
+ "created": "2026-12-12T22:45:44",
+ "inputs": {
+  "trial (automatic chain)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json",
+   "sha256": "2239492a1be8368a4410b322a6a3028e96c302931636d1246f00f7437ad81ac1"
+  },
+  "corners (automatic)": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corners-refined-all-561.json",
+   "sha256": "dc134b8245bb181ba13fcb69d86fe57246a2a632652df537ab2bf611f537a109"
+  },
+  "catalogue cells": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-cells-561.json",
+   "sha256": "738d619f121e7a776f2a3937bd31cb446bae65fefe8341d15a31adc09d929b18"
+  },
+  "tick accepts": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/tick-v3-all/accepts.json",
+   "sha256": "92d69d8c8ba7a221b95cc0302da4cbc4b5417da95574a1ec3e5b34ba49181ad3"
+  },
+  "blind points": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/points.json",
+   "sha256": "702baba09a4f996c534903b0d0ca0b80cbf7d6292fd0b146653636af380e7870"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f.jpg",
+   "sha256": "94159e25e1c6351e383820ccdb59cea089d5fa9a3112a15cab13f6971468e2e5"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/269eb049-dbfa-4679-b1af-a2fe58bdffa0.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/269eb049-dbfa-4679-b1af-a2fe58bdffa0.jpg",
+   "sha256": "2a267b86d6254ca588d2c2e539da62127d682c2afbe683ee4987cb08f432d6e2"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/3736d5e0-7447-44d8-949b-b5364366ce2c.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/3736d5e0-7447-44d8-949b-b5364366ce2c.jpg",
+   "sha256": "be791a00512db2c539dffc303b3b2213e09b19b366b28a1af44479c2745d64b3"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/661ad123-b536-4d20-bd9d-ed80508a6670.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/661ad123-b536-4d20-bd9d-ed80508a6670.jpg",
+   "sha256": "7d9a5e3707eec860abd4d662d6d7b74c3c6de8644c08cbb5dbf34dc43621087d"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/9326f1f0-2190-4068-9ded-772bb5a8c832.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/9326f1f0-2190-4068-9ded-772bb5a8c832.jpg",
+   "sha256": "7c8ec0622781e3ae440ef88b63fbec4f7a29000739afe3d782263102724cb9be"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/bb385758-17f8-41bf-b5a9-1ca706a1966b.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/bb385758-17f8-41bf-b5a9-1ca706a1966b.jpg",
+   "sha256": "fb69a29836df8d56698ed151cb6848df4888811bb50a86af3dac8b9efed18e17"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/bb9979fb-e30f-4a61-a90f-ca1e727bd461.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/bb9979fb-e30f-4a61-a90f-ca1e727bd461.jpg",
+   "sha256": "25044f6de5584a867948d372a7e098bbda037955190dcff9c27a3f137013cece"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/c8846603-1059-4d7f-be78-75708191e447.jpg": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/diagrams-561/c8846603-1059-4d7f-be78-75708191e447.jpg",
+   "sha256": "842963cf5d7c4eaddf7b4e8ce6bb45de385aa9b7d3b89ce73cbc619a2e30d2f8"
+  },
+  "flag: /Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/tick-v3-all/accepts.json": {
+   "path": "/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k/tick-v3-all/accepts.json",
+   "sha256": "92d69d8c8ba7a221b95cc0302da4cbc4b5417da95574a1ec3e5b34ba49181ad3"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/grid_trial_561.py": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/grid_trial_561.py",
+   "sha256": "2470a8124634ebb1047d4c3af508311608b98e0509ebedcb9fd7e36673f3b799"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/diagram_glyphs.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/diagram_glyphs.cpython-314.pyc",
+   "sha256": "8539f162d0e638e3b1fdb083e56df9f2026c265bf45c7029c4b5d5c9c4ca1e3e"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag2_561.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag2_561.cpython-314.pyc",
+   "sha256": "27ea73b56d2d7807d1c98ef7d9a594d1bbcc01a4482f08c4dd4a793de935eeb2"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag3_561.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag3_561.cpython-314.pyc",
+   "sha256": "15b08c28b81d2db7a965eb8823594e75f3a2fda4715cf1fec8c33be29f61b211"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag4m2_561.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag4m2_561.cpython-314.pyc",
+   "sha256": "d0ab2a38ad5ec77857c0360ce97b41deee33772434b4f522eb3bf51f30180c45"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag_561.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/__pycache__/flag_561.cpython-314.pyc",
+   "sha256": "ec14f97fce7d0357807db4b8d9f1d4643c57e9d0995be630510aaa775f96ed02"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/flag7_561.py": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/flag7_561.py",
+   "sha256": "99248538880bdf72e67a0cdcc3f9b6b4932232eb87f80e906fe0ca49746ba0f1"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/scripts/placement/margin_read_561.py": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/placement/margin_read_561.py",
+   "sha256": "f7952c8e6813557c72661b7fa6a3d4847d02161e272043644a857d40919b3451"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json",
+   "sha256": "78328f6a4eec8c5e3e1babf946670eada9a4368a7de08e59869ae5f1ab6ffae0"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corners-refined-all-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/corners-refined-all-561.json",
+   "sha256": "dc134b8245bb181ba13fcb69d86fe57246a2a632652df537ab2bf611f537a109"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/diagram-box-reads-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/diagram-box-reads-561.json",
+   "sha256": "da28606ecea44ddf280af625f8a2a94cdeadaa5c915e72de14fb1154511b3a5d"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-ruler-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-ruler-561.json",
+   "sha256": "251d63c9249c4c80a4ceaf6913425a6874eb93b7ba87ca3676d3b933d575e93d"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json",
+   "sha256": "2239492a1be8368a4410b322a6a3028e96c302931636d1246f00f7437ad81ac1"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/margin-cell3-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/margin-cell3-561.json",
+   "sha256": "2a5adc946d359481b19ffa1e520feed30dad34d05b571fd84d15f24e239e8a20"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/margin-reads-561.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/margin-reads-561.json",
+   "sha256": "f1377fdf38838fd7d9388837347a89748ef5b638795fc2362041b6e3b7a9e26c"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561-sizes.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561-sizes.json",
+   "sha256": "b269374f30a540b1241abc73773a8894828977558029786e8ad2690954d49712"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part0.json",
+   "sha256": "18345b2b9ca67d643d27244d7a5820c91425735d588802ca099dadc1e688802d"
+  },
+  "flag: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part1.json",
+   "sha256": "ad3db12008c1356ca80e7f751f8b6573ab9ee228a42ccdc878b6e6f689c62c0e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/__pycache__/blind_561.cpython-314.pyc": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/__pycache__/blind_561.cpython-314.pyc",
+   "sha256": "26022433513416336437249ff078e4954c321b14574622ab6fa9377af1bf1846"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/automatic_rerun_561.py": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/scripts/indochine100k/automatic_rerun_561.py",
+   "sha256": "4457ee8ad1dd26ff62d6824da44697df4bdf40bd63625a87ebd739e2fc083f03"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/draw.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/draw.json",
+   "sha256": "1c981b7d83161cb6536d8b405cb43ff5aa6de72b4365aab25b789078e62483cb"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/points.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/blind-561/points.json",
+   "sha256": "702baba09a4f996c534903b0d0ca0b80cbf7d6292fd0b146653636af380e7870"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/grid-trial-561-refined.json",
+   "sha256": "2239492a1be8368a4410b322a6a3028e96c302931636d1246f00f7437ad81ac1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00270fcf-9db6-47a3-ab4b-a012a811cbc0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00270fcf-9db6-47a3-ab4b-a012a811cbc0.json",
+   "sha256": "d13a546e7950fa89a2bed97c79261cc5033cc6bc368ee3cddecb20898b4beae3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a.json",
+   "sha256": "0558036633d89b93622f091f3636cc3df609a34d247d96424f44e0903e79091f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00fecb6f-b40f-4d54-b94b-27fcc0d5921c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/00fecb6f-b40f-4d54-b94b-27fcc0d5921c.json",
+   "sha256": "a38b4524e5218be10a0e369adeb1763a7f90484ccec9b76cace6ac58f5671345"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/01809df2-d722-42d6-aa62-5c9095b33679.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/01809df2-d722-42d6-aa62-5c9095b33679.json",
+   "sha256": "bd60d225a778060866dd928982b35db2e21f43c1b494b6a9942123a8f55aefd8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/01d5110b-9f84-4e80-9d29-d92ec940db38.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/01d5110b-9f84-4e80-9d29-d92ec940db38.json",
+   "sha256": "7bebf1144061389f598ca5026005efefb11ec5d1ca34b7dc6fba720ee0be4403"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0215f697-358e-4649-959a-5e1da59921a0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0215f697-358e-4649-959a-5e1da59921a0.json",
+   "sha256": "c045775d140d9bbd474e09a6fa26498e33e0b79e1fb2744634f67d8e7c527f6f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/02e923e5-efbb-4c55-bd67-962f7fae8e33.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/02e923e5-efbb-4c55-bd67-962f7fae8e33.json",
+   "sha256": "612a98142c1f3d3a0027be98e980033bab44f771512e2f65e0d7a53b2a0873a9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03973ced-e945-4fa1-923b-b66a526eabf8.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03973ced-e945-4fa1-923b-b66a526eabf8.json",
+   "sha256": "742426d562a85436e5a3dd6370612e9022d1ac01f001bd4267ae346da2c9405a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03d7e00d-4057-4585-a0da-dedccbb0a5cc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03d7e00d-4057-4585-a0da-dedccbb0a5cc.json",
+   "sha256": "6053d03293ff3400757aa0c0a1148a6a3768dc5518affdcd341706c2a4272dcd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03e339a6-e196-41df-a7bc-5f77491634f1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/03e339a6-e196-41df-a7bc-5f77491634f1.json",
+   "sha256": "22a91e0812453606798f83f04295c91a845ea73ec2622505987c1805e03c329a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0423bba3-e5ee-4e4b-b4a2-7a10079698a1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0423bba3-e5ee-4e4b-b4a2-7a10079698a1.json",
+   "sha256": "a644eb58c984840bd477548daa32beac2bb47f078384489d32730aa9bde075de"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/04f35f4f-b19a-4992-bfc7-d1da75a9ddba.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/04f35f4f-b19a-4992-bfc7-d1da75a9ddba.json",
+   "sha256": "01bc9da2a7d7ee94ef480103be70b8b46942b2135a1c7f73ac45d199a2323cec"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/04fb7b4c-13ed-456f-b4cc-63b5f36db22e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/04fb7b4c-13ed-456f-b4cc-63b5f36db22e.json",
+   "sha256": "25e901f5d155cf3f28f39cb7fc203eb8db5e633ee5dc036fcc3cd96723ecbc38"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0549534c-7354-412e-a940-0932e765932f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0549534c-7354-412e-a940-0932e765932f.json",
+   "sha256": "876e404551fb30fbbca470446df89234f71b651c0c24038545b95f1fb1cbb03f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea.json",
+   "sha256": "443a5e54860cbd74398e6ea3e0dc59fd363df323f0c8b67124e07cda81b14cb4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/07d62603-5fe6-4c34-82eb-c7d5161eae4b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/07d62603-5fe6-4c34-82eb-c7d5161eae4b.json",
+   "sha256": "791ab07c0160977278ef287c81d97b216d78f802d02e77133cafd7b0662b2031"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/09a93bb7-56f4-4e0a-99df-8bcc69a9a64a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/09a93bb7-56f4-4e0a-99df-8bcc69a9a64a.json",
+   "sha256": "3e3ee854a4abb83907562206887e561c95d4a04998544609dccde77b5052d954"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0c592559-86c5-4c4e-994a-6c255a614f60.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0c592559-86c5-4c4e-994a-6c255a614f60.json",
+   "sha256": "89589598312538dfea9072a9027c72fb050010053f45eb0a92d69ad93fed4c93"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0c79071c-f21a-42cd-aeb6-f316bbae0779.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0c79071c-f21a-42cd-aeb6-f316bbae0779.json",
+   "sha256": "2a019ad0ccefb0def184aaa1c6964f7eb9bdff8dbd7f1a0c9a6d4d8eb444cdd5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0d026129-f521-48eb-8cd9-b86a1a256fa3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0d026129-f521-48eb-8cd9-b86a1a256fa3.json",
+   "sha256": "90e92dcd6052e839a63855a9164333e7523b6152a5a3f9bacfa04bf6affa570e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0d2bc33e-f09b-4a3f-8263-075611bd265b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0d2bc33e-f09b-4a3f-8263-075611bd265b.json",
+   "sha256": "a6ca6d3b724d6cfd00b4f141b5972171e25f272dd92652ec52a9bf4450e9daea"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0e8e7be8-6d77-43f7-96a4-a53fc1c65368.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/0e8e7be8-6d77-43f7-96a4-a53fc1c65368.json",
+   "sha256": "3037db3ef0f58c84be9ba25d6f347d38efacf3be0921857cd38cdd45d97a54b2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/108624bd-4043-44ef-8177-174ae53e06b1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/108624bd-4043-44ef-8177-174ae53e06b1.json",
+   "sha256": "091c2d82dd3aa83f8b1bee631e23a4356737947e308bcae45ce2039bc7b383fc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/10c5ebee-97b0-4dd8-a7f1-482442a60b9f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/10c5ebee-97b0-4dd8-a7f1-482442a60b9f.json",
+   "sha256": "ada4693223183148892c53adc6692f8ebb79c06209dcabad47e084aef98c8463"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/10e6a00f-2aea-42d1-8c41-370fc0993099.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/10e6a00f-2aea-42d1-8c41-370fc0993099.json",
+   "sha256": "816b856c2f677d2d98beaae41904ef0404ebc7e97aaba5483b0606e5daf8a078"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1369db8c-1c56-420f-8e8b-ba8b43b166f3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1369db8c-1c56-420f-8e8b-ba8b43b166f3.json",
+   "sha256": "2ba8e8a74fb8b41fe3bd124f140ec3fc53d23967f26c28397e4a79b3ad2b0d17"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/13b11b89-ced4-4eaf-907a-19d7806a3dca.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/13b11b89-ced4-4eaf-907a-19d7806a3dca.json",
+   "sha256": "47ff5f66d20660cabd296bbead8216998e1605dfe5bd0c20f674871ae715013b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1422e188-1841-4c32-9061-7a43b835ccb5.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1422e188-1841-4c32-9061-7a43b835ccb5.json",
+   "sha256": "84ee5a172738d773f1556163594931a93c0a93f5fd9ffb4e979270f2fcf9fd43"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/14279ec8-c75b-449c-ab35-913754fdf5d0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/14279ec8-c75b-449c-ab35-913754fdf5d0.json",
+   "sha256": "952f46f12a972be6c2aa788069e0c1113413863a3d3a17bb3db454e2448ae321"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/15645cbe-4ab5-49bd-b349-0e4914828941.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/15645cbe-4ab5-49bd-b349-0e4914828941.json",
+   "sha256": "2285f39cd514a6adb8800ba569ca278f400de67692c1f249e6860c74fe4283d9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/16ab1934-7b4f-4d4a-8ba3-98b07e679ee9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/16ab1934-7b4f-4d4a-8ba3-98b07e679ee9.json",
+   "sha256": "294c6aac2f61b369e093ea57cfa7bc5669456a9bf0884edc92f4fab9bdbd78e6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/16e9af6c-2c30-450e-8aaf-3dac8be15f62.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/16e9af6c-2c30-450e-8aaf-3dac8be15f62.json",
+   "sha256": "20c37d19e55a2cc19b9838fc4342583c5f7530c6e18aa528172e1b71e12a3ea6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/18cf8ecc-5dc4-410f-8507-14c2dd08151e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/18cf8ecc-5dc4-410f-8507-14c2dd08151e.json",
+   "sha256": "fbf200101ccbe44abdbdc7561b681e16ac422fd76d972551bf6d199d47bc3f93"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/190264be-7e68-4c88-97be-e6287e832a3f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/190264be-7e68-4c88-97be-e6287e832a3f.json",
+   "sha256": "7adac46dca70a9e57f70a784bed18fa070aceadfa32d5bc6a9a80422cd6b8f84"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9.json",
+   "sha256": "61ae047504cec3b4eb60f7d00f6ec49d0cb65a39305661ff1f4d2f0251bbc3ec"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1ce2d961-4147-44eb-964c-9a7f64ea48d4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1ce2d961-4147-44eb-964c-9a7f64ea48d4.json",
+   "sha256": "19abe87c5b6d487c6fb2aa373f1318371476e84df9240c89cc819089d911ae4f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1eda9df3-4ee3-4555-92a8-47c50b447fc3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1eda9df3-4ee3-4555-92a8-47c50b447fc3.json",
+   "sha256": "5bc39cfc826fa81ae77b2bc0a5982442859607d7776d1a6b7fa117c6419df92a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1f025a9f-ea9e-4816-ad35-edfba60bf518.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1f025a9f-ea9e-4816-ad35-edfba60bf518.json",
+   "sha256": "69fd1da2aece0af73d4a1b19bd0d7eab10760d6944755a9124be342a4733a808"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f.json",
+   "sha256": "9e677ffc0e4908925a8d816182019001eaca545d3ae345ccaedc169e8f9a862e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2199b9d8-0d32-4852-913a-9872372d94e7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2199b9d8-0d32-4852-913a-9872372d94e7.json",
+   "sha256": "5d4347c03e0d8328ae48f7650616045e35727b56ed1a162c6c264defa2d911c0"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/22209777-98cc-4da9-9f40-68760cdf9870.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/22209777-98cc-4da9-9f40-68760cdf9870.json",
+   "sha256": "f71a1127df3e78ddee63724e412a9c48ae67c957c0d1b20f03f93929748920a1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2293e554-3ee6-456f-a841-fde1d2a9580d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2293e554-3ee6-456f-a841-fde1d2a9580d.json",
+   "sha256": "5a41e3654f56a4ef8b2828d2a9e18451e7fd9987777addbef746cc881227e02b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/22def28f-cd1b-4f6a-9019-63e703ab22d9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/22def28f-cd1b-4f6a-9019-63e703ab22d9.json",
+   "sha256": "6e38aa185a666a4db0b80545bf3bd5e10de3d95d88d821e9d436f07c9f442d49"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/261c851c-4c2c-4243-8155-9a2dc201dd25.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/261c851c-4c2c-4243-8155-9a2dc201dd25.json",
+   "sha256": "0324e6075ade58b1158e15a3c42ac80f0cbb0676634459143c8c74304b85625c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/269eb049-dbfa-4679-b1af-a2fe58bdffa0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/269eb049-dbfa-4679-b1af-a2fe58bdffa0.json",
+   "sha256": "0689f857d88e0ea51a8573a887609096e5a7a25989ebdc4813bcb12c81358831"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2705faf5-537d-4786-90a6-c278779d03ac.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2705faf5-537d-4786-90a6-c278779d03ac.json",
+   "sha256": "0380f75e8875a421c9b12520a536a379abcade9d387d72db663737c2f34da9b5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/27325a7c-b4b1-46aa-9361-249a7a383ce4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/27325a7c-b4b1-46aa-9361-249a7a383ce4.json",
+   "sha256": "23dbdc55fd8a3056f324c4fb783f12cdb4689e8eaaeb5475b9c1658c83b8672a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/283ae0d8-dca7-4a2d-a86e-1e56dc08527e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/283ae0d8-dca7-4a2d-a86e-1e56dc08527e.json",
+   "sha256": "3f79d63f46bf9241adf244a9eb1aa82b8b334c278d8e09a58bf38e5ab6744671"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/287d7a08-d14e-4186-a0e3-e31c1456a4e2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/287d7a08-d14e-4186-a0e3-e31c1456a4e2.json",
+   "sha256": "a84f12592c756c7cc58285f857406dddddb3610f0527c216fdb7f652a8457191"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2af5a166-10ab-4aad-88c2-6a173e358be9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2af5a166-10ab-4aad-88c2-6a173e358be9.json",
+   "sha256": "1030541460035c23ec60c8de1d2e97b866329671e9ce2cf436f03c1b903c5cfa"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2b289c7e-b8fb-4f91-8718-7baa688f6db4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2b289c7e-b8fb-4f91-8718-7baa688f6db4.json",
+   "sha256": "53efabd3f93585578b4ebf47f56917ba381fd18a452d87d84300db9273166409"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2b6b8fad-f328-4f42-8fe2-21a8bc09d947.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2b6b8fad-f328-4f42-8fe2-21a8bc09d947.json",
+   "sha256": "9cc6a2449bdb3a662d5bd2c0ee78a9ea1a7c3aa68f1fae6585cec5c212478372"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2d35666c-53d0-43a2-b34c-3e4135e71587.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/2d35666c-53d0-43a2-b34c-3e4135e71587.json",
+   "sha256": "16dc9a33884f955d942a215f9244805c901b82f01ff2e3a97d4ffc9bb7000b53"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/302ad01e-78c3-4fd4-98e4-552b85e0b570.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/302ad01e-78c3-4fd4-98e4-552b85e0b570.json",
+   "sha256": "01810a31f76b3f0cd87f3b20e0d163dac49dccb37b0896724b898c49b684ea17"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/329da7e0-8e4e-4b24-8928-ccac16a1e345.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/329da7e0-8e4e-4b24-8928-ccac16a1e345.json",
+   "sha256": "36f9e4d97b53b4c893991d9e5cbb408f5ebd6f798c83dcd41a95dd51f05e9f40"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/334fd258-a37e-4a9f-af6b-3b949ca91f7a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/334fd258-a37e-4a9f-af6b-3b949ca91f7a.json",
+   "sha256": "ad7530abc96f424f93de8fdfe242b13db937c2f816bbe92ec93f6d562af1b49d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/338188ee-186e-49c7-9857-338c7bd2c9fa.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/338188ee-186e-49c7-9857-338c7bd2c9fa.json",
+   "sha256": "120331837218a41bdb2ba1b051e3c5b80f5d050b39ada61dc0320b481551071c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/34d187dc-8046-4d01-998c-1276f54697bc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/34d187dc-8046-4d01-998c-1276f54697bc.json",
+   "sha256": "b61c8e9f0b49e12c8d592307339249a400ec4fad1c66051e08386cac72b0f73a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3658780c-ef1b-401a-8447-6dd4b9e8aab1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3658780c-ef1b-401a-8447-6dd4b9e8aab1.json",
+   "sha256": "580e30a0bd3b29161a7d28d39dc6ea065d0f48581c089b77625268e6a19f28e3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3736d5e0-7447-44d8-949b-b5364366ce2c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3736d5e0-7447-44d8-949b-b5364366ce2c.json",
+   "sha256": "1cddd5326843beb608cfcba39dffda0d9b2ae91fe6f9b700f3da1a46c0efaa39"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38305a6d-b86f-41af-8f5d-b4b8f7f6d9df.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38305a6d-b86f-41af-8f5d-b4b8f7f6d9df.json",
+   "sha256": "997371710d0db5c0a28eb5300a05beefa5629be353266ac0516b911b81c74720"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38518ffe-3e88-4469-a162-abd10c4a4b32.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38518ffe-3e88-4469-a162-abd10c4a4b32.json",
+   "sha256": "fbc5637d579d3e22c781c1116d86b08e1fb13e4463228c2579f3f976639410f3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38d8877f-64e9-42cf-bb98-8ac90c5d3c8f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/38d8877f-64e9-42cf-bb98-8ac90c5d3c8f.json",
+   "sha256": "2480a7ac9eb2c0ff9bebd4be151c48e02117b559530feace0a9d6f707810796c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/39c8bc64-df4e-4231-b2d0-343f818b5442.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/39c8bc64-df4e-4231-b2d0-343f818b5442.json",
+   "sha256": "28e8418e95de86f5f7ddde7478c0f691e195bd4ac7b153811b38854cd4719d54"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a5be1b2-b181-47f7-85f2-179b72954f78.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a5be1b2-b181-47f7-85f2-179b72954f78.json",
+   "sha256": "84e4570b0ed793c20a6791ce145871adf17cecb94e442270c2aa1473424b28f4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a6fb0d4-3f91-4977-acd7-7f9889c840fe.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a6fb0d4-3f91-4977-acd7-7f9889c840fe.json",
+   "sha256": "48e6f044a86c01c251c3b3b52a2bc618c60e9ed93fe0713abe96e62f0da4e373"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a931ab3-d936-4d8b-9b57-67c80c332141.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3a931ab3-d936-4d8b-9b57-67c80c332141.json",
+   "sha256": "c4c5225c40f4149a7c39f6ad708030fac72bbcb6e7fd515d4263a77fc50adc89"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b18064c-ed8d-4a6c-9a23-b32d720a3361.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b18064c-ed8d-4a6c-9a23-b32d720a3361.json",
+   "sha256": "ab85dd2b6106f1a6d117d4a83687666ddbc1cb91b2a82baa400e6fffb75fe012"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b2b62bb-5557-477e-888f-bed1fa477fe2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b2b62bb-5557-477e-888f-bed1fa477fe2.json",
+   "sha256": "c06b89a9f07f57af7b36f3d30cd55cb5d3160b343308eef6e89e3ef124cb50a4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b61a7ea-09dc-41cf-9a0c-a29402dfadeb.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3b61a7ea-09dc-41cf-9a0c-a29402dfadeb.json",
+   "sha256": "b6710d78d6e724b9f3a48fffe8afc9da00a2a2147d57403d8afbe1977bfac55b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3c0fb979-fbf6-4451-8352-abfd657a0059.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3c0fb979-fbf6-4451-8352-abfd657a0059.json",
+   "sha256": "20c9555c47b736ab2a39450dc93fa07c5d8bdefe583bfc7bd406a487b57a63ca"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4.json",
+   "sha256": "f45d9da8e1cdc1c57b6b1934cbcb38458832ff0eb4a89b493f1f0b5611be3a6e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3d8d139e-7609-4d57-94dc-733e35032ae6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3d8d139e-7609-4d57-94dc-733e35032ae6.json",
+   "sha256": "97165894d6de97acdbbfde13fe9b7756aeef7e85ff21d6d7797502a47e5b665b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f10ed47-25e7-47e0-b831-58f284ec6c1f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f10ed47-25e7-47e0-b831-58f284ec6c1f.json",
+   "sha256": "8b74be3456380eddb6ab706c284db3c7a43fe0bb8d3f8e6f3e53b96fde1bd22f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f1b49b5-cf33-4e79-9c75-737c5ddf0e59.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f1b49b5-cf33-4e79-9c75-737c5ddf0e59.json",
+   "sha256": "3f46595a6fcd23c5a64efdc9ad2d116f160bf14df90fcfb0bdd5b0b13b4e34d0"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f740ce8-2041-4f54-a556-4edebc2a1f45.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3f740ce8-2041-4f54-a556-4edebc2a1f45.json",
+   "sha256": "b6f076b04cdbd664792999208a4ca038c57c68d2f0ec286079a9eb998b6831e6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3fd3527b-a79b-4556-aba3-6aba93d0cc0d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/3fd3527b-a79b-4556-aba3-6aba93d0cc0d.json",
+   "sha256": "3ed726c279d38ffe545b1f1de01a288c6e8410b891c055265d502d3dfe81728c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4020fa6b-0087-4512-8cae-862d95070785.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4020fa6b-0087-4512-8cae-862d95070785.json",
+   "sha256": "993819b8c7224abac1ae4895558e35c2dd5d0f57a376fca7eefcaaa43fd401be"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/40648c8e-4104-499b-ab19-1d03882a316a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/40648c8e-4104-499b-ab19-1d03882a316a.json",
+   "sha256": "3c08db138b538202d8b099d8b85c24980a98a9d76ad6c4c459b6d3b047ebeb41"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/40901d43-3ba9-40c5-92e9-e571fae47016.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/40901d43-3ba9-40c5-92e9-e571fae47016.json",
+   "sha256": "262fd8549f048136721c91542aa9c18a1ad3bd20aec2dde84dc0b54ca6a5cef1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/42ac774a-ec13-4f0a-a9dc-0f6f72783d31.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/42ac774a-ec13-4f0a-a9dc-0f6f72783d31.json",
+   "sha256": "e9ff9f65466045c452be82566f7fb68ea38c585db48d33e2c9c1b10a1d3dd607"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/435063e2-5b8d-4a42-a8cd-d2b1e176592c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/435063e2-5b8d-4a42-a8cd-d2b1e176592c.json",
+   "sha256": "127ab601f50e7aef1c4ee7b1b29b141aa983a09508392295d11c61f79710eb10"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/435e35c6-d44e-446e-8999-a165ed0cbfcb.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/435e35c6-d44e-446e-8999-a165ed0cbfcb.json",
+   "sha256": "231dbfbf5130c9d92270e6acf5e3e4e4aa137b90d81eb5b533b032c6d962279e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/43cc3dd1-6e1a-4419-9602-8271d589b47a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/43cc3dd1-6e1a-4419-9602-8271d589b47a.json",
+   "sha256": "b344780cb58880f6013094fc9e001c3e38fac05885e9861107d0335123ca9ef8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/44176367-f159-472d-a9bd-6bd334a5737a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/44176367-f159-472d-a9bd-6bd334a5737a.json",
+   "sha256": "9576efed281a3d0ef5b288df3b89db40fe7ef3cd52c43ea0294d23604260f22d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/44aae444-8403-49a7-b5b6-e9657f90f7ad.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/44aae444-8403-49a7-b5b6-e9657f90f7ad.json",
+   "sha256": "5c6ffffc5ca9861ea73b3c8f38a400bce81c3a6fe8c26809594fbabb1d7d251f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/452e84c2-e679-4075-b281-bbe4aea41154.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/452e84c2-e679-4075-b281-bbe4aea41154.json",
+   "sha256": "3f3cdd480efb9f01fbb46ce51b8f0e99a0945855733c1d71006c18880e904aeb"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/45e9e857-f40a-494e-904a-3b2ef0bc0d7d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/45e9e857-f40a-494e-904a-3b2ef0bc0d7d.json",
+   "sha256": "05921c6342992124db6eb34049a71676ba39c5bba8f4e336d2e26bb856122521"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/461cd1aa-41a7-4731-a51d-97bdd11cd2ae.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/461cd1aa-41a7-4731-a51d-97bdd11cd2ae.json",
+   "sha256": "ad66d474946f93eeba8150700110dc1f196279f0bff4205376929af6db388ea2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/46d9171d-1447-4465-a315-89d8671a1462.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/46d9171d-1447-4465-a315-89d8671a1462.json",
+   "sha256": "30c1c13bd81f5f997f04e079c938670fcde2390196257e774f2856d38179bf43"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/48584dae-d4e3-4821-82a1-bab588ec3dd2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/48584dae-d4e3-4821-82a1-bab588ec3dd2.json",
+   "sha256": "58ed1477694f006cb807f64b77c557680becc24436cdf5e835edf42e01d4ff36"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/488d9453-88ba-4c6d-ade4-b221e95d735e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/488d9453-88ba-4c6d-ade4-b221e95d735e.json",
+   "sha256": "e7f664edf17a53aaf22ba2118e3f97eccd1b62f83eb9ce2a9abd136359617e1e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/49004e34-a1fe-4d74-bf82-d14c6ee8311b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/49004e34-a1fe-4d74-bf82-d14c6ee8311b.json",
+   "sha256": "5ef5d283f897853f0108aebaf32ba50021d8dd2160161bc2728f45e59a2751d3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4981483e-68b0-485a-a7d5-d319b15b3147.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4981483e-68b0-485a-a7d5-d319b15b3147.json",
+   "sha256": "4fe99f60410291c0546f68c0c8ff4fa5b9f2d8f3d5797418c019a4a9105775ff"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4d75074e-7c2e-4bd6-8014-4c3ee5a2f463.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4d75074e-7c2e-4bd6-8014-4c3ee5a2f463.json",
+   "sha256": "0c16341a93314043bd1da6f9619ac7d638636655411368cc0e5b750802164b19"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4d762955-14f8-4209-9e6e-7bd2e4cdcc1b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4d762955-14f8-4209-9e6e-7bd2e4cdcc1b.json",
+   "sha256": "80e5d686750bbb27a3a1f56a4e587dfeabb2cc729f89c30d28fc7e7c76682005"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4da1d33d-6b29-4fd7-a846-7e8473a449e4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4da1d33d-6b29-4fd7-a846-7e8473a449e4.json",
+   "sha256": "fdac5303d335c652120fbe13a98dc3fbba3ed44f1743fc5a1859ee5680914e4c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4e70153f-d765-4966-a794-e5d86c8fa6d8.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4e70153f-d765-4966-a794-e5d86c8fa6d8.json",
+   "sha256": "38cf986243bded51fe5f9e393a361f8274b928852a317ae21f0e7b0a1b8192c9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4e7b87fc-2f55-4e43-b5a5-9794b664dca3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4e7b87fc-2f55-4e43-b5a5-9794b664dca3.json",
+   "sha256": "f50b12248691debfaee325958e188e7d5d8aa5aa7f07a34a046cba58e2e98475"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4f3addb2-6a27-48f6-a30e-bc848eb4b7ec.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4f3addb2-6a27-48f6-a30e-bc848eb4b7ec.json",
+   "sha256": "70f58fa8c300b7c9668f30a3e4fa2c16082b5ae10d8aae5553a2289ecdca194e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4f54f188-d50c-4c11-8f4f-11fbe4529ac0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/4f54f188-d50c-4c11-8f4f-11fbe4529ac0.json",
+   "sha256": "51b7eb440a056c80753b145001e9fdf6e17c59c84fff5708a6e755bd6a713a89"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/50689317-5dbf-46db-ba84-0fa4c0a67213.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/50689317-5dbf-46db-ba84-0fa4c0a67213.json",
+   "sha256": "b2c6ac8d23da7e83a9965c2a694c97a7386d9015a2df1fa9be1e3308594cf338"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/511cc2da-8cf7-40de-8fb9-abca8adb8388.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/511cc2da-8cf7-40de-8fb9-abca8adb8388.json",
+   "sha256": "722d6d286f21072516e0ecd813065378f91c5e02f21ea44ef5e1afae751ba179"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/51288411-20dc-4e5c-b0a0-db91ed754018.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/51288411-20dc-4e5c-b0a0-db91ed754018.json",
+   "sha256": "afd9bd44806585f92feb7ef3c2d901a616cb6b7024a988551f0e5a422adde22b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5185e960-ddb1-4f98-9cba-f9198e91840e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5185e960-ddb1-4f98-9cba-f9198e91840e.json",
+   "sha256": "dba04d7ce6085a44ce3a85468cf5ed80dd5512c9343e8487227bcfe539d72a04"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/52c814cf-0256-4369-8be6-30e3ba225468.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/52c814cf-0256-4369-8be6-30e3ba225468.json",
+   "sha256": "592fb5f5c9f9276a20d82050f8a940208e45925aaba08c29ebb66c61141ebafb"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5300b1fc-7b90-4c8d-a800-5f369bea96ca.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5300b1fc-7b90-4c8d-a800-5f369bea96ca.json",
+   "sha256": "53f843e0a068869a0db5f06f4bc48761c8fe8d6c5967d00a6511a69aec403f91"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/543d4a4b-49f2-4648-80a8-1464284136cb.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/543d4a4b-49f2-4648-80a8-1464284136cb.json",
+   "sha256": "9fec17d339f6b0e01f2b434e116cd2541b2a63e6f340269a78f7f2383681ecd8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/54f97629-6c09-4168-ae68-9f60b8644948.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/54f97629-6c09-4168-ae68-9f60b8644948.json",
+   "sha256": "d1323cbc2950870d8fb9d294d52f246246fe87daca8bda567addfd767414f862"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/55394603-825c-4d62-b8ff-15a2d6bb0291.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/55394603-825c-4d62-b8ff-15a2d6bb0291.json",
+   "sha256": "57a9b0105985bf3ea6820fa247d49a459372ff66b329b168ea12bd024798c17a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/557c1b72-ecbf-4113-8c29-4efb16cea25e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/557c1b72-ecbf-4113-8c29-4efb16cea25e.json",
+   "sha256": "93aded1caf73b433d911650d2f6b64203759dc0ba863f6fb21847cd5d799f563"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/559ba082-a861-45a8-bbff-e0285f727bd9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/559ba082-a861-45a8-bbff-e0285f727bd9.json",
+   "sha256": "3590f3e033a0ed56c1855b5220c2f8d99b4d002c71ad78f00a080bb3e8c66dfd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/55a96be2-22a2-47e7-88b3-5013cfdb1498.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/55a96be2-22a2-47e7-88b3-5013cfdb1498.json",
+   "sha256": "208152cfffda7427e04b60453f0fdd979a5b354dfed0b237232d449f94881a78"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5621306f-dcbe-4580-a51f-54c9cbcb30f3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5621306f-dcbe-4580-a51f-54c9cbcb30f3.json",
+   "sha256": "dd6e03b62917fdf4f8651a10d8475a17eeb4434285704b0d1704ece13a2e1d3c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/562fd87b-b04a-4d17-a06b-6f5f6b9e68d2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/562fd87b-b04a-4d17-a06b-6f5f6b9e68d2.json",
+   "sha256": "706d27b87058054b4d6c5a8f4fd0510eebdd4d49f797691e16999e3b6d407754"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5769c604-08a4-4fe6-8a36-983af5053e5a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5769c604-08a4-4fe6-8a36-983af5053e5a.json",
+   "sha256": "9e93d717fb777f139bf2556f72756cd6d980c254d5ca12c3aa5a3f18eea5ce12"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/57f24746-d879-45ae-9ce0-0b69b5e087a4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/57f24746-d879-45ae-9ce0-0b69b5e087a4.json",
+   "sha256": "4c4282e42d3243220afdeb8ed054d6e0eb393cb1db7e6f8d20556870a2d19a78"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/583fa8fd-e5d5-4ca8-aa46-43ef3781fca7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/583fa8fd-e5d5-4ca8-aa46-43ef3781fca7.json",
+   "sha256": "afbe5b6421febdb1ff16ec2cb029c20a34071065aed3aff5b271e7d63dd5dd52"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5923ac6c-4ca8-4256-8f7a-72405403b80b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5923ac6c-4ca8-4256-8f7a-72405403b80b.json",
+   "sha256": "e56fff7013ed007f74ca37212ca00e802aab3ce9fd7b3b8e9b806cb1abd54680"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59b5f224-ca82-426e-b0f0-14eb09e9d91f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59b5f224-ca82-426e-b0f0-14eb09e9d91f.json",
+   "sha256": "bbce08041a6fc3b1f024ea5f1ce9686a3716e0c149c4e80a445be8e98d361171"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59b7ab12-6586-4aec-9e3a-55b5fb6624de.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59b7ab12-6586-4aec-9e3a-55b5fb6624de.json",
+   "sha256": "61cf1d4bf6d254af7208c7519d99019b34ad30a83c403bec2890ea64577704fa"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59ccd22b-c179-467c-8e60-619554a72c13.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/59ccd22b-c179-467c-8e60-619554a72c13.json",
+   "sha256": "2cedef440f52a4e34061339480427507250501eb5e87a40e55148863754997fc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5a859801-db39-4998-969a-d86e3ea5c63e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5a859801-db39-4998-969a-d86e3ea5c63e.json",
+   "sha256": "0b5ab6fd35decb751fe2a95f03005a4da5c53f56b8d24eabf1aef20286420d5d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5c06d0d8-65c8-453b-8313-c3dc88e0a2d4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5c06d0d8-65c8-453b-8313-c3dc88e0a2d4.json",
+   "sha256": "2882a88bde3450be96f9bb52c6ae6da62b6fe160c4be6720c94b02a12f64a11f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5c36fcb3-3161-40b7-b3e5-d9762d5a485a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5c36fcb3-3161-40b7-b3e5-d9762d5a485a.json",
+   "sha256": "783d0d75152599d3a12d06ce5562e3831df5adaef4d147bf2cd16ca39d02c1c7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5d96a9d6-db2c-4ce7-a759-acc458718712.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5d96a9d6-db2c-4ce7-a759-acc458718712.json",
+   "sha256": "117a20c980c14f8d3dfa780f696ca2f02d5861dfad91e5b45e42709288f7abfc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5dfc24fb-b2c5-43fe-b74a-6d5abb564f62.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5dfc24fb-b2c5-43fe-b74a-6d5abb564f62.json",
+   "sha256": "d16274ae27ddb9811c9162acfbb274026943a0c2a1cad15141fdd01c7b498ed3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5e1ca3a9-4e94-4ec4-976a-86c13ad12b27.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5e1ca3a9-4e94-4ec4-976a-86c13ad12b27.json",
+   "sha256": "c8ead8c812d168f7322eafe22ebe4cf4bd74b08756e3c289c9a5cbd2ea3a0f3c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5e57bfba-6492-454e-ba58-54cb26dbd3e7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5e57bfba-6492-454e-ba58-54cb26dbd3e7.json",
+   "sha256": "9098a507d3099db80626e247015b33f72c06838092215f048691bb487e747893"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5f5e9dde-4267-4b10-bd05-b8a55ab4c470.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5f5e9dde-4267-4b10-bd05-b8a55ab4c470.json",
+   "sha256": "686f4ddb8398c8e8b6dd63d0b027145cf8d50f51e28f57acab66e78fb9ba0d6d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5f804e82-2ad6-4924-bf00-fee91291cc60.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/5f804e82-2ad6-4924-bf00-fee91291cc60.json",
+   "sha256": "73d9947817152cd3ff8ac8da5c06fea16e441152e175ccb97e7eb18be6602120"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/60a3de16-8bb6-4827-9b1b-d51a50320689.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/60a3de16-8bb6-4827-9b1b-d51a50320689.json",
+   "sha256": "18022bc06bfe859cc3b7a0fca3eaf0257d10e86a394808759d0ed9b29a284d9c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/60b8180d-71de-4402-b994-d44b6e4a2c85.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/60b8180d-71de-4402-b994-d44b6e4a2c85.json",
+   "sha256": "827f315b23694c4e8a2805034de43f6c85e5e08d47071aecc9aac41254bb0daf"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/611af307-111a-4198-b954-ed364ea4df57.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/611af307-111a-4198-b954-ed364ea4df57.json",
+   "sha256": "16282a85352b835e2bbc544eaa497945f16f031de682ce51cd6420ded92b3524"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/61272041-c511-4384-91af-f4694954f79c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/61272041-c511-4384-91af-f4694954f79c.json",
+   "sha256": "b3cdab18a1871a27d6f14f112bec55a0c0b0b32a68ddc9d6118bb39bb9c45239"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/62fac952-29ea-4514-8a70-c75053234429.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/62fac952-29ea-4514-8a70-c75053234429.json",
+   "sha256": "4e0c66d52560d31a0cd4b93548cb14cfcefeae82e661049f9f007260dcac01d6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/634d132b-6b8e-47b2-87e2-37a3e3495c63.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/634d132b-6b8e-47b2-87e2-37a3e3495c63.json",
+   "sha256": "2d0d0e38568e9d99dfe2f6ee488a227bead9d77255866c826226da7cdfee4a4a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/639ea798-7042-4b9a-8594-a8f9a6887b15.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/639ea798-7042-4b9a-8594-a8f9a6887b15.json",
+   "sha256": "a7410a8f3f87a9e91734eff814195f32964c02e5036c45c26ad0791fd18ed19e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/65366fa5-092a-4225-a576-69e83bf4c647.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/65366fa5-092a-4225-a576-69e83bf4c647.json",
+   "sha256": "7118cc5dea03981e57284ab4075031e4b9886050bcf58b0420acba79d7394754"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/65559440-3d12-4cfe-9d52-9e872564f3bd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/65559440-3d12-4cfe-9d52-9e872564f3bd.json",
+   "sha256": "cd1eb33a6a80e0c5a4557f8f1185d36b13a603dceafe91afc4d9cc91c348f1f1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/661ad123-b536-4d20-bd9d-ed80508a6670.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/661ad123-b536-4d20-bd9d-ed80508a6670.json",
+   "sha256": "1a1c2bf288ac0bff63a841b449888621a4539703d83b69106dc360930e5fb44a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6783fbf2-9ea1-45a1-9d5d-70316c9249ff.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6783fbf2-9ea1-45a1-9d5d-70316c9249ff.json",
+   "sha256": "923094ff2b71c13bb47a598f16d31ec5335cbfe22cad7057eabe19a1349327d1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/69914af7-ac7d-41d4-b1ed-517f3a33fee9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/69914af7-ac7d-41d4-b1ed-517f3a33fee9.json",
+   "sha256": "906cac913f8fe89ec0e3cd20088b88e4dc846fc3aa51c03f89247dd23f700329"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/69c78109-7163-4434-bd24-1662e7b15a49.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/69c78109-7163-4434-bd24-1662e7b15a49.json",
+   "sha256": "b594ab41daa1992786ae51109560b4a6e4fd7dba223687d128a64b809df7eabb"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6a4b42da-c26d-4370-9d62-45e766777ca9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6a4b42da-c26d-4370-9d62-45e766777ca9.json",
+   "sha256": "cb98b86ee391ccaa75a4aebfa5e56f2955f745e5b6a9f5f415da8e02694a436e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6b089c23-934a-46c1-b78e-c327543fa11d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6b089c23-934a-46c1-b78e-c327543fa11d.json",
+   "sha256": "8f9029036147a9ed0ccedb734234a424befed3c125e65ac14da4dc7f86753500"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6b40af90-88e3-444c-b8c8-1757809bbdc7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6b40af90-88e3-444c-b8c8-1757809bbdc7.json",
+   "sha256": "d42a1df47ff794c23d05cb1c332f131364df4f8a4569e53a9e0ade24e534b95b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6bd7a6dd-5863-44d0-9cf1-21940df72f24.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6bd7a6dd-5863-44d0-9cf1-21940df72f24.json",
+   "sha256": "77c87d6ea10b2fb4410f6ce788f9b73e50f401a60e151dadb6712e998b52365d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6bdd9ab8-22dd-460d-b511-0a29d5dd843f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6bdd9ab8-22dd-460d-b511-0a29d5dd843f.json",
+   "sha256": "7fce0754c38d42fe161dfb15b452c5ca945a7093f84a671d2d94ade250171d09"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229.json",
+   "sha256": "c5ad32afe36f2d68917496e4d8f2a9874a35c4cc6c7885e75651cef9b55b9f3c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6c598535-81ad-4fe9-8da6-61aa0ba7fe70.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6c598535-81ad-4fe9-8da6-61aa0ba7fe70.json",
+   "sha256": "cd0272a8baaa4aee0ddd99eb562c276cf5f4416e4790c6c91199e583d0b9b445"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6d7a282f-d568-4466-b6e2-e00b5b7d531b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6d7a282f-d568-4466-b6e2-e00b5b7d531b.json",
+   "sha256": "fbdbcaf59995fa73e75013ea5ee835acc674de4221903a9abea03fdc79c88997"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6daf5d5b-f23f-4b55-8e35-5296a07cf9a9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6daf5d5b-f23f-4b55-8e35-5296a07cf9a9.json",
+   "sha256": "58719b9ccf27b91e9f38ad2f3e302ecd29305045b4f9a19d7fdad11b21160712"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf.json",
+   "sha256": "5d9c12b82e778f9009995168b63b6c151ef4449769b7f686d7162a130a010c90"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6e9b839f-2294-4307-b8f3-e38544e21907.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6e9b839f-2294-4307-b8f3-e38544e21907.json",
+   "sha256": "e3a9d046179eaa24ea73fac603f789a7e70d9ebf5fdb09b7da20b16f338903b1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6eca3a2a-3c32-4a95-8fc6-21934716ac48.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6eca3a2a-3c32-4a95-8fc6-21934716ac48.json",
+   "sha256": "4b00c38a9e65e486e45d1ff858de2fc35650cebb66a394a317d07dee93f3be7d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6ef896bf-d4cf-4202-b402-7693d70154bc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/6ef896bf-d4cf-4202-b402-7693d70154bc.json",
+   "sha256": "4f5d67a6b13ce831d4fe753ccdd9f294c058f745789eb41636922750ad65bfa2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/70951e24-876e-4b5f-8a7b-1a440ec2fd37.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/70951e24-876e-4b5f-8a7b-1a440ec2fd37.json",
+   "sha256": "1d89281d74cd22e912600e65d7219debf858852d5571fa971a764f9c8bf15324"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/730b9c0f-734f-471c-93d3-319768a89930.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/730b9c0f-734f-471c-93d3-319768a89930.json",
+   "sha256": "dbc72a74b7530dab79edce4f079344b9d01b074c7a42e4a328dcac406bd0d49f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7525950b-3475-4a08-a33e-db09654e4e25.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7525950b-3475-4a08-a33e-db09654e4e25.json",
+   "sha256": "43cb857c22f5ef67d16b3be6fa5304b88e37c0181c0fabd1e3540b0dd23b0c9c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7530d40e-cbb0-4521-b12a-c99acffec27d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7530d40e-cbb0-4521-b12a-c99acffec27d.json",
+   "sha256": "30ff64529119cf8f254507a9ca7a5ed1dd3c53ea550fad4c9bf5e72b0d031880"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/753b93ac-e569-4a49-8018-e089354e2be2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/753b93ac-e569-4a49-8018-e089354e2be2.json",
+   "sha256": "5f6121899dfea909727df9c8ee9a33d3b2f139d7459e592a85d8467286e19527"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/756df82a-ee3b-40c9-9e33-7973830c8f85.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/756df82a-ee3b-40c9-9e33-7973830c8f85.json",
+   "sha256": "02a0e69dd247e98afe5e8d8a59d28a1f043f9876cc9fee5ab83c800361f56421"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7597af1f-8154-4e68-bb65-6ca187412857.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7597af1f-8154-4e68-bb65-6ca187412857.json",
+   "sha256": "b68ceadd26fd09a08d28f2f4d485c442081065de4b4e79f8db53760fdb547b58"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/79ee184d-f9cc-435f-a5c9-23896d14930d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/79ee184d-f9cc-435f-a5c9-23896d14930d.json",
+   "sha256": "52dd6e4b499170fbc9c5aecb2fdeee20516cc59fbde33034321d7814b7c7784c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1.json",
+   "sha256": "babc86dba2a04dc659307a9fd44b90762076e6c58fae7219e0e41ac7d5bc2bba"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7a5fc271-21ee-4053-9438-40a66873e691.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7a5fc271-21ee-4053-9438-40a66873e691.json",
+   "sha256": "c6db15c66b680683b73278a0e7cded7dbaf51230cb22337efc005102b4de8836"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7b61f45a-fca6-4244-b4f2-5a9cf79e556c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7b61f45a-fca6-4244-b4f2-5a9cf79e556c.json",
+   "sha256": "c20ffc062e12d5e4694f6cc0d0cb2458d82d251be3deb793e563ad8ac66ad893"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7bf1330c-2cf2-4974-9daa-dded9ed72d00.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7bf1330c-2cf2-4974-9daa-dded9ed72d00.json",
+   "sha256": "f3c66514a5963fe4a1201e964b781fc7c55ba6a6e28e6a786d05140520461f4f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7c7b90fa-a2ef-4978-8765-75127fc5b0a3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7c7b90fa-a2ef-4978-8765-75127fc5b0a3.json",
+   "sha256": "23bb58ab9a642f6b9baa07c697ff8528d14cca0147fca6dd887a584a85e67df6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7d1e6918-25a0-481b-b798-04b8df15aa57.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7d1e6918-25a0-481b-b798-04b8df15aa57.json",
+   "sha256": "b35a8fd664f72ce2802a8883b860740155df5c697ab190f57bd7299db022bebe"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7dd84a36-b79a-4d9f-a5c4-c1aa2ffb7a6d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7dd84a36-b79a-4d9f-a5c4-c1aa2ffb7a6d.json",
+   "sha256": "19677bad68c10e28fa83a4303ce9e8588694c278d25bfdc6a550f1f5e95da904"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7e292f27-1cd0-404a-ae59-5258900d5d54.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7e292f27-1cd0-404a-ae59-5258900d5d54.json",
+   "sha256": "af722b359ea51ece2564f22c3559a6ea13448af89f918ed35323133c23801df5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17.json",
+   "sha256": "151db0215e2757ffac6701604e9d946047018b7f0cb1e87aeabe5b0904296dcd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/826a2182-bc32-4fa7-babe-59c784ec1440.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/826a2182-bc32-4fa7-babe-59c784ec1440.json",
+   "sha256": "b5604443ec7d5b88717c0eea385ad896e31320cb39638374b142717b1f4f3080"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/827cfedf-312e-43de-9448-607462f4de31.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/827cfedf-312e-43de-9448-607462f4de31.json",
+   "sha256": "913f3c5c31d5691b431dbe005712467d334f3f8e52172092257ddfe005dd3d7d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8289d9a6-6780-4f1e-8ead-7f9f137d6ada.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8289d9a6-6780-4f1e-8ead-7f9f137d6ada.json",
+   "sha256": "bc1d3d6a5764d2db8d0d9d26aeca16dc3a1b7644c663cbe5b10543b7b40c88fd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/83501380-a456-4687-a6b7-76f798925a7e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/83501380-a456-4687-a6b7-76f798925a7e.json",
+   "sha256": "8fa2f9e4bb26d4c42c062a2a94635d09cca32b50ef7719d18bc42af419ce8f6a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/83de267b-a570-4534-b7ae-407998aea3e3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/83de267b-a570-4534-b7ae-407998aea3e3.json",
+   "sha256": "71d9a6e879c39707cccdf4b4a98fce8300589dd65b3bba9e81a05023dd1480b8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/84fd3f51-4dda-4e87-8b5f-925b47c7c4a3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/84fd3f51-4dda-4e87-8b5f-925b47c7c4a3.json",
+   "sha256": "37a093ecf927851f3fd8d53f0b1be7c61e621c99dfa121a988cded3923e2d272"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/85967c9c-9bb7-4acb-9688-2eaf3d93216b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/85967c9c-9bb7-4acb-9688-2eaf3d93216b.json",
+   "sha256": "304eb87f8b17666ec687b6b3307a1d95c126590de1077b001ac8f43d4b6f4486"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8714ef04-fd0b-44be-a324-1fefd2db9976.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8714ef04-fd0b-44be-a324-1fefd2db9976.json",
+   "sha256": "6cff6db7dcd93c229f423a4eaf5aa5dcc1f049055bf04d4030b8c44855a0e6b4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8777bf20-9e4e-4afb-8813-54a400c0c6c3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8777bf20-9e4e-4afb-8813-54a400c0c6c3.json",
+   "sha256": "97bd048e592c100d22a012785c92053491d5ff55e3ae314bf1a61c530303ff36"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/87ea4c9f-fb7a-4d9f-9540-1a62f103624e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/87ea4c9f-fb7a-4d9f-9540-1a62f103624e.json",
+   "sha256": "00a82a17cd5f1bc75053d2a326ec7ccab8c55a909c27c5be3aae267fb7048ddd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8a518936-b23a-4f7d-983e-a12288fd2ffa.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8a518936-b23a-4f7d-983e-a12288fd2ffa.json",
+   "sha256": "68cd8d4b65a5f48ef17bd30d8f56987ccba9a1d3a2d919b6df007e3d41465442"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8a876d4c-7193-461b-b60d-851df9542a1f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8a876d4c-7193-461b-b60d-851df9542a1f.json",
+   "sha256": "1fba4c403493556c9006ad9dca98b1f7839af16a322ab689bdbdac4f9b914924"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8aecc8d9-3d3e-4fdf-9804-3f7de42ad360.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8aecc8d9-3d3e-4fdf-9804-3f7de42ad360.json",
+   "sha256": "f7b4d02a2a8cce5733a64324bc8a13338b9088a97a09ef4ba43c2e314e971bd5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8b5306bd-a96a-4fd3-8f2e-f84dea6362d7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8b5306bd-a96a-4fd3-8f2e-f84dea6362d7.json",
+   "sha256": "f3c0fa0879df3624a371200dbb82ab24cb7cd4cd1ae219e2dff70e8de5dd2083"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8be2ff16-7f75-4f7c-aa18-56da5f04f88b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8be2ff16-7f75-4f7c-aa18-56da5f04f88b.json",
+   "sha256": "39c2b13c6f52b612b788cf91efd21d68c0bb68ce48fa87c8be2eda0315bf98ce"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8be86779-1fe3-4aa6-a942-49ec733795e9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8be86779-1fe3-4aa6-a942-49ec733795e9.json",
+   "sha256": "085e09e94e77cd9a55321472249a363ad8c5f23509413522ac7cf3145e32fe30"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9.json",
+   "sha256": "34735162ead24a0379d7b1c89bf9f2c0ac3ef6e68822ba3b26a17c23ee9842f8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7.json",
+   "sha256": "4dfc32e2e493fa1506a32a87f712fdcf5fc386ba1e0e18d9321ca8cb3effe494"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8de9e954-dc8d-468f-8dca-bae49e0ef081.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8de9e954-dc8d-468f-8dca-bae49e0ef081.json",
+   "sha256": "bb1b14e17437402118f40748a12b2bf6119e2ebbf76cbdf51ab59ca01fd06cc9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8e1cc8c5-76bd-4801-8a21-b3e8e61fe802.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8e1cc8c5-76bd-4801-8a21-b3e8e61fe802.json",
+   "sha256": "cb5ad2d0c77b4b0d499ff0f70a36eb5d47a998d484e95175504b710027745e0a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8e4520ca-5fd9-457b-9647-8a1f374d68ea.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8e4520ca-5fd9-457b-9647-8a1f374d68ea.json",
+   "sha256": "81300e6bf576c5e8c9d2eaa7934e0dab67db24ebc5114ae668056e2bdf6b43e6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8f06c5b2-807b-4501-9f5c-c2bedcde85c1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8f06c5b2-807b-4501-9f5c-c2bedcde85c1.json",
+   "sha256": "b4e87e925644196f84ccdfb19ef5c55eafb04ebf623478e9ca0ff97e5bb43bec"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8fa327fe-fb39-4258-835f-5a2e8ecd635b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8fa327fe-fb39-4258-835f-5a2e8ecd635b.json",
+   "sha256": "4e7aae0812d280d207ebc73c39ffc6f96982397db1076f39aa95c3adc201ba78"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8fcd3ac5-7661-4284-9e43-d9dbcd5213fc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/8fcd3ac5-7661-4284-9e43-d9dbcd5213fc.json",
+   "sha256": "9c872ce830ae05997bebadcf6eb906fcb8d39c82c74ab77a49e2a843d6c9db5a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9038fcc1-e05b-4217-92a5-1942e2b0da80.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9038fcc1-e05b-4217-92a5-1942e2b0da80.json",
+   "sha256": "ee61135deed26c70a50a3765248b3b614b3efca27f09c85ec07a7b65f0e1689b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/90b6dcd2-269e-4829-9d22-32e92c5d68ee.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/90b6dcd2-269e-4829-9d22-32e92c5d68ee.json",
+   "sha256": "a1eda7856dc5168cd2bad48a58b28667eb5e2c8ec8fe96e39e230d31b42312c8"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9326f1f0-2190-4068-9ded-772bb5a8c832.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9326f1f0-2190-4068-9ded-772bb5a8c832.json",
+   "sha256": "c658ec10fc6397be5c86fa2b5f7668a599590bc6b094eb4e883ae90ab892516d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05.json",
+   "sha256": "a7b03b5dd4c6b2280a73e41029bd157823fb4b36a0edd9183daa072e8ad83569"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/96773ca7-1f10-4969-93d0-ee8b35a33522.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/96773ca7-1f10-4969-93d0-ee8b35a33522.json",
+   "sha256": "574a0567e4f8ff4b1696efd368e34cfcba5935afd7edea7597ce3f49c10de746"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/968508c9-868f-4610-bb24-0ad49e9913a9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/968508c9-868f-4610-bb24-0ad49e9913a9.json",
+   "sha256": "c1b89cf2ca5240a8ddac36e902fa4d904cc7fb744ec4fb3767ca95e3604f2580"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/96bb8a0d-67c0-4762-9eb6-85c9be8df23c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/96bb8a0d-67c0-4762-9eb6-85c9be8df23c.json",
+   "sha256": "a36df11ec1ed397573a7ffd3a95222fc4cdf3a0ecf02b4d238ebfefb9855215c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/97d155e5-ebb5-4402-8c4d-4fdb5fe8ccd6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/97d155e5-ebb5-4402-8c4d-4fdb5fe8ccd6.json",
+   "sha256": "771103ac8da4c79ae1712857640dc3944c272cc68e39da983cc9baaaf12e54b2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9839a452-f7f8-4a10-a865-4e900eaa0788.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9839a452-f7f8-4a10-a865-4e900eaa0788.json",
+   "sha256": "2cefd06716f8f8546c34cad9fb5f9b823c75444eedcff56c34bbbaabe82c1cac"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9931b535-4baa-4cfe-b9e1-eb45ce77d6e5.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9931b535-4baa-4cfe-b9e1-eb45ce77d6e5.json",
+   "sha256": "c0101cf8eae1c171a33582fd1750fb3a59ee23e6e345de5211ae1157a28c4435"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99aa654e-9c50-48b9-86d1-d246ac8520c4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99aa654e-9c50-48b9-86d1-d246ac8520c4.json",
+   "sha256": "770a6fbbc460adf9b0e0a1e9839c260f63511fbedf619f88bd01429e47601427"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99adde4f-9d56-4a66-b186-6c8e81b63d39.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99adde4f-9d56-4a66-b186-6c8e81b63d39.json",
+   "sha256": "802cdbfbb80e1b52dd317632373f65e24baa361a51c26ba8b92a28801c69eb0c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99bfdd1e-a6c2-48f7-bee4-6af18dfc860d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/99bfdd1e-a6c2-48f7-bee4-6af18dfc860d.json",
+   "sha256": "5130349e7f580404ad36acaa8d99aa90d3d49477866c6faa557518454f441e4b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9a1808b9-be9c-4323-9574-9d56bec7b5ca.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9a1808b9-be9c-4323-9574-9d56bec7b5ca.json",
+   "sha256": "1691b6d73f31f61ae481714f1d95c27f2533f0a203a907082476b60f96b134db"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9ac129b4-5037-407d-9f21-293766435fd4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9ac129b4-5037-407d-9f21-293766435fd4.json",
+   "sha256": "ef972b29d7e239369fbbdd67f0bc8fdbda22378ef1db3a2a77db45e9e702f603"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9b6715c9-6c2d-4446-a0ba-f402ce1fa370.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9b6715c9-6c2d-4446-a0ba-f402ce1fa370.json",
+   "sha256": "c30850e3c70bca9a1a7c1f36103cdef9e48f1ec70660c280468175eabd24e57a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9b67946f-3053-440b-9f05-ac07a1fb236b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9b67946f-3053-440b-9f05-ac07a1fb236b.json",
+   "sha256": "dd7959fbffbcd653745ddda492320221b069cc4d82c6d8555df0c550a5affb21"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9c3b2401-66f9-4d0c-a86f-8101faa0fc40.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9c3b2401-66f9-4d0c-a86f-8101faa0fc40.json",
+   "sha256": "a91f59c7bbfb1e2a6e0e463655dbbe0416f8124cd54c6badfa24a145dd0b20e1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9d1d3a7d-0d52-4120-9e37-e375ade1581f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9d1d3a7d-0d52-4120-9e37-e375ade1581f.json",
+   "sha256": "446b0feb489e6949a4c1771eb5f556df26eb3dbda8eba0e40832b79b0a04756d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9e32a541-d9e6-4515-ab83-2976881acd06.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9e32a541-d9e6-4515-ab83-2976881acd06.json",
+   "sha256": "e4ca70c503cc09ecb7d66d835c704bf42926cd8c635fbad55a79ecb849615e06"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9f0506bd-e3b6-4f1e-83c8-93015b6db101.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9f0506bd-e3b6-4f1e-83c8-93015b6db101.json",
+   "sha256": "4daab60897064bda8069e0d8f4d71ebb9f750c4a3764e9683b67f742a027de4e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9f4f3b60-0538-4605-a126-ec9dfe94a5b6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9f4f3b60-0538-4605-a126-ec9dfe94a5b6.json",
+   "sha256": "1c266d8aaee1797009478b4d5b845c1be8e619c588246ef80a2db1a6b47dfd8a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9fc52532-7c6f-4367-bb74-b520e08f45bd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/9fc52532-7c6f-4367-bb74-b520e08f45bd.json",
+   "sha256": "32430bcbc829f8a2ee61a6fa0f4e7569c4f3c2e3bbf9ba11c706d52b0bcdd3e0"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a14c47f9-37a0-4118-955a-b5adea93cb4e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a14c47f9-37a0-4118-955a-b5adea93cb4e.json",
+   "sha256": "193c5f969eda4229c6398e02af7f0fedd7a42aa698ffb092b0e458e0196d1a04"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a2115438-ffb3-4251-9bf7-5e71ff8a14bd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a2115438-ffb3-4251-9bf7-5e71ff8a14bd.json",
+   "sha256": "be02ed1e3fe35aa8bd210341abbcbd043b65e17ac92fc74894d308fad4ea76bc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a387ff3f-05c4-4d46-8470-079323555c40.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a387ff3f-05c4-4d46-8470-079323555c40.json",
+   "sha256": "08496b8c4b5ca5860b9f187c8373124a48b0d3158c45335aad68cb6b1e5314cf"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a38bfb69-ab45-455b-abe8-9368598edf0e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a38bfb69-ab45-455b-abe8-9368598edf0e.json",
+   "sha256": "918b9f9a132a963f4266091e88d2b57f879755d4c7e3570ea75cb24b078919cc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a43b9aba-bbd2-4157-a2af-f6e1adaaa015.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a43b9aba-bbd2-4157-a2af-f6e1adaaa015.json",
+   "sha256": "9e51b0e6964d979da6421b82f1c6e0cdb9c20d258aab72f8b25f819dbed380a5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a4851907-0882-4ab2-9e72-6009ac35f1be.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a4851907-0882-4ab2-9e72-6009ac35f1be.json",
+   "sha256": "022935c10fa8950968af1b58d5ace9dc5cbb602b6a717c1771588f3afa404de1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a6664e2e-d9ae-4061-b290-a2685a1dea45.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a6664e2e-d9ae-4061-b290-a2685a1dea45.json",
+   "sha256": "656db56e8b1be031f989c7ce14c6a66e29ddad6e935b290c2e2e0d81848964b5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a7902329-39c0-4ce2-939b-fda7dd57f9b8.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a7902329-39c0-4ce2-939b-fda7dd57f9b8.json",
+   "sha256": "0da1bef5b30dd19839df875f046a1eeeb3745cfe09c65ae599be6929c7bf0d36"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a7f065d8-3c46-447c-a7fd-23e9455db6b4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a7f065d8-3c46-447c-a7fd-23e9455db6b4.json",
+   "sha256": "46086911f6c5a78755897ab56b3ea3dba45ad60d57c4c7aa45b004046f0f6e8f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a8039626-c205-4a4d-a136-87acb33c2fc8.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/a8039626-c205-4a4d-a136-87acb33c2fc8.json",
+   "sha256": "52e266cc747c8919bb6aa117201f6f8ca11efd5f6aeebfe051f219eff7ee857d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/aa3c4bcb-9070-40dc-8ce0-9bd098429f28.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/aa3c4bcb-9070-40dc-8ce0-9bd098429f28.json",
+   "sha256": "6a37dbfed3291fc74a897191113f0a0d1e067a4ef6fd8b3e021241a2688f8935"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab1d3f59-f24f-4462-a398-24f53e7a0e66.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab1d3f59-f24f-4462-a398-24f53e7a0e66.json",
+   "sha256": "e26a9eb822eda564f6b7a885dd9a107156b7eab69cb0be92775eeaee0ec18961"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab592683-7ea2-43e7-bf78-bbcbc8dc1045.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab592683-7ea2-43e7-bf78-bbcbc8dc1045.json",
+   "sha256": "ba7925916e4773fdce021342f4f7b0199d4947a854f03c8ce1d5051dfb79b821"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab99db79-58e1-4535-928e-49fe6c7723e8.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ab99db79-58e1-4535-928e-49fe6c7723e8.json",
+   "sha256": "9f488fd8ab7c28b433b3a29a09bbff0f272403254dec3818eff5b46625901e91"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ad354af4-724c-4ddf-86a0-3357c4c6a635.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ad354af4-724c-4ddf-86a0-3357c4c6a635.json",
+   "sha256": "cace4875a7ca63527436bc2c7f9e2a13711ca764628e0a4eb645f681d73ec883"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ae3c2983-9710-416b-82e6-7448c1414c78.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ae3c2983-9710-416b-82e6-7448c1414c78.json",
+   "sha256": "90e192b75e58ac1f7020e78521128e233f47355f30d8c3e3b0d23af1b85cea7c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ae657f84-69bf-497a-8fac-0ecb0e95cea5.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ae657f84-69bf-497a-8fac-0ecb0e95cea5.json",
+   "sha256": "aff446d6272429571af742a583def4f9ed9c986c4884653cf73a01c5af35f1c3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/af1c3c1f-23e3-42ed-b1e7-817294de015e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/af1c3c1f-23e3-42ed-b1e7-817294de015e.json",
+   "sha256": "564e589f3f3a33f6821357aebb76e442ddc90945b872a5e5582111b972d21f39"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b0cc3cba-df54-42d8-80f0-5d9be95560ef.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b0cc3cba-df54-42d8-80f0-5d9be95560ef.json",
+   "sha256": "351d406ebbaaa8e4bc26bead6f9280d58397ad940abbe3ab469f5918e5347e1f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b12f0296-9d70-4ec2-83fd-90fb57fba38a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b12f0296-9d70-4ec2-83fd-90fb57fba38a.json",
+   "sha256": "107707346a6074d79732accaa0a181e94cbbbbe343e0198d122830522afcf899"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b2ced5b1-57e4-4406-93ff-9f2d44d25f9f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b2ced5b1-57e4-4406-93ff-9f2d44d25f9f.json",
+   "sha256": "51e15859c86fa6748f1d3a363cdf8df5a0a12233632ee4e5d723db5f361886ee"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b32de2dc-e2ec-4ca4-8769-24c111fb8b9c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b32de2dc-e2ec-4ca4-8769-24c111fb8b9c.json",
+   "sha256": "85c0953946f8b1b6d3ce49edc2b2042817286ccabd8176e0150f9ef892f7ca78"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b3b427b3-26d3-4646-9159-f6d09f6a54b1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b3b427b3-26d3-4646-9159-f6d09f6a54b1.json",
+   "sha256": "22d3706f352bfadd35b0cf581960cd7a7d7fbcad4d69f12266747a476d896461"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b3d24e3f-eeb0-47dc-9d81-3456c27794ba.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b3d24e3f-eeb0-47dc-9d81-3456c27794ba.json",
+   "sha256": "c046a45e44381e101df1b0743bd01f301c0cad3f4ff40f12cf415f62e9be0ce3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b4943ce2-14f7-40f4-a375-f9f0f5b4da5a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b4943ce2-14f7-40f4-a375-f9f0f5b4da5a.json",
+   "sha256": "84513bee9116c9db326ec5596495028f2d43b10cafcb185c26ce765d2d56fd41"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b4c0df32-632c-48d6-ba19-42e4f49aa409.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b4c0df32-632c-48d6-ba19-42e4f49aa409.json",
+   "sha256": "9d2c75543c2a12a8e1fa67f699e5967ac0af3c89a50d9e61d43b274f84fd6241"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b5bdbead-dd62-4a7c-b935-9e237211fcc6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b5bdbead-dd62-4a7c-b935-9e237211fcc6.json",
+   "sha256": "53f65f08aa507c9cd8c673805be20090a0f38878da697911ff52ee5224aff5a5"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b62cdf14-d597-45e7-93fd-6363b1e0edcd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b62cdf14-d597-45e7-93fd-6363b1e0edcd.json",
+   "sha256": "c6e32460f6dcffd6f2d77c0494d81f0d46ba0c32bcd7ee76b3ca0d3d03256b4d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b6db55fe-1f0d-444e-b06f-ebb883e56286.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b6db55fe-1f0d-444e-b06f-ebb883e56286.json",
+   "sha256": "26a821c39592da0f3ca8673bce539d15b2c998d024e9963a23583b3cc39fcbc3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b7195d8d-37e0-43ed-bbf0-bbae860080d5.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b7195d8d-37e0-43ed-bbf0-bbae860080d5.json",
+   "sha256": "71ef396103637b6c61585f08678ed6fa2978c1e9a693a633abe8b70ffd6f8801"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b88f996a-4c14-4a61-b753-71a8b1a341b6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b88f996a-4c14-4a61-b753-71a8b1a341b6.json",
+   "sha256": "d2bdad4c0a00ad51e7c9c0ac86ad743f691bcacdff106ec82849f4c489e8b875"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b90ff4e3-f256-43f0-9316-52163827f955.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b90ff4e3-f256-43f0-9316-52163827f955.json",
+   "sha256": "5ee5d55afcadeb4c4646c3b8b112ef0db7d51e54d1edf8a7faa658776df22e8d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b99455b8-0b70-4dee-9457-071f7cf6e73d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/b99455b8-0b70-4dee-9457-071f7cf6e73d.json",
+   "sha256": "e94e4b8ce0495addb349b159c48dee642ea6a1a52dfb6446376a2ffc92988e4f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ba3f38a6-78ed-49d6-a656-8390961cab3b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ba3f38a6-78ed-49d6-a656-8390961cab3b.json",
+   "sha256": "9801e5fbf142a42b4231dba18e3167b990f2212e0fd667d89705ab362caa7009"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ba67ffe5-1eb4-45fa-b7df-bea82197d78a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ba67ffe5-1eb4-45fa-b7df-bea82197d78a.json",
+   "sha256": "b695cb25d8eda586e9ac4d4cf102b9e3c353413531ad61bbb4d03cd4e002a1f0"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bb385758-17f8-41bf-b5a9-1ca706a1966b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bb385758-17f8-41bf-b5a9-1ca706a1966b.json",
+   "sha256": "426e46c611b91a1dec3e3bc0a51d2061aea4b50d4f4e693c5557987addd647ca"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bb9979fb-e30f-4a61-a90f-ca1e727bd461.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bb9979fb-e30f-4a61-a90f-ca1e727bd461.json",
+   "sha256": "424f7b86c463e93e3fc144e1fd881b49fe7baf4f163144eefa0ad6f4da0a3ad3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4.json",
+   "sha256": "761559ca0f56835171e473843b99f98a3fa54613b1aa9a0a6823a04ff2633987"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bccf5524-8214-4088-8453-2395a08927a4.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bccf5524-8214-4088-8453-2395a08927a4.json",
+   "sha256": "5ab24eb5ec74d1f73ada5799ab54a804a1493596f0c95c686583fa768a3a16c1"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bce71023-a522-4b30-91ea-d01602e1c50d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bce71023-a522-4b30-91ea-d01602e1c50d.json",
+   "sha256": "727f147f57d4159eb54110da2e8ff27eb2820bd9c32bf7927c530df90e61f2c3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e.json",
+   "sha256": "addfd598f229d58d5913ca9745fc64b1dde37f123e96bef843c77f2af6346528"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bd52c73f-56ac-4115-a562-cbe7ec3544be.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bd52c73f-56ac-4115-a562-cbe7ec3544be.json",
+   "sha256": "ccc2076da3493da8acaa33f5b64379a9e5ba2ea3ca4b738ab1039a1b3106ffb9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/be1b968e-262c-412b-93c7-098c4f8d0555.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/be1b968e-262c-412b-93c7-098c4f8d0555.json",
+   "sha256": "31788bc0d202dfd33c90c763f8f2555485b2643c874be0df540e19a0756d43fd"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bee1af1a-b48f-4db1-9243-59772c86f86e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bee1af1a-b48f-4db1-9243-59772c86f86e.json",
+   "sha256": "4f9973e44c901e97f318cc9db746650e3b071b0f14453f727aa8f4a30d03b407"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bf9b52c4-b626-4171-87c0-c1e538fdccbe.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/bf9b52c4-b626-4171-87c0-c1e538fdccbe.json",
+   "sha256": "39336afd3e17ba433f4a3f2a44c5c581d5afcf86a8f18cd79a1da6f4a962145e"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c18b8494-09c5-43e6-bd9b-18f40696b32e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c18b8494-09c5-43e6-bd9b-18f40696b32e.json",
+   "sha256": "f79aa06dd9b84ed80a0c0489e0721f663471d7e9dcbc78021d1eb5ab1a5d37ac"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c19c68a6-5ce8-4b74-86ec-9272f0c98a21.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c19c68a6-5ce8-4b74-86ec-9272f0c98a21.json",
+   "sha256": "3d830f01cb33316f2435dddd02ae437fd376d953fffc766406ff32ac367359e7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c2e4834c-c81d-4666-a264-42587589851a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c2e4834c-c81d-4666-a264-42587589851a.json",
+   "sha256": "8314ed13f8cf9bc740a602c6c946e7b801b01363c21f3828743e264a0fb7a431"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c2e76617-25b2-46c9-ad2c-6944de3bfee9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c2e76617-25b2-46c9-ad2c-6944de3bfee9.json",
+   "sha256": "dde39951a50b77caaffbc4328b524981d77667782a85ad4fb667f6a0c0e18b09"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c46c6f64-8a24-4d88-a68c-ca8cb3ec2009.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c46c6f64-8a24-4d88-a68c-ca8cb3ec2009.json",
+   "sha256": "1dcb038c96630a55c5dff3d50ad928bcc328b81c6a906edb6e92b1e926d7f6fe"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4963daf-5b8a-4448-a1d2-8fbebfafcbed.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4963daf-5b8a-4448-a1d2-8fbebfafcbed.json",
+   "sha256": "2a2879798231cb93dc021ff988b3498a2075e65dc909329a47d7df1a62aeba10"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4a278c5-dc5d-4375-879b-2a7bc95f68ad.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4a278c5-dc5d-4375-879b-2a7bc95f68ad.json",
+   "sha256": "a586b99f3677f0e23244b11b61a40391a31d84d0f03db94f8630e0b80a67b666"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e.json",
+   "sha256": "4d8a78e892b42774c877e6c44e3b026f28bbc6ef743b67263d2620caf1898428"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c6e8df0d-5d66-4675-a9a0-c89c00ea87b2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c6e8df0d-5d66-4675-a9a0-c89c00ea87b2.json",
+   "sha256": "9291b0f28fd6165b9d585fc70015529dce767d971ada8eb4e314f14558e18c82"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c7b7949d-de54-4341-8616-a256dddd5771.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c7b7949d-de54-4341-8616-a256dddd5771.json",
+   "sha256": "4b14a7468fb8c61b6ffcde2b9acb3e489699dfa596f76b003ba000b7b9c73277"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c8846603-1059-4d7f-be78-75708191e447.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/c8846603-1059-4d7f-be78-75708191e447.json",
+   "sha256": "641b96bdecf239b3e51c91e1a3fe79d368a21ddbb18fe6be49b8e22005c6db9b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cba8286c-239d-44cb-85f7-a2cbc24abb61.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cba8286c-239d-44cb-85f7-a2cbc24abb61.json",
+   "sha256": "6d0eb98e2942df74746cabea3782782fdf1b267a54a60e73fc4c3d2983c3f085"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cbc3475a-6518-49a6-a930-867fdacc6ca0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cbc3475a-6518-49a6-a930-867fdacc6ca0.json",
+   "sha256": "ccbbe9cc0caee3deb5eb6336604e46028ab60751f93221aabdab314f9125e484"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cd6025f9-4e9b-46ab-8554-94053bcb6e97.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cd6025f9-4e9b-46ab-8554-94053bcb6e97.json",
+   "sha256": "2066c417b587ab5c26123ad474a9caedc5cd47bac63e3074590ffa6b94689f47"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cd980a1a-5eba-4e85-b7c7-343a38e6ea5b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cd980a1a-5eba-4e85-b7c7-343a38e6ea5b.json",
+   "sha256": "73847c8f6af15e8a34aa19df928f7d5776c811b2c082bae550b8a34b815e1013"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916.json",
+   "sha256": "7ee67fd23998370cc62a7fb8b18271452d6a7a2af70f0831b885172ae5cae71d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cf74a1ab-79c2-4c98-9007-20225ffa35f9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/cf74a1ab-79c2-4c98-9007-20225ffa35f9.json",
+   "sha256": "8bd8a0f8f26463345ce349585129e04f7220318cbc1042cdaa42e293395dab7d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d09fc5ba-d87e-4504-bb1d-e16c133cf4f7.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d09fc5ba-d87e-4504-bb1d-e16c133cf4f7.json",
+   "sha256": "44bf86679ac63c0bf4683e361c2292c0e89807675f8c4672512d3000cfa7cb64"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d1db5882-a158-43d8-8ae8-420b57f13919.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d1db5882-a158-43d8-8ae8-420b57f13919.json",
+   "sha256": "e5967c563aa2cc6a3883e9abc94e361133b2668887a1be41a0a3254f14e02481"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d381f1c3-5d92-4b25-8e36-0106480d525e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d381f1c3-5d92-4b25-8e36-0106480d525e.json",
+   "sha256": "8276914de2abededb41e8292de4bba28d59850fbf160e03ea64105bb97eb89cb"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d4d4bb88-f2ac-42c8-856a-c048c781b1b6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d4d4bb88-f2ac-42c8-856a-c048c781b1b6.json",
+   "sha256": "775036a822fea99de8191fc2a896adc1678bc28b2bb035923a00c7e758d2a8d3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d5139795-2c78-4159-a376-0ef11f1c0f46.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d5139795-2c78-4159-a376-0ef11f1c0f46.json",
+   "sha256": "9d5a3a05d7afb53bda3ffffb48916e0f45187578a1526f41acbceb80b6016816"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d53fd730-3d18-413d-b711-c1a21bb74e32.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d53fd730-3d18-413d-b711-c1a21bb74e32.json",
+   "sha256": "5571e848954b037b21c5c47bb7ac22fe1b04b0b6dce184e33de9b0ffa9736adf"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d5482d05-911f-46dd-b02d-c0f85dae5abd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d5482d05-911f-46dd-b02d-c0f85dae5abd.json",
+   "sha256": "a5c088e0afab873ac199b814ab43da964d315b4272915c5b72ff734884a7851b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9.json",
+   "sha256": "083173560b926a0cfab007dfa2839c2cafcefdbc1fcddad69b3fd19d87becb4f"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d7561735-d521-4aa7-ba74-de5b3e992789.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d7561735-d521-4aa7-ba74-de5b3e992789.json",
+   "sha256": "e7dd743103b18d5268ae604a46441bc1de2da4f595807ea26218c051210a779c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d7a35019-ec33-4418-8733-334ee1e4d313.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d7a35019-ec33-4418-8733-334ee1e4d313.json",
+   "sha256": "b0d233bf4becb3bdb72aaf37d1da58d280dd2da896524b8c082bec468fe271ec"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d8d61cd1-216a-4d0c-a3d2-7461eca8741e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d8d61cd1-216a-4d0c-a3d2-7461eca8741e.json",
+   "sha256": "4084070f1c8909794ae697110c802a791a785753e9285cc310208cd8905a7413"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d968da88-9c90-46bb-8376-b410f1bfc9fd.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/d968da88-9c90-46bb-8376-b410f1bfc9fd.json",
+   "sha256": "e876e47d21dd02f99431318b392730723d4d7b51147b19fb3be04d5ed9b8b717"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/da274467-2985-43b4-a0ae-dc6f2b64ef4a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/da274467-2985-43b4-a0ae-dc6f2b64ef4a.json",
+   "sha256": "a96b6c9a1854b07cd861911a4bed20539ef52012b4f4e0466b6fbcdb11449337"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/db0171f6-564e-4d7c-94a6-cde0f8b4198f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/db0171f6-564e-4d7c-94a6-cde0f8b4198f.json",
+   "sha256": "8aa797a6eee9ab8195297e17a35841d6888e28a499942c9e107f0063f7c8a655"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dcc604ec-7a19-4b8f-b850-88e2dd360c6b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dcc604ec-7a19-4b8f-b850-88e2dd360c6b.json",
+   "sha256": "18d26a5d32edb88bdead69ab8822d5c1749c1193f217e119c264825c7e16fd48"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dcfb2452-b976-4092-bddb-8c9e04300db3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dcfb2452-b976-4092-bddb-8c9e04300db3.json",
+   "sha256": "328279469e3238cab2f675c91dd085615ee4a75d94c88df1c0e85153a8f9a0ad"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd3e54c5-a7af-46fe-8e51-9bd79be31b98.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd3e54c5-a7af-46fe-8e51-9bd79be31b98.json",
+   "sha256": "c8dc8be42cfd330473e3f7cd0bb6b5980586d51ee2eaf4b584d95dfc75b7d863"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd424aed-fd34-4882-a2b7-6953ec6d82d9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd424aed-fd34-4882-a2b7-6953ec6d82d9.json",
+   "sha256": "0f68fb436d8a583d20c484a80950b388ae85808c058102b13b9f89530848965a"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd513b9b-d4de-439e-9a49-694827a647f6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dd513b9b-d4de-439e-9a49-694827a647f6.json",
+   "sha256": "f18be0df67405d4522a3acb501c6a9eeaf79781d9c368387c12570889f293bff"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/df533792-d419-4d30-bb4a-3db7f2778992.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/df533792-d419-4d30-bb4a-3db7f2778992.json",
+   "sha256": "6d1b6ee3730d952a140a89a71cf7ff6cef39b21ac39aa546cf32a32d97ae9dd7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dfe53d27-d8d1-4410-b107-941e5fa19061.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/dfe53d27-d8d1-4410-b107-941e5fa19061.json",
+   "sha256": "252d87a0ec59d43ce3990af18c761252b6eaa8902735f0b31926fd0a4ef4aac6"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e0555f42-2f14-4075-b0d5-b0e68ce81a1e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e0555f42-2f14-4075-b0d5-b0e68ce81a1e.json",
+   "sha256": "49c46a543df41c26c5edcb084d205d88eb806612fbe2697619bb1081eb59ebee"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e0aee830-25aa-4530-bf11-a8b8528f9b02.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e0aee830-25aa-4530-bf11-a8b8528f9b02.json",
+   "sha256": "92cc82ee80469932b772c98cdb50efbb98d9279891086e3d25108dec56f46dc2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e13bcdfc-b852-4349-8119-f988ff6e44ec.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e13bcdfc-b852-4349-8119-f988ff6e44ec.json",
+   "sha256": "70fc26a06eb4efd5557d1a1662f73342bbe082a80c6aa4c8207974b80f547ada"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f.json",
+   "sha256": "92a3e545fdc21e7d9a95891e6fc2458143398a06cf287bc44cf4f54879fb3bf4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e19e7743-f209-4947-a2d1-d40c3a11948d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e19e7743-f209-4947-a2d1-d40c3a11948d.json",
+   "sha256": "8c6202e255cc67410552f0b95fb309b864b29da70fcfbcae340319e7ec7f9cd9"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e43f0089-a1bf-4fc1-a8db-1defaeb24e9a.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e43f0089-a1bf-4fc1-a8db-1defaeb24e9a.json",
+   "sha256": "2df8757a22cba822e14131e199a6fb2a41d9d956ac0e774de505cfafe1fea9a3"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e4bde047-eb08-4db5-a7b2-c91464f63073.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e4bde047-eb08-4db5-a7b2-c91464f63073.json",
+   "sha256": "c97b7dcc1305594440a8a59569c187f1dc0042f65e1eb0aac5722188f6e67d06"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e6ee3683-83a9-4497-b95e-7b38a0dc5c12.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e6ee3683-83a9-4497-b95e-7b38a0dc5c12.json",
+   "sha256": "e28b9bf1bb923e0823a24218034014f0444ec839a15fedde5f372bf868dd05ca"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e7c9b604-d451-484b-af6d-10cbc3a95f9c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e7c9b604-d451-484b-af6d-10cbc3a95f9c.json",
+   "sha256": "57c8165981df9c80d0d404c9002fcda0fe54ff5c5c2d19d3ad688a0db580b237"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e7cc411f-63a5-46c8-81da-719ec613014b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e7cc411f-63a5-46c8-81da-719ec613014b.json",
+   "sha256": "9111017047768410886b49e0096dd0b831b4f2c13c81c6358d92be14091fd1e0"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e89efc64-76cd-4eff-84c3-d92b12819c60.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e89efc64-76cd-4eff-84c3-d92b12819c60.json",
+   "sha256": "fe7fbae34fa454fb7f62700b09bc7ee31b60596c780269ee45de8fbbc7d8c356"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2.json",
+   "sha256": "a1e292af99131466562c333852b0e3b90b5accf9d605130fdc63b06fda8be5df"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ea1c8a7d-775c-49bc-9896-5040f07ac4c6.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ea1c8a7d-775c-49bc-9896-5040f07ac4c6.json",
+   "sha256": "171c02baf3cf283bc39bd174a9d1728f9358fb2f847bfe29c27b5c6ca1cca661"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ec38e660-4e32-4a88-abc8-aaf4d591b34f.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ec38e660-4e32-4a88-abc8-aaf4d591b34f.json",
+   "sha256": "f8cc7b484597198d89569ec93bee1405e33c1478e8b3c2891a3df2c52f4a9e94"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/edb34855-cc39-4b9b-83cd-113f5aafb505.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/edb34855-cc39-4b9b-83cd-113f5aafb505.json",
+   "sha256": "0b935c427e9347f47d2831485f443565896a1ed78672a447932416bdad9f66e2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/edd8be90-fa2d-422f-aa46-cbc1f6c657ac.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/edd8be90-fa2d-422f-aa46-cbc1f6c657ac.json",
+   "sha256": "bf651cd900f66c79753b55833d08c9ac5b2d4fcb65fc0b8a8ee1c6e3f900b130"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ef0c22d1-720b-4f0e-9f42-814b700131c3.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ef0c22d1-720b-4f0e-9f42-814b700131c3.json",
+   "sha256": "836ac72da9dc4415530dfa99826cfee5105e47ead18891be1b56ca00cba3b2be"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc.json",
+   "sha256": "afa0c83a86078392e4ddcac0ee35c809b52cc5ea80c2cdb48d7c2c24d109e518"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/efee6216-8b35-4068-9d60-3a822ce1c649.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/efee6216-8b35-4068-9d60-3a822ce1c649.json",
+   "sha256": "4fbc9d0fdad5d7f9efd1414ba9374c46ce3dbe89a0335390694e0a0e165c4f58"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f00e68db-12b5-4005-85ab-055a8973e066.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f00e68db-12b5-4005-85ab-055a8973e066.json",
+   "sha256": "f2566771cb339907e7b247ec249be70eda2d82a155f2b8f5c2b2fa151e524a5d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f0c155b7-7fb0-46c9-8224-70260a45e494.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f0c155b7-7fb0-46c9-8224-70260a45e494.json",
+   "sha256": "1f50407d936e4889c6a706296c5f72a092fa257559072d8ca633f930cd0fc19c"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f1730eb8-f52f-483d-a00c-dc1d9e29e648.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f1730eb8-f52f-483d-a00c-dc1d9e29e648.json",
+   "sha256": "767ffff64ad2c65890c250845128037af1fa4f266e83da2a44ef11f448a51941"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f19d7c4c-c0f5-4974-999a-78a1769ab739.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f19d7c4c-c0f5-4974-999a-78a1769ab739.json",
+   "sha256": "1bfc37a07255ca544b575ddba66ebbe688f17e96aa3d15e213e720bbcf6ad938"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f3406ea3-521d-4bb9-a252-d2b2d18b2315.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f3406ea3-521d-4bb9-a252-d2b2d18b2315.json",
+   "sha256": "15a25eb57af02eeb0bd5c6d8e2c623bdc8d9e6005f830678b79168ba5a6469cf"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f352f638-c8e5-4480-ba1b-2bf81043b1d5.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f352f638-c8e5-4480-ba1b-2bf81043b1d5.json",
+   "sha256": "ec22598ad117c6a0ea449efdd00da24cca6f39604d3a063d444504ef8aee139b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f4201ba5-30de-46e8-8ae6-b109b9dc6f41.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f4201ba5-30de-46e8-8ae6-b109b9dc6f41.json",
+   "sha256": "2efb82d536bf6b8b3ae3606231ea262e1491214ad778b3dda248a7e345e918ad"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f5f8e3ca-c814-4385-a0db-56fec17db2b0.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f5f8e3ca-c814-4385-a0db-56fec17db2b0.json",
+   "sha256": "88e66f2579e7a503508f695a052bf27206a560b76c5e2c8d0a2ad9c8216ab1ba"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f615ed7e-c125-4768-9820-9ec44dccddec.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f615ed7e-c125-4768-9820-9ec44dccddec.json",
+   "sha256": "53c2ed6a45ea2d2fc0787cb274a45a5cf16104d73c2b61636aaf64e128c0c559"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f69076ab-fb15-4497-a411-d60d6cbb6b05.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f69076ab-fb15-4497-a411-d60d6cbb6b05.json",
+   "sha256": "f11348094e33b0d0dbcd5acb564f1ae8727e6023fdd5378d220b278ec1e07cd7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f7aeeae2-162a-4f1f-96f7-ba6a62b82d44.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f7aeeae2-162a-4f1f-96f7-ba6a62b82d44.json",
+   "sha256": "31777f54f78e90e714cfed6383fa0423c0aaa18816275df66967d239eccdeaa7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f819c248-7cf7-4fb8-9c70-eecce06b1e2e.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f819c248-7cf7-4fb8-9c70-eecce06b1e2e.json",
+   "sha256": "11e092b0cc565adfa4de276131297bc04e1eae6b658c4803ff7e5980a28fe98d"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f889bb60-3c3c-4b0e-b14b-69754e1afa15.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f889bb60-3c3c-4b0e-b14b-69754e1afa15.json",
+   "sha256": "bc3b74ef280ad09b37b433e7b971789e6a280e4377fc969fa44da77001407e18"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f8c55f03-0aa0-47ef-8c68-badf98156649.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f8c55f03-0aa0-47ef-8c68-badf98156649.json",
+   "sha256": "35f45211e202745a750ed088540920afd16c4ac790f0e21b0637b8923d639336"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f96d1436-5762-4120-8c52-c41234dc3ddc.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f96d1436-5762-4120-8c52-c41234dc3ddc.json",
+   "sha256": "ffe12604cfc324ccc6fe02c5ca9d4c16e83c8132ecc0704e15b37ac91c94d372"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f9dd1cd4-018d-4b59-acfa-7d5536ceb55c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f9dd1cd4-018d-4b59-acfa-7d5536ceb55c.json",
+   "sha256": "2d98f96782d3fbf295d7c43e4efd21900f1879f6d6f57a494246f57e3180cdd7"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f9fc556b-8311-4e0a-8f72-fd5801b13ef1.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/f9fc556b-8311-4e0a-8f72-fd5801b13ef1.json",
+   "sha256": "eb014ea75a2e4a7bdb72ca3c61941bcd0d3595e37e4724c9e9427de4c051f014"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fa43ed0f-d887-4564-a23e-9550cd87d25b.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fa43ed0f-d887-4564-a23e-9550cd87d25b.json",
+   "sha256": "5cba043e7077d3dc120349993d43b80bd2a2063a6b7d8fe0360e113e81c98214"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/facf1520-9fbd-481c-914a-a7f55428972c.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/facf1520-9fbd-481c-914a-a7f55428972c.json",
+   "sha256": "f4b971277f79fb02b380efb7882392493a0394dad238ca265893ddf283236bf4"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fadb82f8-32f1-4c82-93d2-2cffac7a3168.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fadb82f8-32f1-4c82-93d2-2cffac7a3168.json",
+   "sha256": "b9176b9ee318374d7cfad52969964afc8ce2c3f2754dfe101d4b6a377b360a87"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fbb1f2cc-31e8-4d10-926a-d5de49d105ad.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fbb1f2cc-31e8-4d10-926a-d5de49d105ad.json",
+   "sha256": "ed31a3f721567ef3ea0c3c18c1b0c5f4a6db39b24025eefd755d0866cfcd8b1b"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fbe9e63d-1b00-44b4-b88f-50f67a3c5871.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fbe9e63d-1b00-44b4-b88f-50f67a3c5871.json",
+   "sha256": "2f4ea52ce40851a2db24d3b0eb33563c4b7bd2f464b29eb1c4cb8000d0cacedc"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fcc45374-c84d-4901-89c8-bd7cc938791d.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fcc45374-c84d-4901-89c8-bd7cc938791d.json",
+   "sha256": "8eff540a2bf4f8f91c5dad21327f52467011fd0053700b18f2773adafd6420e2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9.json",
+   "sha256": "4efcc1d52acb79c8d3d8b50149fee1956ffbb620ca132ae553818aaea268edd2"
+  },
+  "place: /Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ff489df1-78c9-40cd-a0b9-bbb5ac956310.json": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/publish-561/ready/ff489df1-78c9-40cd-a0b9-bbb5ac956310.json",
+   "sha256": "b42786c086f7740f72bf987d80f0e54658e757cc05e9e87ed5178c883ad900ba"
+  },
+  "relief fits": {
+   "path": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/terrain-grid-561.part1.json",
+   "sha256": "ad3db12008c1356ca80e7f751f8b6573ab9ee228a42ccdc878b6e6f689c62c0e"
+  }
+ },
+ "outputs": {
+  "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/flag7-561.json": {
+   "stage": "flag",
+   "component": "flag",
+   "version": "flagger-run7",
+   "sha256": "60c6a077238caca3d2b148f065272652196c15f4e8e518cf41ce111a4429253a"
+  },
+  "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json": {
+   "stage": "place",
+   "component": "place",
+   "version": "automatic-chain",
+   "sha256": "78328f6a4eec8c5e3e1babf946670eada9a4368a7de08e59869ae5f1ab6ffae0"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-stage-2nd/routing.json": {
+   "stage": "route",
+   "component": "route-561",
+   "version": "0.2.0",
+   "sha256": "1d3198d5da1e63c49deb22660290494d0f637494f6cc55ddf42ad8be55b13b78"
+  },
+  "work/placement/runs/indochine-100k/2026-12-12-stage-2nd/warnings.json": {
+   "stage": "warn",
+   "component": "warnings-561",
+   "version": "0.2.0",
+   "sha256": "68224a687403ecd42fcd8c0e33eabfbf30ae39f020e424ae1ac909f177527125"
+  }
+ },
+ "gates": {
+  "route-561": {
+   "rule": "/Users/airm1/Work/Projects/vma-indochine/work/placement/gates/route-561.md",
+   "rule_sha256": "cd5be86fbb32ff3ed236c74002b7c0e0c12d24fd6002b2c68a81cecda0e19aec",
+   "scorer": "vma_place.route_561:gate",
+   "kwargs": {
+    "routing": "/Users/airm1/Work/Projects/vma-indochine/work/placement/runs/indochine-100k/2026-12-12-stage-2nd/routing.json",
+    "rerun": "/Users/airm1/Work/Projects/vma-indochine/work/indochine-100k/automatic-rerun-561.json"
+   },
+   "result": {
+    "placed": 314,
+    "to_person": 33,
+    "reasons": {
+     "S10 opposite sides": 11,
+     "S11b shape vs record": 8,
+     "S12 ticks vs catalogue": 16,
+     "S3 corner declined": 1,
+     "S6 grid ruler": 1,
+     "S7 catalogue mismatch": 4
+    },
+    "a_placed_over_50m": [],
+    "b_misfiled_not_routed": [],
+    "d_blind_changed_over_5m": [],
+    "verdict": "pass"
+   },
+   "component": "route-561",
+   "version": "0.2.0",
+   "code": "12e96cb707f44de430c228bec7aec7e74be721cd+dirty",
+   "at": "2026-12-12T22:46:15"
+  }
+ },
+ "stages": {
+  "flag": {
+   "version": "flagger-run7",
+   "cache": "hit",
+   "reads": 27
+  },
+  "place": {
+   "version": "automatic-chain",
+   "cache": "hit",
+   "reads": 353
+  }
+ }
+}
