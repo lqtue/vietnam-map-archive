@@ -117,3 +117,12 @@ Tuệ typed all 84 crops (51 values, 33 "no label"; median 2.3 s). The 4 repeats
   On a sheet the two top corners print the same up value, so in each case one of Tuệ's two typed values must be a slip,
   and the reader agrees with the other. Settling it needs Tuệ's look at those two crops (as for Kompong-Cham in the
   first test); the verdict stays FAIL until then and is not changed by this note.
+
+### Third look (12 Dec, Tuệ, the 4 top-corner crops of the two sheets, shuffled, blind)
+- **Haut-Donnaï:** top-right now typed 225 / 550 (first typing 350 / 225): the first typing was a slip; the print agrees
+  with v3. Not a wrong accept.
+- **Cua-Sot:** top-left typed 0 / 200 again (agrees with v3); top-right now typed "no label" (first typing 37.5 / 300).
+  So no readable value contradicts v3 there and the cell v3 fixed (0 / 200) is the one the top-left prints. Open point:
+  v3 accepted 37.5 / 200 on a crop Tuệ now calls unlabelled (its OCR read "37K500"); counted, not hidden.
+- **Settled against the print: 0 wrong sheets in 40 (one-sided 95% bound 7.2%), 0 planted fixes, coverage 72.5%: v3
+  passes both bars** with this third look, as the v1 result was settled by its third look. As first scored: FAIL.
