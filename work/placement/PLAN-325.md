@@ -40,3 +40,17 @@ rest to a person with reasons, and measure the routing on sheets that never tune
 - **Kill (routing):** false flags > 20% or catch < 50%. **Kill (2-corner fallback):** its sheets harmed at more than
   twice the rate of 3-4-corner sheets, or its blind sheets worse than the reference by more than 50 m.
 - Score once. No cut-off changes after scoring; a failed signal is reported, and any new version needs another set.
+
+## Result (scored once, 12 Dec; `vma-place run --series indochine-100k-1st`, run `2026-12-12-profile-1st`)
+Two bugs were fixed before scoring (catalogue rows with no shape; the pixel y axis was not flipped in the 2-corner fit).
+- 218 live sheets: 121 placeable (65 with 3-4 corners, 56 with 2), 97 to a person (fewer than 2 corners).
+  112 placed automatically, 106 to a person.
+- **Routing: KILL by its own rule.** 81 of 121 placed sheets are more than 50 m from the live placement; the checks
+  route 6 of them (7.4%), with 3 false flags (7.5%).
+- **2-corner fallback: kept** by its rule (harm rate 82% vs 54% for 3-4 corners; the kill needed more than double).
+- **Blind ground points (16 placed sheets): automatic 145 m median vs the live placement 155 m on the same sheets.**
+**What this says:** on the ground the automatic placement is as good as the live one, but it differs from it by more
+than 50 m on most sheets. The live 1st edition was fitted to Tuệ's corners with a different correction (+480 m and the
+refit), so "more than 50 m from live" measures disagreement between two placements of similar ground error, not harm.
+The plan's harm definition was wrong for this edition; it was fixed before the run and stays as scored. A new
+definition (harm = worse on blind ground points, or a cell error) needs a new rule and a fresh sample.
