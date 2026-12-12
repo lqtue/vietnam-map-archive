@@ -33,7 +33,7 @@
  "gates": {
   "route-325": {
    "rule": "/Users/airm1/Work/Projects/vma-indochine/work/placement/PLAN-325.md",
-   "rule_sha256": "3723cfbb98d911cd3f204e9022ac434f32136af6f3fd29dd54294b62e785a490",
+   "rule_sha256": "60b4d2f4dabfbfdff911d7bdde862324cf58ab4013d690153cba9c0faa9812ee",
    "scorer": "vma_place.route_325:gate",
    "kwargs": {
     "routing": "/Users/airm1/Work/Projects/vma-indochine/work/placement/runs/indochine-100k/2026-12-12-route325-v6cells/routing.json"
@@ -114,8 +114,8 @@
    },
    "component": "route-325",
    "version": "0.2.0",
-   "code": "24910f31b0c87f3525705ea1c07c41a53d7aa138+dirty",
-   "at": "2026-12-12T23:20:06"
+   "code": "b984ee13642d901b3b94587b76466a48b2fa293f",
+   "at": "2026-12-12T23:21:36"
   }
  }
 }
