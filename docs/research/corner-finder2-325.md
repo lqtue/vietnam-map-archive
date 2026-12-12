@@ -67,3 +67,11 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 1. **Decline rule:** answer when the 4 cuts agree within 3 px (spread ≤ 3); no height cut. On validation: 80 of 80 answered, 1 over 12 px (the disputed corner), median 2.5 px. This replaces "none over 12 on validation, loosest", which gave 18 of 80.
 2. **Disputed test corners:** every answered test corner over 12 px from live goes to Tuệ as a blind click, hidden among other test corners (no marks). It counts as **right** only if the click is within 4 px of the model; otherwise it counts as wrong. Bars unchanged (coverage ≥ 80%, wrong ≤ 2% with bound, median ≤ 4 px). The result is reported both as scored against live and after the clicks.
 - **Frozen:** model.pt sha256 4eb1496b8ea58627… (git-ignored, kept in `model-v2/`), `scripts/indochine100k/corner_model_325.py`, scorer `scripts/indochine100k/corner_model_test_325.py`. Test sheets = the 98 not in train or val.
+
+### Test result as scored against live (12 Dec, run once; `model-v2/test.json`)
+| Bar | Result | |
+|---|---|---|
+| Coverage ≥ 80% | 382 of 392 corners (97.4%), 98 sheets | pass |
+| Median ≤ 4 px | 2.7 px (p90 9.4) | pass |
+| Wrong (> 12 px) ≤ 2% | 26 of 382 (6.8%); 3 over 50 px | **fail as scored against live** |
+- By the amendment, the 26 corners go to Tuệ as blind clicks (hidden among 14 answered test corners under 12 px, seed 20261219). Final verdict after the clicks.
