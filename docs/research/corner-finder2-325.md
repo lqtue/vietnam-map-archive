@@ -75,3 +75,11 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 | Median ≤ 4 px | 2.7 px (p90 9.4) | pass |
 | Wrong (> 12 px) ≤ 2% | 26 of 382 (6.8%); 3 over 50 px | **fail as scored against live** |
 - By the amendment, the 26 corners go to Tuệ as blind clicks (hidden among 14 answered test corners under 12 px, seed 20261219). Final verdict after the clicks.
+
+### Final verdict after the blind clicks (12 Dec; `look-test/result.json`, local)
+- 40 windows clicked (26 disputed + 14 fillers), all answered. Fillers: click within 3.5 px of the model on 13 of 14.
+- **Disputed corners: Tuệ's click is within 4 px of the model on 19 of 26** (the live corner was off by 12-33 px). On 7 the click sides with live (model wrong): Ron (W) SW 140 px, Ban Sot (E) SW 52, Mu-Gia (E) NE 51, Oudong (E) SE 25, Ban Sot (E) SE 18, Son-Tây (E) NW 14, Dong-Hoi (W) NE 13.
+- **Wrong: 7 of 382 answered (1.83%), one-sided 95% upper bound 3.4%.** Coverage 97.4%, median 2.7 px.
+- **Verdict by the amended rule: PASS on all three bars**, narrowly: one more wrong corner would fail.
+- **Caveat, reported not rescored:** one filler (Thanh-Hoa (W) NE: model 4 px from live) has Tuệ's click 14 px from both. The rule re-judges only disputed corners; counted as wrong it would be 8 (2.09%), a fail. The bound (3.4%) is the honest headline.
+- **Side finding:** about 19 of 392 test corners (and 2 of 80 validation) have live corners 12-33 px (about 100-270 m) from the map corner Tuệ clicks; the model finds the right one. Live 1st-edition placements on those sheets may carry that error.
