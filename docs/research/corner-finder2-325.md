@@ -44,3 +44,9 @@ Prototype: `scripts/indochine100k/dev/corner_band_325_proto.py`.
 - **Training data:** development sheets only. They split once by sheet (seed 20261217) into 100 for training and the rest for validation. Training uses random flips of colour, contrast and blur, never a flip that changes which side the map is on.
 - **Decline:** the model answers only when the 4 cut answers lie within **S** px of their mean and the mean peak height is at least **H**. S and H are chosen on the validation sheets only, as the loosest values that keep validation answers within 12 px of live with none over. Then the model, S and H are frozen and committed.
 - **Test:** the 98 test sheets, scored once against the bars above. Compute: Colab T4; only crops of development sheets go up for training; test crops are read after freezing.
+
+### Look at the disputed validation corner (rule, 12 Dec, written before Tuệ clicks; Tuệ chose option 3)
+- The one validation corner over 12 px (dea7e283… NW: model 13.3 px from live) is hidden among 5 other validation corners (seed 20261218). Tuệ clicks the map corner on each, blind: no live or model mark shown. Page: `scripts/indochine100k/corner_look_v2_325.py`; key and answers in `work/indochine-100k/corner-audit-325/look-v2/` (local).
+- **Fillers:** they measure Tuệ's click spread against live. If any filler click is over 6 px from live, the look is too coarse to settle anything and the label stays.
+- **Disputed corner:** if the click is within 4 px of the model and over 8 px from live, the live label was wrong. The validation label becomes the click, and the decline cut-offs are chosen again by the written rule (none over 12, loosest). Any other outcome: the live label stands and the decision goes back to Tuệ (keep the rule, or change it).
+- The test sheets are not touched by this look.
