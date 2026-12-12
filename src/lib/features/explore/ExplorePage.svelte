@@ -11,9 +11,11 @@
   Deeplinks bypass the welcome modal entirely.
 -->
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import { t } from '$lib/core/i18n';
   import type Map from 'ol/Map';
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
@@ -53,6 +55,8 @@
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
+  import ExploreLocateButton from '$lib/features/explore/ExploreLocateButton.svelte';
+  import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
   import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
   import { createPlaceMaps, neighbours } from '$lib/features/explore/placeMaps';
@@ -354,6 +358,90 @@
     gpsError = null;
   }
 
+  // ── Phone quick actions ────────────────────────────────────────
+  // One bar at the foot of the phone opens a sheet of tiles (`exploreQuickActions.ts`);
+  // each tile opens one of the three drawers, on the tab or the part it names.
+  let privacy: ExplorePrivacyNotice | undefined;
+  const BROWSE_PART: Record<BrowseTarget, { selector: string; focus?: boolean }> = {
+    place: { selector: '.place' },
+    all: { selector: '.count-row' },
+    search: { selector: '.sb-search-input', focus: true },
+    series: { selector: '.series' },
+  };
+  /** Open a drawer, then bring a part of it into reach once it has slid up. */
+  async function openPane(
+    pane: 'browse' | 'layers' | 'controls',
+    part?: { selector: string; focus?: boolean }
+  ) {
+    if (pane === 'browse') sidebarTab = 'all';
+    openDrawer = pane;
+    if (!part) return;
+    await tick();
+    await new Promise((done) => setTimeout(done, 300));
+    const el = document.querySelector<HTMLElement>(`[data-tour="${pane}-mobile"] ${part.selector}`);
+    // 'center' for the search field: 'start' would tuck it under the drawer's back row.
+    el?.scrollIntoView({ block: part.focus ? 'center' : 'start', behavior: 'smooth' });
+    if (part.focus) el?.focus({ preventScroll: true });
+  }
+  function openSheetTab(tab: 'info' | 'legend' | 'control') {
+    inspectorTab = tab;
+    rightSidebarCollapsed = false;
+    void openPane('controls');
+  }
+  const sheetRef = () =>
+    inspectionMapId ? mapRef({ id: inspectionMapId, slug: inspectionMap?.slug ?? null }) : null;
+  /** The phone's locate button and tile: ask the first time, re-centre once there is a fix. */
+  function locateMe() {
+    if (gpsActive && userPosition) {
+      mapStore.setView({ lng: userPosition[0], lat: userPosition[1], zoom: 15 });
+    } else if (!gpsActive) {
+      privacy?.ask();
+    }
+  }
+  $: quickGroups = buildQuickGroups({
+    l: {
+      find: $t('Find maps'),
+      place: $t('Maps of this place'),
+      all: $t('Browse all'),
+      search: $t('Search maps'),
+      series: $t('Series'),
+      sheet: $t('This sheet'),
+      info: $t('Sheet info'),
+      legend: $t('Legend'),
+      layers: $t('Layers'),
+      traced: $t('Traced'),
+      studio: $t('Studio'),
+      share: $t('Share'),
+      view: $t('View'),
+      basemap: $t('Basemap'),
+      mode: $t('View mode'),
+      findPlace: $t('Find a place'),
+      reset: $t('Reset view'),
+      you: $t('You'),
+      locate: $t('Your location'),
+    },
+    hasSheet: !!inspectionMapId,
+    hasStack: stackCount > 0,
+    tracedOn: !!inspectionMapId && vectorMapIds.includes(inspectionMapId),
+    browse: (target) => void openPane('browse', BROWSE_PART[target]),
+    sheetTab: openSheetTab,
+    layers: () => void openPane('layers'),
+    traced: () => inspectionMapId && toggleVectors(inspectionMapId),
+    studio: () => void goto(`/explore?mode=studio&map=${sheetRef()}`),
+    share: () => void goto(`/catalog/${sheetRef()}`),
+    controls: (focus) => {
+      inspectorTab = 'control';
+      rightSidebarCollapsed = false;
+      void openPane(
+        'controls',
+        focus === 'place' ? { selector: '.sb-search-input', focus: true } : undefined
+      );
+    },
+    resetView: () =>
+      mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM }),
+    locate: locateMe,
+  });
+
   // ── Welcome chooser ────────────────────────────────────────────
   function chooseLocation() {
     choseMode = true;
@@ -480,12 +568,12 @@
     }
   }
 
-  function handleToggleVectors(e: CustomEvent<{ mapId: string }>) {
-    const { mapId } = e.detail;
+  function toggleVectors(mapId: string) {
     vectorMapIds = vectorMapIds.includes(mapId)
       ? vectorMapIds.filter((id) => id !== mapId)
       : [...vectorMapIds, mapId];
   }
+  const handleToggleVectors = (e: CustomEvent<{ mapId: string }>) => toggleVectors(e.detail.mapId);
 
   function handleRemoveOverlay(e: CustomEvent<{ mapId: string }>) {
     // A removed sheet takes its fabric with it.
@@ -564,6 +652,7 @@
     {mapStore}
     {layerStore}
     tabOrder={['browse', 'layers', 'controls']}
+    quickActions={quickGroups}
     {dualPaneActive}
     loadCatalog={false}
     {mapList}
@@ -797,12 +886,17 @@
     </svelte:fragment>
   </MapWorkspace>
 
-  {#if !hasDeeplink}
-    <ExplorePrivacyNotice
-      on:allow={chooseLocation}
-      on:skip={(e) => chooseShowAll(e.detail.quiet)}
-    />
+  {#if isMobile}
+    <ExploreLocateButton active={gpsActive && !!userPosition} on:locate={locateMe} />
   {/if}
+  <!-- Always mounted: the phone's locate button asks it for the explainer. A shared
+       link only switches off its arrival behaviour (`auto`). -->
+  <ExplorePrivacyNotice
+    bind:this={privacy}
+    auto={!hasDeeplink}
+    on:allow={chooseLocation}
+    on:skip={(e) => chooseShowAll(e.detail.quiet)}
+  />
   <ExploreTour
     open={tourOpen}
     {mapStore}

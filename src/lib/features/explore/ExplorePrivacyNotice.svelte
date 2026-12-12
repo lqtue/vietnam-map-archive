@@ -14,8 +14,9 @@
 
   On a phone the first view is the map, not this sheet: a reader who came for
   one city plan should not have to answer a question about GPS first. The
-  default view is taken (as "Show all maps"), and "Use my location" is a small
-  button over the map that opens the same explainer when asked for.
+  default view is taken (as "Show all maps"), and the page's locate button and
+  its "Your location" quick-action tile call `ask()` to open the same
+  explainer when asked for.
 -->
 <script lang="ts">
   import { t } from '$lib/core/i18n';
@@ -27,15 +28,16 @@
   type Choice = 'location' | 'all';
   const dispatch = createEventDispatcher<{ allow: void; skip: { quiet: boolean } }>();
 
+  /** On arrival, act on the stored choice or open the chooser. Off for a shared link. */
+  export let auto = true;
+
   let visible = false;
   let dontShowAgain = true;
-  /** A phone start: no sheet over the first view; the question waits behind a button. */
-  let quiet = false;
   /** The sheet was opened from that button, not shown on arrival. */
   let asking = false;
 
   onMount(() => {
-    if (!browser) return;
+    if (!browser || !auto) return;
     const prev = readText(STORAGE_KEY) as Choice | null;
     if (prev === 'location') {
       dispatch('allow');
@@ -47,14 +49,14 @@
     }
     // Same breakpoint as ToolLayout's drawer stack.
     if (window.matchMedia('(max-width: 900px)').matches) {
-      quiet = true;
       dispatch('skip', { quiet: true });
       return;
     }
     visible = true;
   });
 
-  function ask() {
+  /** Open the explainer on request (phone locate button / tile). */
+  export function ask() {
     asking = true;
     visible = true;
   }
@@ -67,7 +69,6 @@
   function chooseLocation() {
     persist('location');
     visible = false;
-    quiet = false;
     dispatch('allow');
   }
   function chooseAll() {
@@ -78,23 +79,6 @@
     dispatch('skip', { quiet: false });
   }
 </script>
-
-{#if quiet && !visible}
-  <button type="button" class="locate" on:click={ask}>
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-    </svg>
-    {$t('Use my location')}
-  </button>
-{/if}
 
 {#if visible}
   <div class="backdrop" role="presentation" on:click={asking ? chooseAll : undefined}></div>
@@ -155,27 +139,6 @@
     inset: 0;
     background: rgba(20, 20, 20, 0.45);
     z-index: 200;
-  }
-  /* A small button over the map, under the drawer tabs' z-index so an open
-     drawer covers it. `4.25rem` clears the closed tab row. */
-  .locate {
-    position: fixed;
-    left: 0.75rem;
-    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
-    z-index: 30;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.8rem;
-    background: var(--sb-card-bg);
-    color: var(--sb-text);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-solid-xs);
-    font-family: inherit;
-    font-size: var(--text-sm);
-    font-weight: var(--font-bold);
-    cursor: pointer;
   }
   .modal {
     position: fixed;

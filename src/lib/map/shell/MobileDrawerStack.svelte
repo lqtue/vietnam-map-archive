@@ -9,10 +9,19 @@
   Rendered inside ToolLayout's `.workspace`, which is the positioning context
   for the absolutely-positioned backdrop and stack.
 
+  Opt-in `quickActions` (only /explore passes it): the three tabs are replaced
+  by one full-width bar, "Tap to see quick actions". It opens a sheet of icon
+  tiles in at most four groups; a tile opens one of the same drawers (the
+  caller's `run` sets `openDrawer`), and an open drawer carries a way back to
+  the sheet. Without the prop nothing here changes.
+
   Slots: layers · controls · browse · legacy
 -->
 <script lang="ts">
+  import { t } from '$lib/core/i18n';
   import { legendPicking } from '$lib/map/stores/legendPicking';
+  import QuickIcon from '$lib/ui/QuickIcon.svelte';
+  import type { QuickGroup, QuickTile } from './quickActions';
   type DrawerKey = 'layers' | 'controls' | 'browse';
 
   /** Which drawer is open. Bindable so a parent (e.g. the /explore tour) can switch tabs. */
@@ -25,6 +34,34 @@
   export let hasBrowse = false;
   /** Legacy single-drawer fallback; only honoured when none of the three above are present. */
   export let hasLegacy = false;
+
+  /** When set, a single "quick actions" bar replaces the tab row (phone /explore). */
+  export let quickActions: QuickGroup[] | null = null;
+  let quickOpen = false;
+  // Any drawer opening (a tile, the tour, a badge tap) takes the sheet's place.
+  $: if (openDrawer !== 'none') quickOpen = false;
+  $: quickShown = !!quickActions && quickOpen;
+
+  function toggleQuick() {
+    openDrawer = 'none';
+    quickOpen = !quickOpen;
+  }
+  function backToQuick() {
+    openDrawer = 'none';
+    quickOpen = true;
+  }
+  function dismiss() {
+    openDrawer = 'none';
+    quickOpen = false;
+  }
+  function runTile(tile: QuickTile) {
+    if (tile.disabled) return;
+    quickOpen = false;
+    tile.run();
+  }
+  function onKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape' && quickOpen) quickOpen = false;
+  }
 
   $: showLegacy = hasLegacy && !hasLayers && !hasControls && !hasBrowse;
 
@@ -53,8 +90,10 @@
   }
 </script>
 
-{#if openDrawer !== 'none' && !$legendPicking}
-  <div class="drawer-backdrop" on:click={() => (openDrawer = 'none')} role="presentation"></div>
+<svelte:window on:keydown={onKeydown} />
+
+{#if (openDrawer !== 'none' || quickShown) && !$legendPicking}
+  <div class="drawer-backdrop" on:click={dismiss} role="presentation"></div>
 {/if}
 
 <div
@@ -62,6 +101,7 @@
   class:open={openDrawer !== 'none'}
   class:is-expanded={drawerExpanded}
   class:is-picking={!!$legendPicking}
+  class:is-quick={!!quickActions}
 >
   {#if $legendPicking}
     <div class="picking-hint" role="status">
@@ -72,8 +112,39 @@
       >
     </div>
   {/if}
+  {#if quickShown && quickActions}
+    <div class="quick-sheet" role="dialog" aria-label={$t('Quick actions')}>
+      {#each quickActions as group (group.id)}
+        <section class="quick-group" aria-labelledby="qa-{group.id}">
+          <h3 class="quick-title" id="qa-{group.id}">{group.title}</h3>
+          <div class="quick-grid">
+            {#each group.tiles as tile (tile.id)}
+              <button
+                type="button"
+                class="quick-tile"
+                class:on={tile.pressed}
+                class:is-off={tile.disabled}
+                aria-disabled={tile.disabled ? 'true' : undefined}
+                aria-pressed={tile.pressed === undefined ? undefined : tile.pressed}
+                on:click={() => runTile(tile)}
+              >
+                <QuickIcon name={tile.icon} size={20} />
+                <span class="quick-label">{tile.label}</span>
+              </button>
+            {/each}
+          </div>
+        </section>
+      {/each}
+    </div>
+  {/if}
   <!-- Shared body: shows the active drawer's content. Hidden when closed. -->
   <div class="drawer-body" aria-hidden={openDrawer === 'none'} on:scroll|capture={onDrawerScroll}>
+    {#if quickActions && openDrawer !== 'none'}
+      <button type="button" class="drawer-back" on:click={backToQuick}>
+        <QuickIcon name="chevron-left" size={16} />
+        {$t('Quick actions')}
+      </button>
+    {/if}
     {#if hasLayers}
       <div
         class="drawer-pane"
@@ -108,48 +179,58 @@
     {/if}
   </div>
 
-  <!-- Tab row: horizontal, equal-width. -->
-  <div class="drawer-tabs" role="tablist">
-    {#if hasLayers}
-      <button
-        type="button"
-        class="drawer-tab"
-        class:on={openDrawer === 'layers'}
-        on:click={() => toggle('layers')}
-        aria-pressed={openDrawer === 'layers'}
-        style="order: {orderOf('layers')}"><span>Layers</span></button
-      >
-    {/if}
-    {#if hasControls}
-      <button
-        type="button"
-        class="drawer-tab"
-        class:on={openDrawer === 'controls'}
-        on:click={() => toggle('controls')}
-        aria-pressed={openDrawer === 'controls'}
-        style="order: {orderOf('controls')}"><span>Controls</span></button
-      >
-    {/if}
-    {#if hasBrowse}
-      <button
-        type="button"
-        class="drawer-tab"
-        class:on={openDrawer === 'browse'}
-        on:click={() => toggle('browse')}
-        aria-pressed={openDrawer === 'browse'}
-        style="order: {orderOf('browse')}"><span>Browse</span></button
-      >
-    {/if}
-    {#if showLegacy}
-      <button
-        type="button"
-        class="drawer-tab"
-        class:on={openDrawer === 'legacy'}
-        on:click={() => toggle('legacy')}
-        aria-pressed={openDrawer === 'legacy'}><span>Tools</span></button
-      >
-    {/if}
-  </div>
+  {#if quickActions}
+    <!-- One bar instead of the tab row; keeps `.drawer-tabs` and its height, which the consent bar lifts above. -->
+    <div class="drawer-tabs">
+      <button type="button" class="quick-bar" aria-expanded={quickShown} on:click={toggleQuick}>
+        <span>{$t('Tap to see quick actions')}</span>
+        <QuickIcon name={quickShown ? 'chevron-down' : 'chevron-up'} size={18} />
+      </button>
+    </div>
+  {:else}
+    <!-- Tab row: horizontal, equal-width. -->
+    <div class="drawer-tabs" role="tablist">
+      {#if hasLayers}
+        <button
+          type="button"
+          class="drawer-tab"
+          class:on={openDrawer === 'layers'}
+          on:click={() => toggle('layers')}
+          aria-pressed={openDrawer === 'layers'}
+          style="order: {orderOf('layers')}"><span>Layers</span></button
+        >
+      {/if}
+      {#if hasControls}
+        <button
+          type="button"
+          class="drawer-tab"
+          class:on={openDrawer === 'controls'}
+          on:click={() => toggle('controls')}
+          aria-pressed={openDrawer === 'controls'}
+          style="order: {orderOf('controls')}"><span>Controls</span></button
+        >
+      {/if}
+      {#if hasBrowse}
+        <button
+          type="button"
+          class="drawer-tab"
+          class:on={openDrawer === 'browse'}
+          on:click={() => toggle('browse')}
+          aria-pressed={openDrawer === 'browse'}
+          style="order: {orderOf('browse')}"><span>Browse</span></button
+        >
+      {/if}
+      {#if showLegacy}
+        <button
+          type="button"
+          class="drawer-tab"
+          class:on={openDrawer === 'legacy'}
+          on:click={() => toggle('legacy')}
+          aria-pressed={openDrawer === 'legacy'}><span>Tools</span></button
+        >
+      {/if}
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -204,6 +285,11 @@
   }
   .drawer-stack.open.is-expanded .drawer-body {
     max-height: 90vh;
+  }
+  /* With the back row inside the body, the 90vh snap would slide it under the
+     page's top nav; stop short of it (the nav is about 3.5rem). */
+  .drawer-stack.is-quick.open.is-expanded .drawer-body {
+    max-height: calc(100dvh - 4.5rem - var(--tab-h) - env(safe-area-inset-bottom));
   }
   .drawer-stack.open.is-picking .drawer-body {
     max-height: 24vh;
@@ -274,5 +360,109 @@
   .drawer-tab.on {
     background: var(--color-text);
     color: var(--color-white);
+  }
+
+  /* The quick-actions bar: the whole tab row as one button. */
+  .quick-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 var(--space-3);
+    background: var(--color-text);
+    color: var(--color-white);
+    border: none;
+    font: inherit;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-bold);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  /* The sheet of tiles, sitting on the bar like the drawer body does. */
+  .quick-sheet {
+    max-height: 72vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--color-bg);
+    border-top: 2px solid var(--color-border);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .quick-title {
+    margin: var(--space-2) 0 var(--space-1);
+    font-family: var(--font-family-base);
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-gray-500);
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 3.5rem;
+    padding: 0.4rem 0.25rem;
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-family: var(--font-family-base);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .quick-tile:active {
+    background: var(--sb-bg);
+  }
+  .quick-tile.on {
+    background: var(--color-text);
+    color: var(--color-white);
+  }
+  .quick-tile.is-off {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .quick-label {
+    max-width: 100%;
+    font-size: 0.8125rem;
+    font-weight: var(--font-bold);
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* The way back from an open drawer to the sheet. */
+  .drawer-back {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    background: var(--color-white);
+    color: var(--color-text);
+    border: none;
+    border-bottom: var(--border-thin);
+    font: inherit;
+    font-family: var(--font-family-base);
+    font-size: 0.8125rem;
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    text-align: left;
   }
 </style>

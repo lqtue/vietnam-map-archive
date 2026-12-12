@@ -37,6 +37,20 @@
 
   $: visible = enabled && (choice === 'unknown' || reopened);
 
+  // Other fixed chrome (the /explore locate button) has to clear this bar, and
+  // its height changes with the line count. Publish it as a custom property.
+  let barHeight = 0;
+  $: if (typeof document !== 'undefined') {
+    document.documentElement.style.setProperty(
+      '--measurement-bar-h',
+      visible ? `${barHeight}px` : '0px'
+    );
+  }
+  onDestroy(() => {
+    if (typeof document !== 'undefined')
+      document.documentElement.style.removeProperty('--measurement-bar-h');
+  });
+
   function decide(consented: boolean) {
     choice = consented ? 'granted' : 'denied';
     reopened = false;
@@ -54,6 +68,7 @@
   <section
     id="measurement-choices"
     class="measurement-bar"
+    bind:offsetHeight={barHeight}
     lang={locale}
     aria-label={locale === 'vi' ? 'Tuỳ chọn phân tích' : 'Analytics choices'}
   >

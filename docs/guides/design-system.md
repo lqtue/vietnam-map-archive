@@ -17,6 +17,13 @@ neo-brutalist poster it started as either.
 is because the glyph *is* the content: the favourite heart, the GPS toggle, the placeholder for a
 map with no thumbnail. Everywhere else the label already says the word.
 
+**One exception: the phone quick actions.** On a phone, /explore replaces its bottom tab row with one bar,
+"Tap to see quick actions", and a sheet of tiles (a ~20px icon over a ~13px label, at most four to a row,
+at most four groups), plus a round locate-me button at the bottom right of the map. The owner asked for
+icons there, so those two surfaces use `src/lib/ui/QuickIcon.svelte`: inline SVG line paths on a 24px grid,
+`currentColor`, 1.75 stroke, no icon library. Nothing else in the chrome takes an icon from it; a new tile
+needs a path added to that one file, not a dependency.
+
 **The reader pages are Swiss.** `/`, `/about`, `/blog`, `/research`, `/changelog`, `/catalog` and
 `/contribute` (with their sub-pages) sit under a `.swiss` class that the editorial layout sets from the route. The class
 only redefines tokens (`src/styles/swiss.css`): square corners, 1px hairlines, no shadows, one

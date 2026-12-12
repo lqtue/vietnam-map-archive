@@ -678,6 +678,21 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Maps of this place | Bản đồ của nơi này |
 | Not now | Để sau |
 | Centre the map on where you are and list the maps that cover it. | Đưa bản đồ về nơi bạn đang đứng và liệt kê các bản đồ bao phủ nơi đó. |
+| Tap to see quick actions | Chạm để xem thao tác nhanh |
+| Quick actions | Thao tác nhanh |
+| Find maps | Tìm bản đồ |
+| Browse all | Xem tất cả |
+| Search maps | Tìm bản đồ theo tên |
+| Sheet info | Thông tin tờ |
+| View | Chế độ xem |
+| Basemap | Bản đồ nền |
+| View mode | Kiểu hiển thị |
+| Find a place | Tìm địa điểm |
+| Reset view | Đặt lại khung nhìn |
+| You | Bạn |
+| Your location | Vị trí của bạn |
+| Traced | Đã số hóa |
+| Analytics choices | Tuỳ chọn phân tích |
 
 # PENDING — translated, not yet wired
 
