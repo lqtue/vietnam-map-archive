@@ -3,7 +3,8 @@ Hypothesis = the catalogue's cell; the reader fixes it, contradicts it, or decli
 top corners (or, where the finder declined, where its other corners put them); tiles host only; cached locally.
 
     VMA_TILES_R2=1 python3 -m vma_place.cell_325 fetch     # crops not yet cached
-    <ocr venv>/python -m vma_place.cell_325 read          # OCR (frozen settings), writes cells-325.json"""
+    <ocr venv>/python -m vma_place.cell_325 read          # CPU OCR (frozen settings), writes cells-325.json
+    python3 -m vma_place.cell_325 gpu                    # same, from the Colab GPU texts (gpu/texts-gpu.json)"""
 from __future__ import annotations
 import json, os, sys
 from pathlib import Path
@@ -68,7 +69,7 @@ def fetch():
     print("sheets", len(T), "| tile requests", n[0])
 
 def read():
-    import km_reader3_325 as V
+    """CPU OCR of any crops without text, then decide."""
     from PIL import Image, ImageOps, ImageFilter
     from paddleocr import PaddleOCR
     T = json.loads((OUT / "targets.json").read_text()); cache = OUT / "ocr.json"
@@ -84,16 +85,26 @@ def read():
             R = []
             for rot in (0, 90, 270): R += [str(t) for t in ocr.predict(np.asarray(im.rotate(rot, expand=True)))[0]["rec_texts"]]
             texts[f] = R; cache.write_text(json.dumps(texts, ensure_ascii=False))
+    decide(T, texts, "cpu")
+
+def gpu():
+    """Decide from the Colab GPU texts (same frozen OCR settings, device gpu:0); no OCR here."""
+    T = json.loads((OUT / "targets.json").read_text())
+    g = json.loads((OUT / "gpu" / "texts-gpu.json").read_text())
+    decide(T, {k[2:]: v for k, v in g.items() if k.startswith("c_")}, "gpu")
+
+def decide(T, texts, source):
+    import km_reader5_325 as V      # reader v5 (12 Dec): K-only, one number one axis, mirror zone; development
     cells = {}
     for sid, t in T.items():
         vt = []
         for c in ("NW", "NE"):
             f = f"{sid}.{c}.jpg"
             if f in texts: vt.append((V.decide(texts[f], [abs(v) for v in t["expect"][c]])[0], texts[f]))
-        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(vt) if vt else "decline", expect=t["expect"])
+        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(vt) if vt else "decline", expect=t["expect"], reader="v5", texts=source)
     (W / "cells-325.json").write_text(json.dumps(cells, indent=1, ensure_ascii=False))
     from collections import Counter
     print(Counter(v["verdict"] for v in cells.values()))
 
 if __name__ == "__main__":
-    {"fetch": fetch, "read": read}[sys.argv[1]]()
+    {"fetch": fetch, "read": read, "gpu": gpu}[sys.argv[1]]()

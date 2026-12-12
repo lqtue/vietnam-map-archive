@@ -54,3 +54,19 @@ than 50 m on most sheets. The live 1st edition was fitted to Tuệ's corners wit
 refit), so "more than 50 m from live" measures disagreement between two placements of similar ground error, not harm.
 The plan's harm definition was wrong for this edition; it was fixed before the run and stays as scored. A new
 definition (harm = worse on blind ground points, or a cell error) needs a new rule and a fresh sample.
+
+### Run v0.2 with the v5 cell step (12 Dec; development)
+Reader v5 on the Colab GPU texts of the 236 top-corner crops (`vma_place.cell_325 gpu`, no OCR on the Mac). Run `runs/indochine-100k/2026-12-12-route325-v5`; `verify` passes.
+
+| | v0.1 (no cell step) | v0.2 (v5 cell step) |
+|---|---|---|
+| Placed automatically | 112 | **66** |
+| To a person | 106 | 152 |
+| fewer than 2 corners | 97 | 97 |
+| cell not read by v5 | | 42 |
+| print contradicts the catalogue cell | | **6** |
+| frame checks (S10, S11b, S14) | 9 | 9 |
+
+**The 6 contradictions are 3 swapped half-sheet pairs in the catalogue:** Phu-Diên (W)/(E), Vang-Vieng (W)/(E), Xieng-Khouang (W) / Xieng-Thouang (E). In each pair the catalogue puts the E half west of the W half. The print says the opposite, and the live placement (from the printed values, 7 Dec) agrees with the print: each W half sits about 0.36° (one half-sheet) west of its E half. So the reader found catalogue errors that the live placement had already fixed by hand. They go in the report to the holder.
+
+Not scored: the harm definition for this edition is still open (v0.1 KILL measured disagreement with live, not harm).
