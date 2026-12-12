@@ -364,6 +364,7 @@ export const vi: Record<string, string> = {
     'Giữ và kéo ba chấm để sắp xếp lại · nhấn để xem thao tác với lớp',
   'No stacked map matches those filters.': 'Không có lớp bản đồ phù hợp với bộ lọc.',
   Opacity: 'Độ mờ',
+  'Sheet opacity': 'Độ mờ của tờ bản đồ',
   'This sheet': 'Bản đồ này',
   'Add a map layer to see its details.': 'Thêm lớp bản đồ để xem chi tiết.',
   'Holding library': 'Thư viện lưu giữ',

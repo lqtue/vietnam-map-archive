@@ -54,7 +54,7 @@
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
-  import ExploreLocateButton from '$lib/features/explore/ExploreLocateButton.svelte';
+  import ExploreOpacitySlider from '$lib/features/explore/ExploreOpacitySlider.svelte';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
   import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
@@ -898,10 +898,12 @@
     </svelte:fragment>
   </MapWorkspace>
 
-  {#if isMobile}
-    <ExploreLocateButton active={gpsActive && !!userPosition} on:locate={locateMe} />
+  <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
+       the "Your location" tile of the quick-actions sheet. -->
+  {#if isMobile && sheetOverlays[0] && openDrawer === 'none'}
+    <ExploreOpacitySlider layerId={sheetOverlays[0].id} opacity={sheetOverlays[0].opacity} />
   {/if}
-  <!-- Always mounted: the phone's locate button asks it for the explainer. A shared
+  <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
        link only switches off its arrival behaviour (`auto`). -->
   <ExplorePrivacyNotice
     bind:this={privacy}
