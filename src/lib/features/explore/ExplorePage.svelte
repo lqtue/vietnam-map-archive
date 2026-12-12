@@ -436,8 +436,15 @@
       rightSidebarCollapsed = false;
       void openPane('controls', { selector: '.sb-search-input', focus: true });
     },
+    // Also north-up: the phone has no rotate button, so this is the way back
+    // from a two-finger twist.
     resetView: () =>
-      mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM }),
+      mapStore.setView({
+        lng: SAIGON_CENTER[0],
+        lat: SAIGON_CENTER[1],
+        zoom: SAIGON_DEFAULT_ZOOM,
+        rotation: 0,
+      }),
     locate: locateMe,
   });
 
