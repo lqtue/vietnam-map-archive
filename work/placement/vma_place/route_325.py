@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 import numpy as np
 from scipy.interpolate import LinearNDInterpolator
+from . import reasons
 from .record import Run
 from .series import load
 
-COMPONENT, VERSION = "route-325", "0.3.0"
+COMPONENT, VERSION = "route-325", "0.4.0"      # 0.3: twin witness; 0.4: one reason vocabulary
 from .paths import MW, REPO, W
 P = load("indochine-100k-1st")
 
@@ -161,8 +162,13 @@ def route(R: Run, root: Path, profile: dict) -> None:
             dev = float(np.max(np.hypot(*(auto[good] - ref[good]).T))) if good.any() else None
             harm = dev is not None and dev > 50
         rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm)
-        if sig: to_person[s["name"]] = sig
-        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "twin confirms"} if json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") == "decline" and twin_verdict(s) == "confirm" else {"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {"cell": "frame typed by a person"} if TYPED_ODD.get(s["name"]) == "fixed by typing" else {}))
+        if sig: to_person[s["name"]] = reasons.to_person(sig)
+        else:
+            v = json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict")
+            cell = ("twin confirms" if v == "decline" and twin_verdict(s) == "confirm"
+                    else "typed by a person" if TYPED.get(s["name"]) == "fixed by typing" and v != "fixed"
+                    else "frame typed by a person" if TYPED_ODD.get(s["name"]) == "fixed by typing" else None)
+            placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": cell} if cell else {}), how=reasons.how(cell))
     out = Path(root) / "routing.json"
     out.write_text(json.dumps(dict(placed=placed, to_person=to_person, rows=rows, median_px_per_km=med), indent=1, ensure_ascii=False))
     R.add_output(out, "route", COMPONENT, VERSION)
