@@ -82,10 +82,10 @@ Today the 2nd edition writes reasons such as `S7 …`, `S12 …`, `S10 …` and 
 | `cell checks` | S7, S12, S13, S15 |
 
 - Each `to_person` entry becomes `{"stage": "<first stopping stage in the order above>", "signals": [<old strings, unchanged>]}`.
-- `placed` entries gain `"how": "automatic" | "typed cell" | "typed frame"` (the 1st edition's existing `cell` field
-  decides it; the 2nd edition is always `automatic`).
+- `placed` entries gain `"how": "automatic" | "twin cell" | "typed cell" | "typed frame"` (the 1st edition's existing
+  `cell` field decides it: "twin confirms" -> twin cell; the 2nd edition is always `automatic`). Keep the `cell` field.
 - Update `route_561.gate` and `route_325.gate` to read the new shape (they only count keys and signals).
-- Bump both route `VERSION`s (2nd `0.4.0`, 1st `0.3.0`).
+- Bump both route `VERSION`s (2nd `0.4.0`, 1st `0.4.0`; the 1st is already at `0.3.0` since run v0.11, the twin witness).
 
 **Check B:**
 - Run both editions into `unify-b-*`. For each edition, the set of placed names and the set of to-person names equal
