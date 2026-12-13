@@ -27,3 +27,13 @@ off, so live is not truth. Blind ground points decide.
   the old sheet: crossroads, bridge, temple/church/building, stream fork, hill top, other. Stored as `feature` on each
   point. The first 5 points (Phu-Tinh-Gia (W), Long-Xuyên (E)) have none. Reported by kind; not part of the verdict.
 - Also fixed: a sheet with every slot clicked or given up is marked done (the page crashed on Long-Xuyên (E)).
+
+## Result (13 Dec, scored once; `work/indochine-100k/harm-test-325/score.json`)
+- **PASS.** 30 sheets scored (2 or 3 points each; Phat-Diêm (E) and Dong-Hoi (E) got 1 point, so the reserve took their
+  places), 89 points in all.
+- Harmed sheets: **0 of 30** (one-sided 95% bound 9.5%). No wrong cell.
+- Median error: automatic 130.5 m, live 140.0 m: the automatic placement is 9.5 m better (bar: at most 30 m worse).
+  Largest auto - live: Hué (E) +30 m, Kon-tum (W) +22 m, Phnom-Penh (E) +21 m.
+- Repeats: 8 of 8, 12 to 90 m apart (none over 500 m): the sitting stands.
+- What it supports: on the 1st edition, the automatically placed sheets (development run v0.7, frozen before the draw)
+  are not worse than the live placement on blind ground points. It does not cover the sheets typed by a person (v0.8).

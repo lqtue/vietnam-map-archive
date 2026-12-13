@@ -1,0 +1,699 @@
+{
+ "scored": 30,
+ "one_point": [
+  "Phat-Diêm (E)",
+  "Dong-Hoi (E)"
+ ],
+ "harmed": [],
+ "wrong_cell": [],
+ "median_auto": 130.5,
+ "median_live": 140.0,
+ "median_diff": -9.5,
+ "repeats_m": [
+  90,
+  53,
+  34,
+  24,
+  28,
+  12,
+  13,
+  43
+ ],
+ "verdict": "pass",
+ "sheets": [
+  {
+   "name": "Hué (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 80,
+   "e_live": 50,
+   "per_point": [
+    [
+     113,
+     82
+    ],
+    [
+     80,
+     50
+    ],
+    [
+     15,
+     40
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Kon - tum (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 120,
+   "e_live": 98,
+   "per_point": [
+    [
+     632,
+     603
+    ],
+    [
+     120,
+     98
+    ],
+    [
+     68,
+     87
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phnom - Penh (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 492,
+   "e_live": 471,
+   "per_point": [
+    [
+     492,
+     471
+    ],
+    [
+     405,
+     459
+    ],
+    [
+     2568,
+     2502
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Trang - Bang (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 487,
+   "e_live": 476,
+   "per_point": [
+    [
+     380,
+     407
+    ],
+    [
+     487,
+     476
+    ],
+    [
+     1536,
+     1456
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Mon - Cay (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 127,
+   "e_live": 118,
+   "per_point": [
+    [
+     127,
+     118
+    ],
+    [
+     91,
+     108
+    ],
+    [
+     371,
+     401
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phu - Nho-Quan (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 43,
+   "e_live": 34,
+   "per_point": [
+    [
+     43,
+     34
+    ],
+    [
+     183,
+     141
+    ],
+    [
+     32,
+     22
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Thanh-Ba (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 179,
+   "e_live": 173,
+   "per_point": [
+    [
+     179,
+     134
+    ],
+    [
+     175,
+     173
+    ],
+    [
+     232,
+     191
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Dong-Hoi (E)",
+   "n": 1,
+   "placed": true,
+   "e_auto": 122,
+   "e_live": 116,
+   "per_point": [
+    [
+     122,
+     116
+    ]
+   ]
+  },
+  {
+   "name": "Angkor (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 454,
+   "e_live": 449,
+   "per_point": [
+    [
+     539,
+     563
+    ],
+    [
+     454,
+     449
+    ],
+    [
+     96,
+     75
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Bac - Kan (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 94,
+   "e_live": 94,
+   "per_point": [
+    [
+     94,
+     71
+    ],
+    [
+     160,
+     173
+    ],
+    [
+     53,
+     94
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Tam - Ky (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 135,
+   "e_live": 136,
+   "per_point": [
+    [
+     71,
+     60
+    ],
+    [
+     135,
+     136
+    ],
+    [
+     154,
+     191
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phat-Diêm (E)",
+   "n": 1,
+   "placed": true,
+   "e_auto": 206,
+   "e_live": 213,
+   "per_point": [
+    [
+     206,
+     213
+    ]
+   ]
+  },
+  {
+   "name": "Phnom - Deck (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 163,
+   "e_live": 170,
+   "per_point": [
+    [
+     163,
+     169
+    ],
+    [
+     115,
+     170
+    ],
+    [
+     2669,
+     2648
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phu - Tinh - Gia (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 58,
+   "e_live": 65,
+   "per_point": [
+    [
+     58,
+     91
+    ],
+    [
+     62,
+     56
+    ],
+    [
+     56,
+     65
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Pha-Lane (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 56,
+   "e_live": 63,
+   "per_point": [
+    [
+     56,
+     11
+    ],
+    [
+     551,
+     617
+    ],
+    [
+     28,
+     63
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Cheo - Reo (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 234,
+   "e_live": 242,
+   "per_point": [
+    [
+     96,
+     96
+    ],
+    [
+     551,
+     568
+    ],
+    [
+     234,
+     242
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Rach - Gia (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 124,
+   "e_live": 135,
+   "per_point": [
+    [
+     77,
+     48
+    ],
+    [
+     124,
+     135
+    ],
+    [
+     203,
+     214
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Rach- Gia (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 115,
+   "e_live": 128,
+   "per_point": [
+    [
+     115,
+     128
+    ],
+    [
+     109,
+     128
+    ],
+    [
+     170,
+     193
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phu - Tinh - Gia (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 85,
+   "e_live": 102,
+   "per_point": [
+    [
+     1893,
+     1893
+    ],
+    [
+     85,
+     102
+    ],
+    [
+     30,
+     32
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Viêt- Trì (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 89,
+   "e_live": 106,
+   "per_point": [
+    [
+     89,
+     106
+    ],
+    [
+     30,
+     10
+    ],
+    [
+     150,
+     119
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Krau - Chmar (W)",
+   "n": 2,
+   "placed": true,
+   "e_auto": 160,
+   "e_live": 181,
+   "per_point": [
+    [
+     150,
+     162
+    ],
+    [
+     170,
+     200
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "My - Tho (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 116,
+   "e_live": 140,
+   "per_point": [
+    [
+     237,
+     262
+    ],
+    [
+     116,
+     140
+    ],
+    [
+     106,
+     93
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Long - Xuyën (E)",
+   "n": 2,
+   "placed": true,
+   "e_auto": 134,
+   "e_live": 160,
+   "per_point": [
+    [
+     147,
+     164
+    ],
+    [
+     120,
+     155
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Yên-Bay (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 70,
+   "e_live": 98,
+   "per_point": [
+    [
+     130,
+     138
+    ],
+    [
+     35,
+     13
+    ],
+    [
+     70,
+     98
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Phong - Thô (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 516,
+   "e_live": 548,
+   "per_point": [
+    [
+     197,
+     183
+    ],
+    [
+     516,
+     548
+    ],
+    [
+     608,
+     649
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Kompong Thom (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 107,
+   "e_live": 140,
+   "per_point": [
+    [
+     93,
+     139
+    ],
+    [
+     107,
+     140
+    ],
+    [
+     270,
+     261
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Kon - tum (E)",
+   "n": 2,
+   "placed": true,
+   "e_auto": 614,
+   "e_live": 649,
+   "per_point": [
+    [
+     1033,
+     1069
+    ],
+    [
+     196,
+     228
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Long - Xuyën (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 396,
+   "e_live": 434,
+   "per_point": [
+    [
+     82,
+     126
+    ],
+    [
+     637,
+     634
+    ],
+    [
+     396,
+     434
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Tu - Lê (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 63,
+   "e_live": 101,
+   "per_point": [
+    [
+     61,
+     101
+    ],
+    [
+     63,
+     78
+    ],
+    [
+     196,
+     160
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Pak-Hin-Boun (E)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 782,
+   "e_live": 826,
+   "per_point": [
+    [
+     1364,
+     1279
+    ],
+    [
+     349,
+     292
+    ],
+    [
+     782,
+     826
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Cam- Ranh (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 566,
+   "e_live": 621,
+   "per_point": [
+    [
+     213,
+     233
+    ],
+    [
+     837,
+     797
+    ],
+    [
+     566,
+     621
+    ]
+   ],
+   "harm": false
+  },
+  {
+   "name": "Hai -Phong (W)",
+   "n": 3,
+   "placed": true,
+   "e_auto": 294,
+   "e_live": 417,
+   "per_point": [
+    [
+     3723,
+     3837
+    ],
+    [
+     60,
+     63
+    ],
+    [
+     294,
+     417
+    ]
+   ],
+   "harm": false
+  }
+ ]
+}

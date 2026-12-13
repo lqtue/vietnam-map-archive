@@ -48,6 +48,36 @@ def draw():
     print("population", len(pop), "excluded", len(earlier & set(ids)))
     for i, s in enumerate(order[:N], 1): print(i, ids[s])
 
+def score():
+    """Once, after the sitting. Rule: docs/research/harm-test-325.md. Sheets with at least 2 points are scored."""
+    import numpy as np
+    from scipy.interpolate import LinearNDInterpolator
+    sys.path.insert(0, str(REPO / "work/placement")); from vma_place import route_325 as RT
+    P = json.loads((W / "points.json").read_text()); S = RT.sheets(); sh = np.array(RT.P["shift_m"])
+    R = json.loads(RUN.read_text()); rows = []
+    for sid, v in P["sheets"].items():
+        s = S[sid]; f, ok = RT.place(s); pix = np.array([q["pixel"] for q in v["pairs"]], float)
+        if len(pix) == 0: continue
+        modern = RT.bonne(np.array([[q["modern"][1], q["modern"][0]] for q in v["pairs"]]))
+        e_live = np.hypot(*(modern - LinearNDInterpolator(s["px"], s["ground"])(pix)).T)
+        e_auto = np.hypot(*(modern - (f(pix) + sh)).T)
+        rows.append(dict(name=v["name"], n=len(pix), placed=v["name"] in R["placed"], e_auto=round(float(np.median(e_auto))), e_live=round(float(np.nanmedian(e_live))),
+                         per_point=[[round(float(a)), round(float(b))] for a, b in zip(e_auto, e_live)]))
+    sc = [r for r in rows if r["n"] >= 2]
+    for r in sc: r["harm"] = r["e_auto"] - r["e_live"] > 50 or r["e_auto"] > 5000
+    harmed = [r["name"] for r in sc if r["harm"]]; wrong = [r["name"] for r in sc if r["e_auto"] > 5000]
+    d = float(np.median([r["e_auto"] for r in sc]) - np.median([r["e_live"] for r in sc]))
+    rep = [float(np.hypot(*(RT.bonne([[a["modern"][1], a["modern"][0]]]) - RT.bonne([[P["sheets"][x[0]]["pairs"][x[1]]["modern"][1], P["sheets"][x[0]]["pairs"][x[1]]["modern"][0]]]))[0])) for a, x in ((a, a["of"]) for a in P["repeat_done"])]
+    void = sum(x > 500 for x in rep) > 2
+    verdict = "VOID" if void else ("KILL" if len(harmed) >= 4 or wrong else ("pass" if len(harmed) <= 1 and d <= 30 else "FAIL"))
+    out = dict(scored=len(sc), one_point=[r["name"] for r in rows if r["n"] < 2], harmed=harmed, wrong_cell=wrong,
+               median_auto=float(np.median([r["e_auto"] for r in sc])), median_live=float(np.median([r["e_live"] for r in sc])), median_diff=round(d, 1),
+               repeats_m=[round(x) for x in rep], verdict=verdict, sheets=sorted(rows, key=lambda r: r["e_auto"] - r["e_live"], reverse=True))
+    (W / "score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k != "sheets"}, indent=1, ensure_ascii=False))
+    for r in out["sheets"][:8]: print(r["name"], r["n"], "auto", r["e_auto"], "live", r["e_live"])
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "draw": draw()
@@ -60,4 +90,5 @@ if __name__ == "__main__":
                 if len(a) > 2: a = a[:2] + a[3:]
                 return _g(*a, **k)
             socket.getaddrinfo = _v4
-        adapt(); {"fetch": B.fetch, "serve": B.serve}[c]()
+        if c == "score": score()
+        else: adapt(); {"fetch": B.fetch, "serve": B.serve}[c]()
