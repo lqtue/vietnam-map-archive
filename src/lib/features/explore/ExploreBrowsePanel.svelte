@@ -24,6 +24,7 @@
   import { fetchMapSeries } from '$lib/data/maps/service';
   import type { MapListItem, MapSeries } from '$lib/data/maps/types';
   import { buildSeriesRows } from './seriesRows';
+  import { passYear } from '$lib/features/shared/catalogFilters';
   import type { SeriesRow } from './seriesRows';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { replaceState } from '$app/navigation';
@@ -85,7 +86,8 @@
   // or none, so "Find maps here" always lands on an answer.
   let root: HTMLDivElement;
   let placeShown = false;
-  let placeOpen = false;
+  /** Bound by the rail: while open, the timeline draws this place's years. */
+  export let placeOpen = false;
   let savedShown = false;
   $: if (placeAsk) showPlace();
   async function showPlace() {
@@ -217,6 +219,10 @@
   // out of reach here, so there the list keeps its full counts.
   const results = engine.results;
   const selected = engine.selected;
+  // The year range narrows this place's list too (owner, 13 Dec: one timeline for both).
+  $: placeRows = compact ? placeMaps.filter((m) => passYear(m, $selected)) : placeMaps;
+  const { total: engineTotal, results: engineResults } = engine;
+  $: allCount = engine.pagination ? $engineTotal.maps : $engineResults.length;
   const mapsReady = engine.mapsReady;
   const seriesCounts = engine.seriesCounts ?? writable<Record<string, number>>({});
   // The phone's Series pane lists every survey: a word typed in Search maps would
@@ -371,10 +377,16 @@
       <details class="place" bind:open={placeOpen}>
         <summary>
           <strong class="title">{$t('Maps of this place')}</strong>
-          {#if placeMaps.length}<span class="place-count">{placeMaps.length}</span>{/if}
+          {#if placeMaps.length}<span class="place-count"
+              >{placeRows.length === placeMaps.length
+                ? placeMaps.length
+                : $t('{N} of {M}', { N: placeRows.length, M: placeMaps.length })}</span
+            >{/if}
         </summary>
-        {#if placeMaps.length}
-          <ArchiveMapRows rows={placeMaps} on:pick on:remove />
+        {#if placeRows.length}
+          <ArchiveMapRows rows={placeRows} on:pick on:remove />
+        {:else if placeMaps.length}
+          <p class="empty-state">{$t('None in these years.')}</p>
         {:else if placeLoading}
           <p class="empty-state">{$t('Loading…')}</p>
         {:else if placeFailed}
@@ -390,52 +402,65 @@
       </details>
     {/if}
 
-    <ul class="series">
-      {#each visibleSeries as s (s.key)}
-        {@const on = seriesOn.has(s.ref.mapId)}
-        <li>
-          <button
-            type="button"
-            class="series-row"
-            class:is-on={on}
-            class:compact
-            aria-pressed={on}
-            title={compact ? `${s.name} — ${s.label}${s.note ? ` · ${s.note}` : ''}` : undefined}
-            on:click={() => toggleRow(s)}
-          >
-            <span class="series-mark" aria-hidden="true">{on ? '✓' : '+'}</span>
-            <span class="series-text">
-              <span class="series-name">{s.name}</span>
-              <span class="series-note"
-                >{compact ? s.note || s.label : `${s.label}${s.note ? ` · ${s.note}` : ''}`}</span
-              >
-            </span>
-            {#if compact}
-              <span class="series-count"
-                >{filtering
-                  ? $t('{N} of {M}', { N: matchCount.get(s.key) ?? 0, M: s.sheetCount })
-                  : s.sheetCount}</span
-              >
-            {/if}
-          </button>
-          <!-- Beside the toggle, never inside it: the row is a button that puts
+    <!-- Desktop rail: the surveys fold into one row (owner, 13 Dec: they took the panel).
+         Open while one is on the map or a search narrows them. -->
+    <details
+      class="series-fold place"
+      class:compact
+      open={!compact || filtering || seriesOn.size > 0}
+      hidden={!visibleSeries.length}
+    >
+      <summary>
+        <strong class="title">{$t('Series')}</strong>
+        <span class="place-count">{visibleSeries.length}</span>
+      </summary>
+      <ul class="series">
+        {#each visibleSeries as s (s.key)}
+          {@const on = seriesOn.has(s.ref.mapId)}
+          <li>
+            <button
+              type="button"
+              class="series-row"
+              class:is-on={on}
+              class:compact
+              aria-pressed={on}
+              title={compact ? `${s.name} — ${s.label}${s.note ? ` · ${s.note}` : ''}` : undefined}
+              on:click={() => toggleRow(s)}
+            >
+              <span class="series-mark" aria-hidden="true">{on ? '✓' : '+'}</span>
+              <span class="series-text">
+                <span class="series-name">{s.name}</span>
+                <span class="series-note"
+                  >{compact ? s.note || s.label : `${s.label}${s.note ? ` · ${s.note}` : ''}`}</span
+                >
+              </span>
+              {#if compact}
+                <span class="series-count"
+                  >{filtering
+                    ? $t('{N} of {M}', { N: matchCount.get(s.key) ?? 0, M: s.sheetCount })
+                    : s.sheetCount}</span
+                >
+              {/if}
+            </button>
+            <!-- Beside the toggle, never inside it: the row is a button that puts
              the survey on the map, and a nested anchor would be invalid markup
              and would swallow that tap. This goes to the survey's coverage
              page, which is where its unheld sheets are — the ones the map
              cannot show, because we do not have them. -->
-          {#if s.seriesKey}
-            <a
-              class="series-info"
-              href="/catalog/series/{encodeURIComponent(s.seriesKey)}"
-              title={$t('All sheets in this survey')}
-              aria-label="{$t('All sheets in this survey')}: {s.name}"
-            >
-              <span aria-hidden="true">›</span>
-            </a>
-          {/if}
-        </li>
-      {/each}
-    </ul>
+            {#if s.seriesKey}
+              <a
+                class="series-info"
+                href="/catalog/series/{encodeURIComponent(s.seriesKey)}"
+                title={$t('All sheets in this survey')}
+                aria-label="{$t('All sheets in this survey')}: {s.name}"
+              >
+                <span aria-hidden="true">›</span>
+              </a>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </details>
 
     {#if visibleMatches.length && !typing}
       <div class="head">
@@ -467,18 +492,29 @@
         on:retry={() => dispatch('retryCoverage')}
       />{/if}
 
-    <ArchiveBrowser
-      sortRows={byYear}
-      search={engine}
-      {showFilters}
-      showLabels={false}
-      on:pick
-      on:remove
-    />
+    <details class="all-fold place" class:compact open>
+      <summary>
+        <strong class="title">{$t('All maps')}</strong>
+        <span class="place-count">{allCount}</span>
+      </summary>
+      <ArchiveBrowser
+        sortRows={byYear}
+        search={engine}
+        {showFilters}
+        showLabels={false}
+        on:pick
+        on:remove
+      />
+    </details>
   {/if}
 </div>
 
 <style>
+  /* Phones list the surveys and the archive in their own panes: no fold there, the heading hides. */
+  .series-fold:not(.compact) > summary,
+  .all-fold:not(.compact) > summary {
+    display: none;
+  }
   .series {
     list-style: none;
     margin: 0;

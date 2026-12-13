@@ -32,6 +32,11 @@
   /** Draw the search box. /catalog turns it off: its own field is the page's
    *  `.sb-search.is-page`, at the top of the page above everything. */
   export let showSearch = true;
+  /** Decade counts to draw instead of the corpus's: /explore passes the place's own while
+   *  "Maps of this place" is open (owner, 13 Dec). The range still sets the shared year filter. */
+  export let bins: { decade: number; count: number }[] | null = null;
+  /** The field's prompt; blank takes "Search maps…". */
+  export let placeholder = '';
   /**
    * The surveys offerable as a filter, `{ value: maps.series_key, label }`.
    *
@@ -161,8 +166,9 @@
   }
 
   /** The timeline's first and last year, for the From / To placeholders. */
-  $: yearBounds = $yearBins.length
-    ? [$yearBins[0].decade, $yearBins[$yearBins.length - 1].decade + 9]
+  $: shownBins = bins ?? $yearBins;
+  $: yearBounds = shownBins.length
+    ? [shownBins[0].decade, shownBins[shownBins.length - 1].decade + 9]
     : ['', ''];
 
   /** The "+ Filter" menu: a native <details>, closed after a pick or a click outside it. */
@@ -192,7 +198,13 @@
   }}
 />
 
-<FilterBar bind:query={$query} placeholder={$t('Search maps…')} {showSearch} {phone} flat>
+<FilterBar
+  bind:query={$query}
+  placeholder={placeholder || $t('Search maps…')}
+  {showSearch}
+  {phone}
+  flat
+>
   <svelte:fragment slot="before">
     {#if phone && !searchOnly}
       <button
@@ -326,11 +338,11 @@
     {/if}
   </div>
   <svelte:fragment slot="more">
-    {#if $yearBins.length && !searchOnly}
+    {#if shownBins.length && !searchOnly}
       <div class="timeline-row">
         <YearTimeline
           {phone}
-          bins={$yearBins}
+          bins={shownBins}
           from={yFrom}
           to={yTo}
           on:change={(e) => setYears(...e.detail)}

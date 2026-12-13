@@ -5,17 +5,18 @@
   draggable splitter and persisted weights):
 
     ┌ Explore ──────────────────── ⇤ ┐
-    │ ⌕ Search a place or coordinates… │  PlaceSearchBar (the map, not the archive)
-    │ ⌕ Search maps…            ▽ 2    │  one ArchiveFilters (phone's row), shared
+    │ ⌕ Search maps or places…  ▽ 2    │  one ArchiveFilters (phone's row), shared
+    │ ⌖ Find "hue" as a place          │  only while typing; one Nominatim call on click
     │ ▁▂▅▇▅▂▁  1859 – 1976   Clear     │  two-handle timeline
     │ ( All )  ( On the map 3 )        │  .sb-pill strip, as the right rail
     │ …the archive, or the layer stack… │
     └──────────────────────────────────┘
 
-  The place search is here, not in the right rail: it takes the map somewhere
-  and is not about the sheet. It stays above "Search maps…" and says what it
-  finds in its own placeholder. The filter row is the phone's (`phone` on
-  ArchiveFilters): a funnel button with a count, and the two-handle timeline.
+  One field for maps and places (owner, 13 Dec: two search boxes read as the
+  same thing). Typing narrows the archive at no cost; the row under it asks the
+  place search (Nominatim) only when clicked, and a pick moves the map and
+  clears the field. The filter row is the phone's (`phone` on ArchiveFilters):
+  a funnel button with a count, and the two-handle timeline.
 
   The rail owns the search engine so both tabs answer to the same query: the
   All tab hands it to `ArchiveBrowser`, and the On the map tab narrows the layer
@@ -39,7 +40,8 @@
   import type { SeriesRef } from '$lib/map/stores/layersStore';
   import { layersStore } from '$lib/map/stores/layersStore';
   import ArchiveFilters from '$lib/features/shared/ArchiveFilters.svelte';
-  import PlaceSearchBar from '$lib/features/shared/PlaceSearchBar.svelte';
+  import LocationSearch from '$lib/ui/LocationSearch.svelte';
+  import { decadeBins } from '$lib/features/shared/catalogFilters';
   import Tabs from '$lib/ui/Tabs.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
   import SidebarCard from '$lib/features/shared/SidebarCard.svelte';
@@ -69,7 +71,6 @@
       zoom?: number;
       bbox?: [number, number, number, number];
     };
-    clearPlace: void;
   }>();
 
   export let viewMode: ViewMode = 'overlay';
@@ -100,8 +101,6 @@
   /** True while the product tour is pending or open. It sets `tab` itself, per
    *  step, so the auto-switch below must stand aside for it. */
   export let tourActive = false;
-  /** A searched place is marked on the map: the place field offers to clear it. */
-  export let placeMarked = false;
 
   type Tab = 'all' | 'picked';
   const TABS: { key: Tab; label: string }[] = [
@@ -157,6 +156,23 @@
   // Only maps that can be laid on the world — the viewer can overlay nothing
   // else. `requireGeoref` therefore lives here rather than on the browser.
   const { query, selected } = search;
+  $: typed = $query.trim();
+  /** The rail's "Maps of this place" section is open: the timeline draws that place's years. */
+  let placeOpen = false;
+  $: placeBins = decadeBins(placeMaps);
+  let placeAsked = '';
+  function pickPlace(
+    e: CustomEvent<{
+      lat: number;
+      lng: number;
+      label: string;
+      bbox?: [number, number, number, number];
+    }>
+  ) {
+    placeAsked = '';
+    query.set('');
+    dispatch('pickLocation', e.detail);
+  }
   const seriesCounts = search.seriesCounts ?? writable<Record<string, number>>({});
   const picked = createExplorePickedFilter();
   const { ids: pickedFilterIds } = picked;
@@ -215,12 +231,40 @@
   </div>
 
   <div class="sb-rail-filters">
-    <PlaceSearchBar
-      marked={placeMarked}
-      on:pickLocation={(e) => dispatch('pickLocation', e.detail)}
-      on:clearPlace={() => dispatch('clearPlace')}
+    <!-- One field for maps and places (owner, 13 Dec: two search boxes confused).
+         Typing filters the archive, free; a place is looked up (Nominatim) only
+         when the reader asks, by the row under the field. -->
+    <ArchiveFilters
+      {search}
+      phone
+      placeholder={$t('Search maps or places…')}
+      bins={placeOpen && placeMaps.length ? placeBins : null}
     />
-    <ArchiveFilters {search} phone />
+    {#if typed}
+      {#if placeAsked === typed}
+        <LocationSearch query={placeAsked} on:pickLocation={pickPlace} />
+      {:else}
+        <button type="button" class="place-ask" on:click={() => (placeAsked = typed)}>
+          <svg
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            ><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle
+              cx="12"
+              cy="10"
+              r="2.5"
+            /></svg
+          >
+          <span>{$t('Find “{Q}” as a place', { Q: typed })}</span>
+        </button>
+      {/if}
+    {/if}
   </div>
 
   <div class="sb-rail-tabs">
@@ -246,6 +290,7 @@
           {coverageError}
           {coveragePage}
           {placeMaps}
+          bind:placeOpen
           {placeLoading}
           {placeFailed}
           {placeAsk}
@@ -285,9 +330,28 @@
 </aside>
 
 <style>
-  /* The place field is PlaceSearchBar's own; the filter row under it is 44px (the phone's), so this one matches. */
-  .sb-rail-filters :global(.psb .sb-search) {
-    min-height: 44px;
-    box-sizing: border-box;
+  .place-ask {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 0.6rem;
+    background: transparent;
+    color: var(--sb-text);
+    border: var(--border-thin);
+    border-radius: var(--radius-sm, 8px);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .place-ask:hover {
+    background: var(--sb-row-hover);
+  }
+  .place-ask span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>

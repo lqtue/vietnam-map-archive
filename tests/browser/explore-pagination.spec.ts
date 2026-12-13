@@ -86,7 +86,7 @@ for (const [total, mobile] of [
       .getByRole('button', { name: 'Previous' })
       .click();
     await expect(browse.getByText('Fixture sheet 0', { exact: true })).toBeVisible();
-    await browse.getByPlaceholder('Search maps…').fill('hue');
+    await browse.getByPlaceholder(/^Search maps/).fill('hue');
     await expect(browse.getByText('Huế rare sheet', { exact: true })).toBeVisible();
     await expect(browse.locator('.amr tbody tr')).toHaveCount(1);
     expect(requests.every((url) => Number(url.searchParams.get('limit')) <= 100)).toBe(true);

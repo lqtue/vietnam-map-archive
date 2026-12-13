@@ -590,6 +590,9 @@ export const vi: Record<string, string> = {
   'Show traced footprints': 'Hiện các nét đã vẽ lại',
   'Hide traced footprints': 'Ẩn các nét đã vẽ lại',
   'Open in Studio': 'Mở trong Studio',
+  'None in these years.': 'Không có bản đồ nào trong các năm này.',
+  'Search maps or places…': 'Tìm bản đồ hoặc địa điểm…',
+  'Find “{Q}” as a place': 'Tìm “{Q}” như một địa điểm',
   'Nothing stacked yet. Pick a map under Find maps.':
     'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tìm bản đồ.',
   '1 map of this place': '1 bản đồ của nơi này',

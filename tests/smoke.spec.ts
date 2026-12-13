@@ -173,7 +173,7 @@ test('a first visit on desktop opens on the featured plan, with no chooser', asy
   await page.goto('/explore');
   await expect(page.locator('.if-name').first()).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  // The place search is the left rail's, not the sheet panel's; the locate button is the map's.
+  // One rail field searches maps and places (13 Dec); the locate button is the map's.
   await expect(page.locator('aside.sb-rail').first().getByRole('searchbox').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Your location' })).toBeVisible();
 });
