@@ -15,7 +15,7 @@ body{font:15px system-ui;margin:0;padding:12px;background:#f4f4f0;color:#111;hei
  <div class="pane" id="pr"><b>TODAY: <span id="which">satellite</span></b><div class="map" id="now"></div></div>
 </div>
 <div>TODAY moves with the old sheet but sits <b>0.8 to 2 km off</b>: drag TODAY until they match. The number under your mouse is today’s height. Towns: crossroads, bridges, temples, forts. Country: stream forks, hill tops, bends of a border. Not river bends that may have moved.<br>
-After clicking the OLD SHEET, press <span class="k">1</span> crossroads <span class="k">2</span> bridge <span class="k">3</span> temple/church/building <span class="k">4</span> stream fork <span class="k">5</span> hill top <span class="k">6</span> other, then click TODAY.<br>
+Optional, after clicking the OLD SHEET: <span class="k">1</span> crossroads <span class="k">2</span> bridge <span class="k">3</span> temple/church/building <span class="k">4</span> stream fork <span class="k">5</span> hill top <span class="k">6</span> other, then click TODAY.<br>
 <span class="k">u</span> undo · <span class="k">n</span> show another spot · <span class="k">e</span> this whole red box is empty · <span class="k">h</span> skip this box: hard to find ·
 <span class="k">x</span> cannot find more on this sheet · <span class="k">s</span> satellite / contour map / street map / relief</div>
 <script>
@@ -71,7 +71,7 @@ function say(){
  $('pl').className='pane'+(!r&&!pick?' on':'');$('pr').className='pane'+(r||pick?' on':'');
  $('do').textContent=r?'Find the red circle’s spot on TODAY and click it':pick?'Now click the SAME thing on TODAY (right)':
    `Click something inside the red box (${S.quarter.quarter}) on the OLD SHEET`;
- if(pick&&!r)$('do').textContent=feat?`${FEAT[feat]}: now click the SAME thing on TODAY (right)`:'What is it? press 1 crossroads · 2 bridge · 3 temple/church/building · 4 stream fork · 5 hill top · 6 other';
+ if(pick&&!r)$('do').textContent=feat?`${FEAT[feat]}: now click the SAME thing on TODAY (right)`:'Now click the SAME thing on TODAY (right)  (optional: 1-6 = kind)';
 }
 A.on('click',e=>{
  if(!S||S.stage!='click')return;
@@ -81,7 +81,6 @@ A.on('click',e=>{
 B.on('click',async e=>{
  if(!S||S.stage=='end'||S.stage=='missing')return;
  if(S.stage=='click'&&!pick){$('msg').textContent='click the old sheet first';return}
- if(S.stage=='click'&&!feat){$('msg').textContent='press 1-6 for the kind of feature first';return}
  const modern=[e.latlng.lat,e.latlng.lng], a={do:'point',modern,xy:pick,feature:S.stage=='click'?FEAT[feat]:null};S.stage=='click'&&(pick=null,feat=null);
  dot(gb,e.latlng,'#00c8ff');await post(a);setTimeout(load,350);
 });
