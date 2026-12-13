@@ -824,6 +824,16 @@
 
         <div class="sc-item">
           <div class="sc-item-head">
+            <code class="sc-code">ThemeGlyph</code>
+            <span class="sc-role">
+              The sun / moon of the theme switch: in the bar on a wide screen, at the top of the
+              phone menu. Shown in the bar above.
+            </span>
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
             <code class="sc-code">NavBar</code> ·
             <code class="sc-code">EditorialFooter</code>
             <span class="sc-role">
