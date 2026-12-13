@@ -401,7 +401,7 @@
     gap: 0.4rem;
     padding: 0.35rem 0.6rem;
     background: var(--color-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     font-family: var(--font-family-base);
     font-size: 0.8rem;
@@ -472,7 +472,7 @@
     height: 2rem;
     flex-shrink: 0;
     background: var(--color-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     color: var(--color-text);
     cursor: pointer;
@@ -579,7 +579,7 @@
     flex-direction: column;
     gap: 4px;
     background: none;
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
     padding: 6px 8px;
     cursor: pointer;

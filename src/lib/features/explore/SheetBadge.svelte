@@ -126,7 +126,7 @@
     max-width: 100%;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-md);
     overflow: hidden;
   }
@@ -153,10 +153,10 @@
     cursor: default;
   }
   .step:first-child {
-    border-right: var(--border-thin);
+    border-right: var(--border-hair);
   }
   .step:last-child {
-    border-left: var(--border-thin);
+    border-left: var(--border-hair);
   }
   .name {
     min-width: 0;

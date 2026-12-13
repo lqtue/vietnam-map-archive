@@ -284,7 +284,7 @@
   }
   .drawer-stack.open .drawer-body {
     max-height: 60vh;
-    border-top-width: 2px;
+    border-top-width: 1px;
   }
   .drawer-stack.open.is-expanded .drawer-body {
     max-height: 90vh;
@@ -333,7 +333,7 @@
     flex-direction: row;
     height: var(--tab-h);
     background: var(--color-white);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
   .drawer-tab {
     flex: 1 1 0;
@@ -381,7 +381,6 @@
     background: var(--color-bg);
     color: var(--color-text);
     border: none;
-    border-top: 2px solid var(--color-border);
     font: inherit;
     font-family: var(--font-family-base);
     font-weight: var(--font-bold);
@@ -395,7 +394,7 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     background: var(--color-bg);
-    border-top: 2px solid var(--color-border);
+    border-top: var(--border-hair);
     padding: var(--space-2) var(--space-3) var(--space-3);
   }
   .quick-title {

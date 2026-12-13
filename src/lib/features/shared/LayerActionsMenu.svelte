@@ -207,7 +207,7 @@
     padding: 0.3rem;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-sm);
   }

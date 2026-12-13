@@ -124,6 +124,8 @@
      ======================================== */
   --border-thick: 3px solid var(--color-border);
   --border-thin: 2px solid var(--color-border);
+  /* Controls that sit on the map or in the bar: a hairline, so the map leads (owner, 13 Dec). */
+  --border-hair: 1px solid var(--color-border);
 
   /* The offset shadow is the one piece of chrome the plate-tone pass left
      alone. It keeps its shape — a hard offset, no blur, which on a sheet reads

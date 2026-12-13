@@ -58,7 +58,7 @@
     height: 36px;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: 18px;
     font-size: var(--text-sm);
   }
