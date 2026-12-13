@@ -10,9 +10,7 @@ from .record import Run
 from .series import load
 
 COMPONENT, VERSION = "route-325", "0.3.0"
-REPO = Path(__file__).resolve().parents[3]
-W = REPO / "work/indochine-100k"
-MAIN = Path("/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k")
+from .paths import MW, REPO, W
 P = load("indochine-100k-1st")
 
 def _tr():
@@ -45,7 +43,7 @@ def sheets():
     for a in json.loads((W / P["corners"].get("file", "corner-audit-325/audit.json")).read_text()):
         audit.setdefault(a["sid"], {})[a["c"]] = a
     cat = {}
-    for f in json.loads((MAIN / "grid-325/halves.geojson").read_text())["features"]:
+    for f in json.loads((MW / "grid-325/halves.geojson").read_text())["features"]:
         if not f.get("geometry"): continue
         ring = np.array(f["geometry"]["coordinates"][0][:4]); m = bonne(ring)
         for mid in f["properties"]["map_ids"]:
@@ -130,25 +128,13 @@ def checks(s, ok, med_ppk):
     return sig
 
 def run(root: Path) -> Run:
-    R = Run(root)
-    for p, role in ((W / "first-325/live-after-write-2026-12-07.json", "reference (live, Tuệ's corners)"),
-                    (W / P["corners"].get("file", "corner-audit-325/audit.json"), "corners: " + P["corners"]["source"]),
-                    (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
-                    (W / "grid-test-325/points.json", "blind points"),
-                    (TYPED_F, "corner values typed by a person (type-cells-325)"),
-                    (TYPED_ODD_F, "frame values of odd sheets typed by a person (type-odd-325)"),
-                    (TWIN_F, "twin check against the 2nd edition (twin-check-325)")):
-        R.add_input(p, role)
-    from . import stage                     # PACKAGE step 4: the corner model and the cell step run as stages
-    MAIN_CO = Path.home() / "Work/Projects/vietnam-map-archive"
-    TRAIN_PY = str(MAIN_CO / "work/ocr/.venv-train/bin/python")
-    MD = W / "corner-audit-325/model-v2"
-    stage.script(R, "corners-model", "corner-finder-v2", REPO / "scripts/indochine100k/corner_model_test_325.py", REPO,
-                 [MD / "corners-all.json"], [REPO, MAIN_CO], [str(MD / "train-data"), "all"], python=TRAIN_PY)
-    stage.script(R, "cell", "reader-v11-sibling", Path(__file__).with_name("cell_325.py"), REPO, [CELLS], [REPO, MAIN_CO], ["gpu"])
-    # a person's typed values (saved answers) scored by their rules: docs/research/type-cells-325.md, type-odd-325.md
-    stage.script(R, "typed-cells", "type-cells-325-amended", REPO / "scripts/indochine100k/km_type_score_325.py", REPO, [TYPED_F], [REPO], [])
-    stage.script(R, "typed-odd", "type-odd-325", REPO / "scripts/indochine100k/km_type_odd_325.py", REPO, [TYPED_ODD_F], [REPO], ["score"])
+    """Old entry point: the one runner with this series' profile."""
+    from . import pipeline
+    return pipeline.run(root, P)
+
+
+def route(R: Run, root: Path, profile: dict) -> None:
+    """After the stages: load the typed scores, check every sheet, write routing.json. The pipeline saves the record."""
     global TYPED, TYPED_ODD
     TYPED = json.loads(TYPED_F.read_text())["sheets"]; TYPED_ODD = json.loads(TYPED_ODD_F.read_text())["sheets"]
     S = sheets(); placed = {}; to_person = {}
@@ -179,8 +165,7 @@ def run(root: Path) -> Run:
         else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "twin confirms"} if json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") == "decline" and twin_verdict(s) == "confirm" else {"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {"cell": "frame typed by a person"} if TYPED_ODD.get(s["name"]) == "fixed by typing" else {}))
     out = Path(root) / "routing.json"
     out.write_text(json.dumps(dict(placed=placed, to_person=to_person, rows=rows, median_px_per_km=med), indent=1, ensure_ascii=False))
-    R.add_output(out, "route", COMPONENT, VERSION); R.save()
-    return R
+    R.add_output(out, "route", COMPONENT, VERSION)
 
 def blind(rows: dict, S=None) -> dict:
     """Blind check (PLAN-325): median ground error on the blind sheets placed and not routed, auto vs reference."""
