@@ -843,17 +843,19 @@
     gpsActive = true;
     if (isMobile || !asked) requestTour();
   }
-  /** The plan a first-time phone visitor sees already on the map (by slug, so no id is kept here). */
-  const FEATURED_SLUG = 'do-thanh-sai-gon';
+  /** The plan a first visitor sees already on the map: Đô thành Sài Gòn, 1959. By id, because a
+   *  slug can be re-minted (migration 129 did) and the id cannot. */
+  const FEATURED_ID = '34d4edb2-f7df-4c47-a65a-f6b471400396';
   /**
    * A phone's cold start: a bare modern basemap shows nothing the archive holds,
    * so open on one plan, centred where chooseShowAll put the camera. Only for a
    * visitor with no link, no camera in the URL and no stack saved from before —
-   * and it is not a choice, so it writes no `?map=` and is not tallied as an open.
+   * and it is not a choice, so it is not tallied as an open. It does write `?map=`, like any
+   * sheet on top, so the address names what is on screen.
    */
   async function openFeaturedSheet() {
     if (hasDeeplink || hasSavedLayers() || hasHashCamera(location.hash)) return;
-    const map = await runtime.ensure(FEATURED_SLUG);
+    const map = await runtime.ensure(FEATURED_ID);
     // The visitor may have picked something while it loaded.
     if (map && $layersStore.overlays.length === 0) addMapOverlay(map);
   }
