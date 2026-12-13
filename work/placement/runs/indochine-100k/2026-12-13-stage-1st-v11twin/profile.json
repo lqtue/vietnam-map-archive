@@ -1,0 +1,60 @@
+{
+ "series": "indochine-100k-1st",
+ "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
+ "status": "development: v0.10 = v0.9 plus frame values of 21 odd sheets typed by a person; 188 placed",
+ "grid": {
+  "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
+  "cell_km": [
+   37.5,
+   50.0
+  ],
+  "false_origin_km": [
+   700.0,
+   1000.0
+  ],
+  "false_origin_sheets": [
+   "Borikhane (W)",
+   "Borikhane (E)",
+   "Battambang (E)",
+   "Battambang (W)"
+  ]
+ },
+ "shift_m": [
+  514.0,
+  -27.0
+ ],
+ "compare_shift_m": [
+  480.0,
+  -26.0
+ ],
+ "readers": {
+  "margin": false,
+  "assembly_diagram": false,
+  "ticks": false,
+  "corner_values": "local reader v11 (km_reader11_325: v10 on all four corners + the sibling half supplies the up value when the half's own print gives the across value; 0 of all plants incl. W/E swaps, 157 of 196 fixed; development). Before: local reader v10 on all four corners (km_reader10_325: v9b + bottom corners + strict K look-alikes; passes the plant check amended after results (Kralanh (W), Pnom Koulen (E) skipped, both confirmed misfiled by a blind look), 149 of 196 fixed; development); before: v9b (km_reader9b_325 = v6 pooled axes + printed longitude fixes the across sign in the mirror zone; development, passes 0 planted wrong cells, same 120 of 196 sheets fixed on run v4); v5 base (km_reader5_325; development: 0 of 2,676 planted wrong cells, 61% fixed; v3 passed the fresh blind test but accepts ~0.4% of wrong cells); GPU texts from Colab; cell step vma_place.cell_325"
+ },
+ "corners": {
+  "source": "corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)",
+  "min_corners": 2,
+  "two_corner_fallback": "similarity, untested",
+  "file": "corner-audit-325/model-v2/corners-all.json"
+ },
+ "checks": {
+  "S3_min_corners": 2,
+  "S10_opposite_sides_pct": 0.45,
+  "S11b_shape_vs_record_pct": 2.0,
+  "S11b_pixel_aspect": 1.0055,
+  "S14_px_per_km_vs_median_pct": 2.0,
+  "S15_reader_cell": "route unless v5 fixes the catalogue cell",
+  "S14_scan_px_per_km": [
+   117.9,
+   121.5
+  ],
+  "S14_note": "amended 12 Dec after seeing run v0.3 (Tuệ's ok): two scan batches, pass within 2% of either"
+ },
+ "frozen_at": {
+  "plan": "0469b709"
+ },
+ "runner": "vma_place.route_325:run",
+ "gate": "route-325"
+}

@@ -9,7 +9,7 @@ from scipy.interpolate import LinearNDInterpolator
 from .record import Run
 from .series import load
 
-COMPONENT, VERSION = "route-325", "0.2.0"
+COMPONENT, VERSION = "route-325", "0.3.0"
 REPO = Path(__file__).resolve().parents[3]
 W = REPO / "work/indochine-100k"
 MAIN = Path("/Users/airm1/Work/Projects/vietnam-map-archive/work/indochine-100k")
@@ -77,11 +77,30 @@ TYPED = json.loads(TYPED_F.read_text())["sheets"] if TYPED_F.exists() else {}
 TYPED_ODD_F = W / "km-type-odd-325/score.json"                  # docs/research/type-odd-325.md: frame values typed by a person
 TYPED_ODD = json.loads(TYPED_ODD_F.read_text())["sheets"] if TYPED_ODD_F.exists() else {}
 
+TWIN_F = W / "twin-check-325.json"                                # docs/research/cell-rule-corpus.md: twin witness
+
+def twin_verdict(s):
+    """The 2nd-edition twin on the catalogue cell: confirm only if it beats every scored-required neighbour."""
+    if not TWIN_F.exists() or not s.get("record_nw"): return "silent"
+    r = json.loads(TWIN_F.read_text()).get(s["name"])
+    if not r: return "silent"
+    ci = round((s["record_nw"][0] * 1000 - s["rect"]["NW"][0]) / 37500); cj = round((s["record_nw"][1] * 1000 - s["rect"]["NW"][1]) / 50000)
+    if abs(ci) > 1 or abs(cj) > 1: return "silent"
+    sc = {k: v["score"] for k, v in r["cands"].items() if v["score"] is not None}
+    key = f"{ci},{cj}"
+    nb = [f"{a},{b}" for a in (ci - 1, ci, ci + 1) for b in (cj - 1, cj, cj + 1) if (a, b) != (ci, cj) and abs(a) <= 1 and abs(b) <= 1]
+    if key not in sc or any(k not in sc for k in nb): return "silent"
+    if all(sc[key] > sc[k] for k in nb): return "confirm"
+    return "contradict" if any(sc[k] > sc[key] for k in nb) else "silent"
+
 def checks(s, ok, med_ppk):
     sig = []
     if CELLS.exists():
         v = json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict", "decline")
+        tw = twin_verdict(s)
         if v == "disagree": sig.append("S15 print contradicts catalogue cell")
+        elif tw == "contradict": sig.append("S15 twin contradicts catalogue cell")
+        elif v == "decline" and tw == "confirm": pass                 # the twin confirms what the print could not read
         elif v == "odd frame":
             if TYPED_ODD.get(s["name"]) == "contradicts": sig.append("S15 typed print contradicts frame")
             elif TYPED_ODD.get(s["name"]) != "fixed by typing": sig.append("S15 odd frame (off-lattice km)")
@@ -117,7 +136,8 @@ def run(root: Path) -> Run:
                     (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
                     (W / "grid-test-325/points.json", "blind points"),
                     (TYPED_F, "corner values typed by a person (type-cells-325)"),
-                    (TYPED_ODD_F, "frame values of odd sheets typed by a person (type-odd-325)")):
+                    (TYPED_ODD_F, "frame values of odd sheets typed by a person (type-odd-325)"),
+                    (TWIN_F, "twin check against the 2nd edition (twin-check-325)")):
         R.add_input(p, role)
     from . import stage                     # PACKAGE step 4: the corner model and the cell step run as stages
     MAIN_CO = Path.home() / "Work/Projects/vietnam-map-archive"
@@ -156,7 +176,7 @@ def run(root: Path) -> Run:
             harm = dev is not None and dev > 50
         rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm)
         if sig: to_person[s["name"]] = sig
-        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {"cell": "frame typed by a person"} if TYPED_ODD.get(s["name"]) == "fixed by typing" else {}))
+        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "twin confirms"} if json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") == "decline" and twin_verdict(s) == "confirm" else {"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {"cell": "frame typed by a person"} if TYPED_ODD.get(s["name"]) == "fixed by typing" else {}))
     out = Path(root) / "routing.json"
     out.write_text(json.dumps(dict(placed=placed, to_person=to_person, rows=rows, median_px_per_km=med), indent=1, ensure_ascii=False))
     R.add_output(out, "route", COMPONENT, VERSION); R.save()

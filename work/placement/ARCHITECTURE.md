@@ -102,7 +102,7 @@ flowchart LR
   class P per
 ```
 
-**1st edition** (packaged run v0.10, development)
+**1st edition** (packaged run v0.11, development)
 
 ```mermaid
 flowchart LR
@@ -115,12 +115,13 @@ flowchart LR
   D2 -->|"stop: 17"| Q
   B3 --> D3{"Cell checks"}
   D3 -->|pass| B4["Place the sheet"]
-  D3 -->|"cell not read: 50"| T["Typing page"]
+  D3 -->|"print silent, twin confirms: 4"| B4
+  D3 -->|"cell not read: 46"| T["Typing page"]
   T --> D4{"Cell checks on typed values"}
-  D4 -->|"pass: 38"| B5["Place the sheet"]
+  D4 -->|"pass: 34"| B5["Place the sheet"]
   D4 -->|"stop: 12"| Q
-  B4 --> OK1(["Placed automatically: 150"])
-  B5 --> OK2(["Placed from typed values: 38"])
+  B4 --> OK1(["Placed automatically: 154"])
+  B5 --> OK2(["Placed from typed values: 34"])
   classDef step fill:#dbe8f6,stroke:#3c6e9f
   classDef chk fill:#fff2cc,stroke:#b08900
   classDef out fill:#d9ead3,stroke:#38761d
@@ -155,15 +156,15 @@ Stopped: frame checks,To a person,17
 Stopped: cell checks,To a person,15
 ```
 
-**1st edition** (packaged run v0.10, development)
+**1st edition** (packaged run v0.11, development)
 
 ```mermaid
 sankey-beta
-Sheets in the run,Placed automatically,150
-Sheets in the run,Typing page,50
+Sheets in the run,Placed automatically,154
+Sheets in the run,Typing page,46
 Sheets in the run,Stopped: corner check,1
 Sheets in the run,Stopped: frame checks,17
-Typing page,Placed from typed values,38
+Typing page,Placed from typed values,34
 Typing page,Stopped: cell checks,12
 Stopped: corner check,To a person,1
 Stopped: frame checks,To a person,17
@@ -175,8 +176,9 @@ check (drafts), 1 at the corner check, 17 at the frame checks and 15 at the cell
 catalogue-size check, 21 would have been placed wrong and 12 are false flags (in-sample; held out: 19 of 21 caught,
 3.7% false flags).
 
-**1st edition** (run v0.10, development): of 218 sheets in the run, 150 are placed automatically and 38 from typed values
-(20 cells, 18 frames of odd sheets); 30 go to a person: 1 at the corner check, 17 at the frame checks and 12 at the cell
+**1st edition** (run v0.11, development): of 218 sheets in the run, 154 are placed automatically (150 by the print,
+4 where the 2nd-edition twin confirms a cell the print could not read) and 34 from typed values (16 cells, 18 frames of
+odd sheets); 30 go to a person: 1 at the corner check, 17 at the frame checks and 12 at the cell
 checks on typed values (11 contradict the catalogue or the frame, 1 prints no labels). The 11: 3 half-sheet pairs
 exchanged in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in
 `docs/research/holder-report-indochine-100k.md`), Battambang (E) (a false-origin label) and Thakhek (a misprint).

@@ -92,3 +92,11 @@ Frame checks (S3, S6, S10, S11b) still stop a sheet, as today.
 Safe on both editions (0 wrong, 0 of 4,352 planted cells), but **one rule for both is not free**: +4 sheets on the 1st
 edition, −12 on the 2nd. The twin works best as an added witness inside each edition's own rule: on the 1st edition it
 confirms cells the print cannot read (4 sheets off the typing page); on the 2nd edition it adds little. Not wired in yet.
+
+### Wired into the 1st edition (13 Dec, Tuệ: "1"; run v0.11, `runs/indochine-100k/2026-12-13-stage-1st-v11twin`)
+
+`route_325` 0.3.0: where reader v11 declines, a twin confirm (beats every neighbour) gives the cell; a twin contradict
+sends the sheet to a person. The 2nd edition keeps its own rule. Plant check as in step 1 (0 of 1,568).
+Result: 188 placed, 30 to a person (unchanged); 4 sheets now get their cell from the twin instead of typing
+(Plaine des Jarres (W) 39 m and (E) 40 m, Borikhane (W) 23 m and (E) 49 m from live). Placed without a person's typing:
+154 (150 automatic + 4 twin). Gate passes; `verify --all` passes both editions; v0.11 is the reference.
