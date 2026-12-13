@@ -8,7 +8,7 @@ and repeats are blind_561's. Local only; pictures are third-party scans and stay
 import hashlib, json, random, sys
 from pathlib import Path
 HERE = Path(__file__).resolve(); sys.path.insert(0, str(HERE.parent))
-import blind_561 as B
+import blind_harm_325 as B
 REPO = HERE.parents[2]; ROOT = REPO / "work/indochine-100k"; W = ROOT / "harm-test-325"
 RUN = REPO / "work/placement/runs/indochine-100k/2026-12-13-stage-1st-v11/routing.json"
 SEED, N, PORT = "325:harm-test", 30, 8823

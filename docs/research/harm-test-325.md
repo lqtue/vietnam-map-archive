@@ -21,3 +21,9 @@ off, so live is not truth. Blind ground points decide.
 - **Pass:** at most 1 harmed sheet of 30 and median(e_auto) - median(e_live) <= 30 m.
 - **Kill:** 4 or more harmed sheets, or a wrong cell.
 - Otherwise FAIL. Repeats: median repeat distance reported; over 2 of 8 repeats more than 500 m apart voids the sitting.
+
+## Added during the sitting (13 Dec, after 5 points on 2 sheets; Tuệ: "can you track what kind of feature that user click")
+- The page (a copy, `blind_harm_325.py` + `blind_page_harm_325.html`) asks for the kind of feature after the click on
+  the old sheet: crossroads, bridge, temple/church/building, stream fork, hill top, other. Stored as `feature` on each
+  point. The first 5 points (Phu-Tinh-Gia (W), Long-Xuyên (E)) have none. Reported by kind; not part of the verdict.
+- Also fixed: a sheet with every slot clicked or given up is marked done (the page crashed on Long-Xuyên (E)).
