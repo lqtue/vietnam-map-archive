@@ -126,6 +126,11 @@ def run(root: Path) -> Run:
     stage.script(R, "corners-model", "corner-finder-v2", REPO / "scripts/indochine100k/corner_model_test_325.py", REPO,
                  [MD / "corners-all.json"], [REPO, MAIN_CO], [str(MD / "train-data"), "all"], python=TRAIN_PY)
     stage.script(R, "cell", "reader-v11-sibling", Path(__file__).with_name("cell_325.py"), REPO, [CELLS], [REPO, MAIN_CO], ["gpu"])
+    # a person's typed values (saved answers) scored by their rules: docs/research/type-cells-325.md, type-odd-325.md
+    stage.script(R, "typed-cells", "type-cells-325-amended", REPO / "scripts/indochine100k/km_type_score_325.py", REPO, [TYPED_F], [REPO], [])
+    stage.script(R, "typed-odd", "type-odd-325", REPO / "scripts/indochine100k/km_type_odd_325.py", REPO, [TYPED_ODD_F], [REPO], ["score"])
+    global TYPED, TYPED_ODD
+    TYPED = json.loads(TYPED_F.read_text())["sheets"]; TYPED_ODD = json.loads(TYPED_ODD_F.read_text())["sheets"]
     S = sheets(); placed = {}; to_person = {}
     ppks = []
     for sid, s in S.items():

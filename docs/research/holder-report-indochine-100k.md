@@ -17,15 +17,15 @@ and print their labels turned.
 ### 1st edition (series 325)
 | Sheet | CartoMundi fkey | Catalogue cell (x across, km) | Printed | Correct cell | Error | Evidence |
 |---|---|---|---|---|---|---|
-| Phu-Diên (W) | 31923 | -37.5 to 0 | west edge 75 K | -75 to -37.5 | W and E halves exchanged (37.5 km) | corner km labels; grade labels; reader and blind look |
-| Phu-Diên (E) | 31921 | -75 to -37.5 | east edge 0 K | -37.5 to 0 | (pair) | as above |
+| Phu-Diên (W) | 31923 | -37.5 to 0 | (pair contradicts) | -75 to -37.5 | W and E halves exchanged (37.5 km) | corner km reader (disagree) and printed grade labels |
+| Phu-Diên (E) | 31921 | -75 to -37.5 | | -37.5 to 0 | (pair) | as above |
 | Vang-Vieng (W) | 32146 | -337.5 to -300 | | -375 to -337.5 | W and E halves exchanged | as above |
 | Vang-Vieng (E) | 32145 | -375 to -337.5 | | -337.5 to -300 | (pair) | as above |
 | Xieng-Khouang (W) | 31927 | -262.5 to -225 | | -300 to -262.5 | W and E halves exchanged | as above |
 | Xieng-Thouang (E) | 31926 | -300 to -262.5 | | -262.5 to -225 | (pair) | as above |
-| Kralanh (E) | 32060 | -187.5 to -150 | NE 225 K | -262.5 to -225 | 75 km east of its true cell | km labels and grade labels; Tuệ's blind look |
-| Kralanh (W) | 32058 | (as catalogued) | SW 300 K | 75 km west | 75 km | Tuệ's blind look (SW 300, catalogue 225) |
-| Pnom Koulen (E) | 32064 | (as catalogued) | NE 150 K | 75 km east | 75 km | Tuệ's blind look (NE 150, catalogue 225) |
+| Kralanh (E) | 32060 | -187.5 to -150 | NE 225 K | -262.5 to -225 | true cell 75 km west | km labels and grade labels; Tuệ's blind look |
+| Kralanh (W) | 32058 | -225 to -187.5 | SW 300 K | -300 to -262.5 | true cell 75 km west | Tuệ's blind look (SW 300, catalogue 225) |
+| Pnom Koulen (E) | 32064 | -262.5 to -225 | NE 150 K | -187.5 to -150 | true cell 75 km east | Tuệ's blind look (NE 150, catalogue 225) |
 
 ### 2nd edition (series 561)
 | Sheet | Error | Evidence |
@@ -56,5 +56,5 @@ Kralanh is misfiled in both editions in the same way, which suggests the two rec
 
 ## Open before sending
 - Confirm CartoMundi is the right recipient for both series, and the contact. (Tuệ.)
-- Add the 2nd-edition fkeys and catalogue cells.
+- Add the printed values of the three exchanged pairs and the 2nd-edition fkeys and catalogue cells.
 - Decide whether to send page images of the corners (third-party scans; check the reuse terms first).
