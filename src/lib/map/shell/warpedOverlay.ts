@@ -66,11 +66,25 @@ export function observeImageInfoLoads(
   };
 }
 
+/**
+ * Start fetching the Allmaps chunk without making a layer. `/explore` calls this as soon as
+ * it knows a sheet will open, so the library arrives while the sheet's metadata is still on
+ * its way. The one runtime importer stays here: `createWarpedLayer` awaits the same promise.
+ */
+let allmapsModule: Promise<typeof import('@allmaps/openlayers')> | null = null;
+export function preloadWarpedLayer(): Promise<typeof import('@allmaps/openlayers')> {
+  allmapsModule ??= import('@allmaps/openlayers').catch((error) => {
+    allmapsModule = null; // a failed chunk fetch is retried by the next caller
+    throw error;
+  });
+  return allmapsModule;
+}
+
 export async function createWarpedLayer(
   map: Map,
   opts: { zIndex?: number; name?: string } = {}
 ): Promise<WarpedMapLayer> {
-  const { WarpedMapLayer } = await import('@allmaps/openlayers');
+  const { WarpedMapLayer } = await preloadWarpedLayer();
   const layer = new WarpedMapLayer();
   // Upstream marks this method protected, but its WebGL renderer drops the
   // promises it creates. Keep the version-specific compatibility shim here.

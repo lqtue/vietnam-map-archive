@@ -13,11 +13,10 @@
     beside it would sit *behind* the map — invisible and unclickable. Mode
     switching is in NavBar, which is outside the fixed layer.
   */
+  import type { ComponentType } from 'svelte';
   import { page } from '$app/stores';
   import { resolveExploreMode } from '$lib/core/routeModes';
   import ExplorePage from '$lib/features/explore/ExplorePage.svelte';
-  import StudioMode from '$lib/features/annotate/AnnotateMode.svelte';
-  import CreateMode from '$lib/features/stories/editor/CreateMode.svelte';
 
   /* `?mode=annotate` is the name this mode shipped under and is still live in
      share links, bookmarks and the wild, so it stays an alias rather than a
@@ -39,6 +38,22 @@
     },
   } as const;
   $: head = mode === 'studio' ? HEAD.studio : mode === 'story' ? HEAD.story : null;
+
+  /* Studio and Create are whole editors that most visitors never open: their code is fetched
+     when the address asks for one, not with the viewer. */
+  let editor: ComponentType | null = null;
+  let editorFor: string | null = null;
+  async function loadEditor(wanted: 'studio' | 'story') {
+    editorFor = wanted;
+    editor = null;
+    const module =
+      wanted === 'studio'
+        ? await import('$lib/features/annotate/AnnotateMode.svelte')
+        : await import('$lib/features/stories/editor/CreateMode.svelte');
+    // The address may have moved on while the code was arriving.
+    if (editorFor === wanted) editor = module.default as unknown as ComponentType;
+  }
+  $: if (mode !== 'browse' && editorFor !== mode) void loadEditor(mode);
 </script>
 
 <svelte:head>
@@ -48,10 +63,8 @@
   {/if}
 </svelte:head>
 
-{#if mode === 'studio'}
-  <StudioMode />
-{:else if mode === 'story'}
-  <CreateMode />
-{:else}
+{#if mode === 'browse'}
   <ExplorePage />
+{:else if editor}
+  <svelte:component this={editor} />
 {/if}

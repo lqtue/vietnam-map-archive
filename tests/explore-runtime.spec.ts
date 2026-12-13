@@ -114,3 +114,34 @@ test('coverage lookup failures are explicit and can be retried', async () => {
   expect(get(runtime.coverage).error).toBe(false);
   runtime.destroy();
 });
+
+test('an answer the route asked for early is used once, and never replaces a custom fetcher', async () => {
+  const { keepEarlyMap, takeEarlyMap } = await import('../src/lib/features/explore/exploreEarly');
+  // The default fetcher is the global one: only then does the runtime look at early answers.
+  const real = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = (async () => {
+    calls++;
+    return response({ map: map('late') });
+  }) as typeof fetch;
+  try {
+    keepEarlyMap('early', Promise.resolve(response({ map: map('early') })));
+    const runtime = createExploreRuntime();
+    expect((await runtime.ensure('early'))?.id).toBe('early');
+    expect(calls).toBe(0);
+    // Taken: a second read of the same ref goes to the network (after the cache is bypassed).
+    expect(takeEarlyMap('early')).toBeNull();
+    // A failed early answer falls back to the ordinary request.
+    keepEarlyMap('broken', Promise.resolve(null));
+    expect((await runtime.ensure('broken'))?.id).toBe('late');
+    expect(calls).toBe(1);
+    runtime.destroy();
+  } finally {
+    globalThis.fetch = real;
+  }
+  // A custom fetcher never sees the stash.
+  keepEarlyMap('mine', Promise.resolve(response({ map: map('stashed') })));
+  const runtime = createExploreRuntime(async () => response({ map: map('mine') }));
+  expect((await runtime.ensure('mine'))?.id).toBe('mine');
+  runtime.destroy();
+});

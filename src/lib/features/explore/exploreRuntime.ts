@@ -2,6 +2,7 @@ import { writable } from 'svelte/store';
 import type { MapListItem } from '$lib/data/maps/types';
 import { resolveMapRef } from '$lib/data/maps/resolveRef';
 import { matchMapsAtPoint, type ResolvedMap } from './spatialLookup';
+import { takeEarlyMap } from './exploreEarly';
 
 const CACHE_LIMIT = 100;
 const REQUEST_LIMIT = 4;
@@ -57,8 +58,14 @@ export function createExploreRuntime(fetcher: typeof fetch = fetch) {
     if (disposed) return null;
     active += 1;
     try {
-      const params = new URLSearchParams({ ref, direction: String(direction) });
-      const response = await fetcher(`/api/explore/map?${params}`, { signal: abort.signal });
+      // The route's `load` may have asked for this sheet already (exploreStart.ts); a failed or
+      // missing early answer falls through to the ordinary request.
+      const started = direction === 0 && fetcher === fetch ? takeEarlyMap(ref) : null;
+      let response = (await started) ?? null;
+      if (!response) {
+        const params = new URLSearchParams({ ref, direction: String(direction) });
+        response = await fetcher(`/api/explore/map?${params}`, { signal: abort.signal });
+      }
       if (!response.ok) throw new Error('Could not load the selected map.');
       const body = (await response.json()) as { map: MapListItem | null };
       if (!body.map && !direction) throw new Error('Map not found');
