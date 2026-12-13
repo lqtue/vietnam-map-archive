@@ -312,3 +312,14 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
   pair (`work/indochine-100k/km-plant11-325.json`). Fixed 157 of 196 (v10: 149). The 8 new sheets: An-Châu (E), Bong-Son
   (W), Lang Son (W), Lao-Bao (W), Pha-Lane (E), Quang Tri (E), Son-Tây (W), Vinh (W); all sit 16-173 m from the live
   placement (a wrong cell would be 37.5 km). Run v0.7 (`runs/indochine-100k/2026-12-13-stage-1st-v11`): 150 placed, 68 to a person.
+
+## Reader v12: the printed latitude settles the up sign (rule, 13 Dec, written before any v12 number; Tuệ: "do both, sign from latitude first")
+- **Why.** Up values of 50 km sit in the mirror zone: "50 K" could be 50 km north or south of the origin parallel. The
+  corners also print latitude in grades (e.g. "19G" at 0 km, 17.1 degrees N). North and south of the zone are one grade
+  apart (about 19.5 G against 18.5 G).
+- **Rule.** v11, plus: at a corner whose expected up value is in the mirror zone (0 < |up| <= 50), a latitude label
+  in grades (`^(1\d|2\d)[G69g]?([0-9]0)?['"]*$`, i.e. whole grades with optional tens of minutes) within 0.05 G of the
+  expected latitude and more than 0.3 G from the mirror latitude (up sign flipped) fixes the up axis, as v9b does for
+  the across axis with longitude. Labels never cause a disagreement (as v9b).
+- **Check (bar of v10/v11).** `km_plant10_325.py 12` on the typed sets and the run (12 shifts each), and the v11 sibling
+  plant check with v12 (12 shifts + W/E swap). **Pass:** 0 planted cells fixed and 0 typed values contradicted.
