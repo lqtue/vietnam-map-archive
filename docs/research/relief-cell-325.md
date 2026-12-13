@@ -8,10 +8,10 @@ most print no km value on one axis. Neighbouring cells are 37.5 km (across) and 
 ground (an independent witness: Copernicus GLO-30, not the French survey) confirm the cell the run uses?
 
 ## Witness (the 2nd-edition relief match, `terrain_pool_561.py`, unchanged in kind)
-- Scan at 1/8 of full size (about 70 m per pixel). Field = blur(brown ink) - blur(blue ink) inside the sheet's corner
-  quad, eroded 6 px.
+- Scan at 1/16 of full size (about 120 m per pixel; amended 13 Dec before any fit was scored: 1/8 cost ~13 tile requests a sheet, ~2,800 in all, over the ~2,000 agreed; the 11 sheets fetched at 1/8 are downsampled). Field = blur(brown ink) - blur(blue ink) inside the sheet's corner
+  quad, eroded 3 px.
 - Height model feature = band-pass of GLO-30 sampled on the scan grid (sigma 4 px minus 12 px at 1/3 scale, i.e.
-  sigma 1.5 and 4.5 px here).
+  sigma 1.5 and 4.5 px at 1/8; at 1/16 the same in pixels, so twice as wide on the ground).
 - Scan pixel -> ground: the run's own placement (corner finder v2 corners -> the run's cell, plus the shared shift
   514 E, -27 N m). Score of a placement = the highest normalised correlation over +-2 km of translation.
 
