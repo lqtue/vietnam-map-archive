@@ -596,12 +596,17 @@
     padding: 0.25rem 0 0.5rem;
     border-bottom: var(--border-hair);
   }
+  /* The menu's type, four steps and no more (owner, 13 Dec):
+       1. a place to go   .drawer-link           display, bold,     --text-base
+       2. you             .drawer-text           base,    semibold, --text-sm, accent
+       3. a group's name  .drawer-section-label  display, extrabold, --text-xs, caps, muted
+       4. the small print .drawer-quiet          base,    normal,   --text-xs, muted */
   .drawer-text {
     font-family: var(--font-family-base);
-    font-size: 0.95rem;
-    color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-weight: var(--font-semibold);
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    text-decoration: none;
   }
   .drawer-icon {
     display: inline-flex;
@@ -623,7 +628,7 @@
   .drawer-section-label {
     font-family: var(--font-family-display);
     font-weight: var(--font-extrabold);
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gray-500);
@@ -635,7 +640,7 @@
     padding: 0.45rem 0;
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
-    font-size: 0.95rem;
+    font-size: var(--text-base);
     text-decoration: none;
     color: var(--color-text);
   }
@@ -651,7 +656,9 @@
     background: none;
     border: none;
     font: inherit;
-    font-size: 0.85rem;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-normal);
+    font-size: var(--text-xs);
     color: var(--color-gray-500);
     text-decoration: none;
     cursor: pointer;
