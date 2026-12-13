@@ -323,3 +323,9 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
   the across axis with longitude. Labels never cause a disagreement (as v9b).
 - **Check (bar of v10/v11).** `km_plant10_325.py 12` on the typed sets and the run (12 shifts each), and the v11 sibling
   plant check with v12 (12 shifts + W/E swap). **Pass:** 0 planted cells fixed and 0 typed values contradicted.
+- **v12 result (run once, 13 Dec): pass, no gain.** Typed sets and run: 0 plants, 0 contradictions; sibling + swap
+  plants: 0. Fixed 157 of 196, the same as v11. Why: the 1st-edition corners print longitude in grades and the km
+  values, not latitude (tall strips beside Mahaxay (W) NE and Dong-Hoi (W) NW, 13 tile requests: the side edges carry
+  graduated bars, no figures). Of 50 mirror-zone corners, none has a latitude label read at the right place. Not wired.
+  Most "sign zone" sheets fail on the other row's value printed without a readable K (e.g. Ron (E): "100" at NE), so
+  the K re-read (v13) is the fix for them too.
