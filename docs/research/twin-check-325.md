@@ -87,4 +87,31 @@ placement to decide a cell.
 
 ## Results
 
-(none yet)
+### As registered (13 Dec, scored once): KILL, from a fault in the rule
+
+| | Result |
+|---|---|
+| Development sheets (placed automatically, usable twin) | 116 (halves 59 / 57) |
+| Delta per half | -0.053 and -0.153 |
+| True cells confirmed (held out) | 89 of 116 (76.7%), 0 contradicted, 27 no answer |
+| Planted cells confirmed (held out) | **29 of 567** (5 sheets) |
+
+The fault: the rule set delta to the largest planted margin on the tuning half, and every planted margin there was
+negative (no planted cell ever won), so delta went below zero. A negative delta "confirms" a cell that loses to a
+neighbour, which the score was never meant to allow. All 29 planted "confirms" are cells that lost.
+
+### Corrected after seeing the result (development only)
+
+With delta floored at 0 (confirm only when the candidate beats all 8 neighbours and the W/E swap): **0 of 567 planted
+cells confirmed, 89 of 116 true cells confirmed (76.7%), 0 contradicted**; on every answered sheet the true cell beats
+every neighbour. The signal is strong, but the fix was made after the result, so this is development evidence.
+
+## Fresh test of the corrected check (rule, written before it is run)
+
+- **Frozen:** delta = 0, everything else as above.
+- **Set:** the 38 sheets placed from a person's typed values (cell or frame), which no step of the tuning used; their
+  cell comes from the typing (fillers 18 of 18). Only those with a usable same-cell twin count.
+- **Planted:** each sheet moved to its 8 neighbours.
+- **Pass:** 0 planted cells confirmed; typed cells contradicted <= 1; confirmed >= 70% of the set. **Kill:** any
+  planted cell confirmed, or >= 3 typed cells contradicted. Contradicted typed sheets go to a person.
+- Also reported, not scored: what the twin says on the 12 sheets stopped at the cell checks.
