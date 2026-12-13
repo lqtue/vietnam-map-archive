@@ -2,7 +2,7 @@
 """1st edition: blind harm test of the automatic placement (rule: docs/research/harm-test-325.md). The page, click store
 and repeats are blind_561's. Local only; pictures are third-party scans and stay out of the repository.
     python3 harm_test_325.py draw                         # once
-    VMA_TILES_R2=1 PYTHONPATH=<v4only> python3 harm_test_325.py fetch   # half-size pictures, tiles host only
+    VMA_TILES_R2=1 python3 harm_test_325.py fetch   # half-size pictures, tiles host only
     python3 harm_test_325.py serve                        # http://127.0.0.1:8823
     python3 harm_test_325.py score                        # once, after the sitting"""
 import hashlib, json, random, sys
@@ -20,7 +20,18 @@ def adapt():
     B.PER_SHEET = 3
     B.published = lambda sid: L["ann"][sid]                  # live placement centres the modern view (conservative)
     B.sheet_names = lambda: names
-    B.sheet_sizes = lambda: {s: [json.loads((ROOT / "relief-325" / f"{s}.json").read_text())[k] for k in ("w", "h")] for s in names}
+    def size(s):
+        f = ROOT / "relief-325" / f"{s}.json"
+        if f.exists(): return [json.loads(f.read_text())[k] for k in ("w", "h")]
+        sys.path.insert(0, str(REPO / "work/core")); from vma_core import iiif as T
+        i = T.get_image_info(f"https://iiif.maparchive.vn/iiif/{s}"); return [i["width"], i["height"]]
+    _sz = {}
+    def sizes():
+        if not _sz:
+            d = json.loads((W / "draw.json").read_text()); want = [r["sheet"] for r in d["sheets"]] + d["reserve"][:3]
+            _sz.update({s: size(s) for s in want})
+        return _sz
+    B.sheet_sizes = sizes
     return names
 
 def draw():
@@ -41,4 +52,12 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "draw": draw()
     else:
+        if c == "fetch":                       # IPv6 to the tile host hangs (13 Dec): IPv4 only
+            import socket
+            _g = socket.getaddrinfo
+            def _v4(*a, **k):
+                k["family"] = socket.AF_INET
+                if len(a) > 2: a = a[:2] + a[3:]
+                return _g(*a, **k)
+            socket.getaddrinfo = _v4
         adapt(); {"fetch": B.fetch, "serve": B.serve}[c]()
