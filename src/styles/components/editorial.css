@@ -14,7 +14,8 @@
   padding: 0 2rem;
   height: var(--nav-height);
   background: var(--color-white);
-  border-bottom: var(--border-thick);
+  /* Hairline at every width (owner, 13 Dec): the bar frames the page, it does not compete. */
+  border-bottom: var(--border-hair);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -23,7 +24,6 @@
   .top-nav {
     gap: 1rem;
     padding: 0 0.75rem;
-    border-bottom: var(--border-hair);
   }
 }
 .nav-logo {
@@ -45,19 +45,18 @@
   color: var(--color-text);
   padding: 0.5rem 1rem;
   border-radius: var(--radius-pill);
-  border: 2px solid transparent;
-  transition: all 0.15s;
+  border: 1px solid transparent;
+  transition: background-color 0.15s;
 }
+/* Quiet states (owner, 13 Dec: the yellow box was the loudest thing in the bar).
+   Hover is a tint; where you are is a tint and a line under the word. */
 .nav-link:hover {
-  background: var(--color-yellow);
-  border-color: var(--color-border);
-  color: var(--color-text-on-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
   text-decoration: none;
 }
 .nav-link.active {
-  background: var(--color-yellow);
-  border-color: var(--color-border);
-  color: var(--color-text-on-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  box-shadow: inset 0 -2px 0 var(--color-text);
 }
 .nav-auth {
   display: flex;

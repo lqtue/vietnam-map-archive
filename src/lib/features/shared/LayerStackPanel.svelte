@@ -386,7 +386,7 @@
     gap: 0.5rem;
     padding: 0.5rem;
     background: var(--sb-bg);
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
   }
   /* A hidden layer keeps its name, slider and % — the row is still the

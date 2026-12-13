@@ -65,7 +65,7 @@
   --sb-card-bg: var(--color-white);
   /* 1.5px, not var(--border-thin): a sidebar stacks a dozen rules in 300px, and
      at 2px each the panel reads as a grid rather than a card. Ink is the token. */
-  --sb-border: 1.5px solid var(--color-border);
+  --sb-border: var(--border-hair);
   --sb-border-soft: 1px dashed var(--color-gray-300);
   --sb-radius: var(--radius-sm);
   --sb-radius-sm: calc(var(--radius-sm) - 2px);
@@ -362,12 +362,17 @@
   height: 100%;
   min-width: 0;
   background: var(--sb-bg);
-  border-right: var(--border-thick);
+  /* Hairline beside the map (owner, 13 Dec). */
+  border-right: var(--border-hair);
   overflow: hidden;
 }
 .sb-rail.is-right {
   border-right: 0;
-  border-left: var(--border-thick);
+  border-left: var(--border-hair);
+}
+/* The rail's own collapse buttons: a solid hairline, not the ghost's dashes. */
+.sb-rail .sb-btn.is-icon.is-ghost {
+  border-style: solid;
 }
 /* The crown: search, facets, whatever steers what is below. */
 .sb-rail-filters {

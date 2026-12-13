@@ -72,6 +72,8 @@
    */
   $: isHome = $page.url.pathname === '/';
   $: quietCta = isHome;
+  /* On the map already: the button would point at the page you are on (owner, 13 Dec). */
+  $: onMap = $page.url.pathname.startsWith('/explore');
 
   function closeDrawer() {
     drawerOpen = false;
@@ -210,7 +212,9 @@
     </button>
     <!-- The one action the whole site is for. It is inside `Tools ▾` as well,
          but a menu is somewhere to look and this is somewhere to click. -->
-    <a href="/explore" class="chip nav-cta" class:is-quiet={quietCta}>{$t('Open the map')}</a>
+    {#if !onMap}
+      <a href="/explore" class="chip nav-cta" class:is-quiet={quietCta}>{$t('Open the map')}</a>
+    {/if}
     {#if session}
       <a href="/profile" class="avatar-pill nav-utility" title={$t('Your profile')}>
         {#if avatarUrl}
@@ -483,9 +487,7 @@
       border-color 0.12s;
   }
   .dropdown-item:hover {
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
-    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
   }
 
   /* ── Auth controls ── */
