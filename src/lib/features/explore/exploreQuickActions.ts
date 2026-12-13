@@ -29,6 +29,7 @@ export interface QuickLabels {
   whole: string;
   you: string;
   locate: string;
+  share: string;
 }
 
 export interface QuickActionContext {
@@ -49,6 +50,8 @@ export interface QuickActionContext {
   /** Fit the top sheet to the screen; the default view when none is open. */
   wholeMap: () => void;
   locate: () => void;
+  /** Hand the current link to the phone's share sheet, or copy it. */
+  share: () => void;
 }
 
 export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
@@ -118,6 +121,8 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
           icon: 'locate',
           run: c.locate,
         },
+        // The View group already holds four tiles, so Share sits here.
+        { id: 'share', label: l.share, icon: 'share', run: c.share },
       ],
     },
   ];

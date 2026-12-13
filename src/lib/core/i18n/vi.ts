@@ -589,6 +589,7 @@ export const vi: Record<string, string> = {
   'Whole map': 'Cả tờ bản đồ',
   You: 'Bạn',
   'Your location': 'Vị trí của bạn',
+  'Link copied': 'Đã chép liên kết',
   'Nothing stacked yet. Pick a map under Find maps.':
     'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tìm bản đồ.',
   '1 map of this place': '1 bản đồ của nơi này',

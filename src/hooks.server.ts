@@ -120,7 +120,8 @@ function explorePreviewTarget(url: URL, userAgent: string | null): string | null
   if (stripLocale(url.pathname) !== '/explore') return null;
   const mode = url.searchParams.get('mode');
   if (mode && mode !== 'browse') return null;
-  const mapId = url.searchParams.get('map');
+  // `?map=` may carry a whole stack (`a,b`); the preview is of the top sheet.
+  const mapId = url.searchParams.get('map')?.split(',')[0];
   if (!mapId || !isMapRef(mapId)) return null;
   const prefix = localeFromPath(url.pathname) ? '/vi' : '';
   return `${prefix}/catalog/${mapId}`;

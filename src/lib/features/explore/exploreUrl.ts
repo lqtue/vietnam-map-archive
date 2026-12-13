@@ -11,12 +11,18 @@
  * that urlStore used to append to the `#…` hash was a second, competing
  * mechanism for the same thing and was dropped — see `$lib/map/stores/urlStore.ts`.
  * The hash reader stays tolerant of `map=` so old links still land here.
+ *
+ * `?map=` holds the sheets on the stack, top first, as comma-separated refs
+ * (at most four, historical sheets only): `?map=do-thanh-sai-gon,plan-…`. A
+ * single ref is the old link and behaves exactly as it did. `&view=split` and
+ * `&view=lens` carry the side-by-side and spy-glass modes; overlay has no value.
  */
 import { pushState, replaceState } from '$app/navigation';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '$lib/data/supabase/types';
 import type { MapListItem } from '$lib/data/maps/types';
 import type { Story } from '$lib/features/stories/shared/types';
+import type { ViewMode } from '$lib/map/types';
 import { resolveMapRef } from '$lib/data/maps/resolveRef';
 import { recordMapOpen } from '$lib/data/supabase/mapOpens';
 export { hasHashCamera } from '$lib/features/explore/hashCamera';
@@ -29,8 +35,33 @@ export interface ExploreUrlOptions {
   markApplied: () => void;
 }
 
+/** Most sheets a link carries: more than this is a stack nobody can read off a phone. */
+export const MAX_LINK_SHEETS = 4;
+
+/** `?map=a,b,c` → `['a','b','c']`: trimmed, empties and repeats dropped, capped at four. */
+export function parseMapRefs(param: string | null | undefined): string[] {
+  const refs = (param ?? '')
+    .split(',')
+    .map((r) => r.trim())
+    .filter(Boolean);
+  return [...new Set(refs)].slice(0, MAX_LINK_SHEETS);
+}
+
+/** The `&view=` word for a view mode; `null` for overlay, which is left out. */
+export const viewParamOf = (mode: ViewMode): 'split' | 'lens' | null =>
+  mode === 'dual' ? 'split' : mode === 'spy' ? 'lens' : null;
+
+/** The view mode a `&view=` word names; `null` when it names none. */
+export const viewModeOf = (view: string | null | undefined): ViewMode | null =>
+  view === 'split' ? 'dual' : view === 'lens' ? 'spy' : null;
+
 export interface ExploreUrl {
-  syncMapParam(ref: string | null): void;
+  /**
+   * Writes the stack into `?map=` (refs top first; none clears it) and the view
+   * mode into `&view=`. A new top sheet is a history entry; a change below the
+   * top or of the view mode only replaces the current one.
+   */
+  syncMapParam(refs: string | string[] | null, view?: ViewMode): void;
   /** Writes (or clears) `?at=` so the spot the reader landed on is shareable. */
   syncAtParam(at: { lng: number; lat: number } | null): void;
   tallyMapOpen(mapId: string): void;
@@ -38,17 +69,12 @@ export interface ExploreUrl {
 
 export function createExploreUrl({ role, markApplied }: ExploreUrlOptions): ExploreUrl {
   /**
-   * Writes the topmost overlay into `?map=` so the selection is shareable and,
+   * Writes the stack into `?map=` so the selection is shareable and,
    * more importantly, so each opened map shows up as its own path+query in
    * Cloudflare Web Analytics. /explore was previously a single opaque URL, so
    * there was no way to tell which of the ~100 maps anyone actually looked at.
-   *
-   * ponytail: mirrors only the topmost overlay, not the whole stack. The
-   * applyExploreUrlParams() reader takes a single ?map= id, so a full stack
-   * encoding would need a reader change too — do that if sharing multi-map
-   * stacks is ever asked for.
    */
-  function syncMapParam(ref: string | null) {
+  function syncMapParam(refs: string | string[] | null, view?: ViewMode) {
     // Read window.location, NOT $page.url: pushState() is shallow routing, so it
     // updates $page.state and leaves $page.url pinned at the last real
     // navigation ("/explore"). Building from $page.url meant the delete below hit
@@ -56,16 +82,27 @@ export function createExploreUrl({ role, markApplied }: ExploreUrlOptions): Expl
     // MapShell's initUrlSync also owns the #@lat,lng,zoom hash — carrying the
     // live href over keeps its camera state instead of clobbering it.
     const url = new URL(window.location.href);
-    if (ref) url.searchParams.set('map', ref);
+    const list = (Array.isArray(refs) ? refs : refs ? [refs] : []).slice(0, MAX_LINK_SHEETS);
+    const before = parseMapRefs(url.searchParams.get('map'))[0] ?? null;
+    if (list.length) url.searchParams.set('map', list.join(','));
     else url.searchParams.delete('map');
+    if (view !== undefined) {
+      const word = viewParamOf(view);
+      if (word && list.length) url.searchParams.set('view', word);
+      else url.searchParams.delete('view');
+    }
+    // URLSearchParams writes the commas as %2C; they are legal in a query and read better.
+    url.search = url.search.replace(/%2C/gi, ',');
     if (url.href === window.location.href) return;
     // Belt-and-braces: $page.url doesn't currently see our writes, but if that
     // ever changes the deeplink block would fire on our own URL and force-zoom
     // a second time right after handlePickMap's soft zoom.
     markApplied();
-    // pushState (not replaceState) so the beacon registers a new pageview and
-    // back/forward walks the maps the visitor opened.
-    pushState(url, {});
+    // A new top sheet is pushState (not replaceState) so the beacon registers a
+    // new pageview and back/forward walks the maps the visitor opened. A change
+    // below the top, or of the view mode, is the same page: replace it.
+    if ((list[0] ?? null) === before) replaceState(url, {});
+    else pushState(url, {});
   }
 
   /**
@@ -99,8 +136,13 @@ export function createExploreUrl({ role, markApplied }: ExploreUrlOptions): Expl
 }
 
 export interface ApplyExploreUrlParams {
-  /** Whatever `?map=` carried: a slug, a uuid, or a legacy `allmaps_id`. */
+  /**
+   * Whatever `?map=` carried: one ref (a slug, a uuid, or a legacy
+   * `allmaps_id`) or several, comma-separated, top sheet first.
+   */
   mapId: string | null;
+  /** `&view=`: `split` or `lens`. Read only when the link carries two sheets or more. */
+  view?: string | null;
   /** `?at=<lng>,<lat>` — a spot on the map to land on (a label hit); needs `mapId`. */
   at: string | null;
   storyId: string | null;
@@ -110,6 +152,9 @@ export interface ApplyExploreUrlParams {
   tallyMapOpen: (mapId: string) => void;
   zoomToMap: (map: MapListItem, options?: { force?: boolean }) => Promise<void>;
   setView: (view: { lng: number; lat: number; zoom: number }) => void;
+  /** Make the stack read top first as `ids` (called only for a link with two sheets or more). */
+  orderStack?: (mapIds: string[]) => void;
+  setViewMode?: (mode: ViewMode) => void;
   startStory: (story: Story) => void;
   /**
    * The URL already carries a camera in its `#@lat,lng,zoomz` hash, so the
@@ -130,17 +175,26 @@ export function parseAt(at: string | null): { lng: number; lat: number } | null 
 
 /** Applies `?map=` / `?story=` once both `maps` and `stories` have landed. */
 export async function applyExploreUrlParams(p: ApplyExploreUrlParams): Promise<void> {
-  if (p.mapId) {
-    const found = resolveMapRef(p.maps, p.mapId);
-    if (found) {
-      p.addMapOverlay(found);
-      // Arriving on a shared ?map= link is an open too — and it's the one path
-      // where the visitor never touches the browse panel.
-      p.tallyMapOpen(found.id);
-      if (!p.keepCamera) await p.zoomToMap(found, { force: true });
-      const at = parseAt(p.at);
-      if (at) p.setView({ ...at, zoom: LABEL_ZOOM });
+  const found = parseMapRefs(p.mapId)
+    .map((ref) => resolveMapRef(p.maps, ref))
+    .filter((m): m is MapListItem => !!m)
+    // Two refs can name one sheet (slug and uuid).
+    .filter((m, i, all) => all.findIndex((o) => o.id === m.id) === i);
+  if (found.length) {
+    const top = found[0];
+    // The lowest sheet first, so each later add lands above it and the first ref ends on top.
+    for (const m of [...found].reverse()) p.addMapOverlay(m);
+    if (found.length > 1) {
+      // A sheet already on the stack was not moved by the add above.
+      p.orderStack?.(found.map((m) => m.id));
+      p.setViewMode?.(viewModeOf(p.view) ?? 'overlay');
     }
+    // Arriving on a shared ?map= link is an open too — and it's the one path
+    // where the visitor never touches the browse panel. Only the top sheet counts.
+    p.tallyMapOpen(top.id);
+    if (!p.keepCamera) await p.zoomToMap(top, { force: true });
+    const at = parseAt(p.at);
+    if (at) p.setView({ ...at, zoom: LABEL_ZOOM });
   }
   if (p.storyId) {
     const story = p.stories.find((s) => s.id === p.storyId);

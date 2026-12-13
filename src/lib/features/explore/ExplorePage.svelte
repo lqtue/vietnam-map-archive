@@ -22,6 +22,7 @@
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { mapRef } from '$lib/core/utils/mapSlug';
+  import { displayName } from '$lib/core/utils/displayName';
   import { createGeoMapStores } from '$lib/map/shell/geoMapSetup';
   import type { Bbox } from '$lib/core/geo/mapBounds';
   import {
@@ -60,6 +61,7 @@
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
   import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
+  import LinkCopiedPill from '$lib/features/explore/LinkCopiedPill.svelte';
   import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
@@ -85,6 +87,8 @@
     createExploreUrl,
     applyExploreUrlParams,
     hasHashCamera,
+    parseMapRefs,
+    MAX_LINK_SHEETS,
     LABEL_ZOOM,
   } from '$lib/features/explore/exploreUrl';
   import type { LabelHit } from '$lib/features/shared/catalogSearch';
@@ -325,6 +329,42 @@
     openSheetDetails();
   }
 
+  /**
+   * Writes the stack to the address: the sheets (top first, four at most) and the view mode.
+   * Only SHEETS go in: a series has no catalogue row, so its id in `?map=` would resolve to
+   * nothing — a share link that opens an empty page, with no error. The layer stack carries
+   * uuids, so each slug comes back off the catalogue (read now, not through `mapList`, which
+   * trails a store write by a tick); otherwise adding or removing a sheet would rewrite a
+   * readable URL as an opaque one, which is the change this whole route is undoing.
+   */
+  function syncStack(known?: MapListItem) {
+    const rows = get(runtimeMaps);
+    const refs = get(layersStore)
+      .overlays.filter(isSheetLayer)
+      .slice(0, MAX_LINK_SHEETS)
+      .map((o) => {
+        const row = known?.id === o.ref.mapId ? known : rows.find((m) => m.id === o.ref.mapId);
+        return row ? mapRef(row) : o.ref.mapId;
+      });
+    syncMapParam(refs, get(layerStore).viewMode);
+  }
+  // A sheet added, dropped or reordered below the top, or a new view mode, is a change to the
+  // link too. The top-sheet actions above already wrote it; this catches the rest (the Layers
+  // panel, the View mode tile) and then finds the address already right. The first run only
+  // takes the stack as it was, so a plain visit writes no `?map=`.
+  let lastStackKey: string | null = null;
+  $: stackKey = mounted
+    ? [...sheetOverlays.slice(0, MAX_LINK_SHEETS).map((o) => o.ref.mapId), viewMode].join(',')
+    : null;
+  $: if (stackKey !== null) followStack(stackKey);
+  function followStack(key: string) {
+    const first = lastStackKey === null;
+    lastStackKey = key;
+    // A link still being applied would be overwritten by half of itself.
+    if (first || (hasDeeplink && appliedUrl !== deeplinkKey)) return;
+    syncStack();
+  }
+
   /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
   function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
     // A refused add (the sheet is already on the stack) must not remove anything:
@@ -337,7 +377,7 @@
     layersStore.removeOverlayByMapId(top.ref.mapId);
     // The stack carries the id, the page the row: keep it for the Info tab.
     runtime.remember(next);
-    syncMapParam(mapRef(next));
+    syncStack(next);
     tallyMapOpen(next.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
     return true;
@@ -409,6 +449,7 @@
 
   // URL deeplinks — auto-dismiss the welcome modal when present.
   $: paramMapId = $page.url.searchParams.get('map');
+  $: paramView = $page.url.searchParams.get('view');
   $: paramAt = $page.url.searchParams.get('at');
   $: paramStoryId = $page.url.searchParams.get('story');
   // `?series=` is applied by ExploreBrowsePanel, which is where the series rows
@@ -423,13 +464,23 @@
 
   async function applyDeeplink() {
     const key = deeplinkKey;
-    const selected = paramMapId ? await runtime.ensure(paramMapId) : null;
+    const selected = (await Promise.all(parseMapRefs(paramMapId).map((r) => runtime.ensure(r))))
+      .filter((m): m is MapListItem => !!m);
     if (key !== deeplinkKey) return;
     void applyExploreUrlParams({
       mapId: paramMapId,
+      view: paramView,
       at: paramAt,
       storyId: paramStoryId,
-      maps: selected ? [selected] : [],
+      maps: selected,
+      orderStack: (ids) => {
+        // The link's sheets, first on top: move each to its place, whatever the stack held before.
+        ids.forEach((id, to) => {
+          const from = get(layersStore).overlays.findIndex((o) => o.ref.mapId === id);
+          if (from >= 0 && from !== to) layersStore.reorderOverlay(from, to);
+        });
+      },
+      setViewMode: (m) => layerStore.setViewMode(m),
       stories,
       keepCamera: hasHashCamera(location.hash),
       addMapOverlay,
@@ -553,6 +604,34 @@
     });
     void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
   }
+  /** The Share tile: the phone's share sheet when there is one, otherwise the link on the clipboard. */
+  let linkCopied = false;
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => clearTimeout(copiedTimer));
+  async function shareView() {
+    const site = 'Vietnam Map Archive';
+    const url = location.href;
+    const top = activeOverlayMap;
+    const title = top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+      } catch (err) {
+        // Closing the share sheet is a choice, not a fault.
+        if (!(err instanceof DOMException && err.name === 'AbortError')) console.error(err);
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (err) {
+      console.error('[explore] Could not copy the link:', err);
+      return;
+    }
+    linkCopied = true;
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => (linkCopied = false), 2000);
+  }
   $: quickGroups = buildQuickGroups({
     l: {
       find: $t('Find maps'),
@@ -572,6 +651,7 @@
       whole: $t('Whole map'),
       you: $t('You'),
       locate: $t('Your location'),
+      share: $t('Share'),
     },
     hasSheet: !!inspectionMapId,
     hasStack: stackCount > 0,
@@ -608,6 +688,7 @@
       });
     },
     locate: locateMe,
+    share: () => void shareView(),
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
@@ -675,7 +756,7 @@
     if (!item?.id) return;
     const map = runtime.remember(item as MapListItem);
     addMapOverlay(map);
-    syncMapParam(mapRef(map));
+    syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
     await zoomToMap(map);
@@ -686,7 +767,7 @@
     const map = await runtime.ensure(h.map_id);
     if (!map) return;
     addMapOverlay(map);
-    syncMapParam(mapRef(map));
+    syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
     if (h.lng != null && h.lat != null) {
@@ -753,15 +834,7 @@
     // A removed sheet takes its fabric with it.
     vectorMapIds = vectorMapIds.filter((id) => id !== e.detail.mapId);
     layersStore.removeOverlayByMapId(e.detail.mapId);
-    // The topmost SHEET, not the topmost row: a series left on top has no
-    // catalogue row, so writing its id here hands out a `?map=` that resolves
-    // to nothing — a share link that opens an empty page, with no error.
-    // The layer stack carries uuids, so the slug has to come back off the
-    // catalogue — otherwise removing a sheet would rewrite a readable URL as an
-    // opaque one, which is the change this whole route is undoing.
-    const top = $layersStore.overlays.find(isSheetLayer)?.ref.mapId ?? null;
-    const topMap = top ? mapList.find((m) => m.id === top) : null;
-    syncMapParam(topMap ? mapRef(topMap) : top);
+    syncStack();
   }
   async function handleZoomToOverlay(
     e: CustomEvent<{ mapId: string; bounds?: [number, number, number, number] }>
@@ -1042,6 +1115,9 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      {#if linkCopied}
+        <LinkCopiedPill label={$t('Link copied')} />
+      {/if}
       {#if seriesZoomPrompt}
         <PlaceMapsHint
           below={barShown}
