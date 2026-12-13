@@ -9,8 +9,14 @@
 # `frame-ancestors 'none'` is the modern X-Frame-Options; both are sent
 # because Safari still honours only the older header.
 #
-# HTML pages receive SvelteKit's nonce-bearing CSP; this fixed policy applies
-# to static responses only, where no inline bootstrap runs.
+# HTML pages the Worker renders receive SvelteKit's nonce-bearing CSP; this
+# fixed policy applies to static responses only, where no inline bootstrap runs.
+# The front page is the exception: it is built at deploy and served from here as
+# a file, and its HTML does carry inline scripts (SvelteKit's bootstrap, the
+# theme). Those are allowed by hash in a <meta> CSP inside the page, and a <meta>
+# CSP cannot carry `frame-ancestors`; so the two front-page addresses drop the
+# strict policy above (which would block the inline scripts) and send only
+# `frame-ancestors 'none'` as a header. The other headers from `/*` still apply.
 
 /*
   X-Frame-Options: DENY
@@ -19,6 +25,14 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https:; font-src 'self'; worker-src 'self' blob:; child-src blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
 
 # Cloudflare Pages serves everything under static/ with `max-age=0,
 # must-revalidate` by default, so on a repeat visit the browser spends a

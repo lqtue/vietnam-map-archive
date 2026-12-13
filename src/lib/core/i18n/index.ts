@@ -136,3 +136,19 @@ export function withLocale(pathname: string): string {
 export function localeFromPath(pathname: string): Locale | null {
   return pathname === '/vi' || pathname.startsWith('/vi/') ? 'vi' : null;
 }
+
+/**
+ * The locale the server would have chosen for this address, worked out in the
+ * browser: the path wins, then the cookie, then English — the order
+ * `hooks.server.ts` uses. It exists for pages that are built once and served to
+ * everyone (the front page): their HTML carries the locale of the build, so the
+ * browser corrects it after hydration. Browser only; on the server it answers
+ * from the path alone.
+ */
+export function localeForAddress(pathname: string): Locale {
+  const fromPath = localeFromPath(pathname);
+  if (fromPath) return fromPath;
+  if (typeof document === 'undefined') return 'en';
+  const raw = document.cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`))?.[1];
+  return isLocale(raw) ? raw : 'en';
+}

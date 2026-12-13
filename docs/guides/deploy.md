@@ -80,6 +80,28 @@ symptom is `Failed to fetch dynamically imported module` (WebKit:
 `scripts/check-bundle.mjs` guards against a genuinely inconsistent bundle at build time, which is a
 different failure.
 
+## The front page is a file (Dec 2026)
+
+`/` and `/vi` are prerendered (`src/routes/(editorial)/+page.ts`; `kit.prerender` in
+`svelte.config.js` names both and turns link-following off). The build writes `index.html` and
+`vi.html`; `_routes.json` excludes them, so Pages serves them from the edge and **no Worker runs**.
+Consequences to remember:
+
+- **The counts and the featured sheets are as old as the last deploy.** A publish shows on `/` at the
+  next build, not in five minutes. Keep it fresh with a Pages deploy hook on a schedule (a daily
+  cron that POSTs to the hook); until one exists it refreshes on every merge to `main`.
+- **The build reads the production database** with the service key (read only), and **fails** if the
+  data comes back degraded (`+page.server.ts`), rather than shipping an empty front page.
+- **Nothing per reader may be rendered on the server there.** Who is signed in, the hearts and the
+  cookie language come from the browser (`liveSession` in the Supabase context; `localeForAddress`).
+  Read `url.searchParams` in no hook or load that the page runs: SvelteKit refuses it at build.
+- **Headers.** The static file bypasses `hooks.server.ts`, so its CSP is a `<meta>` tag with hashes
+  (no `frame-ancestors`; `_headers` sends that for `/` and `/vi`, detaching the strict policy that
+  would block the inline bootstrap). The theme script in `src/app.html` has no nonce and is allowed
+  by hash (`svelte.config.js`): a template that carries the nonce placeholder cannot be prerendered.
+- **`vmabeta.pages.dev/` no longer 301s** to `maparchive.vn` (the redirect is in the hook, which a file
+  never reaches). The page's canonical link still points at the real host.
+
 ## One address
 
 Pages publishes the project at `vmabeta.pages.dev` as well as at the custom

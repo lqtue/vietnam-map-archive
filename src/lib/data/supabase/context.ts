@@ -1,5 +1,6 @@
 import { getContext, setContext } from 'svelte';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
+import type { Readable } from 'svelte/store';
 import type { Database } from './types';
 
 /**
@@ -23,7 +24,16 @@ const SUPABASE_CONTEXT_KEY = 'supabase-context';
 
 export interface SupabaseContext {
   supabase: SupabaseClient<Database>;
-  session: ClientSession | null;
+  /**
+   * The session as it is when the caller reads it: the server's on a hard load,
+   * the browser's after the auth listener has spoken. A getter, so a component
+   * created after a client-side navigation sees the current one. The front page
+   * is prerendered with no session, so the server's copy cannot be trusted
+   * once the reader has been through it.
+   */
+  readonly session: ClientSession | null;
+  /** The same value as a store, for chrome that has to follow a sign-in or out. */
+  liveSession: Readable<ClientSession | null>;
 }
 
 export function setSupabaseContext(ctx: SupabaseContext) {

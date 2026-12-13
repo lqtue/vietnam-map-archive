@@ -81,6 +81,10 @@ function retiredScanTarget(url: URL): string | null {
 /** Unknown dispatcher values are repaired instead of silently showing another tool. */
 function normalizedDispatcherTarget(url: URL): string | null {
   const path = stripLocale(url.pathname);
+  // Only these two routes carry a dispatcher value. Reading `url.searchParams`
+  // on any other path would fail the build of every prerendered page
+  // (SvelteKit refuses it there), so nothing touches it before this check.
+  if (path !== '/explore' && path !== '/admin') return null;
   const params = new URLSearchParams(url.searchParams);
 
   if (

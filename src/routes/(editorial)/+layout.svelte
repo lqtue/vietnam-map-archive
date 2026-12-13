@@ -7,7 +7,7 @@
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
 
-  const { supabase } = getSupabaseContext();
+  const { supabase, liveSession } = getSupabaseContext();
 
   // NavBar needs the role to decide whether to offer the staff rows, and ui/
   // may not import data/. Resolved here, once per editorial page. null until it
@@ -26,14 +26,25 @@
   $: id = $page.route.id ?? '';
   $: swiss = id === '/(editorial)' || SWISS_PREFIXES.some((p) => id.startsWith(p));
 
-  onMount(async () => {
-    const id = $page.data.session?.user?.id;
-    if (id) role = await fetchUserRole(supabase, id);
+  // From the browser's own session (`liveSession`), not the server's: the front
+  // page is prerendered with none. Follows a sign-in or out while the nav stays.
+  let mounted = false;
+  onMount(() => {
+    mounted = true;
   });
+  $: userId = $liveSession?.user?.id ?? null;
+  $: if (mounted) loadRole(userId);
+
+  async function loadRole(id: string | null) {
+    role = null;
+    if (!id) return;
+    const found = await fetchUserRole(supabase, id);
+    if (id === userId) role = found;
+  }
 </script>
 
 <div class:swiss style:display="contents">
-  <NavBar session={$page.data.session} {role} />
+  <NavBar session={$liveSession} {role} />
   <slot />
   <EditorialFooter />
 </div>
