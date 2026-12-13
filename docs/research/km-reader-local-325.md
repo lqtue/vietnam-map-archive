@@ -294,3 +294,17 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
 - **Status:** a bar changed after results, on typed sets used many times: whatever the rescore gives is development evidence; the fresh test is the next series. Rescored once per version. A blind look at the two corners (Tuệ) checks the print.
 - **Rescore (once, 12 Dec; `work/indochine-100k/km-plant10-v*-325.json`): all pass, 0 plants, 0 typed contradictions.** Run sheets fixed: v8 (bottom corners) 143, v10top (K look-alikes, top only) 128, v10 with bottom corners (= the combined diagnostic) **149 of 196** (v9b now: 120). Typed sets fixed (v10 with bottom): development 80, v1 test 20, v2 test 19, v3 test 22, GPU test 15. Development evidence only (bar changed after results). Waits on Tuệ's blind look at the two corners before any version is wired in.
 - **Tuệ's blind look (12 Dec, 6 crops: 4 suspect corners + 2 fillers):** Kralanh (W) SW typed 300 / 400 (catalogue 225); Pnom Koulen (E) NE typed 150 / 350 (catalogue 225); the other two suspect corners and one filler have no label; the other filler typed as the catalogue. Both sheets are misfiled by 75 km in the catalogue (Kralanh (W) west, Pnom Koulen (E) east). v10 on four corners is wired in as the cell step (run v0.6, `PLAN-325.md`).
+
+## Reader v11: the sibling half supplies the up value (rule, 13 Dec, written before any v11 number; Tuệ: "because these are half sheets so its corner box at the other sheets")
+- **Why.** The km labels sit at the corners of the whole sheet: a W half prints them on its west edge (NW, SW), an E half
+  on its east edge (NE, SE); the fold corners print nothing. Each half shows half the labels.
+- **Rule.** A half sheet that v10 declines is fixed if (1) its own print gives the across value (v10 per-corner reading,
+  outside the sign zone), (2) none of its own corners disagrees, and (3) its sibling half (same sheet name, other half,
+  catalogue offset +-37.5 km across, 0 up) reads exactly one up value from its own print (v10 reading, outside the sign
+  zone), that value equals the sibling's catalogue up value, no sibling corner disagrees, and it equals the up value
+  claimed for this half. The across value must come from the sheet's own print, because only it tells W from E
+  (3 swapped half pairs are known); the up value is the same for both halves.
+- **Check (the bar of v10).** Exhaustive plants on the run's sheets: the 12 shifts of `km_plant10_325.py` applied to the
+  half's claimed cell (sibling's record left as it is) plus one W/E swap per pair (the half claims its sibling's cell).
+  Same skip list. **Pass:** 0 planted cells fixed. On the typed sets v11 equals v10 (no sibling texts there), so those
+  results carry over. **Use:** only if it passes; development evidence.
