@@ -164,13 +164,100 @@ Every processing step has a check (a gate) right after it. Sheets that pass go o
 stops go to a person, with the reason. Purple checks write a warning on the sheet's record and do not stop it. Dashed
 checks are built but not yet in the run.
 
-![Each step with its check](figures/steps-checks-2026-12-13.png)
+**2nd edition** (packaged run v4; numbers are sheets stopped at each check)
 
-Figure script: `figures/steps_checks.py`.
+```mermaid
+flowchart LR
+  A1["Take in the record"] --> C1{"Catalogue size sensible?"}
+  C1 -->|yes| A2["Find the corners"]
+  C1 -->|"no: 12 drafts"| P1(["To a person"])
+  A2 --> C2{"All four found? S3"}
+  C2 -->|yes| A3["Measure the frame"]
+  C2 -->|"no: 1"| P1
+  A3 --> C3{"Sides match, shape fits? S10 S11b S6"}
+  C3 -->|yes| A4["Read the cell"]
+  C3 -->|"no: 17 (13 would be wrong)"| P1
+  A4 --> C4{"Print matches catalogue? S7 S12"}
+  C4 -->|yes| A5["Place the sheet"]
+  C4 -->|"no: 15 (8 would be wrong)"| P1
+  A5 --> W1{{"Neighbours join? relief agrees?"}}
+  W1 -->|"warnings only"| OK(["Placed: 314"])
+  classDef step fill:#dbe8f6,stroke:#3c6e9f
+  classDef chk fill:#fff2cc,stroke:#b08900
+  classDef warn fill:#ead1dc,stroke:#a64d79
+  classDef out fill:#d9ead3,stroke:#38761d
+  classDef per fill:#fce5cd,stroke:#e69138
+  class A1,A2,A3,A4,A5 step
+  class C1,C2,C3,C4 chk
+  class W1 warn
+  class OK out
+  class P1 per
+```
+
+**1st edition** (packaged run v0.10, development)
+
+```mermaid
+flowchart LR
+  B1["Find the corners: finder v2"] --> D1{"At least 2 corners? S3"}
+  D1 -->|yes| B2["Measure the frame"]
+  D1 -->|"no: 1"| Q1(["To a person"])
+  B2 --> D2{"Sides, shape, scale fit? S10 S11b S14"}
+  D2 -->|yes| B3["Read the cell: reader v11"]
+  D2 -->|"no: 17"| Q1
+  B3 --> D3{"Print fixes the catalogue cell? S15"}
+  D3 -->|"yes: 150"| OK1(["Placed automatically: 150"])
+  D3 -->|"not read: 50"| B4["A person types the corner values"]
+  B4 --> D4{"Typed values agree with cell or frame?"}
+  D4 -->|"yes: 38"| OK2(["Placed from typed values: 38"])
+  D4 -->|"no: 12 (11 contradict, 1 no label)"| Q1
+  B5["Relief cell check"] -.->|"failed its test, not used"| B3
+  classDef step fill:#dbe8f6,stroke:#3c6e9f
+  classDef chk fill:#fff2cc,stroke:#b08900
+  classDef out fill:#d9ead3,stroke:#38761d
+  classDef per fill:#fce5cd,stroke:#e69138
+  classDef off fill:#eeeeee,stroke:#999999,stroke-dasharray:4 3
+  class B1,B2,B3,B4 step
+  class D1,D2,D3,D4 chk
+  class OK1,OK2 out
+  class Q1 per
+  class B5 off
+```
 
 ### How sheets flow through it
 
-![Sankey of sheets through the pipeline](figures/sankey-2026-12-13.png)
+**2nd edition**
+
+```mermaid
+sankey-beta
+In the catalogue,Read by the pipeline,347
+In the catalogue,Drafts to a person,12
+Read by the pipeline,Placed automatically,314
+Read by the pipeline,Frame checks,17
+Read by the pipeline,Cell checks,15
+Read by the pipeline,Corners declined,1
+Frame checks,Would be wrong,13
+Frame checks,False flag,4
+Cell checks,Would be wrong,8
+Cell checks,False flag,7
+Corners declined,False flag,1
+```
+
+**1st edition** (run v0.10, development)
+
+```mermaid
+sankey-beta
+Live sheets,3 or 4 corners,215
+Live sheets,2 corners,2
+Live sheets,0 or 1 corner,1
+3 or 4 corners,Placed automatically,150
+3 or 4 corners,Placed from typed values,37
+2 corners,Placed from typed values,1
+3 or 4 corners,Frame checks to a person,16
+2 corners,Frame checks to a person,1
+3 or 4 corners,Contradicts catalogue or frame,11
+3 or 4 corners,No label to a person,1
+0 or 1 corner,Too few corners,1
+```
 
 2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size) and go to a person. Of
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
@@ -181,7 +268,7 @@ person's typed corner values (20 cells, 18 frames of odd sheets), and 30 go to a
 the frame checks, 11 contradict the catalogue or the frame, and 1 prints no labels. The 11: 3 half-sheet pairs exchanged
 in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in `docs/research/holder-report-indochine-100k.md`),
 Battambang (E) (a false-origin label the reader cannot read) and Thakhek (a misprint). Gate: blind harm test, pass. Both charts
-show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
+show this run. The cell reader is now the main stop. The charts are Mermaid code in this file; change the numbers here. (The old PNG scripts in `figures/` are no longer used.)
 
 ### Why the 1st edition needed a person's typing (86% placed against 90%)
 
@@ -387,7 +474,7 @@ with planted items to measure each person's accuracy, as the blind tests already
 VMA's own IIIF and Allmaps records, each load only after Tuệ's yes. Parked on 10 Dec for lack of people; kept here as
 a design option, not built.
 
-## 6. Where it stands (13 Dec, evening)
+## 6. Where it stands (13 Dec, night)
 
 ```mermaid
 flowchart LR
@@ -434,6 +521,12 @@ flowchart LR
   of 18), blind harm test (0 of 30 automatic sheets harmed; the gate now uses it). Packaged run v0.10: 188 placed, 30
   to a person. Holder report drafted (not sent).
 
+- **Transfer test, 13 Dec** (`docs/research/worker-transfer-561.md`): the 1st-edition worker, frozen, run once on the
+  2nd edition. **Does not transfer.** Corners FAIL (70% answered, 19 of 108 answers more than 12 px off); the cell
+  reader stays safe (0 of 720 planted cells, 0 of 7 misfiles through) but fixes only 15%, because 2nd-edition corners
+  print false-origin values without a K; ground error has n = 1. So the method (abstain, plants, blind ground test)
+  carries over, its trained parts do not: each series needs its own corner model and label parser, tested fresh.
+
 **Next, in dependency order:**
 1. Margin reads: accept on content (a bar change, Tuệ's call) or keep as a saved input.
 2. PACKAGE step 5: a third profile, Tonkin 1:25k, with frozen cut-offs only.
@@ -443,5 +536,6 @@ flowchart LR
 5. Cataloguer: one card per sheet, with a misprint field and the report back to the holder (7 misfiled 2nd-edition
    sheets; 3 swapped 1st-edition pairs, Kralanh (W) and (E), Pnom Koulen (E)).
 6. A join check that passes.
-7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels: the fresh test of the readers and
+7. Train the corner model on both editions and add a no-K label parser; test on a third series.
+8. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels: the fresh test of the readers and
    the flagger.
