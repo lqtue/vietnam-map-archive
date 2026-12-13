@@ -9,7 +9,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
  * none and is allowed by hash on every page. The hash is taken from the file,
  * so editing the script cannot leave it stale.
  */
-const themeScript = readFileSync('src/app.html', 'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const themeScript = readFileSync('src/app.html', 'utf8').match(
+  /<script>([\s\S]*?)<\/script\s*>/i
+)?.[1];
 if (!themeScript) throw new Error('src/app.html: theme script not found (CSP hash)');
 const themeScriptHash = `sha256-${createHash('sha256').update(themeScript).digest('base64')}`;
 
