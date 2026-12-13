@@ -78,13 +78,11 @@
     color: var(--sb-text);
     border: var(--border-thin);
     border-radius: 50%;
-    box-shadow: var(--shadow-solid-xs);
     cursor: pointer;
     touch-action: manipulation;
   }
   .opacity-btn:active {
     transform: translateY(1px);
-    box-shadow: none;
   }
   .opacity-btn:focus-visible {
     outline: 2px solid var(--sb-accent);

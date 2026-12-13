@@ -93,7 +93,6 @@
     color: var(--sb-text);
     border: var(--border-thin);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-solid-xs);
     overflow: hidden;
   }
   .badge button {
