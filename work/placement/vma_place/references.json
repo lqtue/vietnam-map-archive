@@ -1,5 +1,14 @@
 {
- "indochine-100k-2nd": {"reference": "runs/indochine-100k/2026-12-13-stage-2nd-v4", "gate": "route-561",
-                        "gate_kwargs": {"rerun": "../indochine-100k/automatic-rerun-561.json"}},
- "indochine-100k-1st": {"reference": "runs/indochine-100k/2026-12-12-stage-1st", "gate": "route-325", "gate_kwargs": {}}
+ "indochine-100k-2nd": {
+  "reference": "runs/indochine-100k/2026-12-13-stage-2nd-v4",
+  "gate": "route-561",
+  "gate_kwargs": {
+   "rerun": "../indochine-100k/automatic-rerun-561.json"
+  }
+ },
+ "indochine-100k-1st": {
+  "reference": "runs/indochine-100k/2026-12-13-stage-1st-v11",
+  "gate": "route-325",
+  "gate_kwargs": {}
+ }
 }

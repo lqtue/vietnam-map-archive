@@ -308,3 +308,7 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
   half's claimed cell (sibling's record left as it is) plus one W/E swap per pair (the half claims its sibling's cell).
   Same skip list. **Pass:** 0 planted cells fixed. On the typed sets v11 equals v10 (no sibling texts there), so those
   results carry over. **Use:** only if it passes; development evidence.
+- **v11 result (run once, 13 Dec): pass.** 0 planted cells fixed of all 12 shifts on 196 sheets plus one W/E swap per
+  pair (`work/indochine-100k/km-plant11-325.json`). Fixed 157 of 196 (v10: 149). The 8 new sheets: An-Châu (E), Bong-Son
+  (W), Lang Son (W), Lao-Bao (W), Pha-Lane (E), Quang Tri (E), Son-Tây (W), Vinh (W); all sit 16-173 m from the live
+  placement (a wrong cell would be 37.5 km). Run v0.7 (`runs/indochine-100k/2026-12-13-stage-1st-v11`): 150 placed, 68 to a person.

@@ -139,7 +139,7 @@ flowchart TB
 | Diagram reader (2nd edition only) | scan | margin reader, corner finder | per sheet | own number 26 of 40 right, 0 wrong |
 | Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition: finder v2 answers 97% of corners (7 of 382 wrong, bound 3.4%) |
 | Tick reader | corners | corner-value reader, frame checks | per sheet | 2nd edition 0 of 299 wrong; 1st edition closed (coverage) |
-| Corner-value reader (1st edition) | corners | tick reader, frame checks | per sheet | in the run: v10 on all four corners (development): 0 planted wrong cells (plant check amended after results), 149 of 196 run sheets fixed. Earlier: v5 0 of 2,676, 61%; v3 passed its fresh blind test but accepts about 0.4% of planted wrong cells. Reads on Colab GPU or CPU |
+| Corner-value reader (1st edition) | corners | tick reader, frame checks | per sheet | in the run: v11 = v10 on all four corners + the sibling half supplies the up value (13 Dec, development): 0 planted wrong cells incl. W/E swaps, 157 of 196 run sheets fixed. v10: 149. Earlier: v5 0 of 2,676, 61%; v3 passed its fresh blind test but accepts about 0.4% of planted wrong cells. Reads on Colab GPU or CPU |
 | Relief cell check (1st edition) | placed sheet, height model | other per-sheet checks | per sheet | **FAIL 13 Dec, not in the run**: 1 of 658 planted cells through held-out, 64% of true cells confirmed; weak at 1/16 scan size (`docs/research/relief-cell-325.md`) |
 | Frame checks | corners | tick and corner-value readers | per sheet | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged |
 | Cell and misfile checks | all readers; catalogue as witness | shape check | per sheet | held-out 19 of 21 harm sheets caught, 3.7% false flags (2nd edition) |
@@ -176,13 +176,13 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (run v0.6, 12 Dec, development, corner finder v2, scale check for two scan batches, cell reader v10 on
-all four corners): of 218 sheets, 142 are placed automatically and 76 go to a person: 1 has fewer than 2 corners, 17
-fail the frame checks, 50 have a cell the reader will not fix, and 8 have a print that contradicts the catalogue (3
-swapped half pairs, Kralanh (E), Oudong (E), Battambang (E), Cao-Bang (E)). Both charts
+caught, 3.7% false flags). 1st edition (run v0.7, 13 Dec, development, corner finder v2, scale check for two scan batches, cell reader v11 on
+all four corners plus the sibling half's up value): of 218 sheets, 150 are placed automatically and 68 go to a person: 1 has
+fewer than 2 corners, 17 fail the frame checks, 42 have a cell the reader will not fix, and 8 have a print that
+contradicts the catalogue (3 swapped half pairs, Kralanh (E), Oudong (E), Battambang (E), Cao-Bang (E)). Both charts
 show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
 
-### Why the 1st edition places fewer sheets (65% against 90%)
+### Why the 1st edition places fewer sheets (69% against 90%)
 
 | | 2nd edition | 1st edition |
 |---|---|---|
@@ -190,14 +190,18 @@ show this run. The cell reader is now the main stop. Figure script: `figures/san
 | Witnesses that can contradict the catalogue | printed km ticks (tick reader v3), sheet number in the margin, assembly diagram, grid ruler | km labels at the four corners only (no tick, margin or diagram reader) |
 | Sheet layout | an almost regular grid of W and E half sheets | about 20 odd whole sheets (coast, border, islands) with no standard catalogue cell |
 | Known catalogue errors | 7 misfiled sheets | 3 swapped half pairs, Kralanh (W) and (E), Pnom Koulen (E), more suspected |
-| Stopped at the cell | about 15 to 20 | 58 (50 not read, 8 print contradicts catalogue) |
+| Stopped at the cell | about 15 to 20 | 50 in run v0.7 (40 not read, 10 print contradicts catalogue) |
 | Stopped at the frame and corners | 18 | 18 |
 
 The 1st edition cannot use the 2nd edition's rule, because nothing could raise the contradiction: "no contradiction"
 would mean "nobody looked". To close the gap it needs a witness that can say *this cell is wrong*: the printed grade
 ticks along the frame (the tick reader was closed on this edition for coverage, but a wrong cell is 37.5 km off, a
 large disagreement), or relief at a finer scan size used as a contradiction check. Either needs a fresh test with
-planted wrong cells before the rule could change. A relief check used as a *confirmation* failed on 13 Dec
+planted wrong cells before the rule could change. **Half sheets carry half the labels** (13 Dec, Tuệ): the km values sit at the whole sheet's outer corners, so a W half
+prints them only on its west edge and an E half only on its east edge. Reader v11 takes the up value from the sibling half
+(the across value must stay the sheet's own, since it alone tells W from E): +8 sheets, 0 planted cells through.
+Most remaining 'not read' sheets print their values but the OCR misses the K (22) or sit in the sign zone (7); see
+`work/indochine-100k/cell-review-325/` (local). A relief check used as a *confirmation* failed on 13 Dec
 (1 of 658 planted cells through; the true cell loses to a neighbour on 22 of 89 scored sheets at 1/16 size).
 
 ## 3. Layers in detail
@@ -407,8 +411,8 @@ flowchart LR
   its gate passes and reproduces. Held-out score of the router: 19 of 21 harm sheets caught, 3.7% false flags.
 - **Known gaps:** misfiles with too few readable ticks (Kralanh (E) type); corner slips under about 30 px; the
   misfile checks have no fresh-series test; the join check fails its own test.
-- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.6 places 142 and
-  routes 76, with corner finder v2 and corner-value reader v10 on all four corners (bottom corners and strict K
+- **1st edition:** runs from the same package (`vma-place run --series indochine-100k-1st`). Run v0.7 (13 Dec) places 150 and
+  routes 68, with corner finder v2 and corner-value reader v11 (v10 on all four corners, plus the sibling half's up value; run v0.6 with v10: 142) (bottom corners and strict K
   look-alikes added; passes the plant check amended after results; development). It found 3 pairs of half sheets swapped in the
   catalogue, which the live site already has right, and flags Kralanh (E) (NE prints 225 K, catalogue says 150). The run
   is development: the harm definition is still open, and the cell reader is now the main limit. Corner finder v2 also

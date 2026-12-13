@@ -97,11 +97,14 @@ def gpu():
     decide(T, texts, "gpu")
 
 def decide(T, texts, source):
-    import km_reader10_325 as V      # reader v10 on all four corners (12 Dec): v9b + bottom corners + strict K look-alikes; passes the amended plant check (0 of all plants), 149 of 196 fixed; development
+    import km_reader11_325 as V      # reader v11 (13 Dec): v10 on all four corners + the sibling half supplies the up value; 0 of all plants (incl. W/E swaps), 157 of 196 fixed; development
+    cs = {sid: {c: (texts[f"{sid}.{c}.jpg"], t["expect"][c]) for c in ("NW", "NE", "SW", "SE") if f"{sid}.{c}.jpg" in texts} for sid, t in T.items()}
+    by = {}
+    for sid, t in T.items(): by.setdefault(V.base(t["name"]), {})[V.half(t["name"])] = sid
     cells = {}
     for sid, t in T.items():
-        cs = [(texts[f"{sid}.{c}.jpg"], t["expect"][c]) for c in ("NW", "NE", "SW", "SE") if f"{sid}.{c}.jpg" in texts]
-        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(cs) if cs else "decline", expect=t["expect"], reader="v10-4c", texts=source)
+        o = {"W": "E", "E": "W"}.get(V.half(t["name"])); sb = by.get(V.base(t["name"]), {}).get(o) if o else None
+        cells[t["name"]] = dict(sheet=sid, verdict=V.sheet(cs[sid], cs.get(sb)) if cs[sid] else "decline", expect=t["expect"], reader="v11-4c-sibling", texts=source)
     (W / "cells-325.json").write_text(json.dumps(cells, indent=1, ensure_ascii=False))
     from collections import Counter
     print(Counter(v["verdict"] for v in cells.values()))

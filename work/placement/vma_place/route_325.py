@@ -111,7 +111,7 @@ def run(root: Path) -> Run:
     MD = W / "corner-audit-325/model-v2"
     stage.script(R, "corners-model", "corner-finder-v2", REPO / "scripts/indochine100k/corner_model_test_325.py", REPO,
                  [MD / "corners-all.json"], [REPO, MAIN_CO], [str(MD / "train-data"), "all"], python=TRAIN_PY)
-    stage.script(R, "cell", "reader-v10-4c", Path(__file__).with_name("cell_325.py"), REPO, [CELLS], [REPO, MAIN_CO], ["gpu"])
+    stage.script(R, "cell", "reader-v11-sibling", Path(__file__).with_name("cell_325.py"), REPO, [CELLS], [REPO, MAIN_CO], ["gpu"])
     S = sheets(); placed = {}; to_person = {}
     ppks = []
     for sid, s in S.items():
