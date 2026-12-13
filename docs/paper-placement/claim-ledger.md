@@ -323,3 +323,18 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Automatic placement | 150 of 218 placed by itself | `runs/indochine-100k/2026-12-13-stage-1st-v10b/routing.json` (cell "auto") | A |
 | Harm test | 30 sheets, 89 points, 0 harmed (bound 9.5%), same shift both sides (480 E): median 146.5 vs 140.1 m, paired -5.9 m (13 sheets the finder never saw: 135.9 vs 135.9 m); registered score (514 E for auto) was 130.5 vs 140 m; repeats 12-90 m on 8 of 8 | `python3 scripts/indochine100k/harm_test_325.py score` -> `harm-test-325/score.json`; `python3 scripts/indochine100k/harm_matched_325.py` -> `score-matched.json`; rule `docs/research/harm-test-325.md` (7351ef67, before the draw 72a3e426) | A |
 | Typed values | 38 sheets (20 cells + 18 frames), fillers 18 of 18 | `km_type_score_325.py`, `km_type_odd_325.py score` | A (typing rule amended after the result for false-origin sheets and one slip, recorded) |
+
+## Draft 10 additions (13 Dec)
+
+| Claim | Value | Source | Grade |
+|---|---|---|---|
+| 2nd edition packaged run | 359 in run, 314 placed, 33 to a person (corner 1, frame 17, cell 15), 12 drafts refused | `work/placement/runs/indochine-100k/unify-b-2nd/routing.json`; `vma-place verify --all` | A |
+| Router held out | 19 of 21 harm sheets, 3.7% false flags (nested CV); in sample 21 of 21, 4.0% | `scripts/placement/flag_cv_561.py`, `flag6_561.py`; `work/placement/PLAN-100k.md` | A (development) |
+| Router on planted faults | misfiles 97.2%, 50 px slips 99.9%, 30 px 69% | `work/placement/PLAN-100k.md` (run 6 plants) | A (development) |
+| 1st edition run v0.11 | 154 automatic (150 print, 4 twin), 34 typed, 30 to a person | `runs/indochine-100k/unify-b-1st/routing.json` (`how`) | A |
+| Twin check, fresh | 15 of 18 confirmed, 0 contradicted, 0 of 97 plants | `docs/research/twin-check-325.md`; `work/indochine-100k/twin-check-325-fresh.json` | A |
+| Corpus cell rule | 0 of 1,568 and 0 of 2,784 plants; +4 / -12 | `docs/research/cell-rule-corpus.md`; `cell-rule-corpus-325.json`, `-561.json` | A (development) |
+| Worker transfer | corners 19 of 108 over 12 px; cells 0 of 720 plants, 11 of 73 fixed | `docs/research/worker-transfer-561.md`; `scripts/indochine100k/worker_transfer_561.py` | A |
+| Corner detector v2 | registered 26 of 382 wrong; 7 of 382 after blind clicks (bound 3.4%) | `docs/research/corner-finder2-325.md` | A (amended) |
+| 1:25k transfer of detector v2 | 40 of 64 answered, median 118 px | `docs/research/profile-25k.md`; `work/indochine-25k/.../t1.json` | A |
+| Person's time to 13 Dec | 560 min (fix 156, check 257, tools 146); 4,304 items, 64 sittings; 334 min weak | `python3 -I ~/Work/knowledge/human-cost-sittings-2026-12-13.py` (private) | B (estimate) |

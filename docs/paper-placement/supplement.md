@@ -1,4 +1,4 @@
-# Supplementary material: What fit residuals miss
+# Supplementary material: Georeferencing a map series by machine, and measuring the result
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
@@ -165,3 +165,17 @@ Before the grid placement, a blind test drew 20 sheets from the 155 first-editio
 **Pull toward the imagery window (§5.3).** Because the imagery window follows a placement, the operator might be drawn toward it. We tested this after the fact. We regressed each point's error on the hidden displacement of its window. No test showed a pull toward the placement under test. On the second edition the estimate pointed away from it (slope -0.07, 95% interval -0.18 to 0.01). On the 1:25,000 series there was a small pull toward the uncorrected placement (0.09, 0.00 to 0.21), which works against the correction. This test cannot reach the unscorable sheets.
 
 **Departures from the rules (§7).** Four departures occurred. (1) The second-edition test stopped at 27 scored sheets. The rule required three more reserve sheets, but their images had not been prepared. The decision was recorded before any error was computed, and 27 exceeds the required minimum of 25. (2) On the 1:25,000 series, the rule allowed replacement only for an unreadable corner. Viet Tri (W) had one usable point and was replaced by Nam Dinh (W). If Viet Tri counts as not closer, the result is 10 of 11. (3) The 1:25,000 corner page was used although its single planted value error was accepted. The values came from a separate transcription, not from that page. (4) The author began the first-edition test without explicitly confirming its criteria. None of these departures changes a verdict.
+
+## S11 The first edition in the pipeline's stages
+
+The step-and-check chart and the sheet flow of the first edition (run v0.11) are kept as code in
+`work/placement/ARCHITECTURE.md` §3.2-3.3: 218 sheets in the run; corner check stops 1, frame checks 17; the print
+confirms the cell of 150, the twin 4; 46 go to the typing page, of which 34 are placed from typed values and 12 stop at
+the cell checks.
+
+## S12 One cell rule for both editions
+
+Rule and results: `docs/research/cell-rule-corpus.md`. The catalogue cell stands if the print or the twin confirms it and
+neither contradicts it. Planted cells placed: 0 of 1,568 (1st edition) and 0 of 2,784 (2nd). Placed against today's
+rules: +4 on the 1st edition, -12 on the 2nd (302 against 314). The twin is therefore used only inside the first
+edition's rule.
