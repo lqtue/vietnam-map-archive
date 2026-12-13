@@ -214,7 +214,7 @@
     </button>
     <button
       type="button"
-      class="nav-theme"
+      class="nav-theme nav-utility"
       on:click={() => setTheme(nextTheme($theme))}
       title={themeLabel($theme)}
       aria-label={themeLabel($theme)}
@@ -257,7 +257,7 @@
          but a menu is somewhere to look and this is somewhere to click. -->
     <a href="/explore" class="chip nav-cta" class:is-quiet={quietCta}>{$t('Open the map')}</a>
     {#if session}
-      <a href="/profile" class="avatar-pill" title={$t('Your profile')}>
+      <a href="/profile" class="avatar-pill nav-utility" title={$t('Your profile')}>
         {#if avatarUrl}
           <img src={avatarUrl} alt={displayName} class="avatar-img" />
         {:else}
@@ -269,7 +269,7 @@
            two sat side by side as twins and neither read as the action. Signing
            in is a utility — it belongs with the theme toggle, not with "open
            the map". -->
-      <a href="/login" class="btn is-ghost signin-link">{$t('Sign in')}</a>
+      <a href="/login" class="btn is-ghost signin-link nav-utility">{$t('Sign in')}</a>
     {/if}
   </div>
 
@@ -375,6 +375,13 @@
     </nav>
 
     <div class="drawer-footer">
+      <!-- On a phone the theme and sign-in live here, not in the bar (owner, 13 Dec). -->
+      <button
+        type="button"
+        class="drawer-link drawer-theme"
+        on:click={() => setTheme(nextTheme($theme))}
+        >{$theme === 'light' ? $t('Dark mode') : $t('Light mode')}</button
+      >
       {#if session}
         <a href="/profile" class="drawer-link" on:click={closeDrawer}>{$t('Your profile')}</a>
       {:else}
@@ -686,12 +693,29 @@
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: var(--border-thin);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  /* Phones only: wider screens keep the theme button in the bar. */
+  .drawer-theme {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .drawer-theme {
+      display: block;
+    }
   }
 
   /* ── Responsive ── */
   @media (max-width: 640px) {
     .hamburger {
       display: flex;
+    }
+    /* VMA · search · ☰: theme, sign-in and the profile move into the menu. */
+    .nav-utility {
+      display: none;
     }
   }
 </style>

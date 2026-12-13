@@ -588,6 +588,8 @@ export const vi: Record<string, string> = {
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
   'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
   'Open in Studio': 'Mở trong Studio',
+  'Dark mode': 'Chế độ tối',
+  'Light mode': 'Chế độ sáng',
   'Zoom to map': 'Phóng tới bản đồ',
   'Traced footprints': 'Các nét đã vẽ lại',
   'Remove from map': 'Gỡ khỏi bản đồ',

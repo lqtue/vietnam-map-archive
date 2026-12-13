@@ -400,9 +400,9 @@
   gap: 0.35rem;
   padding: 0.35rem var(--space-2);
   background: var(--sb-card-bg);
-  border: var(--border-thin);
+  /* Hairline, no shadow (owner, 13 Dec): the field sits quietly over the list. */
+  border: var(--border-hair);
   border-radius: var(--sb-radius-sm);
-  box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 .sb-search-input {
   flex: 1;

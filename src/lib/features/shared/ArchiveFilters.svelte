@@ -457,9 +457,9 @@
     padding: 0;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    /* Matches the search field beside it: hairline, no shadow. */
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
-    box-shadow: 1px 1px 0 var(--shadow-ink);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
