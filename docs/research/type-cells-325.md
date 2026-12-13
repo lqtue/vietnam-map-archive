@@ -16,3 +16,15 @@ set `work/indochine-100k/km-type-325/` (64 crops: 54 sample, 10 filler; local on
 - 'n' (no label) or 'u' (unreadable) at both outer corners: stays "cell not read".
 - Sheets fixed by typing then go through the same frame checks as every sheet; nothing else changes.
 - Recorded as a person-in-the-loop placement ("cell typed by a person"), not as automatic.
+
+## Result (13 Dec, scored once; `work/indochine-100k/km-type-325/score.json`)
+- Fillers: 10 of 10 typed equal to the reader's values. The set is used.
+- 27 sheets: 20 fixed by typing, 6 contradict the catalogue, 1 not read (Ron (W): no label at either outer corner).
+- Contradictions: Kralanh (W) (300, catalogue 225) and Pnom Koulen (E) (150, catalogue 225), the known misfiles;
+  Borikhane (W), Borikhane (E) and Battambang (W) print values from the false origin (e.g. "1200, 550" = up 200,
+  across -150) and agree with the catalogue once converted, which this rule did not foresee (Battambang (W) is not in
+  the profile's false-origin list); Viêt-Trì (W) SW typed 540 where 450 is expected and NW agrees: likely a typo,
+  needs a third look. All six go to a person under this rule.
+- Run v0.8 (`runs/indochine-100k/2026-12-13-stage-1st-v8typed`): 167 placed (17 with the cell typed by a person;
+  Ban Sot (E), Cao-Bang (W), Kompong-Cham (W) are typed-fixed but stop at frame checks), 51 to a person. The 17 sit
+  11-97 m from the live placement (right cells). No sheet lost its placement.

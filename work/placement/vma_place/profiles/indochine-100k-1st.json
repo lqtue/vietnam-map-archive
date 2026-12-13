@@ -1,7 +1,7 @@
 {
  "series": "indochine-100k-1st",
  "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
- "status": "development: v0.7 = v0.6 with reader v11 (sibling half)",
+ "status": "development: v0.8 = v0.7 plus corner values typed by a person for 20 sheets (docs/research/type-cells-325.md)",
  "grid": {
   "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
   "cell_km": [
