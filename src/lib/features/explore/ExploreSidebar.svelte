@@ -196,6 +196,13 @@
   $: pickedMapIds = $layersStore.overlays
     .filter((o) => o.ref.kind === 'historical')
     .map((o) => o.ref.mapId);
+  // "On the map": the timeline draws the stacked sheets' years (owner, 13 Dec), as
+  // "Maps of this place" draws that place's. Years come from the rows already held.
+  $: stackBins = decadeBins(
+    pickedMapIds
+      .map((id) => mapList.find((m) => m.id === id) ?? placeMaps.find((m) => m.id === id))
+      .filter((m): m is MapListItem => !!m)
+  );
   $: pickedSignature = JSON.stringify([$query, $selected, [...pickedMapIds].sort()]);
   $: schedulePicked(pickedSignature);
 
@@ -238,7 +245,7 @@
       {search}
       phone
       placeholder={$t('Search maps or places…')}
-      bins={placeOpen && placeMaps.length ? placeBins : null}
+      bins={tab === 'picked' ? stackBins : placeOpen && placeMaps.length ? placeBins : null}
     />
     {#if typed}
       {#if placeAsked === typed}

@@ -41,7 +41,8 @@
   /** Max draggable width of the sidebar. /create bumps this so its 2-column sidebar fits. */
   export let sidebarMaxWidth = 600;
   /** Width of the optional right sidebar (only rendered when its slot has content). */
-  export let rightSidebarWidth = 360;
+  /** Same as the left (owner, 13 Dec: the two rails should match). */
+  export let rightSidebarWidth = 320;
   /** Max draggable width of the right sidebar. */
   export let rightSidebarMaxWidth = 560;
   /** Collapsed state of the right sidebar. */

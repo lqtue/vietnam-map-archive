@@ -59,8 +59,11 @@
       }
     : null;
   // Every 40 years, plus the first bar when a tick is not already within 20 years of it.
+  // A short span (a place's maps, the stack) marks every decade, so it still reads as years.
   $: ticks = phone
-    ? bins.filter((b) => b.decade % 50 === 0)
+    ? bins.length <= 6
+      ? bins
+      : bins.filter((b) => b.decade % 50 === 0)
     : bins.filter((b, i) =>
         i === 0
           ? (40 - (start % 40)) % 40 === 0 || (40 - (start % 40)) % 40 >= 20

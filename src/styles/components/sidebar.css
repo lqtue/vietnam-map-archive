@@ -385,6 +385,11 @@
 .sb-rail-tabs {
   padding: 0 0.6rem 0.4rem;
 }
+/* The right rail's tabs sit straight under its head: the same top gap as the
+   left rail's search block, so the two rails line up (owner, 13 Dec). */
+.sb-rail.is-right .sb-rail-tabs {
+  padding-top: 0.45rem;
+}
 .sb-rail-body {
   display: flex;
   flex: 1;

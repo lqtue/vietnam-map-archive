@@ -73,7 +73,8 @@
   export let sidebarWidth: number = 320;
   export let sidebarMaxWidth: number = 600;
   /** Width / max-drag / collapsed state of the optional right sidebar. */
-  export let rightSidebarWidth: number = 360;
+  /** Same as the left rail by default (owner, 13 Dec: the two rails should match). */
+  export let rightSidebarWidth: number = 320;
   export let rightSidebarMaxWidth: number = 560;
   export let rightSidebarCollapsed: boolean = false;
   /** Forwarded to ToolLayout — mobile tab order. */
