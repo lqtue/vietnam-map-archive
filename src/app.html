@@ -12,8 +12,12 @@
          a reader who picked dark gets a light flash on every navigation that
          reloads the document, because the stylesheet's default is
          `color-scheme: light dark` and the attribute only lands once the
-         bundle runs. Raw string, same key as $lib/core/utils/theme.ts. -->
-    <script nonce="%sveltekit.nonce%">
+         bundle runs. Raw string, same key as $lib/core/utils/theme.ts.
+         No nonce on it: a template that carries the nonce placeholder cannot be
+         prerendered, and the front page is. `svelte.config.js` allows this
+         script by its hash instead, taken from this very text — so any edit
+         here changes the hash with it. -->
+    <script>
       try {
         var t = localStorage.getItem('vma-theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;

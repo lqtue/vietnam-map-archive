@@ -9,11 +9,16 @@
   the message the route chose, unless it is SvelteKit's bare default.
 -->
 <script lang="ts">
+  import { readable } from 'svelte/store';
   import { page } from '$app/stores';
   import { t } from '$lib/core/i18n';
+  import { getSupabaseContext } from '$lib/data/supabase/context';
   import NavBar from '$lib/ui/NavBar.svelte';
   import EditorialFooter from '$lib/ui/EditorialFooter.svelte';
   import PageHero from '$lib/ui/PageHero.svelte';
+
+  // No context when the root layout itself failed, so fall back to signed out.
+  const liveSession = getSupabaseContext()?.liveSession ?? readable(null);
 
   $: status = $page.status;
   $: notFound = status === 404;
@@ -32,7 +37,7 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<NavBar session={$page.data.session ?? null} />
+<NavBar session={$liveSession} />
 
 <div class="page">
   <PageHero eyebrow={String(status)} {title} sub={message} />

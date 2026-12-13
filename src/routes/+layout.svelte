@@ -4,6 +4,7 @@
   import { afterNavigate, invalidate } from '$app/navigation';
   import { env } from '$env/dynamic/public';
   import { onMount } from 'svelte';
+  import { writable } from 'svelte/store';
   import { createSupabaseBrowserClient } from '$lib/data/supabase/client';
   import { setSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
@@ -21,7 +22,13 @@
   import { resolveMeasurementActor } from '$lib/features/shared/measurementLifecycle';
   import { openPalette, isPaletteShortcut, isTypingTarget } from '$lib/core/utils/commandPalette';
   import { page } from '$app/stores';
-  import { locale, isLocalizedPath, stripLocale, withLocale } from '$lib/core/i18n';
+  import {
+    locale,
+    localeForAddress,
+    isLocalizedPath,
+    stripLocale,
+    withLocale,
+  } from '$lib/core/i18n';
   import { CANONICAL_HOST, SITE_ORIGIN } from '$lib/core/site';
 
   export let data;
@@ -29,7 +36,16 @@
   // Synchronous, at init: the SSR render reads the store on the very next
   // line of the same tick, so there is no window for a concurrent request to
   // set it to something else. Reactive so a client-side nav keeps it current.
-  $: locale.set(data.locale);
+  //
+  // Once mounted, the browser works it out for itself from the address and the
+  // cookie (what the server does, in the same order). A prerendered page — the
+  // front page — carries the locale of the build, and its layout data is reused
+  // by the navigations that follow it, so `data.locale` is no longer the
+  // reader's. Before mount it is still `data.locale`, so hydration matches the
+  // HTML it was given.
+  let mounted = false;
+  $: locale.set(mounted ? localeForAddress($page.url.pathname) : data.locale);
+  $: if (mounted) document.documentElement.lang = $locale;
 
   /**
    * Canonical and hreflang for every page in both route groups, computed once
@@ -51,6 +67,13 @@
   const measurementId = env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
 
   let currentSession = data.session;
+  /**
+   * The same session as a store, for the nav. The front page is prerendered, so
+   * its server data holds no session and the layout data reused after it holds
+   * none either: who is signed in is only known to the browser. Every page's
+   * chrome reads this, not `$page.data.session`.
+   */
+  const liveSession = writable(data.session);
   let authReady = false;
   let consentedToMeasurement = false;
   let privacySignal = false;
@@ -158,7 +181,13 @@
   }
 
   // Pass initial session value to context; auth changes trigger full page invalidation
-  setSupabaseContext({ supabase, session: data.session });
+  setSupabaseContext({
+    supabase,
+    get session() {
+      return currentSession;
+    },
+    liveSession: { subscribe: liveSession.subscribe },
+  });
 
   onMount(() => {
     // Hydration flag. Every (editorial) page server-renders, so the nav and
@@ -168,6 +197,7 @@
     // test that clicks at machine speed hits it every time under load, so the
     // smoke suite waits on this rather than on a timeout.
     document.documentElement.dataset.hydrated = 'true';
+    mounted = true;
     consentedToMeasurement = getMeasurementConsent();
     privacySignal =
       navigator.doNotTrack === '1' ||
@@ -193,6 +223,7 @@
         roleFor = null;
       }
       currentSession = newSession;
+      liveSession.set(newSession);
       authReady = true;
       loadRole(newSession?.user?.id ?? null);
       if (newSession?.expires_at !== previousExpiry) {

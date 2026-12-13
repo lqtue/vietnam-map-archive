@@ -22,7 +22,9 @@
 <script lang="ts">
   import { tick, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
+  import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { getSupabaseContext } from '$lib/data/supabase/context';
   import OlMap from 'ol/Map';
   import ToolLayout from '$lib/map/shell/ToolLayout.svelte';
   import ImageShell from '$lib/map/shell/ImageShell.svelte';
@@ -131,12 +133,15 @@
   const layout = createLayoutJob((regions) => (triage.regions = regions));
   onDestroy(layout.stop);
 
+  // The browser's session, not the server's layout data (stale after a prerendered page).
+  const { liveSession } = getSupabaseContext();
+
   // ── OCR review ────────────────────────────────────────────────────────────────
   let ocrSidebar: OcrSidebar | undefined;
   let bboxPanel: BboxPanel | undefined;
   const review = createOcrReview({
     getMapId: () => currentMap?.id ?? null,
-    getUserId: () => $page.data.user?.id ?? null,
+    getUserId: () => get(liveSession)?.user?.id ?? null,
     getRunId: () => ocrSidebar?.getRunId?.() ?? 'manual',
     reload: () => ocrSidebar?.load?.(),
     focusRow: (id, focusInput) => ocrSidebar?.focusRow?.(id, focusInput),

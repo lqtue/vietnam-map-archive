@@ -11,6 +11,7 @@
  * behind a tab nobody signed out can open.
  */
 
+import { building } from '$app/environment';
 import type { PageServerLoad } from './$types';
 import { adminClient } from '$lib/server/supabaseAdmin';
 import { cached } from '$lib/server/edgeCache';
@@ -66,11 +67,22 @@ const PLACES = [
   { key: 'vietnam', area: '', spec: {} },
 ];
 
+type HomeData = {
+  stats: Awaited<ReturnType<typeof getSiteStats>>;
+  series: FeaturedSeries[];
+  places: ({ key: string; area: string } & Awaited<ReturnType<typeof fetchPlaceSpread>>)[];
+};
+
+/** False for a result the data layer degraded to zeros and empty lists after a failed query. */
+const complete = (d: HomeData) =>
+  d.stats.published > 0 && d.series.length > 0 && d.places.every((p) => p.total > 0);
+
 export const load: PageServerLoad = async ({ platform, setHeaders }) => {
-  // Public data, the same for every reader (the session lives in +layout.server.ts),
-  // so the whole object is cached at the edge. `ok` refuses a result the data layer
-  // degraded to zeros and empty lists after a failed query.
-  return cached(
+  // Public data, the same for every reader (the session lives in +layout.server.ts).
+  // The page is prerendered, so this runs at build with no `platform` and `cached`
+  // just calls the loader; the edge cache still serves a request that reaches the
+  // Worker (a dev server, a preview). `complete` refuses a degraded result.
+  const data = await cached(
     platform,
     'home-v2',
     async () => {
@@ -87,9 +99,12 @@ export const load: PageServerLoad = async ({ platform, setHeaders }) => {
 
       return { stats, series, places };
     },
-    {
-      ok: (d) => d.stats.published > 0 && d.series.length > 0 && d.places.every((p) => p.total > 0),
-      setHeaders,
-    }
+    { ok: complete, setHeaders }
   );
+  // A bad day for the database must fail the build, not ship an empty front
+  // page as the file everyone is served until the next deploy.
+  if (building && !complete(data)) {
+    throw new Error('Front page data is incomplete (a query failed); refusing to build it.');
+  }
+  return data;
 };

@@ -63,8 +63,17 @@
   $: selected = current?.map ?? null;
   $: selectedSeries = current?.series ?? null;
 
-  /** The plate: the one image on the page worth its own request. */
-  const largeSrc = (small?: string) => atWidth(small, 1200);
+  /**
+   * The plate: the one image on the page worth its own request. It shows about
+   * 360px wide on a phone and 650px beside the text on a desktop, so the browser
+   * is offered 800 (the stored cut, which every sheet has) and 1200 (a sharp 2x
+   * on desktop, 3x on a phone) and picks. It sits below the masthead: lazy, so
+   * it never competes with the header picture for the first paint.
+   */
+  const largeSrc = (small?: string) => atWidth(small, 800);
+  const largeSrcset = (small?: string) =>
+    small ? `${atWidth(small, 800)} 800w, ${atWidth(small, 1200)} 1200w` : undefined;
+  const PLATE_SIZES = '(max-width: 800px) calc(100vw - 2rem), 650px';
 
   /**
    * The picker tiles are 132px wide, and the stored `thumbnail` column is
@@ -75,6 +84,8 @@
 
   function fallbackToSmall(e: Event, small?: string) {
     const img = e.target as HTMLImageElement;
+    // The srcset out first: it outranks `src`, and it is what just failed.
+    img.removeAttribute('srcset');
     if (small && img.src !== small) img.src = small;
   }
 
@@ -134,7 +145,11 @@
           {#if largeSrc(current.small)}
             <img
               src={largeSrc(current.small)}
+              srcset={largeSrcset(current.small)}
+              sizes={PLATE_SIZES}
               alt={current.name}
+              loading="lazy"
+              decoding="async"
               on:error={(e) => fallbackToSmall(e, current?.small)}
             />
           {:else}
@@ -218,6 +233,7 @@
                   src={tileSrc(tile.small)}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   on:error={(e) => fallbackToSmall(e, tile.small)}
                 />
               {/if}

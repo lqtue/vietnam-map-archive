@@ -15,7 +15,7 @@
   import { tweenValue } from '$lib/core/utils/tween';
   import '$styles/layouts/home.css';
 
-  const { supabase, session } = getSupabaseContext();
+  const { supabase, liveSession } = getSupabaseContext();
 
   /** The surveys and the sheet count, server-rendered — see `+page.server.ts`. */
   export let data: PageData;
@@ -210,11 +210,11 @@
 
   /**
    * Absolute, because a share card is read by a crawler with no page to resolve
-   * a relative path against. Off `$page.url` rather than a hardcoded host, so
-   * a preview deploy links to itself and the production domain is not a
-   * constant that has to be maintained in a second place.
+   * a relative path against. Off `SITE_ORIGIN`, not `$page.url`: the page is
+   * built once, and while it is being built the request's origin is a stand-in
+   * (`http://sveltekit-prerender`), not an address.
    */
-  $: shareImage = new URL(HERO_1882, $page.url).href;
+  const shareImage = SITE_ORIGIN + HERO_1882;
   /* `og:url` only — the canonical tag itself is the root layout's, which emits
      one for every page. Two canonicals on a page is the same as none. The
      pathname is `/` or `/vi`, and both are addresses a crawler should keep. */
@@ -233,19 +233,29 @@
     description: metaDescription,
   });
 
+  /**
+   * The page is built once for everyone, so who is reading is the browser's to
+   * say: `liveSession` is null until the auth listener has spoken, and the
+   * hearts appear then. Signed out (or still unknown), there are none.
+   */
+  $: readerId = $liveSession?.user?.id ?? null;
+  $: loadReaderData(readerId);
+
   /** The hearts need the reader's saved ids; the list itself lives in Explore's Saved maps. */
-  async function loadReaderData() {
-    if (!session?.user?.id) return;
+  async function loadReaderData(userId: string | null) {
+    favoriteIds = [];
+    if (!userId) return;
     try {
-      favoriteIds = (await loadFavorites(supabase, session.user.id)).ids;
+      const { ids } = await loadFavorites(supabase, userId);
+      if (userId === readerId) favoriteIds = ids;
     } catch (err) {
       console.error('Failed to load favorites:', err);
     }
   }
 
   async function toggleFavorite(mapId: string) {
-    if (!session?.user?.id) return;
-    const userId = session.user.id;
+    if (!readerId) return;
+    const userId = readerId;
     const wasFavorited = favoriteIds.includes(mapId);
     // Optimistic: reassign rather than mutate, or the heart does not repaint.
     favoriteIds = wasFavorited ? favoriteIds.filter((id) => id !== mapId) : [...favoriteIds, mapId];
@@ -258,7 +268,6 @@
         : favoriteIds.filter((id) => id !== mapId);
   }
 
-  onMount(loadReaderData);
   onMount(sweepHeroSlider);
 
   /**
@@ -469,7 +478,7 @@
           axis
           series={[]}
           {favoriteIds}
-          showFavorite={!!session}
+          showFavorite={!!readerId}
           on:toggleFavorite={(e) => toggleFavorite(e.detail)}
         />
       {:else}
