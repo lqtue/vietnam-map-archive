@@ -114,3 +114,39 @@ Today the 2nd edition writes reasons such as `S7 …`, `S12 …`, `S10 …` and 
 
 At the end, append to this file: the commits, the four `cmp` results, the `verify --all` output, and anything that
 did not go to plan.
+
+## Done (13 Dec 2026, Sonnet agent)
+
+All three phases done; nothing pushed. Commits: A `b831913a`, B `7483aded`, C (see `git log`, "tidy after unifying runners").
+
+**What changed**
+- New: `vma_place/paths.py` (REPO, MAIN, W, MW, venv pythons, prefix resolver), `pipeline.py` (one runner, fixed stage
+  order, out-of-order stage is an error), `reasons.py` (common stage names, `how`).
+- Profiles: the `inputs`, `stages`, `runner` and `route` blocks sit in `profiles/pipeline/<series>.json`, merged into
+  the profile by `series.load`. **Deviation from the plan:** not put into `profiles/<series>.json` itself, because the
+  cached `typed-cells` stage reads that file; editing it would have forced a recompute and broken the reference
+  manifests' input hashes. The profile's `runner` is now `vma_place.pipeline:run` (set in the side file; the old key in
+  the main file is overridden, the file is untouched).
+- `route_561.run` / `route_325.run` are wrappers; `route()` in each is the decision function. `vma-place run-561` is an
+  alias for `run --series indochine-100k-2nd`. The hard-coded `/Users/airm1/...` path in `route_325.py` is gone.
+- Route versions: 2nd `0.4.0` (was 0.3.0), 1st `0.4.0` (was 0.3.0). `to_person` entries are
+  `{"stage", "signals"}`; placed entries carry `how`. `references.json` points at `unify-b-2nd` and `unify-b-1st`.
+- Dead code removed in `route_561.py` (`_sh`, unused imports). `ARCHITECTURE.md` §3.1 and §6 updated.
+
+**Runs** (under `runs/indochine-100k/`): `unify-a-{2nd,1st}`, `unify-b-{2nd,1st}`, `unify-c-{2nd,1st}`.
+
+**Checks**
+- A: `cmp` routing.json (both) and warnings.json (2nd) against `2026-12-13-stage-2nd-v5` / `-1st-v11twin`:
+  byte-identical. All stages `hit` (2nd 12, 1st 4); stage names, order, versions and inputs equal the reference
+  manifests. Outputs differ only by the run-folder path.
+- B: placed and to-person name sets equal the references (2nd 314 / 33; 1st 188 / 30); every old signal kept under
+  `signals`; counts by stage: 2nd corner check 1, frame checks 17, cell checks 15; 1st corner check 1, frame checks 17,
+  cell checks 12. `how`: 2nd 314 automatic; 1st 150 automatic, 18 typed frame, 16 typed cell, 4 twin cell. Gates pass
+  (route-561 pass; route-325 pass, 188 placed, 30 to person).
+- C: routing.json and warnings.json byte-identical to phase B; all stages `hit`.
+- `verify --all`: `indochine-100k-2nd | pass | ok`, `indochine-100k-1st | pass | ok` (after A, B and C).
+
+**Notes**
+- No 2nd-edition `catalogue size` stops appear in routing (drafts are refused upstream), so that stage has no count.
+- Scripts under `scripts/` that read older run routing.json files (e.g. `harm_test_325.py`) still point at the old
+  runs, which keep the old shape; untouched by rule.
