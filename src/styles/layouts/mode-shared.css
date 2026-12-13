@@ -193,13 +193,11 @@
   }
 }
 
-/* Explore on a phone: no zoom or north buttons (owner, 13 Dec). Pinch zooms;
-   the Reset view quick action turns the map back to north. */
-@media (max-width: 900px) {
-  .explore-mode .ol-zoom,
-  .explore-mode .ol-rotate {
-    display: none;
-  }
+/* Explore: no zoom or north buttons, on a phone (owner, 13 Dec) and on a desktop
+   (owner, 13 Dec). Pinch, wheel, double-click and +/- zoom; the map stays north up. */
+.explore-mode .ol-zoom,
+.explore-mode .ol-rotate {
+  display: none;
 }
 
 /* Lens */

@@ -61,6 +61,8 @@
    * zoomed.
    */
   export let wheelZoom = true;
+  /** Keep north up at every width (Explore, which has no north button). Phones always do. */
+  export let northUp = false;
 
   /** Read-only binding to the OL Map instance */
   export let map: OlMap | null = null;
@@ -144,7 +146,7 @@
     const initial = get(mapStore);
     // Phones keep north up (owner, 13 Dec): a two-finger twist turned the map
     // with no button to turn it back. Decided once, at mount.
-    const lockRotation = window.matchMedia('(max-width: 900px)').matches;
+    const lockRotation = northUp || window.matchMedia('(max-width: 900px)').matches;
 
     olMap = new OlMap({
       target: mapContainer,
@@ -164,11 +166,14 @@
     map = olMap;
 
     // 4. Rotation interactions
-    const dragRotate = new DragRotate({
-      condition: (event) => event.originalEvent.ctrlKey || event.originalEvent.metaKey,
-    });
-    olMap.addInteraction(dragRotate);
-    if (!lockRotation) olMap.addInteraction(new PinchRotate());
+    if (!lockRotation) {
+      olMap.addInteraction(
+        new DragRotate({
+          condition: (event) => event.originalEvent.ctrlKey || event.originalEvent.metaKey,
+        })
+      );
+      olMap.addInteraction(new PinchRotate());
+    }
 
     // 5. Expose via context writable
     mapWritable.set(olMap);

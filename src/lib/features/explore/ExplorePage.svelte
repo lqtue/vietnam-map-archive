@@ -1040,6 +1040,7 @@
 <div class="explore-mode" class:mobile={isMobile}>
   <MapWorkspace
     seriesNotice={false}
+    northUp
     {supabase}
     {mapStore}
     {layerStore}

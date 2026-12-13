@@ -53,6 +53,8 @@
   export let dualPaneActive: boolean = false;
   /** LayerRenderer's own "Zoom in to view series scans" box; off where the page draws its own prompt. */
   export let seriesNotice = true;
+  /** Keep north up on every screen (Explore). */
+  export let northUp = false;
 
   // ── Stores (caller-owned: route page creates via createGeoMapStores() and passes in) ──
 
@@ -151,7 +153,7 @@
   <!-- Map stage -->
   <div class="dual-container" class:dual-active={dualPaneActive}>
     <div class="dual-primary" class:dual-active={dualPaneActive}>
-      <MapShell {mapStore} {layerStore} bind:map={$mapWritable}>
+      <MapShell {mapStore} {layerStore} {northUp} bind:map={$mapWritable}>
         <LayerRenderer notice={seriesNotice} />
         <slot name="map-children" />
       </MapShell>
