@@ -1,6 +1,6 @@
 {
  "indochine-100k-2nd": {
-  "reference": "runs/indochine-100k/2026-12-13-stage-2nd-v4",
+  "reference": "runs/indochine-100k/2026-12-13-stage-2nd-v5",
   "gate": "route-561",
   "gate_kwargs": {
    "rerun": "../indochine-100k/automatic-rerun-561.json"
