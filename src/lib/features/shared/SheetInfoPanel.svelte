@@ -1,8 +1,9 @@
 <!--
   SheetInfoPanel.svelte — the Info tab body shared by /explore's right rail
-  and Studio: name, TopSheetActions, metadata rows, description, editions,
-  holding-library link. Extracted from ExploreRightSidebar (Sept 2026) so a
-  second right-side tab strip does not re-derive `infoRows`.
+  and Studio: name, TopSheetActions, metadata rows, description, editions.
+  The holding library is a "Held by" row of the list, a link. Extracted from
+  ExploreRightSidebar (Sept 2026) so a second right-side tab strip does not
+  re-derive `infoRows`.
 -->
 <script lang="ts">
   import { t, locale } from '$lib/core/i18n';
@@ -12,6 +13,7 @@
   import SheetEditions from './SheetEditions.svelte';
   import { yearLine } from './catalogFilters';
   import { mapTypeShortLabel } from '$lib/core/mapTaxonomy';
+  import { mapRef } from '$lib/core/utils/mapSlug';
 
   const dispatch = createEventDispatcher<{ toggleVectors: { mapId: string } }>();
 
@@ -22,9 +24,14 @@
   /** The phone pane: reading only. The actions (Traced, Studio, Sheet page) and the holding-library link
    *  have their own homes there (Layers pane, Sheet page tile), so it is the name, the facts, the text. */
   export let phone = false;
+  /** The Traced / Studio / Share strip under the name. /explore drops it (owner, 13 Dec) and
+   *  puts a "Sheet page" row in the list instead: Studio and the rest start from there. */
+  export let actions = true;
 
   $: published = map?.status === 'public' || map?.status === 'featured';
 
+  /** The holder, as the "Held by" link's text; empty when the sheet has no source page. */
+  $: heldBy = !phone && map?.source_url ? map.holding_institution || $t('Holding library') : '';
   $: infoRows = map
     ? ((phone
         ? [
@@ -37,7 +44,8 @@
         : [
             ['Year', yearLine(map.year, map.year_label, $t('print'))],
             ['Creator', map.creator ?? ''],
-            ['Collection', map.collection ?? map.holding_institution ?? ''],
+            // With no collection of its own the row would name the holder, which "Held by" does.
+            ['Collection', map.collection ?? (heldBy ? '' : (map.holding_institution ?? ''))],
             ['Type', mapTypeShortLabel(map.map_type, $locale)],
             ['Place', map.location ?? ''],
           ]
@@ -49,7 +57,7 @@
   <p class="sb-empty">{$t('Add a map layer to see its details.')}</p>
 {:else}
   <h3 class="if-name" class:is-phone={phone}>{map.name}</h3>
-  {#if !phone}
+  {#if !phone && actions}
     <TopSheetActions
       {mapId}
       slug={map?.slug ?? null}
@@ -64,19 +72,21 @@
       <dt>{label}</dt>
       <dd>{value}</dd>
     {/each}
+    {#if heldBy}
+      <dt>{$t('Held by')}</dt>
+      <dd><a href={map.source_url} target="_blank" rel="noopener">{heldBy} ↗</a></dd>
+    {/if}
+    {#if !phone && !actions && mapId}
+      <dt>{$t('Page')}</dt>
+      <dd>
+        <a href="/catalog/{mapRef({ id: mapId, slug: map.slug ?? null })}">{$t('Sheet page')}</a>
+      </dd>
+    {/if}
   </dl>
   {#if map.dc_description}
     <p class="if-desc" class:is-phone={phone}>{map.dc_description}</p>
   {/if}
   <SheetEditions {mapId} />
-  {#if map.source_url && !phone}
-    <div class="if-links">
-      <!-- No catalogue-page link here: that is TopSheetActions' Share. -->
-      <a class="sb-btn is-sm" href={map.source_url} target="_blank" rel="noopener">
-        {$t('Holding library')}
-      </a>
-    </div>
-  {/if}
 {/if}
 
 <style>
@@ -137,10 +147,8 @@
     border-top: var(--sb-border-soft);
     font-size: 0.82rem;
   }
-  .if-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.7rem;
+  .if-dl a {
+    color: var(--sb-accent);
+    text-decoration: underline;
   }
 </style>

@@ -1,29 +1,25 @@
 <!--
   ExploreRightSidebar.svelte — desktop right rail for /explore.
 
-  Mirrors ExploreSidebar exactly, and not by copy: the frame (`.sb-rail` +
-  `is-right`, `.sb-rail-filters`, `.sb-rail-tabs`, `.sb-rail-body`) and the
-  crown's bar (`.sb-search`) both live in `components/sidebar.css`. Crown, one
-  search bar, a .sb-pill tab strip, one card that swaps its body. Left rail is
-  the archive; this one is the sheet on top of the stack.
+  Mirrors ExploreSidebar's frame, and not by copy: `.sb-rail` + `is-right`,
+  `.sb-rail-tabs` and `.sb-rail-body` live in `components/sidebar.css`. Crown, a
+  .sb-pill tab strip, one card that swaps its body. Left rail is the archive;
+  this one is the sheet on top of the stack.
 
     ┌ This sheet ─────────────────── ⇥ ┐
-    │ ⌕ Search a place…                │  PlaceSearchBar
-    │ ◎ MY LOCATION                    │  .sb-more-btn, as the left rail's
-    │ ( Info ) ( Legend ) ( Control )  │  FILTERS disclosure
+    │ ( Info ) ( Legend ) ( Control )  │  one tab strip
     │ …metadata, legend rows, controls…│
     └──────────────────────────────────┘
 
-  The search and "My location" are at the top rather than inside Control
-  because they are how you get anywhere on the map — the same job the left
-  rail's filter bar does for the archive, and My location wears that bar's
-  FILTERS face (`.sb-more-btn`) in the same slot. `LayerControlsPanel`
-  therefore takes `showSearch={false}` and `showGps={false}` here, or the
-  Control tab would show a second of each.
+  Everything here is about the sheet on top. The place search is not, so it
+  sits at the top of the left rail (ExploreSidebar), and "Your location" is the
+  round button under Share on the map. The Control tab carries neither
+  (`showSearch={false}`), except that it lists "GPS on" while tracking is on,
+  as the way to stop it.
 
-  Info carries TopSheetActions (⬡ Traced · Scan · Studio · Share). Those four
-  sat above the tab strip until Sept 2026, where they pushed the tabs down and
-  belonged to no tab.
+  Info drops the Traced / Studio / Share strip (owner, 13 Dec; `actions={false}`
+  on SheetInfoPanel): Share is the map button, and the list holds a "Sheet page"
+  row. Control is flat: Display and Base rows of pills, no third level of tabs.
 
   `embedded` is the phone's drawer. There the quick-actions sheet is the way in
   and its back row the only header, so this rail drops its own: no title bar or
@@ -154,37 +150,6 @@
       />
     </div>
   {:else}
-    {#if !embedded}
-      <div class="sb-rail-filters">
-        <PlaceSearchBar
-          marked={placeMarked}
-          on:pickLocation={(e) => dispatch('pickLocation', e.detail)}
-          on:clearPlace={() => dispatch('clearPlace')}
-        />
-        <button
-          type="button"
-          class="sb-more-btn"
-          class:is-on={gpsActive}
-          on:click={() => dispatch('toggleGps')}
-          aria-pressed={gpsActive}
-          title={gpsActive ? 'Stop GPS tracking' : 'Use my location'}
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-          </svg>
-          {gpsActive ? 'GPS on' : 'My location'}
-        </button>
-      </div>
-    {/if}
-
     {#if series}
       <div class="series-summary">
         <strong>{series.name}</strong>
@@ -255,6 +220,7 @@
             {map}
             {vectorsOn}
             phone={embedded}
+            actions={false}
             on:toggleVectors={(e) => dispatch('toggleVectors', e.detail)}
           />
         {:else if view === 'legend'}
@@ -291,15 +257,15 @@
             {/each}
           {/if}
         {:else}
-          <!-- `showSearch={false}` / `showGps={false}`: the rail carries both at
-             its crown.
+          <!-- No place search here (the left rail has it). GPS only while it is on, to stop it
+             (desktop); the phone's Control pane never lists it.
              `legendPointsAvailable={false}`: the Legend tab carries that
              toggle, beside the list it switches on. -->
           <LayerControlsPanel
             {viewMode}
             {gpsActive}
             showSearch={false}
-            showGps={false}
+            showGps={!embedded && gpsActive}
             legendPointsAvailable={false}
             showDisplay={!embedded || controlPart !== 'base'}
             showBase={!embedded || controlPart !== 'display'}
