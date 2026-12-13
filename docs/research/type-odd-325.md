@@ -31,3 +31,13 @@ the corner values). A person's blind typing of the printed values is the indepen
 - Run v0.10 (`runs/indochine-100k/2026-12-13-stage-1st-v10odd`): 188 placed (150 automatic, 20 cell typed, 18 frame
   typed), 30 to a person. Of the 21 typed-fixed, Quang Ngai stops at opposite sides and Phan-Thiet (W) and (E) at
   shape vs record (taller sheets). The 18 new sheets sit 13-145 m from live (Van Trinh 145 m, Ban-Poung 84 m).
+
+## Thakhek, looked at (13 Dec)
+- The west corners do print "112 K 5" (NW, with "50 K"; SW, with "0 K"); the east corners print "75 K". So the labels
+  say 37.5 km wide.
+- The scan says 52.5 km: NW-NE 6,374 px and SW-SE 6,366 px, while NW-SW and NE-SE are 6,060 px = 49.9 km at
+  121.5 px/km (this scan batch). At one scale in both directions the sheet is 52.5 km by 50 km; reading it as 37.5 km
+  would need 170 px/km across and 121 px/km up, which paper does not do.
+- Verdict: the west labels are a misprint (or label the standard cell line, not the extended frame); the live frame
+  (127.5 to 75) is right and needs no fix. Thakhek stays with a person under the rule and goes to the holder report as
+  a misprint, apart from the catalogue errors.
