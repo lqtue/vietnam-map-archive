@@ -82,6 +82,9 @@ placement to decide a cell.
   answers only if its own cell and >= 5 neighbours are scored (as in the relief check).
 - Search: each candidate takes the best NCC over shifts of up to ±4 px (about ±540 m), the same for every candidate.
 
+- Denominator for "true cells confirmed" (fixed before scoring): every development sheet with a usable twin, whether
+  or not it answers (the stricter reading).
+
 ## Results
 
 (none yet)
