@@ -69,6 +69,12 @@
 .nav-cta {
   min-height: 2.1rem;
   font-size: 0.85rem;
+  /* Matches the bar: hairline edge, no yellow on hover (owner, 13 Dec). */
+  --btn-border: var(--border-hair);
+}
+.nav-cta.is-quiet:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+  color: var(--color-text);
 }
 
 /* The archive's red, same as the lead CTA on the home and about heroes —
