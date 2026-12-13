@@ -263,6 +263,8 @@
                 drag={{ id: o.id, onDrag: (id) => (draggedId = id), onMove: moveLayer }}
                 on:reorder={(event) => reorderOneStep(o.id, event.detail.direction)}
                 removable
+                canUp={i > 0}
+                canDown={i < state.overlays.length - 1}
                 traced={tracedIds && o.ref.kind === 'historical'
                   ? tracedIds.includes(o.ref.mapId)
                   : null}
