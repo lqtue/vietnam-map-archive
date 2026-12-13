@@ -66,13 +66,12 @@ draw(a1, 359, [
 draw(a2, 218, [
         ("Find the corners", "at least 2 corners?\n(S3; finder v2)", 1, "0 or 1 corner found", True),
         ("Measure the frame", "sides, shape, scale fit?\n(S10, S11b, S14)", 17, "not scored for harm", True),
-        ("Read the cell", "reader v11 fixes the\ncatalogue cell? (S15)", 50, "42 not read,\n8 print contradicts catalogue", True),
-        ("Confirm cell by relief", "relief prefers the\ncell? (failed 13 Dec)", 0, "failed its test, not used", False),
+        ("Read the cell", "reader v11 fixes the\ncatalogue cell? (S15)", 0, "50 not read go on\nto typing", "warn"),
+        ("A person types\nthe corner values", "typed values agree\nwith cell or frame?", 12, "11 contradict,\n1 no label", True),
         ("Place the sheet", "3-4 corners, or the\n2-corner fallback", 0, None, True)],
-     "placed\nautomatically", "1st edition: run v0.7 (13 Dec, development)",
-     "Corner finder v2 answers 97% of corners (test: 7 of 382 wrong after blind clicks, bound 3.4%), so only 1 sheet stops at the corners "
-     "(97 before). All 150 placed have 3 or 4 corners. The cell reader (v11) reads all four corners and takes the up value from the sibling half, since a half sheet prints only half the labels (0 planted cells through; development). The scale check now accepts both scan batches (117.9 and 121.5 px/km; changed after seeing run v0.3). The cell reader is now the main stop. Harm is not scored: "
-     "the definition for this edition is still open. Why fewer than the 2nd edition: there the catalogue cell is kept unless ticks, margin or diagram "
-     "contradict it; here no such witness exists, so the print must confirm the cell. The relief check (dashed) failed: 1 of 658 planted cells through.")
+     "placed\n(150 auto, 38 typed)", "1st edition: packaged run v0.10 (13 Dec, development)",
+     "Corner finder v2 answers 97% of corners. The reader (v11) fixes 150 sheets; the rest go to a typing page, where a person types the printed values blind, with filler crops "
+     "(18 of 18 right): 20 cells and 18 odd-sheet frames confirmed. Contradictions go to the holder report (catalogue errors) or are misreads of false-origin labels and one misprint (Thakhek). "
+     "Gate: blind harm test on 30 random automatic sheets: 0 harmed, automatic median 130.5 m against live 140 m.")
 fig.tight_layout(h_pad=3)
 fig.savefig(__file__.replace("steps_checks.py", "steps-checks-2026-12-13.png"), dpi=150, bbox_inches="tight")

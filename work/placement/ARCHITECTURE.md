@@ -176,13 +176,14 @@ Figure script: `figures/steps_checks.py`.
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
 cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
 are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (run v0.7, 13 Dec, development, corner finder v2, scale check for two scan batches, cell reader v11 on
-all four corners plus the sibling half's up value): of 218 sheets, 150 are placed automatically and 68 go to a person: 1 has
-fewer than 2 corners, 17 fail the frame checks, 42 have a cell the reader will not fix, and 8 have a print that
-contradicts the catalogue (3 swapped half pairs, Kralanh (E), Oudong (E), Battambang (E), Cao-Bang (E)). Both charts
+caught, 3.7% false flags). 1st edition (packaged run v0.10, 13 Dec, development): of 218 sheets, 188 are placed, 150 automatically and 38 from a
+person's typed corner values (20 cells, 18 frames of odd sheets), and 30 go to a person: 1 has fewer than 2 corners, 17 fail
+the frame checks, 11 contradict the catalogue or the frame, and 1 prints no labels. The 11: 3 half-sheet pairs exchanged
+in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in `docs/research/holder-report-indochine-100k.md`),
+Battambang (E) (a false-origin label the reader cannot read) and Thakhek (a misprint). Gate: blind harm test, pass. Both charts
 show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
 
-### Why the 1st edition places fewer sheets (69% against 90%)
+### Why the 1st edition needed a person's typing (86% placed against 90%)
 
 | | 2nd edition | 1st edition |
 |---|---|---|
@@ -190,7 +191,7 @@ show this run. The cell reader is now the main stop. Figure script: `figures/san
 | Witnesses that can contradict the catalogue | printed km ticks (tick reader v3), sheet number in the margin, assembly diagram, grid ruler | km labels at the four corners only (no tick, margin or diagram reader) |
 | Sheet layout | an almost regular grid of W and E half sheets | about 20 odd whole sheets (coast, border, islands) with no standard catalogue cell |
 | Known catalogue errors | 7 misfiled sheets | 3 swapped half pairs, Kralanh (W) and (E), Pnom Koulen (E), more suspected |
-| Stopped at the cell | about 15 to 20 | 50 in run v0.7 (40 not read, 10 print contradicts catalogue) |
+| Stopped at the cell | about 15 to 20 | 50 the reader leaves unread go to a typing page; 12 stop after it (11 contradict, 1 no label) |
 | Stopped at the frame and corners | 18 | 18 |
 
 The 1st edition cannot use the 2nd edition's rule, because nothing could raise the contradiction: "no contradiction"
@@ -386,7 +387,7 @@ with planted items to measure each person's accuracy, as the blind tests already
 VMA's own IIIF and Allmaps records, each load only after Tuệ's yes. Parked on 10 Dec for lack of people; kept here as
 a design option, not built.
 
-## 6. Where it stands (13 Dec)
+## 6. Where it stands (13 Dec, evening)
 
 ```mermaid
 flowchart LR
@@ -428,14 +429,17 @@ flowchart LR
   ruler, tick reader, relief fit, diagram boxes, diagram fit and misfile check were rebuilt from scratch and match byte
   for byte (13 Dec, run `2026-12-13-stage-2nd-v4`). The margin reads match in content only (key order), so they stay a
   saved input until Tuệ decides.
-- **Relief cell check, 1st edition** (13 Dec): FAIL, not used (see "Why the 1st edition places fewer sheets").
+- **Relief cell check, 1st edition** (13 Dec): FAIL, not used.
+- **1st edition, 13 Dec:** reader v11 (sibling half), typing of unread corner values and of odd-sheet frames (fillers 18
+  of 18), blind harm test (0 of 30 automatic sheets harmed; the gate now uses it). Packaged run v0.10: 188 placed, 30
+  to a person. Holder report drafted (not sent).
 
 **Next, in dependency order:**
 1. Margin reads: accept on content (a bar change, Tuệ's call) or keep as a saved input.
 2. PACKAGE step 5: a third profile, Tonkin 1:25k, with frozen cut-offs only.
 3. 1st edition coverage: a witness that can contradict the catalogue cell (grade ticks, or relief at 1/8 as a
    contradiction check), tested with planted wrong cells; then the 2nd edition's cell rule could apply to half sheets.
-4. 1st edition: a harm definition, which needs fresh blind ground clicks from Tuệ.
+4. 1st edition: the 38 typed sheets are outside the harm test's draw; a second draw would cover them.
 5. Cataloguer: one card per sheet, with a misprint field and the report back to the holder (7 misfiled 2nd-edition
    sheets; 3 swapped 1st-edition pairs, Kralanh (W) and (E), Pnom Koulen (E)).
 6. A join check that passes.

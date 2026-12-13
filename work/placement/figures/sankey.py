@@ -1,5 +1,5 @@
 """Sankey of sheets through vma-place. 2nd edition: packaged run 2026-12-12-route561 (first stage that stops a sheet;
-harm = would be placed wrong, run 7 in-sample). 1st edition: run 2026-12-13-stage-1st-v11 (reader v11 cell step), first stage that stops a sheet."""
+harm = would be placed wrong, run 7 in-sample). 1st edition: run 2026-12-13-stage-1st-v10b (packaged), first stage that stops a sheet."""
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -57,17 +57,18 @@ sankey(a1, {
 sankey(a2, {
     "Live sheets": (0, BLUE),
     "3-4 corners": (1, GREEN), "2 corners": (1, GREEN), "0 or 1 corner": (1, ORANGE),
-    "Placed automatically": (2, GREEN), "Frame checks: to a person": (2, ORANGE),
-    "Cell not fixed by reader v11: to a person": (2, ORANGE), "Print contradicts catalogue: to a person": (2, ORANGE),
+    "Placed automatically": (2, GREEN), "Placed from a person's typed values": (2, GREEN), "Frame checks: to a person": (2, ORANGE),
+    "Cell not read: to a person": (2, ORANGE), "Print contradicts catalogue or frame: to a person": (2, ORANGE),
     "Too few corners: to a person": (2, ORANGE)},
     [("Live sheets", "3-4 corners", 215), ("Live sheets", "2 corners", 2), ("Live sheets", "0 or 1 corner", 1),
-     ("3-4 corners", "Placed automatically", 150),
+     ("3-4 corners", "Placed automatically", 150), ("3-4 corners", "Placed from a person's typed values", 37),
+     ("2 corners", "Placed from a person's typed values", 1),
      ("3-4 corners", "Frame checks: to a person", 16), ("2 corners", "Frame checks: to a person", 1),
-     ("3-4 corners", "Cell not fixed by reader v11: to a person", 41), ("2 corners", "Cell not fixed by reader v11: to a person", 1),
-     ("3-4 corners", "Print contradicts catalogue: to a person", 8),
+     ("3-4 corners", "Print contradicts catalogue or frame: to a person", 11), ("3-4 corners", "Cell not read: to a person", 1),
      ("0 or 1 corner", "Too few corners: to a person", 1)],
-    "1st edition: run v0.7 (corner finder v2, reader v11: four corners + the sibling half's up value) (13 Dec, development)",
-    "150 placed automatically, 68 to a person. Each sheet counted at the first check that stops it. The 8 contradictions include 3 half-sheet "
-    "pairs swapped in the catalogue (the live site has them right), Kralanh (E) and Oudong (E). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
+    "1st edition: packaged run v0.10 (corner finder v2, reader v11, typed corner values) (13 Dec, development)",
+    "188 placed (150 automatically, 38 from a person's typed values: 20 cells, 18 frames of odd sheets), 30 to a person. The 11 contradictions: "
+    "3 half-sheet pairs exchanged in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E), Battambang (E) (a false-origin misread), Thakhek (misprint). "
+    "Gate: blind harm test on 30 automatic sheets, 0 harmed.", 1 / 260)
 fig.tight_layout(h_pad=4)
 fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-13.png"), dpi=150, bbox_inches="tight")
