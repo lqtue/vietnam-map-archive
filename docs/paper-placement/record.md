@@ -15,7 +15,7 @@ Where do the sheets of a map series really sit on the ground, and which check co
 | Method | frame corners -> printed 37.5 x 50 km Bonne cell -> one shift +514 m E, -27 m N (heights) | the same grid (found printed on these sheets too) -> +480 m E, -26 m N |
 | Blind ground test (rule first) | **pass**: median 201 m (123-304), 27 sheets | **pass**: median 190 m (135-260), 20 sheets |
 | Left in the blind test | 8 of 35 tried (counted bad: would fail) | 8 of 28 (counted bad: would fail); 6 of 8 join neighbours at 32-101 m |
-| Filing faults found by the print | 7 sheets, 37.5-75.5 km | 4 sheets, 37.9-78 km; 2 records pointing at the wrong scan |
+| Filing faults found by the print | 7 sheets, 37.5-75.5 km | 9 sheets, 37.5-78 km (3 exchanged W/E pairs; Kralanh W and E, Pnom Koulen E); 2 records pointing at the wrong scan; 1 misprint (Thakhek) |
 | Not placed | none | Ke-Bang (W): no scan of the west half in the IGN deposit |
 
 Notes: `blind-test-561.md`, `grid-test-325.md`, `terrain-coast-561.md`, `place-61-325.md`.
@@ -77,7 +77,7 @@ Notes: `blind-test-561.md`, `grid-test-325.md`, `terrain-coast-561.md`, `place-6
    Check neighbours before moving a sheet.
 3. **Read the print first.** The km grid was printed on both editions all along. Finding it replaced days of line finding
    and fitting, and it exposed the catalogue faults.
-4. **The catalogue is a witness too, and it errs.** 11 sheets were filed tens of km off; two records pointed at the wrong
+4. **The catalogue is a witness too, and it errs.** 16 sheets were filed tens of km off (11 counted at first; 5 more found 13 Dec on sheets placed for the first time); two records pointed at the wrong
    scan because the deposit's own file names were wrong. Only the print settled each one.
 5. **"Left" sheets are not random.** Both blind tests left about a quarter of the drawn sheets (sea, remote hills). Both pass
    marks fail if those count as bad. The numbers speak for sheets with findable features.

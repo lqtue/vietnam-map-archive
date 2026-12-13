@@ -33,6 +33,8 @@ J = lambda p: json.loads((T / p).read_text())
 W25 = Path(__file__).resolve().parents[2] / "work/indochine-25k"   # 1:25k blind test (branch placement-25k)
 LIVE_NOW = J("first-325/live-after-write-2026-12-07.json")     # both editions as live after 7 Dec (2nd: public rows)
 LIVE_OLD = J("first-325/live-before-write-2026-12-07.json")
+FAULTS_1ST = ["Phu - Diên (W)", "Phu - Diên (E)", "Vang - Vieng (W)", "Vang - Vieng (E)", "Xieng - Khouang (W)",
+              "Xieng - Thouang (E)", "Kralanh (E)", "Kralanh (W)", "Pnom Koulen (E)"]   # claim ledger, 'Added 13 Dec'
 
 
 def box(ax, xy, w, h, text, fc="white", ec=INK, bold=False, size=8.5):
@@ -157,13 +159,17 @@ def fig2():
         a, b = _cell_centre(d["stored record"]), _cell_centre(d["printed ticks"])
         axs[0].annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2, shrinkA=0, shrinkB=0), zorder=5)
         axs[0].plot(*a, "o", ms=3.5, mfc="white", mec=INK, mew=1, zorder=5)
-    newc = {r["id"]: r for r in LIVE_NOW["first"]}
-    for i, r in old1.items():
-        if r.get("bbox") and newc.get(i, {}).get("bbox"):
-            a, b = _centre(r["bbox"]), _centre(newc[i]["bbox"])
-            if math.hypot((a[0] - b[0]) * 107, (a[1] - b[1]) * 111) > 20:
-                axs[1].annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2, shrinkA=0, shrinkB=0), zorder=5)
-                axs[1].plot(*a, "o", ms=3.5, mfc="white", mec=INK, mew=1, zorder=5)
+    # 1st edition: every cataloguing error (draft 9.4), catalogue cell (cells-325.json, Bonne km) to the live (printed) cell.
+    # The earlier version drew only sheets that moved on the 7 Dec write, which misses sheets placed there for the first time.
+    from pyproj import Transformer
+    bonne = Transformer.from_crs("+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs", "EPSG:4326", always_xy=True)
+    cells = J("cells-325.json"); newn = {r["name"]: r for r in LIVE_NOW["first"]}
+    for name in FAULTS_1ST:
+        e = cells[name]["expect"]; a = bonne.transform(1000 * sum(v[0] for v in e.values()) / 4, 1000 * sum(v[1] for v in e.values()) / 4)
+        bb = newn[name]["bbox"]; bb = json.loads(bb) if isinstance(bb, str) else bb; b = _centre(bb)
+        assert 30 < math.hypot((a[0] - b[0]) * 107, (a[1] - b[1]) * 111) < 80, name
+        axs[1].annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2, shrinkA=0, shrinkB=0), zorder=5)
+        axs[1].plot(*a, "o", ms=3.5, mfc="white", mec=INK, mew=1, zorder=5)
     h = [Rectangle((0, 0), 1, 1, fc=c, ec="white") for _, c, _ in RAMP]
     lab = [l for *_, l in RAMP]
     h += [Rectangle((0, 0), 1, 1, fc="white", ec="#c8c8c8"), Line2D([], [], ls="", marker="x", color=INK2, mew=1.3),
