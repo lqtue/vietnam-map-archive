@@ -137,9 +137,10 @@ flowchart TB
 |---|---|---|---|---|
 | Margin reader | scan | diagram reader, corner finder | per sheet | number read on 329 of 347; lineage not measured |
 | Diagram reader (2nd edition only) | scan | margin reader, corner finder | per sheet | own number 26 of 40 right, 0 wrong |
-| Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition all 4 corners on only 23 of 218 sheets |
+| Corner finder | scan | margin and diagram readers | per sheet | 2nd edition good; 1st edition: finder v2 answers 97% of corners (7 of 382 wrong, bound 3.4%) |
 | Tick reader | corners | corner-value reader, frame checks | per sheet | 2nd edition 0 of 299 wrong; 1st edition closed (coverage) |
-| Corner-value reader (1st edition) | corners | tick reader, frame checks | per sheet | in the run: v5 (development): 0 of 2,676 planted wrong cells, 61% of sheets fixed. v3 passed its fresh blind test (0 wrong of 40, 72.5%) but accepts about 0.4% of planted wrong cells. Reads on Colab GPU or CPU |
+| Corner-value reader (1st edition) | corners | tick reader, frame checks | per sheet | in the run: v10 on all four corners (development): 0 planted wrong cells (plant check amended after results), 149 of 196 run sheets fixed. Earlier: v5 0 of 2,676, 61%; v3 passed its fresh blind test but accepts about 0.4% of planted wrong cells. Reads on Colab GPU or CPU |
+| Relief cell check (1st edition) | placed sheet, height model | other per-sheet checks | per sheet | **FAIL 13 Dec, not in the run**: 1 of 658 planted cells through held-out, 64% of true cells confirmed; weak at 1/16 scan size (`docs/research/relief-cell-325.md`) |
 | Frame checks | corners | tick and corner-value readers | per sheet | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged |
 | Cell and misfile checks | all readers; catalogue as witness | shape check | per sheet | held-out 19 of 21 harm sheets caught, 3.7% false flags (2nd edition) |
 | Place | cell, corners | other sheets | per sheet | built |
@@ -163,13 +164,13 @@ Every processing step has a check (a gate) right after it. Sheets that pass go o
 stops go to a person, with the reason. Purple checks write a warning on the sheet's record and do not stop it. Dashed
 checks are built but not yet in the run.
 
-![Each step with its check](figures/steps-checks-2026-12-12.png)
+![Each step with its check](figures/steps-checks-2026-12-13.png)
 
 Figure script: `figures/steps_checks.py`.
 
 ### How sheets flow through it
 
-![Sankey of sheets through the pipeline](figures/sankey-2026-12-12.png)
+![Sankey of sheets through the pipeline](figures/sankey-2026-12-13.png)
 
 2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size) and go to a person. Of
 the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
@@ -180,6 +181,24 @@ all four corners): of 218 sheets, 142 are placed automatically and 76 go to a pe
 fail the frame checks, 50 have a cell the reader will not fix, and 8 have a print that contradicts the catalogue (3
 swapped half pairs, Kralanh (E), Oudong (E), Battambang (E), Cao-Bang (E)). Both charts
 show this run. The cell reader is now the main stop. Figure script: `figures/sankey.py`.
+
+### Why the 1st edition places fewer sheets (65% against 90%)
+
+| | 2nd edition | 1st edition |
+|---|---|---|
+| Rule for the cell | catalogue cell **unless a witness contradicts it** (S7, S12, S6) | cell **must be confirmed by the print**, or the sheet stops (S15) |
+| Witnesses that can contradict the catalogue | printed km ticks (tick reader v3), sheet number in the margin, assembly diagram, grid ruler | km labels at the four corners only (no tick, margin or diagram reader) |
+| Sheet layout | an almost regular grid of W and E half sheets | about 20 odd whole sheets (coast, border, islands) with no standard catalogue cell |
+| Known catalogue errors | 7 misfiled sheets | 3 swapped half pairs, Kralanh (W) and (E), Pnom Koulen (E), more suspected |
+| Stopped at the cell | about 15 to 20 | 58 (50 not read, 8 print contradicts catalogue) |
+| Stopped at the frame and corners | 18 | 18 |
+
+The 1st edition cannot use the 2nd edition's rule, because nothing could raise the contradiction: "no contradiction"
+would mean "nobody looked". To close the gap it needs a witness that can say *this cell is wrong*: the printed grade
+ticks along the frame (the tick reader was closed on this edition for coverage, but a wrong cell is 37.5 km off, a
+large disagreement), or relief at a finer scan size used as a contradiction check. Either needs a fresh test with
+planted wrong cells before the rule could change. A relief check used as a *confirmation* failed on 13 Dec
+(1 of 658 planted cells through; the true cell loses to a neighbour on 22 of 89 scored sheets at 1/16 size).
 
 ## 3. Layers in detail
 
@@ -221,7 +240,7 @@ flowchart TB
 | Assembly diagram | `diagram_boxes.py`, `diagram_box_ocr_561.py`, `diagram_fit_561.py` | 40 test sheets: own number 26 right, 14 abstain, 0 wrong; 58% of boxes read | works, limits; does not yet read the "b" |
 | Notes and scout card | `scout_card_561.py` | cards for 347 sheets | unmeasured |
 | Corners, 2nd edition | `scripts/indochine100k/refine_corner_561.py`, `corners_all_561.py` | 77 of 77 corners answered, 1 wrong | works, limits |
-| Corners, 1st edition | `corner_audit_325.py` | about 45% answered | weak |
+| Corners, 1st edition | corner finder v2, a small U-Net (`corner_model_325.py`, `corner_model_test_325.py`) | test: 97.4% of corners answered, 7 of 382 wrong after blind clicks (bound 3.4%) | works |
 | Frame size from grid | `scripts/placement/grid_ruler_561.py` | measures 3 to 4 of 348 sheets | fails: few plates print a km grid |
 | Printed values, 2nd edition | tick reader v3 (`tick_v3.py` and siblings) | 0 of 299 wrong, bound 1.0% | works |
 | Printed values, 1st edition | corner-km reader v10 on four corners (`km_reader10_325.py`), cell step `vma_place/cell_325.py` | 0 planted wrong cells (plant check amended after results); 149 of 196 run sheets fixed (development) | works, limits: no fresh test left on this edition |
@@ -344,7 +363,8 @@ Every image the pipeline reads comes from the tile host (never the Worker). Requ
 | Join check, old design | ~50,000 (never run) | ~145 | replaced |
 | Join check, new design | 0 | 0 | reuses the corner windows |
 | 1st edition corner-km crops (three fresh tests) | 428 | 4 | v2 40, v3 40, GPU 27 sheets, both top corners |
-| 1st edition cell step | 236 | 2 | top corners of the 118 sheets that can be placed |
+| 1st edition cell step | 236 + 157 + bottom corners | 2-4 | all four corners of the sheets that can be placed |
+| 1st edition relief cell check | about 950 | ~5 | whole scan at 1/16 size, 218 sheets (13 Dec); IPv6 to the tile host hung, fetch forced to IPv4 |
 
 **Where the OCR runs.** The frozen OCR (PaddleOCR PP-OCRv5 server models, crop x3, three angles) takes about 10 s per
 crop on the Mac (one core, half the memory). On a Colab T4 it takes about 0.5 s (54 crops in 25 s). GPU text is not
@@ -352,8 +372,8 @@ identical to CPU text, but on every typed crop it made no wrong read. Only crops
 is stopped after each job. Cost: about 4 compute units on 12 Dec. Setup: `paddlepaddle-gpu` 3.3.1 (cu126), torch
 removed, modelscope kept.
 
-**Plan:** each step declares the tiles it needs; the run fetches the union once into the shared tile cache and logs
-requests per step. A dry run (counts only, no fetch) comes first to measure the saving.
+**Done (PACKAGE step 2):** each stage logs its tile requests; the two checkouts share one tile cache; a dry run
+counts what a run would fetch without the network (222 of 222 planned on the 2nd edition).
 
 ## 5. Proposed: a contributor lane
 
@@ -362,7 +382,7 @@ with planted items to measure each person's accuracy, as the blind tests already
 VMA's own IIIF and Allmaps records, each load only after Tuệ's yes. Parked on 10 Dec for lack of people; kept here as
 a design option, not built.
 
-## 6. Where it stands (12 Dec, evening)
+## 6. Where it stands (13 Dec)
 
 ```mermaid
 flowchart LR
@@ -371,7 +391,7 @@ flowchart LR
   L3["3 Check - works on the 2nd edition"]
   L4["4 Route - passes held-out, 2nd edition"]
   L5["5 Measure - works"]
-  L6["6 Publish - packaged, no writer to the site"]
+  L6["6 Publish - packaged, writes annotation files, not the site"]
   L1 --> L2
   L2 --> L3
   L3 --> L4
@@ -398,15 +418,22 @@ flowchart LR
   exhaustive plant check showed v3 accepts 9 real wrong cells and 12 mirror cells; v4 and then v5 removed them.
   Every 1st-edition sheet is now used, so v5's fresh test is the next series.
 - **One package, one profile per series** (`series.py`, `profiles/*.json`); the plan to bring every stage in is
-  `PACKAGE.md`.
+  `PACKAGE.md`. Done: steps 1 (stage interface: traced reads, cache), 2 (one tile fetcher), 3 (one OCR switch: CPU 8 of 8,
+  Colab 40 of 40 identical), 6 (writer to annotation files) and 7 (`vma-place verify --all`). Step 4: both editions run
+  as stages from the first step that reads a scan, byte-identical to their last runs; on the 2nd edition the grid
+  ruler, tick reader, relief fit, diagram boxes, diagram fit and misfile check were rebuilt from scratch and match byte
+  for byte (13 Dec, run `2026-12-13-stage-2nd-v4`). The margin reads match in content only (key order), so they stay a
+  saved input until Tuệ decides.
+- **Relief cell check, 1st edition** (13 Dec): FAIL, not used (see "Why the 1st edition places fewer sheets").
 
-**Next, in dependency order** (steps 1 to 7 of `PACKAGE.md` first):
-1. One stage interface, then one tile fetcher (with a dry run of the union), then one OCR backend (CPU or Colab).
-2. Bring the stages into the package, nearest first; each must reproduce its cached output.
-3. A third profile, Tonkin 1:25k, then a writer to annotation files (never to the site).
+**Next, in dependency order:**
+1. Margin reads: accept on content (a bar change, Tuệ's call) or keep as a saved input.
+2. PACKAGE step 5: a third profile, Tonkin 1:25k, with frozen cut-offs only.
+3. 1st edition coverage: a witness that can contradict the catalogue cell (grade ticks, or relief at 1/8 as a
+   contradiction check), tested with planted wrong cells; then the 2nd edition's cell rule could apply to half sheets.
 4. 1st edition: a harm definition, which needs fresh blind ground clicks from Tuệ.
 5. Cataloguer: one card per sheet, with a misprint field and the report back to the holder (7 misfiled 2nd-edition
-   sheets, 3 swapped 1st-edition pairs so far).
-6. Corner finder for the 1st edition (the critical path); a join check that passes.
-7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels: the fresh test of reader v5 and
+   sheets; 3 swapped 1st-edition pairs, Kralanh (W) and (E), Pnom Koulen (E)).
+6. A join check that passes.
+7. Transfer test on a new French series (Sénégal 1:100,000), with a person's labels: the fresh test of the readers and
    the flagger.

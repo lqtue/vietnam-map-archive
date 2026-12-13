@@ -70,4 +70,4 @@ sankey(a2, {
     "142 placed automatically, 76 to a person. Each sheet counted at the first check that stops it. The 8 contradictions include 3 half-sheet "
     "pairs swapped in the catalogue (the live site has them right), Kralanh (E) and Oudong (E). Not scored for harm: the harm definition for this edition is still open.", 1 / 260)
 fig.tight_layout(h_pad=4)
-fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-12.png"), dpi=150, bbox_inches="tight")
+fig.savefig(__file__.replace("sankey.py", "sankey-2026-12-13.png"), dpi=150, bbox_inches="tight")
