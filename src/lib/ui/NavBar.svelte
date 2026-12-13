@@ -412,10 +412,13 @@
       opacity 0.1s,
       background-color 0.1s;
   }
-  .nav-search:hover {
-    opacity: 1;
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+  /* Yellow on a real hover only: a tap on a phone left it lit, the one yellow thing on the page. */
+  @media (hover: hover) {
+    .nav-search:hover {
+      opacity: 1;
+      background: var(--color-yellow);
+      color: var(--color-text-on-yellow);
+    }
   }
   .nav-search-label {
     padding-right: 0.15rem;
@@ -434,8 +437,20 @@
     .nav-search-kbd {
       display: none;
     }
+    /* Phone: search and theme are the same 40px round buttons, a finger's size. */
     .nav-search {
-      padding: 0.35rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      justify-content: center;
+      opacity: 1;
+    }
+    .nav-search svg {
+      width: 18px;
+      height: 18px;
+    }
+    .signin-link {
+      padding: 0.35rem 0.5rem;
     }
   }
 
@@ -466,10 +481,19 @@
       opacity 0.1s,
       background-color 0.1s;
   }
-  .nav-theme:hover {
-    opacity: 1;
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+  @media (max-width: 900px) {
+    .nav-theme {
+      width: 2.5rem;
+      height: 2.5rem;
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) {
+    .nav-theme:hover {
+      opacity: 1;
+      background: var(--color-yellow);
+      color: var(--color-text-on-yellow);
+    }
   }
 
   /* The way out of the menu, not another tool. */

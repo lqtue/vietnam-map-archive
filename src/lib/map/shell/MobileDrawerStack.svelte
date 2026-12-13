@@ -376,9 +376,12 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0 var(--space-3);
-    background: var(--color-text);
-    color: var(--color-white);
+    /* The page's own paper and ink, with the header's rule above it (owner, 13 Dec:
+       the black bar was the one dark thing on a light page). */
+    background: var(--color-bg);
+    color: var(--color-text);
     border: none;
+    border-top: 2px solid var(--color-border);
     font: inherit;
     font-family: var(--font-family-base);
     font-weight: var(--font-bold);

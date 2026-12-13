@@ -108,6 +108,13 @@
     justify-content: center;
     pointer-events: none;
   }
+  /* Phones have no corner buttons at the top: the bar takes the width, so a name fits one line. */
+  @media (max-width: 900px) {
+    .badge-row {
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+  }
   .badge-row.bottom {
     top: auto;
     bottom: 2.25rem;
