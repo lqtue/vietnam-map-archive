@@ -12,7 +12,7 @@ match. So the hand-drawn HTML app keeps **1.x–2.x**, the SvelteKit rewrite kee
 **3.x**, and everything after that continues from `v3.3` — the last number
 anyone wrote down.
 
-Versions 6.0, 7.0, 7.1, 7.2, 7.3, 7.4 and 7.5 are written out in full, because that is the
+Versions 6.0, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5 and 7.6 are written out in full, because that is the
 architecture that exists today. Everything earlier is summarised; the detail is in `git log`,
 and most of it has been replaced.
 
@@ -24,6 +24,7 @@ Raw history: `git log --reverse --format='%ad %s' --date=short`.
 
 | Version | Date | In one line |
 |---|---|---|
+| [7.6](#76--december-2026) | Dec 2026 | Explore rebuilt for phones (quick actions, year steps, Find maps here), share links carry the stack, short names and year slugs, a shorter home page |
 | [7.5](#75--october-2026) | Oct 2026 | Map genre, subjects, depicted state and scan role are independent |
 | [7.4](#74--september-2026) | Sept 2026 | A sheet is addressed by its name: `/catalog/plan-de-la-ville-de-saigon-1799`, with every uuid link still landing |
 | [7.3](#73--september-2026) | Sept 2026 | One page per sheet: the scan itself moved onto the catalogue record, and `/scan` stopped being a public address |
@@ -44,6 +45,49 @@ Raw history: `git log --reverse --format='%ad %s' --date=short`.
 | [1.0](#10--april-2025) | Apr 2025 | One `index.html` and a folder of scanned maps |
 
 ---
+
+## 7.6 — December 2026
+
+Live 2026-12-13: PR #145 (e6d8c9e0) and PR #146 (ecae076d); migrations 127, 128 and 129 in
+production. The work started from usage, not a plan: `map_opens` and Cloudflare Web Analytics, with
+the bulk-run hours removed, showed about 140 real visits a day, a quarter on phones, and the Saigon
+and Hà Nội city plans as what readers open most.
+
+**Explore on a phone.** It opens on the 1959 Saigon plan (no start chooser). A bar names the top
+sheet with ‹ › to step through the maps of the same place by year; the other years are looked up on
+the first tap, not on arrival. The bottom tab row became one bar ("Tap to see / hide / go back to
+quick actions") over a sheet of tiles in four groups, each tile one panel. Opacity is a droplet
+button stepping 100 / 75 / 50 / 25 %. No zoom or north buttons, and rotation is locked, on every
+screen size in Explore.
+
+**Finding maps.** A pill, "Find maps here" (or "Zoom in to find maps"), appears when the view leaves
+the open sheet; it asks the server only when tapped, and counts survey sheets as maps of a place.
+Right-click "Find maps here" on desktop uses the same path. One search field, "Search maps or
+places…", filters the list locally and sends the place lookup only on its own row. Maps of this
+place, Series and All maps fold as sections, with a year timeline that follows the open list.
+
+**Layers and links.** Rows use short names, mark the map in charge, dim maps out of view and offer
+"Remove maps not in view"; Traced and Studio moved into the row's ⋯ menu, which was rebuilt as
+grouped rows. Side-by-side gives the lower half its own year bar. `?map=` carries up to four sheets
+in order plus `&view=split|lens`; the camera hash is shorter (`#@10.7765,106.701,15z`). A Share
+tile (phone) and button (desktop), and Saved maps for a signed-in reader.
+
+**Names and addresses.** Migration 127 adds `maps.short_name` (≤ 40 characters); 128 fills it for
+39 long titles, approved by the owner; the year bar and phone lists show it. Migration 129 re-mints
+87 slugs as year + short name (`1968-sai-gon`); the 088 trigger keeps every old slug in
+`map_slug_aliases`, `/catalog/<old>` 301s, and since #146 `/explore?map=<old>` opens its sheet too
+(the page had re-matched the old word against its list).
+
+**Chrome and pages.** `--border-hair` (1px) is the default for chrome; hover is a grey tint inside
+`(hover: hover)`; yellow is kept for a control that is on and for states and legend categories. The
+phone header is VMA · search · ☰ at 46px, with theme and Sign in at the top of the menu, which
+regroups 17 rows into 12 with a four-step type scale. The front page leads with "Start with a city",
+four short steps and a two-column band (about four phone screens, from eight), and its hero split
+follows the pointer. Page names match across menu, footer and the search window. The rules are in
+`docs/guides/design-system.md` §Chrome, Dec 2026.
+
+Checks at merge: `npm run check` 0/0, 533 pure tests, the browser suites (smoke, explore, series,
+catalog, screens, i18n) against a local server, and CI green.
 
 ## 7.5 — October 2026
 

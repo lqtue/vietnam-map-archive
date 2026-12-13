@@ -40,6 +40,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '7.6',
+    date: '2026-12-13',
+    headline: 'A map that works on a phone',
+    changes: [
+      'On a phone the map opens straight onto the 1959 plan of Saigon. Arrows beside its name step to the same place in other years, and one bar at the bottom opens every tool as a tile.',
+      'Wherever you move the map, “Find maps here” lists the maps of that spot, city plans and survey sheets together. Nothing is looked up until you ask.',
+      'Opacity is one button with four steps instead of a slider that is hard to drag with a thumb. The map stays north up, and a shared link now carries every map you had open and the side-by-side view.',
+      'Long titles have short names on the map, and 87 sheets have addresses with their year in front, such as maparchive.vn/catalog/1968-sai-gon. Every old address still opens the same sheet.',
+      'The front page starts with a city: pick Saigon, Hà Nội or Huế, then a year. It is half as long as before.',
+      'Thinner lines, no yellow on hover, and one set of page names in the menu, the footer and the search window.',
+    ],
+    current: true,
+  },
+  {
     version: '7.5',
     date: '2026-10-06',
     headline: 'Clearer map classifications',
@@ -49,7 +63,6 @@ export const releases: Release[] = [
       'Six uncertain originals remain flagged for closer examination of their legends.',
       'In the editor, long OCR labels wrap below the scan, and box captions no longer cover the original lettering.',
     ],
-    current: true,
   },
   {
     version: '7.4',
