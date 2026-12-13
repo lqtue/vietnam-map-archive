@@ -311,3 +311,15 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Mismatches alone over 600 m | p = 0.16 per point, 3-point sheet median off if >= 2 of 3: 3p^2(1-p)+p^3 = 0.069; x 27 = 1.9 | arithmetic | A (approx.) |
 | Constant angle vs metres | 17.65" = 538 m at 9 N, 502 m at 23 N: about +-18 m | arithmetic (30.87 m per arc-second x cos lat) | A |
 | Indian 1954 and Indian 1960 in modern datum tables | | NIMA TR8350.2 (2000), from memory | [CHECK before submission] |
+
+## Added 13 Dec (draft 9.4): later first-edition results
+| Claim | Number | Source (rerun) | Grade |
+|---|---|---|---|
+| Catalogue errors, 1st edition | 9 records: 85 W/E, 88 W/E, 84 W/E exchanged (37.5-37.9 km); Kralanh (W), Pnom Koulen (E) 78 km; Kralanh (E) 75 km | `work/indochine-100k/cells-325.json` (reader v11 verdict "disagree"), `km-plant11-325.json`; grade labels `docs/research/km-reader-local-325.md` (v7 section); Kralanh (W), Pnom Koulen (E), Kralanh (E) by Tuệ's blind look (`km-cells-325/look-suspects`, `look-v8v10`); first-placed 5 from `dryrun-325/unshifted/report.json` (live_georef false) | A for the three Tuệ looked at; B for the exchanged E halves and Vang-Vieng (reader + grade labels, no person) |
+| Total catalogue errors | 16 (7 + 9) | rows above and the 2nd-edition row | A/B |
+| Thakhek misprint | west 112.5 K, east 75 K; frame 6,374 x 6,060 px = 52.5 x 49.9 km at 121.5 px/km | `docs/research/type-odd-325.md` (Thakhek section); `scripts/indochine100k/km_type_odd_325.py score` | A (print typed by Tuệ, looked at by Claude; geometry from corner finder v2) |
+| Corner detector v2 | trained on 100 sheets; test 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4% | `docs/research/corner-finder2-325.md` | A |
+| Reader v11 planted cells | 0 of all plants (12 shifts on 196 sheets + W/E swaps) | `python3 scripts/indochine100k/km_plant11_325.py` -> `km-plant11-325.json` | A (development) |
+| Automatic placement | 150 of 218 placed by itself | `runs/indochine-100k/2026-12-13-stage-1st-v10b/routing.json` (cell "auto") | A |
+| Harm test | 30 sheets, 89 points, 0 harmed (bound 9.5%), median 130.5 vs 140 m, repeats 12-90 m on 8 of 8 | `python3 scripts/indochine100k/harm_test_325.py score` -> `harm-test-325/score.json`; rule `docs/research/harm-test-325.md` (7351ef67, before the draw 72a3e426) | A |
+| Typed values | 38 sheets (20 cells + 18 frames), fillers 18 of 18 | `km_type_score_325.py`, `km_type_odd_325.py score` | A (typing rule amended after the result for false-origin sheets and one slip, recorded) |
