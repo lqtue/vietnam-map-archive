@@ -92,8 +92,8 @@ export async function fetchPublicStories(supabase: Client): Promise<Story[]> {
 
 Known helpers that still return `[]` on error (fix each when its page is next touched):
 `fetchPublicStories` (`data/supabase/stories.ts`), `fetchMapFootprints` and the label-maps read
-(`data/supabase/footprints.ts`), the favourites read (`data/supabase/favorites.ts`), several in
-`data/maps/service.ts`.
+(`data/supabase/footprints.ts`), several in `data/maps/service.ts`. (`fetchFavorites` and
+`fetchMapsByIds` now throw; `favoritesStore` keeps a `favoritesFailed` flag.)
 
 **Supabase types:**
 

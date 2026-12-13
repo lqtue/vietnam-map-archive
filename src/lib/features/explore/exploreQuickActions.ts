@@ -8,7 +8,7 @@
  */
 import type { QuickGroup } from '$lib/map/shell/quickActions';
 
-export type BrowseTarget = 'place' | 'all' | 'search' | 'series';
+export type BrowseTarget = 'place' | 'all' | 'search' | 'series' | 'saved';
 
 /** The words on the sheet. The page translates them (`$t('…')` in a .svelte file, where `tests/i18n.spec.ts` looks for keys). */
 export interface QuickLabels {
@@ -30,6 +30,7 @@ export interface QuickLabels {
   you: string;
   locate: string;
   share: string;
+  saved: string;
 }
 
 export interface QuickActionContext {
@@ -52,6 +53,8 @@ export interface QuickActionContext {
   locate: () => void;
   /** Hand the current link to the phone's share sheet, or copy it. */
   share: () => void;
+  /** A reader is signed in: the Saved maps tile (their hearts) shows. */
+  signedIn: boolean;
 }
 
 export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
@@ -123,6 +126,9 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
         },
         // The View group already holds four tiles, so Share sits here.
         { id: 'share', label: l.share, icon: 'share', run: c.share },
+        ...(c.signedIn
+          ? [{ id: 'saved', label: l.saved, icon: 'heart' as const, run: () => c.browse('saved') }]
+          : []),
       ],
     },
   ];

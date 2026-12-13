@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './types';
+import { queryError } from './queryError';
 
+/** The reader's favorite map ids. Throws on a failed read: an empty list would pass for "nothing saved". */
 export async function fetchFavorites(
   supabase: SupabaseClient<Database>,
   userId: string
@@ -10,10 +12,7 @@ export async function fetchFavorites(
     .select('map_id')
     .eq('user_id', userId);
 
-  if (error) {
-    console.error('Failed to fetch favorites:', error);
-    return [];
-  }
+  if (error) throw queryError('fetchFavorites', error);
 
   return (data || []).map((row) => row.map_id);
 }

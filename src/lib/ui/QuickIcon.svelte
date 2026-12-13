@@ -24,7 +24,11 @@
     locate:
       'M19 12a7 7 0 10-14 0 7 7 0 0014 0zM14.2 12a2.2 2.2 0 10-4.4 0 2.2 2.2 0 004.4 0zM12 2v3M12 19v3M2 12h3M19 12h3',
     // The common share glyph: a box open at the top, an arrow rising out of it.
-    share: 'M12 15V3M8 7l4-4 4 4M7 10H6a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2v-7a2 2 0 00-2-2h-1',
+    share:
+      'M12 15V3M8 7l4-4 4 4M7 10H6a2 2 0 00-2 2v7a2 2 0 002 2h12a2 2 0 002-2v-7a2 2 0 00-2-2h-1',
+    // The outline of the heart the Save buttons use.
+    heart:
+      'M12 20.5s-7.5-4.6-7.5-10.4a4.1 4.1 0 017.5-2.3 4.1 4.1 0 017.5 2.3c0 5.8-7.5 10.4-7.5 10.4z',
     filter: 'M4 5h16l-6 7.2V19l-4 2v-8.8z',
     'chevron-up': 'M6 15l6-6 6 6',
     'chevron-down': 'M6 9l6 6 6-6',

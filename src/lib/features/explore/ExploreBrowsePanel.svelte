@@ -29,7 +29,11 @@
   import { replaceState } from '$app/navigation';
 
   const { supabase } = getSupabaseContext();
-  const dispatch = createEventDispatcher<{ nextCoverage: void; retryCoverage: void }>();
+  const dispatch = createEventDispatcher<{
+    nextCoverage: void;
+    retryCoverage: void;
+    retrySaved: void;
+  }>();
 
   export let matches: ResolvedMap[] = [];
   export let coverageTotal = 0;
@@ -46,6 +50,9 @@
   export let placeMaps: MapListItem[] = [];
   /** The place lookup is still out: say so, not "no maps". */
   export let placeLoading = false;
+  /** Phone "Saved maps" pane: the reader's favorites as rows, and whether that read is out, done or failed. */
+  export let savedMaps: MapListItem[] = [];
+  export let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
   // Admins/mods may browse draft maps in the viewer; everyone else is
   // capped to public/featured (mirrors /catalog's role gating).
   export let role: 'user' | 'mod' | 'admin' = 'user';
@@ -244,6 +251,22 @@
         <p class="empty-state">{$t('Loading…')}</p>
       {:else}
         <p class="empty-state">{$t('No maps for this place yet. Open a sheet or move the map.')}</p>
+      {/if}
+    {:else if view === 'saved'}
+      {#if savedStatus === 'failed'}
+        <LoadError
+          message={$t('Could not load your saved maps.')}
+          on:retry={() => dispatch('retrySaved')}
+        />
+      {:else if savedStatus !== 'ready'}
+        <p class="empty-state">{$t('Loading…')}</p>
+      {:else if savedMaps.length}
+        <strong class="title">{$t('Saved maps')}</strong>
+        <ArchiveMapRows phone rows={savedMaps} on:pick on:remove />
+      {:else}
+        <p class="empty-state">
+          {$t('No saved maps yet. Tap the heart on a map to save it.')}
+        </p>
       {/if}
     {:else if view === 'series'}
       {#if visibleSeries.length}

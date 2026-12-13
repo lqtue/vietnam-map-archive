@@ -53,8 +53,13 @@ export function createExploreInspection(options: {
     });
     options.open(detail.tab);
     if (![...options.maps(), ...state.maps].some((map) => map.id === detail.mapId)) {
-      const maps = await fetchMapsByIds(options.supabase, [detail.mapId]);
-      if (current === request) update({ maps });
+      try {
+        const maps = await fetchMapsByIds(options.supabase, [detail.mapId]);
+        if (current === request) update({ maps });
+      } catch (err) {
+        // Same as before the read threw: the sheet stays inspected by id and its details do not fill in.
+        console.error('[explore] Could not load the sheet:', err);
+      }
     }
   }
   async function loadPage() {

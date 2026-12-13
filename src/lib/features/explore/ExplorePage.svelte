@@ -23,6 +23,13 @@
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { mapRef } from '$lib/core/utils/mapSlug';
   import { displayName } from '$lib/core/utils/displayName';
+  import { fetchMapsByIds } from '$lib/data/maps/service';
+  import {
+    favoriteIds,
+    favoritesFailed,
+    loadFavoriteIds,
+  } from '$lib/features/shared/favoritesStore';
+  import { missingSavedIds, savedMapRows } from '$lib/features/explore/savedMaps';
   import { createGeoMapStores } from '$lib/map/shell/geoMapSetup';
   import type { Bbox } from '$lib/core/geo/mapBounds';
   import {
@@ -464,8 +471,9 @@
 
   async function applyDeeplink() {
     const key = deeplinkKey;
-    const selected = (await Promise.all(parseMapRefs(paramMapId).map((r) => runtime.ensure(r))))
-      .filter((m): m is MapListItem => !!m);
+    const selected = (
+      await Promise.all(parseMapRefs(paramMapId).map((r) => runtime.ensure(r)))
+    ).filter((m): m is MapListItem => !!m);
     if (key !== deeplinkKey) return;
     void applyExploreUrlParams({
       mapId: paramMapId,
@@ -592,9 +600,37 @@
       privacy?.ask();
     }
   }
+  // ── Saved maps (signed-in readers): the hearts, as rows ────────
+  const userId = session?.user?.id;
+  let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+  let savedFetched: MapListItem[] = [];
+  // Rows the page already holds first; only the rest was fetched.
+  $: savedRows = savedMapRows($favoriteIds, mapList, savedFetched);
+  /** The ids, then rows for any the page does not hold. A failed read of either says so. */
+  async function loadSaved() {
+    if (!userId) return;
+    savedStatus = 'loading';
+    await loadFavoriteIds(supabase, userId);
+    if ($favoritesFailed) {
+      savedStatus = 'failed';
+      return;
+    }
+    const missing = missingSavedIds($favoriteIds, mapList, savedFetched);
+    try {
+      for (let from = 0; from < missing.length; from += 100) {
+        const rows = await fetchMapsByIds(supabase, missing.slice(from, from + 100));
+        savedFetched = [...savedFetched, ...rows];
+      }
+      savedStatus = 'ready';
+    } catch (err) {
+      console.error('[explore] Could not load the saved maps:', err);
+      savedStatus = 'failed';
+    }
+  }
   /** A Find maps tile: the Browse pane, showing only that tile's list. */
   function openBrowse(target: BrowseTarget) {
     browseView = target;
+    if (target === 'saved') void loadSaved();
     // One scroller serves every list: a new tile starts at the top of its own,
     // once the new list is in the page (before that the old height holds the offset).
     void tick().then(() => {
@@ -652,7 +688,9 @@
       you: $t('You'),
       locate: $t('Your location'),
       share: $t('Share'),
+      saved: $t('Saved maps'),
     },
+    signedIn: !!userId,
     hasSheet: !!inspectionMapId,
     hasStack: stackCount > 0,
     browse: openBrowse,
@@ -1043,6 +1081,9 @@
           coveragePage={$coverage.page}
           placeMaps={placeSheets}
           placeLoading={$place.loading}
+          savedMaps={savedRows}
+          {savedStatus}
+          on:retrySaved={loadSaved}
           phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
