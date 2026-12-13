@@ -6,6 +6,7 @@ import { LOCALE_COOKIE, isLocale, localeFromPath, stripLocale } from '$lib/core/
 import { resolveScanMode } from '$lib/core/scanModes';
 import { resolveAdminTab, resolveExploreMode } from '$lib/core/routeModes';
 import { CANONICAL_HOST } from '$lib/core/site';
+import { exploreHeadHints } from '$lib/features/explore/exploreFeatured';
 
 /** Retired route paths → their replacements (301, query string preserved). */
 const LEGACY_REDIRECTS: Record<string, string> = {
@@ -286,12 +287,18 @@ export const handle: Handle = async ({ event, resolve }) => {
     return { session, user };
   };
 
+  const hints = stripLocale(event.url.pathname) === '/explore' ? exploreHeadHints(event.url) : '';
   const response = await resolve(event, {
     filterSerializedResponseHeaders(name) {
       return name === 'content-range' || name === 'x-supabase-api-version';
     },
     // `<html lang>` in app.html is a placeholder the server fills in.
-    transformPageChunk: ({ html }) => html.replace('%vma.lang%', event.locals.locale),
+    transformPageChunk: ({ html }) => {
+      const page = html.replace('%vma.lang%', event.locals.locale);
+      // /explore's shell is built per request (it renders nothing on the server), so its
+      // opening files can be asked for by the HTML itself.
+      return hints ? page.replace('</head>', `${hints}\n</head>`) : page;
+    },
   });
 
   // Mark response as resolved to prevent late cookie setting
