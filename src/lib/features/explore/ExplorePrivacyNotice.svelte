@@ -1,22 +1,19 @@
 <!--
-  ExplorePrivacyNotice.svelte — welcome chooser shown on first arrival to
-  /explore. Offers two paths:
+  ExplorePrivacyNotice.svelte — the location explainer, with two paths:
 
     • Use my location → triggers the browser GPS prompt and centres on
       the user.
-    • Show all maps  → skips GPS, frames the default view (Saigon
-      centre) and opens Browse so the user can pick any map across the
-      archive (VMA covers Saigon AND other regions).
+    • Not now        → stays on the map.
 
-  Includes the privacy explainer for the location path. Ack persists in
-  localStorage under `vma-explore-welcome-ack-v2` so returning users skip
-  straight to their previously chosen mode.
+  It opens only when asked for: the page's locate button (desktop: the round
+  button under Share; phone: the "Your location" quick-action tile) calls
+  `ask()`. That is the first use of location, so the privacy text shows then.
 
-  On a phone the first view is the map, not this sheet: a reader who came for
-  one city plan should not have to answer a question about GPS first. The
-  default view is taken (as "Show all maps"), and the page's locate button and
-  its "Your location" quick-action tile call `ask()` to open the same
-  explainer when asked for.
+  A reader who has never chosen is not asked anything on arrival, on a phone
+  or a desktop (owner, 13 Dec): the first view is the map, with the default
+  view taken and one plan on it (the page's `openFeaturedSheet`). A stored
+  choice (`vma-explore-welcome-ack-v2`) is still honoured: 'location' turns
+  tracking on, 'all' takes the default view.
 -->
 <script lang="ts">
   import { t } from '$lib/core/i18n';
@@ -26,95 +23,65 @@
 
   const STORAGE_KEY = 'vma-explore-welcome-ack-v2';
   type Choice = 'location' | 'all';
-  const dispatch = createEventDispatcher<{ allow: void; skip: { quiet: boolean } }>();
+  const dispatch = createEventDispatcher<{ allow: { asked: boolean }; skip: { quiet: boolean } }>();
 
-  /** On arrival, act on the stored choice or open the chooser. Off for a shared link. */
+  /** On arrival, act on the stored choice, or take the default view. Off for a shared link. */
   export let auto = true;
 
   let visible = false;
   let dontShowAgain = true;
-  /** The sheet was opened from that button, not shown on arrival. */
-  let asking = false;
 
   onMount(() => {
     if (!browser || !auto) return;
     const prev = readText(STORAGE_KEY) as Choice | null;
     if (prev === 'location') {
-      dispatch('allow');
+      dispatch('allow', { asked: false });
       return;
     }
     if (prev === 'all') {
       dispatch('skip', { quiet: false });
       return;
     }
-    // Same breakpoint as ToolLayout's drawer stack.
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      dispatch('skip', { quiet: true });
-      return;
-    }
-    visible = true;
+    dispatch('skip', { quiet: true });
   });
 
-  /** Open the explainer on request (phone locate button / tile). */
+  /** Open the explainer on request (the locate button or tile). */
   export function ask() {
-    asking = true;
     visible = true;
-  }
-
-  function persist(choice: Choice) {
-    if (!browser || !dontShowAgain) return;
-    writeText(STORAGE_KEY, choice);
   }
 
   function chooseLocation() {
-    persist('location');
+    if (browser && dontShowAgain) writeText(STORAGE_KEY, 'location');
     visible = false;
-    dispatch('allow');
+    dispatch('allow', { asked: true });
   }
-  function chooseAll() {
+  /** "Not now" is not a standing choice: it stays on the map. */
+  function close() {
     visible = false;
-    // "Not now" from the button is not a standing choice: it stays on the map.
-    if (asking) return;
-    persist('all');
-    dispatch('skip', { quiet: false });
   }
 </script>
 
 {#if visible}
-  <div class="backdrop" role="presentation" on:click={asking ? chooseAll : undefined}></div>
+  <div class="backdrop" role="presentation" on:click={close}></div>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <h2 id="welcome-title">{asking ? $t('Use my location') : $t('Explore the archive')}</h2>
-    <p class="lede">
-      {asking
-        ? $t('Centre the map on where you are and list the maps that cover it.')
-        : $t(
-            "Browse VMA's historical maps of Vietnam — Saigon, Hanoi, Huế, Cambodia and beyond. Pick how you want to start."
-          )}
-    </p>
+    <h2 id="welcome-title">{$t('Use my location')}</h2>
+    <p class="lede">{$t('Centre the map on where you are and list the maps that cover it.')}</p>
 
     <div class="choices">
       <button type="button" class="choice primary" on:click={chooseLocation}>
         <span class="choice-body">
           <strong>{$t('Use my location')}</strong>
-          {#if !asking}
-            <span>{$t("Centre on where I'm standing and surface the maps that cover it.")}</span>
-          {/if}
         </span>
       </button>
 
-      <button type="button" class="choice" on:click={chooseAll}>
+      <button type="button" class="choice" on:click={close}>
         <span class="choice-body">
-          {#if asking}
-            <strong>{$t('Not now')}</strong>
-          {:else}
-            <strong>{$t('Show all maps')}</strong>
-            <span>{$t('Skip GPS — browse the whole archive and pick anywhere on Earth.')}</span>
-          {/if}
+          <strong>{$t('Not now')}</strong>
         </span>
       </button>
     </div>
 
-    <details class="privacy" open={asking}>
+    <details class="privacy" open>
       <summary>{$t('What happens when I share my location?')}</summary>
       <ul>
         <li><strong>What:</strong> approximate device location, only while this tab is open.</li>
@@ -219,11 +186,6 @@
   .choice-body strong {
     font-size: 0.98rem;
     font-weight: var(--font-extrabold);
-  }
-  .choice-body span {
-    font-size: 0.82rem;
-    opacity: 0.85;
-    line-height: 1.35;
   }
 
   .privacy {

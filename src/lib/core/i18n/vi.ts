@@ -346,17 +346,9 @@ export const vi: Record<string, string> = {
   Language: 'Ngôn ngữ',
   'Switch between English and Tiếng Việt — translation is beta':
     'Chuyển đổi giữa Tiếng Anh và Tiếng Việt — bản dịch thử nghiệm',
-  'Explore the archive': 'Khám phá kho lưu trữ',
-  "Browse VMA's historical maps of Vietnam — Saigon, Hanoi, Huế, Cambodia and beyond. Pick how you want to start.":
-    'Duyệt qua các bản đồ lịch sử của Sài Gòn, Hà Nội, Huế, Campuchia và nhiều nơi khác. Chọn cách bắt đầu.',
   'Use my location': 'Sử dụng vị trí của tôi',
-  'Show all maps': 'Hiển thị tất cả bản đồ',
   "VMA's archive doesn't yet hold a map covering your point. Browse the full archive for maps elsewhere, or suggest a source we should add.":
     'Kho lưu trữ chưa có bản đồ bao phủ điểm này. Duyệt toàn bộ kho lưu trữ hoặc đề xuất nguồn bản đồ mới.',
-  'Skip GPS — browse the whole archive and pick anywhere on Earth.':
-    'Bỏ qua GPS — duyệt toàn bộ kho lưu trữ và chọn bất kỳ đâu.',
-  "Centre on where I'm standing and surface the maps that cover it.":
-    'Căn giữa vị trí hiện tại và hiển thị bản đồ phủ quanh khu vực.',
   'What happens when I share my location?': 'Điều gì xảy ra khi chia sẻ vị trí?',
   'Remember my choice on this device': 'Ghi nhớ lựa chọn trên thiết bị này',
   'Search maps…': 'Tìm kiếm bản đồ…',
@@ -613,4 +605,12 @@ export const vi: Record<string, string> = {
   'Type a title, place or year to search the archive.':
     'Nhập tên, địa danh hoặc năm để tìm trong kho bản đồ.',
   'Analytics choices': 'Tuỳ chọn phân tích',
+  'This spot': 'Điểm này',
+  Info: 'Thông tin',
+  'Copy lat, lon': 'Chép vĩ độ, kinh độ',
+  Copied: 'Đã chép',
+  'Could not copy': 'Không chép được',
+  'Looking up sheets…': 'Đang tìm các tờ…',
+  'Could not load sheets. Try again.': 'Không tải được các tờ. Hãy thử lại.',
+  'No open sheet here.': 'Không có tờ nào đang mở ở đây.',
 };

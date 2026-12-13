@@ -67,7 +67,7 @@
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
-  import ExploreShareButton from '$lib/features/explore/ExploreShareButton.svelte';
+  import ExploreMapButton from '$lib/features/explore/ExploreMapButton.svelte';
   import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
   import LinkCopiedPill from '$lib/features/explore/LinkCopiedPill.svelte';
   import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
@@ -240,11 +240,16 @@
   const place = createPlaceMaps();
   onDestroy(place.destroy);
   let placeFor = '';
+  // The list was asked for at a spot the reader chose (right-click "Find maps here"):
+  // the sheet that was on top then. While it stays on top, the follow-the-sheet blocks
+  // below leave that list alone even if the sheet is not in it.
+  let placeHeld: string | null = null;
   // Back on the sheet after a look elsewhere: follow it again, so the year
   // steps return.
   $: if (
     mounted &&
     activeOverlayMap &&
+    activeOverlayMap.id !== placeHeld &&
     onTopSheet &&
     !$place.loading &&
     !$place.failed &&
@@ -320,8 +325,7 @@
       mapStore.setView({ zoom: HINT_MIN_ZOOM });
       return;
     }
-    place.loadAt([lng, lat]);
-    openBrowse('place');
+    openBrowse('place', [lng, lat]);
     // On a phone the drawer covers the pill; on desktop the list is beside it, so it steps aside.
     if (!isMobile) hideHint();
   }
@@ -558,11 +562,9 @@
       tourOpen = true;
     }
   }
-  // Right-click "Find all maps here": the All tab's coverage list, pointed at the clicked spot.
+  // Right-click "Find maps here": the pill's path (`openBrowse('place')`), for the clicked spot.
   function handleFindHere(e: CustomEvent<{ lng: number; lat: number }>) {
-    void runtime.locate([e.detail.lng, e.detail.lat]);
-    sidebarTab = 'all';
-    if (isMobile) openDrawer = 'browse';
+    openBrowse('place', [e.detail.lng, e.detail.lat]);
   }
   function requestTour() {
     if (shouldShowTour()) tourPending = true;
@@ -671,15 +673,23 @@
       place.loadAt([lng, lat]);
     }
   }
-  function openBrowse(target: BrowseTarget) {
+  /** `at`: the spot to list (right-click, the pill); without it, the sheet's place or the screen centre. */
+  function openBrowse(target: BrowseTarget, at?: [number, number]) {
     browseView = target;
     if (target === 'saved') void loadSaved();
-    // Off the open sheet (or with none), "this place" is where the reader is
-    // looking, not where the sheet is.
-    if (target === 'place' && (!activeOverlayMapId || !onTopSheet)) {
-      placeFor = '';
-      const { lng, lat } = get(mapStore);
-      place.loadAt([lng, lat]);
+    if (target === 'place' && at) {
+      placeHeld = activeOverlayMapId;
+      placeFor = activeOverlayMapId ?? '';
+      place.loadAt(at);
+    } else if (target === 'place') {
+      placeHeld = null;
+      // Off the open sheet (or with none), "this place" is where the reader is
+      // looking, not where the sheet is.
+      if (!activeOverlayMapId || !onTopSheet) {
+        placeFor = '';
+        const { lng, lat } = get(mapStore);
+        place.loadAt([lng, lat]);
+      }
     }
     if (!isMobile) {
       if (target === 'place') void showPlaceInRail();
@@ -785,12 +795,13 @@
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
-  function chooseLocation() {
+  /** `asked`: the reader pressed the locate button. A desktop reader who did is not walked through a tour for it. */
+  function chooseLocation(asked = false) {
     choseMode = true;
     mode = 'location';
     gpsAllowed = true;
     gpsActive = true;
-    requestTour();
+    if (isMobile || !asked) requestTour();
   }
   /** The plan a first-time phone visitor sees already on the map (by slug, so no id is kept here). */
   const FEATURED_SLUG = 'do-thanh-sai-gon';
@@ -1228,7 +1239,14 @@
         <LinkCopiedPill label={$t('Link copied')} />
       {/if}
       {#if !isMobile}
-        <ExploreShareButton label={$t('Share')} on:click={() => void shareView()} />
+        <ExploreMapButton label={$t('Share')} on:click={() => void shareView()} />
+        <ExploreMapButton
+          row={1}
+          icon="locate"
+          label={$t('Your location')}
+          pressed={gpsActive}
+          on:click={locateMe}
+        />
       {/if}
       {#if seriesZoomPrompt}
         <PlaceMapsHint
@@ -1296,7 +1314,7 @@
   <ExplorePrivacyNotice
     bind:this={privacy}
     auto={!hasDeeplink}
-    on:allow={chooseLocation}
+    on:allow={(e) => chooseLocation(e.detail.asked)}
     on:skip={(e) => chooseShowAll(e.detail.quiet)}
   />
   <ExploreTour
