@@ -703,6 +703,7 @@ export type Database = {
           sheet_half: string | null
           sheet_number: string | null
           shelfmark: string | null
+          short_name: string | null
           slug: string
           source_type: string
           source_url: string | null
@@ -761,6 +762,7 @@ export type Database = {
           sheet_half?: string | null
           sheet_number?: string | null
           shelfmark?: string | null
+          short_name?: string | null
           slug?: string
           source_type?: string
           source_url?: string | null
@@ -819,6 +821,7 @@ export type Database = {
           sheet_half?: string | null
           sheet_number?: string | null
           shelfmark?: string | null
+          short_name?: string | null
           slug?: string
           source_type?: string
           source_url?: string | null

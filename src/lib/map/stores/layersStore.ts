@@ -13,7 +13,7 @@
 import { writable, derived, get, type Readable } from 'svelte/store';
 import { browser } from '$app/environment';
 import { randomId } from '$lib/core/utils/id';
-import { readJson, writeJson } from '$lib/core/utils/persistence/storage';
+import { readJson, readText, writeJson } from '$lib/core/utils/persistence/storage';
 import { foldLegacyOverlays, isSheetLayer, readOverlayRef } from './overlayKind';
 
 export { isSheetLayer };
@@ -102,6 +102,13 @@ export interface LayersState {
 
 const STORAGE_KEY = 'vma-layers-v1';
 const DEFAULT_BASE: BasemapRef = { kind: 'basemap', key: 'g-streets' };
+
+/**
+ * Whether this browser holds a saved stack. A visitor who emptied the stack
+ * still has the key; a first visit does not — so "nothing saved" means the
+ * visitor has never chosen a layer.
+ */
+export const hasSavedLayers = (): boolean => browser && readText(STORAGE_KEY) !== null;
 
 function load(): LayersState {
   if (!browser) return { base: DEFAULT_BASE, overlays: [] };

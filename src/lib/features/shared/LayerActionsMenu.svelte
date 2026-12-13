@@ -5,6 +5,13 @@
   import { randomId } from '$lib/core/utils/id';
   export let name = 'layer';
   export let removable = false;
+  /** The row can still move that way: the top row has no "up", the bottom none "down". */
+  export let canUp = true;
+  export let canDown = true;
+  /** Desktop /explore only: the sheet's traced footprints (null = no entry) and its Studio
+   *  address. They left the Info tab on 13 Dec (owner); the menu keeps them one click away. */
+  export let traced: boolean | null = null;
+  export let studioHref: string | null = null;
   export let drag: {
     id: string;
     onDrag: (id: string | null) => void;
@@ -15,6 +22,7 @@
     info: void;
     legend: void;
     remove: void;
+    traced: void;
     reorder: { direction: -1 | 1 };
   }>();
   function reorder(direction: -1 | 1) {
@@ -91,7 +99,7 @@
       },
     };
   }
-  function choose(action: 'zoom' | 'info' | 'legend' | 'remove') {
+  function choose(action: 'zoom' | 'info' | 'legend' | 'remove' | 'traced') {
     menu.hidePopover();
     dispatch(action);
   }
@@ -109,27 +117,70 @@
     title="Layer actions">⋯</button
   >
   <div id={menuId} popover="auto" class="layer-options" use:positionPopover>
-    <button type="button" class="sb-btn is-ghost" on:click={() => choose('zoom')}>Zoom to</button>
-    <button type="button" class="sb-btn is-ghost" on:click={() => choose('info')}
-      >Display info</button
-    >
-    <button type="button" class="sb-btn is-ghost" on:click={() => choose('legend')}
-      >Display legend</button
-    >
-    {#if drag}
-      <section class="reorder-section" aria-label="Reorder layer">
-        <p>Hold and drag the three dots to reorder.</p>
-        <button type="button" class="sb-btn is-ghost" on:click={() => reorder(-1)}
-          >{$t('Move up')}</button
+    <!-- Plain rows in groups (owner, 13 Dec: the dashed boxes and the hint read as clutter):
+         look · this sheet's extras · order · remove. -->
+    <button type="button" class="lm-item" on:click={() => choose('zoom')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg
+      >
+      {$t('Zoom to map')}
+    </button>
+    <button type="button" class="lm-item" on:click={() => choose('info')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></svg
+      >
+      {$t('Info')}
+    </button>
+    <button type="button" class="lm-item" on:click={() => choose('legend')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10" /></svg
+      >
+      {$t('Legend')}
+    </button>
+    {#if traced !== null || studioHref}
+      <hr class="lm-rule" />
+      {#if traced !== null}
+        <button
+          type="button"
+          class="lm-item"
+          role="menuitemcheckbox"
+          aria-checked={traced}
+          on:click={() => choose('traced')}
         >
-        <button type="button" class="sb-btn is-ghost" on:click={() => reorder(1)}
-          >{$t('Move down')}</button
-        >
-      </section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /></svg
+          >
+          {$t('Traced footprints')}
+          <span class="lm-check" aria-hidden="true">{traced ? '✓' : ''}</span>
+        </button>
+      {/if}
+      {#if studioHref}
+        <a class="lm-item" href={studioHref}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" /></svg>
+          {$t('Open in Studio')}
+        </a>
+      {/if}
     {/if}
-    {#if removable}<button type="button" class="sb-btn is-ghost" on:click={() => choose('remove')}
-        >Remove layer</button
-      >{/if}
+    {#if drag}
+      <hr class="lm-rule" />
+      <div class="lm-pair" role="group" aria-label={$t('Order')}>
+        <button type="button" class="lm-item" disabled={!canUp} on:click={() => reorder(-1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          {$t('Move up')}
+        </button>
+        <button type="button" class="lm-item" disabled={!canDown} on:click={() => reorder(1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          {$t('Move down')}
+        </button>
+      </div>
+    {/if}
+    {#if removable}
+      <hr class="lm-rule" />
+      <button type="button" class="lm-item is-remove" on:click={() => choose('remove')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        {$t('Remove from map')}
+      </button>
+    {/if}
   </div>
 </div>
 
@@ -137,17 +188,6 @@
   .can-drag {
     touch-action: none;
   }
-  .reorder-section {
-    border-top: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-  }
-  .reorder-section p {
-    margin: 0.35rem 0.5rem;
-    font-size: 0.7rem;
-    max-width: 25ch;
-  }
-
   .layer-menu {
     flex-shrink: 0;
   }
@@ -158,21 +198,84 @@
     top: var(--menu-top, 0);
     margin: 0;
     width: max-content;
+    min-width: 13rem;
     max-width: var(--menu-max-width, none);
     max-height: var(--menu-max-height, none);
     box-sizing: border-box;
     overflow: auto;
     flex-direction: column;
-    padding: 0.25rem;
-    background: var(--sb-bg);
-    border: 1px solid var(--color-border);
+    padding: 0.3rem;
+    background: var(--sb-card-bg);
+    color: var(--sb-text);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-sm);
   }
   .layer-options:popover-open {
     display: flex;
   }
-  .layer-options button {
-    justify-content: flex-start;
+  .lm-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    box-sizing: border-box;
+    background: transparent;
+    color: inherit;
+    border: none;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .lm-item:hover:not(:disabled),
+  .lm-item:focus-visible {
+    background: var(--sb-row-hover);
+    outline: none;
+  }
+  .lm-item:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .lm-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lm-check {
+    margin-left: auto;
+    font-weight: var(--font-bold);
+  }
+  .lm-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem;
+  }
+  .lm-item.is-remove {
+    color: var(--color-primary);
+  }
+  .lm-rule {
+    width: 100%;
+    margin: 0.25rem 0;
+    border: none;
+    border-top: var(--border-thin);
+    opacity: 0.35;
+  }
+  /* A finger, not a mouse. */
+  @media (max-width: 900px) {
+    .lm-item {
+      min-height: 2.75rem;
+      font-size: 0.95rem;
+    }
   }
 </style>

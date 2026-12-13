@@ -1,11 +1,15 @@
 /**
  * Bidirectional URL ↔ mapStore + layerStore sync.
  *
- * Hash format:  #@<lat>,<lng>,<zoom>z,<rotation>r&base=<key>
+ * Hash format:  #@<lat>,<lng>,<zoom>z[,<rotation>r][&base=<key>]
+ *
+ * Written short: lat and lng to 4 decimals (about 11 m), zoom to 2, and the
+ * rotation only when the map is turned. The reader still takes the old long
+ * form (`#@10.77653,106.70098,15z,0r`), which is in links already shared.
  *
  * Examples:
- *   #@10.7765,106.7010,14z,0r
- *   #@10.7765,106.7010,14z,0r&base=g-satellite
+ *   #@10.7765,106.701,14z
+ *   #@10.7765,106.701,14z,32.5r&base=g-satellite
  *
  * The hash carries the camera and the basemap only. The selected map lives in
  * the `?map=<id>` QUERY param, which is what /catalog, /scan?mode=prepare
@@ -48,12 +52,13 @@ interface UrlState {
 }
 
 function stateToHash(map: MapStoreValue, layer: LayerStoreValue): string {
-  const lat = round(map.lat, 5);
-  const lng = round(map.lng, 5);
+  const lat = round(map.lat, 4);
+  const lng = round(map.lng, 4);
   const zoom = round(map.zoom, 2);
   const rot = round(map.rotation, 4);
 
-  let hash = `@${lat},${lng},${zoom}z,${rot}r`;
+  let hash = `@${lat},${lng},${zoom}z`;
+  if (rot !== 0) hash += `,${rot}r`;
 
   if (layer.basemap !== 'g-streets') {
     hash += `&base=${encodeURIComponent(layer.basemap)}`;
@@ -73,7 +78,7 @@ function hashToState(hash: string): UrlState {
   const cameraPart = ampIdx >= 0 ? raw.slice(0, ampIdx) : raw;
   const paramsPart = ampIdx >= 0 ? raw.slice(ampIdx + 1) : '';
 
-  // Parse camera: @lat,lng,zoomz,rotationr
+  // Parse camera: @lat,lng,zoomz[,rotationr]
   if (cameraPart.startsWith('@')) {
     const body = cameraPart.slice(1); // remove @
     const segments = body.split(',');

@@ -71,7 +71,7 @@
     ['--rule', 'Hairlines and printed rules'],
     ['--shadow-ink', 'Every offset shadow'],
     ['--color-primary', 'CTAs, links, active states, errors'],
-    ['--color-yellow', 'Hero backgrounds, highlights, hover fills'],
+    ['--color-yellow', 'A control that is on; a state or category in a legend'],
     ['--color-blue', 'Info, in progress, research'],
     ['--color-green', 'Done / complete'],
     ['--color-orange', 'Community / building now'],
@@ -282,6 +282,12 @@
             </div>
           {/each}
           <div class="sc-demo">
+            <div class="sc-box" style="border: var(--border-hair)"></div>
+            <code class="sc-code">--border-hair</code>
+            <span class="sc-hex">1px</span>
+            <span class="sc-role">Chrome and controls: header, menus, panels, map buttons</span>
+          </div>
+          <div class="sc-demo">
             <div class="sc-box" style="border: var(--border-thin)"></div>
             <code class="sc-code">--border-thin</code>
             <span class="sc-hex">2px</span>
@@ -291,7 +297,7 @@
             <div class="sc-box" style="border: var(--border-thick)"></div>
             <code class="sc-code">--border-thick</code>
             <span class="sc-hex">3px</span>
-            <span class="sc-role">Cards, nav, structural</span>
+            <span class="sc-role">Older cards, until each is next touched</span>
           </div>
         </div>
       </section>
@@ -808,6 +814,26 @@
             <span class="sc-role">
               Mobile bottom sheet. Not rendered here — it is fixed-position and would cover the
               page.
+            </span>
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
+            <code class="sc-code">QuickIcon</code>
+            <span class="sc-role">
+              The line icons of /explore's phone quick-actions sheet and locate button, the one
+              place the chrome carries icons (design-system.md). Not rendered here.
+            </span>
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
+            <code class="sc-code">ThemeGlyph</code>
+            <span class="sc-role">
+              The sun / moon of the theme switch: in the bar on a wide screen, at the top of the
+              phone menu. Shown in the bar above.
             </span>
           </div>
         </div>

@@ -11,18 +11,32 @@
   Deeplinks bypass the welcome modal entirely.
 -->
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy, tick } from 'svelte';
+  import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import { t } from '$lib/core/i18n';
   import type Map from 'ol/Map';
+  import { transformExtent } from 'ol/proj';
+  import { intersects } from 'ol/extent';
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { mapRef } from '$lib/core/utils/mapSlug';
+  import { displayName } from '$lib/core/utils/displayName';
+  import { fetchMapsByIds } from '$lib/data/maps/service';
+  import {
+    favoriteIds,
+    favoritesFailed,
+    loadFavoriteIds,
+  } from '$lib/features/shared/favoritesStore';
+  import { missingSavedIds, savedMapRows } from '$lib/features/explore/savedMaps';
   import { createGeoMapStores } from '$lib/map/shell/geoMapSetup';
   import type { Bbox } from '$lib/core/geo/mapBounds';
   import {
     layersStore,
     toHistoricalRef,
     isSheetLayer,
+    hasSavedLayers,
     type SeriesRef,
   } from '$lib/map/stores/layersStore';
   import { fetchPublicStories } from '$lib/data/supabase/stories';
@@ -43,7 +57,6 @@
   import PressPanel from '$lib/features/explore/PressPanel.svelte';
   import StoryPlayback from '$lib/features/stories/shared/StoryPlayback.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
-  import TopSheetActions from '$lib/features/shared/TopSheetActions.svelte';
 
   import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
@@ -51,12 +64,28 @@
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
+  import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
+  import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
+  import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
+  import ExploreMapButton from '$lib/features/explore/ExploreMapButton.svelte';
+  import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
+  import LinkCopiedPill from '$lib/features/explore/LinkCopiedPill.svelte';
+  import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
+  import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
+  import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
+  import {
+    createPlaceMaps,
+    neighbours,
+    placeKey,
+    sheetBbox,
+  } from '$lib/features/explore/placeMaps';
   import ExploreTour, { shouldShowTour } from '$lib/features/explore/ExploreTour.svelte';
   import type { MapListItem } from '$lib/data/maps/types';
   import {
     SAIGON_CENTER,
     SAIGON_DEFAULT_ZOOM,
+    bboxContainsPoint,
     type ResolvedMap,
   } from '$lib/features/explore/spatialLookup';
   import { createExploreRuntime } from './exploreRuntime';
@@ -66,6 +95,8 @@
     createExploreUrl,
     applyExploreUrlParams,
     hasHashCamera,
+    parseMapRefs,
+    MAX_LINK_SHEETS,
     LABEL_ZOOM,
   } from '$lib/features/explore/exploreUrl';
   import type { LabelHit } from '$lib/features/shared/catalogSearch';
@@ -157,11 +188,20 @@
   $: sideAlt = sheetOverlays[1] ?? null;
   $: stackCount = $layersStore.overlays.length;
   // Numbered-legend point overlay — gated to the active (top) overlay map.
-  $: activeOverlayMapId = sheetOverlays[0]?.ref.mapId ?? null;
+  // The sheet in charge (year bar, droplet, Info, year steps): the top *visible*
+  // one, so a sheet hidden with its eye never names or fades what you can't see.
+  $: topSheet = sheetOverlays.find((o) => o.visible) ?? sheetOverlays[0] ?? null;
+  $: activeOverlayMapId = topSheet?.ref.mapId ?? null;
+  // The layer on top of everything, sheet or series: a series on top covers the
+  // sheets under it, so the bar names the series and the droplet fades it.
+  $: topLayer = $layersStore.overlays.find((o) => o.visible) ?? $layersStore.overlays[0] ?? null;
+  $: topSeries = topLayer?.ref.kind === 'series' ? topLayer : null;
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
     : null;
-  let inspectorTab: 'info' | 'legend' | 'control' = 'info';
+  let inspectorTab: 'info' | 'legend' | 'control' | 'place' = 'info';
+  /** On the phone, which control the Control pane shows: the Basemap and View mode tiles each own one. */
+  let controlPart: 'all' | 'base' | 'display' = 'all';
   const inspection = createExploreInspection({
     supabase,
     maps: () => mapList,
@@ -191,9 +231,287 @@
   const handleInspectSeries = (event: CustomEvent<{ ref: SeriesRef; tab: 'info' | 'legend' }>) =>
     void inspection.inspectSeries(event.detail);
   onDestroy(inspection.destroy);
+
+  // ── Other maps of this place, by date ──────────────────────────
+  // One lookup per place (placeMaps.ts). Follows the sheet on top; with none
+  // open, the map's own centre, once the Browse pane can show it. Stepping
+  // through the years keeps the list: a neighbour already in it does not
+  // re-anchor the place on the neighbour's own (different) centre.
+  const place = createPlaceMaps();
+  onDestroy(place.destroy);
+  let placeFor = '';
+  // The list was asked for at a spot the reader chose (right-click "Find maps here"):
+  // the sheet that was on top then. While it stays on top, the follow-the-sheet blocks
+  // below leave that list alone even if the sheet is not in it.
+  let placeHeld: string | null = null;
+  // The sheet's place is looked up only once the reader asks: a year arrow, the
+  // "Maps of this place" list, a Find. Opening a sheet asks for nothing (owner, 13 Dec).
+  let placeWanted = false;
+  // An arrow tapped before the place was known: it steps once the list lands.
+  let pendingStep: -1 | 0 | 1 = 0;
+  // Back on the sheet after a look elsewhere: follow it again, so the year
+  // steps return.
+  $: if (
+    mounted &&
+    placeWanted &&
+    activeOverlayMap &&
+    activeOverlayMap.id !== placeHeld &&
+    onTopSheet &&
+    !$place.loading &&
+    !$place.failed &&
+    !$place.maps.some((m) => m.id === activeOverlayMap?.id)
+  )
+    placeFor = '';
+  $: if (mounted && placeWanted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
+    placeFor = activeOverlayMap.id;
+    if (!get(place).maps.some((m) => m.id === activeOverlayMap?.id)) place.load(activeOverlayMap);
+  }
+  // With no sheet open there is no place to follow: the archive is asked only
+  // when the reader asks (the "Maps of this place" tile, the "Find maps here"
+  // pill), never on arrival (owner, 13 Dec: no lookups nobody asked for).
+  $: placeSheets = $place.maps;
+  $: placeKnown = !!activeOverlayMapId && placeSheets.some((m) => m.id === activeOverlayMapId);
+  // Neighbours that also hold the spot the reader is looking at, not just the
+  // first sheet's centre.
+  $: placeSteps = placeKnown
+    ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
+    : { previous: null, next: null };
+
+  $: if (pendingStep && !$place.loading && ($place.failed || placeKnown)) {
+    const direction = pendingStep;
+    pendingStep = 0;
+    // After this update: a swap inside a $: block leaves the year bar's neighbours stale.
+    if (placeKnown) void tick().then(() => swapPlace(direction));
+  }
+
+  $: if (pendingSide && !$place.loading && ($place.failed || sideKnown || placeKnown)) {
+    const direction = pendingSide;
+    pendingSide = 0;
+    if (sideKnown) void tick().then(() => swapSide(direction));
+  }
+
+  // ── "Find maps here" where no open sheet reaches ──
+  // The reader pans off the sheet onto other ground: a small pill offers the
+  // list for that spot. Knowing "off the sheet" is local and free; the archive
+  // is asked only when the pill is tapped (owner, 13 Dec: no lookup per pan).
+  // Zoomed out past city level the pill says "Zoom in to find maps" and a tap
+  // zooms in (owner, 13 Dec). x hides "Find maps here" for that ~1 km cell,
+  // and "Zoom in" for the visit.
+  const HINT_MIN_ZOOM = 12;
+  let hintHidden = new Set<string>();
+  let zoomHintHidden = false;
+  $: hintKey = placeKey([$mapStore.lng, $mapStore.lat]);
+  // What is on screen, in degrees; recomputed as the camera moves. Local maths only.
+  function screenExtent(_camera: unknown): [number, number, number, number] | null {
+    const view = shellMap?.getView();
+    const size = shellMap?.getSize();
+    if (!view || !size) return null;
+    return transformExtent(view.calculateExtent(size), view.getProjection(), 'EPSG:4326') as [
+      number,
+      number,
+      number,
+      number,
+    ];
+  }
+  $: screenBox = mounted ? screenExtent($mapStore) : null;
+  // The bar names the top sheet only while you can see it: on screen and at
+  // least a sixth of the screen wide. Zoomed out to the country, a city plan is
+  // a speck, and a bar naming it contradicts the map (owner, 13 Dec).
+  const READABLE_SHARE = 1 / 6;
+  $: topSheetReadable = (() => {
+    const box = sheetBbox(activeOverlayMap);
+    if (!box) return false;
+    if (!screenBox) return true;
+    if (!intersects(box, screenBox)) return false;
+    return (box[2] - box[0]) / (screenBox[2] - screenBox[0]) >= READABLE_SHARE;
+  })();
+  /** One bar at the top at most: the series on top, or the top sheet while readable. */
+  $: barShown = !!topSeries || (!!activeOverlayMap && topSheetReadable);
+  $: onTopSheet = (() => {
+    const box = sheetBbox(activeOverlayMap);
+    return !!box && bboxContainsPoint(box, $mapStore.lng, $mapStore.lat);
+  })();
+  $: hintZoomedOut = $mapStore.zoom < HINT_MIN_ZOOM;
+  $: showHint =
+    mounted &&
+    openDrawer === 'none' &&
+    (!onTopSheet || !topSheetReadable) &&
+    !seriesCoversCentre &&
+    (hintZoomedOut ? !zoomHintHidden : !hintHidden.has(hintKey));
+  function openHint() {
+    const { lng, lat } = get(mapStore);
+    if (hintZoomedOut) {
+      mapStore.setView({ zoom: HINT_MIN_ZOOM });
+      return;
+    }
+    openBrowse('place', [lng, lat]);
+    // On a phone the drawer covers the pill; on desktop the list is beside it, so it steps aside.
+    if (!isMobile) hideHint();
+  }
+  function hideHint() {
+    if (hintZoomedOut) zoomHintHidden = true;
+    else hintHidden = new Set([...hintHidden, hintKey]);
+  }
+  // A series on top, zoomed out to its sheet outlines: the same pill says so and
+  // a tap zooms in (owner, 13 Dec: one style for both prompts). It replaces
+  // LayerRenderer's own box on this page.
+  let seriesHintHidden = false;
+  // Any shown series drawn as outlines: the outlines are what the reader sees,
+  // so the pill speaks to them, not to "find maps".
+  $: seriesOutlined = $layersStore.overlays.some(
+    (o) => o.visible && o.ref.kind === 'series' && $seriesOverviewIds.includes(o.id)
+  );
+  $: seriesZoomPrompt = mounted && seriesOutlined && !seriesHintHidden;
+  // A shown series whose area holds the screen centre: the ground has maps, so
+  // "Zoom in to find maps" / "Find maps here" would contradict it (owner, 13 Dec:
+  // the pills chained series -> find maps -> "no maps" over a series).
+  $: seriesCoversCentre = $layersStore.overlays.some(
+    (o) =>
+      o.visible &&
+      o.ref.kind === 'series' &&
+      bboxContainsPoint(o.ref.bounds, $mapStore.lng, $mapStore.lat)
+  );
+  function zoomIntoSeries() {
+    mapStore.setView({ zoom: get(mapStore).zoom + 2 });
+  }
+  function openSeriesDetails() {
+    if (!topSeries || topSeries.ref.kind !== 'series') return;
+    void inspection.inspectSeries({ ref: topSeries.ref, tab: 'info' });
+    openSheetDetails();
+  }
+
+  /**
+   * Writes the stack to the address: the sheets (top first, four at most) and the view mode.
+   * Only SHEETS go in: a series has no catalogue row, so its id in `?map=` would resolve to
+   * nothing — a share link that opens an empty page, with no error. The layer stack carries
+   * uuids, so each slug comes back off the catalogue (read now, not through `mapList`, which
+   * trails a store write by a tick); otherwise adding or removing a sheet would rewrite a
+   * readable URL as an opaque one, which is the change this whole route is undoing.
+   */
+  function syncStack(known?: MapListItem) {
+    const rows = get(runtimeMaps);
+    const refs = get(layersStore)
+      .overlays.filter(isSheetLayer)
+      .slice(0, MAX_LINK_SHEETS)
+      .map((o) => {
+        const row = known?.id === o.ref.mapId ? known : rows.find((m) => m.id === o.ref.mapId);
+        return row ? mapRef(row) : o.ref.mapId;
+      });
+    syncMapParam(refs, get(layerStore).viewMode);
+  }
+  // A sheet added, dropped or reordered below the top, or a new view mode, is a change to the
+  // link too. The top-sheet actions above already wrote it; this catches the rest (the Layers
+  // panel, the View mode tile) and then finds the address already right. The first run only
+  // takes the stack as it was, so a plain visit writes no `?map=`.
+  let lastStackKey: string | null = null;
+  $: stackKey = mounted
+    ? [...sheetOverlays.slice(0, MAX_LINK_SHEETS).map((o) => o.ref.mapId), viewMode].join(',')
+    : null;
+  $: if (stackKey !== null) followStack(stackKey);
+  function followStack(key: string) {
+    const first = lastStackKey === null;
+    lastStackKey = key;
+    // A link still being applied would be overwritten by half of itself.
+    if (first || (hasDeeplink && appliedUrl !== deeplinkKey)) return;
+    syncStack();
+  }
+
+  /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
+  function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
+    // A refused add (the sheet is already on the stack) must not remove anything:
+    // swapping a sheet for nothing is worse than not swapping.
+    const at = get(layersStore).overlays.findIndex((o) => o.id === top.id);
+    if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return false;
+    // The add lands on top; put it in the old sheet's place (side-by-side's
+    // lower half steps the second sheet, not the first).
+    if (at > 0) layersStore.reorderOverlay(0, at);
+    layersStore.removeOverlayByMapId(top.ref.mapId);
+    // The stack carries the id, the page the row: keep it for the Info tab.
+    runtime.remember(next);
+    syncStack(next);
+    tallyMapOpen(next.id);
+    trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+    return true;
+  }
+  /** The badge's arrows: the camera stays put, as with the keys. */
+  function stepPlace(direction: -1 | 1): boolean {
+    if (!placeKnown) {
+      // First tap on this sheet: ask now, step when the answer lands.
+      placeWanted = true;
+      pendingStep = direction;
+      return true;
+    }
+    return swapPlace(direction);
+  }
+  /** The step itself, once the place is known. */
+  function swapPlace(direction: -1 | 1): boolean {
+    const top = topSheet;
+    const next = direction < 0 ? placeSteps.previous : placeSteps.next;
+    return !!top && !!next && swapTopSheet(top, next);
+  }
+  // Layers (phone pane and desktop tab): which sheets lie wholly outside the screen, so their rows dim
+  // and one link can clear them (owner, 13 Dec: maps pile up as you travel).
+  // Local maths on the bboxes already held; no request.
+  // The desktop rail's Layers tab reads the same list, while that tab is showing.
+  $: layersShowing = isMobile
+    ? openDrawer === 'layers'
+    : !sidebarCollapsed && sidebarTab === 'picked';
+  $: offView = layersShowing ? sheetsOffView($mapStore, sheetOverlays) : [];
+  function sheetsOffView(_camera: unknown, layers: typeof sheetOverlays): string[] {
+    const view = shellMap?.getView();
+    const size = shellMap?.getSize();
+    if (!view || !size) return [];
+    const ext = transformExtent(view.calculateExtent(size), view.getProjection(), 'EPSG:4326');
+    return layers
+      .map((o) => o.ref.mapId)
+      .filter((id) => {
+        const box = sheetBbox(mapList.find((m) => m.id === id));
+        return !!box && !intersects(box, ext);
+      });
+  }
+
+  // Side-by-side: the lower half shows the second sheet, with its own small
+  // year bar so each half can step through the years on its own.
+  $: sideAltMap = sideAlt ? (mapList.find((m) => m.id === sideAlt?.ref.mapId) ?? null) : null;
+  $: sideKnown = !!sideAltMap && placeSheets.some((m) => m.id === sideAltMap?.id);
+  $: sideSteps = sideKnown
+    ? neighbours(placeSheets, sideAltMap?.id ?? null, [$mapStore.lng, $mapStore.lat])
+    : { previous: null, next: null };
+  let pendingSide: -1 | 0 | 1 = 0;
+  function stepSide(direction: -1 | 1): boolean {
+    if (!sideKnown) {
+      // Same rule as the top bar: the first tap asks for the place, then steps.
+      placeWanted = true;
+      pendingSide = direction;
+      return true;
+    }
+    return swapSide(direction);
+  }
+  function swapSide(direction: -1 | 1): boolean {
+    const next = direction < 0 ? sideSteps.previous : sideSteps.next;
+    return !!sideAlt && !!next && swapTopSheet(sideAlt, next);
+  }
+  // The year bar's name: the sheet's Info, on a phone as on a desktop (owner,
+  // 13 Dec: it used to open Layers on a phone).
+  function openSheetDetails() {
+    if (isMobile) openSheetTab('info');
+    else {
+      inspectorTab = 'info';
+      rightSidebarCollapsed = false;
+    }
+  }
+
   let showLegendPoints = false;
   /** The spot a search hit sent us to, pulsed once so it is findable. */
   let focusPoint: { lng: number; lat: number } | null = null;
+  /** The place a search or label pick marked: it stays on the map until cleared (`clearPlace`). */
+  let placeMark: { lng: number; lat: number; label?: string } | null = null;
+  /** Take the pin, its pulse and `?at=` away. */
+  function clearPlace() {
+    placeMark = null;
+    focusPoint = null;
+    syncAtParam(null);
+  }
   /** Which legend row is lit, bound from the right rail so Escape clears it. */
   let legendN: number | null = null;
   /** Overlay maps whose reviewed footprints are drawn on the ground. */
@@ -206,6 +524,7 @@
 
   // URL deeplinks — auto-dismiss the welcome modal when present.
   $: paramMapId = $page.url.searchParams.get('map');
+  $: paramView = $page.url.searchParams.get('view');
   $: paramAt = $page.url.searchParams.get('at');
   $: paramStoryId = $page.url.searchParams.get('story');
   // `?series=` is applied by ExploreBrowsePanel, which is where the series rows
@@ -220,13 +539,24 @@
 
   async function applyDeeplink() {
     const key = deeplinkKey;
-    const selected = paramMapId ? await runtime.ensure(paramMapId) : null;
+    const selected = (
+      await Promise.all(parseMapRefs(paramMapId).map((r) => runtime.ensure(r)))
+    ).filter((m): m is MapListItem => !!m);
     if (key !== deeplinkKey) return;
     void applyExploreUrlParams({
       mapId: paramMapId,
+      view: paramView,
       at: paramAt,
       storyId: paramStoryId,
-      maps: selected ? [selected] : [],
+      maps: selected,
+      orderStack: (ids) => {
+        // The link's sheets, first on top: move each to its place, whatever the stack held before.
+        ids.forEach((id, to) => {
+          const from = get(layersStore).overlays.findIndex((o) => o.ref.mapId === id);
+          if (from >= 0 && from !== to) layersStore.reorderOverlay(from, to);
+        });
+      },
+      setViewMode: (m) => layerStore.setViewMode(m),
       stories,
       keepCamera: hasHashCamera(location.hash),
       addMapOverlay,
@@ -235,6 +565,7 @@
       setView: (v) => {
         mapStore.setView(v);
         focusPoint = { lng: v.lng, lat: v.lat };
+        placeMark = { lng: v.lng, lat: v.lat };
       },
       startStory: (story) => {
         activeStory = story;
@@ -270,11 +601,9 @@
       tourOpen = true;
     }
   }
-  // Right-click "Find all maps here": the All tab's coverage list, pointed at the clicked spot.
+  // Right-click "Find maps here": the pill's path (`openBrowse('place')`), for the clicked spot.
   function handleFindHere(e: CustomEvent<{ lng: number; lat: number }>) {
-    void runtime.locate([e.detail.lng, e.detail.lat]);
-    sidebarTab = 'all';
-    if (isMobile) openDrawer = 'browse';
+    openBrowse('place', [e.detail.lng, e.detail.lat]);
   }
   function requestTour() {
     if (shouldShowTour()) tourPending = true;
@@ -299,21 +628,246 @@
     gpsError = null;
   }
 
+  // ── Phone quick actions ────────────────────────────────────────
+  // One bar at the foot of the phone opens a sheet of tiles (`exploreQuickActions.ts`);
+  // each tile opens one of the three drawers, on the tab or the part it names.
+  let privacy: ExplorePrivacyNotice | undefined;
+  /** Which Find maps tile opened the Browse pane; the pane shows only that list. */
+  let browseView: BrowseTarget | null = null;
+  /** Only the search tile lands the cursor in a field; the other panes start at their top. */
+  const SEARCH_FIELD = { selector: '.sb-search-input', focus: true };
+  /** Open a drawer, then bring a part of it into reach once it has slid up. */
+  async function openPane(
+    pane: 'browse' | 'layers' | 'controls',
+    part?: { selector: string; focus?: boolean }
+  ) {
+    if (pane === 'browse') sidebarTab = 'all';
+    openDrawer = pane;
+    if (!part) return;
+    await tick();
+    await new Promise((done) => setTimeout(done, 300));
+    const el = document.querySelector<HTMLElement>(`[data-tour="${pane}-mobile"] ${part.selector}`);
+    // 'center' for the search field: 'start' would tuck it under the drawer's back row.
+    el?.scrollIntoView({ block: part.focus ? 'center' : 'start', behavior: 'smooth' });
+    if (part.focus) el?.focus({ preventScroll: true });
+  }
+  function openSheetTab(tab: 'info' | 'legend') {
+    inspectorTab = tab;
+    rightSidebarCollapsed = false;
+    void openPane('controls');
+  }
+  const sheetRef = () =>
+    inspectionMapId ? mapRef({ id: inspectionMapId, slug: inspectionMap?.slug ?? null }) : null;
+  /** The phone's locate button and tile: ask the first time, re-centre once there is a fix. */
+  function locateMe() {
+    if (gpsActive && userPosition) {
+      mapStore.setView({ lng: userPosition[0], lat: userPosition[1], zoom: 15 });
+    } else if (!gpsActive) {
+      privacy?.ask();
+    }
+  }
+  // ── Saved maps (signed-in readers): the hearts, as rows ────────
+  const userId = session?.user?.id;
+  let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+  let savedFetched: MapListItem[] = [];
+  // Rows the page already holds first; only the rest was fetched.
+  $: savedRows = savedMapRows($favoriteIds, mapList, savedFetched);
+  /** The ids, then rows for any the page does not hold. A failed read of either says so. */
+  async function loadSaved() {
+    if (!userId) return;
+    savedStatus = 'loading';
+    await loadFavoriteIds(supabase, userId);
+    if ($favoritesFailed) {
+      savedStatus = 'failed';
+      return;
+    }
+    const missing = missingSavedIds($favoriteIds, mapList, savedFetched);
+    try {
+      for (let from = 0; from < missing.length; from += 100) {
+        const rows = await fetchMapsByIds(supabase, missing.slice(from, from + 100));
+        savedFetched = [...savedFetched, ...rows];
+      }
+      savedStatus = 'ready';
+    } catch (err) {
+      console.error('[explore] Could not load the saved maps:', err);
+      savedStatus = 'failed';
+    }
+  }
+  /** Desktop: bring the rail's Browse tab up with the place list open at the top. */
+  let placeAsk = false;
+  async function showPlaceInRail() {
+    sidebarTab = 'all';
+    sidebarCollapsed = false;
+    placeAsk = true;
+    // The pulse is one update long: the tab sees it as it mounts, then it drops.
+    await tick();
+    placeAsk = false;
+  }
+  /** A Find maps tile: the Browse pane, showing only that tile's list. */
+  /** Ask again for the list last asked for: the screen's spot off the sheet, else the sheet's place. */
+  function retryPlace() {
+    if (activeOverlayMap && onTopSheet) place.load(activeOverlayMap);
+    else {
+      const { lng, lat } = get(mapStore);
+      place.loadAt([lng, lat]);
+    }
+  }
+  /** `at`: the spot to list (right-click, the pill); without it, the sheet's place or the screen centre. */
+  function openBrowse(target: BrowseTarget, at?: [number, number]) {
+    browseView = target;
+    if (target === 'place') placeWanted = true;
+    if (target === 'saved') void loadSaved();
+    if (target === 'place' && at) {
+      placeHeld = activeOverlayMapId;
+      placeFor = activeOverlayMapId ?? '';
+      place.loadAt(at);
+    } else if (target === 'place') {
+      placeHeld = null;
+      // Off the open sheet (or with none), "this place" is where the reader is
+      // looking, not where the sheet is.
+      if (!activeOverlayMapId || !onTopSheet) {
+        placeFor = '';
+        const { lng, lat } = get(mapStore);
+        place.loadAt([lng, lat]);
+      }
+    }
+    if (!isMobile) {
+      if (target === 'place') void showPlaceInRail();
+      return;
+    }
+    // One scroller serves every list: a new tile starts at the top of its own,
+    // once the new list is in the page (before that the old height holds the offset).
+    void tick().then(() => {
+      const pane = document.querySelector<HTMLElement>('[data-tour="browse-mobile"]');
+      if (pane) pane.scrollTop = 0;
+      if (pane?.parentElement) pane.parentElement.scrollTop = 0;
+    });
+    void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
+  }
+  /** The Share tile: the phone's share sheet when there is one, otherwise the link on the clipboard. */
+  let linkCopied = false;
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => clearTimeout(copiedTimer));
+  async function shareView() {
+    const site = 'Vietnam Map Archive';
+    const url = location.href;
+    const top = activeOverlayMap;
+    const title = top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site;
+    // A mouse has no share sheet to want: desktop copies the link.
+    if (isMobile && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+      } catch (err) {
+        // Closing the share sheet is a choice, not a fault.
+        if (!(err instanceof DOMException && err.name === 'AbortError')) console.error(err);
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (err) {
+      console.error('[explore] Could not copy the link:', err);
+      return;
+    }
+    linkCopied = true;
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => (linkCopied = false), 2000);
+  }
+  $: quickGroups = buildQuickGroups({
+    l: {
+      find: $t('Find maps'),
+      place: $t('Maps of this place'),
+      all: $t('Browse all'),
+      search: $t('Search maps'),
+      series: $t('Series'),
+      sheet: $t('This sheet'),
+      info: $t('Sheet info'),
+      legend: $t('Legend'),
+      layers: $t('Layers'),
+      sheetPage: $t('Sheet page'),
+      view: $t('View'),
+      basemap: $t('Basemap'),
+      mode: $t('View mode'),
+      findPlace: $t('Find a place'),
+      whole: $t('Whole map'),
+      you: $t('You'),
+      locate: $t('Your location'),
+      share: $t('Share'),
+      saved: $t('Saved maps'),
+    },
+    signedIn: !!userId,
+    hasSheet: !!inspectionMapId,
+    hasStack: stackCount > 0,
+    browse: openBrowse,
+    sheetTab: openSheetTab,
+    layers: () => void openPane('layers'),
+    sheetPage: () => void goto(`/catalog/${sheetRef()}`),
+    controls: (part) => {
+      inspectorTab = 'control';
+      controlPart = part;
+      rightSidebarCollapsed = false;
+      void openPane('controls');
+    },
+    findPlace: () => {
+      inspectorTab = 'place';
+      rightSidebarCollapsed = false;
+      void openPane('controls', { selector: '.sb-search-input', focus: true });
+    },
+    // Fit the top sheet to the screen (owner, 13 Dec); with no sheet, the
+    // default Saigon view. North-up either way.
+    wholeMap: async () => {
+      const top = topSheet?.ref.mapId;
+      const m = top ? await runtime.ensure(top) : null;
+      if (m) {
+        mapStore.setView({ rotation: 0 });
+        void zoomToMap(m, { force: true });
+        return;
+      }
+      mapStore.setView({
+        lng: SAIGON_CENTER[0],
+        lat: SAIGON_CENTER[1],
+        zoom: SAIGON_DEFAULT_ZOOM,
+        rotation: 0,
+      });
+    },
+    locate: locateMe,
+    share: () => void shareView(),
+  });
+
   // ── Welcome chooser ────────────────────────────────────────────
-  function chooseLocation() {
+  /** `asked`: the reader pressed the locate button. A desktop reader who did is not walked through a tour for it. */
+  function chooseLocation(asked = false) {
     choseMode = true;
     mode = 'location';
     gpsAllowed = true;
     gpsActive = true;
-    requestTour();
+    if (isMobile || !asked) requestTour();
   }
-  function chooseShowAll() {
+  /** The plan a first visitor sees already on the map: Đô thành Sài Gòn, 1959. By id, because a
+   *  slug can be re-minted (migration 129 did) and the id cannot. */
+  const FEATURED_ID = '34d4edb2-f7df-4c47-a65a-f6b471400396';
+  /**
+   * A phone's cold start: a bare modern basemap shows nothing the archive holds,
+   * so open on one plan, centred where chooseShowAll put the camera. Only for a
+   * visitor with no link, no camera in the URL and no stack saved from before —
+   * and it is not a choice, so it is not tallied as an open. It does write `?map=`, like any
+   * sheet on top, so the address names what is on screen.
+   */
+  async function openFeaturedSheet() {
+    if (hasDeeplink || hasSavedLayers() || hasHashCamera(location.hash)) return;
+    const map = await runtime.ensure(FEATURED_ID);
+    // The visitor may have picked something while it loaded.
+    if (map && $layersStore.overlays.length === 0) addMapOverlay(map);
+  }
+  /** `quiet`: the phone start, which takes the default view without a word and without the tour over it. */
+  function chooseShowAll(quiet = false) {
     choseMode = true;
     mode = 'all';
     gpsAllowed = false;
     gpsActive = false;
     mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM });
-    requestTour();
+    if (quiet) void openFeaturedSheet();
+    else requestTour();
   }
 
   // ── Sheet CTAs ─────────────────────────────────────────────────
@@ -324,9 +878,9 @@
 
   // ── Catalog / sidebar event handlers ───────────────────────────
   function handlePickLocation(
-    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number }>
+    e: CustomEvent<{ lat: number; lng: number; bbox?: Bbox; zoom?: number; label?: string }>
   ) {
-    const { lat, lng, bbox, zoom } = e.detail;
+    const { lat, lng, bbox, zoom, label } = e.detail;
     if (!reveal(bbox ?? [lng, lat, lng, lat])) {
       if (bbox) setViewFromBounds(bbox);
       else mapStore.setView({ lng, lat, zoom: zoom ?? 15 });
@@ -335,6 +889,10 @@
     // under the crosshair they searched for — the same reason a label hit
     // pulses. A bbox pick pulses at its centre, which is where it centred.
     focusPoint = { lng, lat };
+    // The pulse is a moment; the pin stays, with the name a result is listed
+    // under (its first part: "Bến Thành, Quận 1, …" is too long for a pill).
+    placeMark = { lng, lat, label: label?.split(',')[0]?.trim() || undefined };
+    syncAtParam(focusPoint);
   }
 
   // Additive: tap a row → add to stack (if not on) + zoom to it. Never
@@ -344,7 +902,7 @@
     if (!item?.id) return;
     const map = runtime.remember(item as MapListItem);
     addMapOverlay(map);
-    syncMapParam(mapRef(map));
+    syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
     await zoomToMap(map);
@@ -355,7 +913,7 @@
     const map = await runtime.ensure(h.map_id);
     if (!map) return;
     addMapOverlay(map);
-    syncMapParam(mapRef(map));
+    syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
     if (h.lng != null && h.lat != null) {
@@ -363,6 +921,7 @@
         mapStore.setView({ lng: h.lng, lat: h.lat, zoom: LABEL_ZOOM });
       }
       focusPoint = { lng: h.lng, lat: h.lat };
+      placeMark = { lng: h.lng, lat: h.lat, label: h.text };
       syncAtParam(focusPoint);
       // The label names the place, the sheet it came from dates it.
       pressFor = { q: h.text, year: h.year ?? map.year ?? null };
@@ -378,29 +937,28 @@
   async function handleKeydown(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
 
-    // Escape puts out whatever is lit: the pulse and the legend row behind it.
+    // Escape puts out whatever is lit: the pulse, the pin and the legend row behind it.
     if (e.key === 'Escape') {
+      if (placeMark) clearPlace();
       focusPoint = null;
       legendN = null;
       return;
     }
 
-    const top = sheetOverlays[0];
+    const top = topSheet;
     if (!top) return;
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = await runtime.step(top.ref.mapId, e.key === 'ArrowLeft' ? -1 : 1);
+      const direction = e.key === 'ArrowLeft' ? -1 : 1;
+      // The same place first; the archive-wide year order only until the place is known.
+      if (placeKnown) {
+        stepPlace(direction);
+        return;
+      }
+      const next = await runtime.step(top.ref.mapId, direction);
       if (!next || $layersStore.overlays.find(isSheetLayer)?.id !== top.id) return;
-      // Add first, then drop the old one, so the map never renders bare. A
-      // refused add (the map is already
-      // on) must not remove anything: swapping a sheet for nothing is worse
-      // than not swapping.
-      if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return;
-      layersStore.removeOverlayByMapId(top.ref.mapId);
-      syncMapParam(mapRef(next));
-      tallyMapOpen(next.id);
-      trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
+      swapTopSheet(top, next);
       return;
     }
 
@@ -411,26 +969,18 @@
     }
   }
 
-  function handleToggleVectors(e: CustomEvent<{ mapId: string }>) {
-    const { mapId } = e.detail;
+  function toggleVectors(mapId: string) {
     vectorMapIds = vectorMapIds.includes(mapId)
       ? vectorMapIds.filter((id) => id !== mapId)
       : [...vectorMapIds, mapId];
   }
+  const handleToggleVectors = (e: CustomEvent<{ mapId: string }>) => toggleVectors(e.detail.mapId);
 
   function handleRemoveOverlay(e: CustomEvent<{ mapId: string }>) {
     // A removed sheet takes its fabric with it.
     vectorMapIds = vectorMapIds.filter((id) => id !== e.detail.mapId);
     layersStore.removeOverlayByMapId(e.detail.mapId);
-    // The topmost SHEET, not the topmost row: a series left on top has no
-    // catalogue row, so writing its id here hands out a `?map=` that resolves
-    // to nothing — a share link that opens an empty page, with no error.
-    // The layer stack carries uuids, so the slug has to come back off the
-    // catalogue — otherwise removing a sheet would rewrite a readable URL as an
-    // opaque one, which is the change this whole route is undoing.
-    const top = $layersStore.overlays.find(isSheetLayer)?.ref.mapId ?? null;
-    const topMap = top ? mapList.find((m) => m.id === top) : null;
-    syncMapParam(topMap ? mapRef(topMap) : top);
+    syncStack();
   }
   async function handleZoomToOverlay(
     e: CustomEvent<{ mapId: string; bounds?: [number, number, number, number] }>
@@ -491,10 +1041,13 @@
 
 <div class="explore-mode" class:mobile={isMobile}>
   <MapWorkspace
+    seriesNotice={false}
+    northUp
     {supabase}
     {mapStore}
     {layerStore}
     tabOrder={['browse', 'layers', 'controls']}
+    quickActions={quickGroups}
     {dualPaneActive}
     loadCatalog={false}
     {mapList}
@@ -515,11 +1068,26 @@
         coverageLoading={$coverage.loading}
         coverageError={$coverage.error}
         coveragePage={$coverage.page}
+        placeMaps={placeSheets}
         on:nextCoverage={() => runtime.nextCoverage()}
         on:retryCoverage={() => runtime.resetCoverage()}
         {role}
+        topId={topLayer?.id ?? null}
+        {offView}
+        placeLoading={$place.loading}
+        placeFailed={$place.failed}
+        {placeAsk}
+        signedIn={!!userId}
+        savedMaps={savedRows}
+        {savedStatus}
+        on:openSaved={loadSaved}
+        on:retrySaved={loadSaved}
+        tracedIds={vectorMapIds}
+        on:toggleVectors={handleToggleVectors}
+        on:retryPlace={retryPlace}
         bind:tab={sidebarTab}
         tourActive={tourOpen || tourPending}
+        on:pickLocation={handlePickLocation}
         on:zoomToOverlay={handleZoomToOverlay}
         on:inspectMap={handleInspectMap}
         on:inspectSeries={handleInspectSeries}
@@ -532,6 +1100,8 @@
 
     <svelte:fragment slot="right-sidebar">
       <ExploreRightSidebar
+        placeMarked={!!placeMark}
+        on:clearPlace={clearPlace}
         {viewMode}
         {gpsActive}
         mapId={inspectionMapId}
@@ -566,20 +1136,18 @@
     <svelte:fragment slot="mobile-layers">
       <div class="mobile-pane" data-tour="layers-mobile">
         <LayerStackPanel
+          phone
           inspectionInRail={true}
           {viewMode}
           {mapList}
+          topId={topLayer?.id ?? null}
+          {offView}
           on:zoomToOverlay={handleZoomToOverlay}
           on:inspectMap={handleInspectMap}
           on:inspectSeries={handleInspectSeries}
         />
-        <TopSheetActions
-          mapId={inspectionMapId}
-          slug={inspectionMap?.slug ?? null}
-          published={inspectionMap?.status === 'public' || inspectionMap?.status === 'featured'}
-          vectorsOn={!!inspectionMapId && vectorMapIds.includes(inspectionMapId)}
-          on:toggleVectors={handleToggleVectors}
-        />
+        <!-- Phone: no Traced / Studio / Share strip (owner, 13 Dec). The sheet's
+             catalogue page is the "Sheet page" quick action; desktop keeps the strip. -->
       </div>
     </svelte:fragment>
 
@@ -587,6 +1155,9 @@
       <div class="mobile-pane" data-tour="controls-mobile">
         <ExploreRightSidebar
           embedded
+          placeMarked={!!placeMark}
+          on:clearPlace={clearPlace}
+          {controlPart}
           {viewMode}
           {gpsActive}
           mapId={inspectionMapId}
@@ -631,6 +1202,14 @@
           coverageLoading={$coverage.loading}
           coverageError={$coverage.error}
           coveragePage={$coverage.page}
+          placeMaps={placeSheets}
+          placeLoading={$place.loading}
+          placeFailed={$place.failed}
+          savedMaps={savedRows}
+          {savedStatus}
+          on:retrySaved={loadSaved}
+          on:retryPlace={retryPlace}
+          phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
           {role}
@@ -657,6 +1236,10 @@
       {/each}
       <GpsDot position={userPosition} />
       <FocusPulse point={focusPoint} />
+      <PlaceMarker point={placeMark} on:remove={clearPlace} />
+      {#if placeMark}
+        <PlaceMarkPill label={placeMark.label} on:clear={clearPlace} />
+      {/if}
       <FootprintsLayer mapIds={vectorMapIds} />
       {#if activeStory}
         <StoryMarkers
@@ -683,10 +1266,63 @@
           overlayOpacity={sideAlt?.opacity ?? 1}
           activeAllmapsId={sideAlt?.ref.allmapsId ?? ''}
         />
+        <SheetBadge
+          bottom={!isMobile}
+          map={sideAltMap}
+          previous={sideSteps.previous}
+          next={sideSteps.next}
+          known={sideKnown}
+          on:details={() => {
+            if (sideAltMap) void inspection.inspectMap({ mapId: sideAltMap.id, tab: 'info' });
+            openSheetDetails();
+          }}
+          on:step={(e) => stepSide(e.detail.direction)}
+        />
       {/if}
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      {#if linkCopied}
+        <LinkCopiedPill label={$t('Link copied')} />
+      {/if}
+      {#if !isMobile}
+        <!-- Desktop: Share, Your location and the year bar sit at the foot of the map (owner, 13 Dec). -->
+        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={() => void shareView()} />
+        <ExploreMapButton
+          bottom
+          row={0}
+          icon="locate"
+          label={$t('Your location')}
+          pressed={gpsActive}
+          on:click={locateMe}
+        />
+      {/if}
+      {#if seriesZoomPrompt}
+        <PlaceMapsHint
+          below={barShown && isMobile}
+          label={$t('Zoom in to see the sheets')}
+          on:open={zoomIntoSeries}
+          on:dismiss={() => (seriesHintHidden = true)}
+        />
+      {:else if showHint && !topSeries}
+        <PlaceMapsHint
+          below={barShown && isMobile}
+          label={hintZoomedOut ? $t('Zoom in to find maps') : $t('Find maps here')}
+          on:open={openHint}
+          on:dismiss={hideHint}
+        />
+      {/if}
+      <SheetBadge
+        seriesName={topSeries?.ref.name ?? null}
+        on:series={openSeriesDetails}
+        bottom={!isMobile}
+        map={topSeries || !topSheetReadable ? null : activeOverlayMap}
+        previous={placeSteps.previous}
+        next={placeSteps.next}
+        known={placeKnown}
+        on:details={openSheetDetails}
+        on:step={(e) => stepPlace(e.detail.direction)}
+      />
       {#if choseMode && mode === 'location' && userPosition && !loading && !$coverage.error && matches.length === 0 && stackCount === 0}
         <ExploreSheet userLocation={userPosition} on:jumpToSaigon={jumpToSaigon} />
       {/if}
@@ -718,9 +1354,19 @@
     </svelte:fragment>
   </MapWorkspace>
 
-  {#if !hasDeeplink}
-    <ExplorePrivacyNotice on:allow={chooseLocation} on:skip={chooseShowAll} />
+  <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
+       the "Your location" tile of the quick-actions sheet. -->
+  {#if isMobile && topLayer && openDrawer === 'none'}
+    <ExploreOpacityButton layerId={topLayer.id} opacity={topLayer.opacity} />
   {/if}
+  <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
+       link only switches off its arrival behaviour (`auto`). -->
+  <ExplorePrivacyNotice
+    bind:this={privacy}
+    auto={!hasDeeplink}
+    on:allow={(e) => chooseLocation(e.detail.asked)}
+    on:skip={(e) => chooseShowAll(e.detail.quiet)}
+  />
   <ExploreTour
     open={tourOpen}
     {mapStore}
@@ -731,6 +1377,10 @@
       // The drawers are the mobile face of the same three panes; on desktop the
       // Browse and Layers steps live in the left rail's two tabs.
       if (isMobile) openDrawer = e.detail.drawer;
+      if (isMobile && e.detail.drawer === 'controls') {
+        inspectorTab = 'control';
+        controlPart = 'all';
+      }
       if (e.detail.drawer === 'browse') sidebarTab = 'all';
       else if (e.detail.drawer === 'layers') sidebarTab = 'picked';
     }}

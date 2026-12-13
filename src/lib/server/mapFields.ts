@@ -27,6 +27,7 @@ const asObject: Coerce = (v) =>
 
 export const MAP_WRITABLE_FIELDS: Record<string, Coerce> = {
   name: asIs,
+  short_name: orNull,
   allmaps_id: asIs,
   annotation_url: orNull,
   location: orNull,

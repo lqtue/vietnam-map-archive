@@ -142,6 +142,9 @@ test('city collections expose translated content, previews and language-specific
  */
 
 test('the band is in the HTML, with a link to every coverage page', async ({ page }) => {
+  // One request per survey page; on a cold dev server each takes a few
+  // seconds, and in sequence they sat right on the 30 s default.
+  test.setTimeout(90_000);
   const res = await page.goto('/catalog');
   const html = await res!.text();
 
@@ -152,10 +155,12 @@ test('the band is in the HTML, with a link to every coverage page', async ({ pag
 
   // Every row's href resolves — a 404 here is a survey with no imported index
   // that the band should have filtered out.
-  for (const href of new Set(hrefs)) {
-    const r = await page.request.get(href);
-    expect(r.status(), `${href} should not 404`).toBe(200);
-  }
+  await Promise.all(
+    [...new Set(hrefs)].map(async (href) => {
+      const r = await page.request.get(href);
+      expect(r.status(), `${href} should not 404`).toBe(200);
+    })
+  );
 });
 
 /**
@@ -297,7 +302,8 @@ test('"Open in map" actually puts the survey on the map', async ({ page }) => {
      must not raise the welcome chooser. It is a modal, so if it came back this
      line would fail on it rather than on the layer. */
   await expect(page).toHaveURL(/\/explore/);
-  await expect(page.getByRole('button', { name })).toBeVisible({ timeout: 20000 });
+  // The Layers row and Explore's top bar both name the survey; either proves it.
+  await expect(page.getByRole('button', { name }).first()).toBeVisible({ timeout: 20000 });
 });
 
 test('a series page opens its survey alone, clearing a previously selected survey', async ({

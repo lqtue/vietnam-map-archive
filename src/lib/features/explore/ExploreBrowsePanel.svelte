@@ -14,20 +14,30 @@
   import type { CatalogSearchController } from '$lib/features/shared/catalogSearch';
   import ArchiveMapRows from '$lib/features/shared/ArchiveMapRows.svelte';
   import ArchiveBrowser from '$lib/features/shared/ArchiveBrowser.svelte';
+  import ArchiveFilters from '$lib/features/shared/ArchiveFilters.svelte';
+  import type { BrowseTarget } from './exploreQuickActions';
   import { onMount, onDestroy, tick, createEventDispatcher } from 'svelte';
   import { createExploreSearch } from '$lib/features/shared/exploreSearch';
   import LoadError from '$lib/ui/LoadError.svelte';
   import { get, writable } from 'svelte/store';
   import { layersStore } from '$lib/map/stores/layersStore';
   import { fetchMapSeries } from '$lib/data/maps/service';
-  import type { MapSeries } from '$lib/data/maps/types';
+  import type { MapListItem, MapSeries } from '$lib/data/maps/types';
   import { buildSeriesRows } from './seriesRows';
+  import { passYear } from '$lib/features/shared/catalogFilters';
   import type { SeriesRow } from './seriesRows';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { replaceState } from '$app/navigation';
+  import QuickIcon from '$lib/ui/QuickIcon.svelte';
 
   const { supabase } = getSupabaseContext();
-  const dispatch = createEventDispatcher<{ nextCoverage: void; retryCoverage: void }>();
+  const dispatch = createEventDispatcher<{
+    nextCoverage: void;
+    retryCoverage: void;
+    retrySaved: void;
+    retryPlace: void;
+    openSaved: void;
+  }>();
 
   export let matches: ResolvedMap[] = [];
   export let coverageTotal = 0;
@@ -35,15 +45,62 @@
   export let coverageLoading = false;
   export let coverageError = false;
   export let coveragePage = 1;
+  /**
+   * The sheets of the place the reader is looking at — the open sheet's, or the
+   * map's centre — oldest first (`placeMaps.ts`). They sit above the survey
+   * rows because "this city in another year" is what most readers come for;
+   * the surveys are the way into the rest of the archive.
+   */
+  export let placeMaps: MapListItem[] = [];
+  /** The place lookup is still out: say so, not "no maps". */
+  export let placeLoading = false;
+  /** The place lookup failed: say so with Retry, never "no maps". */
+  export let placeFailed = false;
+  /** Phone "Saved maps" pane: the reader's favorites as rows, and whether that read is out, done or failed. */
+  export let savedMaps: MapListItem[] = [];
+  export let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
   // Admins/mods may browse draft maps in the viewer; everyone else is
   // capped to public/featured (mirrors /catalog's role gating).
   export let role: 'user' | 'mod' | 'admin' = 'user';
+  /** Desktop rail: the "Saved maps" entry at the top, for signed-in readers. */
+  export let signedIn = false;
+  /** Desktop rail: the "Find maps here" pill asks for this spot's list. A one-update pulse. */
+  export let placeAsk = false;
   // The desktop rail owns one filter bar above its two tabs and hands the
   // engine down; the mobile drawer has no such bar, so null leaves the browser
   // to create and render its own.
   export let search: CatalogSearchController | null = null;
   export let showFilters = search === null;
   export let compact = search !== null;
+  /**
+   * Phone only (`compact` false): which Find maps tile opened this pane. Each one
+   * shows only its own list: the sheets of this place, the whole archive with its
+   * filter, the search field and what it finds, or the series. Null is the whole
+   * archive, for a drawer opened without a tile (the tour). The desktop rail never
+   * sets it.
+   */
+  export let phoneView: BrowseTarget | null = null;
+  $: view = phoneView ?? 'all';
+
+  // Desktop rail. The pill's list opens at the top and stays, even for one map
+  // or none, so "Find maps here" always lands on an answer.
+  let root: HTMLDivElement;
+  let placeShown = false;
+  /** Bound by the rail: while open, the timeline draws this place's years. */
+  export let placeOpen = false;
+  let savedShown = false;
+  $: if (placeAsk) showPlace();
+  async function showPlace() {
+    placeShown = true;
+    placeOpen = true;
+    savedShown = false;
+    await tick();
+    root?.closest<HTMLElement>('.sb-card-body')?.scrollTo({ top: 0 });
+  }
+  function showSaved() {
+    savedShown = true;
+    dispatch('openSaved');
+  }
   const engine = search ?? createExploreSearch();
   onMount(() => engine.start());
   onDestroy(() => {
@@ -162,9 +219,18 @@
   // out of reach here, so there the list keeps its full counts.
   const results = engine.results;
   const selected = engine.selected;
+  // The year range narrows this place's list too (owner, 13 Dec: one timeline for both).
+  $: placeRows = compact ? placeMaps.filter((m) => passYear(m, $selected)) : placeMaps;
+  const { total: engineTotal, results: engineResults } = engine;
+  $: allCount = engine.pagination ? $engineTotal.maps : $engineResults.length;
   const mapsReady = engine.mapsReady;
   const seriesCounts = engine.seriesCounts ?? writable<Record<string, number>>({});
-  $: filtering = $mapsReady && (typing || Object.values($selected).some((v) => v?.some(Boolean)));
+  // The phone's Series pane lists every survey: a word typed in Search maps would
+  // thin it out with nothing on the pane to say why.
+  $: filtering =
+    $mapsReady &&
+    !(!compact && view === 'series') &&
+    (typing || Object.values($selected).some((v) => v?.some(Boolean)));
   $: matchCount = filtering
     ? engine.seriesCounts
       ? new Map(Object.entries($seriesCounts))
@@ -184,97 +250,271 @@
   $: seriesOn = new Set(
     $layersStore.overlays.filter((o) => o.ref.kind === 'series').map((o) => o.ref.mapId)
   );
+
+  // The phone draws a survey as one more row of the map list (picture, year,
+  // title, a muted line), so the two never look like two designs. `ArchiveMapRows`
+  // reads "on" from the layer stack, which holds `series:<key>` ids for these.
+  $: seriesAsRows = visibleSeries.map((s) => ({
+    id: s.ref.mapId,
+    year: s.firstYear ?? null,
+    name: s.name,
+    thumbnail: null,
+    _sub: [s.label, s.note].filter(Boolean).join(' · '),
+    _href: s.seriesKey ? `/catalog/series/${encodeURIComponent(s.seriesKey)}` : undefined,
+    _hrefTitle: `${$t('All sheets in this survey')}: ${s.name}`,
+  }));
+  function onSeriesRow(e: CustomEvent<{ map?: { id: string }; mapId?: string }>) {
+    const id = e.detail.map?.id ?? e.detail.mapId;
+    const row = visibleSeries.find((r) => r.ref.mapId === id);
+    if (row) toggleRow(row);
+  }
 </script>
 
-<div class="ebp">
-  <ul class="series">
-    {#each visibleSeries as s (s.key)}
-      {@const on = seriesOn.has(s.ref.mapId)}
-      <li>
-        <button
-          type="button"
-          class="series-row"
-          class:is-on={on}
-          class:compact
-          aria-pressed={on}
-          title={compact ? `${s.name} — ${s.label}${s.note ? ` · ${s.note}` : ''}` : undefined}
-          on:click={() => toggleRow(s)}
+<div class="ebp" class:is-phone={!compact} bind:this={root}>
+  {#if !compact}
+    <!-- One tile, one pane: only what the tile named. -->
+    {#if view === 'place'}
+      {#if placeMaps.length}
+        <strong class="title"
+          >{placeMaps.length === 1
+            ? $t('1 map of this place')
+            : $t('{N} maps of this place', { N: placeMaps.length })}</strong
         >
-          <span class="series-mark" aria-hidden="true">{on ? '✓' : '+'}</span>
-          <span class="series-text">
-            <span class="series-name">{s.name}</span>
-            <span class="series-note"
-              >{compact ? s.note || s.label : `${s.label}${s.note ? ` · ${s.note}` : ''}`}</span
+        <ArchiveMapRows phone rows={placeMaps} on:pick on:remove />
+      {:else if placeLoading}
+        <p class="empty-state">{$t('Loading…')}</p>
+      {:else if placeFailed}
+        <LoadError
+          message={$t('Could not load the maps of this place.')}
+          on:retry={() => dispatch('retryPlace')}
+        />
+      {:else}
+        <p class="empty-state">{$t('No maps for this place yet. Open a sheet or move the map.')}</p>
+      {/if}
+    {:else if view === 'saved'}
+      {#if savedStatus === 'failed'}
+        <LoadError
+          message={$t('Could not load your saved maps.')}
+          on:retry={() => dispatch('retrySaved')}
+        />
+      {:else if savedStatus !== 'ready'}
+        <p class="empty-state">{$t('Loading…')}</p>
+      {:else if savedMaps.length}
+        <strong class="title">{$t('Saved maps')}</strong>
+        <ArchiveMapRows phone rows={savedMaps} on:pick on:remove />
+      {:else}
+        <p class="empty-state">
+          {$t('No saved maps yet. Tap the heart on a map to save it.')}
+        </p>
+      {/if}
+    {:else if view === 'series'}
+      {#if visibleSeries.length}
+        <strong class="title">{$t('{N} series', { N: visibleSeries.length })}</strong>
+        <ArchiveMapRows
+          phone
+          serverOrdered
+          rows={seriesAsRows}
+          on:pick={onSeriesRow}
+          on:remove={onSeriesRow}
+        />
+      {:else}
+        <p class="empty-state">{$t('Loading maps…')}</p>
+      {/if}
+    {:else if view === 'search'}
+      <ArchiveFilters search={engine} searchOnly phone />
+      {#if typing}
+        <ArchiveBrowser
+          sortRows={byYear}
+          search={engine}
+          showFilters={false}
+          showLabels={false}
+          phone
+          on:pick
+          on:remove
+        />
+      {:else}
+        <p class="empty-state">{$t('Type a title, place or year to search the archive.')}</p>
+      {/if}
+    {:else}
+      <ArchiveFilters search={engine} phone />
+      <ArchiveBrowser
+        sortRows={byYear}
+        search={engine}
+        showFilters={false}
+        showLabels={false}
+        phone
+        on:pick
+        on:remove
+      />
+    {/if}
+  {:else if savedShown}
+    <button type="button" class="btn is-sm back" on:click={() => (savedShown = false)}
+      >‹ {$t('Browse all')}</button
+    >
+    {#if savedStatus === 'failed'}
+      <LoadError
+        message={$t('Could not load your saved maps.')}
+        on:retry={() => dispatch('retrySaved')}
+      />
+    {:else if savedStatus !== 'ready'}
+      <p class="empty-state">{$t('Loading…')}</p>
+    {:else if savedMaps.length}
+      <strong class="title">{$t('Saved maps')}</strong>
+      <ArchiveMapRows rows={savedMaps} on:pick on:remove />
+    {:else}
+      <p class="empty-state">{$t('No saved maps yet. Tap the heart on a map to save it.')}</p>
+    {/if}
+  {:else}
+    {#if signedIn}
+      <button type="button" class="btn is-sm saved-entry" on:click={showSaved}>
+        <QuickIcon name="heart" size={16} />
+        {$t('Saved maps')}
+      </button>
+    {/if}
+    {#if placeShown || (placeMaps.length > 1 && !typing)}
+      <!-- Shut in the 300px rail, where the survey list is the main content, until
+         the "Find maps here" pill asks for it. -->
+      <details class="place" bind:open={placeOpen}>
+        <summary>
+          <strong class="title">{$t('Maps of this place')}</strong>
+          {#if placeMaps.length}<span class="place-count"
+              >{placeRows.length === placeMaps.length
+                ? placeMaps.length
+                : $t('{N} of {M}', { N: placeRows.length, M: placeMaps.length })}</span
+            >{/if}
+        </summary>
+        {#if placeRows.length}
+          <ArchiveMapRows rows={placeRows} on:pick on:remove />
+        {:else if placeMaps.length}
+          <p class="empty-state">{$t('None in these years.')}</p>
+        {:else if placeLoading}
+          <p class="empty-state">{$t('Loading…')}</p>
+        {:else if placeFailed}
+          <LoadError
+            message={$t('Could not load the maps of this place.')}
+            on:retry={() => dispatch('retryPlace')}
+          />
+        {:else}
+          <p class="empty-state">
+            {$t('No maps for this place yet. Open a sheet or move the map.')}
+          </p>
+        {/if}
+      </details>
+    {/if}
+
+    <!-- Desktop rail: the surveys fold into one row (owner, 13 Dec: they took the panel).
+         Open while one is on the map or a search narrows them. -->
+    <details
+      class="series-fold place"
+      class:compact
+      open={!compact || filtering || seriesOn.size > 0}
+      hidden={!visibleSeries.length}
+    >
+      <summary>
+        <strong class="title">{$t('Series')}</strong>
+        <span class="place-count">{visibleSeries.length}</span>
+      </summary>
+      <ul class="series">
+        {#each visibleSeries as s (s.key)}
+          {@const on = seriesOn.has(s.ref.mapId)}
+          <li>
+            <button
+              type="button"
+              class="series-row"
+              class:is-on={on}
+              class:compact
+              aria-pressed={on}
+              title={compact ? `${s.name} — ${s.label}${s.note ? ` · ${s.note}` : ''}` : undefined}
+              on:click={() => toggleRow(s)}
             >
-          </span>
-          {#if compact}
-            <span class="series-count"
-              >{filtering
-                ? $t('{N} of {M}', { N: matchCount.get(s.key) ?? 0, M: s.sheetCount })
-                : s.sheetCount}</span
-            >
-          {/if}
-        </button>
-        <!-- Beside the toggle, never inside it: the row is a button that puts
+              <span class="series-mark" aria-hidden="true">{on ? '✓' : '+'}</span>
+              <span class="series-text">
+                <span class="series-name">{s.name}</span>
+                <span class="series-note"
+                  >{compact ? s.note || s.label : `${s.label}${s.note ? ` · ${s.note}` : ''}`}</span
+                >
+              </span>
+              {#if compact}
+                <span class="series-count"
+                  >{filtering
+                    ? $t('{N} of {M}', { N: matchCount.get(s.key) ?? 0, M: s.sheetCount })
+                    : s.sheetCount}</span
+                >
+              {/if}
+            </button>
+            <!-- Beside the toggle, never inside it: the row is a button that puts
              the survey on the map, and a nested anchor would be invalid markup
              and would swallow that tap. This goes to the survey's coverage
              page, which is where its unheld sheets are — the ones the map
              cannot show, because we do not have them. -->
-        {#if s.seriesKey}
-          <a
-            class="series-info"
-            href="/catalog/series/{encodeURIComponent(s.seriesKey)}"
-            title={$t('All sheets in this survey')}
-            aria-label="{$t('All sheets in this survey')}: {s.name}"
-          >
-            <span aria-hidden="true">›</span>
-          </a>
-        {/if}
-      </li>
-    {/each}
-  </ul>
+            {#if s.seriesKey}
+              <a
+                class="series-info"
+                href="/catalog/series/{encodeURIComponent(s.seriesKey)}"
+                title={$t('All sheets in this survey')}
+                aria-label="{$t('All sheets in this survey')}: {s.name}"
+              >
+                <span aria-hidden="true">›</span>
+              </a>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </details>
 
-  {#if visibleMatches.length && !typing}
-    <div class="head">
-      <strong class="title">
-        {coverageTotal === 1
-          ? $t('1 map covers this spot')
-          : $t('{N} maps cover this spot', { N: coverageTotal || visibleMatches.length })}
-      </strong>
-    </div>
-    <ArchiveMapRows rows={visibleMatches} on:pick on:remove />
-    {#if coveragePage > 1}
-      <button
-        type="button"
-        class="btn is-sm"
-        disabled={coverageLoading}
-        on:click={() => dispatch('retryCoverage')}>{$t('First page')}</button
-      >
+    {#if visibleMatches.length && !typing}
+      <div class="head">
+        <strong class="title">
+          {coverageTotal === 1
+            ? $t('1 map covers this spot')
+            : $t('{N} maps cover this spot', { N: coverageTotal || visibleMatches.length })}
+        </strong>
+      </div>
+      <ArchiveMapRows rows={visibleMatches} on:pick on:remove />
+      {#if coveragePage > 1}
+        <button
+          type="button"
+          class="btn is-sm"
+          disabled={coverageLoading}
+          on:click={() => dispatch('retryCoverage')}>{$t('First page')}</button
+        >
+      {/if}
+      {#if coverageHasNext}<button
+          type="button"
+          class="btn is-sm"
+          disabled={coverageLoading}
+          on:click={() => dispatch('nextCoverage')}>{$t('Next')}</button
+        >{/if}
     {/if}
-    {#if coverageHasNext}<button
-        type="button"
-        class="btn is-sm"
-        disabled={coverageLoading}
-        on:click={() => dispatch('nextCoverage')}>{$t('Next')}</button
-      >{/if}
+
+    {#if coverageError}<LoadError
+        message={$t('Could not load maps covering this spot.')}
+        on:retry={() => dispatch('retryCoverage')}
+      />{/if}
+
+    <details class="all-fold place" class:compact open>
+      <summary>
+        <strong class="title">{$t('All maps')}</strong>
+        <span class="place-count">{allCount}</span>
+      </summary>
+      <ArchiveBrowser
+        sortRows={byYear}
+        search={engine}
+        {showFilters}
+        showLabels={false}
+        on:pick
+        on:remove
+      />
+    </details>
   {/if}
-
-  {#if coverageError}<LoadError
-      message={$t('Could not load maps covering this spot.')}
-      on:retry={() => dispatch('retryCoverage')}
-    />{/if}
-
-  <ArchiveBrowser
-    sortRows={byYear}
-    search={engine}
-    {showFilters}
-    showLabels={false}
-    on:pick
-    on:remove
-  />
 </div>
 
 <style>
+  /* Phones list the surveys and the archive in their own panes: no fold there, the heading hides. */
+  .series-fold:not(.compact) > summary,
+  .all-fold:not(.compact) > summary {
+    display: none;
+  }
   .series {
     list-style: none;
     margin: 0;
@@ -387,6 +627,36 @@
     padding: 0.6rem 0.7rem 0.8rem;
     font-family: var(--sb-font-base);
   }
+  .place summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.2rem 0 0.4rem;
+  }
+  /* A bare heading does not say it opens; the chevron turns with it. */
+  .place summary::after {
+    content: '▸';
+    margin-left: auto;
+    color: var(--sb-text-muted);
+  }
+  .place[open] summary::after {
+    content: '▾';
+  }
+  .place-count {
+    font-size: 0.75rem;
+    color: var(--sb-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .saved-entry {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .back {
+    align-self: flex-start;
+  }
   .head {
     display: flex;
     flex-direction: column;
@@ -396,5 +666,20 @@
     font-family: var(--sb-font-display);
     font-size: var(--text-base);
     font-weight: var(--font-extrabold);
+  }
+  /* Phone: every section of the pane opens with the same small caption, as the
+     quick-actions sheet's groups do, not one big heading and two bare lists. */
+  .is-phone .title {
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-gray-500);
+  }
+  /* Phone panes: room between the field, the "+ Filter" chip and the timeline. */
+  .is-phone :global(.filters) {
+    gap: 0.5rem;
+  }
+  .is-phone .empty-state {
+    margin: 0.2rem 0;
   }
 </style>

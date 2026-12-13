@@ -163,6 +163,21 @@ test('an overlay renders on the map', async ({ page }) => {
   await expect(page.locator('.if-name').first()).toBeVisible({ timeout: 20_000 });
 });
 
+test('a first visit on desktop opens on the featured plan, with no chooser', async ({ page }) => {
+  // The phone's cold start, on a desktop too (owner, 13 Dec): no modal asks how to
+  // start, one plan is on the map. (The page's comment says that plan writes no ?map=;
+  // it does, on the phone too, so the address is not asserted here.)
+  await blockMapOpenTally(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('vma-explore-tour-ack-v1', 'true'));
+  await page.goto('/explore');
+  await expect(page.locator('.if-name').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // One rail field searches maps and places (13 Dec); the locate button is the map's.
+  await expect(page.locator('aside.sb-rail').first().getByRole('searchbox').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Your location' })).toBeVisible();
+});
+
 test('picking a map writes ?map= and tallies the open', async ({ page }) => {
   // /explore used to be one opaque URL, so analytics could not attribute which
   // map anyone opened. syncMapParam() + recordMapOpen() fix that — assert both.
@@ -172,15 +187,20 @@ test('picking a map writes ?map= and tallies the open', async ({ page }) => {
   const tallied = await blockMapOpenTally(page);
 
   // The first-run tour's driver.js overlay swallows clicks on the browse rows,
-  // so ack it up front the way a returning visitor would have.
-  await page.addInitScript(() => localStorage.setItem('vma-explore-tour-ack-v1', 'true'));
+  // so ack it up front the way a returning visitor would have. So is the start:
+  // a first visit now opens on the featured plan (below), which would sit on the
+  // stack under this test's pick; a reader who once chose "all" starts with none.
+  await page.addInitScript(() => {
+    localStorage.setItem('vma-explore-tour-ack-v1', 'true');
+    localStorage.setItem('vma-explore-welcome-ack-v2', 'all');
+  });
   await page.goto('/explore');
-  // Welcome chooser gates the browse panel; take the "show everything" branch.
-  await page.locator('button.choice:not(.primary)').click();
 
   // The browse rows are `ArchiveMapRows` — the catalog table with four columns
   // dropped (Sept 2026), so a row is a `<tr>`, not the `<button>` it was.
-  const row = page.locator('.ebp .amr tbody tr').first();
+  // `:visible`, because "Maps of this place" (Dec 2026) sits above the list as a
+  // closed <details> on desktop, and its rows come first in the DOM.
+  const row = page.locator('.ebp .amr tbody tr:visible').first();
   await expect(row).toBeVisible({ timeout: 20_000 });
   await row.click();
 

@@ -55,8 +55,8 @@ body {
 }
 
 .blog-post-page .back-link:hover {
-  background: var(--color-yellow);
-  color: var(--color-text-on-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+  color: var(--color-text);
 }
 
 .blog-post-page .article-meta {
@@ -283,7 +283,7 @@ body {
 }
 
 .blog-post-page .sidebar-contact .sidebar-link {
-  color: var(--color-yellow);
+  color: inherit;
 }
 /* FOOTER */
 .blog-post-page .footer {
@@ -309,7 +309,7 @@ body {
 
 .blog-post-page .footer-links a,
 .blog-post-page .footer a {
-  color: var(--color-yellow);
+  color: inherit;
   text-decoration: none;
   font-weight: var(--font-bold);
   font-family: var(--font-family-display);
@@ -348,10 +348,10 @@ body {
 .blog-post-page .article-note {
   margin: 2rem 3rem 0;
   padding: 1rem 1.25rem;
-  background: var(--color-yellow);
-  border: var(--border-thick);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+  border: var(--border-hair);
   border-radius: 6px;
-  color: var(--color-text-on-yellow);
+  color: var(--color-text);
 }
 
 .blog-post-page .article-note .note-label {

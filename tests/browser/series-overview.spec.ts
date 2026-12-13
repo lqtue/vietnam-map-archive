@@ -201,8 +201,9 @@ for (const [seriesCount, mobile] of [
     await expect(page.locator('.ol-viewport').first()).toBeVisible();
     await page.waitForTimeout(500);
     await camera(4);
-    const notice = page.locator('[data-series-overview-notice]');
-    await expect(notice).toContainText('Zoom in to view series scans');
+    // Explore draws its own prompt (the pill) in place of LayerRenderer's box.
+    const notice = page.locator('.hint .open');
+    await expect(notice).toContainText('Zoom in to see the sheets');
     expect(annotationRequests).toHaveLength(0);
     await expect(page.locator('.allmaps-warped-map-layer canvas')).toHaveCount(0);
 
@@ -213,7 +214,7 @@ for (const [seriesCount, mobile] of [
       await expect(page.locator('.allmaps-warped-map-layer canvas')).toHaveCount(seriesCount);
       expect(annotationRequests.length - before).toBeLessThanOrEqual(budget);
       await camera(4);
-      await expect(notice).toContainText('Zoom in to view series scans');
+      await expect(notice).toContainText('Zoom in to see the sheets');
       await expect(page.locator('.allmaps-warped-map-layer canvas')).toHaveCount(0);
       const stoppedAt = annotationRequests.length;
       // The idle period detects jobs that erroneously resume after overview disposal.

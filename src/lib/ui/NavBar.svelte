@@ -42,7 +42,9 @@
   import NavDropdown from './NavDropdown.svelte';
   import { page } from '$app/stores';
   import { openPalette, pageOwnsSearch } from '$lib/core/utils/commandPalette';
+  import { measurementOffered, reopenMeasurementChoices } from '$lib/core/utils/measurementChoices';
   import { theme, setTheme, nextTheme, themeLabel } from '$lib/core/utils/theme';
+  import ThemeGlyph from './ThemeGlyph.svelte';
 
   // ui/ is domain-free (layering rule): the layout that mounts NavBar passes
   // the session and the resolved role in.
@@ -70,6 +72,8 @@
    */
   $: isHome = $page.url.pathname === '/';
   $: quietCta = isHome;
+  /* On the map already: the button would point at the page you are on (owner, 13 Dec). */
+  $: onMap = $page.url.pathname.startsWith('/explore');
 
   function closeDrawer() {
     drawerOpen = false;
@@ -124,11 +128,11 @@
   <!-- Desktop links: what you read stays in the bar -->
   <div class="nav-links">
     <NavDropdown label={$t('Maps')} active={activeMaps}>
-      <a href="/catalog" class="dropdown-item" on:click={closeDrawer}>{$t('All maps')}</a>
+      <a href="/explore" class="dropdown-item" on:click={closeDrawer}>{$t('Open the map')}</a>
+      <a href="/catalog" class="dropdown-item" on:click={closeDrawer}>{$t('Catalogue')}</a>
       <a href="/catalog/institutions" class="dropdown-item" on:click={closeDrawer}
         >{$t('Institutions')}</a
       >
-      <a href="/explore" class="dropdown-item" on:click={closeDrawer}>{$t('Map viewer')}</a>
     </NavDropdown>
     <a href="/research" class="nav-link" class:active={activeResearch}>{$t('Research')}</a>
 
@@ -139,31 +143,17 @@
       <a href="/explore?mode=studio" class="dropdown-item" on:click={closeDrawer}>Studio</a>
 
       <span class="dropdown-rule" role="separator"></span>
-      <a href="/contribute" class="dropdown-item" on:click={closeDrawer}>{$t('Contribute')}</a>
-      <a href="/contribute/georef" class="dropdown-item" on:click={closeDrawer}
-        >{$t('Georeference')}</a
+      <a href="/contribute" class="dropdown-item" on:click={closeDrawer}>{$t('Help the archive')}</a
       >
-      <a href="/scan?mode=prepare" class="dropdown-item" on:click={closeDrawer}
-        >{$t('Prepare a sheet')}</a
-      >
-      <a href="/scan?mode=text" class="dropdown-item" on:click={closeDrawer}
-        >{$t('Check the text')}</a
-      >
-      <a href="/scan?mode=shapes" class="dropdown-item" on:click={closeDrawer}
-        >{$t('Draw shapes')}</a
-      >
-
-      {#if isStaff}
-        <a href="/scan?mode=legend" class="dropdown-item" on:click={closeDrawer}
-          >{$t('Place the legend')}</a
-        >
-      {/if}
 
       {#if isStaff}
         <span class="dropdown-rule" role="separator"></span>
         <a href="/scan?mode=shapes&amp;tab=validate" class="dropdown-item" on:click={closeDrawer}>
           {$t('Review queue')}
         </a>
+        <a href="/scan?mode=legend" class="dropdown-item" on:click={closeDrawer}
+          >{$t('Place the legend')}</a
+        >
         <a href="/admin?tab=status" class="dropdown-item" on:click={closeDrawer}
           >{$t('Admin console')}</a
         >
@@ -174,6 +164,11 @@
 
       <span class="dropdown-rule" role="separator"></span>
       <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages</a>
+      {#if $measurementOffered}
+        <button type="button" class="dropdown-item is-quiet" on:click={reopenMeasurementChoices}
+          >{$t('Analytics choices')}</button
+        >
+      {/if}
     </NavDropdown>
 
     <a href="/blog" class="nav-link" class:active={activeBlog}>{$t('Blog')}</a>
@@ -208,50 +203,20 @@
     </button>
     <button
       type="button"
-      class="nav-theme"
+      class="nav-theme nav-utility"
       on:click={() => setTheme(nextTheme($theme))}
       title={themeLabel($theme)}
       aria-label={themeLabel($theme)}
     >
-      {#if $theme === 'light'}
-        <!-- sun -->
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
-          />
-        </svg>
-      {:else}
-        <!-- moon -->
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20 14.5A8.5 8.5 0 019.5 4a7 7 0 108.5 10.5z" />
-        </svg>
-      {/if}
+      <ThemeGlyph theme={$theme} />
     </button>
     <!-- The one action the whole site is for. It is inside `Tools ▾` as well,
          but a menu is somewhere to look and this is somewhere to click. -->
-    <a href="/explore" class="chip nav-cta" class:is-quiet={quietCta}>{$t('Open the map')}</a>
+    {#if !onMap}
+      <a href="/explore" class="chip nav-cta" class:is-quiet={quietCta}>{$t('Open the map')}</a>
+    {/if}
     {#if session}
-      <a href="/profile" class="avatar-pill" title={$t('Your profile')}>
+      <a href="/profile" class="avatar-pill nav-utility" title={$t('Your profile')}>
         {#if avatarUrl}
           <img src={avatarUrl} alt={displayName} class="avatar-img" />
         {:else}
@@ -263,7 +228,7 @@
            two sat side by side as twins and neither read as the action. Signing
            in is a utility — it belongs with the theme toggle, not with "open
            the map". -->
-      <a href="/login" class="btn is-ghost signin-link">{$t('Sign in')}</a>
+      <a href="/login" class="btn is-ghost signin-link nav-utility">{$t('Sign in')}</a>
     {/if}
   </div>
 
@@ -305,47 +270,57 @@
       </button>
     </div>
 
+    <div class="drawer-top">
+      <!-- First, so nobody scrolls for them (owner, 13 Dec): sign-in as plain text,
+           the theme as its glyph alone. -->
+      {#if session}
+        <a href="/profile" class="drawer-text" on:click={closeDrawer}>{$t('Your profile')}</a>
+      {:else}
+        <a href="/login" class="drawer-text" on:click={closeDrawer}>{$t('Sign in')}</a>
+      {/if}
+      <button
+        type="button"
+        class="drawer-icon"
+        on:click={() => setTheme(nextTheme($theme))}
+        title={themeLabel($theme)}
+        aria-label={themeLabel($theme)}
+      >
+        <ThemeGlyph theme={$theme} />
+      </button>
+    </div>
+
+    <!-- Four groups, one line each in the head (owner, 13 Dec: the menu ran to 17 rows).
+         The contribution tasks are all on "Where to start". -->
     <nav class="drawer-nav">
-      <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Maps')}</a>
-      <a href="/catalog/institutions" class="drawer-link drawer-sublink" on:click={closeDrawer}
+      <p class="drawer-section-label">{$t('Maps')}</p>
+      <a href="/explore" class="drawer-link" on:click={closeDrawer}>{$t('Open the map')}</a>
+      <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Catalogue')}</a>
+      <a href="/catalog/institutions" class="drawer-link" on:click={closeDrawer}
         >{$t('Institutions')}</a
       >
-      <a href="/explore" class="drawer-link drawer-sublink" on:click={closeDrawer}
-        >{$t('Map viewer')}</a
-      >
-      <a href="/research" class="drawer-link" on:click={closeDrawer}>{$t('Research')}</a>
-      <a href="/about" class="drawer-link" on:click={closeDrawer}>{$t('About')}</a>
-      <a href="/blog" class="drawer-link" on:click={closeDrawer}>{$t('Blog')}</a>
 
-      <p class="drawer-section-label">{$t('Tools')}</p>
+      <p class="drawer-section-label">{$t('Read')}</p>
+      <a href="/research" class="drawer-link" on:click={closeDrawer}>{$t('Research')}</a>
+      <a href="/blog" class="drawer-link" on:click={closeDrawer}>{$t('Blog')}</a>
+      <a href="/about" class="drawer-link" on:click={closeDrawer}>{$t('About')}</a>
+
+      <p class="drawer-section-label">{$t('Make')}</p>
       <a href="/explore?mode=story" class="drawer-link" on:click={closeDrawer}
         >{$t('Story Builder')}</a
       >
       <a href="/explore?mode=studio" class="drawer-link" on:click={closeDrawer}>Studio</a>
 
-      <p class="drawer-section-label">{$t('Contribute')}</p>
+      <p class="drawer-section-label">{$t('Help the archive')}</p>
       <a href="/contribute" class="drawer-link" on:click={closeDrawer}>{$t('Where to start')}</a>
-      <a href="/contribute/georef" class="drawer-link" on:click={closeDrawer}
-        >{$t('Georeference')}</a
-      >
-      <a href="/scan?mode=prepare" class="drawer-link" on:click={closeDrawer}
-        >{$t('Prepare a sheet')}</a
-      >
-      <a href="/scan?mode=text" class="drawer-link" on:click={closeDrawer}>{$t('Check the text')}</a
-      >
-      <a href="/scan?mode=shapes" class="drawer-link" on:click={closeDrawer}>{$t('Draw shapes')}</a>
-
-      {#if isStaff}
-        <a href="/scan?mode=legend" class="drawer-link" on:click={closeDrawer}
-          >{$t('Place the legend')}</a
-        >
-      {/if}
 
       {#if isStaff}
         <p class="drawer-section-label">{$t('Staff')}</p>
         <a href="/scan?mode=shapes&amp;tab=validate" class="drawer-link" on:click={closeDrawer}>
           {$t('Review queue')}
         </a>
+        <a href="/scan?mode=legend" class="drawer-link" on:click={closeDrawer}
+          >{$t('Place the legend')}</a
+        >
         <a href="/admin?tab=status" class="drawer-link" on:click={closeDrawer}
           >{$t('Admin console')}</a
         >
@@ -354,17 +329,20 @@
         {/if}
       {/if}
 
-      <p class="drawer-section-label">{$t('Everything')}</p>
-      <a href="/directory" class="drawer-link" on:click={closeDrawer}>{$t('All pages')}</a>
+      <div class="drawer-foot">
+        <a href="/directory" class="drawer-quiet" on:click={closeDrawer}>{$t('All pages')}</a>
+        {#if $measurementOffered}
+          <button
+            type="button"
+            class="drawer-quiet"
+            on:click={() => {
+              closeDrawer();
+              reopenMeasurementChoices();
+            }}>{$t('Analytics choices')}</button
+          >
+        {/if}
+      </div>
     </nav>
-
-    <div class="drawer-footer">
-      {#if session}
-        <a href="/profile" class="drawer-link" on:click={closeDrawer}>{$t('Your profile')}</a>
-      {:else}
-        <a href="/login" class="btn signin-link" on:click={closeDrawer}>{$t('Sign in')}</a>
-      {/if}
-    </div>
   </div>
 {/if}
 
@@ -385,7 +363,7 @@
     gap: 0.4rem;
     padding: 0.35rem 0.6rem;
     background: var(--color-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     font-family: var(--font-family-base);
     font-size: 0.8rem;
@@ -396,10 +374,13 @@
       opacity 0.1s,
       background-color 0.1s;
   }
-  .nav-search:hover {
-    opacity: 1;
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+  /* Hover is the nav links' tint, not yellow (owner, 13 Dec), and only where hover is
+     real: a tap on a phone left it lit. */
+  @media (hover: hover) {
+    .nav-search:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
+    }
   }
   .nav-search-label {
     padding-right: 0.15rem;
@@ -418,8 +399,20 @@
     .nav-search-kbd {
       display: none;
     }
+    /* Phone: search and theme are the same 40px round buttons, a finger's size. */
     .nav-search {
-      padding: 0.35rem;
+      width: 2.125rem;
+      height: 2.125rem;
+      padding: 0;
+      justify-content: center;
+      opacity: 1;
+    }
+    .nav-search svg {
+      width: 16px;
+      height: 16px;
+    }
+    .signin-link {
+      padding: 0.35rem 0.5rem;
     }
   }
 
@@ -441,7 +434,7 @@
     height: 2rem;
     flex-shrink: 0;
     background: var(--color-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     color: var(--color-text);
     cursor: pointer;
@@ -450,16 +443,31 @@
       opacity 0.1s,
       background-color 0.1s;
   }
-  .nav-theme:hover {
-    opacity: 1;
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+  @media (max-width: 900px) {
+    .nav-theme {
+      width: 2.5rem;
+      height: 2.5rem;
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) {
+    .nav-theme:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
+    }
   }
 
   /* The way out of the menu, not another tool. */
   .dropdown-item.is-quiet {
     color: var(--color-gray-500);
     font-size: 0.8rem;
+  }
+
+  button.dropdown-item {
+    width: 100%;
+    text-align: left;
+    background: none;
+    cursor: pointer;
   }
 
   /* ── Dropdown item (inside NavDropdown panel) ── */
@@ -478,9 +486,7 @@
       border-color 0.12s;
   }
   .dropdown-item:hover {
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
-    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
   }
 
   /* ── Auth controls ── */
@@ -517,8 +523,8 @@
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
     font-size: 0.7rem;
-    color: var(--color-text-on-yellow);
-    background: var(--color-yellow);
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
     width: 100%;
     height: 100%;
     display: flex;
@@ -532,7 +538,7 @@
     flex-direction: column;
     gap: 4px;
     background: none;
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
     padding: 6px 8px;
     cursor: pointer;
@@ -559,9 +565,8 @@
     left: 0;
     right: 0;
     background: var(--color-white);
-    border-top: var(--border-thick);
+    border-top: var(--border-hair);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    box-shadow: 0 -4px 0 var(--color-border);
     z-index: 300;
     padding: 0 1.25rem 2rem;
     max-height: 85vh;
@@ -571,69 +576,115 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 0 0.75rem;
-    border-bottom: var(--border-thin);
-    margin-bottom: 1rem;
+    padding: 1rem 0 0.5rem;
   }
   .drawer-close {
     background: none;
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
     padding: 4px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 2px 2px 0 var(--shadow-ink);
+    color: var(--color-text);
+  }
+  .drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0 0.5rem;
+    border-bottom: var(--border-hair);
+  }
+  /* The menu's type, four steps and no more (owner, 13 Dec):
+       1. a place to go   .drawer-link           display, bold,     --text-base
+       2. you             .drawer-text           base,    semibold, --text-sm, accent
+       3. a group's name  .drawer-section-label  display, extrabold, --text-xs, caps, muted
+       4. the small print .drawer-quiet          base,    normal,   --text-xs, muted */
+  .drawer-text {
+    font-family: var(--font-family-base);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .drawer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: none;
+    color: var(--color-text);
+    border: var(--border-hair);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
   }
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
   }
   .drawer-section-label {
     font-family: var(--font-family-display);
     font-weight: var(--font-extrabold);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gray-500);
-    margin: 1rem 0 0.25rem;
+    margin: 0.9rem 0 0.15rem;
     padding: 0;
   }
   .drawer-link {
     display: block;
-    padding: 0.625rem 0.75rem;
+    padding: 0.45rem 0;
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
-    font-size: 1rem;
+    font-size: var(--text-base);
     text-decoration: none;
     color: var(--color-text);
-    border-radius: var(--radius-sm);
-    border: 2px solid transparent;
-    transition:
-      background 0.12s,
-      border-color 0.12s;
   }
-  .drawer-sublink {
-    margin-left: 1rem;
-    font-size: 0.9rem;
+  .drawer-foot {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: var(--border-hair);
   }
-  .drawer-link:hover {
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
-    border-color: var(--color-border);
-  }
-  .drawer-footer {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: var(--border-thin);
+  .drawer-quiet {
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-normal);
+    font-size: var(--text-xs);
+    color: var(--color-gray-500);
+    text-decoration: none;
+    cursor: pointer;
   }
 
   /* ── Responsive ── */
   @media (max-width: 640px) {
     .hamburger {
       display: flex;
+    }
+    /* VMA · search · ☰: theme, sign-in and the profile move into the menu. */
+    .nav-utility {
+      display: none;
+    }
+    /* ☰ wears the search button's face: same size, paper, hairline, no shadow. */
+    .hamburger {
+      box-sizing: border-box;
+      width: 2.125rem;
+      height: 2.125rem;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+      border-radius: var(--radius-pill);
+      box-shadow: none;
     }
   }
 </style>

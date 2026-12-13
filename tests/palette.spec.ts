@@ -74,7 +74,7 @@ test('/directory shows every page the palette would offer', () => {
 test('a label prefix beats a keyword match', () => {
   const all = destinationsFor('admin', true);
   const hits = matchDestinations(all, 'map');
-  // "Map viewer" starts with it; "Bulk upload" only mentions maps in keywords.
+  // "Open the map" has it as a word; "Bulk upload" only mentions maps in keywords.
   expect(hits[0].href).toBe('/explore');
 });
 

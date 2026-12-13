@@ -21,8 +21,18 @@ export async function readExploreMap(
   }
   const filters = [`slug.eq.${quoted(ref)}`, `allmaps_id.eq.${quoted(ref)}`];
   if (UUID.test(ref)) filters.push(`id.eq.${ref}`);
-  const { data, error } = await visible().or(filters.join(',')).limit(1).maybeSingle();
+  let { data, error } = await visible().or(filters.join(',')).limit(1).maybeSingle();
   if (error) throw queryError('readExploreMap', error);
+  if (!data && !UUID.test(ref)) {
+    // A retired slug (migration 088's alias table; 129 re-minted 87): a link shared before the
+    // change still opens its sheet, as /catalog/<old> already 301s.
+    const alias = await db.from('map_slug_aliases').select('map_id').eq('slug', ref).maybeSingle();
+    if (alias.error) throw queryError('readExploreMap alias', alias.error);
+    if (alias.data) {
+      ({ data, error } = await visible().eq('id', alias.data.map_id).limit(1).maybeSingle());
+      if (error) throw queryError('readExploreMap', error);
+    }
+  }
   if (!data) return null;
   const current = data as unknown as DbRow;
   if (!direction) return toMapListItem(current);

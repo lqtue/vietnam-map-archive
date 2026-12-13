@@ -329,8 +329,8 @@
     margin: 0;
     padding: 0.55rem 0.7rem;
     font-size: 0.85rem;
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+    color: var(--color-text);
     border: var(--sb-border);
     border-radius: 8px;
   }

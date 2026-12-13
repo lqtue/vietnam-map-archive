@@ -42,7 +42,22 @@ export function createExploreZoom(
     return true;
   }
 
+  // Fit the box to the real screen. `boundsZoom` assumes a 256 px view and
+  // rounds to a whole level, so on a phone a "whole sheet" filled about half
+  // the width (13 Dec). The padding keeps the sheet clear of what floats over
+  // the map: on a phone the year bar on top and the quick-actions bar below.
   function setViewFromBounds(bounds: Bbox) {
+    const map = getMap();
+    if (map?.getSize()) {
+      const view = map.getView();
+      const phone = window.matchMedia('(max-width: 900px)').matches;
+      view.cancelAnimations();
+      view.fit(transformExtent(bounds, 'EPSG:4326', view.getProjection()), {
+        padding: phone ? [76, 12, 72, 12] : [24, 24, 24, 24],
+        duration: 400,
+      });
+      return;
+    }
     const c = boundsCenter(bounds);
     mapStore.setView({ lng: c.lng, lat: c.lat, zoom: boundsZoom(bounds) });
   }

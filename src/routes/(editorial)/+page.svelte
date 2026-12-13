@@ -5,13 +5,11 @@
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import type { PageData } from './$types';
-  import type { MapListItem } from '$lib/data/maps/types';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { addFavorite, removeFavorite } from '$lib/data/supabase/favorites';
-  import { loadFavorites, resolveThumbnails } from '$lib/features/catalog/homeCatalog';
+  import { loadFavorites } from '$lib/features/catalog/homeCatalog';
   import FeaturedSheet from '$lib/features/catalog/FeaturedSheet.svelte';
   import HowItWorks from '$lib/features/explore/HowItWorks.svelte';
-  import Tabs from '$lib/ui/Tabs.svelte';
   import PaletteSearchField from '$lib/ui/PaletteSearchField.svelte';
   import { openPaletteWith, pageOwnsSearch } from '$lib/core/utils/commandPalette';
   import { tweenValue } from '$lib/core/utils/tween';
@@ -22,13 +20,9 @@
   /** The surveys and the sheet count, server-rendered — see `+page.server.ts`. */
   export let data: PageData;
 
-  let favoriteMaps: MapListItem[] = [];
+  /** The reader's saved maps, for the hearts on the year strip. */
   let favoriteIds: string[] = [];
-  let thumbnails: Map<string, string> = new Map();
-  /** Only the Favorites tab ever waits: the surveys are already in the HTML. */
-  let loadingFavorites = false;
-  let filterCollection: 'maps' | 'featured' | 'favorites' = 'maps';
-  /** Which place the Maps tab shows. All four sets are in the HTML already. */
+  /** Which city the strip shows. All four sets are in the HTML already. */
   let placeKey = 'saigon';
   $: place = data.places.find((p) => p.key === placeKey) ?? data.places[0];
   /** Display names; the keys come from `+page.server.ts`. */
@@ -117,6 +111,26 @@
   const SWEEP_FLOOR = 0.12;
 
   let heroTouched = false;
+
+  /**
+   * The split follows the pointer (owner, 13 Dec: "rather than slider, track using
+   * cursor position"): today's city left of it, the 1882 sheet right of it. A mouse
+   * moves it by hovering; a finger by dragging across (the header is `pan-y`, so a
+   * vertical swipe still scrolls). The first move ends the demo sweep for good.
+   */
+  let heroEl: HTMLElement;
+  function trackHero(e: PointerEvent) {
+    if (!heroEl) return;
+    const box = heroEl.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+    heroTouched = true;
+    heroSheet = 1 - x;
+  }
+  /** The header stays a plain landmark: the move listener rides on an action, not a handler. */
+  function followPointer(node: HTMLElement) {
+    node.addEventListener('pointermove', trackHero);
+    return { destroy: () => node.removeEventListener('pointermove', trackHero) };
+  }
 
   function sweepHeroSlider(): (() => void) | undefined {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -219,25 +233,13 @@
     description: metaDescription,
   });
 
-  $: displayedMaps = favoriteMaps;
-
-  /**
-   * Two client-side jobs, and neither blocks the page: the reader's favorites,
-   * and the thumbnails for maps whose `thumbnail` column is empty — those have
-   * to be read out of an annotation one at a time.
-   */
+  /** The hearts need the reader's saved ids; the list itself lives in Explore's Saved maps. */
   async function loadReaderData() {
     if (!session?.user?.id) return;
-    loadingFavorites = true;
     try {
-      const favorites = await loadFavorites(supabase, session.user.id);
-      favoriteMaps = favorites.maps;
-      favoriteIds = favorites.ids;
-      thumbnails = new Map([...thumbnails, ...(await resolveThumbnails(favorites.maps))]);
+      favoriteIds = (await loadFavorites(supabase, session.user.id)).ids;
     } catch (err) {
       console.error('Failed to load favorites:', err);
-    } finally {
-      loadingFavorites = false;
     }
   }
 
@@ -245,29 +247,15 @@
     if (!session?.user?.id) return;
     const userId = session.user.id;
     const wasFavorited = favoriteIds.includes(mapId);
-
     // Optimistic: reassign rather than mutate, or the heart does not repaint.
     favoriteIds = wasFavorited ? favoriteIds.filter((id) => id !== mapId) : [...favoriteIds, mapId];
-
     const ok = wasFavorited
       ? await removeFavorite(supabase, userId, mapId)
       : await addFavorite(supabase, userId, mapId);
-
-    if (!ok) {
+    if (!ok)
       favoriteIds = wasFavorited
         ? [...favoriteIds, mapId]
         : favoriteIds.filter((id) => id !== mapId);
-      return;
-    }
-
-    // Keep the Favorites tab in step without a round trip. The record is on
-    // the page already: from the Favorites tab itself or the Maps tab.
-    if (wasFavorited) {
-      favoriteMaps = favoriteMaps.filter((m) => m.id !== mapId);
-      return;
-    }
-    const added = data.places.flatMap((p) => p.maps).find((m) => m.id === mapId);
-    if (added) favoriteMaps = [...favoriteMaps, added];
   }
 
   onMount(loadReaderData);
@@ -333,7 +321,7 @@
 </svelte:head>
 
 <div class="page home-page">
-  <header class="hero">
+  <header class="hero" bind:this={heroEl} use:followPointer>
     <!-- Two stills of one frame, the slider below fading between them. The
          city sits underneath and only shows as the sheet comes off it, so it
          is `low` priority — the sheet is the LCP element and nothing else on
@@ -347,7 +335,7 @@
       class="hero-stills"
       role="img"
       aria-label={$t(
-        'The 1882 cadastral survey of Saigon laid over the modern city, fading between the two'
+        'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is'
       )}
     >
       <img
@@ -371,8 +359,14 @@
         height="900"
         fetchpriority="high"
         decoding="async"
-        style:opacity={heroSheet}
+        style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
       />
+      <div
+        class="hero-split"
+        class:is-off={heroSheet > 0.995 || heroSheet < 0.005}
+        style:left="{(1 - heroSheet) * 100}%"
+        aria-hidden="true"
+      ></div>
     </div>
     <div class="hero-still-scrim" aria-hidden="true"></div>
     <!-- The imagery is on screen whenever the slider is off 1882, so its
@@ -393,7 +387,7 @@
       </p>
       <!-- The field is a paper plate sitting on the masthead's dark ground, so
            `on-light-plate` inside the component keeps it off the paper ink. -->
-      <div bind:this={heroSearch}>
+      <div class="hero-search-slot" bind:this={heroSearch}>
         <PaletteSearchField kbd={paletteKey} />
       </div>
 
@@ -416,9 +410,17 @@
            the left edge with the title and the field by layout rather than by
            a matching `clamp()`. Two images and an opacity — no map, no
            JavaScript beyond the bind. -->
+      <!-- The pointer is the control now; the range stays for the keyboard
+           (hidden until it has focus) and says what the picture does. -->
       <label class="hero-fade">
-        <span>{$t('Today')}</span>
+        <span class="hero-hint is-pointer"
+          >{$t('Move across the picture: today on the left, 1882 on the right')}</span
+        >
+        <span class="hero-hint is-touch"
+          >{$t('Drag across the picture: today on the left, 1882 on the right')}</span
+        >
         <input
+          class="hero-fade-input"
           type="range"
           min="0"
           max="1"
@@ -428,72 +430,44 @@
           on:keydown={() => (heroTouched = true)}
           aria-label={$t('How much of the 1882 sheet to show')}
         />
-        <span>1882</span>
       </label>
     </div>
   </header>
 
   <main class="main">
-    <!-- ============ THE CATALOG ============ -->
+    <!-- ============ START WITH A CITY ============
+         Dec 2026: the city plans are what readers open most (map_opens, bulk
+         runs removed), so the page leads with them: a city, then its years.
+         The Maps / Surveys / Favorites tabs went: surveys are one link below,
+         saved maps live in Explore. -->
     <section class="home-section" id="catalog">
       <div class="section-head">
         <div class="section-head-text">
-          <h2 class="feature-title">{$t('The Catalog')}</h2>
+          <h2 class="feature-title">{$t('Start with a city')}</h2>
           <p class="feature-description">
-            {$t(
-              'The surveys the archive holds part of, and where. Pick one to see which of its sheets are here, then open it on the map or read its sheet list.'
-            )}
+            {$t('Pick a city, then a year. Each map opens where it lies on the city today.')}
           </p>
         </div>
-        <!-- Only a signed-in reader has favorites, and the tab used to be there
-             for everyone else too — a second tab whose whole content was a note
-             saying to sign in. -->
-        <Tabs
-          label={$t('Which sheets')}
-          tabs={[
-            { key: 'maps', label: 'Maps' },
-            { key: 'featured', label: 'Surveys' },
-            ...(session ? [{ key: 'favorites', label: 'Favorites' }] : []),
-          ]}
-          active={filterCollection}
-          on:change={(e) => (filterCollection = e.detail.key as typeof filterCollection)}
-        />
       </div>
 
-      <!-- No loading state for the surveys: they are in the HTML. Favorites
-           are the only thing this page still waits for. -->
-      {#if filterCollection === 'favorites' && loadingFavorites}
-        <p class="empty-state is-block">{$t('Opening the archive…')}</p>
-      {:else if filterCollection === 'favorites' && displayedMaps.length === 0}
-        <div class="empty-state is-block">
-          <h3>{$t('No favorites yet.')}</h3>
-          <p>{$t('Heart any map and it lands here, on every device you sign in from.')}</p>
+      {#if data.places.some((p) => p.maps.length)}
+        <div class="place-chips" role="group" aria-label={$t('Place')}>
+          {#each data.places as p (p.key)}
+            <button
+              type="button"
+              class="chip"
+              class:is-on={p.key === placeKey}
+              aria-pressed={p.key === placeKey}
+              on:click={() => (placeKey = p.key)}
+            >
+              {placeLabel(p.key)}{p.total ? ` (${p.total})` : ''}
+            </button>
+          {/each}
         </div>
-      {:else if filterCollection === 'featured' ? data.series.length > 0 : filterCollection === 'maps' ? place.maps.length > 0 || data.places.some((p) => p.maps.length) : displayedMaps.length > 0}
-        {#if filterCollection === 'maps'}
-          <div class="place-chips" role="group" aria-label={$t('Place')}>
-            {#each data.places as p (p.key)}
-              <button
-                type="button"
-                class="chip"
-                class:is-on={p.key === placeKey}
-                aria-pressed={p.key === placeKey}
-                on:click={() => (placeKey = p.key)}
-              >
-                {placeLabel(p.key)}{p.total ? ` (${p.total})` : ''}
-              </button>
-            {/each}
-          </div>
-        {/if}
         <FeaturedSheet
-          maps={filterCollection === 'featured'
-            ? []
-            : filterCollection === 'maps'
-              ? place.maps
-              : displayedMaps}
-          axis={filterCollection === 'maps'}
-          series={filterCollection === 'featured' ? data.series : []}
-          {thumbnails}
+          maps={place.maps}
+          axis
+          series={[]}
           {favoriteIds}
           showFavorite={!!session}
           on:toggleFavorite={(e) => toggleFavorite(e.detail)}
@@ -501,160 +475,61 @@
       {:else}
         <div class="empty-state is-block">
           <h3>{$t('Nothing here yet.')}</h3>
-          <p>{$t('No maps match this view — try another tab or the catalog.')}</p>
         </div>
       {/if}
 
-      {#if filterCollection === 'maps' && place?.total}
-        <p class="see-all">
+      <p class="see-all">
+        {#if place?.total}
           <a href={seeAllHref} class="text-link"
-            >{$t('See all {N} in the catalog', { N: place.total })}</a
+            >{$t('See all {N} in the catalogue', { N: place.total })}</a
           >
-        </p>
-      {/if}
-
-      <div class="action-footer">
-        <div class="footer-links-group">
-          <a href="/catalog" class="text-link">{$t('Browse the catalog')}</a>
-        </div>
-        <a href="/explore" class="btn is-lg is-primary">{$t('Open the map')}</a>
-      </div>
+        {/if}
+        <a href="/catalog" class="text-link">{$t('Browse the surveys')}</a>
+      </p>
     </section>
 
-    <!-- ============ HOW THIS WORKS ============
-         The four steps a record goes through (CONCEPT.md §four verbs), each a
-         real screenshot beside its honest state. It replaced `HeroDemo`, a
-         clip with a live map behind it. -->
     <HowItWorks
       slug={HERO_SLUG}
       published={stats.published}
-      surveys={stats.surveys}
       readings={stats.labels}
       readingsChecked={stats.labelsChecked}
       places={stats.placeNames}
-      shapesTraced={stats.shapesTraced}
-      shapesApproved={stats.shapesApproved}
     />
 
     <!-- ============ THE BAND ============
-         Tools, Contribute and the two standing notes were four bordered cards
-         across two rows. They hold four short lists and two short paragraphs
-         between them, which is one band's worth of content, so that is what
-         they are now. -->
+         Dec 2026: two short columns. Tools went (they are in the menu), the
+         about paragraph moved behind its link, and the bottom search box went:
+         it repeated the one in the header picture. -->
     <div class="home-band">
-      <section class="band-col" id="tools">
-        <h2 class="band-title">
-          {$t('Tools')} <span class="fun-badge">Beta</span>
-        </h2>
-        <p class="band-desc">
-          {$t(
-            'Build on the archive: a story told across historical layers, or your own points, lines and shapes on a sheet.'
-          )}
-        </p>
-        <div class="micro-links">
-          <a href="/explore?mode=story" class="micro-link-card">
-            <span class="mlc-body">
-              <span class="mlc-title">{$t('Story Builder')}</span>
-              <span class="mlc-desc">{$t('Walk readers through a place, one layer at a time')}</span
-              >
-            </span>
-          </a>
-          <a href="/explore?mode=studio" class="micro-link-card">
-            <span class="mlc-body">
-              <span class="mlc-title">Studio</span>
-              <span class="mlc-desc">{$t('Draw on any map and save it as a set')}</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
       <section class="band-col" id="contribute">
-        <h2 class="band-title">{$t('Contribute')}</h2>
+        <h2 class="band-title">{$t('Help the archive')}</h2>
         <p class="band-desc">
-          {$t('Your name stays on what you submit, and all of it is meant to be released openly.')}
-        </p>
-        <div class="micro-links">
-          <a href="/scan?mode=prepare" class="micro-link-card">
-            <span class="mlc-body">
-              <span class="mlc-title">{$t('Prepare a sheet')}</span>
-              <span class="mlc-desc"
-                >{$t('Crop a neatline, check the toponyms the pipeline pulled')}</span
-              >
-            </span>
-          </a>
-          <a href="/scan?mode=shapes" class="micro-link-card">
-            <span class="mlc-body">
-              <span class="mlc-title">{$t('Trace buildings')}</span>
-              <span class="mlc-desc">{$t('Outline buildings, roads and waterways')}</span>
-            </span>
-          </a>
-          <a href="/contribute/georef" class="micro-link-card">
-            <span class="mlc-body">
-              <span class="mlc-title">{$t('Georeference')}</span>
-              <span class="mlc-desc"
-                >{$t('Pin a scan to real coordinates in the Allmaps Editor')}</span
-              >
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <section class="band-col">
-        <h2 class="band-title">{$t('About the project')}</h2>
-        <p class="band-desc">
-          {$t(
-            'VMA ties maps, documents, photos and writings to the place and time they describe, so a researcher finds every source for a place together. It keeps what could be lost and lets anyone see a place as its sources show it. A machine proposes each link and a person decides. Saigon is where the work goes deepest, and the 1882 cadastral survey is the worked example. Everything published will be CC-BY / ODbL.'
-          )}
+          {$t('Your name stays on what you add, and all of it is meant to be released openly.')}
         </p>
         <div class="band-links">
-          <a href="/about" class="info-link">{$t("What's actually done")}</a>
-          <a href="/research" class="info-link">{$t('The research built on the archive')}</a>
+          <a href="/contribute" class="info-link">{$t('Where to start')}</a>
         </div>
       </section>
 
       <section class="band-col">
         <h2 class="band-title">{$t('Where things stand')}</h2>
-        <p class="band-note">{$t('Counted from the archive database')}</p>
         <p class="band-desc">
           {$t(
-            '{N} sheets are public, and {D} more are drafts, not yet public. {Q} candidate maps found by the scouts are waiting for review.',
-            { N: num(stats.published), D: num(stats.drafts), Q: num(stats.scoutPending) }
+            '{N} sheets are public and {D} are drafts. The archive holds {H} of the {T} sheets in its {S} surveys.',
+            {
+              N: num(stats.published),
+              D: num(stats.drafts),
+              H: num(stats.surveySheetsHeld),
+              T: num(stats.surveySheets),
+              S: stats.surveys,
+            }
           )}
         </p>
-        <p class="band-desc">
-          {$t(
-            '{S} surveys are indexed sheet by sheet, and the archive holds {H} of their {T} sheets. Each survey page shows which sheets are here and which are still missing.',
-            { S: stats.surveys, H: num(stats.surveySheetsHeld), T: num(stats.surveySheets) }
-          )}
-        </p>
-        <p class="band-desc">
-          {$t(
-            'Linking what the 1882 survey prints to the city today is being tested. One test, tracing Khánh Hội back to 1882, stopped at 3 of 7 steps with an independent source. All results are on the Research page.'
-          )}
-        </p>
-        <!-- Two links, so one wrapper takes the `margin-top: auto` that pins
-             them to the foot of the column; on the anchors themselves it would
-             push the pair apart instead. -->
         <div class="band-links">
+          <a href="/about" class="info-link">{$t("What's actually done")}</a>
           <a href="/changelog" class="info-link">{$t('What changed')}</a>
-          <a href="/catalog" class="info-link">{$t('Browse the surveys')}</a>
         </div>
       </section>
     </div>
-
-    <!-- ============ THE WAY OUT ============
-         The reader who got this far is the likeliest to act, and until now the
-         page handed them a footer. Same field as the hero, same one CTA. -->
-    <section class="home-cta">
-      <h2 class="home-cta-title">{$t('What will you find?')}</h2>
-      <p class="home-cta-sub">
-        {$t('Search a street, a district or a year. {N} sheets, {A} to {B}.', {
-          N: mapCount,
-          ...yearRange,
-        })}
-      </p>
-      <PaletteSearchField variant="home-cta-search" />
-      <a href="/explore" class="btn is-lg home-cta-btn on-light-plate">{$t('Open the map')}</a>
-    </section>
   </main>
 </div>

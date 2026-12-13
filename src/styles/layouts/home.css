@@ -46,6 +46,24 @@
   overflow: hidden;
   color: var(--color-text);
   text-align: left;
+  /* A horizontal drag moves the split; a vertical one still scrolls the page. */
+  touch-action: pan-y;
+}
+
+/* The line where 1882 meets today, at the pointer. Pinned light: it sits on a
+   photograph, which does not flip at night. */
+.home-page .hero-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--light-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--light-ink) 35%, transparent);
+  pointer-events: none;
+}
+.home-page .hero-split.is-off {
+  display: none;
 }
 
 /* The header images — two of them, stacked, the 1882 one over the modern city
@@ -184,10 +202,17 @@
   width: min(30rem, 100%);
   padding: 0.7rem 1rem;
   background: var(--color-bg);
-  border: var(--border-thick);
+  border: var(--border-hair);
   border-radius: var(--radius-pill);
   color: color-mix(in srgb, var(--color-text) 70%, var(--color-white));
   transition: color 0.15s ease;
+}
+
+/* The field's `width: min(30rem, 100%)` resolves against this wrapper, which
+   shrinks to its content, so on its own the plate collapsed to ~280px and cut
+   the placeholder. The wrapper takes the same width and the field fills it. */
+.home-page .hero-search-slot {
+  width: min(30rem, 100%);
 }
 
 .home-page .hero-search:hover,
@@ -268,17 +293,31 @@
   color: color-mix(in srgb, var(--color-text) 75%, transparent);
 }
 
-.home-page .hero-fade input {
-  width: 9rem;
-  /* One line instead of a bespoke thumb: the platform's slider already has the
-     keyboard behaviour and the hit target. */
+/* The range is for the keyboard only: out of sight until it has focus. */
+.home-page .hero-fade-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   accent-color: var(--color-primary);
-  cursor: pointer;
 }
-
-@media (max-width: 640px) {
-  .home-page .hero-fade input {
-    width: 6rem;
+.home-page .hero-fade-input:focus-visible {
+  position: static;
+  width: 9rem;
+  height: auto;
+  clip-path: none;
+}
+/* One hint per kind of pointer. */
+.home-page .hero-hint.is-touch {
+  display: none;
+}
+@media (hover: none) {
+  .home-page .hero-hint.is-touch {
+    display: inline;
+  }
+  .home-page .hero-hint.is-pointer {
+    display: none;
   }
 }
 
@@ -388,16 +427,6 @@
   gap: 0.75rem;
 }
 
-.home-page .fun-badge {
-  font-size: 0.7rem;
-  background: var(--color-purple);
-  color: var(--color-on-accent);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 .home-page .feature-description {
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -438,7 +467,7 @@
   margin-bottom: var(--space-4);
 }
 
-/* Places read as a quiet text row, not as a second set of pill buttons beside the tabs. */
+/* Places read as a quiet text row, not as a set of pill buttons. */
 .home-page .place-chips .chip {
   --btn-bg: transparent;
   --btn-pad: 0.1rem 0;
@@ -461,19 +490,9 @@
 
 .home-page .see-all {
   margin: var(--space-3) 0 0;
-}
-
-.home-page .action-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
   flex-wrap: wrap;
-}
-
-.home-page .footer-links-group {
-  display: flex;
-  gap: 1.5rem;
+  gap: var(--space-2) var(--space-6);
 }
 
 .home-page .text-link {
@@ -552,74 +571,15 @@
   margin: 0;
 }
 
-.home-page .band-note {
-  font-family: var(--font-family-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, var(--color-white));
-  margin: 0;
-}
-
 /* Link list. No card, no border, no shadow — a rule between rows and a colour
    change on hover is the whole affordance, and it costs 8px per row instead
    of the 60-odd the bordered card did. */
-.home-page .micro-links {
-  display: flex;
-  flex-direction: column;
-  margin-top: 0.25rem;
-}
-
-.home-page .micro-link-card {
-  display: block;
-  padding: 0.6rem 0;
-  border-top: 1px solid var(--color-border);
-  text-decoration: none;
-  color: var(--color-text);
-  transition: color 0.12s ease;
-}
-
-.home-page .micro-link-card:last-child {
-  border-bottom: 1px solid var(--color-border);
-}
-
-.home-page .mlc-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-.home-page .mlc-title {
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: 0.9375rem;
-}
 
 /* The arrow is CSS, not markup: three tool lists and two info blocks would
    otherwise carry the same span five times. */
-.home-page .mlc-title::after {
-  content: ' →';
-  color: var(--color-primary);
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
 
 .home-page .micro-link-card:hover .mlc-title,
-.home-page .micro-link-card:focus-visible .mlc-title {
-  color: var(--color-primary);
-}
 .home-page .micro-link-card:hover .mlc-title::after,
-.home-page .micro-link-card:focus-visible .mlc-title::after {
-  opacity: 1;
-}
-
-.home-page .mlc-desc {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--color-text) 62%, var(--color-white));
-  line-height: 1.4;
-}
-
 .home-page .info-link {
   font-family: var(--font-family-display);
   font-weight: 800;
@@ -664,14 +624,6 @@
   .home-page .section-head {
     align-items: flex-start;
   }
-  .home-page .action-footer {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.25rem;
-  }
-  .home-page .footer-links-group {
-    justify-content: space-between;
-  }
   .home-page .is-lg {
     width: 100%;
   }
@@ -685,49 +637,12 @@
    not `--color-white`: the accent inks flip the other way from the page, and a
    white label on the dark-theme green would be the bug that token exists for.
    ======================================== */
-.home-page .home-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 3.5rem 1.5rem;
-  background: var(--color-green);
-  color: var(--color-on-accent);
-  border: var(--border-thick);
-  border-radius: var(--radius-lg);
-}
-
-.home-page .home-cta-title {
-  font-family: var(--font-family-display);
-  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-  font-weight: var(--font-extrabold);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin: 0;
-}
-
-.home-page .home-cta-sub {
-  max-width: 34rem;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--color-on-accent) 85%, var(--color-green));
-}
 
 /* The field keeps the hero's shape. Its colours come from `.on-light-plate` in
    the markup, not from here: the band flips with the theme and the field must
    not — a paper field with dark ink reads on both faces of the green, and
    inheriting would give the dark theme a dark box on a light green band. */
-.home-page .home-cta-search {
-  margin-top: 0.5rem;
-}
 
 /* Pinned light for the same reason as the field beside it: the band's green is
    dark in the light theme and light in the dark one, and a button that flips
    with the page turns into a hole punched in the light-green face. */
-.home-page .home-cta-btn {
-  margin-top: 0.25rem;
-  background: var(--color-white);
-  color: var(--color-text);
-}

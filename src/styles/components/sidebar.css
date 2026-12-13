@@ -65,7 +65,7 @@
   --sb-card-bg: var(--color-white);
   /* 1.5px, not var(--border-thin): a sidebar stacks a dozen rules in 300px, and
      at 2px each the panel reads as a grid rather than a card. Ink is the token. */
-  --sb-border: 1.5px solid var(--color-border);
+  --sb-border: var(--border-hair);
   --sb-border-soft: 1px dashed var(--color-gray-300);
   --sb-radius: var(--radius-sm);
   --sb-radius-sm: calc(var(--radius-sm) - 2px);
@@ -84,7 +84,7 @@
      the same gesture as the editorial pages' yellow hover. */
   --sb-accent-yellow: color-mix(in srgb, var(--color-yellow) 32%, var(--color-white));
   --sb-accent-yellow-strong: color-mix(in srgb, var(--color-yellow) 55%, var(--color-white));
-  --sb-row-hover: color-mix(in srgb, var(--color-yellow) 12%, var(--color-white));
+  --sb-row-hover: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
   --sb-scout-bg: color-mix(in srgb, var(--color-yellow) 18%, var(--color-white));
   --sb-accent-dark: color-mix(in srgb, var(--color-blue) 70%, var(--color-text));
   --sb-accent-fill: color-mix(in srgb, var(--color-blue) 18%, transparent);
@@ -362,12 +362,17 @@
   height: 100%;
   min-width: 0;
   background: var(--sb-bg);
-  border-right: var(--border-thick);
+  /* Hairline beside the map (owner, 13 Dec). */
+  border-right: var(--border-hair);
   overflow: hidden;
 }
 .sb-rail.is-right {
   border-right: 0;
-  border-left: var(--border-thick);
+  border-left: var(--border-hair);
+}
+/* The rail's own collapse buttons: a solid hairline, not the ghost's dashes. */
+.sb-rail .sb-btn.is-icon.is-ghost {
+  border-style: solid;
 }
 /* The crown: search, facets, whatever steers what is below. */
 .sb-rail-filters {
@@ -379,6 +384,11 @@
 /* Same 0.6rem as the crown, so the pills and the search share one left edge. */
 .sb-rail-tabs {
   padding: 0 0.6rem 0.4rem;
+}
+/* The right rail's tabs sit straight under its head: the same top gap as the
+   left rail's search block, so the two rails line up (owner, 13 Dec). */
+.sb-rail.is-right .sb-rail-tabs {
+  padding-top: 0.45rem;
 }
 .sb-rail-body {
   display: flex;
@@ -400,9 +410,9 @@
   gap: 0.35rem;
   padding: 0.35rem var(--space-2);
   background: var(--sb-card-bg);
-  border: var(--border-thin);
+  /* Hairline, no shadow (owner, 13 Dec): the field sits quietly over the list. */
+  border: var(--border-hair);
   border-radius: var(--sb-radius-sm);
-  box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 .sb-search-input {
   flex: 1;

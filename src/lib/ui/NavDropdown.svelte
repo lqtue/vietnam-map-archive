@@ -85,7 +85,7 @@
 
   .nav-dropdown-trigger {
     background: none;
-    border: 2px solid transparent;
+    border: 1px solid transparent;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -97,9 +97,11 @@
   .nav-dropdown-trigger:hover,
   .nav-dropdown-trigger.open,
   .nav-dropdown-trigger.active {
-    background: var(--color-yellow);
-    border-color: var(--color-border);
-    color: var(--color-text-on-yellow);
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    color: var(--color-text);
+  }
+  .nav-dropdown-trigger.active {
+    box-shadow: inset 0 -2px 0 var(--color-text);
   }
 
   .chevron {
@@ -115,9 +117,9 @@
     top: calc(100% + 6px);
     left: 0;
     background: var(--color-white);
-    border: var(--border-thick);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-solid);
+    border: var(--border-hair);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
     padding: 0.5rem;
     min-width: 200px;
     z-index: 200;

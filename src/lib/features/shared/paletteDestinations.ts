@@ -41,23 +41,23 @@ export const DESTINATIONS: Destination[] = [
   // Browse
   {
     href: '/catalog',
-    label: 'Catalog',
-    hint: 'Every map, faceted',
+    label: 'Catalogue',
+    hint: 'Every map, with filters',
     group: 'Browse',
     role: 'anyone',
     keywords: 'browse archive collection list search maps',
   },
   {
     href: '/explore',
-    label: 'Map viewer',
-    hint: 'Overlay historical maps on the city',
+    label: 'Open the map',
+    hint: "Old maps over today's city",
     group: 'Browse',
     role: 'anyone',
     keywords: 'explore view overlay layers basemap story play',
   },
   {
     href: '/catalog/institutions',
-    label: 'Institution catalog',
+    label: 'Institutions',
     hint: 'Holding institutions, source platforms and their map records',
     group: 'Browse',
     role: 'anyone',
@@ -246,7 +246,7 @@ export function destinationsFor(role: string | null, signedIn: boolean): Destina
 
 /**
  * Rank destinations against what was typed. A prefix match on the label beats a
- * word inside it, which beats a keyword — so typing "map" offers "Map viewer"
+ * word inside it, which beats a keyword — so typing "map" offers "Open the map"
  * before "Bulk upload", whose keywords merely mention maps.
  */
 export function matchDestinations(list: Destination[], q: string, limit = 6): Destination[] {

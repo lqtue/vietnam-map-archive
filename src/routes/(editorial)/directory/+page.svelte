@@ -110,8 +110,8 @@
       border-color 0.12s;
   }
   .dir-row:hover {
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+    color: var(--color-text);
     border-color: var(--color-border);
   }
 

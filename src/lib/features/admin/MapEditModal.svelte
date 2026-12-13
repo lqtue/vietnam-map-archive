@@ -27,6 +27,7 @@
   // ── Form state ───────────────────────────────────────────────────────
   // About
   let name = map.name;
+  let short_name = map.short_name ?? '';
   let original_title = map.original_title || '';
   let year = map.year?.toString() || '';
   let year_label = map.date_label || '';
@@ -141,6 +142,7 @@
     try {
       const payload = toMapEditPayload({
         name,
+        short_name,
         original_title,
         year,
         year_label,
@@ -267,6 +269,7 @@
       {#if activeTab === 'about'}
         <MapEditAboutTab
           bind:name
+          bind:short_name
           bind:original_title
           bind:year
           bind:year_label

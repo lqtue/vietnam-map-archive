@@ -13,8 +13,21 @@
   import type { ViewMode } from '$lib/map/types';
   import type { MapListItem } from '$lib/data/maps/types';
   import type { Selected } from './catalogFilters';
+  import { displayName } from '$lib/core/utils/displayName';
+  import { mapRef } from '$lib/core/utils/mapSlug';
 
   export let inspectionInRail = false;
+  /** The phone's Layers pane: no how-to line (the rows say it) and its empty state names the tiles, not tabs. */
+  export let phone = false;
+  /** Explore (desktop too): short names, the row in charge marked, off-screen rows dimmed,
+   *  tap a lower row's name to put it on top. The opacity slider stays: a mouse can drag it. */
+  export let explore = false;
+  /** Desktop /explore: sheets whose traced footprints are on. Null hides the menu entries. */
+  export let tracedIds: string[] | null = null;
+  /** The stack row in charge of the year bar and the droplet, marked in the list. */
+  export let topId: string | null = null;
+  /** Map ids wholly off screen; their rows dim and one link clears them. */
+  export let offView: string[] = [];
   let draggedId: string | null = null;
   let announcement = '';
   let droppedId: string | null = null;
@@ -51,6 +64,7 @@
     zoomToOverlay: { mapId: string; bounds?: [number, number, number, number] };
     inspectMap: { mapId: string; tab: 'info' | 'legend' };
     inspectSeries: { ref: SeriesRef; tab: 'info' | 'legend' };
+    toggleVectors: { mapId: string };
   }>();
 
   $: state = $layersStore;
@@ -88,6 +102,21 @@
     return m;
   })();
 
+  // Phone rows carry the short name, as the year bar does.
+  $: lean = phone || explore;
+  function studioHrefOf(mapId: string) {
+    const item = mapList.find((m) => m.id === mapId);
+    return `/explore?mode=studio&map=${mapRef({ id: mapId, slug: item?.slug ?? null })}`;
+  }
+  $: nameByMapId = new Map(mapList.filter((m) => m?.id).map((m) => [m.id, displayName(m)]));
+  $: offSet = new Set(offView);
+  $: offLayers = lean ? state.overlays.filter((o) => offSet.has(o.ref.mapId)) : [];
+  /** Tapping a row puts that sheet in charge (top, shown); off screen, it also goes there. */
+  function bringToTop(id: string, mapId: string, i: number) {
+    if (i > 0) layersStore.reorderOverlay(i, 0);
+    layersStore.setVisible(id, true);
+    if (offSet.has(mapId)) layerFocus.focus({ mapId });
+  }
   function seriesCount(ref: SeriesRef) {
     return matchingSeriesCounts === null
       ? null
@@ -132,13 +161,18 @@
 
 <div class="lsp">
   <span class="lsp-announcement" aria-live="polite" aria-atomic="true">{announcement}</span>
-  {#if state.overlays.length > 0}
+  <!-- Explore, like the phone, has no how-to line: reordering is in the ⋯ menu and dragging still works. -->
+  {#if state.overlays.length > 0 && !phone && !explore}
     <div class="lsp-sub">
       {$t('Hold and drag the three dots to reorder · tap for layer actions')}
     </div>
   {/if}
 
-  {#if state.overlays.length === 0}
+  {#if state.overlays.length === 0 && phone}
+    <div class="sb-empty">{$t('Nothing stacked yet. Pick a map under Find maps.')}</div>
+  {:else if state.overlays.length === 0 && explore}
+    <div class="sb-empty">{$t('Nothing stacked yet. Pick a map under All.')}</div>
+  {:else if state.overlays.length === 0}
     <div class="sb-empty">
       Nothing stacked yet. Open <strong>Browse</strong> and tap <strong>+</strong> on a map to add it.
     </div>
@@ -152,6 +186,8 @@
           class:is-hidden={!o.visible}
           class:is-dragging={draggedId === o.id}
           class:is-dropped={droppedId === o.id}
+          class:is-top={lean && o.id === topId}
+          class:is-off={lean && offSet.has(o.ref.mapId)}
           animate:flip={{ duration: droppedId === o.id ? 0 : 160 }}
           data-layer-id={o.id}
         >
@@ -167,17 +203,29 @@
               {#if yearByMapId.get(o.ref.mapId) != null}
                 <span class="lsp-year">{yearByMapId.get(o.ref.mapId)}</span>
               {/if}
-              <button
-                type="button"
-                class="lsp-name"
-                on:click={() =>
-                  layerFocus.focus({
-                    mapId: o.ref.mapId,
-                    bounds: o.ref.kind === 'historical' ? undefined : o.ref.bounds,
-                  })}
-                title="Zoom to {o.ref.name ?? 'this layer'}"
-                >{o.ref.name ?? o.ref.mapId.slice(0, 8)}</button
-              >
+              {#if lean && o.ref.kind === 'historical' && o.id !== topId}
+                <button
+                  type="button"
+                  class="lsp-name is-raise"
+                  on:click={() => bringToTop(o.id, o.ref.mapId, i)}
+                  title={$t('Put on top')}
+                  >{nameByMapId.get(o.ref.mapId) ?? o.ref.name ?? o.ref.mapId.slice(0, 8)}</button
+                >
+              {:else}
+                <button
+                  type="button"
+                  class="lsp-name"
+                  on:click={() =>
+                    layerFocus.focus({
+                      mapId: o.ref.mapId,
+                      bounds: o.ref.kind === 'historical' ? undefined : o.ref.bounds,
+                    })}
+                  title="Zoom to {o.ref.name ?? 'this layer'}"
+                  >{(lean && nameByMapId.get(o.ref.mapId)) ||
+                    o.ref.name ||
+                    o.ref.mapId.slice(0, 8)}</button
+                >
+              {/if}
 
               <button
                 type="button"
@@ -215,6 +263,16 @@
                 drag={{ id: o.id, onDrag: (id) => (draggedId = id), onMove: moveLayer }}
                 on:reorder={(event) => reorderOneStep(o.id, event.detail.direction)}
                 removable
+                canUp={i > 0}
+                canDown={i < state.overlays.length - 1}
+                traced={tracedIds && o.ref.kind === 'historical'
+                  ? tracedIds.includes(o.ref.mapId)
+                  : null}
+                studioHref={tracedIds && o.ref.kind === 'historical'
+                  ? studioHrefOf(o.ref.mapId)
+                  : null}
+                on:traced={() =>
+                  o.ref.kind === 'historical' && dispatch('toggleVectors', { mapId: o.ref.mapId })}
                 on:zoom={() =>
                   layerFocus.focus({
                     mapId: o.ref.mapId,
@@ -226,19 +284,19 @@
               />
             </div>
 
-            <div class="lsp-bottom">
-              <input
-                class="lsp-range"
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={o.opacity}
-                aria-label={$t('Opacity')}
-                on:input={(e) => layersStore.setOpacity(o.id, Number(e.currentTarget.value))}
-              />
-              <span class="lsp-pct">{Math.round(o.opacity * 100)}%</span>
-            </div>
+            {#if !phone}<div class="lsp-bottom">
+                <input
+                  class="lsp-range"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={o.opacity}
+                  aria-label={$t('Opacity')}
+                  on:input={(e) => layersStore.setOpacity(o.id, Number(e.currentTarget.value))}
+                />
+                <span class="lsp-pct">{Math.round(o.opacity * 100)}%</span>
+              </div>{/if}
             {#if o.ref.kind === 'series'}
               {#key JSON.stringify([o.ref, searchQuery, searchFilters, filterIds])}
                 <SeriesLayerFolder
@@ -261,6 +319,14 @@
         </li>
       {/each}
     </ul>
+    {#if offLayers.length}
+      <button
+        type="button"
+        class="lsp-clear-off"
+        on:click={() => offLayers.forEach((o) => layersStore.removeOverlay(o.id))}
+        >{$t('Remove maps not in view')}</button
+      >
+    {/if}
   {/if}
   {#if inspection}
     <button type="button" class="sb-btn is-sm" on:click={() => (inspection = null)}
@@ -320,13 +386,36 @@
     gap: 0.5rem;
     padding: 0.5rem;
     background: var(--sb-bg);
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: var(--radius-sm);
   }
   /* A hidden layer keeps its name, slider and % — the row is still the
      control, so it dims rather than disappearing. */
   .lsp-row.is-hidden .lsp-body {
     opacity: 0.45;
+  }
+  /* The row in charge gets a bar on its left edge, nothing more. */
+  .lsp-row.is-top {
+    border-left: 4px solid var(--sb-accent);
+  }
+  /* A sheet wholly off screen dims; tapping its name brings it back. */
+  .lsp-row.is-off .lsp-body {
+    opacity: 0.5;
+  }
+  .lsp-name.is-raise {
+    cursor: pointer;
+  }
+  .lsp-clear-off {
+    align-self: flex-start;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0;
+    background: none;
+    border: none;
+    color: var(--sb-accent);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   .lsp-body {

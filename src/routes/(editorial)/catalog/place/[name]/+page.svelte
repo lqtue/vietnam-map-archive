@@ -131,7 +131,7 @@
 </svelte:head>
 
 <div class="page">
-  <PageHero sub={description}>
+  <PageHero sub={description} compact>
     <svelte:fragment slot="title">
       <span class={letteringClass(place.category)}>{place.name}</span>
     </svelte:fragment>
@@ -144,28 +144,6 @@
       <span><strong>{place.mentions}</strong> mention{place.mentions === 1 ? '' : 's'}</span>
       {#if place.category}<span>{place.category}</span>{/if}
     </p>
-
-    {#if otherSpellings.length}
-      <p class="spellings">
-        Also written {#each otherSpellings as v, i (v)}<em>{v}</em>{i < otherSpellings.length - 1
-            ? ', '
-            : ''}{/each}. Spellings come from the maps themselves and from optical character
-        recognition, so some are the sheet's own orthography and some are reading errors a reviewer
-        has not reached yet.
-      </p>
-    {/if}
-
-    <!-- Client-side: the archives take seconds to answer and this page should
-       render without waiting for them. -->
-    <section class="press-section">
-      <PressPanel
-        inline
-        q={place.name}
-        year={place.first_year ?? place.last_year}
-        variants={place.variants ?? []}
-        window_={20}
-      />
-    </section>
 
     <h2>{$t('On these maps')}</h2>
     {#if place.geom_rmse != null}
@@ -207,6 +185,27 @@
         </li>
       {/each}
     </ul>
+    {#if otherSpellings.length}
+      <p class="spellings">
+        Also written {#each otherSpellings as v, i (v)}<em>{v}</em>{i < otherSpellings.length - 1
+            ? ', '
+            : ''}{/each}. Spellings come from the maps themselves and from optical character
+        recognition, so some are the sheet's own orthography and some are reading errors a reviewer
+        has not reached yet.
+      </p>
+    {/if}
+
+    <!-- Client-side: the archives take seconds to answer and this page should
+       render without waiting for them. -->
+    <section class="press-section">
+      <PressPanel
+        inline
+        q={place.name}
+        year={place.first_year ?? place.last_year}
+        variants={place.variants ?? []}
+        window_={20}
+      />
+    </section>
   </main>
 </div>
 
@@ -230,12 +229,12 @@
     color: var(--color-text);
   }
   .spellings {
-    margin: 0 0 var(--space-4);
+    margin: var(--space-6) 0 var(--space-4);
     font-size: var(--text-sm);
     max-width: 42rem;
   }
   .caveat {
-    margin: var(--space-4) 0 0;
+    margin: 0 0 var(--space-3);
     font-size: var(--text-xs);
     color: var(--color-gray-500);
     max-width: 42rem;
@@ -245,7 +244,7 @@
   }
 
   h2 {
-    margin: var(--space-8) 0 var(--space-3);
+    margin: 0 0 var(--space-3);
     font-size: var(--text-lg);
   }
   .maps {
@@ -255,6 +254,12 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     gap: var(--space-3);
+  }
+  /* Two to a row on a phone, so more than one sheet shows in the first screen. */
+  @media (max-width: 600px) {
+    .maps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .maps li {
     display: grid;
@@ -296,9 +301,9 @@
     border-radius: var(--radius-sm);
   }
   .year {
-    font-size: var(--text-xs);
-    font-weight: var(--font-semibold);
-    color: var(--color-gray-500);
+    font-family: var(--font-family-display);
+    font-size: var(--text-base);
+    font-weight: var(--font-extrabold);
   }
   .title {
     font-size: var(--text-sm);

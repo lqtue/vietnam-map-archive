@@ -124,6 +124,8 @@
      ======================================== */
   --border-thick: 3px solid var(--color-border);
   --border-thin: 2px solid var(--color-border);
+  /* Controls that sit on the map or in the bar: a hairline, so the map leads (owner, 13 Dec). */
+  --border-hair: 1px solid var(--color-border);
 
   /* The offset shadow is the one piece of chrome the plate-tone pass left
      alone. It keeps its shape — a hard offset, no blur, which on a sheet reads
@@ -192,6 +194,13 @@
      LAYOUT
      ======================================== */
   --nav-height: 56px;
+}
+
+/* Phones: a lower bar, so the map gets the height (owner, 13 Dec). */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 46px;
+  }
 }
 
 /* The toggle in NavBar writes one of these onto <html>; absent, the OS decides.

@@ -11,6 +11,7 @@ import { canonicalMapType } from '$lib/core/mapTaxonomy';
 export interface MapEditForm {
   // About
   name: string;
+  short_name: string;
   original_title: string;
   year: string;
   year_label: string;
@@ -61,6 +62,8 @@ export interface LabelConfig {
 /** Column set PATCHed to `/api/admin/maps/[id]`. Mirrors `maps` Update. */
 export interface MapEditPayload {
   name: string;
+  /** `null` clears it: `orNull` in `server/mapFields.ts` turns "" into null on write. */
+  short_name: string | null;
   allmaps_id: string;
   annotation_url?: string;
   location?: string;
@@ -144,6 +147,7 @@ export function toMapEditPayload(form: MapEditForm): MapEditPayload {
 
   return {
     name: form.name.trim(),
+    short_name: form.short_name.trim() || null,
     allmaps_id: form.allmaps_id.trim(),
     annotation_url: opt(form.annotation_url),
     location: opt(form.location),

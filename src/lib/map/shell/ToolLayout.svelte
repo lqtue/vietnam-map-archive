@@ -30,6 +30,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import MobileDrawerStack from './MobileDrawerStack.svelte';
+  import type { QuickGroup } from './quickActions';
   import '$styles/layouts/mode-shared.css';
 
   export let sidebarCollapsed = false;
@@ -40,7 +41,8 @@
   /** Max draggable width of the sidebar. /create bumps this so its 2-column sidebar fits. */
   export let sidebarMaxWidth = 600;
   /** Width of the optional right sidebar (only rendered when its slot has content). */
-  export let rightSidebarWidth = 360;
+  /** Same as the left (owner, 13 Dec: the two rails should match). */
+  export let rightSidebarWidth = 320;
   /** Max draggable width of the right sidebar. */
   export let rightSidebarMaxWidth = 560;
   /** Collapsed state of the right sidebar. */
@@ -54,6 +56,9 @@
       order; routes that want a different default (e.g. /explore = browse
       first) pass their own. */
   export let tabOrder: Array<'layers' | 'controls' | 'browse'> = ['layers', 'controls', 'browse'];
+
+  /** Mobile: replace the tab row with one "quick actions" bar and a sheet of these tiles (opt-in; /explore). */
+  export let quickActions: QuickGroup[] | null = null;
 
   /** Mobile: which drawer is open. Exposed so a parent (e.g. the
       /explore tour) can programmatically switch tabs. */
@@ -230,6 +235,7 @@
     <MobileDrawerStack
       bind:openDrawer
       {tabOrder}
+      {quickActions}
       hasLayers={hasMobileLayers}
       hasControls={drawerControls}
       hasBrowse={drawerBrowse}

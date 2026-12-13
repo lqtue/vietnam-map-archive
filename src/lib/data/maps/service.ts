@@ -8,6 +8,7 @@ import type { MapListItem, MapSeries, MapSourceType, MapStatus } from './types';
 import { looksValidBbox } from '$lib/core/geo/mapBounds';
 import { readAll } from '$lib/data/supabase/paged';
 import { MAP_BASE_COLUMNS } from '$lib/data/maps/columns';
+import { queryError } from '$lib/data/supabase/queryError';
 
 export type DbRow = Database['public']['Tables']['maps']['Row'];
 
@@ -30,6 +31,7 @@ export function toMapListItem(row: DbRow): MapListItem {
     allmaps_id: row.allmaps_id ?? undefined,
     annotation_url: row.annotation_url ?? undefined,
     name: row.name,
+    short_name: row.short_name ?? undefined,
     location: row.location ?? undefined,
     region: row.region,
     regions: row.regions,
@@ -239,10 +241,7 @@ export async function fetchMapsByIds(
     .in('id', ids)
     .neq('status', 'archived');
 
-  if (error) {
-    console.error('fetchMapsByIds:', error);
-    return [];
-  }
+  if (error) throw queryError('fetchMapsByIds', error);
   return (data as unknown as DbRow[]).map(toMapListItem);
 }
 

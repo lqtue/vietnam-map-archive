@@ -7,6 +7,8 @@
   import { fetchSeriesSheets, fetchMapsByIds } from '$lib/data/maps/service';
   import type { MapListItem } from '$lib/data/maps/types';
   import { bboxContainsPoint } from './spatialLookup';
+  import { displayName } from '$lib/core/utils/displayName';
+  import { t } from '$lib/core/i18n';
 
   export let mapList: MapListItem[] = [];
   const { map } = getShellContext();
@@ -20,7 +22,7 @@
   let loading = false;
   let failure = false;
   let request = 0;
-  let copyLabel = 'Copy lat, lon';
+  let copied: 'idle' | 'done' | 'failed' = 'idle';
   let menu: HTMLElement;
   let previousFocus: HTMLElement | null = null;
   function close() {
@@ -38,11 +40,12 @@
     if (!position) return;
     try {
       await navigator.clipboard.writeText(`${position.lat.toFixed(6)}, ${position.lng.toFixed(6)}`);
-      copyLabel = 'Copied';
+      copied = 'done';
     } catch {
-      copyLabel = 'Could not copy';
+      copied = 'failed';
     }
   }
+  /** Hands the spot to the page, which lists its maps the way the top pill does. */
   function findHere() {
     if (!position) return;
     dispatch('findHere', { lng: position.lng, lat: position.lat });
@@ -57,7 +60,7 @@
     const [lng, lat] = toLonLat(coordinate);
     const current = ++request;
     previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    copyLabel = 'Copy lat, lon';
+    copied = 'idle';
     position = { x: event.clientX, y: event.clientY, lng, lat };
     candidates = [];
     loading = true;
@@ -125,46 +128,45 @@
   }}
 />
 {#if position}
-  <button class="menu-dismiss" aria-label="Close map menu" on:click={close}></button>
+  <button class="menu-dismiss" aria-label={$t('Close')} on:click={close}></button>
   <section
-    class="map-menu section-card"
-    aria-label="Maps at this location"
+    class="map-menu section-card is-sm"
+    aria-label={$t('This spot')}
     bind:this={menu}
-    style:left="max(.5rem, min({position.x}px, calc(100vw - 19rem)))"
+    style:left="max(.5rem, min({position.x}px, calc(100vw - 21rem)))"
     style:top="max(.5rem, min({position.y}px, calc(100dvh - 22rem)))"
     tabindex="-1"
   >
     <div class="menu-heading">
-      <strong>Map location</strong><button
-        class="sb-btn is-sm"
-        on:click={close}
-        aria-label="Close map menu">Close</button
+      <strong>{$t('This spot')}</strong>
+      <button class="btn is-sm is-icon is-ghost" on:click={close} aria-label={$t('Close')}>×</button
       >
     </div>
-    <p>Latitude {position.lat.toFixed(6)} · Longitude {position.lng.toFixed(6)}</p>
-    <h3>Maps here</h3>
-    <p class="coverage-note">
-      Sheets in visible layers covering this location (approximate bounds).
-    </p>
-    {#if loading}<p role="status">Looking up sheets…</p>
-    {:else if failure}<p role="alert">Could not load sheets. Try again.</p>
-    {:else if !candidates.length}<p>No visible sheet bounds at this point.</p>
+    <p class="coords">{position.lat.toFixed(5)}, {position.lng.toFixed(5)}</p>
+    {#if loading}<p class="note" role="status">{$t('Looking up sheets…')}</p>
+    {:else if failure}<p class="note" role="alert">{$t('Could not load sheets. Try again.')}</p>
+    {:else if !candidates.length}<p class="note">{$t('No open sheet here.')}</p>
     {/if}
     {#each candidates as candidate (candidate.id)}
       <div class="candidate">
-        <strong>{candidate.name}</strong>
-        <div>
-          <button class="sb-btn is-sm" on:click={() => inspect(candidate.id, 'info')}
-            >Display info</button
-          ><button class="sb-btn is-sm" on:click={() => inspect(candidate.id, 'legend')}
-            >Display legend</button
-          >
-        </div>
+        <span class="name" title={candidate.name}>{displayName(candidate)}</span>
+        <button class="btn is-sm" on:click={() => inspect(candidate.id, 'info')}
+          >{$t('Info')}</button
+        >
+        <button class="btn is-sm" on:click={() => inspect(candidate.id, 'legend')}
+          >{$t('Legend')}</button
+        >
       </div>
     {/each}
     <div class="actions">
-      <button class="sb-btn" on:click={findHere}>Find all maps here</button>
-      <button class="sb-btn" on:click={copyCoordinates}>{copyLabel}</button>
+      <button class="btn is-sm" on:click={findHere}>{$t('Find maps here')}</button>
+      <button class="btn is-sm" on:click={copyCoordinates}>
+        {copied === 'done'
+          ? $t('Copied')
+          : copied === 'failed'
+            ? $t('Could not copy')
+            : $t('Copy lat, lon')}
+      </button>
     </div>
   </section>
 {/if}
@@ -180,34 +182,50 @@
   .map-menu {
     position: fixed;
     z-index: 111;
-    width: min(18rem, calc(100vw - 1rem));
+    width: min(20rem, calc(100vw - 1rem));
     max-height: min(21rem, calc(100dvh - 1rem));
     overflow: auto;
-    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem;
     background: var(--color-white);
   }
   .menu-heading,
   .actions,
-  .candidate > div {
+  .candidate {
     display: flex;
-    gap: 0.5rem;
-    justify-content: space-between;
+    gap: 0.4rem;
     align-items: center;
   }
-  p,
-  h3 {
-    margin: 0.5rem 0;
+  .menu-heading {
+    justify-content: space-between;
   }
-  .coverage-note {
-    font-size: 0.75rem;
+  p {
+    margin: 0;
+  }
+  .coords {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
     color: var(--color-gray-500);
   }
+  .note {
+    font-size: var(--text-sm);
+  }
   .candidate {
-    padding: 0.5rem 0;
+    padding-top: 0.4rem;
     border-top: 1px solid var(--color-border);
   }
-  .candidate strong {
-    display: block;
-    margin-bottom: 0.4rem;
+  .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--font-bold);
+  }
+  .actions {
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--color-border);
   }
 </style>

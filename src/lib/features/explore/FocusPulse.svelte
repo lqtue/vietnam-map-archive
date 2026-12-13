@@ -72,8 +72,10 @@
           image: new CircleStyle({
             radius: 6 + phase * 34,
             stroke: new Stroke({
-              color: inkAlpha(INK.yellow, (1 - phase) * (1 - t) * 0.9),
-              width: 3,
+              // The primary ink, so it reads against a red sheet's yellow-and-cream
+              // as well as the pin it leads into (`PlaceMarker`).
+              color: inkAlpha(INK.red, (1 - phase) * (1 - t) * 0.95),
+              width: 4,
             }),
           }),
         });
@@ -85,7 +87,8 @@
   $: if (source) {
     cancelAnimationFrame(raf);
     source.clear();
-    if (point) {
+    // No pulse for a reader who asked for less motion: the pin alone marks the spot.
+    if (point && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       source.addFeature(new Feature(new Point(fromLonLat([point.lng, point.lat]))));
       startedAt = performance.now();
       raf = requestAnimationFrame(frame);

@@ -13,8 +13,8 @@
 }
 
 .back-link:hover {
-  background: var(--color-yellow);
-  color: var(--color-text-on-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+  color: var(--color-text);
 }
 
 .back-link.small {

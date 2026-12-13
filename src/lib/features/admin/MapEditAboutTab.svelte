@@ -8,6 +8,7 @@
   import { onMount } from 'svelte';
   import SheetPrintingReview from './SheetPrintingReview.svelte';
   export let name: string;
+  export let short_name: string;
   export let original_title: string;
   export let year: string;
   export let year_label: string;
@@ -61,6 +62,20 @@
   <label class="form-label full-width">
     <span>Display name <span class="required">*</span></span>
     <input type="text" bind:value={name} class="form-input" />
+  </label>
+  <label class="form-label full-width">
+    <span
+      >Short name <span class="field-hint"
+        >Shown where space is tight, e.g. the phone map bar. Leave empty to use the full name.</span
+      ></span
+    >
+    <input
+      type="text"
+      bind:value={short_name}
+      class="form-input"
+      maxlength="40"
+      placeholder="Up to 40 characters"
+    />
   </label>
   <label class="form-label full-width">
     <span>Original title <span class="field-hint">as printed on the map</span></span>

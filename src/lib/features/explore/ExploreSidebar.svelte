@@ -5,15 +5,23 @@
   draggable splitter and persisted weights):
 
     ┌ Explore ──────────────────── ⇤ ┐
-    │ 🔍 search · area · type · period │  one ArchiveFilters, shared
-    │ ( All )  ( Picked 3 )            │  .sb-pill strip, as the right rail
+    │ ⌕ Search maps or places…  ▽ 2    │  one ArchiveFilters (phone's row), shared
+    │ ⌖ Find "hue" as a place          │  only while typing; one Nominatim call on click
+    │ ▁▂▅▇▅▂▁  1859 – 1976   Clear     │  two-handle timeline
+    │ ( All )  ( On the map 3 )        │  .sb-pill strip, as the right rail
     │ …the archive, or the layer stack… │
     └──────────────────────────────────┘
 
+  One field for maps and places (owner, 13 Dec: two search boxes read as the
+  same thing). Typing narrows the archive at no cost; the row under it asks the
+  place search (Nominatim) only when clicked, and a pick moves the map and
+  clears the field. The filter row is the phone's (`phone` on ArchiveFilters):
+  a funnel button with a count, and the two-handle timeline.
+
   The rail owns the search engine so both tabs answer to the same query: the
-  All tab hands it to `ArchiveBrowser`, and the Picked tab narrows the layer
+  All tab hands it to `ArchiveBrowser`, and the On the map tab narrows the layer
   stack to the sheets the query still matches (`filterIds`). With no query and
-  no facet chosen, Picked shows the whole stack.
+  no facet chosen, it shows the whole stack.
 
   Controls moved to the right rail (ExploreRightSidebar) in Sept 2026 — this
   rail is the archive, that one is the sheet on top of the stack. The frame
@@ -32,6 +40,8 @@
   import type { SeriesRef } from '$lib/map/stores/layersStore';
   import { layersStore } from '$lib/map/stores/layersStore';
   import ArchiveFilters from '$lib/features/shared/ArchiveFilters.svelte';
+  import LocationSearch from '$lib/ui/LocationSearch.svelte';
+  import { decadeBins } from '$lib/features/shared/catalogFilters';
   import Tabs from '$lib/ui/Tabs.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
   import SidebarCard from '$lib/features/shared/SidebarCard.svelte';
@@ -50,6 +60,17 @@
     inspectSeries: { ref: SeriesRef; tab: 'info' | 'legend' };
     nextCoverage: void;
     retryCoverage: void;
+    openSaved: void;
+    retrySaved: void;
+    retryPlace: void;
+    toggleVectors: { mapId: string };
+    pickLocation: {
+      lat: number;
+      lng: number;
+      label: string;
+      zoom?: number;
+      bbox?: [number, number, number, number];
+    };
   }>();
 
   export let viewMode: ViewMode = 'overlay';
@@ -62,7 +83,21 @@
   export let coverageLoading = false;
   export let coverageError = false;
   export let coveragePage = 1;
+  /** Sheets of the place on screen, oldest first — the Browse pane's first list. */
+  export let placeMaps: MapListItem[] = [];
   export let role: 'user' | 'mod' | 'admin' = 'user';
+  /** The stack row in charge, and the sheets wholly off screen: the Layers tab marks and dims them. */
+  export let topId: string | null = null;
+  export let tracedIds: string[] = [];
+  export let offView: string[] = [];
+  /** Browse: the place lookup is out; the "Find maps here" pill asks for the list (`placeAsk`). */
+  export let placeLoading = false;
+  export let placeFailed = false;
+  export let placeAsk = false;
+  /** Browse: the "Saved maps" entry, for signed-in readers. */
+  export let signedIn = false;
+  export let savedMaps: MapListItem[] = [];
+  export let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
   /** True while the product tour is pending or open. It sets `tab` itself, per
    *  step, so the auto-switch below must stand aside for it. */
   export let tourActive = false;
@@ -70,7 +105,7 @@
   type Tab = 'all' | 'picked';
   const TABS: { key: Tab; label: string }[] = [
     { key: 'all', label: 'All' },
-    { key: 'picked', label: 'Picked' },
+    { key: 'picked', label: 'On the map' },
   ];
   // Labels are translated at render, not at definition: the array is a const
   // and the locale can change under it.
@@ -121,6 +156,23 @@
   // Only maps that can be laid on the world — the viewer can overlay nothing
   // else. `requireGeoref` therefore lives here rather than on the browser.
   const { query, selected } = search;
+  $: typed = $query.trim();
+  /** The rail's "Maps of this place" section is open: the timeline draws that place's years. */
+  let placeOpen = false;
+  $: placeBins = decadeBins(placeMaps);
+  let placeAsked = '';
+  function pickPlace(
+    e: CustomEvent<{
+      lat: number;
+      lng: number;
+      label: string;
+      bbox?: [number, number, number, number];
+    }>
+  ) {
+    placeAsked = '';
+    query.set('');
+    dispatch('pickLocation', e.detail);
+  }
   const seriesCounts = search.seriesCounts ?? writable<Record<string, number>>({});
   const picked = createExplorePickedFilter();
   const { ids: pickedFilterIds } = picked;
@@ -144,6 +196,13 @@
   $: pickedMapIds = $layersStore.overlays
     .filter((o) => o.ref.kind === 'historical')
     .map((o) => o.ref.mapId);
+  // "On the map": the timeline draws the stacked sheets' years (owner, 13 Dec), as
+  // "Maps of this place" draws that place's. Years come from the rows already held.
+  $: stackBins = decadeBins(
+    pickedMapIds
+      .map((id) => mapList.find((m) => m.id === id) ?? placeMaps.find((m) => m.id === id))
+      .filter((m): m is MapListItem => !!m)
+  );
   $: pickedSignature = JSON.stringify([$query, $selected, [...pickedMapIds].sort()]);
   $: schedulePicked(pickedSignature);
 
@@ -179,7 +238,40 @@
   </div>
 
   <div class="sb-rail-filters">
-    <ArchiveFilters {search} />
+    <!-- One field for maps and places (owner, 13 Dec: two search boxes confused).
+         Typing filters the archive, free; a place is looked up (Nominatim) only
+         when the reader asks, by the row under the field. -->
+    <ArchiveFilters
+      {search}
+      phone
+      placeholder={$t('Search maps or places…')}
+      bins={tab === 'picked' ? stackBins : placeOpen && placeMaps.length ? placeBins : null}
+    />
+    {#if typed}
+      {#if placeAsked === typed}
+        <LocationSearch query={placeAsked} on:pickLocation={pickPlace} />
+      {:else}
+        <button type="button" class="place-ask" on:click={() => (placeAsked = typed)}>
+          <svg
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            ><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle
+              cx="12"
+              cy="10"
+              r="2.5"
+            /></svg
+          >
+          <span>{$t('Find “{Q}” as a place', { Q: typed })}</span>
+        </button>
+      {/if}
+    {/if}
   </div>
 
   <div class="sb-rail-tabs">
@@ -204,6 +296,17 @@
           {coverageLoading}
           {coverageError}
           {coveragePage}
+          {placeMaps}
+          bind:placeOpen
+          {placeLoading}
+          {placeFailed}
+          {placeAsk}
+          {signedIn}
+          {savedMaps}
+          {savedStatus}
+          on:openSaved
+          on:retrySaved
+          on:retryPlace
           on:nextCoverage
           on:retryCoverage
           on:pick={(e) => pickMap(e.detail)}
@@ -212,7 +315,12 @@
         />
       {:else}
         <LayerStackPanel
+          explore
+          {tracedIds}
+          on:toggleVectors
           inspectionInRail={true}
+          {topId}
+          {offView}
           {viewMode}
           {mapList}
           filterIds={$pickedFilterIds}
@@ -229,6 +337,28 @@
 </aside>
 
 <style>
-  /* The count rides the pill's own ink in both states, so it needs no colour
-     of its own — only steady digit widths. */
+  .place-ask {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 0.6rem;
+    background: transparent;
+    color: var(--sb-text);
+    border: var(--border-thin);
+    border-radius: var(--radius-sm, 8px);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .place-ask:hover {
+    background: var(--sb-row-hover);
+  }
+  .place-ask span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 </style>

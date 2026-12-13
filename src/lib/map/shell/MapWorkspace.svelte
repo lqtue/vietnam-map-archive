@@ -37,6 +37,7 @@
   import { createMapList } from '$lib/map/shell/useMapList';
   import { setShellContext } from '$lib/map/shell/context';
 
+  import type { QuickGroup } from '$lib/map/shell/quickActions';
   import ToolLayout from '$lib/map/shell/ToolLayout.svelte';
   import MapShell from '$lib/map/shell/MapShell.svelte';
   import LayerRenderer from '$lib/map/shell/LayerRenderer.svelte';
@@ -50,6 +51,10 @@
   export let loadCatalog = true;
   /** When true, MapShell is wrapped in a half-width pane and the `dual-pane` slot is rendered alongside. */
   export let dualPaneActive: boolean = false;
+  /** LayerRenderer's own "Zoom in to view series scans" box; off where the page draws its own prompt. */
+  export let seriesNotice = true;
+  /** Keep north up on every screen (Explore). */
+  export let northUp = false;
 
   // ── Stores (caller-owned: route page creates via createGeoMapStores() and passes in) ──
 
@@ -68,11 +73,14 @@
   export let sidebarWidth: number = 320;
   export let sidebarMaxWidth: number = 600;
   /** Width / max-drag / collapsed state of the optional right sidebar. */
-  export let rightSidebarWidth: number = 360;
+  /** Same as the left rail by default (owner, 13 Dec: the two rails should match). */
+  export let rightSidebarWidth: number = 320;
   export let rightSidebarMaxWidth: number = 560;
   export let rightSidebarCollapsed: boolean = false;
   /** Forwarded to ToolLayout — mobile tab order. */
   export let tabOrder: Array<'layers' | 'controls' | 'browse'> = ['layers', 'controls', 'browse'];
+  /** Forwarded to ToolLayout — phone quick-actions tiles (opt-in). */
+  export let quickActions: QuickGroup[] | null = null;
   /** Mobile drawer open state — bindable so callers can drive tabs. */
   export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'legacy' = 'none';
   /** Reactive map list. */
@@ -132,6 +140,7 @@
   bind:rightSidebarCollapsed
   hasRightSidebar={!!$$slots['right-sidebar']}
   {tabOrder}
+  {quickActions}
   bind:openDrawer
 >
   <svelte:fragment slot="sidebar">
@@ -145,8 +154,8 @@
   <!-- Map stage -->
   <div class="dual-container" class:dual-active={dualPaneActive}>
     <div class="dual-primary" class:dual-active={dualPaneActive}>
-      <MapShell {mapStore} {layerStore} bind:map={$mapWritable}>
-        <LayerRenderer />
+      <MapShell {mapStore} {layerStore} {northUp} bind:map={$mapWritable}>
+        <LayerRenderer notice={seriesNotice} />
         <slot name="map-children" />
       </MapShell>
     </div>
@@ -170,7 +179,9 @@
   <svelte:fragment slot="floating">
     <slot name="floating" />
 
-    {#if isMobile}
+    <!-- Not with quick actions: their bar is the way to the panes, and this button
+         sat half under it (owner, 13 Dec). -->
+    {#if isMobile && !quickActions?.length}
       <button
         type="button"
         class="btn is-icon"

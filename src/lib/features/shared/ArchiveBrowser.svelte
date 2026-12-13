@@ -54,6 +54,8 @@
   export let extraActive = 0;
   /** The caller's own list has not arrived yet, so an empty result is not "no match". */
   export let waiting = false;
+  /** The phone's panes: the count takes the one caption style and rows drop the table header. */
+  export let phone = false;
 
   const engine = search ?? createCatalogSearch({ requireGeoref });
   const { results, loading, labels, total, mapsError } = engine;
@@ -75,7 +77,7 @@
 {/if}
 
 <div class="count-row">
-  <span class="count">
+  <span class="count" class:is-phone={phone}>
     {engine.pagination ? $total.maps : shownRows.length} map{(engine.pagination
       ? $total.maps
       : shownRows.length) === 1
@@ -94,6 +96,7 @@
   <ArchiveMapRows
     rows={shownRows}
     serverOrdered={!!engine.pagination}
+    {phone}
     {activeIds}
     {badges}
     on:pick
@@ -135,6 +138,15 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--sb-text-meta);
+  }
+
+  /* Phone: the same small caption as every other pane's. */
+  .count.is-phone {
+    font-family: var(--sb-font-display);
+    font-size: var(--text-xs);
+    font-weight: var(--font-extrabold);
+    letter-spacing: 0.04em;
+    color: var(--color-gray-500);
   }
 
   /* Spacing only — the muted line itself is the shared `.empty-state`. */

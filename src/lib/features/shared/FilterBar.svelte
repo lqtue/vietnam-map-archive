@@ -23,11 +23,13 @@
   export let resettable = false;
   /** No "Filters" disclosure: the default slot and `more` sit in the open. The caller folds its own controls. */
   export let flat = false;
+  /** Phone: the field and the caller's `before` control share one row (the field takes the free width); everything else wraps under it. */
+  export let phone = false;
 
   const dispatch = createEventDispatcher<{ reset: void }>();
 </script>
 
-<div class="filters">
+<div class="filters" class:is-phone={phone}>
   {#if showSearch}
     <label class="sb-search">
       <svg
@@ -92,6 +94,25 @@
   .filters {
     display: flex;
     flex-direction: column;
+  }
+  .filters.is-phone {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .filters.is-phone .sb-search {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  /* 16px keeps iOS from zooming on focus; the field draws its own ×. */
+  .filters.is-phone .sb-search-input {
+    font-size: 1rem;
+  }
+  .filters.is-phone .sb-search-input::-webkit-search-cancel-button {
+    display: none;
   }
   .dropdowns {
     display: flex;
