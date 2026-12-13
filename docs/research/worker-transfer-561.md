@@ -46,3 +46,23 @@ Reported: how many of the 30 the worker places (coverage), paired median differe
 
 **Overall:** the worker transfers if T1, T2 and T3 all pass. Any failure is reported as such; no retuning on the 2nd
 edition. Fetch: about 290 tile requests plus 68 info.json, tile host only. OCR on Colab (approved for reader work).
+
+## Result (13 Dec, scored once; `work/indochine-100k/transfer-561/result.json`)
+
+**Does not transfer.** The 1st-edition worker, frozen, run once on the 2nd edition.
+
+| Test | Result | Bar | Verdict |
+|---|---|---|---|
+| T1 corners (155 clicked) | 108 answered (70%); 19 more than 12 px off (bound 24.7%); median 2.7 px, p90 17.6, max 259 | ≥80%; ≤2%; ≤4 px | **FAIL** |
+| T2 cells (73 sheets) | 11 fixed, 51 declined, 3 disagree, 8 not read; 0 of 720 plants accepted; 0 of 7 misfiled fixed at the catalogue cell | 0 plants; 0 misfiled | pass, but fixes only 15% |
+| T3 ground | 1 sheet placed and scorable (of 23); worker 313 m vs live 321 m | ≤1 harmed, ≤30 m | pass on n = 1 (no evidence) |
+
+Notes, not changes to the rule:
+- Porting fix before scoring: the 2-corner fit did not flip y (code error, not a setting).
+- Windows clamped to the image; non-T1 sheets centred on the stored corner with seeded ±140 px jitter.
+- OCR on Colab T4 (first try cut off when the session ended; rerun, same settings).
+
+What it shows:
+- **The corner finder does not carry over.** Median is fine (2.7 px) but 18% of answers are more than 12 px off. The 2nd-edition frame corner looks different (other line weights, km ticks at the corner).
+- **The cell reader stays safe but rarely fires.** It never accepted a wrong cell, but read a "NNN K" label on only 50 of 260 crops: 2nd-edition corners print false-origin values such as "112970" without a K.
+- So the 1st-edition worker's safety (abstain, plants) transfers; its coverage does not. Each series needs its own corner model and label parser, tested fresh.

@@ -1,0 +1,130 @@
+{
+ "T1": {
+  "corners": 155,
+  "answered": 108,
+  "coverage": 0.6967741935483871,
+  "over12": 19,
+  "over12_bound": 0.2473647541079857,
+  "median_px": 2.6758557438186004,
+  "p90_px": 17.59390718847941,
+  "max_px": 258.7522427923226,
+  "verdict": "FAIL"
+ },
+ "T2": {
+  "sheets": 73,
+  "read": 65,
+  "verdicts": {
+   "decline": 51,
+   "fixed": 11,
+   "not read (corners)": 8,
+   "disagree": 3
+  },
+  "misfiled": 7,
+  "misfiled_fixed_at_catalogue": [],
+  "misfiled_verdicts": {
+   "Ban Khana (W)": "decline",
+   "Kralanh (W)": "decline",
+   "Khong (W)": "decline",
+   "Kralanh (E)": "not read",
+   "Banteai Srei (W)": "decline",
+   "Banteai Srei (E)": "decline",
+   "Ya Li (E)": "not read"
+  },
+  "plants_tried": 720,
+  "plants_accepted": [],
+  "verdict": "pass"
+ },
+ "T3": {
+  "scorable": 23,
+  "placed_scored": 1,
+  "routed": {
+   "Borikhane (E)": [
+    "S15 cell decline"
+   ],
+   "Hai Phong (W)": [
+    "S15 cell decline"
+   ],
+   "Bô Kham (E)": [
+    "S15 cell decline"
+   ],
+   "Saravane (W)": [
+    "S15 cell decline"
+   ],
+   "Ya Li (E)": [
+    "S3 fewer than 2 corners",
+    "S15 cell not read"
+   ],
+   "Srépok (W)": [
+    "S15 cell decline"
+   ],
+   "Trapéang Chong (W)": [
+    "S15 cell decline"
+   ],
+   "Kratié (E)": [
+    "S15 cell disagree"
+   ],
+   "Sam Teu (W)": [
+    "S15 cell decline"
+   ],
+   "Kompong Trabeck (W)": [
+    "S3 fewer than 2 corners",
+    "S15 cell not read"
+   ],
+   "An Khê (E)": [
+    "S15 cell decline"
+   ],
+   "Prek Preas (W)": [
+    "S15 cell decline"
+   ],
+   "Mahaxay (E)": [
+    "S15 cell decline"
+   ],
+   "Khong (W)": [
+    "S15 cell decline"
+   ],
+   "Dong-Van (W)": [
+    "S15 cell disagree"
+   ],
+   "Cheo Reo (W)": [
+    "S3 fewer than 2 corners",
+    "S15 cell not read"
+   ],
+   "Russey Chrum (E)": [
+    "S15 cell decline"
+   ],
+   "Ban Song Kon (W)": [
+    "S15 cell decline"
+   ],
+   "Chamnop (W)": [
+    "S15 cell decline"
+   ],
+   "Chhuk (W)": [
+    "S15 cell decline"
+   ],
+   "An Khê (W)": [
+    "S15 cell decline"
+   ],
+   "Son Tây (W)": [
+    "S10 opposite sides",
+    "S15 cell decline"
+   ]
+  },
+  "harmed": [],
+  "wrong_cell": [],
+  "median_worker": 312.9931540357221,
+  "median_live": 321.00309536848323,
+  "median_diff": -8.009941332761116,
+  "paired_median": -8.009941332761116,
+  "rows": [
+   {
+    "name": "Ban-Calan (W)",
+    "n": 3,
+    "worker": 312.9931540357221,
+    "live": 321.00309536848323,
+    "corners": 4
+   }
+  ],
+  "verdict": "pass"
+ },
+ "overall": "does not transfer"
+}
