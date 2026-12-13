@@ -291,7 +291,10 @@ def serve():
             got = P["sheets"].get(sid, {}).get("pairs", [])
             k = scale(sid)
             used = {p["slot"] for p in got} | set(P["sheets"].get(sid, {}).get("skipped", []))
-            slot = next(i for i in range(3) if i not in used)
+            free = [i for i in range(3) if i not in used]
+            if not free:                       # every slot clicked or given up: the sheet is done (13 Dec fix)
+                P["sheets"][sid]["done"] = True; POINTS.write_text(json.dumps(P, indent=1)); return state(show)
+            slot = free[0]
             spare = P["sheets"].get(sid, {}).get("spare", [])
             quarter = cache[sid][3 if slot in spare else slot]
             follow = view_for(sid, quarter["box"], k, f"{sid}:{slot}", P) if show else None
