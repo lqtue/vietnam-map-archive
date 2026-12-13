@@ -374,12 +374,12 @@
       opacity 0.1s,
       background-color 0.1s;
   }
-  /* Yellow on a real hover only: a tap on a phone left it lit, the one yellow thing on the page. */
+  /* Hover is the nav links' tint, not yellow (owner, 13 Dec), and only where hover is
+     real: a tap on a phone left it lit. */
   @media (hover: hover) {
     .nav-search:hover {
       opacity: 1;
-      background: var(--color-yellow);
-      color: var(--color-text-on-yellow);
+      background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
     }
   }
   .nav-search-label {
@@ -453,8 +453,7 @@
   @media (hover: hover) {
     .nav-theme:hover {
       opacity: 1;
-      background: var(--color-yellow);
-      color: var(--color-text-on-yellow);
+      background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
     }
   }
 
