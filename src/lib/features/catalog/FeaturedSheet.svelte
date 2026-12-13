@@ -299,14 +299,15 @@
 
   /* The year is stamped on the sheet, not badged beside it: `.fs-year` and
      `.fs-tile-year` are one gesture at two sizes, and the app badge's offset
-     shadow would lift the stamp off the plate. */
+     shadow would lift the stamp off the plate. Paper, not yellow (Dec 2026):
+     yellow is kept for a control that is switched on. */
   .fs-year {
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
     font-size: var(--text-sm);
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
-    border: var(--border-thin);
+    background: var(--color-white);
+    color: var(--color-text);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     padding: 0.1rem 0.7rem;
   }
@@ -466,9 +467,9 @@
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
     font-size: var(--text-xs);
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
-    border: var(--border-thin);
+    background: var(--color-white);
+    color: var(--color-text);
+    border: var(--border-hair);
     border-radius: var(--radius-pill);
     padding: 0 0.45rem;
   }

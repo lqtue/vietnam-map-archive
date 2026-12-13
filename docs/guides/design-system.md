@@ -17,9 +17,11 @@ neo-brutalist poster it started as either.
 is because the glyph *is* the content: the favourite heart, the GPS toggle, the placeholder for a
 map with no thumbnail. Everywhere else the label already says the word.
 
-**One exception: the phone quick actions.** On a phone, /explore replaces its bottom tab row with one bar,
-"Tap to see quick actions", and a sheet of tiles (a ~20px icon over a ~13px label, at most four to a row,
-at most four groups), plus a round locate-me button at the bottom right of the map. The owner asked for
+**One exception: the phone quick actions.** On a phone, /explore replaces its bottom tab row with one bar
+(light, the header's white, 44–48px tall: "Tap to see / hide / go back to quick actions"), and a sheet of
+tiles (a ~20px icon over a ~13px label, at most four to a row, at most four groups), plus a round opacity
+button (the common droplet, filled to the level; each tap steps 100 / 75 / 50 / 25 %) at the bottom right
+of the map. The header's theme toggle (`ThemeGlyph`) is the other icon. The owner asked for
 icons there, so those two surfaces use `src/lib/ui/QuickIcon.svelte`: inline SVG line paths on a 24px grid,
 `currentColor`, 1.75 stroke, no icon library. Nothing else in the chrome takes an icon from it; a new tile
 needs a path added to that one file, not a dependency.
@@ -72,7 +74,7 @@ all clear AA for normal text.
 | `--shadow-ink` | `#63615a` | Every offset shadow. The ink thinned to ~65% over the page |
 | `--color-primary` | `#a63a2b` | The administrative overprint — CTAs, danger, errors. Use it once per screen |
 | `--color-blue` | `#2f5d78` | Ink blue — active, selected, info |
-| `--color-yellow` | `#e0b544` | Ochre — hover fills, highlights. A **light** surface: pair with `--color-text-on-yellow` |
+| `--color-yellow` | `#e0b544` | Ochre — **a control that is switched on** (a filter set, locate on). Not hover, not a label or stamp (Dec 2026). A **light** surface: pair with `--color-text-on-yellow` |
 | `--color-green` | `#3d6b4a` | Plate green — done / complete |
 | `--color-orange` | `#a85f2b` | Burnt sienna — community, warning |
 | `--color-purple` | `#5a4b80` | Indigo — the fifth thing |
@@ -126,7 +128,8 @@ else. Use them wherever a transcribed name is shown, not a generic italic.
 
 | Variable | Value | Use |
 |---|---|---|
-| `--border-thick` | `3px solid var(--color-border)` | Cards, nav, hero, structural elements |
+| `--border-hair` | `1px solid var(--color-border)` | **The default since Dec 2026:** header, menus, dropdowns, panels, the search window, map controls, inputs |
+| `--border-thick` | `3px solid var(--color-border)` | Older cards; move each to `--border-hair` when next touched |
 | `--border-thin` | `2px solid var(--color-border)` | Inline labels, progress tracks, dividers |
 | `--shadow-solid` | `6px 6px 0 var(--shadow-ink)` | Feature cards, primary CTAs |
 | `--shadow-solid-sm` | `4px 4px 0` | Smaller cards, badges |
@@ -153,8 +156,35 @@ not cover dense chrome — those are fine, but they must end in `var(--shadow-in
 system re-weights from one line. The exceptions, all deliberate: `0 0 0` (the pressed state),
 `inset` row markers, and single-axis edge rules like `0 -4px 0` which are borders drawn as shadows
 and want `--color-border`. Spacing scale: `--space-1…16` (`0.25rem` → `4rem`). Layout:
-`--nav-height: 56px` — tool pages inset from the top by this. Breakpoints: `--bp-tablet 768px`,
+`--nav-height: 56px` (46px at ≤640px) — tool pages inset from the top by this. Breakpoints: `--bp-tablet 768px`,
 `--bp-desktop 1024px` (the tool shells use a hard `900px` mobile cut-off).
+
+
+### Chrome, Dec 2026
+
+The phone and desktop polish of December 2026 (PR #145) set these; follow them on anything new.
+
+- **Thin and flat.** Chrome takes `--border-hair` and no offset shadow: the header, its dropdowns
+  (`--shadow-sm` at most), the ☰ menu, side panels, the search window, the map's floating controls.
+- **Hover is grey, on is yellow.** See Rules. Nothing turns yellow on hover or on a tap.
+  Yellow still appears in 28 older files (5 of them on hover); move each when it is next touched.
+- **Phone header:** VMA · search · ☰, 46px tall, the two buttons 34px and identical. Theme and
+  Sign in live at the top of the ☰ menu.
+- **Menu type, four steps** (`NavBar.svelte`, written beside the styles):
+
+  | Level | For | Style |
+  |---|---|---|
+  | 1 | a place to go | display, bold, `--text-base` |
+  | 2 | you (Sign in, profile) | base, semibold, `--text-sm`, `--color-primary`, no underline |
+  | 3 | a group's name | display, extrabold, `--text-xs`, capitals, muted |
+  | 4 | small print | base, regular, `--text-xs`, muted |
+
+- **Explore's map has no zoom or north buttons** and stays north up; the sheet's name bar, Share and
+  locate sit at the foot on desktop, the name bar at the top on a phone.
+- **Names match everywhere:** Open the map · Catalogue · Institutions, in the menu, the footer and
+  the search window.
+- **One home page, four screens on a phone:** the hero, Start with a city, How this works in one
+  row, a two-column band. A new section replaces one; it does not join them.
 
 ---
 
@@ -446,7 +476,10 @@ sections.
   the offscreen analysis canvas in `suggestTriage.ts`, the Google logo paths, and `ReviewSidebar`'s
   cadastral class swatches, which name what the sheet itself printed and so are data rather than
   theme.
-- `border: var(--border-thick)` on every card and structural container.
+- `border: var(--border-hair)` on chrome and controls (header, menus, panels, map buttons, inputs).
+- Hover is a grey tint, `color-mix(in srgb, var(--color-text) 7%, var(--color-white))` (or
+  `--color-bg` on the page), inside `@media (hover: hover)` so a tap on a phone leaves nothing lit.
+  The current page in a menu takes the same tint plus a 2px underline (`inset 0 -2px 0`).
 - `--font-family-display` for headings and labels; `--font-family-base` for body.
 - Left-align editorial hero content.
 - Add `class:mounted` with the `opacity: 0 → 1` fade-in on the root `.page`.
@@ -567,7 +600,7 @@ when its tool is next touched:
 | Active / in progress | `--color-blue` | `INK.blue` | current phase, selected region, hydrology |
 | Community / people | `--color-orange` | `INK.orange` | contributor cards, institutions, pending review |
 | Future | `--color-purple` | `INK.purple` | roadmap items, legend regions |
-| Hero / highlight | `--color-yellow` | `INK.yellow` | hero background, hover fill, the neatline |
+| Switched on | `--color-yellow` | `INK.yellow` | a set filter, locate on, the neatline on canvas |
 | CTA / danger | `--color-primary` | `INK.red` | primary buttons, error messages, streets |
 | Neutral | `--color-text` / `--color-bg` | `INK.ink` / `INK.paper` | body, cards, footer |
 | Hairline | `--rule` | `INK.rule` | printed rules, the tile grid |

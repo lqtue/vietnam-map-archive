@@ -282,6 +282,12 @@
             </div>
           {/each}
           <div class="sc-demo">
+            <div class="sc-box" style="border: var(--border-hair)"></div>
+            <code class="sc-code">--border-hair</code>
+            <span class="sc-hex">1px</span>
+            <span class="sc-role">Chrome and controls: header, menus, panels, map buttons</span>
+          </div>
+          <div class="sc-demo">
             <div class="sc-box" style="border: var(--border-thin)"></div>
             <code class="sc-code">--border-thin</code>
             <span class="sc-hex">2px</span>
@@ -291,7 +297,7 @@
             <div class="sc-box" style="border: var(--border-thick)"></div>
             <code class="sc-code">--border-thick</code>
             <span class="sc-hex">3px</span>
-            <span class="sc-role">Cards, nav, structural</span>
+            <span class="sc-role">Older cards, until each is next touched</span>
           </div>
         </div>
       </section>
