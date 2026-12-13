@@ -14,6 +14,13 @@ two scans is a witness that is independent of the 1st edition's catalogue and of
 as a **cell witness**: does the ground drawn on the 1st-edition sheet, placed in a given cell, match the twin there
 better than in any neighbouring cell?
 
+Links use both the frame and the name (added 13 Dec, Tuệ, before any comparison): 128 same frame and same name,
+45 same frame but a different name (spelling such as Pha-Lane / Muong Phalane, renames such as Plaine des Jarres /
+Khang Khai, and possible errors such as Kon-tum (E) / Ya Li (E), a known 2nd-edition misfile), 17 partial frame, 28 no
+twin. The test uses same-frame twins; the name is recorded as a second witness. Same frame with a different name that
+is not a spelling variant goes on a list for a person to look at (possible misfile or misprint) and, if confirmed, to
+the holder report.
+
 The step-1 links use the live 1st-edition placement, so they are only a count. The test below never uses the live
 placement to decide a cell.
 
