@@ -115,7 +115,15 @@
     </div>
   {:else if previewSrc}
     <button type="button" class="sheet-zoom-still" on:click={openZoom} disabled={!infoUrl}>
-      <img src={previewSrc} alt={title} on:error={(e) => stepDown(e, preview ?? undefined)} />
+      <!-- The largest thing above the fold, so it is fetched first (the page is the
+           landing page for a search hit). -->
+      <img
+        src={previewSrc}
+        alt={title}
+        fetchpriority="high"
+        decoding="async"
+        on:error={(e) => stepDown(e, preview ?? undefined)}
+      />
       {#if infoUrl}
         <span class="sheet-zoom-hint">{$t('Zoom into the scan')}</span>
       {/if}
