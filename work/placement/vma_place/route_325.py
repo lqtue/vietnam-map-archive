@@ -74,17 +74,24 @@ def place(s):
 CELLS = W / "cells-325.json"
 TYPED_F = W / "km-type-325/score.json"
 TYPED = json.loads(TYPED_F.read_text())["sheets"] if TYPED_F.exists() else {}
+TYPED_ODD_F = W / "km-type-odd-325/score.json"                  # docs/research/type-odd-325.md: frame values typed by a person
+TYPED_ODD = json.loads(TYPED_ODD_F.read_text())["sheets"] if TYPED_ODD_F.exists() else {}
 
 def checks(s, ok, med_ppk):
     sig = []
     if CELLS.exists():
         v = json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict", "decline")
         if v == "disagree": sig.append("S15 print contradicts catalogue cell")
-        elif v == "odd frame": sig.append("S15 odd frame (off-lattice km)")
+        elif v == "odd frame":
+            if TYPED_ODD.get(s["name"]) == "contradicts": sig.append("S15 typed print contradicts frame")
+            elif TYPED_ODD.get(s["name"]) != "fixed by typing": sig.append("S15 odd frame (off-lattice km)")
         elif v != "fixed":
             t = TYPED.get(s["name"]) if TYPED else None          # docs/research/type-cells-325.md: a person typed the corner values
             if t == "contradicts": sig.append("S15 typed print contradicts catalogue cell")
-            elif t != "fixed by typing": sig.append("S15 cell not read")
+            elif t != "fixed by typing":
+                to = TYPED_ODD.get(s["name"])
+                if to == "contradicts": sig.append("S15 typed print contradicts frame")
+                elif to != "fixed by typing": sig.append("S15 cell not read")
     if len(ok) < P["checks"]["S3_min_corners"]: return ["S3 fewer than 2 corners"]
     w_km = s["rect"]["NE"][0] - s["rect"]["NW"][0]; h_km = s["rect"]["NW"][1] - s["rect"]["SW"][1]
     pts = {c: np.array(v, float) for c, v in ok.items()}
@@ -109,7 +116,8 @@ def run(root: Path) -> Run:
                     (W / P["corners"].get("file", "corner-audit-325/audit.json"), "corners: " + P["corners"]["source"]),
                     (MAIN / "grid-325/halves.geojson", "catalogue boxes (record size)"),
                     (W / "grid-test-325/points.json", "blind points"),
-                    (TYPED_F, "corner values typed by a person (type-cells-325)")):
+                    (TYPED_F, "corner values typed by a person (type-cells-325)"),
+                    (TYPED_ODD_F, "frame values of odd sheets typed by a person (type-odd-325)")):
         R.add_input(p, role)
     from . import stage                     # PACKAGE step 4: the corner model and the cell step run as stages
     MAIN_CO = Path.home() / "Work/Projects/vietnam-map-archive"
@@ -143,7 +151,7 @@ def run(root: Path) -> Run:
             harm = dev is not None and dev > 50
         rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm)
         if sig: to_person[s["name"]] = sig
-        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {}))
+        else: placed[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), **({"cell": "typed by a person"} if TYPED.get(s["name"]) == "fixed by typing" and json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict") != "fixed" else {"cell": "frame typed by a person"} if TYPED_ODD.get(s["name"]) == "fixed by typing" else {}))
     out = Path(root) / "routing.json"
     out.write_text(json.dumps(dict(placed=placed, to_person=to_person, rows=rows, median_px_per_km=med), indent=1, ensure_ascii=False))
     R.add_output(out, "route", COMPONENT, VERSION); R.save()

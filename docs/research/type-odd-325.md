@@ -20,3 +20,14 @@ the corner values). A person's blind typing of the printed values is the indepen
   typed corners cover both of the frame's across values or both of its up values (so the frame size is read, not assumed).
 - Any typed corner that disagrees: **print contradicts the frame**, to a person.
 - Fixed sheets then go through the same frame checks as every sheet. Recorded as "frame typed by a person".
+
+## Result (13 Dec, scored once; `work/indochine-100k/km-type-odd-325/score.json`)
+- Fillers: 8 of 8 equal to the reader's values. The set is used.
+- 23 sheets: 21 fixed by typing, 1 contradicts, 1 not read.
+  - Thakhek: both west corners typed 112.5 where the frame (from the live placement) says 127.5; the east corners agree.
+    Two corners agreeing points at the live frame, not the typing: to a person, and a candidate live fix.
+  - Vientiane Ban Keun: no label at any corner.
+  - Phu-Gia prints its labels turned (up first); the either-order rule takes it.
+- Run v0.10 (`runs/indochine-100k/2026-12-13-stage-1st-v10odd`): 188 placed (150 automatic, 20 cell typed, 18 frame
+  typed), 30 to a person. Of the 21 typed-fixed, Quang Ngai stops at opposite sides and Phan-Thiet (W) and (E) at
+  shape vs record (taller sheets). The 18 new sheets sit 13-145 m from live (Van Trinh 145 m, Ban-Poung 84 m).

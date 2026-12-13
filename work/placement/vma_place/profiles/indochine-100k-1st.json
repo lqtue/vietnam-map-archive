@@ -1,7 +1,7 @@
 {
  "series": "indochine-100k-1st",
  "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
- "status": "development: v0.9 = v0.8 with the typing amendment (false-origin conversion, one look replacing a slip); 170 placed",
+ "status": "development: v0.10 = v0.9 plus frame values of 21 odd sheets typed by a person; 188 placed",
  "grid": {
   "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
   "cell_km": [

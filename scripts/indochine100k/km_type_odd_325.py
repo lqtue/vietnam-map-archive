@@ -61,8 +61,42 @@ def fetch():
     (O / "answers.json").write_text(json.dumps([dict(i=it["i"]) for it in items]))
     print("sheets", len(meta), "crops", len(items))
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] != "score":
     c = sys.argv[1]
     if c == "fetch": fetch()
     elif c == "serve":
         import km_type_325 as T; T.OUT = O; sys.argv = ["x", "serve"] + sys.argv[2:]; T.serve()
+
+def score():
+    key = json.loads((O / "key.json").read_text()); ans = {a["i"]: a for a in json.loads((O / "answers.json").read_text())}
+    meta = json.loads((O / "rule-inputs.json").read_text())
+    def two(a): return a.get("vals") if a.get("status") == "typed" and a.get("vals") and len(a["vals"]) == 2 else None
+    def close(p, q): return abs(p - q) <= 0.5
+    def agrees(v, x, y):
+        a, b = v; X, Y = abs(x), abs(y)
+        plain = (close(a, X) and close(b, Y)) or (close(a, Y) and close(b, X))
+        fo = any(close(abs(h - 1000), Y) and close(abs(w - 700), X) for h, w in ((a, b), (b, a)))
+        return plain or fo
+    fbad = []; per = {}
+    for k in key:
+        v = two(ans.get(k["i"], {}))
+        if k["kind"] == "filler":
+            if v is not None and sorted(map(abs, v)) != sorted(map(abs, k["expect"])): fbad.append((k["name"], k["corner"], v, k["expect"]))
+            continue
+        x, y = meta[k["name"]]["rect_km"][k["corner"]]
+        per.setdefault(k["name"], []).append((k["corner"], v, ans.get(k["i"], {}).get("status"), [round(x, 1), round(y, 1)],
+                                              None if v is None else agrees(v, x, y)))
+    res = {}
+    for n, cs in sorted(per.items()):
+        t = [c for c in cs if c[1] is not None]; corners = {c[0] for c in t}
+        cover = {"NW", "NE"} <= corners or {"SW", "SE"} <= corners or {"NW", "SW"} <= corners or {"NE", "SE"} <= corners
+        if len(t) < 2: res[n] = "not read"
+        elif not all(c[4] for c in t): res[n] = "contradicts"
+        elif not cover: res[n] = "not read"
+        else: res[n] = "fixed by typing"
+        print(f"{res[n]:16s} {n:22s}", [(c[0], c[1] or c[2], c[3], c[4]) for c in sorted(cs)])
+    from collections import Counter
+    out = dict(fillers_bad=fbad, sheets=res); (O / "score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(Counter(res.values()), "filler mismatches", fbad)
+
+if __name__ == "__main__" and sys.argv[1] == "score": score()
