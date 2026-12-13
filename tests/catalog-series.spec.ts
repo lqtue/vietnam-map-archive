@@ -27,7 +27,7 @@ test('geographic region filter agrees with the API and Cochinchine includes HCMC
 }) => {
   const all = await (await request.get('/api/search?include=maps&limit=5000')).json();
   const cochinchine = all.maps.find(
-    (map: { slug: string }) => map.slug === 'cochinchine-francaise'
+    (map: { slug: string }) => map.slug === '1888-cochinchine-francaise'
   );
   expect(cochinchine.regions).toContain('Hồ Chí Minh');
   for (const region of ['mekong-delta', 'red-river-delta']) {
