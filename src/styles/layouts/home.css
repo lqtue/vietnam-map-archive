@@ -46,6 +46,24 @@
   overflow: hidden;
   color: var(--color-text);
   text-align: left;
+  /* A horizontal drag moves the split; a vertical one still scrolls the page. */
+  touch-action: pan-y;
+}
+
+/* The line where 1882 meets today, at the pointer. Pinned light: it sits on a
+   photograph, which does not flip at night. */
+.home-page .hero-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--light-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--light-ink) 35%, transparent);
+  pointer-events: none;
+}
+.home-page .hero-split.is-off {
+  display: none;
 }
 
 /* The header images — two of them, stacked, the 1882 one over the modern city
@@ -275,17 +293,31 @@
   color: color-mix(in srgb, var(--color-text) 75%, transparent);
 }
 
-.home-page .hero-fade input {
-  width: 9rem;
-  /* One line instead of a bespoke thumb: the platform's slider already has the
-     keyboard behaviour and the hit target. */
+/* The range is for the keyboard only: out of sight until it has focus. */
+.home-page .hero-fade-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   accent-color: var(--color-primary);
-  cursor: pointer;
 }
-
-@media (max-width: 640px) {
-  .home-page .hero-fade input {
-    width: 6rem;
+.home-page .hero-fade-input:focus-visible {
+  position: static;
+  width: 9rem;
+  height: auto;
+  clip-path: none;
+}
+/* One hint per kind of pointer. */
+.home-page .hero-hint.is-touch {
+  display: none;
+}
+@media (hover: none) {
+  .home-page .hero-hint.is-touch {
+    display: inline;
+  }
+  .home-page .hero-hint.is-pointer {
+    display: none;
   }
 }
 

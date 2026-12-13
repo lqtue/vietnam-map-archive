@@ -94,8 +94,6 @@ export const vi: Record<string, string> = {
   'Vietnam Map Archive — old maps of Vietnam, put back in place':
     'Kho Lưu trữ Bản đồ Việt Nam — bản đồ lịch sử Việt Nam, khôi phục về đúng vị trí',
   Today: 'Hôm nay',
-  'The 1882 cadastral survey of Saigon laid over the modern city, fading between the two':
-    'Bản đồ địa chính Sài Gòn năm 1882 chồng lên thành phố hiện đại, hiệu ứng chuyển đổi giữa hai thời kỳ',
   'All sheets in this survey': 'Tất cả bản đồ trong bộ này',
   '⌘ / Ctrl + scroll to zoom · drag to move': '⌘ / Ctrl + lăn chuột để phóng to · kéo để di chuyển',
   'How much of the 1882 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1882',
@@ -585,6 +583,9 @@ export const vi: Record<string, string> = {
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
   'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
   'Open in Studio': 'Mở trong Studio',
+  'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is': 'Bản đồ địa chính Sài Gòn 1882 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
+  'Move across the picture: today on the left, 1882 on the right': 'Di chuột qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
+  'Drag across the picture: today on the left, 1882 on the right': 'Kéo ngang qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
   'Catalogue': 'Danh mục',
   'Make': 'Tạo',
   'Help the archive': 'Góp sức cho kho',

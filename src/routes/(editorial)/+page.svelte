@@ -118,6 +118,26 @@
 
   let heroTouched = false;
 
+  /**
+   * The split follows the pointer (owner, 13 Dec: "rather than slider, track using
+   * cursor position"): today's city left of it, the 1882 sheet right of it. A mouse
+   * moves it by hovering; a finger by dragging across (the header is `pan-y`, so a
+   * vertical swipe still scrolls). The first move ends the demo sweep for good.
+   */
+  let heroEl: HTMLElement;
+  function trackHero(e: PointerEvent) {
+    if (!heroEl) return;
+    const box = heroEl.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+    heroTouched = true;
+    heroSheet = 1 - x;
+  }
+  /** The header stays a plain landmark: the move listener rides on an action, not a handler. */
+  function followPointer(node: HTMLElement) {
+    node.addEventListener('pointermove', trackHero);
+    return { destroy: () => node.removeEventListener('pointermove', trackHero) };
+  }
+
   function sweepHeroSlider(): (() => void) | undefined {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -333,7 +353,7 @@
 </svelte:head>
 
 <div class="page home-page">
-  <header class="hero">
+  <header class="hero" bind:this={heroEl} use:followPointer>
     <!-- Two stills of one frame, the slider below fading between them. The
          city sits underneath and only shows as the sheet comes off it, so it
          is `low` priority — the sheet is the LCP element and nothing else on
@@ -347,7 +367,7 @@
       class="hero-stills"
       role="img"
       aria-label={$t(
-        'The 1882 cadastral survey of Saigon laid over the modern city, fading between the two'
+        'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is'
       )}
     >
       <img
@@ -371,8 +391,14 @@
         height="900"
         fetchpriority="high"
         decoding="async"
-        style:opacity={heroSheet}
+        style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
       />
+      <div
+        class="hero-split"
+        class:is-off={heroSheet > 0.995 || heroSheet < 0.005}
+        style:left="{(1 - heroSheet) * 100}%"
+        aria-hidden="true"
+      ></div>
     </div>
     <div class="hero-still-scrim" aria-hidden="true"></div>
     <!-- The imagery is on screen whenever the slider is off 1882, so its
@@ -416,9 +442,17 @@
            the left edge with the title and the field by layout rather than by
            a matching `clamp()`. Two images and an opacity — no map, no
            JavaScript beyond the bind. -->
+      <!-- The pointer is the control now; the range stays for the keyboard
+           (hidden until it has focus) and says what the picture does. -->
       <label class="hero-fade">
-        <span>{$t('Today')}</span>
+        <span class="hero-hint is-pointer"
+          >{$t('Move across the picture: today on the left, 1882 on the right')}</span
+        >
+        <span class="hero-hint is-touch"
+          >{$t('Drag across the picture: today on the left, 1882 on the right')}</span
+        >
         <input
+          class="hero-fade-input"
           type="range"
           min="0"
           max="1"
@@ -428,7 +462,6 @@
           on:keydown={() => (heroTouched = true)}
           aria-label={$t('How much of the 1882 sheet to show')}
         />
-        <span>1882</span>
       </label>
     </div>
   </header>
