@@ -100,7 +100,7 @@ Today the 2nd edition writes reasons such as `S7 …`, `S12 …`, `S10 …` and 
 
 - `cli.py`: keep `run-561` as an alias for `run --series indochine-100k-2nd`.
 - Remove dead code left in the two route modules after phase A (anything no longer called).
-- Update `PACKAGE.md` (add "one runner" as done) and `ARCHITECTURE.md` §2b (one stage order; the table above).
+- Update `ARCHITECTURE.md` §3.1 and §6 (one runner done).
 - Rerun both editions; `cmp` against the phase-B runs: byte-identical. `verify --all` passes.
 - Commit: "vma_place: tidy after unifying runners".
 
