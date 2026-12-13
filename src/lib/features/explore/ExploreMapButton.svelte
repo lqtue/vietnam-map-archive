@@ -13,6 +13,8 @@
   export let icon: 'share' | 'locate' = 'share';
   /** Which button in the column: 0 sits under the north button, 1 under that. */
   export let row = 0;
+  /** Stack from the foot of the map (desktop, owner 13 Dec), above the attribution. */
+  export let bottom = false;
   /** A toggle that is on (location tracking). */
   export let pressed: boolean | undefined = undefined;
 </script>
@@ -21,6 +23,7 @@
   type="button"
   class="map-btn"
   class:is-on={pressed}
+  class:bottom
   style:--row={row}
   aria-label={label}
   aria-pressed={pressed}
@@ -50,6 +53,10 @@
     border: var(--border-thin);
     border-radius: 50%;
     cursor: pointer;
+  }
+  .map-btn.bottom {
+    top: auto;
+    bottom: calc(2.25rem + var(--row, 0) * (36px + 0.5rem));
   }
   .map-btn:hover {
     background: var(--sb-row-hover);

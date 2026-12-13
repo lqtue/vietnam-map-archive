@@ -35,13 +35,15 @@
   /** True once the place's sheets are known, so a missing neighbour means "end", not "not yet".
    *  Before that both arrows show and the first tap asks (no lookup on arrival, owner 13 Dec). */
   export let known = false;
+  /** Desktop: the bar sits at the foot of the map, above the scale line (owner, 13 Dec). */
+  export let bottom = false;
 
   /** The full name, for labels a screen reader or a hover reads; the short one is only the pill. */
   const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
 </script>
 
 {#if seriesName}
-  <div class="badge-row">
+  <div class="badge-row" class:bottom>
     <div class="badge" role="group" aria-label={$t('Series on the map')}>
       <button
         type="button"
@@ -56,7 +58,7 @@
     </div>
   </div>
 {:else if map}
-  <div class="badge-row">
+  <div class="badge-row" class:bottom>
     <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
       {#if !known || previous || next}
         <button
@@ -105,6 +107,10 @@
     display: flex;
     justify-content: center;
     pointer-events: none;
+  }
+  .badge-row.bottom {
+    top: auto;
+    bottom: 2.25rem;
   }
   .badge {
     pointer-events: auto;

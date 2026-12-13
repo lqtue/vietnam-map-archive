@@ -1266,6 +1266,7 @@
           activeAllmapsId={sideAlt?.ref.allmapsId ?? ''}
         />
         <SheetBadge
+          bottom={!isMobile}
           map={sideAltMap}
           previous={sideSteps.previous}
           next={sideSteps.next}
@@ -1284,9 +1285,11 @@
         <LinkCopiedPill label={$t('Link copied')} />
       {/if}
       {#if !isMobile}
-        <ExploreMapButton label={$t('Share')} on:click={() => void shareView()} />
+        <!-- Desktop: Share, Your location and the year bar sit at the foot of the map (owner, 13 Dec). -->
+        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={() => void shareView()} />
         <ExploreMapButton
-          row={1}
+          bottom
+          row={0}
           icon="locate"
           label={$t('Your location')}
           pressed={gpsActive}
@@ -1295,14 +1298,14 @@
       {/if}
       {#if seriesZoomPrompt}
         <PlaceMapsHint
-          below={barShown}
+          below={barShown && isMobile}
           label={$t('Zoom in to see the sheets')}
           on:open={zoomIntoSeries}
           on:dismiss={() => (seriesHintHidden = true)}
         />
       {:else if showHint && !topSeries}
         <PlaceMapsHint
-          below={barShown}
+          below={barShown && isMobile}
           label={hintZoomedOut ? $t('Zoom in to find maps') : $t('Find maps here')}
           on:open={openHint}
           on:dismiss={hideHint}
@@ -1311,6 +1314,7 @@
       <SheetBadge
         seriesName={topSeries?.ref.name ?? null}
         on:series={openSeriesDetails}
+        bottom={!isMobile}
         map={topSeries || !topSheetReadable ? null : activeOverlayMap}
         previous={placeSteps.previous}
         next={placeSteps.next}
