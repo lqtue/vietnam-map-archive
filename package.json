@@ -1,7 +1,7 @@
 {
   "name": "vietnam-map-archive",
   "private": true,
-  "version": "7.5.0",
+  "version": "7.6.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
