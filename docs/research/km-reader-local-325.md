@@ -329,3 +329,19 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
   graduated bars, no figures). Of 50 mirror-zone corners, none has a latitude label read at the right place. Not wired.
   Most "sign zone" sheets fail on the other row's value printed without a readable K (e.g. Ron (E): "100" at NE), so
   the K re-read (v13) is the fix for them too.
+
+## Reader v13: a tight second read for labels whose K was missed (rule, 13 Dec, written before any v13 number; Tuệ: "do both")
+- **Why.** On about 15 stopped sheets the km value is printed with its K, but the OCR returns the bare number
+  (e.g. "450"); the reader ignores bare numbers on purpose (they let wrong cells through in v3).
+- **Second read.** Same frozen OCR (PP-OCRv5 server, corner-km-v1 settings, Colab T4). Pass 1 repeats the frozen read
+  only to get boxes. Every box whose text is a bare number (`^\.?\d{1,3}([.,]5)?$`) is cut again from the same
+  rotated, upscaled image, widened by 0.3 box heights left, 1.5 right, 1.0 above and 0.4 below (the K sits to the
+  right and above), enlarged 2x, and read once more. Its texts are added to the corner's texts.
+- **Amended before any v13 number** (a two-crop test of the worker on Son-Tây (W) showed the tight read returns the
+  K as its own token: "450", "K"): the worker keeps each box's tight texts together, and a box counts as "<number>K"
+  when its tight texts contain the same number and a separate token that is K, k or a strict K look-alike glyph.
+- **Rule.** v13 = v11 (with the sibling up value) on the corner texts plus these "<number>K" tokens. Nothing else changes: a
+  value still counts only with its K or a strict K look-alike.
+- **Check (bar of v10/v11).** Tight texts are made for every crop the checks use (typed sets and the run's four
+  corners, 1,260 crops). `km_plant10` logic on the typed sets and the run (12 shifts) and the sibling + W/E swap plants.
+  **Pass:** 0 planted cells fixed and 0 typed values contradicted. **Use:** only if it passes; development evidence.
