@@ -356,3 +356,7 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
   is added, and so is the separate-K join. Every tight-derived value must lie on the km lattice (37.5 km across, 50 km
   up), so tight reads can confirm a value but never raise the odd-frame signal.
 - Same checks and bar as v13 (0 planted cells, 0 contradictions, 0 sibling/swap plants).
+- **v13b result (run once, 13 Dec): FAIL, not used.** One planted cell fixed on the run (Borikhane (E), one cell east;
+  a false-origin sheet) and the same sheet in the development set; one more through the sibling plants. It would have
+  fixed 164 of 196 (v11: 157) but turns 1 more sheet into a disagreement. Stopping here on the K re-read: a further
+  version would be tuned on the same sheets. The cell step stays reader v11 (run v0.7, 150 placed).
