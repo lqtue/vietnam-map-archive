@@ -2,9 +2,9 @@
  "fillers_bad": 0,
  "sheets": {
   "Ban Sot (E)": "fixed by typing",
-  "Battambang (W)": "contradicts",
-  "Borikhane (E)": "contradicts",
-  "Borikhane (W)": "contradicts",
+  "Battambang (W)": "fixed by typing",
+  "Borikhane (E)": "fixed by typing",
+  "Borikhane (W)": "fixed by typing",
   "Cao - Bang (W)": "fixed by typing",
   "Ha- Giang (E)": "fixed by typing",
   "Huong Khé (E)": "fixed by typing",
@@ -27,6 +27,7 @@
   "Stung - Treng (W)": "fixed by typing",
   "Tchépone (E)": "fixed by typing",
   "Tchépone (W)": "fixed by typing",
-  "Viêt - Trì (W)": "contradicts"
- }
+  "Viêt - Trì (W)": "fixed by typing"
+ },
+ "amended": "13 Dec after the result: false-origin conversion; Claude's look for Viêt-Trì (W) SW"
 }

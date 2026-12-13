@@ -7,7 +7,7 @@
   }
  },
  "indochine-100k-1st": {
-  "reference": "runs/indochine-100k/2026-12-13-stage-1st-v8typed",
+  "reference": "runs/indochine-100k/2026-12-13-stage-1st-v9",
   "gate": "route-325",
   "gate_kwargs": {}
  }

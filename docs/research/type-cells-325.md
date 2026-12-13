@@ -28,3 +28,14 @@ set `work/indochine-100k/km-type-325/` (64 crops: 54 sample, 10 filler; local on
 - Run v0.8 (`runs/indochine-100k/2026-12-13-stage-1st-v8typed`): 167 placed (17 with the cell typed by a person;
   Ban Sot (E), Cao-Bang (W), Kompong-Cham (W) are typed-fixed but stop at frame checks), 51 to a person. The 17 sit
   11-97 m from the live placement (right cells). No sheet lost its placement.
+
+## Amendment after the result (13 Dec, Tuệ: "ok", after Claude's look at the six crops)
+- Viêt-Trì (W) SW: the crop reads "75 K" and "450 K." (sideways); typed 540 was a slip. Claude's look replaces it.
+- False-origin sheets print the labels turned: the vertical label is constant along an edge (across), the horizontal
+  label changes by 50 km from corner to corner (up). Converted: up = horizontal - 1000, across = |vertical - 700|.
+  Borikhane (W), Borikhane (E) and Battambang (W) then agree with the catalogue at every typed corner. Battambang (W)
+  added to the profile's false-origin list (it held only Battambang (E)). Scorer: `scripts/indochine100k/km_type_score_325.py`.
+- Result: 24 fixed by typing, 2 contradict (Kralanh (W), Pnom Koulen (E): real misfiles), 1 not read (Ron (W)).
+- Run v0.9 (`runs/indochine-100k/2026-12-13-stage-1st-v9`): 170 placed (20 with the cell typed by a person), 48 to a
+  person; new: Battambang (W), Borikhane (E), Borikhane (W), 23-49 m from live; Viêt-Trì (W) now stops only at the
+  opposite-sides check (paper stretch). Gate (blind harm test): pass.
