@@ -59,7 +59,11 @@ for (const [total, mobile] of [
       });
     });
     await page.goto('/explore');
-    if (mobile) await page.getByRole('button', { name: 'Browse', exact: true }).click();
+    // Phones reach the list through the quick-actions sheet's "Browse all" tile.
+    if (mobile) {
+      await page.getByRole('button', { name: /Tap to see quick actions/ }).click();
+      await page.getByRole('button', { name: 'Browse all' }).click();
+    }
     const browse = page.locator(mobile ? '[data-tour="browse-mobile"]' : 'aside.sb-rail');
     await expect(browse.getByText(`${total} maps`, { exact: true })).toBeVisible();
     await expect(browse.locator('.amr tbody tr')).toHaveCount(60);

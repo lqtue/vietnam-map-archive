@@ -297,7 +297,8 @@ test('"Open in map" actually puts the survey on the map', async ({ page }) => {
      must not raise the welcome chooser. It is a modal, so if it came back this
      line would fail on it rather than on the layer. */
   await expect(page).toHaveURL(/\/explore/);
-  await expect(page.getByRole('button', { name })).toBeVisible({ timeout: 20000 });
+  // The Layers row and Explore's top bar both name the survey; either proves it.
+  await expect(page.getByRole('button', { name }).first()).toBeVisible({ timeout: 20000 });
 });
 
 test('a series page opens its survey alone, clearing a previously selected survey', async ({

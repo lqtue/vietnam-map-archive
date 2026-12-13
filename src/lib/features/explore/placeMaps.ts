@@ -45,7 +45,7 @@ export function bboxCentre(b: Bbox): [number, number] {
 /**
  * Keep the sheets that cover the same place as `current`, oldest first.
  * `current` stays in the list (the stepper needs its position). With no
- * `current` (a spot, not a sheet) only stand-alone plans are kept.
+ * `current` (a spot, not a sheet) city plans and series sheets are kept.
  */
 export function narrowToPlace(rows: MapListItem[], current: MapListItem | null): MapListItem[] {
   const own = sheetBbox(current);
@@ -54,7 +54,9 @@ export function narrowToPlace(rows: MapListItem[], current: MapListItem | null):
     if (current && row.id === current.id) return true;
     const box = sheetBbox(row);
     if (!box) return false;
-    if (!ownArea) return !row.series_key && area(box) < CITY_MAX_AREA;
+    // A bare spot: the plans of a city and the series sheets that cover it (a
+    // series is many maps, owner 13 Dec); only a whole-country general map drops.
+    if (!ownArea) return !!row.series_key || area(box) < CITY_MAX_AREA;
     const ratio = area(box) / ownArea;
     if (ratio < 1 / SMALLER || ratio > LARGER) return false;
     return !row.series_key || ratio <= SURVEY_LARGER || !!current?.series_key;

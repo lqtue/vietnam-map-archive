@@ -26,13 +26,13 @@ test('a plan keeps plans of its own size and drops regional maps and big survey 
   ]);
 });
 
-test('with no sheet open only stand-alone plans of a city count', () => {
+test('with no sheet open, city plans and series sheets count; a country map does not', () => {
   const rows = [
     sheet('plan', 1923, 0.2),
     sheet('survey', 1943, 0.2, 'indochine'),
     sheet('country', 1888, 20),
   ];
-  expect(narrowToPlace(rows, null).map((m) => m.id)).toEqual(['plan']);
+  expect(narrowToPlace(rows, null).map((m) => m.id)).toEqual(['plan', 'survey']);
 });
 
 test('neighbours are the dated sheets either side, null at the ends', () => {

@@ -239,15 +239,24 @@
   const place = createPlaceMaps();
   onDestroy(place.destroy);
   let placeFor = '';
+  // Back on the sheet after a look elsewhere: follow it again, so the year
+  // steps return.
+  $: if (
+    mounted &&
+    activeOverlayMap &&
+    onTopSheet &&
+    !$place.loading &&
+    !$place.failed &&
+    !$place.maps.some((m) => m.id === activeOverlayMap?.id)
+  )
+    placeFor = '';
   $: if (mounted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
     placeFor = activeOverlayMap.id;
     if (!get(place).maps.some((m) => m.id === activeOverlayMap?.id)) place.load(activeOverlayMap);
   }
-  $: if (mounted && !activeOverlayMapId && !hasDeeplink && (!isMobile || openDrawer === 'browse')) {
-    placeFor = '';
-    const { lng, lat } = get(mapStore);
-    place.loadAt([lng, lat]);
-  }
+  // With no sheet open there is no place to follow: the archive is asked only
+  // when the reader asks (the "Maps of this place" tile, the "Find maps here"
+  // pill), never on arrival (owner, 13 Dec: no lookups nobody asked for).
   $: placeSheets = $place.maps;
   $: placeKnown = !!activeOverlayMapId && placeSheets.some((m) => m.id === activeOverlayMapId);
   // Neighbours that also hold the spot the reader is looking at, not just the
@@ -303,6 +312,7 @@
     isMobile &&
     openDrawer === 'none' &&
     (!onTopSheet || !topSheetReadable) &&
+    !seriesCoversCentre &&
     (hintZoomedOut ? !zoomHintHidden : !hintHidden.has(hintKey));
   function openHint() {
     const { lng, lat } = get(mapStore);
@@ -327,6 +337,15 @@
     (o) => o.visible && o.ref.kind === 'series' && $seriesOverviewIds.includes(o.id)
   );
   $: seriesZoomPrompt = mounted && seriesOutlined && !seriesHintHidden;
+  // A shown series whose area holds the screen centre: the ground has maps, so
+  // "Zoom in to find maps" / "Find maps here" would contradict it (owner, 13 Dec:
+  // the pills chained series -> find maps -> "no maps" over a series).
+  $: seriesCoversCentre = $layersStore.overlays.some(
+    (o) =>
+      o.visible &&
+      o.ref.kind === 'series' &&
+      bboxContainsPoint(o.ref.bounds, $mapStore.lng, $mapStore.lat)
+  );
   function zoomIntoSeries() {
     mapStore.setView({ zoom: get(mapStore).zoom + 2 });
   }
@@ -631,6 +650,13 @@
   function openBrowse(target: BrowseTarget) {
     browseView = target;
     if (target === 'saved') void loadSaved();
+    // Off the open sheet (or with none), "this place" is where the reader is
+    // looking, not where the sheet is.
+    if (target === 'place' && (!activeOverlayMapId || !onTopSheet)) {
+      placeFor = '';
+      const { lng, lat } = get(mapStore);
+      place.loadAt([lng, lat]);
+    }
     // One scroller serves every list: a new tile starts at the top of its own,
     // once the new list is in the page (before that the old height holds the offset).
     void tick().then(() => {
