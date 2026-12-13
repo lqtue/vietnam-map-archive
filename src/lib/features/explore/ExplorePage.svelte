@@ -57,15 +57,22 @@
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
+  import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
   import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
-  import { createPlaceMaps, neighbours } from '$lib/features/explore/placeMaps';
+  import {
+    createPlaceMaps,
+    neighbours,
+    placeKey,
+    sheetBbox,
+  } from '$lib/features/explore/placeMaps';
   import ExploreTour, { shouldShowTour } from '$lib/features/explore/ExploreTour.svelte';
   import type { MapListItem } from '$lib/data/maps/types';
   import {
     SAIGON_CENTER,
     SAIGON_DEFAULT_ZOOM,
+    bboxContainsPoint,
     type ResolvedMap,
   } from '$lib/features/explore/spatialLookup';
   import { createExploreRuntime } from './exploreRuntime';
@@ -227,6 +234,47 @@
   $: placeSteps = placeKnown
     ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
+
+  // ── Phone: "N maps of this place" where no open sheet reaches ──
+  // The reader pans off the sheet (or has none) onto ground the archive holds
+  // maps of: a small pill offers the list, and never opens it by itself
+  // (owner, 13 Dec). One lookup per ~1 km cell once the camera rests; × hides
+  // it for that cell. City zoom and up only, so a country-wide view stays quiet.
+  const HINT_MIN_ZOOM = 12;
+  const HINT_WAIT_MS = 700;
+  const here = createPlaceMaps();
+  onDestroy(here.destroy);
+  let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => clearTimeout(hintTimer));
+  let hintAt: [number, number] | null = null;
+  let hintHidden = new Set<string>();
+  $: onTopSheet = (() => {
+    const box = sheetBbox(activeOverlayMap);
+    return !!box && bboxContainsPoint(box, $mapStore.lng, $mapStore.lat);
+  })();
+  $: hintWanted =
+    mounted && isMobile && openDrawer === 'none' && $mapStore.zoom >= HINT_MIN_ZOOM && !onTopSheet;
+  $: scheduleHint(hintWanted, $mapStore.lng, $mapStore.lat);
+  function scheduleHint(wanted: boolean, lng: number, lat: number) {
+    clearTimeout(hintTimer);
+    if (!wanted) return;
+    hintTimer = setTimeout(() => {
+      hintAt = [lng, lat];
+      here.loadAt(hintAt);
+    }, HINT_WAIT_MS);
+  }
+  $: stackIds = new Set(sheetOverlays.map((o) => o.ref.mapId));
+  $: hintCount = $here.maps.filter((m) => !stackIds.has(m.id)).length;
+  $: showHint =
+    hintWanted && !!hintAt && hintCount > 0 && !$here.loading && !hintHidden.has(placeKey(hintAt));
+  function openHint() {
+    if (!hintAt) return;
+    place.loadAt(hintAt);
+    openBrowse('place');
+  }
+  function hideHint() {
+    if (hintAt) hintHidden = new Set([...hintHidden, placeKey(hintAt)]);
+  }
 
   /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
   function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
@@ -412,6 +460,18 @@
       privacy?.ask();
     }
   }
+  /** A Find maps tile: the Browse pane, showing only that tile's list. */
+  function openBrowse(target: BrowseTarget) {
+    browseView = target;
+    // One scroller serves every list: a new tile starts at the top of its own,
+    // once the new list is in the page (before that the old height holds the offset).
+    void tick().then(() => {
+      const pane = document.querySelector<HTMLElement>('[data-tour="browse-mobile"]');
+      if (pane) pane.scrollTop = 0;
+      if (pane?.parentElement) pane.parentElement.scrollTop = 0;
+    });
+    void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
+  }
   $: quickGroups = buildQuickGroups({
     l: {
       find: $t('Find maps'),
@@ -434,17 +494,7 @@
     },
     hasSheet: !!inspectionMapId,
     hasStack: stackCount > 0,
-    browse: (target) => {
-      browseView = target;
-      // One scroller serves every list: a new tile starts at the top of its own,
-      // once the new list is in the page (before that the old height holds the offset).
-      void tick().then(() => {
-        const pane = document.querySelector<HTMLElement>('[data-tour="browse-mobile"]');
-        if (pane) pane.scrollTop = 0;
-        if (pane?.parentElement) pane.parentElement.scrollTop = 0;
-      });
-      void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
-    },
+    browse: openBrowse,
     sheetTab: openSheetTab,
     layers: () => void openPane('layers'),
     sheetPage: () => void goto(`/catalog/${sheetRef()}`),
@@ -896,6 +946,14 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      {#if showHint}
+        <PlaceMapsHint
+          count={hintCount}
+          below={!!activeOverlayMap}
+          on:open={openHint}
+          on:dismiss={hideHint}
+        />
+      {/if}
       <SheetBadge
         map={activeOverlayMap}
         previous={placeSteps.previous}

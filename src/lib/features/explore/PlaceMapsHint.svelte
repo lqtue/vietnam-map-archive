@@ -1,0 +1,98 @@
+<!--
+  PlaceMapsHint.svelte — a small pill at the top of the phone map: "5 maps of
+  this place", shown when the reader has moved to ground no open sheet covers
+  and the archive holds maps of it. Tapping the words opens "Maps of this
+  place"; × hides it for that spot. It never opens anything by itself (owner,
+  13 Dec: people pan to look around and should not be pushed to load maps).
+
+  The caller decides when it shows; this file only draws it.
+-->
+<script lang="ts">
+  import { createEventDispatcher } from 'svelte';
+  import { t } from '$lib/core/i18n';
+
+  export let count: number;
+  /** Sit below the year bar when it is showing. */
+  export let below = false;
+
+  const dispatch = createEventDispatcher<{ open: void; dismiss: void }>();
+</script>
+
+<div class="hint-row" class:below>
+  <div class="hint" role="status">
+    <button type="button" class="open" on:click={() => dispatch('open')}>
+      {count === 1 ? $t('1 map of this place') : $t('{N} maps of this place', { N: count })}
+      <span class="go" aria-hidden="true">›</span>
+    </button>
+    <button
+      type="button"
+      class="x"
+      aria-label={$t('Hide')}
+      title={$t('Hide')}
+      on:click={() => dispatch('dismiss')}>×</button
+    >
+  </div>
+</div>
+
+<style>
+  .hint-row {
+    position: absolute;
+    top: 0.75rem;
+    left: 4rem;
+    right: 4rem;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .hint-row.below {
+    top: calc(0.75rem + 44px + 0.5rem);
+  }
+  .hint {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    height: 36px;
+    background: var(--sb-card-bg);
+    color: var(--sb-text);
+    border: var(--border-thin);
+    border-radius: 18px;
+    font-size: var(--text-sm);
+  }
+  .open {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    height: 100%;
+    padding: 0 0.25rem 0 0.8rem;
+    background: transparent;
+    color: inherit;
+    border: none;
+    font: inherit;
+    font-weight: var(--font-semibold);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .go {
+    color: var(--sb-text-muted);
+  }
+  .x {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    color: var(--sb-text-muted);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .open:focus-visible,
+  .x:focus-visible {
+    outline: 2px solid var(--sb-accent);
+  }
+</style>
