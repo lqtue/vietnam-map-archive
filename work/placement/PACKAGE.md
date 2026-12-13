@@ -2,28 +2,24 @@
 
 Goal (Tuệ, 12 Dec: "prepare to package all"): one package that runs a French series from scans to placements and a list for a person. Today it does not. `vma-place run --series <name>` runs the routing and placement, but it **reads the cached output of separate scripts**. This file lists what is in the package, what is not, and the order for bringing each piece in. The design is in `ARCHITECTURE.md` and the work list in `COMPONENTS.md`.
 
-## What the package holds now
+## What the package holds now (13 Dec)
 | Part | File | State |
 |---|---|---|
-| Command line, series list, profiles | `cli.py`, `series.py`, `profiles/*.json` | done: 2 profiles (1st and 2nd edition) |
-| Run record and `verify` | `record.py` | done: every run reproduces its gates |
-| 2nd-edition routing and placement | `route_561.py` | done; reads cached flagger and corner outputs |
-| 2nd-edition warnings (steps 5, 6) | `warnings_561.py`, `joins.py` | wired as warnings; join check fails its own test |
-| 1st-edition routing and placement | `route_325.py` | development (v0.2): places 66, routes 152 |
-| 1st-edition cell step | `cell_325.py` | reader v5 on GPU texts (development) |
-| Writer | `writer.py` | builds annotations in memory; writes nothing to the site |
+| Command line, series list, profiles | `cli.py`, `series.py`, `profiles/*.json` | 2 profiles (1st and 2nd edition) |
+| Stage interface, tile fetcher, OCR switch | `stage.py`, `trace.py`, `tiles.py`, `ocr.py`, `ocr_worker.py` | steps 1-3 done |
+| Run record, `verify`, `verify --all` | `record.py`, `check_all.py` | every run reproduces its gates; both series pass |
+| 2nd edition | `route_561.py`, `warnings_561.py`, `joins.py` | 12 stages from the grid trial to placement; 314 placed, 33 to a person; gate passes |
+| 1st edition | `route_325.py`, `cell_325.py` | stages: corner finder v2, cell reader v11, the two typing scorers; 188 placed (150 automatic, 38 from a person's typed values), 30 to a person; gate = blind harm test, passes |
+| Writer | `writer.py` | annotations to a folder; nothing to the site |
 
-## What still lives outside, as cached files the runners read
-| Stage | Script(s) now | Cached output read | Tested? |
-|---|---|---|---|
-| Margin and diagram reader (scout) | `scripts/placement/margin_*`, `diagram_*` | `margin-reads-561.json`, `diagram-box-reads-561.json` | diagram: 26 right, 0 wrong of 40 |
-| Corner finder (2nd edition) | `scripts/indochine100k/corners_all_561.py`, `refine_corner_561.py` | `corners-refined-all-561.json`, `grid-trial-561-refined.json` | 1 of 77 wrong |
-| Corner finder (1st edition) | `corner-audit-325` scripts | `corner-audit-325/audit.json` | 45% of corners answered |
-| Tick reader | `scripts/indochine100k/tick_*` | `tick-v3-all/accepts.json` | 0 of 299 wrong |
-| Flagger (2nd edition) | `scripts/placement/flag7_561.py` | `flag7-561.json` | held-out 19 of 21, 3.7% false flags |
-| Relief match | `terrain_fit_561.py`, `terrain_pool_561.py` | relief pool files | 127 of 131 accepted |
-| OCR on Colab | `km-cells-325/gpu/job.py` run by hand | `gpu/texts-gpu.json` | GPU reads as CPU on typed crops |
-| Tile fetching | each script fetches its own crops | crop folders | no shared cache, no per-step log |
+**Saved inputs that are not stages (by design):** the catalogue, the scans (tile cache), a person's answers (typing pages,
+blind clicks), and the 2nd edition's margin reads (same content, different key order; Tuệ's call).
+**Human steps** (a page, then a scorer stage): corner-value typing (`km_type_325.py`, `km_type_odd_325.py`), the
+blind harm test (`harm_test_325.py`). Their rules are in `docs/research/type-cells-325.md`, `type-odd-325.md`,
+`harm-test-325.md`.
+
+**How to run a series:** `PYTHONPATH=work/placement:scripts/indochine100k python3 -m vma_place.cli run --series <name> <run dir>`,
+then `... gate <gate> --run <run dir>`; `... verify --all` reruns both series and checks them against `references.json`.
 
 ## Done (12 Dec)
 - **Step 1, one stage interface: passes.** `stage.py` runs each script under `trace.py`, which logs every file the script reads (data and its own code). The cache entry holds those reads and the outputs with their sha256; a rerun skips the script when nothing changed. Gate: the 2nd-edition run through stages gives routing and warnings byte-identical to `runs/indochine-100k/2026-12-12-profile-2nd`; the second run took both stages from the cache; gate route-561 passes and `verify` reproduces it (`runs/indochine-100k/2026-12-12-stage-2nd`, 25ee04fa).
@@ -35,7 +31,10 @@ Goal (Tuệ, 12 Dec: "prepare to package all"): one package that runs a French s
 - **Step 3, one OCR switch: built; CPU half checked.** `ocr.read(images, settings, device)` with `cpu` or `colab` runs one worker file (`ocr_worker.py`) with the frozen settings `corner-km-v1` (server models, x3, autocontrast + sharpen, 0/90/270). Texts are cached per image and per device. Check: the CPU path reproduced 8 of 8 saved texts of the v3 test exactly; a second call read the cache. **Colab half: passes (13 Dec):** 40 cell crops drawn at random (seed 7), read on a fresh T4 through `ocr.read(..., device='colab')`: 40 of 40 texts identical to `texts-gpu.json`; 9.5 min wall, most of it setup; the VM stopped itself.
 - **Step 4, 1st edition: the corner model (finder v2) and the cell step (reader v10 on four corners) are stages.** The model's training labels moved from the scratchpad to `corner-audit-325/model-v2/train-data/` (git-ignored); stages can name their Python (the model runs in `.venv-train`). Run `runs/indochine-100k/2026-12-12-stage-1st`: corners, cells and routing byte-identical to run v0.6; first run 10 min on CPU (peak 0.95 GB), rerun 1.5 s from the cache; `verify` reproduces. Both series are now packaged from their first stage that reads a scan.
 - **Step 4, 2nd edition upstream (done 13 Dec):** `tools/repro_561.py` rebuilt each producer the flagger reads from scratch and compared bytes (`repro-561.json`). Byte-identical and now stages in `route_561.run`: grid ruler, tick reader v3 (5,319 crops, 14.5 min), relief fit (2 shards, 22 min each), diagram box reader + split (one stage, `diagram_boxes_chain_561.py`, ~20 min), diagram fit, misfiling check 3. Run `runs/indochine-100k/2026-12-13-stage-2nd-v4`: routing and warnings identical to v3, gate passes (314 placed, 33 to a person), verify ok, a rerun takes all 12 stages from the cache; `verify --all` both ok. **Not a stage:** the margin reads (margin_read + diagram_read on 20 sheets + diagram_cells) reproduce in content but not in bytes (key order), so the flagger reads the saved file; making them a stage needs a content-equal check instead of a byte check (Tuệ's call).
-- Left: the tick, margin, diagram and relief stages of the 2nd edition; step 5 (Tonkin 1:25k profile).
+- **1st edition, 13 Dec:** cell reader v11 (sibling half supplies the up value), typing of the unread corner values (20 sheets)
+  and of the odd sheets' frames (18 sheets) as scorer stages; the gate now uses the blind harm test (Tuệ's yes). Run
+  `runs/indochine-100k/2026-12-13-stage-1st-v10b`: 188 placed, 30 to a person; routing and typing scores reproduce byte for byte.
+- Left: step 5 (Tonkin 1:25k profile); the margin reads (content check, Tuệ's call).
 
 ## Order of work (each step has a gate: same output as the cached file, byte for byte or to the stated tolerance)
 1. **One stage interface.** Each stage is a function `(sheet, inputs, profile) -> output + record`. Its cache is keyed by a hash of its inputs and its version. Gate: the 2nd-edition run gives identical routing when the runners read through this interface.
@@ -51,6 +50,6 @@ Goal (Tuệ, 12 Dec: "prepare to package all"): one package that runs a French s
 - Any step that changes a frozen cut-off or reader: it becomes a new version with its own test.
 
 ## Open, not packaging
-- 1st edition: the harm definition (needs fresh blind ground clicks).
+- 1st edition: done 13 Dec (blind harm test, pass). The 38 typed sheets are not covered by it.
 - 2nd edition: the join check fails its own test (warning only).
 - Readers v5 and the flagger need their fresh test on the next series.
