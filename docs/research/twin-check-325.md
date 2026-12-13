@@ -115,3 +115,17 @@ every neighbour. The signal is strong, but the fix was made after the result, so
 - **Pass:** 0 planted cells confirmed; typed cells contradicted <= 1; confirmed >= 70% of the set. **Kill:** any
   planted cell confirmed, or >= 3 typed cells contradicted. Contradicted typed sheets go to a person.
 - Also reported, not scored: what the twin says on the 12 sheets stopped at the cell checks.
+
+### Fresh test result (13 Dec, scored once; `work/indochine-100k/twin-check-325-fresh.json`): **pass**
+
+| | Result | Bar |
+|---|---|---|
+| Typed sheets with a usable twin | 18 of 38 (the odd sheets have none) | |
+| Typed cells confirmed | **15 of 18 (83%)**; 3 no answer (Ban-Poung, Mon-Cay (E), Van Trinh) | >= 70% |
+| Typed cells contradicted | **0** | <= 1 |
+| Planted cells confirmed | **0 of 97** | 0 |
+
+The twin witness independently confirms 15 cells that rested on a person's typing. Not scored: on the sheets stopped
+at the cell checks, the twin agrees with the placed (print-supported) cell on Battambang (E), Vang-Vieng (E),
+Xieng-Khouang (W), Ron (W) and Xieng-Thouang (E); the rest have no usable twin (their 2nd-edition twin is misfiled or
+routed). Limits: 18 sheets; the corrected threshold was fixed after the development result.

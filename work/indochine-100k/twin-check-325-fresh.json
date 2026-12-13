@@ -1,0 +1,32 @@
+{
+ "typed": 38,
+ "with_twin": 18,
+ "confirmed": 15,
+ "contradicted": [],
+ "no_answer": [
+  "Ban-Poung",
+  "Mon - Cay (E)",
+  "Van Trinh"
+ ],
+ "planted_confirmed": 0,
+ "planted_tried": 97,
+ "confirmed_share": 0.833,
+ "verdict": "pass",
+ "stopped_cell": {
+  "Phu - Diên (W)": null,
+  "Thakhek": null,
+  "Ron (W)": 0.298,
+  "Vang - Vieng (W)": null,
+  "Phu - Diên (E)": null,
+  "Kralanh (W)": null,
+  "Xieng - Khouang (W)": 0.488,
+  "Pnom Koulen (E)": null,
+  "Cao -Bang (E)": null,
+  "Vang - Vieng (E)": 0.475,
+  "Oudong (E)": null,
+  "Vientiane Ban Keun": null,
+  "Battambang (E)": 0.571,
+  "Kralanh (E)": null,
+  "Xieng - Thouang (E)": 0.081
+ }
+}

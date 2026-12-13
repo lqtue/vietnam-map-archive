@@ -59,3 +59,10 @@ it needs a yes) and only then a placement proposal for the site (another yes).
 ## Results
 
 (none yet)
+
+### T1 corners (13 Dec, scored once; `work/indochine-25k/profile/t1.json`): **FAIL**
+
+40 of 64 corners answered (62.5%); 34 of the 40 more than 12 px off; median 118 px. Not a code fault: the finder marks
+the corner of the thick outer border line, while the 1:25k map corner is the inner neatline, about 83 px (350 m) in on
+each axis (checked on Viet Tri (W)). The 1:100k 1st-edition corner has no such wide border. So the finder does not
+transfer to this frame style. Per the rule, T2 and T3 run on the checked corners next.
