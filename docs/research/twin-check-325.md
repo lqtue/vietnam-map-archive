@@ -69,6 +69,19 @@ placement to decide a cell.
 
 - Local, plus up to about 150 tile requests for twins not cached. No Colab, no clicks.
 
+## Amendment before any comparison (13 Dec, implementation)
+
+- A neighbouring candidate cell lies outside the twin, so the comparison needs the 2nd-edition sheets around it too:
+  the twin side is a **mosaic** of every 2nd-edition sheet placed automatically and not routed (the 7 misfiled sheets
+  and the 33 routed ones are left out; a ground point with no such sheet is not scored). Each point is sampled from the
+  sheet whose frame contains it.
+- That needs 1/16 scans of most 2nd-edition sheets: the cached 1/3 scans are downsampled; the rest are fetched from
+  the tile host at 1/16, about 5 requests a sheet, roughly 1,000 in all (not 150 as first stated; within the working
+  limit of 2,000).
+- Fairness, fixed now: a candidate is scored only if the mosaic covers >= 50% of the 1st-edition frame there; a sheet
+  answers only if its own cell and >= 5 neighbours are scored (as in the relief check).
+- Search: each candidate takes the best NCC over shifts of up to ±4 px (about ±540 m), the same for every candidate.
+
 ## Results
 
 (none yet)
