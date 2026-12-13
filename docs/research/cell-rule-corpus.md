@@ -67,3 +67,28 @@ Change against run v0.10: 11 sheets would get their cell without a person, but 7
 checks (stretched paper, odd sizes), which the cell rule does not touch. **Net: 4 sheets no longer need typing**
 (Plaine des Jarres (W) and (E), Borikhane (W) and (E)). Rule 2 (print and twin agree on another cell) cannot run on the
 1st edition: reader v11 says only that the print disagrees with the catalogue, not which cell it shows.
+
+### Steps 2 and 3, 2nd edition (13 Dec; `work/indochine-100k/cell-rule-corpus-561.json`)
+
+Reverse twin fit: 347 2nd-edition sheets against the mosaic of placed 1st-edition sheets (`twin_check_561.py`).
+Print witness on the 2nd edition: S7 or S12 = contradicts; printed ticks accepted on both axes = confirms; else silent.
+Frame checks (S3, S6, S10, S11b) still stop a sheet, as today.
+
+| | Sheets |
+|---|---|
+| Cell kept by the rule, catalogue right | 316 |
+| To a person, catalogue right | 23 |
+| To a person, catalogue wrong (all 7 known misfiles) | 7 |
+| Placed at a wrong catalogue cell | **0** (Luân Châu and Tourakom (W) show a 1-cell offset only because their printed frames are wider than the cell) |
+| Planted catalogue cells placed | **0 of 2,784** (2,468 twin silent, 316 contradicted) |
+
+- The twin is mostly silent on the 2nd edition: it confirms 12 sheets and contradicts none. The 1st-edition mosaic has
+  gaps (only placed sheets, odd frames), so few cells have all neighbours scored.
+- Against run v5: **302 placed automatically, against 314; 0 gained, 12 lost.** The 12 have neither accepted ticks on
+  both axes nor a twin confirm; today they pass because nothing contradicts them.
+
+### Verdict
+
+Safe on both editions (0 wrong, 0 of 4,352 planted cells), but **one rule for both is not free**: +4 sheets on the 1st
+edition, −12 on the 2nd. The twin works best as an added witness inside each edition's own rule: on the 1st edition it
+confirms cells the print cannot read (4 sheets off the typing page); on the 2nd edition it adds little. Not wired in yet.
