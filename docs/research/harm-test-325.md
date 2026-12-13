@@ -43,3 +43,18 @@ off, so live is not truth. Blind ground points decide.
   (road junction, bridge=yes, place of worship, waterway confluence) and a local maximum on GLO-30 (hill top); the
   rest "other", checked on the old-sheet crop. Needs the Geofabrik extracts for Vietnam, Laos and Cambodia (~300-400 MB,
   ask first). Then report error by kind. 89 points, none tagged by key.
+
+## Rescore with the same shift on both sides (13 Dec; round-5 review, CRITICAL 1; `scripts/indochine100k/harm_matched_325.py`, `work/indochine-100k/harm-test-325/score-matched.json`)
+
+The registered score placed the automatic sheets with the 514 E / −27 N shift and kept the live sheets on their own
+480 E / −26 N, so part of the "automatic is better" margin was the shift, not the placement. With both on 480 / −26:
+
+| | Sheets | Harmed | Median auto | Median live | Paired median (auto − live) | Largest |
+|---|---|---|---|---|---|---|
+| All | 30 | 0 | 146.5 m | 140.1 m | −5.9 m | Trang-Bang (W) +44.4 m |
+| Corner finder never trained on the sheet | 13 | 0 | 135.9 m | 135.9 m | −4.3 m | Mon-Cay (W) +22.4 m |
+| Finder trained or validated on it | 17 | 0 | 164.1 m | 169.9 m | −7.8 m | Trang-Bang (W) +44.4 m |
+
+**This replaces "auto 130.5 m vs live 140 m" as the headline.** The verdict is unchanged (pass: 0 harmed; difference of
+medians +6.4 m, under the 30 m bar). The automatic placement is about as good as live, not better. On the 13 sheets the
+finder never saw it is level with live; that subset is small (13 sheets, 95% bound on harm 21%).
