@@ -1,6 +1,6 @@
 <!--
-  PlaceMapsHint.svelte — a small pill at the top of the phone map: "Maps of
-  this place ›", shown when the reader has moved to ground no open sheet
+  PlaceMapsHint.svelte — a small pill at the top of the phone map: "Find
+  maps here ›" (zoomed out: "Zoom in to find maps"), shown when the reader has moved to ground no open sheet
   covers. It asks the archive nothing: the lookup runs only when the words are
   tapped (owner, 13 Dec, to keep server calls down). × hides it for that spot.
   It never opens anything by itself: people pan to look around.
@@ -13,6 +13,8 @@
 
   /** Sit below the year bar when it is showing. */
   export let below = false;
+  /** Zoomed out past city level: the pill asks to zoom in instead. */
+  export let zoomIn = false;
 
   const dispatch = createEventDispatcher<{ open: void; dismiss: void }>();
 </script>
@@ -20,7 +22,7 @@
 <div class="hint-row" class:below>
   <div class="hint" role="status">
     <button type="button" class="open" on:click={() => dispatch('open')}>
-      {$t('Maps of this place')}
+      {zoomIn ? $t('Zoom in to find maps') : $t('Find maps here')}
       <span class="go" aria-hidden="true">›</span>
     </button>
     <button

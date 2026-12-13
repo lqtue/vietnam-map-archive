@@ -240,32 +240,40 @@
     ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
 
-  // ── Phone: "Maps of this place" where no open sheet reaches ──
+  // ── Phone: "Find maps here" where no open sheet reaches ──
   // The reader pans off the sheet onto other ground: a small pill offers the
   // list for that spot. Knowing "off the sheet" is local and free; the archive
   // is asked only when the pill is tapped (owner, 13 Dec: no lookup per pan).
-  // City zoom and up only; x hides it for that ~1 km cell.
+  // Zoomed out past city level the pill says "Zoom in to find maps" and a tap
+  // zooms in (owner, 13 Dec). x hides "Find maps here" for that ~1 km cell,
+  // and "Zoom in" for the visit.
   const HINT_MIN_ZOOM = 12;
   let hintHidden = new Set<string>();
+  let zoomHintHidden = false;
   $: hintKey = placeKey([$mapStore.lng, $mapStore.lat]);
   $: onTopSheet = (() => {
     const box = sheetBbox(activeOverlayMap);
     return !!box && bboxContainsPoint(box, $mapStore.lng, $mapStore.lat);
   })();
+  $: hintZoomedOut = $mapStore.zoom < HINT_MIN_ZOOM;
   $: showHint =
     mounted &&
     isMobile &&
     openDrawer === 'none' &&
-    $mapStore.zoom >= HINT_MIN_ZOOM &&
     !onTopSheet &&
-    !hintHidden.has(hintKey);
+    (hintZoomedOut ? !zoomHintHidden : !hintHidden.has(hintKey));
   function openHint() {
     const { lng, lat } = get(mapStore);
+    if (hintZoomedOut) {
+      mapStore.setView({ zoom: HINT_MIN_ZOOM });
+      return;
+    }
     place.loadAt([lng, lat]);
     openBrowse('place');
   }
   function hideHint() {
-    hintHidden = new Set([...hintHidden, hintKey]);
+    if (hintZoomedOut) zoomHintHidden = true;
+    else hintHidden = new Set([...hintHidden, hintKey]);
   }
 
   /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
@@ -985,7 +993,12 @@
 
     <svelte:fragment slot="map-overlay">
       {#if showHint}
-        <PlaceMapsHint below={!!activeOverlayMap} on:open={openHint} on:dismiss={hideHint} />
+        <PlaceMapsHint
+          below={!!activeOverlayMap}
+          zoomIn={hintZoomedOut}
+          on:open={openHint}
+          on:dismiss={hideHint}
+        />
       {/if}
       <SheetBadge
         map={activeOverlayMap}
