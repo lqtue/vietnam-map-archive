@@ -18,9 +18,12 @@
   export let inspectionInRail = false;
   /** The phone's Layers pane: no how-to line (the rows say it) and its empty state names the tiles, not tabs. */
   export let phone = false;
-  /** Phone: the stack row in charge of the year bar and the droplet, marked in the list. */
+  /** Explore (desktop too): short names, the row in charge marked, off-screen rows dimmed,
+   *  tap a lower row's name to put it on top. The opacity slider stays: a mouse can drag it. */
+  export let explore = false;
+  /** The stack row in charge of the year bar and the droplet, marked in the list. */
   export let topId: string | null = null;
-  /** Phone: map ids wholly off screen; their rows dim and one link clears them. */
+  /** Map ids wholly off screen; their rows dim and one link clears them. */
   export let offView: string[] = [];
   let draggedId: string | null = null;
   let announcement = '';
@@ -96,10 +99,11 @@
   })();
 
   // Phone rows carry the short name, as the year bar does.
+  $: lean = phone || explore;
   $: nameByMapId = new Map(mapList.filter((m) => m?.id).map((m) => [m.id, displayName(m)]));
   $: offSet = new Set(offView);
-  $: offLayers = phone ? state.overlays.filter((o) => offSet.has(o.ref.mapId)) : [];
-  /** Phone: tapping a row puts that sheet in charge (top, shown); off screen, it also goes there. */
+  $: offLayers = lean ? state.overlays.filter((o) => offSet.has(o.ref.mapId)) : [];
+  /** Tapping a row puts that sheet in charge (top, shown); off screen, it also goes there. */
   function bringToTop(id: string, mapId: string, i: number) {
     if (i > 0) layersStore.reorderOverlay(i, 0);
     layersStore.setVisible(id, true);
@@ -171,8 +175,8 @@
           class:is-hidden={!o.visible}
           class:is-dragging={draggedId === o.id}
           class:is-dropped={droppedId === o.id}
-          class:is-top={phone && o.id === topId}
-          class:is-off={phone && offSet.has(o.ref.mapId)}
+          class:is-top={lean && o.id === topId}
+          class:is-off={lean && offSet.has(o.ref.mapId)}
           animate:flip={{ duration: droppedId === o.id ? 0 : 160 }}
           data-layer-id={o.id}
         >
@@ -188,7 +192,7 @@
               {#if yearByMapId.get(o.ref.mapId) != null}
                 <span class="lsp-year">{yearByMapId.get(o.ref.mapId)}</span>
               {/if}
-              {#if phone && o.ref.kind === 'historical' && o.id !== topId}
+              {#if lean && o.ref.kind === 'historical' && o.id !== topId}
                 <button
                   type="button"
                   class="lsp-name is-raise"
@@ -206,7 +210,7 @@
                       bounds: o.ref.kind === 'historical' ? undefined : o.ref.bounds,
                     })}
                   title="Zoom to {o.ref.name ?? 'this layer'}"
-                  >{(phone && nameByMapId.get(o.ref.mapId)) ||
+                  >{(lean && nameByMapId.get(o.ref.mapId)) ||
                     o.ref.name ||
                     o.ref.mapId.slice(0, 8)}</button
                 >
@@ -369,11 +373,11 @@
   .lsp-row.is-hidden .lsp-body {
     opacity: 0.45;
   }
-  /* Phone: the row in charge gets a bar on its left edge, nothing more. */
+  /* The row in charge gets a bar on its left edge, nothing more. */
   .lsp-row.is-top {
     border-left: 4px solid var(--sb-accent);
   }
-  /* Phone: a sheet wholly off screen dims; tapping its name brings it back. */
+  /* A sheet wholly off screen dims; tapping its name brings it back. */
   .lsp-row.is-off .lsp-body {
     opacity: 0.5;
   }
