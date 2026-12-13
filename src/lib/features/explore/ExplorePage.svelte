@@ -100,6 +100,7 @@
     LABEL_ZOOM,
   } from '$lib/features/explore/exploreUrl';
   import type { LabelHit } from '$lib/features/shared/catalogSearch';
+  import { FEATURED_ID } from '$lib/features/explore/exploreFeatured';
   import { OPACITY_STEP } from '$lib/features/explore/exploreKeys';
   import { isTypingTarget } from '$lib/core/utils/commandPalette';
   import '$styles/layouts/mode-shared.css';
@@ -845,9 +846,6 @@
     gpsActive = true;
     if (isMobile || !asked) requestTour();
   }
-  /** The plan a first visitor sees already on the map: Đô thành Sài Gòn, 1959. By id, because a
-   *  slug can be re-minted (migration 129 did) and the id cannot. */
-  const FEATURED_ID = '34d4edb2-f7df-4c47-a65a-f6b471400396';
   /**
    * A phone's cold start: a bare modern basemap shows nothing the archive holds,
    * so open on one plan, centred where chooseShowAll put the camera. Only for a
@@ -1023,12 +1021,20 @@
       mapStore.setView({ lng: SAIGON_CENTER[0], lat: SAIGON_CENTER[1], zoom: SAIGON_DEFAULT_ZOOM });
     }
     role = (await fetchUserRole(supabase, session?.user?.id)) ?? 'user';
+  });
+
+  // Stories are read only for a `?story=` link: nothing else on this page lists them, and the
+  // read fetched every approved story with its points on every visit.
+  let storiesRequested = false;
+  async function loadStories() {
+    storiesRequested = true;
     try {
       stories = await fetchPublicStories(supabase);
     } catch (err) {
       console.error('[explore] Failed to load stories:', err);
     }
-  });
+  }
+  $: if (mounted && paramStoryId && !storiesRequested) void loadStories();
 </script>
 
 <svelte:window on:keydown={handleKeydown} />

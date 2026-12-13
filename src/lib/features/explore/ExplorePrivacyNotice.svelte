@@ -20,8 +20,9 @@
   import { createEventDispatcher, onMount } from 'svelte';
   import { browser } from '$app/environment';
   import { readText, writeText } from '$lib/core/utils/persistence/storage';
+  import { WELCOME_KEY } from './exploreFeatured';
 
-  const STORAGE_KEY = 'vma-explore-welcome-ack-v2';
+  const STORAGE_KEY = WELCOME_KEY;
   type Choice = 'location' | 'all';
   const dispatch = createEventDispatcher<{ allow: { asked: boolean }; skip: { quiet: boolean } }>();
 

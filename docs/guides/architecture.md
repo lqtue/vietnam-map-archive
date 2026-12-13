@@ -698,6 +698,31 @@ also fires on a **place pick**: `handlePickLocation` sets `focusPoint`, so a Nom
 legend row both get the ring instead of moving the camera and leaving the reader to guess which of
 the hundred things under the crosshair they asked for.
 
+### How /explore gets its first old map on screen (Dec 2026)
+
+The opening sheet used to be asked for in a chain: HTML → scripts → `__data.json` → the page mounts →
+sheet metadata → the Allmaps chunk → its annotation → the IIIF `info.json` → tiles. On a throttled
+phone (390 px, 150 ms, 8 Mbit/s, local build behind HTTP/2 + brotli) the first tile came at about
+3.8 s; now about 2.2 s. Nothing here changes what is shown; it only asks sooner:
+
+- **`+page.ts` `load` → `startExplore`** (`features/explore/exploreStart.ts`) fires, side by side,
+  the sheet's `/api/explore/map` (kept in `exploreEarly.ts` until `createExploreRuntime.read` takes it
+  once; a custom `fetcher`, as in the tests, never sees the stash), the Allmaps import
+  (`preloadWarpedLayer`, still the one runtime importer) and the sheet's annotation + `info.json`
+  (both `public`, so the layer's own fetch hits the cache). "The opening sheet" mirrors
+  `ExplorePage.openFeaturedSheet`: the `?map=` sheets, or the featured plan (`exploreFeatured.ts`)
+  for a visit with no link, camera, saved stack or stored location choice.
+- **`hooks.server.ts`** adds two `<link rel="preload" as="fetch">` to `/explore`'s HTML for the
+  featured plan's annotation and `info.json` (`exploreHeadHints`), so they start with the HTML.
+  A visitor with a saved stack fetches two small files they will not use.
+- Stories are read only for `?story=`; `fetchMapSeries` shares one in-flight read between the desktop
+  rail and the phone pane; Studio and Create are `import()`ed when `?mode=` asks (they were in the
+  viewer's first load).
+- To measure: build, `wrangler pages dev .svelte-kit/cloudflare`, throttle with CDP
+  (`Network.emulateNetworkConditions`) and block analytics with `Network.setBlockedURLs`, **not**
+  `page.route` (Playwright turns the HTTP cache off while a route is active, which hides these
+  warm-ups). Time the first `/iiif/<id>/x,y,w,h/…/default.jpg` to finish.
+
 ### The home page
 
 **The home page's header is two still images with a slider between them, and the live map is a

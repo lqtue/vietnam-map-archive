@@ -572,7 +572,18 @@ function sheetOutline(meta: unknown, bbox: unknown): [number, number][] | undefi
  * wholly-unpublished series simply has no row for an anonymous reader, so the
  * list is already the list of series worth offering.
  */
-export async function fetchMapSeries(supabase: SupabaseClient<Database>): Promise<MapSeries[]> {
+const seriesInFlight = new WeakMap<SupabaseClient<Database>, Promise<MapSeries[]>>();
+
+/** Panels that mount in the same tick (the desktop rail and the phone pane) share one read. */
+export function fetchMapSeries(supabase: SupabaseClient<Database>): Promise<MapSeries[]> {
+  const running = seriesInFlight.get(supabase);
+  if (running) return running;
+  const read = readMapSeries(supabase).finally(() => seriesInFlight.delete(supabase));
+  seriesInFlight.set(supabase, read);
+  return read;
+}
+
+async function readMapSeries(supabase: SupabaseClient<Database>): Promise<MapSeries[]> {
   const { data, error } = await supabase
     .from('map_series')
     .select(
