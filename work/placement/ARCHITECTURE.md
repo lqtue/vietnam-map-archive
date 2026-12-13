@@ -164,111 +164,118 @@ Every processing step has a check (a gate) right after it. Sheets that pass go o
 stops go to a person, with the reason. Purple checks write a warning on the sheet's record and do not stop it. Dashed
 checks are built but not yet in the run.
 
-**2nd edition** (packaged run v4; numbers are sheets stopped at each check)
+Both editions use the same step names. Numbers are sheets stopped at that check; each sheet counts at the first
+check that stops it.
+
+**2nd edition** (packaged run v4)
 
 ```mermaid
 flowchart LR
-  A1["Take in the record"] --> C1{"Catalogue size sensible?"}
-  C1 -->|yes| A2["Find the corners"]
-  C1 -->|"no: 12 drafts"| P1(["To a person"])
-  A2 --> C2{"All four found? S3"}
-  C2 -->|yes| A3["Measure the frame"]
-  C2 -->|"no: 1"| P1
-  A3 --> C3{"Sides match, shape fits? S10 S11b S6"}
-  C3 -->|yes| A4["Read the cell"]
-  C3 -->|"no: 17 (13 would be wrong)"| P1
-  A4 --> C4{"Print matches catalogue? S7 S12"}
-  C4 -->|yes| A5["Place the sheet"]
-  C4 -->|"no: 15 (8 would be wrong)"| P1
-  A5 --> W1{{"Neighbours join? relief agrees?"}}
-  W1 -->|"warnings only"| OK(["Placed: 314"])
+  A0["Sheets in the run: 359"] --> C0{"Catalogue size sensible?"}
+  C0 -->|yes| A1["Find the corners"]
+  C0 -->|"no: 12"| P(["To a person: 45"])
+  A1 --> C1{"Corner check"}
+  C1 -->|pass| A2["Measure the frame"]
+  C1 -->|"stop: 1"| P
+  A2 --> C2{"Frame checks"}
+  C2 -->|pass| A3["Read the cell"]
+  C2 -->|"stop: 17"| P
+  A3 --> C3{"Cell checks"}
+  C3 -->|pass| A4["Place the sheet"]
+  C3 -->|"stop: 15"| P
+  A4 --> W{{"Join and relief warnings"}}
+  W --> OK(["Placed automatically: 314"])
   classDef step fill:#dbe8f6,stroke:#3c6e9f
   classDef chk fill:#fff2cc,stroke:#b08900
   classDef warn fill:#ead1dc,stroke:#a64d79
   classDef out fill:#d9ead3,stroke:#38761d
   classDef per fill:#fce5cd,stroke:#e69138
-  class A1,A2,A3,A4,A5 step
-  class C1,C2,C3,C4 chk
-  class W1 warn
+  class A0,A1,A2,A3,A4 step
+  class C0,C1,C2,C3 chk
+  class W warn
   class OK out
-  class P1 per
+  class P per
 ```
 
 **1st edition** (packaged run v0.10, development)
 
 ```mermaid
 flowchart LR
-  B1["Find the corners: finder v2"] --> D1{"At least 2 corners? S3"}
-  D1 -->|yes| B2["Measure the frame"]
-  D1 -->|"no: 1"| Q1(["To a person"])
-  B2 --> D2{"Sides, shape, scale fit? S10 S11b S14"}
-  D2 -->|yes| B3["Read the cell: reader v11"]
-  D2 -->|"no: 17"| Q1
-  B3 --> D3{"Print fixes the catalogue cell? S15"}
-  D3 -->|"yes: 150"| OK1(["Placed automatically: 150"])
-  D3 -->|"not read: 50"| B4["A person types the corner values"]
-  B4 --> D4{"Typed values agree with cell or frame?"}
-  D4 -->|"yes: 38"| OK2(["Placed from typed values: 38"])
-  D4 -->|"no: 12 (11 contradict, 1 no label)"| Q1
-  B5["Relief cell check"] -.->|"failed its test, not used"| B3
+  B0["Sheets in the run: 218"] --> B1["Find the corners"]
+  B1 --> D1{"Corner check"}
+  D1 -->|pass| B2["Measure the frame"]
+  D1 -->|"stop: 1"| Q(["To a person: 30"])
+  B2 --> D2{"Frame checks"}
+  D2 -->|pass| B3["Read the cell"]
+  D2 -->|"stop: 17"| Q
+  B3 --> D3{"Cell checks"}
+  D3 -->|pass| B4["Place the sheet"]
+  D3 -->|"cell not read: 50"| T["Typing page"]
+  T --> D4{"Cell checks on typed values"}
+  D4 -->|"pass: 38"| B5["Place the sheet"]
+  D4 -->|"stop: 12"| Q
+  B4 --> OK1(["Placed automatically: 150"])
+  B5 --> OK2(["Placed from typed values: 38"])
   classDef step fill:#dbe8f6,stroke:#3c6e9f
   classDef chk fill:#fff2cc,stroke:#b08900
   classDef out fill:#d9ead3,stroke:#38761d
   classDef per fill:#fce5cd,stroke:#e69138
-  classDef off fill:#eeeeee,stroke:#999999,stroke-dasharray:4 3
-  class B1,B2,B3,B4 step
+  class B0,B1,B2,B3,B4,B5,T step
   class D1,D2,D3,D4 chk
   class OK1,OK2 out
-  class Q1 per
-  class B5 off
+  class Q per
 ```
+
+The 1st edition has no catalogue-size check, no join or relief warnings, and its relief cell check failed its test
+(not used). The 2nd edition has no typing page: its cell rule trusts the catalogue unless a witness contradicts it.
 
 ### How sheets flow through it
 
-**2nd edition**
+Same names in both charts.
+
+**2nd edition** (packaged run v4)
 
 ```mermaid
 sankey-beta
-In the catalogue,Read by the pipeline,347
-In the catalogue,Drafts to a person,12
-Read by the pipeline,Placed automatically,314
-Read by the pipeline,Frame checks,17
-Read by the pipeline,Cell checks,15
-Read by the pipeline,Corners declined,1
-Frame checks,Would be wrong,13
-Frame checks,False flag,4
-Cell checks,Would be wrong,8
-Cell checks,False flag,7
-Corners declined,False flag,1
+Sheets in the run,Placed automatically,314
+Sheets in the run,Stopped: catalogue size,12
+Sheets in the run,Stopped: corner check,1
+Sheets in the run,Stopped: frame checks,17
+Sheets in the run,Stopped: cell checks,15
+Stopped: catalogue size,To a person,12
+Stopped: corner check,To a person,1
+Stopped: frame checks,To a person,17
+Stopped: cell checks,To a person,15
 ```
 
-**1st edition** (run v0.10, development)
+**1st edition** (packaged run v0.10, development)
 
 ```mermaid
 sankey-beta
-Live sheets,3 or 4 corners,215
-Live sheets,2 corners,2
-Live sheets,0 or 1 corner,1
-3 or 4 corners,Placed automatically,150
-3 or 4 corners,Placed from typed values,37
-2 corners,Placed from typed values,1
-3 or 4 corners,Frame checks to a person,16
-2 corners,Frame checks to a person,1
-3 or 4 corners,Contradicts catalogue or frame,11
-3 or 4 corners,No label to a person,1
-0 or 1 corner,Too few corners,1
+Sheets in the run,Placed automatically,150
+Sheets in the run,Typing page,50
+Sheets in the run,Stopped: corner check,1
+Sheets in the run,Stopped: frame checks,17
+Typing page,Placed from typed values,38
+Typing page,Stopped: cell checks,12
+Stopped: corner check,To a person,1
+Stopped: frame checks,To a person,17
+Stopped: cell checks,To a person,12
 ```
 
-2nd edition: of 359 catalogue records, 12 drafts stop before any reading (odd catalogue size) and go to a person. Of
-the 347 read, 314 are placed automatically; 1 goes to a person at the corners, 17 at the frame checks and 15 at the
-cell checks. Of those 33, 21 would have been placed wrong (13 caught by the frame checks, 8 by the cell checks) and 12
-are false flags. Each sheet counts at the first stage that stops it; the counts are in-sample (held out: 19 of 21
-caught, 3.7% false flags). 1st edition (packaged run v0.10, 13 Dec, development): of 218 sheets, 188 are placed, 150 automatically and 38 from a
-person's typed corner values (20 cells, 18 frames of odd sheets), and 30 go to a person: 1 has fewer than 2 corners, 17 fail
-the frame checks, 11 contradict the catalogue or the frame, and 1 prints no labels. The 11: 3 half-sheet pairs exchanged
-in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in `docs/research/holder-report-indochine-100k.md`),
-Battambang (E) (a false-origin label the reader cannot read) and Thakhek (a misprint). Gate: blind harm test, pass. Both charts
-show this run. The cell reader is now the main stop. The charts are Mermaid code in this file; change the numbers here. (The old PNG scripts in `figures/` are no longer used.)
+**2nd edition:** of 359 sheets in the run, 314 are placed automatically and 45 go to a person: 12 at the catalogue-size
+check (drafts), 1 at the corner check, 17 at the frame checks and 15 at the cell checks. Of the 33 stopped after the
+catalogue-size check, 21 would have been placed wrong and 12 are false flags (in-sample; held out: 19 of 21 caught,
+3.7% false flags).
+
+**1st edition** (run v0.10, development): of 218 sheets in the run, 150 are placed automatically and 38 from typed values
+(20 cells, 18 frames of odd sheets); 30 go to a person: 1 at the corner check, 17 at the frame checks and 12 at the cell
+checks on typed values (11 contradict the catalogue or the frame, 1 prints no labels). The 11: 3 half-sheet pairs
+exchanged in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in
+`docs/research/holder-report-indochine-100k.md`), Battambang (E) (a false-origin label) and Thakhek (a misprint).
+No would-be-wrong count: the 1st edition's harm test drew from the automatic sheets only.
+
+The charts are Mermaid code in this file; change the numbers here.
 
 ### Why the 1st edition needed a person's typing (86% placed against 90%)
 
