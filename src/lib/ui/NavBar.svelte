@@ -523,8 +523,8 @@
     font-family: var(--font-family-display);
     font-weight: var(--font-bold);
     font-size: 0.7rem;
-    color: var(--color-text-on-yellow);
-    background: var(--color-yellow);
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
     width: 100%;
     height: 100%;
     display: flex;

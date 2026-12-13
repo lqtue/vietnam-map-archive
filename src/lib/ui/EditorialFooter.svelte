@@ -45,7 +45,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--color-yellow);
+    color: inherit;
     font: inherit;
     font-weight: var(--font-bold);
     font-family: var(--font-family-display);

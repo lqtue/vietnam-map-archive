@@ -84,7 +84,7 @@
      the same gesture as the editorial pages' yellow hover. */
   --sb-accent-yellow: color-mix(in srgb, var(--color-yellow) 32%, var(--color-white));
   --sb-accent-yellow-strong: color-mix(in srgb, var(--color-yellow) 55%, var(--color-white));
-  --sb-row-hover: color-mix(in srgb, var(--color-yellow) 12%, var(--color-white));
+  --sb-row-hover: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
   --sb-scout-bg: color-mix(in srgb, var(--color-yellow) 18%, var(--color-white));
   --sb-accent-dark: color-mix(in srgb, var(--color-blue) 70%, var(--color-text));
   --sb-accent-fill: color-mix(in srgb, var(--color-blue) 18%, transparent);

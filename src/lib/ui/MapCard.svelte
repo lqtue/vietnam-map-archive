@@ -155,8 +155,8 @@
     height: 100%;
     background-image: repeating-linear-gradient(
       45deg,
-      var(--color-yellow) 0,
-      var(--color-yellow) 10px,
+      var(--color-bg) 0,
+      var(--color-bg) 10px,
       var(--color-white) 10px,
       var(--color-white) 20px
     );

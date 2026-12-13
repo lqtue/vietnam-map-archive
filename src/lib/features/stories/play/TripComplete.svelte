@@ -110,7 +110,7 @@
     text-align: left;
     padding: 0.7rem 0.85rem;
     margin-bottom: 0.85rem;
-    background: color-mix(in srgb, var(--color-yellow) 35%, var(--color-white));
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
     border: var(--border-thin);
     border-radius: 12px;
     box-shadow: var(--shadow-solid-xs);

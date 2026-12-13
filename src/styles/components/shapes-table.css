@@ -108,8 +108,8 @@
   padding: 0.2rem 0;
 }
 .cell-input:focus {
-  background: var(--color-yellow);
-  color: var(--color-text-on-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
+  color: var(--color-text);
   border-radius: 2px;
   padding: 0.2rem 0.25rem;
   margin: 0 -0.25rem;

@@ -385,7 +385,7 @@
     transform: translateX(-50%);
     max-width: 80%;
     padding: 0.5rem 0.75rem;
-    background: color-mix(in srgb, var(--color-yellow) 35%, var(--color-white));
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--color-white));
     border: 2px solid var(--color-border);
     border-radius: var(--sb-radius-sm, 6px);
     font-size: 0.8rem;

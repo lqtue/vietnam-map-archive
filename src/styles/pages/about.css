@@ -175,7 +175,7 @@
 .about-page .step.person {
   display: flex;
   flex-direction: column;
-  background: var(--color-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
 }
 
 .about-page .step.person h3,

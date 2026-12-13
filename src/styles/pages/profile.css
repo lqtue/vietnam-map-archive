@@ -26,7 +26,7 @@
   border: var(--border-thick);
   box-shadow: var(--shadow-solid-sm);
   overflow: hidden;
-  background: var(--color-yellow);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
   display: flex;
   align-items: center;
   justify-content: center;

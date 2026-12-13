@@ -71,7 +71,7 @@
     ['--rule', 'Hairlines and printed rules'],
     ['--shadow-ink', 'Every offset shadow'],
     ['--color-primary', 'CTAs, links, active states, errors'],
-    ['--color-yellow', 'Hero backgrounds, highlights, hover fills'],
+    ['--color-yellow', 'A control that is on; a state or category in a legend'],
     ['--color-blue', 'Info, in progress, research'],
     ['--color-green', 'Done / complete'],
     ['--color-orange', 'Community / building now'],

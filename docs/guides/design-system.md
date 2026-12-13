@@ -74,7 +74,7 @@ all clear AA for normal text.
 | `--shadow-ink` | `#63615a` | Every offset shadow. The ink thinned to ~65% over the page |
 | `--color-primary` | `#a63a2b` | The administrative overprint — CTAs, danger, errors. Use it once per screen |
 | `--color-blue` | `#2f5d78` | Ink blue — active, selected, info |
-| `--color-yellow` | `#e0b544` | Ochre — **a control that is switched on** (a filter set, locate on). Not hover, not a label or stamp (Dec 2026). A **light** surface: pair with `--color-text-on-yellow` |
+| `--color-yellow` | `#e0b544` | Ochre — **a control that is switched on** (a filter set, locate on), or a state or category in a legend. Not hover, not a hero, label or stamp (Dec 2026). A **light** surface: pair with `--color-text-on-yellow` |
 | `--color-green` | `#3d6b4a` | Plate green — done / complete |
 | `--color-orange` | `#a85f2b` | Burnt sienna — community, warning |
 | `--color-purple` | `#5a4b80` | Indigo — the fifth thing |
@@ -167,7 +167,9 @@ The phone and desktop polish of December 2026 (PR #145) set these; follow them o
 - **Thin and flat.** Chrome takes `--border-hair` and no offset shadow: the header, its dropdowns
   (`--shadow-sm` at most), the ☰ menu, side panels, the search window, the map's floating controls.
 - **Hover is grey, on is yellow.** See Rules. Nothing turns yellow on hover or on a tap.
-  Yellow still appears in 28 older files (5 of them on hover); move each when it is next touched.
+  Swept 13 Dec: no hover, focus, hero, badge, avatar or footer link is yellow any more. What is left
+  is a state or a legend category (in progress, obtainable, draft, pending, a point type, a figure's
+  ochre), where the colour carries meaning and must match the map or the legend.
 - **Phone header:** VMA · search · ☰, 46px tall, the two buttons 34px and identical. Theme and
   Sign in live at the top of the ☰ menu.
 - **Menu type, four steps** (`NavBar.svelte`, written beside the styles):
@@ -183,6 +185,8 @@ The phone and desktop polish of December 2026 (PR #145) set these; follow them o
   locate sit at the foot on desktop, the name bar at the top on a phone.
 - **Names match everywhere:** Open the map · Catalogue · Institutions, in the menu, the footer and
   the search window.
+- **Scans have no frame.** The home carousel shows the big scan and its thumbnails on the page itself,
+  with a soft drop shadow; the picked thumbnail is full strength with a blue bar under it.
 - **One home page, four screens on a phone:** the hero, Start with a city, How this works in one
   row, a two-column band. A new section replaces one; it does not join them.
 

@@ -262,19 +262,14 @@
 
   .fs-plate {
     margin: 0;
-    height: clamp(300px, 46vh, 460px);
+    height: clamp(320px, 58vh, 560px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--space-3);
-    background: var(--color-gray-100);
-    /* A hairline, not the house 3px: the home page around it no longer draws
-       boxes, and a thick frame on the one big image is the whole card look
-       coming back through the side door. The plate still needs *an* edge —
-       a scan on a near-matching ground has no boundary of its own. */
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
+    /* No frame (Dec 2026, owner: more immersive): the scan sits on the page
+       itself, its own paper edge is the boundary, and a soft drop under it
+       lifts it off a ground of nearly the same colour. */
+    overflow: visible;
   }
 
   .fs-plate img {
@@ -282,6 +277,7 @@
     max-height: 100%;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--color-text) 22%, transparent));
   }
 
   .fs-brief {
@@ -367,7 +363,7 @@
     display: flex;
     gap: var(--space-4);
     overflow-x: auto;
-    /* Room for the tiles' offset shadow and the heart that sits outside them. */
+    /* Room for the tiles' soft shadow, the picked bar and the heart outside them. */
     padding: var(--space-2) var(--space-2) var(--space-3);
     scroll-snap-type: x proximity;
   }
@@ -407,7 +403,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    width: 132px;
+    width: 150px;
     padding: 0;
     background: none;
     border: none;
@@ -423,36 +419,44 @@
     position: relative;
     display: block;
     aspect-ratio: 4 / 3;
-    background: var(--color-gray-100);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease,
-      border-color 0.15s ease;
+    /* No frame: the thumbnail is the scan alone. The picked one is full
+       strength with a bar under it; the rest are dimmed until pointed at. */
+    opacity: 0.62;
+    transition: opacity 0.15s ease;
+  }
+
+  .fs-plate-sm::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 3px;
+    border-radius: 2px;
+    background: transparent;
   }
 
   /* `contain`, not `cover`: a cropped corner of a map sheet is unrecognisable,
      which is the one job a picker tile has. The letterbox reads as a mat. */
+  /* Out of flow, so a tall scan cannot stretch the 4:3 box (the box has no
+     overflow clip any more, to keep the soft shadow). */
   .fs-plate-sm img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
-    padding: 3px;
-    box-sizing: border-box;
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--color-text) 20%, transparent));
   }
 
-  .fs-tile:hover .fs-plate-sm {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-solid-xs);
-  }
-
+  .fs-tile:hover .fs-plate-sm,
   .fs-tile.active .fs-plate-sm {
-    border-color: var(--color-blue);
-    border-width: 3px;
-    box-shadow: var(--shadow-solid-xs);
+    opacity: 1;
+  }
+
+  .fs-tile.active .fs-plate-sm::after {
+    background: var(--color-blue);
   }
 
   .fs-tile:focus-visible .fs-plate-sm {
@@ -462,6 +466,7 @@
 
   .fs-tile-year {
     position: absolute;
+    z-index: 1;
     left: var(--space-1);
     bottom: var(--space-1);
     font-family: var(--font-family-display);
@@ -528,6 +533,13 @@
   @media (max-width: 800px) {
     .fs-main {
       grid-template-columns: 1fr;
+    }
+    /* A phone: the scan sets the height, so no empty band above and below it. */
+    .fs-plate {
+      height: auto;
+    }
+    .fs-plate img {
+      max-height: 70vh;
     }
   }
 </style>

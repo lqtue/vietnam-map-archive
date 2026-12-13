@@ -123,7 +123,6 @@
   stay themed inside such a plate has to say so explicitly.
 */
 .on-light-plate,
-.editorial-hero,
 .home-page .hero,
 .about-page .hero,
 .blog-page .hero,
@@ -140,10 +139,11 @@
 }
 
 .editorial-hero {
-  background: var(--color-yellow);
-  border-bottom: var(--border-thick);
+  /* Paper, not ochre (Dec 2026): yellow is kept for a control that is on. */
+  background: var(--color-white);
+  border-bottom: var(--border-hair);
   padding: 5rem 2rem;
-  color: var(--color-text-on-yellow);
+  color: var(--color-text);
   text-align: center;
 }
 .editorial-hero .hero-inner {
@@ -533,7 +533,7 @@
 }
 .editorial-footer .footer-links a,
 .editorial-footer a {
-  color: var(--color-yellow);
+  color: inherit;
   text-decoration: none;
   font-weight: var(--font-bold);
   font-family: var(--font-family-display);
