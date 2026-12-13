@@ -11,7 +11,7 @@ from .record import Run
 from .series import load
 
 COMPONENT, VERSION = "route-325", "0.4.0"      # 0.3: twin witness; 0.4: one reason vocabulary
-from .paths import MW, REPO, W
+from .paths import MW, W
 P = load("indochine-100k-1st")
 
 def _tr():

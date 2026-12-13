@@ -1,19 +1,14 @@
 """Packaged 2nd-edition run: place what the frozen flagger (run 7) leaves unflagged, route the rest to a person.
 Stages call the existing scripts (from cached inputs) and record every input, output and gate. Rule: gates/route-561.md."""
 from __future__ import annotations
-import json, subprocess, sys
+import json
 from pathlib import Path
 from . import reasons
 from .record import Run
 
 VERSION = "0.4.0"   # 0.2: stages through stage.py; 0.3: grid trial, corner refine and refined trial are stages too; 0.4: one reason vocabulary
-from .paths import MAIN, REPO, W
+from .paths import REPO, W
 MISFILED = {"Kralanh (W)", "Kralanh (E)", "Banteai Srei (W)", "Banteai Srei (E)", "Khong (W)", "Ya Li (E)", "Ban Khana (W)"}
-
-
-def _sh(cmd, cwd):
-    r = subprocess.run([sys.executable, *cmd], cwd=cwd, capture_output=True, text=True)
-    if r.returncode: raise RuntimeError(f"{cmd[0]} failed:\n{r.stderr[-2000:]}")
 
 
 def run(root: Path) -> Run:

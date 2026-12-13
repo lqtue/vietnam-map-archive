@@ -47,7 +47,12 @@ planted cells) but reads only 15%. The method carries over; trained parts are pe
 ### 3.1 The stage order
 
 Every series runs the same stages in the same order. A profile switches stages on or off for a style; it cannot
-reorder them (`UNIFY.md` builds this as one runner).
+reorder them. One runner does this (`vma_place/pipeline.py`, built 13 Dec by `UNIFY.md`): it reads the profile's
+`inputs` and `stages` (`profiles/pipeline/<series>.json`), runs each stage through `stage.py` in the fixed order
+(corners, witnesses, cell, typed, route, place, warnings; a stage out of order is an error), then calls the series'
+decision function (`route` in the profile). Stopped sheets carry one vocabulary in both editions: `{"stage":
+catalogue size | corner check | frame checks | cell checks, "signals": [...]}`; placed sheets carry `how`
+(automatic, twin cell, typed cell, typed frame).
 
 | # | Stage | What it does | Unit | Person | 2nd edition | 1st edition |
 |---|---|---|---|---|---|---|
@@ -223,7 +228,7 @@ answered with bound, error); fixed splits (dev to tune, test scored once per ver
 | Part | File | State |
 |---|---|---|
 | Command line, profiles | `cli.py`, `series.py`, `profiles/*.json` | `vma-place run --series <name> <dir>`; 2 profiles |
-| Runners | `route_561.py`, `route_325.py` | two today; one runner planned (`UNIFY.md`) |
+| Runner | `pipeline.py`, `paths.py`, `reasons.py`; `route_561.py`, `route_325.py` (decision functions, gates) | one runner for every series (13 Dec); a series adds a profile in `profiles/` + `profiles/pipeline/`, not a runner |
 | Stage interface | `stage.py`, `trace.py` | each script runs under a tracer that logs every file it reads; a rerun skips it when nothing changed |
 | Tile fetcher | `tiles.py` + `vma_core.iiif` | tile host only; per-stage log; one shared cache; dry run counts requests offline |
 | OCR switch | `ocr.py`, `ocr_worker.py` | `cpu` or `colab`, frozen settings `corner-km-v1`; both halves reproduce saved texts |

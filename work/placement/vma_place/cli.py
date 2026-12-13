@@ -55,8 +55,8 @@ def main(argv=None):
         from . import series
         series.run(a.series, Path(a.run)); print("ran", a.series, "->", a.run); return 0
     if a.cmd == "run-561":
-        from . import route_561
-        route_561.run(Path(a.run)); print("ran; routing.json written"); return 0
+        from . import series                      # alias for: run --series indochine-100k-2nd
+        series.run("indochine-100k-2nd", Path(a.run)); print("ran; routing.json written"); return 0
     if a.cmd == "verify" and a.all:
         from . import check_all
         return check_all.main(a.series)
