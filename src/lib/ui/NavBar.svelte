@@ -311,6 +311,22 @@
       </button>
     </div>
 
+    <div class="drawer-top">
+      <!-- First thing in the menu, so nobody scrolls for them (owner, 13 Dec):
+           on a phone the theme and sign-in live here, not in the bar. -->
+      <button
+        type="button"
+        class="drawer-link drawer-theme"
+        on:click={() => setTheme(nextTheme($theme))}
+        >{$theme === 'light' ? $t('Dark mode') : $t('Light mode')}</button
+      >
+      {#if session}
+        <a href="/profile" class="drawer-link" on:click={closeDrawer}>{$t('Your profile')}</a>
+      {:else}
+        <a href="/login" class="btn signin-link" on:click={closeDrawer}>{$t('Sign in')}</a>
+      {/if}
+    </div>
+
     <nav class="drawer-nav">
       <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Maps')}</a>
       <a href="/catalog/institutions" class="drawer-link drawer-sublink" on:click={closeDrawer}
@@ -373,21 +389,6 @@
         >
       {/if}
     </nav>
-
-    <div class="drawer-footer">
-      <!-- On a phone the theme and sign-in live here, not in the bar (owner, 13 Dec). -->
-      <button
-        type="button"
-        class="drawer-link drawer-theme"
-        on:click={() => setTheme(nextTheme($theme))}
-        >{$theme === 'light' ? $t('Dark mode') : $t('Light mode')}</button
-      >
-      {#if session}
-        <a href="/profile" class="drawer-link" on:click={closeDrawer}>{$t('Your profile')}</a>
-      {:else}
-        <a href="/login" class="btn signin-link" on:click={closeDrawer}>{$t('Sign in')}</a>
-      {/if}
-    </div>
   </div>
 {/if}
 
@@ -689,14 +690,13 @@
     color: var(--color-text-on-yellow);
     border-color: var(--color-border);
   }
-  .drawer-footer {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: var(--border-thin);
+  .drawer-top {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     gap: 0.5rem;
+    padding: 0.5rem 0 0.75rem;
+    border-bottom: var(--border-hair);
   }
   /* Phones only: wider screens keep the theme button in the bar. */
   .drawer-theme {
@@ -716,6 +716,18 @@
     /* VMA · search · ☰: theme, sign-in and the profile move into the menu. */
     .nav-utility {
       display: none;
+    }
+    /* ☰ wears the search button's face: same size, paper, hairline, no shadow. */
+    .hamburger {
+      box-sizing: border-box;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+      border-radius: var(--radius-pill);
+      box-shadow: none;
     }
   }
 </style>

@@ -378,7 +378,7 @@
     padding: 0 var(--space-3);
     /* The page's own paper and ink, with the header's rule above it (owner, 13 Dec:
        the black bar was the one dark thing on a light page). */
-    background: var(--color-bg);
+    background: var(--color-white);
     color: var(--color-text);
     border: none;
     font: inherit;
