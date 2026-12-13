@@ -1,0 +1,2044 @@
+{
+ "outcomes": {
+  "catalogue cell / cat right": 161,
+  "person / cat WRONG": 9,
+  "person / cat right": 26
+ },
+ "plants": {
+  "silent": 1118,
+  "contradict": 450
+ },
+ "plants_placed": [],
+ "newly_automatic": 11,
+ "changes": [
+  [
+   "Plaine des Jarres (W)",
+   "typed",
+   "silent",
+   "confirm"
+  ],
+  [
+   "Oudong (W)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Mu-Gia (E)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Thât- Khê (E)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Plaine des Jarres (E)",
+   "typed",
+   "silent",
+   "confirm"
+  ],
+  [
+   "Phan - Rang (E)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Tourane (W)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Borikhane (W)",
+   "typed",
+   "silent",
+   "confirm"
+  ],
+  [
+   "Phan - Rang (W)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Pho Bình Gia (W)",
+   "person",
+   "confirm",
+   "silent"
+  ],
+  [
+   "Borikhane (E)",
+   "typed",
+   "silent",
+   "confirm"
+  ]
+ ],
+ "placed_wrong": [],
+ "rows": {
+  "My - Tho (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tam - Ky (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cam- Ranh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Porong (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phu - Diên (W)": {
+   "cat_offset": [
+    1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Trang - Bang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Krau- Chmar (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Plaine des Jarres (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hué (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Dong-Hoi (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Prey - Veng (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ron (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Pha-Lane (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Saravane (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pho Bình Gia (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Dalat (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kon - tum (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Vang - Vieng (W)": {
+   "cat_offset": [
+    1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Phu - My (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Van - Yên (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ke - Bao (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Oudong (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bac - Ninh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tam - Ky (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pak-sane (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pha-Lane (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Viêt- Trì (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phu - Nho-Quan (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong -Cham (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Ke - Bao (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Son - Tây (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong -Soui (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tây - Ninh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Yên - Minh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bac - Ninh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Rach - Gia (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Trang- Bang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Són - La (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phu - Diên (E)": {
+   "cat_offset": [
+    -1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Tuyên- Quang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tuyên-Quang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thanh-Ba (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lao -Bao (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Long - Xuyën (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Mu-Gia (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thât- Khê (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kralanh (W)": {
+   "cat_offset": [
+    2,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "An -Châu (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phong - Thô (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ban Sot (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Cao - Bang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Phu - Tinh - Gia (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kon - tum (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Plaine des Jarres (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phat-Diêm (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Mon - Cay (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Pa -Kha (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Nam- Dinh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong- Phine (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "An - Châu (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Xuyên- Moc (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tchépone (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Ba -Xa (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lai- Châu (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tây - Ninh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phan -Thiet (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Nam - Dinh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong - May (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phiafay (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hon -Dau (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong- Sralao (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bao- Lac (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phan - Rang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ban - Mé - Thuot (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Mon - Cay (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hon - Quan (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hà - Giang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Yên -Bay (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Luc- An - Chau (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bac - Kan (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Stung - Treng (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Mu-Gia (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong Thom (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ron (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Song- Khone (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pak-Hin-Boun (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Quang Tri (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Phu - Tinh - Gia (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Son - Tây (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong-Cham (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tourane (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hai -Phong (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phong -Saly (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hanoi (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phong -Saly (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Xieng - Khouang (W)": {
+   "cat_offset": [
+    1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "contradict",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Lang Son (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cheo - Reo (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bac - Kan (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong -Soui (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thanh-Ba (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hué (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phnom -Penh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phnom - Deck (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lang - Son (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Ban - Tur (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Krau - Chmar (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Mahaxay (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Ha-Tinh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kam-Keut (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pnom Koulen (E)": {
+   "cat_offset": [
+    -2,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Lai-Châu (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Angkor (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Sisophon (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Angkor (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cao -Bang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Rach- Gia (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Luc- An- Chau (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Gia Ray (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Yên - Minh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hon - Dau (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong Thom (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Song- Khone (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Nha - Trang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Porong (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phan - Thiet (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Paksane (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Van - Yên (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ha-Tinh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thanh -Hoa (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ha - Tiên (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Prey - Veng (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Viêt - Trì (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Bong - Son (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ke-Bang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Poulo - Canton (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tourane (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Vang - Vieng (E)": {
+   "cat_offset": [
+    -1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Ha- Tiên (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ban - Mé - Thuot (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Borikhane (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lao -Bao (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong- Phine (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Tu - Lê (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Oudong (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Huong Khé (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Phong - Thô (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cheo - Reo (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong - Het (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phu My (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lao - Kay (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thât- Khê (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Lao - Kay (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pa -Kha (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phan - Rang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Muong - May (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tu - Lê (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phat -Diêm (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Thanh-Hoa (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Saravane (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Yên-Bay (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cam - Link (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Saigon -Thu-Duc (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hon Quan (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pak-Hin-Boun (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Cap St. Jacques (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Khong (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Poulo - Canton (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Phnom - Penh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ban - Tur (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pho Bình Gia (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Phu - Nho-Quan (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Gia Ray (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Battambang (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Dalat (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Ha- Giang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Ba -Xa (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Bong - Son (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Borikhane (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Battambang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Mahaxay (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Long - Xuyën (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Quang Tri (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Són - La (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Can - Tho (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Vinh (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Pak - Song (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Tchépone (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "silent",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": true
+  },
+  "Hanoi (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "confirm",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kompong - Chhnang (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Kralanh (E)": {
+   "cat_offset": [
+    2,
+    0
+   ],
+   "print": "contradict",
+   "twin": "silent",
+   "outcome": "person",
+   "catalogue_right": false
+  },
+  "Xuyên- Moc (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Hai -Phong (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Dong-Hoi (E)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Vinh (W)": {
+   "cat_offset": [
+    0,
+    0
+   ],
+   "print": "confirm",
+   "twin": "silent",
+   "outcome": "catalogue cell",
+   "catalogue_right": true
+  },
+  "Xieng - Thouang (E)": {
+   "cat_offset": [
+    -1,
+    0
+   ],
+   "print": "contradict",
+   "twin": "contradict",
+   "outcome": "person",
+   "catalogue_right": false
+  }
+ }
+}

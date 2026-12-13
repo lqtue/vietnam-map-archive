@@ -47,4 +47,23 @@ The fresh test of the corpus rule is the next series with two overlapping editio
 
 ## Results
 
-(none yet)
+### Step 1, 1st edition (13 Dec; `work/indochine-100k/cell-rule-corpus-325.json`)
+
+Implementation note: the first computation counted a twin as confirming whenever its cell scored highest among the
+scored candidates; on 13 sheets the true cell had no score (its twin is routed or misfiled, or there is no twin), so a
+neighbour "won" by default and 13 of 1,568 planted cells were placed. The rule says a confirming cell beats **every**
+neighbour, so every neighbour inside the 3 x 3 grid must be scored. Applied literally (a correction made after seeing
+that number):
+
+| | Sheets |
+|---|---|
+| Catalogue cell kept, and right | 161 |
+| To a person, catalogue right | 26 |
+| To a person, catalogue wrong (all 9 known errors) | 9 |
+| Placed at a wrong catalogue cell | **0** |
+| Planted catalogue cells placed | **0 of 1,568** (1,118 twin silent, 450 contradicted) |
+
+Change against run v0.10: 11 sheets would get their cell without a person, but 7 of them still stop at the frame
+checks (stretched paper, odd sizes), which the cell rule does not touch. **Net: 4 sheets no longer need typing**
+(Plaine des Jarres (W) and (E), Borikhane (W) and (E)). Rule 2 (print and twin agree on another cell) cannot run on the
+1st edition: reader v11 says only that the print disagrees with the catalogue, not which cell it shows.
