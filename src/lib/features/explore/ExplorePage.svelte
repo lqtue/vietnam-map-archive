@@ -544,7 +544,9 @@
     ).filter((m): m is MapListItem => !!m);
     if (key !== deeplinkKey) return;
     void applyExploreUrlParams({
-      mapId: paramMapId,
+      // The sheets' own current slugs, not the link's words: a retired slug (mig 129) resolves on
+      // the server, and matching the link's old word against the list again would find nothing.
+      mapId: selected.length ? selected.map((m) => m.slug ?? m.id).join(',') : paramMapId,
       view: paramView,
       at: paramAt,
       storyId: paramStoryId,
