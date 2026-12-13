@@ -418,7 +418,10 @@
   .fs-plate-sm {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
+    /* A fixed 4:3 of the 150px tile, not `aspect-ratio`: with the scan out of flow the box has no
+       content, and iPhone Safari gave it no height inside the button (13 Dec). */
+    width: 100%;
+    height: 112px;
     /* No frame: the thumbnail is the scan alone. The picked one is full
        strength with a bar under it; the rest are dimmed until pointed at. */
     opacity: 0.62;
