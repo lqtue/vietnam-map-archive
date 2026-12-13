@@ -397,15 +397,15 @@
     }
     /* Phone: search and theme are the same 40px round buttons, a finger's size. */
     .nav-search {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.125rem;
+      height: 2.125rem;
       padding: 0;
       justify-content: center;
       opacity: 1;
     }
     .nav-search svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
     .signin-link {
       padding: 0.35rem 0.5rem;
@@ -676,8 +676,8 @@
     /* ☰ wears the search button's face: same size, paper, hairline, no shadow. */
     .hamburger {
       box-sizing: border-box;
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.125rem;
+      height: 2.125rem;
       padding: 0;
       align-items: center;
       justify-content: center;

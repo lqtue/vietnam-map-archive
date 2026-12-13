@@ -19,6 +19,13 @@
   top: 0;
   z-index: 100;
 }
+@media (max-width: 640px) {
+  .top-nav {
+    gap: 1rem;
+    padding: 0 0.75rem;
+    border-bottom: var(--border-hair);
+  }
+}
 .nav-logo {
   font-family: var(--font-family-display);
   font-weight: var(--font-extrabold);

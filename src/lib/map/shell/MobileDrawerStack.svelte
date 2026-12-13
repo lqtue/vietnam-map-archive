@@ -254,7 +254,8 @@
   }
 
   .drawer-stack {
-    --tab-h: clamp(40px, 7vh, 52px);
+    /* A thumb's height (owner, 13 Dec: 'a bit thicker so easier to click'). */
+    --tab-h: clamp(44px, 6vh, 48px);
     position: absolute;
     left: 0;
     right: 0;

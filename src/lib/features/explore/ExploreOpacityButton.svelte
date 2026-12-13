@@ -64,15 +64,15 @@
     position: fixed;
     right: 0.75rem;
     bottom: calc(
-      clamp(40px, 7vh, 52px) + env(safe-area-inset-bottom) + var(--measurement-bar-h, 0px) + 2.25rem
+      clamp(44px, 6vh, 48px) + env(safe-area-inset-bottom) + var(--measurement-bar-h, 0px) + 0.75rem
     );
     z-index: 45;
     display: flex;
     align-items: center;
     box-sizing: border-box;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: var(--sb-card-bg);
     color: var(--sb-text);

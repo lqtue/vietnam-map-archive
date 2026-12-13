@@ -178,7 +178,9 @@
   <svelte:fragment slot="floating">
     <slot name="floating" />
 
-    {#if isMobile}
+    <!-- Not with quick actions: their bar is the way to the panes, and this button
+         sat half under it (owner, 13 Dec). -->
+    {#if isMobile && !quickActions?.length}
       <button
         type="button"
         class="btn is-icon"

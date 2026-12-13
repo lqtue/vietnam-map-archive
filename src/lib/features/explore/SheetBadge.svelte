@@ -142,9 +142,9 @@
   }
   .step {
     flex: none;
-    width: 2.5rem;
-    min-height: 2.5rem;
-    font-size: 1.4rem;
+    width: 2.25rem;
+    min-height: 2.25rem;
+    font-size: 1.25rem;
     line-height: 1;
   }
   .step:disabled {

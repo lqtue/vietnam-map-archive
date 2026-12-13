@@ -193,6 +193,21 @@
   }
 }
 
+/* Explore on a phone: the map's credit goes to the bottom-left corner, so the
+   opacity droplet can sit low on the right without covering it (owner, 13 Dec). */
+@media (max-width: 900px) {
+  /* .ol-uncollapsible too: OpenLayers' own rule for it sets bottom 0 and comes later. */
+  .explore-mode .ol-attribution.ol-uncollapsible {
+    right: auto;
+    left: 0.5em;
+    /* Above the quick-actions bar (its height, from MobileDrawerStack), not under it:
+       the OpenStreetMap credit has to show. Clear of the droplet on the right. */
+    bottom: calc(clamp(44px, 6vh, 48px) + env(safe-area-inset-bottom) + 0.25rem);
+    max-width: calc(100% - 4.5rem);
+    flex-direction: row;
+  }
+}
+
 /* Explore: no zoom or north buttons, on a phone (owner, 13 Dec) and on a desktop
    (owner, 13 Dec). Pinch, wheel, double-click and +/- zoom; the map stays north up. */
 .explore-mode .ol-zoom,

@@ -196,6 +196,13 @@
   --nav-height: 56px;
 }
 
+/* Phones: a lower bar, so the map gets the height (owner, 13 Dec). */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 46px;
+  }
+}
+
 /* The toggle in NavBar writes one of these onto <html>; absent, the OS decides.
    `src/app.html` replays the stored choice before first paint so a reader who
    picked dark never sees a light flash. */
