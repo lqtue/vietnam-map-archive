@@ -51,6 +51,8 @@
   export let loadCatalog = true;
   /** When true, MapShell is wrapped in a half-width pane and the `dual-pane` slot is rendered alongside. */
   export let dualPaneActive: boolean = false;
+  /** LayerRenderer's own "Zoom in to view series scans" box; off where the page draws its own prompt. */
+  export let seriesNotice = true;
 
   // ── Stores (caller-owned: route page creates via createGeoMapStores() and passes in) ──
 
@@ -150,7 +152,7 @@
   <div class="dual-container" class:dual-active={dualPaneActive}>
     <div class="dual-primary" class:dual-active={dualPaneActive}>
       <MapShell {mapStore} {layerStore} bind:map={$mapWritable}>
-        <LayerRenderer />
+        <LayerRenderer notice={seriesNotice} />
         <slot name="map-children" />
       </MapShell>
     </div>

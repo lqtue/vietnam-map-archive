@@ -19,7 +19,13 @@
   import type { MapListItem } from '$lib/data/maps/types';
   import { displayName } from '$lib/core/utils/displayName';
 
-  const dispatch = createEventDispatcher<{ details: void; step: { direction: -1 | 1 } }>();
+  const dispatch = createEventDispatcher<{
+    details: void;
+    series: void;
+    step: { direction: -1 | 1 };
+  }>();
+  /** A series on top of the stack: the pill names it instead (no year steps). */
+  export let seriesName: string | null = null;
 
   /** The sheet on top of the stack. */
   export let map: MapListItem | null = null;
@@ -33,7 +39,22 @@
   const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
 </script>
 
-{#if map}
+{#if seriesName}
+  <div class="badge-row">
+    <div class="badge" role="group" aria-label={$t('Series on the map')}>
+      <button
+        type="button"
+        class="name"
+        title={`${$t('Details of this series')}: ${seriesName}`}
+        aria-label={`${$t('Details of this series')}: ${seriesName}`}
+        on:click={() => dispatch('series')}
+      >
+        <span class="year">{$t('Series')}</span>
+        <span class="title">{seriesName.replace(/^Series\s+/i, '')}</span>
+      </button>
+    </div>
+  </div>
+{:else if map}
   <div class="badge-row">
     <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
       {#if known && (previous || next)}

@@ -596,6 +596,9 @@ export const vi: Record<string, string> = {
   Hide: 'Ẩn',
   'Find maps here': 'Tìm bản đồ ở đây',
   'Zoom in to find maps': 'Phóng to để tìm bản đồ',
+  'Zoom in to see the sheets': 'Phóng to để xem các tờ bản đồ',
+  'Series on the map': 'Bộ bản đồ đang mở',
+  'Details of this series': 'Thông tin bộ bản đồ',
   'Put on top': 'Đưa lên trên cùng',
   'Remove maps not in view': 'Bỏ các bản đồ ngoài khung nhìn',
   'No maps for this place yet. Open a sheet or move the map.':

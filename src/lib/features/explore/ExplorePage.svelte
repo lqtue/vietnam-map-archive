@@ -60,6 +60,7 @@
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
   import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
+  import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
   import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
@@ -179,6 +180,10 @@
   // one, so a sheet hidden with its eye never names or fades what you can't see.
   $: topSheet = sheetOverlays.find((o) => o.visible) ?? sheetOverlays[0] ?? null;
   $: activeOverlayMapId = topSheet?.ref.mapId ?? null;
+  // The layer on top of everything, sheet or series: a series on top covers the
+  // sheets under it, so the bar names the series and the droplet fades it.
+  $: topLayer = $layersStore.overlays.find((o) => o.visible) ?? $layersStore.overlays[0] ?? null;
+  $: topSeries = topLayer?.ref.kind === 'series' ? topLayer : null;
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
     : null;
@@ -274,6 +279,20 @@
   function hideHint() {
     if (hintZoomedOut) zoomHintHidden = true;
     else hintHidden = new Set([...hintHidden, hintKey]);
+  }
+  // A series on top, zoomed out to its sheet outlines: the same pill says so and
+  // a tap zooms in (owner, 13 Dec: one style for both prompts). It replaces
+  // LayerRenderer's own box on this page.
+  let seriesHintHidden = false;
+  $: seriesZoomPrompt =
+    mounted && !!topSeries && $seriesOverviewIds.includes(topSeries.id) && !seriesHintHidden;
+  function zoomIntoSeries() {
+    mapStore.setView({ zoom: get(mapStore).zoom + 2 });
+  }
+  function openSeriesDetails() {
+    if (!topSeries || topSeries.ref.kind !== 'series') return;
+    void inspection.inspectSeries({ ref: topSeries.ref, tab: 'info' });
+    openSheetDetails();
   }
 
   /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
@@ -773,6 +792,7 @@
 
 <div class="explore-mode" class:mobile={isMobile}>
   <MapWorkspace
+    seriesNotice={false}
     {supabase}
     {mapStore}
     {layerStore}
@@ -992,16 +1012,25 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
-      {#if showHint}
+      {#if seriesZoomPrompt}
+        <PlaceMapsHint
+          below
+          label={$t('Zoom in to see the sheets')}
+          on:open={zoomIntoSeries}
+          on:dismiss={() => (seriesHintHidden = true)}
+        />
+      {:else if showHint && !topSeries}
         <PlaceMapsHint
           below={!!activeOverlayMap}
-          zoomIn={hintZoomedOut}
+          label={hintZoomedOut ? $t('Zoom in to find maps') : $t('Find maps here')}
           on:open={openHint}
           on:dismiss={hideHint}
         />
       {/if}
       <SheetBadge
-        map={activeOverlayMap}
+        seriesName={topSeries?.ref.name ?? null}
+        on:series={openSeriesDetails}
+        map={topSeries ? null : activeOverlayMap}
         previous={placeSteps.previous}
         next={placeSteps.next}
         known={placeKnown}
@@ -1041,8 +1070,8 @@
 
   <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
        the "Your location" tile of the quick-actions sheet. -->
-  {#if isMobile && topSheet && openDrawer === 'none'}
-    <ExploreOpacityButton layerId={topSheet.id} opacity={topSheet.opacity} />
+  {#if isMobile && topLayer && openDrawer === 'none'}
+    <ExploreOpacityButton layerId={topLayer.id} opacity={topLayer.opacity} />
   {/if}
   <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
        link only switches off its arrival behaviour (`auto`). -->

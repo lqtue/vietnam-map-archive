@@ -12,6 +12,7 @@
   reading from layerStore.viewMode.
 -->
 <script lang="ts">
+  import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
   import { onMount, onDestroy } from 'svelte';
   import { get } from 'svelte/store';
   import type { WarpedMapLayer } from '@allmaps/openlayers';
@@ -52,6 +53,8 @@
   let unsubs: Unsubscriber[] = [];
   let mapEvents: EventsKey[] = [];
   let overviewNotices: { id: string; name: string }[] = [];
+  /** Draw the "Zoom in to view series scans" box. A page with its own prompt turns it off. */
+  export let notice = true;
   const seriesStatus = new Map<string, SeriesRenderStatus>();
 
   // Base historical layer (only when base.kind === 'historical')
@@ -72,6 +75,7 @@
         ? [{ id: overlay.id, name: overlay.ref.name ?? '' }]
         : []
     );
+    seriesOverviewIds.set(overviewNotices.map((n) => n.id));
   }
 
   function removeInstance(id: string) {
@@ -378,6 +382,7 @@
   onDestroy(() => {
     destroyed = true;
     pending = null;
+    seriesOverviewIds.set([]);
     unByKey(mapEvents);
     mapEvents = [];
     unsubs.forEach((u) => u());
@@ -391,7 +396,7 @@
   });
 </script>
 
-{#if overviewNotices.length}
+{#if notice && overviewNotices.length}
   <div class="series-overview-notice" data-series-overview-notice role="status">
     <strong>{$t('Zoom in to view series scans')}</strong>
     {#each overviewNotices as notice (notice.id)}<span>{notice.name}</span>{/each}
