@@ -587,8 +587,6 @@ export const vi: Record<string, string> = {
     'Chưa có bản đồ nào được lưu. Chạm vào trái tim trên bản đồ để lưu.',
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
   'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
-  'Show traced footprints': 'Hiện các nét đã vẽ lại',
-  'Hide traced footprints': 'Ẩn các nét đã vẽ lại',
   'Open in Studio': 'Mở trong Studio',
   'Zoom to map': 'Phóng tới bản đồ',
   'Traced footprints': 'Các nét đã vẽ lại',
