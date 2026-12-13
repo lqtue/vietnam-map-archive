@@ -17,6 +17,8 @@
   import { goto } from '$app/navigation';
   import { t } from '$lib/core/i18n';
   import type Map from 'ol/Map';
+  import { transformExtent } from 'ol/proj';
+  import { intersects } from 'ol/extent';
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { mapRef } from '$lib/core/utils/mapSlug';
@@ -173,7 +175,10 @@
   $: sideAlt = sheetOverlays[1] ?? null;
   $: stackCount = $layersStore.overlays.length;
   // Numbered-legend point overlay — gated to the active (top) overlay map.
-  $: activeOverlayMapId = sheetOverlays[0]?.ref.mapId ?? null;
+  // The sheet in charge (year bar, droplet, Info, year steps): the top *visible*
+  // one, so a sheet hidden with its eye never names or fades what you can't see.
+  $: topSheet = sheetOverlays.find((o) => o.visible) ?? sheetOverlays[0] ?? null;
+  $: activeOverlayMapId = topSheet?.ref.mapId ?? null;
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
     : null;
@@ -267,7 +272,11 @@
   function swapTopSheet(top: (typeof sheetOverlays)[number], next: MapListItem): boolean {
     // A refused add (the sheet is already on the stack) must not remove anything:
     // swapping a sheet for nothing is worse than not swapping.
+    const at = get(layersStore).overlays.findIndex((o) => o.id === top.id);
     if (!layersStore.addOverlay(toHistoricalRef(next), { opacity: top.opacity })) return false;
+    // The add lands on top; put it in the old sheet's place (side-by-side's
+    // lower half steps the second sheet, not the first).
+    if (at > 0) layersStore.reorderOverlay(0, at);
     layersStore.removeOverlayByMapId(top.ref.mapId);
     // The stack carries the id, the page the row: keep it for the Info tab.
     runtime.remember(next);
@@ -278,9 +287,37 @@
   }
   /** The badge's arrows: the camera stays put, as with the keys. */
   function stepPlace(direction: -1 | 1): boolean {
-    const top = sheetOverlays[0];
+    const top = topSheet;
     const next = direction < 0 ? placeSteps.previous : placeSteps.next;
     return !!top && !!next && swapTopSheet(top, next);
+  }
+  // Phone Layers: which sheets lie wholly outside the screen, so their rows dim
+  // and one link can clear them (owner, 13 Dec: maps pile up as you travel).
+  // Local maths on the bboxes already held; no request.
+  $: offView = isMobile && openDrawer === 'layers' ? sheetsOffView($mapStore, sheetOverlays) : [];
+  function sheetsOffView(_camera: unknown, layers: typeof sheetOverlays): string[] {
+    const view = shellMap?.getView();
+    const size = shellMap?.getSize();
+    if (!view || !size) return [];
+    const ext = transformExtent(view.calculateExtent(size), view.getProjection(), 'EPSG:4326');
+    return layers
+      .map((o) => o.ref.mapId)
+      .filter((id) => {
+        const box = sheetBbox(mapList.find((m) => m.id === id));
+        return !!box && !intersects(box, ext);
+      });
+  }
+
+  // Side-by-side: the lower half shows the second sheet, with its own small
+  // year bar so each half can step through the years on its own.
+  $: sideAltMap = sideAlt ? (mapList.find((m) => m.id === sideAlt?.ref.mapId) ?? null) : null;
+  $: sideKnown = !!sideAltMap && placeSheets.some((m) => m.id === sideAltMap?.id);
+  $: sideSteps = sideKnown
+    ? neighbours(placeSheets, sideAltMap?.id ?? null, [$mapStore.lng, $mapStore.lat])
+    : { previous: null, next: null };
+  function stepSide(direction: -1 | 1): boolean {
+    const next = direction < 0 ? sideSteps.previous : sideSteps.next;
+    return !!sideAlt && !!next && swapTopSheet(sideAlt, next);
   }
   // The year bar's name: the sheet's Info, on a phone as on a desktop (owner,
   // 13 Dec: it used to open Layers on a phone).
@@ -499,7 +536,7 @@
     // Fit the top sheet to the screen (owner, 13 Dec); with no sheet, the
     // default Saigon view. North-up either way.
     wholeMap: async () => {
-      const top = sheetOverlays[0]?.ref.mapId;
+      const top = topSheet?.ref.mapId;
       const m = top ? await runtime.ensure(top) : null;
       if (m) {
         mapStore.setView({ rotation: 0 });
@@ -624,7 +661,7 @@
       return;
     }
 
-    const top = sheetOverlays[0];
+    const top = topSheet;
     if (!top) return;
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -811,6 +848,8 @@
           inspectionInRail={true}
           {viewMode}
           {mapList}
+          topId={topSheet?.id ?? null}
+          {offView}
           on:zoomToOverlay={handleZoomToOverlay}
           on:inspectMap={handleInspectMap}
           on:inspectSeries={handleInspectSeries}
@@ -930,6 +969,17 @@
           overlayOpacity={sideAlt?.opacity ?? 1}
           activeAllmapsId={sideAlt?.ref.allmapsId ?? ''}
         />
+        <SheetBadge
+          map={sideAltMap}
+          previous={sideSteps.previous}
+          next={sideSteps.next}
+          known={sideKnown}
+          on:details={() => {
+            if (sideAltMap) void inspection.inspectMap({ mapId: sideAltMap.id, tab: 'info' });
+            openSheetDetails();
+          }}
+          on:step={(e) => stepSide(e.detail.direction)}
+        />
       {/if}
     </svelte:fragment>
 
@@ -978,8 +1028,8 @@
 
   <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
        the "Your location" tile of the quick-actions sheet. -->
-  {#if isMobile && sheetOverlays[0] && openDrawer === 'none'}
-    <ExploreOpacityButton layerId={sheetOverlays[0].id} opacity={sheetOverlays[0].opacity} />
+  {#if isMobile && topSheet && openDrawer === 'none'}
+    <ExploreOpacityButton layerId={topSheet.id} opacity={topSheet.opacity} />
   {/if}
   <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
        link only switches off its arrival behaviour (`auto`). -->

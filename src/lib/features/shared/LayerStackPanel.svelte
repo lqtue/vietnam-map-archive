@@ -13,10 +13,15 @@
   import type { ViewMode } from '$lib/map/types';
   import type { MapListItem } from '$lib/data/maps/types';
   import type { Selected } from './catalogFilters';
+  import { displayName } from '$lib/core/utils/displayName';
 
   export let inspectionInRail = false;
   /** The phone's Layers pane: no how-to line (the rows say it) and its empty state names the tiles, not tabs. */
   export let phone = false;
+  /** Phone: the stack row in charge of the year bar and the droplet, marked in the list. */
+  export let topId: string | null = null;
+  /** Phone: map ids wholly off screen; their rows dim and one link clears them. */
+  export let offView: string[] = [];
   let draggedId: string | null = null;
   let announcement = '';
   let droppedId: string | null = null;
@@ -90,6 +95,16 @@
     return m;
   })();
 
+  // Phone rows carry the short name, as the year bar does.
+  $: nameByMapId = new Map(mapList.filter((m) => m?.id).map((m) => [m.id, displayName(m)]));
+  $: offSet = new Set(offView);
+  $: offLayers = phone ? state.overlays.filter((o) => offSet.has(o.ref.mapId)) : [];
+  /** Phone: tapping a row puts that sheet in charge (top, shown); off screen, it also goes there. */
+  function bringToTop(id: string, mapId: string, i: number) {
+    if (i > 0) layersStore.reorderOverlay(i, 0);
+    layersStore.setVisible(id, true);
+    if (offSet.has(mapId)) layerFocus.focus({ mapId });
+  }
   function seriesCount(ref: SeriesRef) {
     return matchingSeriesCounts === null
       ? null
@@ -156,6 +171,8 @@
           class:is-hidden={!o.visible}
           class:is-dragging={draggedId === o.id}
           class:is-dropped={droppedId === o.id}
+          class:is-top={phone && o.id === topId}
+          class:is-off={phone && offSet.has(o.ref.mapId)}
           animate:flip={{ duration: droppedId === o.id ? 0 : 160 }}
           data-layer-id={o.id}
         >
@@ -171,17 +188,29 @@
               {#if yearByMapId.get(o.ref.mapId) != null}
                 <span class="lsp-year">{yearByMapId.get(o.ref.mapId)}</span>
               {/if}
-              <button
-                type="button"
-                class="lsp-name"
-                on:click={() =>
-                  layerFocus.focus({
-                    mapId: o.ref.mapId,
-                    bounds: o.ref.kind === 'historical' ? undefined : o.ref.bounds,
-                  })}
-                title="Zoom to {o.ref.name ?? 'this layer'}"
-                >{o.ref.name ?? o.ref.mapId.slice(0, 8)}</button
-              >
+              {#if phone && o.ref.kind === 'historical' && o.id !== topId}
+                <button
+                  type="button"
+                  class="lsp-name is-raise"
+                  on:click={() => bringToTop(o.id, o.ref.mapId, i)}
+                  title={$t('Put on top')}
+                  >{nameByMapId.get(o.ref.mapId) ?? o.ref.name ?? o.ref.mapId.slice(0, 8)}</button
+                >
+              {:else}
+                <button
+                  type="button"
+                  class="lsp-name"
+                  on:click={() =>
+                    layerFocus.focus({
+                      mapId: o.ref.mapId,
+                      bounds: o.ref.kind === 'historical' ? undefined : o.ref.bounds,
+                    })}
+                  title="Zoom to {o.ref.name ?? 'this layer'}"
+                  >{(phone && nameByMapId.get(o.ref.mapId)) ||
+                    o.ref.name ||
+                    o.ref.mapId.slice(0, 8)}</button
+                >
+              {/if}
 
               <button
                 type="button"
@@ -230,19 +259,19 @@
               />
             </div>
 
-            <div class="lsp-bottom">
-              <input
-                class="lsp-range"
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={o.opacity}
-                aria-label={$t('Opacity')}
-                on:input={(e) => layersStore.setOpacity(o.id, Number(e.currentTarget.value))}
-              />
-              <span class="lsp-pct">{Math.round(o.opacity * 100)}%</span>
-            </div>
+            {#if !phone}<div class="lsp-bottom">
+                <input
+                  class="lsp-range"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={o.opacity}
+                  aria-label={$t('Opacity')}
+                  on:input={(e) => layersStore.setOpacity(o.id, Number(e.currentTarget.value))}
+                />
+                <span class="lsp-pct">{Math.round(o.opacity * 100)}%</span>
+              </div>{/if}
             {#if o.ref.kind === 'series'}
               {#key JSON.stringify([o.ref, searchQuery, searchFilters, filterIds])}
                 <SeriesLayerFolder
@@ -265,6 +294,14 @@
         </li>
       {/each}
     </ul>
+    {#if offLayers.length}
+      <button
+        type="button"
+        class="lsp-clear-off"
+        on:click={() => offLayers.forEach((o) => layersStore.removeOverlay(o.id))}
+        >{$t('Remove maps not in view')}</button
+      >
+    {/if}
   {/if}
   {#if inspection}
     <button type="button" class="sb-btn is-sm" on:click={() => (inspection = null)}
@@ -331,6 +368,29 @@
      control, so it dims rather than disappearing. */
   .lsp-row.is-hidden .lsp-body {
     opacity: 0.45;
+  }
+  /* Phone: the row in charge gets a bar on its left edge, nothing more. */
+  .lsp-row.is-top {
+    border-left: 4px solid var(--sb-accent);
+  }
+  /* Phone: a sheet wholly off screen dims; tapping its name brings it back. */
+  .lsp-row.is-off .lsp-body {
+    opacity: 0.5;
+  }
+  .lsp-name.is-raise {
+    cursor: pointer;
+  }
+  .lsp-clear-off {
+    align-self: flex-start;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0;
+    background: none;
+    border: none;
+    color: var(--sb-accent);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   .lsp-body {
