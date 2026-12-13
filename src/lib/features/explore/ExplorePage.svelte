@@ -256,6 +256,32 @@
   let hintHidden = new Set<string>();
   let zoomHintHidden = false;
   $: hintKey = placeKey([$mapStore.lng, $mapStore.lat]);
+  // What is on screen, in degrees; recomputed as the camera moves. Local maths only.
+  function screenExtent(_camera: unknown): [number, number, number, number] | null {
+    const view = shellMap?.getView();
+    const size = shellMap?.getSize();
+    if (!view || !size) return null;
+    return transformExtent(view.calculateExtent(size), view.getProjection(), 'EPSG:4326') as [
+      number,
+      number,
+      number,
+      number,
+    ];
+  }
+  $: screenBox = mounted ? screenExtent($mapStore) : null;
+  // The bar names the top sheet only while you can see it: on screen and at
+  // least a sixth of the screen wide. Zoomed out to the country, a city plan is
+  // a speck, and a bar naming it contradicts the map (owner, 13 Dec).
+  const READABLE_SHARE = 1 / 6;
+  $: topSheetReadable = (() => {
+    const box = sheetBbox(activeOverlayMap);
+    if (!box) return false;
+    if (!screenBox) return true;
+    if (!intersects(box, screenBox)) return false;
+    return (box[2] - box[0]) / (screenBox[2] - screenBox[0]) >= READABLE_SHARE;
+  })();
+  /** One bar at the top at most: the series on top, or the top sheet while readable. */
+  $: barShown = !!topSeries || (!!activeOverlayMap && topSheetReadable);
   $: onTopSheet = (() => {
     const box = sheetBbox(activeOverlayMap);
     return !!box && bboxContainsPoint(box, $mapStore.lng, $mapStore.lat);
@@ -265,7 +291,7 @@
     mounted &&
     isMobile &&
     openDrawer === 'none' &&
-    !onTopSheet &&
+    (!onTopSheet || !topSheetReadable) &&
     (hintZoomedOut ? !zoomHintHidden : !hintHidden.has(hintKey));
   function openHint() {
     const { lng, lat } = get(mapStore);
@@ -284,8 +310,12 @@
   // a tap zooms in (owner, 13 Dec: one style for both prompts). It replaces
   // LayerRenderer's own box on this page.
   let seriesHintHidden = false;
-  $: seriesZoomPrompt =
-    mounted && !!topSeries && $seriesOverviewIds.includes(topSeries.id) && !seriesHintHidden;
+  // Any shown series drawn as outlines: the outlines are what the reader sees,
+  // so the pill speaks to them, not to "find maps".
+  $: seriesOutlined = $layersStore.overlays.some(
+    (o) => o.visible && o.ref.kind === 'series' && $seriesOverviewIds.includes(o.id)
+  );
+  $: seriesZoomPrompt = mounted && seriesOutlined && !seriesHintHidden;
   function zoomIntoSeries() {
     mapStore.setView({ zoom: get(mapStore).zoom + 2 });
   }
@@ -876,7 +906,7 @@
           inspectionInRail={true}
           {viewMode}
           {mapList}
-          topId={topSheet?.id ?? null}
+          topId={topLayer?.id ?? null}
           {offView}
           on:zoomToOverlay={handleZoomToOverlay}
           on:inspectMap={handleInspectMap}
@@ -1014,14 +1044,14 @@
     <svelte:fragment slot="map-overlay">
       {#if seriesZoomPrompt}
         <PlaceMapsHint
-          below
+          below={barShown}
           label={$t('Zoom in to see the sheets')}
           on:open={zoomIntoSeries}
           on:dismiss={() => (seriesHintHidden = true)}
         />
       {:else if showHint && !topSeries}
         <PlaceMapsHint
-          below={!!activeOverlayMap}
+          below={barShown}
           label={hintZoomedOut ? $t('Zoom in to find maps') : $t('Find maps here')}
           on:open={openHint}
           on:dismiss={hideHint}
@@ -1030,7 +1060,7 @@
       <SheetBadge
         seriesName={topSeries?.ref.name ?? null}
         on:series={openSeriesDetails}
-        map={topSeries ? null : activeOverlayMap}
+        map={topSeries || !topSheetReadable ? null : activeOverlayMap}
         previous={placeSteps.previous}
         next={placeSteps.next}
         known={placeKnown}
