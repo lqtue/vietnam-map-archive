@@ -201,7 +201,8 @@ answered with bound, error); fixed splits (dev to tune, test scored once per ver
 | Frame checks | in the router | fresh: 1:25k 16 of 16 bad frames caught; L7014 0 of 38 good frames flagged | | works |
 | Cell and misfile checks, 2nd edition | `flag7_561.py`, `margin_cell3_561.py` | held out: 19 of 21 harm sheets caught, 3.7% false flags | catch every harm sheet, <= 10% false flags | passes held-out; no fresh series yet |
 | Relief cell check, 1st edition | `relief_cell_325.py` | 1 of 658 planted cells through, 64% confirmed | 0 planted | **failed, not used** |
-| Twin check, 1st edition | `twin_check_325.py` | running | 0 planted, >= 70% confirmed | running |
+| Twin check, 1st edition | `twin_check_325.py` | as registered KILL (threshold went negative); corrected (delta 0): dev 0 of 567 planted, 77% confirmed; **fresh on typed sheets: 15 of 18 confirmed, 0 contradicted, 0 of 97 planted** | 0 planted, >= 70% confirmed | passes fresh test (small) |
+| Corners on the 1:25k | finder v2 frozen | 40 of 64 answered, median 118 px off: marks the outer border, not the neatline | as corners | **fails; does not transfer** |
 | Shared shift and relief warning | `grid_terrain_561.py` | automatic shift as good as the person's (186 vs 190 m); 18 relief warnings | shift stable within 50 m | works, 2nd edition |
 | Join check | `vma_place/joins.py` | 26% false warnings | <= 10% | **fails**; warning only |
 | Blind test | `blind_561.py`, `harm_test_325.py` | 2nd 201 m; 1st harm test 0 of 30 harmed (matched shift: auto 146.5 vs live 140.1 m); 1:25k 77 m | rule first | works |
@@ -263,7 +264,8 @@ Catalogue errors for the holder: 16 (7 2nd-edition misfiles; 3 swapped 1st-editi
 Pnom Koulen (E) and others) plus 1 misprint (Thakhek). Draft: `docs/research/holder-report-indochine-100k.md`, not sent.
 
 **Next, in dependency order:**
-1. Twin check result (running). If it passes: score the 38 typed sheets with it (an independent witness, no clicks).
+1. Twin check: passed its fresh test on the typed sheets. Next: use it as the 1st edition's contradiction witness (the 2nd edition's cell rule for sheets with a twin), with planted wrong cells.
+   1:25k: the corner finder does not transfer (outer border); run its value reader and frame checks on the checked corners (T2, T3).
 2. `UNIFY.md`: one runner, stages declared per profile, one vocabulary for reasons (cheap agent, byte-identical checks).
 3. Margin reads: accept on content (Tuệ's call) or keep as a saved input.
 4. Per-style parts: corner model trained on both styles, a no-K label parser; then a third style (Tonkin 1:25k) with
