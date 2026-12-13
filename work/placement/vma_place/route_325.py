@@ -187,6 +187,9 @@ def gate(routing: str) -> dict:
     kill_route = res["false_share"] > .2 or res["catch_share"] < .5
     t, f2 = res["three_four"], res["two"]
     kill_two = f2["sheets"] and t["sheets"] and f2["harm_rate"] > 2 * t["harm_rate"]
-    res["verdict"] = "pass" if ok_route else ("KILL" if kill_route else "FAIL")
+    res["old_rule_verdict"] = "pass" if ok_route else ("KILL" if kill_route else "FAIL")   # harm = distance from live (retired 13 Dec)
+    H = json.loads((W / "harm-test-325/score.json").read_text())        # blind harm test (docs/research/harm-test-325.md), Tuệ's yes 13 Dec
+    res["blind_harm"] = {k: H[k] for k in ("scored", "harmed", "wrong_cell", "median_auto", "median_live", "median_diff", "verdict")}
+    res["verdict"] = H["verdict"]
     res["two_corner_fallback"] = "KILL" if kill_two else "kept"
     return res

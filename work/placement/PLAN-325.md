@@ -95,3 +95,10 @@ Both failing plants are print-supported cells on sheets the hand `printfix` had 
 - **Change:** the cell step uses reader v10 on all four corners (bottom corners + strict K look-alikes over v9b). It passes the plant check only as amended after results (Kralanh (W) and Pnom Koulen (E) skipped as print-supported; Tuệ's blind look confirmed both prints: Kralanh (W) SW 300, Pnom Koulen (E) NE 150, catalogue 225 each; the 2 fillers typed as the catalogue). Rule and result: `docs/research/km-reader-local-325.md`.
 - **Run `runs/indochine-100k/2026-12-12-route325-v6cells`:** placed 142 (was 111), to a person 76: fewer than 2 corners 1, frame checks 17, cell not read 50, print contradicts catalogue 8. 31 newly placed, none newly routed. Kralanh (W) and Pnom Koulen (E) are declined by the reader and go to a person. `verify` reproduces.
 - **Gate (old harm rule, known wrong for this edition): KILL.** Blind ground points: 16 placed sheets scored, median 242 m automatic vs 217.5 m for the live placement of the same sheets (within the 30 m allowance). Harm needs the fresh definition.
+
+### Amendment: the gate's harm is the blind harm test (13 Dec, Tuệ: "1 only"; a bar change made after the harm test was scored)
+- Retired: harm = more than 50 m from the live placement (live is not truth: about 5% of live corners are 100-270 m off).
+- New: the gate's verdict is the verdict of the blind harm test (`docs/research/harm-test-325.md`: at most 1 harmed
+  sheet of 30, automatic median within 30 m of live, no wrong cell). Scored once on 13 Dec: pass (0 of 30 harmed,
+  130.5 m against 140 m). The old rule's verdict stays in the gate record as `old_rule_verdict`.
+- The harm test drew from run v0.7's automatic placements; the 17 sheets whose cell a person typed (v0.8) are not covered by it.

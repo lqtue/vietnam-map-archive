@@ -37,3 +37,9 @@ off, so live is not truth. Blind ground points decide.
 - Repeats: 8 of 8, 12 to 90 m apart (none over 500 m): the sitting stands.
 - What it supports: on the 1st edition, the automatically placed sheets (development run v0.7, frozen before the draw)
   are not worse than the live placement on blind ground points. It does not cover the sheets typed by a person (v0.8).
+
+## Later (Tuệ, 13 Dec: "note 2 for later")
+- Infer the kind of each clicked feature without asking the person: OpenStreetMap within ~30 m of the modern click
+  (road junction, bridge=yes, place of worship, waterway confluence) and a local maximum on GLO-30 (hill top); the
+  rest "other", checked on the old-sheet crop. Needs the Geofabrik extracts for Vietnam, Laos and Cambodia (~300-400 MB,
+  ask first). Then report error by kind. 89 points, none tagged by key.

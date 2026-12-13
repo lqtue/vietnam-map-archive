@@ -12582,7 +12582,110 @@
    "sha256": "25fc1ab7243c3644c350f1f38023640706b8c6145e99a9ecb8350f90f799c30f"
   }
  },
- "gates": {},
+ "gates": {
+  "route-325": {
+   "rule": "/Users/airm1/Work/Projects/vma-indochine/work/placement/PLAN-325.md",
+   "rule_sha256": "a29d4dc958c3708b9d37eee5fbe4db3f58017ae19b197d45379f8ebfbf865050",
+   "scorer": "vma_place.route_325:gate",
+   "kwargs": {
+    "routing": "/Users/airm1/Work/Projects/vma-indochine/work/placement/runs/indochine-100k/2026-12-13-stage-1st-v8typed/routing.json"
+   },
+   "result": {
+    "live": 218,
+    "placeable": 217,
+    "placed_auto": 167,
+    "to_person": 51,
+    "harmed": 63,
+    "caught": 15,
+    "catch_share": 0.238,
+    "false_flags": 35,
+    "false_share": 0.227,
+    "three_four": {
+     "sheets": 215,
+     "harmed": 61,
+     "harm_rate": 0.284,
+     "routed": 49
+    },
+    "two": {
+     "sheets": 2,
+     "harmed": 2,
+     "harm_rate": 1.0,
+     "routed": 1
+    },
+    "blind": {
+     "placed_scored": 20,
+     "median_auto": 200.0,
+     "median_ref_same": 184.5
+    },
+    "missed": [
+     "Tam - Ky (E)",
+     "Porong (E)",
+     "Trang - Bang (W)",
+     "Dong-Hoi (W)",
+     "Pha-Lane (W)",
+     "Van - Yên (W)",
+     "Tam - Ky (W)",
+     "Pha-Lane (E)",
+     "Phu - Nho-Quan (E)",
+     "Son - Tây (W)",
+     "Bac - Ninh (W)",
+     "Trang- Bang (E)",
+     "Nam- Dinh (W)",
+     "Xuyên- Moc (W)",
+     "Tchépone (W)",
+     "Nam - Dinh (E)",
+     "Hon -Dau (W)",
+     "Ban - Mé - Thuot (W)",
+     "Mon - Cay (W)",
+     "Hà - Giang (W)",
+     "Yên -Bay (W)",
+     "Bac - Kan (W)",
+     "Pak-Hin-Boun (W)",
+     "Quang Tri (W)",
+     "Son - Tây (E)",
+     "Kompong-Cham (E)",
+     "Hai -Phong (E)",
+     "Hanoi (W)",
+     "Lang Son (W)",
+     "Kam-Keut (W)",
+     "Luc- An- Chau (E)",
+     "Hon - Dau (E)",
+     "Kompong Thom (W)",
+     "Van - Yên (E)",
+     "Thanh -Hoa (W)",
+     "Huong Khé (E)",
+     "Pa -Kha (E)",
+     "Tu - Lê (E)",
+     "Phat -Diêm (W)",
+     "Thanh-Hoa (E)",
+     "Pak-Hin-Boun (E)",
+     "Phnom - Penh (E)",
+     "Phu - Nho-Quan (W)",
+     "Dalat (W)",
+     "Són - La (W)",
+     "Kompong - Chhnang (E)",
+     "Xuyên- Moc (E)",
+     "Hai -Phong (W)"
+    ],
+    "old_rule_verdict": "KILL",
+    "blind_harm": {
+     "scored": 30,
+     "harmed": [],
+     "wrong_cell": [],
+     "median_auto": 130.5,
+     "median_live": 140.0,
+     "median_diff": -9.5,
+     "verdict": "pass"
+    },
+    "verdict": "pass",
+    "two_corner_fallback": "KILL"
+   },
+   "component": "route-325",
+   "version": "0.2.0",
+   "code": "4ae2aa33cad5b657c07d023460026e5d08155884+dirty",
+   "at": "2026-12-13T15:44:47"
+  }
+ },
  "stages": {
   "corners-model": {
    "version": "corner-finder-v2",
