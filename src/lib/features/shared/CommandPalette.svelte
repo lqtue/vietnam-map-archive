@@ -439,9 +439,9 @@
     display: flex;
     flex-direction: column;
     background: var(--color-white);
-    border: var(--border-thick);
+    border: var(--border-hair);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-solid);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
 
@@ -450,7 +450,7 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.75rem 0.9rem;
-    border-bottom: var(--border-thick);
+    border-bottom: var(--border-hair);
     flex-shrink: 0;
   }
   .cp-icon {
@@ -512,9 +512,9 @@
     text-decoration: none;
     min-width: 0;
   }
+  /* The same grey tint as the header's hover: yellow is kept for 'switched on'. */
   .cp-row.is-active {
-    background: var(--color-yellow);
-    color: var(--color-text-on-yellow);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
   }
   .cp-row:hover {
     text-decoration: none;
@@ -522,14 +522,14 @@
 
   /* The stripe says what kind of thing a row is without spending a word on it. */
   .cp-kind {
-    width: 4px;
+    width: 3px;
     align-self: stretch;
     min-height: 1.9rem;
     border-radius: 2px;
     flex-shrink: 0;
   }
   .cp-kind-page {
-    background: var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 25%, transparent);
   }
   .cp-kind-map {
     background: var(--color-blue);
@@ -601,7 +601,7 @@
     font-size: 0.65rem;
     font-weight: var(--font-bold);
     padding: 0.1rem 0.3rem;
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: 4px;
     background: var(--color-white);
     line-height: 1.4;
