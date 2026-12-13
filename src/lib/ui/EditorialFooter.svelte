@@ -11,9 +11,9 @@
   <div class="footer-inner">
     <div class="footer-links">
       <a href="/">{$t('Home')}</a>
-      <a href="/catalog">{$t('Catalog')}</a>
-      <a href="/catalog/institutions">{$t('Institution catalog')}</a>
-      <a href="/explore">{$t('Map viewer')}</a>
+      <a href="/catalog">{$t('Catalogue')}</a>
+      <a href="/catalog/institutions">{$t('Institutions')}</a>
+      <a href="/explore">{$t('Open the map')}</a>
       <a href="/contribute">{$t('Contribute')}</a>
       <a href="/research">{$t('Research')}</a>
       <a href="/about">{$t('About')}</a>

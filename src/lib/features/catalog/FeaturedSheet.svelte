@@ -185,7 +185,7 @@
           <p class="fs-desc" class:fs-desc-stand-in={!selected.dc_description}>{blurb}</p>
 
           <div class="fs-actions">
-            <a class="chip is-primary" href={exploreHref(selected)}>Open in the viewer</a>
+            <a class="chip is-primary" href={exploreHref(selected)}>Open on the map</a>
             <a class="chip" href={mapHref(selected)}>Record</a>
             {#if selected.source_url}
               <a
