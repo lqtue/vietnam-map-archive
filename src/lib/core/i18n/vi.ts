@@ -613,4 +613,5 @@ export const vi: Record<string, string> = {
   'Looking up sheets…': 'Đang tìm các tờ…',
   'Could not load sheets. Try again.': 'Không tải được các tờ. Hãy thử lại.',
   'No open sheet here.': 'Không có tờ nào đang mở ở đây.',
+  'Nothing stacked yet. Pick a map under All.': 'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tất cả.',
 };

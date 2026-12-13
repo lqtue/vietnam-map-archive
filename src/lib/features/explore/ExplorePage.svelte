@@ -1042,6 +1042,9 @@
         on:retryPlace={retryPlace}
         bind:tab={sidebarTab}
         tourActive={tourOpen || tourPending}
+        placeMarked={!!placeMark}
+        on:pickLocation={handlePickLocation}
+        on:clearPlace={clearPlace}
         on:zoomToOverlay={handleZoomToOverlay}
         on:inspectMap={handleInspectMap}
         on:inspectSeries={handleInspectSeries}

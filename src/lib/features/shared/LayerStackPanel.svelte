@@ -153,7 +153,8 @@
 
 <div class="lsp">
   <span class="lsp-announcement" aria-live="polite" aria-atomic="true">{announcement}</span>
-  {#if state.overlays.length > 0 && !phone}
+  <!-- Explore, like the phone, has no how-to line: reordering is in the ⋯ menu and dragging still works. -->
+  {#if state.overlays.length > 0 && !phone && !explore}
     <div class="lsp-sub">
       {$t('Hold and drag the three dots to reorder · tap for layer actions')}
     </div>
@@ -161,6 +162,8 @@
 
   {#if state.overlays.length === 0 && phone}
     <div class="sb-empty">{$t('Nothing stacked yet. Pick a map under Find maps.')}</div>
+  {:else if state.overlays.length === 0 && explore}
+    <div class="sb-empty">{$t('Nothing stacked yet. Pick a map under All.')}</div>
   {:else if state.overlays.length === 0}
     <div class="sb-empty">
       Nothing stacked yet. Open <strong>Browse</strong> and tap <strong>+</strong> on a map to add it.

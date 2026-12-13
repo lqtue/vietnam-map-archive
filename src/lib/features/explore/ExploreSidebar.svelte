@@ -5,15 +5,22 @@
   draggable splitter and persisted weights):
 
     ┌ Explore ──────────────────── ⇤ ┐
-    │ 🔍 search · area · type · period │  one ArchiveFilters, shared
-    │ ( All )  ( Picked 3 )            │  .sb-pill strip, as the right rail
+    │ ⌕ Search a place or coordinates… │  PlaceSearchBar (the map, not the archive)
+    │ ⌕ Search maps…            ▽ 2    │  one ArchiveFilters (phone's row), shared
+    │ ▁▂▅▇▅▂▁  1859 – 1976   Clear     │  two-handle timeline
+    │ ( All )  ( On the map 3 )        │  .sb-pill strip, as the right rail
     │ …the archive, or the layer stack… │
     └──────────────────────────────────┘
 
+  The place search is here, not in the right rail: it takes the map somewhere
+  and is not about the sheet. It stays above "Search maps…" and says what it
+  finds in its own placeholder. The filter row is the phone's (`phone` on
+  ArchiveFilters): a funnel button with a count, and the two-handle timeline.
+
   The rail owns the search engine so both tabs answer to the same query: the
-  All tab hands it to `ArchiveBrowser`, and the Picked tab narrows the layer
+  All tab hands it to `ArchiveBrowser`, and the On the map tab narrows the layer
   stack to the sheets the query still matches (`filterIds`). With no query and
-  no facet chosen, Picked shows the whole stack.
+  no facet chosen, it shows the whole stack.
 
   Controls moved to the right rail (ExploreRightSidebar) in Sept 2026 — this
   rail is the archive, that one is the sheet on top of the stack. The frame
@@ -32,6 +39,7 @@
   import type { SeriesRef } from '$lib/map/stores/layersStore';
   import { layersStore } from '$lib/map/stores/layersStore';
   import ArchiveFilters from '$lib/features/shared/ArchiveFilters.svelte';
+  import PlaceSearchBar from '$lib/features/shared/PlaceSearchBar.svelte';
   import Tabs from '$lib/ui/Tabs.svelte';
   import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
   import SidebarCard from '$lib/features/shared/SidebarCard.svelte';
@@ -53,6 +61,14 @@
     openSaved: void;
     retrySaved: void;
     retryPlace: void;
+    pickLocation: {
+      lat: number;
+      lng: number;
+      label: string;
+      zoom?: number;
+      bbox?: [number, number, number, number];
+    };
+    clearPlace: void;
   }>();
 
   export let viewMode: ViewMode = 'overlay';
@@ -82,11 +98,13 @@
   /** True while the product tour is pending or open. It sets `tab` itself, per
    *  step, so the auto-switch below must stand aside for it. */
   export let tourActive = false;
+  /** A searched place is marked on the map: the place field offers to clear it. */
+  export let placeMarked = false;
 
   type Tab = 'all' | 'picked';
   const TABS: { key: Tab; label: string }[] = [
     { key: 'all', label: 'All' },
-    { key: 'picked', label: 'Picked' },
+    { key: 'picked', label: 'On the map' },
   ];
   // Labels are translated at render, not at definition: the array is a const
   // and the locale can change under it.
@@ -195,7 +213,12 @@
   </div>
 
   <div class="sb-rail-filters">
-    <ArchiveFilters {search} />
+    <PlaceSearchBar
+      marked={placeMarked}
+      on:pickLocation={(e) => dispatch('pickLocation', e.detail)}
+      on:clearPlace={() => dispatch('clearPlace')}
+    />
+    <ArchiveFilters {search} phone />
   </div>
 
   <div class="sb-rail-tabs">
@@ -258,6 +281,9 @@
 </aside>
 
 <style>
-  /* The count rides the pill's own ink in both states, so it needs no colour
-     of its own — only steady digit widths. */
+  /* The place field is PlaceSearchBar's own; the filter row under it is 44px (the phone's), so this one matches. */
+  .sb-rail-filters :global(.psb .sb-search) {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 </style>
