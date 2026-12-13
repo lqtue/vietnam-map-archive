@@ -663,6 +663,14 @@
     placeAsk = false;
   }
   /** A Find maps tile: the Browse pane, showing only that tile's list. */
+  /** Ask again for the list last asked for: the screen's spot off the sheet, else the sheet's place. */
+  function retryPlace() {
+    if (activeOverlayMap && onTopSheet) place.load(activeOverlayMap);
+    else {
+      const { lng, lat } = get(mapStore);
+      place.loadAt([lng, lat]);
+    }
+  }
   function openBrowse(target: BrowseTarget) {
     browseView = target;
     if (target === 'saved') void loadSaved();
@@ -1013,12 +1021,14 @@
         topId={topLayer?.id ?? null}
         {offView}
         placeLoading={$place.loading}
+        placeFailed={$place.failed}
         {placeAsk}
         signedIn={!!userId}
         savedMaps={savedRows}
         {savedStatus}
         on:openSaved={loadSaved}
         on:retrySaved={loadSaved}
+        on:retryPlace={retryPlace}
         bind:tab={sidebarTab}
         tourActive={tourOpen || tourPending}
         on:zoomToOverlay={handleZoomToOverlay}
@@ -1137,9 +1147,11 @@
           coveragePage={$coverage.page}
           placeMaps={placeSheets}
           placeLoading={$place.loading}
+          placeFailed={$place.failed}
           savedMaps={savedRows}
           {savedStatus}
           on:retrySaved={loadSaved}
+          on:retryPlace={retryPlace}
           phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}

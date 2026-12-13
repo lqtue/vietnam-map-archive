@@ -52,6 +52,7 @@
     retryCoverage: void;
     openSaved: void;
     retrySaved: void;
+    retryPlace: void;
   }>();
 
   export let viewMode: ViewMode = 'overlay';
@@ -72,6 +73,7 @@
   export let offView: string[] = [];
   /** Browse: the place lookup is out; the "Find maps here" pill asks for the list (`placeAsk`). */
   export let placeLoading = false;
+  export let placeFailed = false;
   export let placeAsk = false;
   /** Browse: the "Saved maps" entry, for signed-in readers. */
   export let signedIn = false;
@@ -220,12 +222,14 @@
           {coveragePage}
           {placeMaps}
           {placeLoading}
+          {placeFailed}
           {placeAsk}
           {signedIn}
           {savedMaps}
           {savedStatus}
           on:openSaved
           on:retrySaved
+          on:retryPlace
           on:nextCoverage
           on:retryCoverage
           on:pick={(e) => pickMap(e.detail)}

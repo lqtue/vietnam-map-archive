@@ -34,6 +34,7 @@
     nextCoverage: void;
     retryCoverage: void;
     retrySaved: void;
+    retryPlace: void;
     openSaved: void;
   }>();
 
@@ -52,6 +53,8 @@
   export let placeMaps: MapListItem[] = [];
   /** The place lookup is still out: say so, not "no maps". */
   export let placeLoading = false;
+  /** The place lookup failed: say so with Retry, never "no maps". */
+  export let placeFailed = false;
   /** Phone "Saved maps" pane: the reader's favorites as rows, and whether that read is out, done or failed. */
   export let savedMaps: MapListItem[] = [];
   export let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
@@ -274,6 +277,11 @@
         <ArchiveMapRows phone rows={placeMaps} on:pick on:remove />
       {:else if placeLoading}
         <p class="empty-state">{$t('Loading…')}</p>
+      {:else if placeFailed}
+        <LoadError
+          message={$t('Could not load the maps of this place.')}
+          on:retry={() => dispatch('retryPlace')}
+        />
       {:else}
         <p class="empty-state">{$t('No maps for this place yet. Open a sheet or move the map.')}</p>
       {/if}
@@ -369,6 +377,11 @@
           <ArchiveMapRows rows={placeMaps} on:pick on:remove />
         {:else if placeLoading}
           <p class="empty-state">{$t('Loading…')}</p>
+        {:else if placeFailed}
+          <LoadError
+            message={$t('Could not load the maps of this place.')}
+            on:retry={() => dispatch('retryPlace')}
+          />
         {:else}
           <p class="empty-state">
             {$t('No maps for this place yet. Open a sheet or move the map.')}

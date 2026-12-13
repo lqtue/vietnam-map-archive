@@ -594,6 +594,7 @@ export const vi: Record<string, string> = {
   'No saved maps yet. Tap the heart on a map to save it.':
     'Chưa có bản đồ nào được lưu. Chạm vào trái tim trên bản đồ để lưu.',
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
+  'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
   'Nothing stacked yet. Pick a map under Find maps.':
     'Chưa có bản đồ nào. Chọn một bản đồ ở mục Tìm bản đồ.',
   '1 map of this place': '1 bản đồ của nơi này',
