@@ -117,7 +117,7 @@
       </div>
     </li>
     <li class="how-step">
-      <div class="how-shot is-blank" aria-hidden="true"></div>
+      <div class="how-blank" aria-hidden="true"></div>
       <div class="how-text">
         <h3 class="how-title">{$t('Check')}</h3>
         <p class="how-desc">
@@ -151,7 +151,8 @@
 
   /* 3:2 whatever the shot's own size, so the row's height is known before any
      image arrives. */
-  .how-shot {
+  .how-shot,
+  .how-blank {
     display: block;
     width: 100%;
     height: auto;
@@ -164,7 +165,7 @@
 
   /* Check has no public screen yet: an empty plate with the step's number,
      rather than a borrowed picture. */
-  .how-shot.is-blank {
+  .how-blank {
     display: grid;
     place-items: center;
   }
