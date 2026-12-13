@@ -1,5 +1,5 @@
 <!--
-  PlaceMapsHint.svelte — a small pill at the top of the phone map: "Find
+  PlaceMapsHint.svelte — a small pill at the top of the map (phone and desktop): "Find
   maps here ›" (zoomed out: "Zoom in to find maps"; over a series' outlines: "Zoom in to
   see the sheets"), shown when the reader has moved to ground no open sheet
   covers. It asks the archive nothing: the lookup runs only when the words are

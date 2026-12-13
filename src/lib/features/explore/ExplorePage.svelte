@@ -67,6 +67,7 @@
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
   import ExploreOpacityButton from '$lib/features/explore/ExploreOpacityButton.svelte';
+  import ExploreShareButton from '$lib/features/explore/ExploreShareButton.svelte';
   import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
   import LinkCopiedPill from '$lib/features/explore/LinkCopiedPill.svelte';
   import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
@@ -265,7 +266,7 @@
     ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
 
-  // ── Phone: "Find maps here" where no open sheet reaches ──
+  // ── "Find maps here" where no open sheet reaches ──
   // The reader pans off the sheet onto other ground: a small pill offers the
   // list for that spot. Knowing "off the sheet" is local and free; the archive
   // is asked only when the pill is tapped (owner, 13 Dec: no lookup per pan).
@@ -309,7 +310,6 @@
   $: hintZoomedOut = $mapStore.zoom < HINT_MIN_ZOOM;
   $: showHint =
     mounted &&
-    isMobile &&
     openDrawer === 'none' &&
     (!onTopSheet || !topSheetReadable) &&
     !seriesCoversCentre &&
@@ -322,6 +322,8 @@
     }
     place.loadAt([lng, lat]);
     openBrowse('place');
+    // On a phone the drawer covers the pill; on desktop the list is beside it, so it steps aside.
+    if (!isMobile) hideHint();
   }
   function hideHint() {
     if (hintZoomedOut) zoomHintHidden = true;
@@ -414,10 +416,14 @@
     const next = direction < 0 ? placeSteps.previous : placeSteps.next;
     return !!top && !!next && swapTopSheet(top, next);
   }
-  // Phone Layers: which sheets lie wholly outside the screen, so their rows dim
+  // Layers (phone pane and desktop tab): which sheets lie wholly outside the screen, so their rows dim
   // and one link can clear them (owner, 13 Dec: maps pile up as you travel).
   // Local maths on the bboxes already held; no request.
-  $: offView = isMobile && openDrawer === 'layers' ? sheetsOffView($mapStore, sheetOverlays) : [];
+  // The desktop rail's Layers tab reads the same list, while that tab is showing.
+  $: layersShowing = isMobile
+    ? openDrawer === 'layers'
+    : !sidebarCollapsed && sidebarTab === 'picked';
+  $: offView = layersShowing ? sheetsOffView($mapStore, sheetOverlays) : [];
   function sheetsOffView(_camera: unknown, layers: typeof sheetOverlays): string[] {
     const view = shellMap?.getView();
     const size = shellMap?.getSize();
@@ -646,6 +652,16 @@
       savedStatus = 'failed';
     }
   }
+  /** Desktop: bring the rail's Browse tab up with the place list open at the top. */
+  let placeAsk = false;
+  async function showPlaceInRail() {
+    sidebarTab = 'all';
+    sidebarCollapsed = false;
+    placeAsk = true;
+    // The pulse is one update long: the tab sees it as it mounts, then it drops.
+    await tick();
+    placeAsk = false;
+  }
   /** A Find maps tile: the Browse pane, showing only that tile's list. */
   function openBrowse(target: BrowseTarget) {
     browseView = target;
@@ -656,6 +672,10 @@
       placeFor = '';
       const { lng, lat } = get(mapStore);
       place.loadAt([lng, lat]);
+    }
+    if (!isMobile) {
+      if (target === 'place') void showPlaceInRail();
+      return;
     }
     // One scroller serves every list: a new tile starts at the top of its own,
     // once the new list is in the page (before that the old height holds the offset).
@@ -675,7 +695,8 @@
     const url = location.href;
     const top = activeOverlayMap;
     const title = top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site;
-    if (typeof navigator.share === 'function') {
+    // A mouse has no share sheet to want: desktop copies the link.
+    if (isMobile && typeof navigator.share === 'function') {
       try {
         await navigator.share({ title, url });
       } catch (err) {
@@ -989,6 +1010,15 @@
         on:nextCoverage={() => runtime.nextCoverage()}
         on:retryCoverage={() => runtime.resetCoverage()}
         {role}
+        topId={topLayer?.id ?? null}
+        {offView}
+        placeLoading={$place.loading}
+        {placeAsk}
+        signedIn={!!userId}
+        savedMaps={savedRows}
+        {savedStatus}
+        on:openSaved={loadSaved}
+        on:retrySaved={loadSaved}
         bind:tab={sidebarTab}
         tourActive={tourOpen || tourPending}
         on:zoomToOverlay={handleZoomToOverlay}
@@ -1184,6 +1214,9 @@
     <svelte:fragment slot="map-overlay">
       {#if linkCopied}
         <LinkCopiedPill label={$t('Link copied')} />
+      {/if}
+      {#if !isMobile}
+        <ExploreShareButton label={$t('Share')} on:click={() => void shareView()} />
       {/if}
       {#if seriesZoomPrompt}
         <PlaceMapsHint

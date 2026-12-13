@@ -50,6 +50,8 @@
     inspectSeries: { ref: SeriesRef; tab: 'info' | 'legend' };
     nextCoverage: void;
     retryCoverage: void;
+    openSaved: void;
+    retrySaved: void;
   }>();
 
   export let viewMode: ViewMode = 'overlay';
@@ -65,6 +67,16 @@
   /** Sheets of the place on screen, oldest first — the Browse pane's first list. */
   export let placeMaps: MapListItem[] = [];
   export let role: 'user' | 'mod' | 'admin' = 'user';
+  /** The stack row in charge, and the sheets wholly off screen: the Layers tab marks and dims them. */
+  export let topId: string | null = null;
+  export let offView: string[] = [];
+  /** Browse: the place lookup is out; the "Find maps here" pill asks for the list (`placeAsk`). */
+  export let placeLoading = false;
+  export let placeAsk = false;
+  /** Browse: the "Saved maps" entry, for signed-in readers. */
+  export let signedIn = false;
+  export let savedMaps: MapListItem[] = [];
+  export let savedStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
   /** True while the product tour is pending or open. It sets `tab` itself, per
    *  step, so the auto-switch below must stand aside for it. */
   export let tourActive = false;
@@ -207,6 +219,13 @@
           {coverageError}
           {coveragePage}
           {placeMaps}
+          {placeLoading}
+          {placeAsk}
+          {signedIn}
+          {savedMaps}
+          {savedStatus}
+          on:openSaved
+          on:retrySaved
           on:nextCoverage
           on:retryCoverage
           on:pick={(e) => pickMap(e.detail)}
@@ -215,7 +234,10 @@
         />
       {:else}
         <LayerStackPanel
+          explore
           inspectionInRail={true}
+          {topId}
+          {offView}
           {viewMode}
           {mapList}
           filterIds={$pickedFilterIds}

@@ -27,12 +27,14 @@
   import type { SeriesRow } from './seriesRows';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { replaceState } from '$app/navigation';
+  import QuickIcon from '$lib/ui/QuickIcon.svelte';
 
   const { supabase } = getSupabaseContext();
   const dispatch = createEventDispatcher<{
     nextCoverage: void;
     retryCoverage: void;
     retrySaved: void;
+    openSaved: void;
   }>();
 
   export let matches: ResolvedMap[] = [];
@@ -56,6 +58,10 @@
   // Admins/mods may browse draft maps in the viewer; everyone else is
   // capped to public/featured (mirrors /catalog's role gating).
   export let role: 'user' | 'mod' | 'admin' = 'user';
+  /** Desktop rail: the "Saved maps" entry at the top, for signed-in readers. */
+  export let signedIn = false;
+  /** Desktop rail: the "Find maps here" pill asks for this spot's list. A one-update pulse. */
+  export let placeAsk = false;
   // The desktop rail owns one filter bar above its two tabs and hands the
   // engine down; the mobile drawer has no such bar, so null leaves the browser
   // to create and render its own.
@@ -71,6 +77,25 @@
    */
   export let phoneView: BrowseTarget | null = null;
   $: view = phoneView ?? 'all';
+
+  // Desktop rail. The pill's list opens at the top and stays, even for one map
+  // or none, so "Find maps here" always lands on an answer.
+  let root: HTMLDivElement;
+  let placeShown = false;
+  let placeOpen = false;
+  let savedShown = false;
+  $: if (placeAsk) showPlace();
+  async function showPlace() {
+    placeShown = true;
+    placeOpen = true;
+    savedShown = false;
+    await tick();
+    root?.closest<HTMLElement>('.sb-card-body')?.scrollTo({ top: 0 });
+  }
+  function showSaved() {
+    savedShown = true;
+    dispatch('openSaved');
+  }
   const engine = search ?? createExploreSearch();
   onMount(() => engine.start());
   onDestroy(() => {
@@ -236,7 +261,7 @@
   }
 </script>
 
-<div class="ebp" class:is-phone={!compact}>
+<div class="ebp" class:is-phone={!compact} bind:this={root}>
   {#if !compact}
     <!-- One tile, one pane: only what the tile named. -->
     {#if view === 'place'}
@@ -308,16 +333,47 @@
         on:remove
       />
     {/if}
+  {:else if savedShown}
+    <button type="button" class="btn is-sm back" on:click={() => (savedShown = false)}
+      >‹ {$t('Browse all')}</button
+    >
+    {#if savedStatus === 'failed'}
+      <LoadError
+        message={$t('Could not load your saved maps.')}
+        on:retry={() => dispatch('retrySaved')}
+      />
+    {:else if savedStatus !== 'ready'}
+      <p class="empty-state">{$t('Loading…')}</p>
+    {:else if savedMaps.length}
+      <strong class="title">{$t('Saved maps')}</strong>
+      <ArchiveMapRows rows={savedMaps} on:pick on:remove />
+    {:else}
+      <p class="empty-state">{$t('No saved maps yet. Tap the heart on a map to save it.')}</p>
+    {/if}
   {:else}
-    {#if placeMaps.length > 1 && !typing}
-      <!-- Open on a phone, where this is the point of the Browse tab; shut in the
-         300px desktop rail, where the survey list is the main content. -->
-      <details class="place" open={!compact}>
+    {#if signedIn}
+      <button type="button" class="btn is-sm saved-entry" on:click={showSaved}>
+        <QuickIcon name="heart" size={16} />
+        {$t('Saved maps')}
+      </button>
+    {/if}
+    {#if placeShown || (placeMaps.length > 1 && !typing)}
+      <!-- Shut in the 300px rail, where the survey list is the main content, until
+         the "Find maps here" pill asks for it. -->
+      <details class="place" bind:open={placeOpen}>
         <summary>
           <strong class="title">{$t('Maps of this place')}</strong>
-          <span class="place-count">{placeMaps.length}</span>
+          {#if placeMaps.length}<span class="place-count">{placeMaps.length}</span>{/if}
         </summary>
-        <ArchiveMapRows rows={placeMaps} on:pick on:remove />
+        {#if placeMaps.length}
+          <ArchiveMapRows rows={placeMaps} on:pick on:remove />
+        {:else if placeLoading}
+          <p class="empty-state">{$t('Loading…')}</p>
+        {:else}
+          <p class="empty-state">
+            {$t('No maps for this place yet. Open a sheet or move the map.')}
+          </p>
+        {/if}
       </details>
     {/if}
 
@@ -542,6 +598,15 @@
     font-size: 0.75rem;
     color: var(--sb-text-muted);
     font-variant-numeric: tabular-nums;
+  }
+  .saved-entry {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .back {
+    align-self: flex-start;
   }
   .head {
     display: flex;
