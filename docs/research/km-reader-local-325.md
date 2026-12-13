@@ -345,3 +345,14 @@ Common pass bar: **0 accepted plants** (exhaustive, 12 shifts per sheet, as `km_
 - **Check (bar of v10/v11).** Tight texts are made for every crop the checks use (typed sets and the run's four
   corners, 1,260 crops). `km_plant10` logic on the typed sets and the run (12 shifts) and the sibling + W/E swap plants.
   **Pass:** 0 planted cells fixed and 0 typed values contradicted. **Use:** only if it passes; development evidence.
+- **v13 result (run once, 13 Dec): passes safety, loses sheets; not used.** 0 plants, 0 contradictions, 0 sibling/swap
+  plants; but the run fixes 142 without the sibling rule (v10: 149) and 150 with it (v11: 150). Causes: (1) the
+  amendment counted only a number with a *separate* K and dropped the tight reads that come back joined ("150K",
+  "75K", "400K", "600k"); (2) reversed side text ("009K", "099K") entered the texts and made 11 sheets look like odd
+  frames. Colab T4: 1,256 crops in 17 min; the Colab tool hung on IPv6 and was run with IPv4 forced.
+
+## Reader v13b (13 Dec, written AFTER seeing the v13 result on these sheets: development only)
+- Tight reads count as written in the first v13 rule: any tight text of the form number + K (or a strict K look-alike)
+  is added, and so is the separate-K join. Every tight-derived value must lie on the km lattice (37.5 km across, 50 km
+  up), so tight reads can confirm a value but never raise the odd-frame signal.
+- Same checks and bar as v13 (0 planted cells, 0 contradictions, 0 sibling/swap plants).
