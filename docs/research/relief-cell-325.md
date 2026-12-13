@@ -44,3 +44,15 @@ ground (an independent witness: Copernicus GLO-30, not the French survey) confir
 - One run, recorded; the result is development evidence (the cut is tuned on this edition), the fresh test is a new series.
 
 ## Results
+- **Run once, 13 Dec: FAIL** (`work/indochine-100k/relief-cell-325-score.json`, script `scripts/indochine100k/relief_cell_325.py`).
+  - Development: 142 placed sheets, 53 decline (flat, sea or too little height-model cover), 89 scored, 658 planted cells.
+  - Held-out wrong accepts **1 of 658** (0.15%: under the kill line of 0.5%, over the pass line of 0). The planted cell is
+    Gia Ray (E) one cell east (margin 0.0149); it sets the cut in four folds, and the fold that holds it out cut at 0.0092.
+  - Held-out true cells confirmed 57 of 89 (64%; pass line 50%).
+  - The witness is weak at 1/16: the true cell loses to a neighbour on 22 of 89 scored sheets (own margin < 0), and
+    the best correlations are about 0.02 to 0.05.
+  - Not used. Had it passed, the final cut (0.0149) would have confirmed 19 of the 50 `cell not read` sheets
+    (16 not confirmed, 15 decline). Information on the stopped sheets (preferred candidate, not acted on): the run's own cell on
+    Phu-Diên (W), Phu-Diên (E), Cao-Bang (E), Xieng-Thouang (E), Ron (W), Ban Sot (E), Quang Ngai; a neighbour on
+    Kralanh (E), Battambang (E), Oudong (E), Vang-Vieng (W, E), Xieng-Khouang (W), Viêt-Trì (W).
+- Fetch: 218 scans, about 950 tile requests (tile host only).
