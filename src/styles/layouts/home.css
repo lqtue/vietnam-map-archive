@@ -580,7 +580,6 @@
 
 .home-page .micro-link-card:hover .mlc-title,
 .home-page .micro-link-card:hover .mlc-title::after,
-
 .home-page .info-link {
   font-family: var(--font-family-display);
   font-weight: 800;
