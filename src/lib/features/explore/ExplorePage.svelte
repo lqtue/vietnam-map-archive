@@ -235,45 +235,32 @@
     ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
 
-  // ── Phone: "N maps of this place" where no open sheet reaches ──
-  // The reader pans off the sheet (or has none) onto ground the archive holds
-  // maps of: a small pill offers the list, and never opens it by itself
-  // (owner, 13 Dec). One lookup per ~1 km cell once the camera rests; × hides
-  // it for that cell. City zoom and up only, so a country-wide view stays quiet.
+  // ── Phone: "Maps of this place" where no open sheet reaches ──
+  // The reader pans off the sheet onto other ground: a small pill offers the
+  // list for that spot. Knowing "off the sheet" is local and free; the archive
+  // is asked only when the pill is tapped (owner, 13 Dec: no lookup per pan).
+  // City zoom and up only; x hides it for that ~1 km cell.
   const HINT_MIN_ZOOM = 12;
-  const HINT_WAIT_MS = 700;
-  const here = createPlaceMaps();
-  onDestroy(here.destroy);
-  let hintTimer: ReturnType<typeof setTimeout> | undefined;
-  onDestroy(() => clearTimeout(hintTimer));
-  let hintAt: [number, number] | null = null;
   let hintHidden = new Set<string>();
+  $: hintKey = placeKey([$mapStore.lng, $mapStore.lat]);
   $: onTopSheet = (() => {
     const box = sheetBbox(activeOverlayMap);
     return !!box && bboxContainsPoint(box, $mapStore.lng, $mapStore.lat);
   })();
-  $: hintWanted =
-    mounted && isMobile && openDrawer === 'none' && $mapStore.zoom >= HINT_MIN_ZOOM && !onTopSheet;
-  $: scheduleHint(hintWanted, $mapStore.lng, $mapStore.lat);
-  function scheduleHint(wanted: boolean, lng: number, lat: number) {
-    clearTimeout(hintTimer);
-    if (!wanted) return;
-    hintTimer = setTimeout(() => {
-      hintAt = [lng, lat];
-      here.loadAt(hintAt);
-    }, HINT_WAIT_MS);
-  }
-  $: stackIds = new Set(sheetOverlays.map((o) => o.ref.mapId));
-  $: hintCount = $here.maps.filter((m) => !stackIds.has(m.id)).length;
   $: showHint =
-    hintWanted && !!hintAt && hintCount > 0 && !$here.loading && !hintHidden.has(placeKey(hintAt));
+    mounted &&
+    isMobile &&
+    openDrawer === 'none' &&
+    $mapStore.zoom >= HINT_MIN_ZOOM &&
+    !onTopSheet &&
+    !hintHidden.has(hintKey);
   function openHint() {
-    if (!hintAt) return;
-    place.loadAt(hintAt);
+    const { lng, lat } = get(mapStore);
+    place.loadAt([lng, lat]);
     openBrowse('place');
   }
   function hideHint() {
-    if (hintAt) hintHidden = new Set([...hintHidden, placeKey(hintAt)]);
+    hintHidden = new Set([...hintHidden, hintKey]);
   }
 
   /** Put `next` where the top sheet was: add first, drop the old one after, so the map is never bare. */
@@ -885,6 +872,7 @@
           coverageError={$coverage.error}
           coveragePage={$coverage.page}
           placeMaps={placeSheets}
+          placeLoading={$place.loading}
           phoneView={browseView}
           on:nextCoverage={() => runtime.nextCoverage()}
           on:retryCoverage={() => runtime.resetCoverage()}
@@ -947,12 +935,7 @@
 
     <svelte:fragment slot="map-overlay">
       {#if showHint}
-        <PlaceMapsHint
-          count={hintCount}
-          below={!!activeOverlayMap}
-          on:open={openHint}
-          on:dismiss={hideHint}
-        />
+        <PlaceMapsHint below={!!activeOverlayMap} on:open={openHint} on:dismiss={hideHint} />
       {/if}
       <SheetBadge
         map={activeOverlayMap}

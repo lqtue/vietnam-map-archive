@@ -44,6 +44,8 @@
    * the surveys are the way into the rest of the archive.
    */
   export let placeMaps: MapListItem[] = [];
+  /** The place lookup is still out: say so, not "no maps". */
+  export let placeLoading = false;
   // Admins/mods may browse draft maps in the viewer; everyone else is
   // capped to public/featured (mirrors /catalog's role gating).
   export let role: 'user' | 'mod' | 'admin' = 'user';
@@ -238,6 +240,8 @@
             : $t('{N} maps of this place', { N: placeMaps.length })}</strong
         >
         <ArchiveMapRows phone rows={placeMaps} on:pick on:remove />
+      {:else if placeLoading}
+        <p class="empty-state">{$t('Loading…')}</p>
       {:else}
         <p class="empty-state">{$t('No maps for this place yet. Open a sheet or move the map.')}</p>
       {/if}

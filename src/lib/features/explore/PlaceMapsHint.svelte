@@ -1,9 +1,9 @@
 <!--
-  PlaceMapsHint.svelte — a small pill at the top of the phone map: "5 maps of
-  this place", shown when the reader has moved to ground no open sheet covers
-  and the archive holds maps of it. Tapping the words opens "Maps of this
-  place"; × hides it for that spot. It never opens anything by itself (owner,
-  13 Dec: people pan to look around and should not be pushed to load maps).
+  PlaceMapsHint.svelte — a small pill at the top of the phone map: "Maps of
+  this place ›", shown when the reader has moved to ground no open sheet
+  covers. It asks the archive nothing: the lookup runs only when the words are
+  tapped (owner, 13 Dec, to keep server calls down). × hides it for that spot.
+  It never opens anything by itself: people pan to look around.
 
   The caller decides when it shows; this file only draws it.
 -->
@@ -11,7 +11,6 @@
   import { createEventDispatcher } from 'svelte';
   import { t } from '$lib/core/i18n';
 
-  export let count: number;
   /** Sit below the year bar when it is showing. */
   export let below = false;
 
@@ -21,7 +20,7 @@
 <div class="hint-row" class:below>
   <div class="hint" role="status">
     <button type="button" class="open" on:click={() => dispatch('open')}>
-      {count === 1 ? $t('1 map of this place') : $t('{N} maps of this place', { N: count })}
+      {$t('Maps of this place')}
       <span class="go" aria-hidden="true">›</span>
     </button>
     <button
