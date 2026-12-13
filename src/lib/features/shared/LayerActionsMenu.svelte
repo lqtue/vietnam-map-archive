@@ -5,6 +5,10 @@
   import { randomId } from '$lib/core/utils/id';
   export let name = 'layer';
   export let removable = false;
+  /** Desktop /explore only: the sheet's traced footprints (null = no entry) and its Studio
+   *  address. They left the Info tab on 13 Dec (owner); the menu keeps them one click away. */
+  export let traced: boolean | null = null;
+  export let studioHref: string | null = null;
   export let drag: {
     id: string;
     onDrag: (id: string | null) => void;
@@ -15,6 +19,7 @@
     info: void;
     legend: void;
     remove: void;
+    traced: void;
     reorder: { direction: -1 | 1 };
   }>();
   function reorder(direction: -1 | 1) {
@@ -91,7 +96,7 @@
       },
     };
   }
-  function choose(action: 'zoom' | 'info' | 'legend' | 'remove') {
+  function choose(action: 'zoom' | 'info' | 'legend' | 'remove' | 'traced') {
     menu.hidePopover();
     dispatch(action);
   }
@@ -116,6 +121,18 @@
     <button type="button" class="sb-btn is-ghost" on:click={() => choose('legend')}
       >Display legend</button
     >
+    {#if traced !== null}
+      <button
+        type="button"
+        class="sb-btn is-ghost"
+        aria-pressed={traced}
+        on:click={() => choose('traced')}
+        >{traced ? $t('Hide traced footprints') : $t('Show traced footprints')}</button
+      >
+    {/if}
+    {#if studioHref}
+      <a class="sb-btn is-ghost" href={studioHref}>{$t('Open in Studio')}</a>
+    {/if}
     {#if drag}
       <section class="reorder-section" aria-label="Reorder layer">
         <p>Hold and drag the three dots to reorder.</p>

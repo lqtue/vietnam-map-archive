@@ -32,7 +32,8 @@
   /** Dated sheets either side of it in this place; null at an end or while unknown. */
   export let previous: MapListItem | null = null;
   export let next: MapListItem | null = null;
-  /** True once the place's sheets are known, so a missing neighbour means "end", not "not yet". */
+  /** True once the place's sheets are known, so a missing neighbour means "end", not "not yet".
+   *  Before that both arrows show and the first tap asks (no lookup on arrival, owner 13 Dec). */
   export let known = false;
 
   /** The full name, for labels a screen reader or a hover reads; the short one is only the pill. */
@@ -57,11 +58,11 @@
 {:else if map}
   <div class="badge-row">
     <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
-      {#if known && (previous || next)}
+      {#if !known || previous || next}
         <button
           type="button"
           class="step"
-          disabled={!previous}
+          disabled={known && !previous}
           aria-label={previous ? `${$t('Previous year')}: ${label(previous)}` : $t('Previous year')}
           title={previous
             ? `${$t('Previous year')}: ${label(previous)}`
@@ -79,11 +80,11 @@
         {#if map.year != null}<span class="year">{map.year}</span>{/if}
         <span class="title">{displayName(map)}</span>
       </button>
-      {#if known && (previous || next)}
+      {#if !known || previous || next}
         <button
           type="button"
           class="step"
-          disabled={!next}
+          disabled={known && !next}
           aria-label={next ? `${$t('Next year')}: ${label(next)}` : $t('Next year')}
           title={next ? `${$t('Next year')}: ${label(next)}` : $t('No later map of this place')}
           on:click={() => dispatch('step', { direction: 1 })}>›</button

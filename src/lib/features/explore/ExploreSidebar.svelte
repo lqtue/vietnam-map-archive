@@ -61,6 +61,7 @@
     openSaved: void;
     retrySaved: void;
     retryPlace: void;
+    toggleVectors: { mapId: string };
     pickLocation: {
       lat: number;
       lng: number;
@@ -86,6 +87,7 @@
   export let role: 'user' | 'mod' | 'admin' = 'user';
   /** The stack row in charge, and the sheets wholly off screen: the Layers tab marks and dims them. */
   export let topId: string | null = null;
+  export let tracedIds: string[] = [];
   export let offView: string[] = [];
   /** Browse: the place lookup is out; the "Find maps here" pill asks for the list (`placeAsk`). */
   export let placeLoading = false;
@@ -262,6 +264,8 @@
       {:else}
         <LayerStackPanel
           explore
+          {tracedIds}
+          on:toggleVectors
           inspectionInRail={true}
           {topId}
           {offView}

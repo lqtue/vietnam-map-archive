@@ -244,10 +244,16 @@
   // the sheet that was on top then. While it stays on top, the follow-the-sheet blocks
   // below leave that list alone even if the sheet is not in it.
   let placeHeld: string | null = null;
+  // The sheet's place is looked up only once the reader asks: a year arrow, the
+  // "Maps of this place" list, a Find. Opening a sheet asks for nothing (owner, 13 Dec).
+  let placeWanted = false;
+  // An arrow tapped before the place was known: it steps once the list lands.
+  let pendingStep: -1 | 0 | 1 = 0;
   // Back on the sheet after a look elsewhere: follow it again, so the year
   // steps return.
   $: if (
     mounted &&
+    placeWanted &&
     activeOverlayMap &&
     activeOverlayMap.id !== placeHeld &&
     onTopSheet &&
@@ -256,7 +262,7 @@
     !$place.maps.some((m) => m.id === activeOverlayMap?.id)
   )
     placeFor = '';
-  $: if (mounted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
+  $: if (mounted && placeWanted && activeOverlayMap && activeOverlayMap.id !== placeFor) {
     placeFor = activeOverlayMap.id;
     if (!get(place).maps.some((m) => m.id === activeOverlayMap?.id)) place.load(activeOverlayMap);
   }
@@ -270,6 +276,19 @@
   $: placeSteps = placeKnown
     ? neighbours(placeSheets, activeOverlayMapId, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
+
+  $: if (pendingStep && !$place.loading && ($place.failed || placeKnown)) {
+    const direction = pendingStep;
+    pendingStep = 0;
+    // After this update: a swap inside a $: block leaves the year bar's neighbours stale.
+    if (placeKnown) void tick().then(() => swapPlace(direction));
+  }
+
+  $: if (pendingSide && !$place.loading && ($place.failed || sideKnown || placeKnown)) {
+    const direction = pendingSide;
+    pendingSide = 0;
+    if (sideKnown) void tick().then(() => swapSide(direction));
+  }
 
   // ── "Find maps here" where no open sheet reaches ──
   // The reader pans off the sheet onto other ground: a small pill offers the
@@ -416,6 +435,16 @@
   }
   /** The badge's arrows: the camera stays put, as with the keys. */
   function stepPlace(direction: -1 | 1): boolean {
+    if (!placeKnown) {
+      // First tap on this sheet: ask now, step when the answer lands.
+      placeWanted = true;
+      pendingStep = direction;
+      return true;
+    }
+    return swapPlace(direction);
+  }
+  /** The step itself, once the place is known. */
+  function swapPlace(direction: -1 | 1): boolean {
     const top = topSheet;
     const next = direction < 0 ? placeSteps.previous : placeSteps.next;
     return !!top && !!next && swapTopSheet(top, next);
@@ -448,7 +477,17 @@
   $: sideSteps = sideKnown
     ? neighbours(placeSheets, sideAltMap?.id ?? null, [$mapStore.lng, $mapStore.lat])
     : { previous: null, next: null };
+  let pendingSide: -1 | 0 | 1 = 0;
   function stepSide(direction: -1 | 1): boolean {
+    if (!sideKnown) {
+      // Same rule as the top bar: the first tap asks for the place, then steps.
+      placeWanted = true;
+      pendingSide = direction;
+      return true;
+    }
+    return swapSide(direction);
+  }
+  function swapSide(direction: -1 | 1): boolean {
     const next = direction < 0 ? sideSteps.previous : sideSteps.next;
     return !!sideAlt && !!next && swapTopSheet(sideAlt, next);
   }
@@ -676,6 +715,7 @@
   /** `at`: the spot to list (right-click, the pill); without it, the sheet's place or the screen centre. */
   function openBrowse(target: BrowseTarget, at?: [number, number]) {
     browseView = target;
+    if (target === 'place') placeWanted = true;
     if (target === 'saved') void loadSaved();
     if (target === 'place' && at) {
       placeHeld = activeOverlayMapId;
@@ -1039,6 +1079,8 @@
         {savedStatus}
         on:openSaved={loadSaved}
         on:retrySaved={loadSaved}
+        tracedIds={vectorMapIds}
+        on:toggleVectors={handleToggleVectors}
         on:retryPlace={retryPlace}
         bind:tab={sidebarTab}
         tourActive={tourOpen || tourPending}

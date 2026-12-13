@@ -14,6 +14,7 @@
   import type { MapListItem } from '$lib/data/maps/types';
   import type { Selected } from './catalogFilters';
   import { displayName } from '$lib/core/utils/displayName';
+  import { mapRef } from '$lib/core/utils/mapSlug';
 
   export let inspectionInRail = false;
   /** The phone's Layers pane: no how-to line (the rows say it) and its empty state names the tiles, not tabs. */
@@ -21,6 +22,8 @@
   /** Explore (desktop too): short names, the row in charge marked, off-screen rows dimmed,
    *  tap a lower row's name to put it on top. The opacity slider stays: a mouse can drag it. */
   export let explore = false;
+  /** Desktop /explore: sheets whose traced footprints are on. Null hides the menu entries. */
+  export let tracedIds: string[] | null = null;
   /** The stack row in charge of the year bar and the droplet, marked in the list. */
   export let topId: string | null = null;
   /** Map ids wholly off screen; their rows dim and one link clears them. */
@@ -61,6 +64,7 @@
     zoomToOverlay: { mapId: string; bounds?: [number, number, number, number] };
     inspectMap: { mapId: string; tab: 'info' | 'legend' };
     inspectSeries: { ref: SeriesRef; tab: 'info' | 'legend' };
+    toggleVectors: { mapId: string };
   }>();
 
   $: state = $layersStore;
@@ -100,6 +104,10 @@
 
   // Phone rows carry the short name, as the year bar does.
   $: lean = phone || explore;
+  function studioHrefOf(mapId: string) {
+    const item = mapList.find((m) => m.id === mapId);
+    return `/explore?mode=studio&map=${mapRef({ id: mapId, slug: item?.slug ?? null })}`;
+  }
   $: nameByMapId = new Map(mapList.filter((m) => m?.id).map((m) => [m.id, displayName(m)]));
   $: offSet = new Set(offView);
   $: offLayers = lean ? state.overlays.filter((o) => offSet.has(o.ref.mapId)) : [];
@@ -255,6 +263,14 @@
                 drag={{ id: o.id, onDrag: (id) => (draggedId = id), onMove: moveLayer }}
                 on:reorder={(event) => reorderOneStep(o.id, event.detail.direction)}
                 removable
+                traced={tracedIds && o.ref.kind === 'historical'
+                  ? tracedIds.includes(o.ref.mapId)
+                  : null}
+                studioHref={tracedIds && o.ref.kind === 'historical'
+                  ? studioHrefOf(o.ref.mapId)
+                  : null}
+                on:traced={() =>
+                  o.ref.kind === 'historical' && dispatch('toggleVectors', { mapId: o.ref.mapId })}
                 on:zoom={() =>
                   layerFocus.focus({
                     mapId: o.ref.mapId,
