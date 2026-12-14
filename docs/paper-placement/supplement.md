@@ -1,4 +1,4 @@
-# Supplementary material: Georeferencing the Indochina 1:100,000 map series, and validating it
+# Supplementary material: Automatic georeferencing of the Indochina 1:100,000 topographic map series and an assessment of its positional accuracy
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 

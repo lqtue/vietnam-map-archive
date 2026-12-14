@@ -1,4 +1,4 @@
-# Georeferencing the Indochina 1:100,000 map series, and validating it against evidence outside the fit
+# Automatic georeferencing of the Indochina 1:100,000 topographic map series (1900-1959) and an assessment of its positional accuracy
 
 Lê Quang Tuệ (Vietnam Map Archive)
 
@@ -27,7 +27,7 @@ The paper makes four contributions:
 
 ## 2 Related work
 
-**Automated georeferencing of map series.** Published methods follow four main routes (Table 1). The first detects control marks or graticule intersections and gives them the coordinates that define the series (Allord et al. 2014; Burt et al. 2020). The second reads the printed coordinates. Heitzler et al. (2018) read 95.6% of coordinate symbols correctly on 20 random sheets of the Siegfried map; 2 of the 20 sheets needed no manual correction. The third finds the sheet or its neatline and takes the corner coordinates from a sheet index (Gede et al. 2022; Meijers and Schoonman 2025). The fourth matches map content to a georeferenced source: water symbols (Luft and Schiewe 2021), place names (Milleville et al. 2022), road junctions (Wu et al. 2026) or image keypoints shared with maps already placed (Vaienti et al. 2025). Our pipeline uses the second and third routes, and the fourth as a witness only. Two benchmarks evaluate parts of this work. The ICDAR 2021 MapSeg competition scored the detection of the map frame and of graticule intersections on Paris atlases, with an F0.5 score that favours precision because "it takes several good detections to correct a wrong one in the final registration" (Chazalon et al. 2021, p. 12). The DARPA/USGS challenge of 2022 asked teams to place maps of unknown location; the pipelines reached a median RMSE of 1.1 km (Goldman et al. 2025). Neither scores the ground error of accepted maps against a blind sample or bounds an abstention rule.
+**Automated georeferencing of map series.** Published methods follow four main routes (Table 1). The first detects control marks, frame corners or graticule intersections and gives them the coordinates that define the series (Allord et al. 2014; Uhl et al. 2018; Burt et al. 2020); detectors for map corners and graticule intersections have been trained or engineered for this step (Dong et al. 2018, 2019; Basarić et al. 2022). The second reads the printed coordinates. Heitzler et al. (2018) read 95.6% of coordinate symbols correctly on 20 random sheets of the Siegfried map; 2 of the 20 sheets needed no manual correction. The third finds the sheet or its neatline and takes the corner coordinates from a sheet index (Gede and Varga 2021; Gede et al. 2022; Meijers and Schoonman 2025). The fourth matches map content to a georeferenced source: water symbols (Luft and Schiewe 2021), place names (Weinman 2017; Milleville et al. 2022), road junctions (Wu et al. 2026) or image keypoints shared with maps already placed (Vaienti et al. 2025). Our pipeline uses the second and third routes, and the fourth as a witness only. Two benchmarks evaluate parts of this work. The ICDAR 2021 MapSeg competition scored the detection of the map frame and of graticule intersections on Paris atlases, with an F0.5 score that favours precision because "it takes several good detections to correct a wrong one in the final registration" (Chazalon et al. 2021, p. 12). The DARPA/USGS challenge of 2022 asked teams to place maps of unknown location; the pipelines reached a median RMSE of 1.1 km (Goldman et al. 2025). Neither scores the ground error of accepted maps against a blind sample or bounds an abstention rule.
 
 *Table 1. How automated georeferencing is evaluated, one study per route. "Abstains": the method can decline a map. "Threshold set in advance": fixed before the test data were seen. Supplement S7 lists all eight studies.*
 
@@ -40,11 +40,11 @@ The paper makes four contributions:
 | Vaienti et al. 2025 | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
 | This paper | printed coordinates, sheet index, relief and a second edition as witnesses | planted errors accepted; median ground error per sheet, blind | yes (every step) | yes for the tests; not for development steps | for the published placements; not yet for the pipeline's output |
 
-**Abstention and planted errors.** Two ideas from other fields shape the design. The first is selective prediction: a model may abstain, and the error among its accepted answers is bounded on held-out data (Geifman and El-Yaniv 2017; Angelopoulos et al. 2025). It suits vision-language models, whose misreadings can look plausible; Cheng et al. (2026) found that all 15 models they tested sometimes replaced printed text with a more expected word. In an earlier study we bounded a reader of printed map coordinates at 0 wrong accepts in 299 blind labels, a 95% upper bound of 1.0% (Lê 2026). The second idea is the gold question, an item with a known answer, "a fundamental and widely used quality control mechanism in crowdsourcing" (Hettiachchi et al. 2021, §2.3). Our measure is narrower than theirs. Selective prediction bounds the error among accepted answers in use; a planted error measures only how often a rule takes a wrong answer of a kind we foresaw and planted. The first follows from the second only if real errors look like the plants and their rate is known. Our searches found no georeferencing study that uses either idea to bound its accept rules.
+**Abstention and planted errors.** Two ideas from other fields shape the design. The first is selective prediction: a model may abstain, and the error among its accepted answers is bounded on held-out data (Geifman and El-Yaniv 2017; Angelopoulos et al. 2025). It suits vision-language models, whose misreadings can look plausible; Cheng et al. (2026) found that all 15 models they tested sometimes replaced printed text with a more expected word. In an earlier study we bounded a reader of printed map coordinates at 0 wrong accepts in 299 blind labels, a 95% upper bound of 1.0% (Lê 2026). The second idea is the gold question, an item with a known answer, "a fundamental and widely used quality control mechanism in crowdsourcing" (Hettiachchi et al. 2021, §2.3). Our measure is narrower than theirs. Selective prediction bounds the error among accepted answers in use; a planted error measures only how often a rule takes a wrong answer of a kind we foresaw and planted. The first follows from the second only if real errors look like the plants and their rate is known. Work on extracting information from historical maps has long paired algorithms with human interaction (Budig 2018), but our searches found no georeferencing study that uses either idea to bound its accept rules.
 
 **Datums of historical series.** Offsets between historical and modern datums are well known. Affek (2013) warns that omitting the datum transformation "may be a shift of several hundred meters". Some studies rebuild the original system from archival records (Timár 2023); others adjust parameters until the sheets fit (Gede et al. 2022). Jenny and Hurni (2011, quoted in Jongepier et al. 2016) hold that the geodetic system "can often be neglected" for old maps, because distortions within a map are larger. On the series studied here, the offset was larger than the median error left after removing it.
 
-**Accuracy assessment.** Accuracy standards require that tested and reference data be produced independently (Ruiz-Lendínez et al. 2019). Favretto (2012) proposed measuring the distance between a georeferenced historical map and the ground at a set of points and storing it as metadata. Janata and Cajthaml (2020) compared two mosaics on about 50 held-out points; Lieskovský et al. (2025) used leave-one-out tests at the control points. We found no study of a historical series that combined random sheets, test points hidden from the georeferencing and pass marks fixed before scoring. The MapSeg and DARPA benchmarks score against reference data on held-out maps, but neither draws random sheets of one series or fixes pass marks for an abstention rule. This rests on the searches documented in the repository (§13) and may miss work they did not reach.
+**Accuracy assessment.** Accuracy standards require that tested and reference data be produced independently (Ruiz-Lendínez et al. 2019). In historical cartography, georeferencing accuracy is usually expressed as RMSE at the control points (Kaim et al. 2014), which measures the fit rather than the position. Favretto (2012) proposed measuring the distance between a georeferenced historical map and the ground at a set of points and storing it as metadata. Janata and Cajthaml (2020) compared two mosaics on about 50 held-out points; Lieskovský et al. (2025) used leave-one-out tests at the control points. We found no study of a historical series that combined random sheets, test points hidden from the georeferencing and pass marks fixed before scoring. The MapSeg and DARPA benchmarks score against reference data on held-out maps, but neither draws random sheets of one series or fixes pass marks for an abstention rule. This rests on the searches documented in the repository (§13) and may miss work they did not reach.
 
 ## 3 The two editions
 
@@ -283,11 +283,15 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
   Historical Topographic Map Collection*. USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6
 - Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2025). Learn then test: calibrating
   predictive algorithms to achieve risk control. *Annals of Applied Statistics* 19(2): 1641-1662. arXiv:2110.01052
+- Basarić, V., Jakovljević, G., Sekulović, D. [CHECK initials] (2022). Georeferencer X. *Abstracts of the ICA* 5: 138.
+  https://doi.org/10.5194/ica-abs-5-138-2022
 - Barthelme, P., Darbyshire, E., Spracklen, D. V., Watmough, G. R. (2025). Large-scale historical land use mapping in
   Vietnam and Laos using military topographic maps. *Environmental Research Letters* 20: 124014.
   https://doi.org/10.1088/1748-9326/ae1bbe
 - Blakemore, M. J., Harley, J. B. (1980). Concepts in the history of cartography: a review and perspective.
   *Cartographica* 17(4), Monograph 26, vi + 120 pp.
+- Budig, B. (2018). *Extracting Spatial Information from Historical Maps: Algorithms and Interaction*. Würzburg University
+  Press. https://doi.org/10.25972/wup-978-3-95826-093-1
 - Burt, J. E., White, J., Allord, G. J., Then, K. M., Zhu, A.-X. (2020). Automated and semi-automated map
   georeferencing. *Cartography and Geographic Information Science* 47(1): 46-66 (online 2019).
   https://doi.org/10.1080/15230406.2019.1604161
@@ -295,8 +299,14 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
   historical map segmentation. In *Document Analysis and Recognition, ICDAR 2021*. arXiv:2105.13265
 - Cheng, Y., Wu, Y., Chang, Y. (2026). When VLMs trust context: evaluating scene text recognition under misleading
   context. arXiv:2609.34781 .
+- Dong, W., Zheng, Z., Chang, J., Yan, X. [CHECK initials] (2018). Corner points localization in electronic topographic maps with deep
+  neural networks. *Earth Science Informatics* 11: 47-57. https://doi.org/10.1007/s12145-017-0317-3
+- Dong, W., Yan, X., Zheng, Z. [CHECK initials] (2019). Robust graticule intersection localization for rotated topographic maps.
+  *Machine Vision and Applications*. https://doi.org/10.1007/s00138-019-01025-9
 - Favretto, A. (2012). Georeferencing historical cartography: a quality-control method. *Cartographica* 47(3): 161-167.
   https://doi.org/10.3138/carto.47.3.1147
+- Gede, M., Varga, L. (2021). [CHECK title] Automatic georeferencing of topographic map series. *Proceedings of the ICA* 4: 38.
+  https://doi.org/10.5194/ica-proc-4-38-2021
 - Gede, M., Kerkovits, K., Varga, L. (2022). Automatic georeferencing of the 1951-53 topographic map series of Hungary.
   *e-Perimetron* 17(4): 192-202. http://www.e-perimetron.org/Vol_17_4/Gede_et_al.pdf
 - Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. *Advances in Neural
@@ -314,6 +324,8 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
 - Jongepier, I., Soens, T., Temmerman, S., Missiaen, T. (2016). Assessing the planimetric accuracy of historical maps
   (sixteenth to nineteenth centuries). *The Cartographic Journal* 53(2): 114-132.
   https://doi.org/10.1179/1743277414Y.0000000095
+- Kaim, D., Kozak, J., Kolecka, N., et al. [CHECK authors] (2014). Uncertainty in historical land-use reconstructions with topographic
+  maps. *Quaestiones Geographicae*. https://doi.org/10.2478/quageo-2014-0029
 - Lê, Q. T. (2026). Count the wrong accepts: a blind test of printed-graticule readers for map-series
   georeferencing. Unpublished manuscript. https://github.com/lqtue/vietnam-map-archive/blob/main/docs/paper-ticks/draft.md
 - Lieskovský, T., Kotleba, T., Šperka, J., Ďuračiová, R. (2025). Airborne lidar refines georeferencing
@@ -338,9 +350,13 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
   pp. 10-12, 16.
 - Timár, G. (2023). Possible projection of the First Military Survey of the Habsburg Empire in Lower Austria and
   Hungary. *ISPRS IJGI* 12(6): 220. https://doi.org/10.3390/ijgi12060220
+- Uhl, J. H., Leyk, S., Chiang, Y.-Y., Duan, W., Knoblock, C. A. (2018). Map archive mining: visual-analytical approaches to
+  explore large historical map collections. *ISPRS IJGI* 7(4): 148. https://doi.org/10.3390/ijgi7040148
 - Vaienti, B., di Lenardo, I., Kaplan, F. (2025). Georeferencing historical maps using local feature matching and
   Delaunay consistency. *Cartography and Geographic Information Science*, 1-23 (online 2025).
   https://doi.org/10.1080/15230406.2025.2566789
+- Weinman, J. (2017). Geographic and style models for historical map alignment and toponym recognition. In *Proc. 14th ICDAR*,
+  pp. 957-964.
 - Wu, Y., Yang, Y., Deng, C., Maxwell, A. E. (2026). 'Give me a point and I will place the map': automated
   georeferencing historical maps using spatially explicit AI. *International Journal of Geographical Information
   Science*, 1-35. https://doi.org/10.1080/13658816.2026.2717326; code and data https://doi.org/10.17605/osf.io/9y2bx
