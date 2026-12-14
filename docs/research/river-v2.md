@@ -40,3 +40,8 @@ Tune (33 sheets, split-half median): base 64 m, A 61, B 37, C 34, D 39, E 33. Ch
 
 The gain seen on the tune half did not hold. The check's random error (two halves of one sheet) is about 40 m, under the
 59 m by which repeat clicks differ.
+
+## Within a sheet (diagnostic, after the score; 66 random answered sheets, settings C)
+A window's shift differs from its sheet's by a median 74 m (24% of windows over 150 m); two halves of one window's water
+differ by 127 m, which suggests a full window is noisy to roughly 60 m. So most of the window-to-window spread may be the
+check's own noise; 9 of 66 sheets typically differ by over 150 m between windows.
