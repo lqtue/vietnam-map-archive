@@ -27,3 +27,24 @@ true share is 10%, 85% at 15%, 61% at 20%, 35% at 25%, 16% at 30%.
 ## Limits
 One reader who has seen the earlier results. Sheets no reader can score (sea, remote hills) drop out. The survey groups
 were suggested by a look, after the fact, at earlier blind clicks.
+
+## Results (14 December, scored once; `work/indochine-100k/blind-print/score.json`): PASS
+
+30 sheets, all scored (89 points), none left.
+
+| Mark | Got | Needed |
+|---|---|---|
+| Median sheet miss | 173 m | at most 300 m |
+| Upper end of its 95% interval (145-227 m) | 227 m | at most 400 m |
+| Sheets over 600 m | 2 of 30 (exact 95% interval 1-22%) | at most 20% |
+| Scored sheets | 30 | at least 25 |
+
+By edition (no verdict): 1st 157 m, 0 of 8 over; 2nd 187 m, 2 of 22 over. By survey group the samples are 1 to 7 sheets
+and compare nothing.
+
+**Repeats:** 61, 75, 85, 108, 232 m. A sixth was due after the last sheet and the page did not ask for it (a fault in the
+page: it draws no repeat once no sheet is left). Five of five under 500 m; a sixth could not have voided the sitting.
+
+**After the score (diagnostic, changes nothing).** Over 600 m: Poste Deshayes (E) 2,539 m (air photos, photo mosaic; no
+ground survey) and Gia Ray (E) 1,261 m. On each, points differ by more than 1 km (on Gia Ray one point is 60 m off and
+another 2.5 km), so a shift of the whole sheet does not explain them. The run raised no warning on either.

@@ -289,23 +289,25 @@ each job. Colab sometimes fails on this network (IPv6 broken): fetches and Colab
 | 2nd | `2026-12-14-ref-2nd` | 311 automatically | 37 + 12 drafts | pass | tested parts: tick reader (fresh), diagram reader, corner detector; router and run are development (cut-offs by nested CV; "harm" is mostly disagreement with the operator) |
 | 1st | `2026-12-14-corpus-c` | 165 automatically + 23 from typed values | 30 | pass | development: every sheet was used to build something; harm test fixed first but can only judge corners; frames all equal the published ones |
 
-**What is and is not tested on the ground.** The blind ground tests (about 200 m median per sheet) scored the published
-placements, not these runs. On the 2nd edition the run agrees with the published placement within 50 m on every tested
-sheet; on the 1st, the harm test compared the two on blind points. A blind ground test of both reference runs on fresh
-sheets is the next test. Review round 6 (`docs/paper-placement/review-2026-12-14-r6/`) also asks for a second person.
+**What is and is not tested on the ground.** The earlier blind ground tests (about 200 m median per sheet) scored the
+published placements. Two fresh tests on 14 Dec scored the current run's own placements (below); they say nothing about
+what is live on VMA until the two are compared. Review round 6 (`docs/paper-placement/review-2026-12-14-r6/`) also asks
+for a second person.
 
 **The current run on the blind points (14 Dec, development; `docs/research/blind-pipeline-output.md`).** Machine-placed
 sheets: 2nd edition 199 m median (25 sheets), 1st 153 m (46); counting the sheets the reader could not score as over
 600 m, both miss the 20% mark. Bad sheets are placed with no flag. A fresh test of the typed and twin-placed
 1st-edition sheets passed (14 Dec: 190 m median on 32 sheets, 3 over 600 m); the test of the printed source note as a
-flag was stopped before scoring for low power (`docs/research/blind-test-source-and-typed.md`).
+flag was stopped before scoring for low power (`docs/research/blind-test-source-and-typed.md`). A fresh test of 30
+sheets drawn from those placed from the print alone passed too (173 m median, 2 over 600 m, no warning on either;
+`docs/research/blind-test-print.md`).
 
 Catalogue errors for the holder: 17 (7 2nd-edition misfiles; 1 2nd-edition title error, Prey Veng (W) catalogued as Phnom
 Penh (W); 3 exchanged 1st-edition half pairs; Kralanh (E) and (W), Pnom Koulen (E)) plus 1 misprint (Thakhek). Draft:
 `docs/research/holder-report-indochine-100k.md`, not sent.
 
 **Next, in dependency order:**
-1. Blind ground test of the sheets placed from the print alone, both editions, on fresh sheets (rule first; Tuệ's clicks).
+1. Compare what is live on VMA with the run's placements, sheet by sheet: the blind tests score the run, not the site.
 2. A second person on a small blind sample with plants (the self-validation gap).
 3. Twin offsets measured against the run's own frame, not the live basis; the cell step and twin fit made to run on
    sheets with no frame (`cell_325.targets()`, `twin_check_325.py fit`).
