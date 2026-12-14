@@ -160,3 +160,16 @@ confirmed. **Kill:** any plant or misfiled sheet confirmed.
 - **Verdict: pass, as development** (the 16 sheets' scores were seen before the rule was written).
 - Run `2026-12-14-twin-floor-1st` (route-325 0.6.0): same 188 placed and 30 to a person, same frames; 11 sheets move
   from "typed cell" to "twin cell". Placed without typing: 165 (150 print + 15 twin); typed: 23 (5 cells + 18 frames).
+
+## Refit v2: from the run's own evidence, in one corpus run (rule, 14 Dec, written before the refit)
+
+**Change.** (1) Candidates are the catalogue cell and its 8 neighbours (basis = the catalogue's lattice cell), not
+offsets around the operator's frame. (2) The 2nd-edition mosaic is the set of sheets the 2nd edition placed
+automatically **in the same corpus run**, by sheet id, with the frames of the trial that run used
+(`grid-trial-561-v2.json`); no name keys, no hand list of misfiles (misfiled sheets are routed, so they drop out).
+(3) The floor F is recomputed by the amendment's rule (highest wrong-cell score on the development sheets + 0.005); no
+other cut-off changes. Odd sheets with no catalogue cell are not fitted.
+
+**Check.** Every change in the 1st edition's outcome against `2026-12-14-corpus-b` is listed and explained. Must hold:
+0 testable plants confirmed; Kralanh (W) and Pnom Koulen (E) not confirmed; no sheet placed at a cell its typed values
+contradict. Otherwise the refit is not adopted.
