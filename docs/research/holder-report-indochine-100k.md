@@ -1,4 +1,4 @@
-# Report to the catalogue holder: Carte de l'Indochine 1:100,000 (draft, 13 Dec 2026; not sent)
+# Report to the catalogue holder: Carte de l'Indochine 1:100,000 (draft, 13 Dec 2026, updated 14 Dec; not sent)
 
 **For:** CartoMundi (IGN series 325, 1st edition 1900-47; series 561, 2nd edition 1947-59).
 **From:** Vietnam Map Archive (VMA). **Status:** draft for Tuệ to read. Nothing has been sent.
@@ -33,6 +33,7 @@ and print their labels turned.
 | Kralanh (W), Kralanh (E), Banteai Srei (W), Banteai Srei (E), Khong (W) | 75 km from the printed cell | printed km values and ticks; blind checks |
 | Plei Ku (E), catalogued as Ya Li (E) | 75 km, wrong title | as above |
 | Ban Khana (W) | 37.5 km | as above |
+| "Phnom Penh (W)" (IIIF id 2b6b8fad-f328-4f42-8fe2-21a8bc09d947), one of two records with this title | wrong title, right cell: the sheet is Prey Veng (W) | its cell (625-662.5 km E, 350-400 km N) lies between Phnom Penh (E) and Prey Veng (E), and the router confirms it; the margin prints "PREY-VENG" (local OCR of the top margin); its 1st-edition twin in the same cell is Prey-Veng (W). Found 14 Dec 2026 |
 
 Kralanh is misfiled in both editions in the same way, which suggests the two records were made from one source.
 
