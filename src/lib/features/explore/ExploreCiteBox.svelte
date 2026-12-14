@@ -64,6 +64,8 @@
     text: string;
     explore: string;
     box: PixelBox;
+    /** The dragged rectangle on the ground, `west,south,east,north` in degrees. */
+    ground: string;
   } | null = null;
   let copied: Record<string, 'done' | 'failed'> = {};
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -239,6 +241,9 @@
       text: boxText(image, box),
       explore: exploreBoxUrl(location.href, refs, { lng, lat }, Math.min(zoom, 22)),
       box,
+      ground: [...toLonLat([extent[0], extent[1]]), ...toLonLat([extent[2], extent[3]])]
+        .map((v) => v.toFixed(7))
+        .join(','),
     };
     note = cut ? $t('The box ran past the edge of the scan and was cut there.') : '';
     clearOutline();
@@ -335,7 +340,12 @@
     <p class="note" role="alert">{message}</p>
   </section>
 {:else if phase === 'result' && result}
-  <section class="cite-panel section-card is-sm" aria-label={$t('Cite this box')} data-cite-panel>
+  <section
+    class="cite-panel section-card is-sm"
+    aria-label={$t('Cite this box')}
+    data-cite-panel
+    data-cite-ground={result.ground}
+  >
     <div class="head">
       <strong>{$t('Cite this box')}</strong>
       <button class="btn is-sm is-icon is-ghost" on:click={close} aria-label={$t('Close')}>×</button
@@ -444,13 +454,17 @@
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }
+  /* The phone's name bar sits at the top, so the hint goes to the foot, above the quick-actions bar. */
+  :global(.explore-mode.mobile) .hint {
+    top: auto;
+    bottom: calc(72px + 0.75rem);
+  }
   .cite-panel {
     position: absolute;
     z-index: 45;
-    left: 50%;
+    left: 0.75rem;
     bottom: 4.5rem;
-    transform: translateX(-50%);
-    width: min(24rem, calc(100% - 1rem));
+    width: min(21rem, calc(100% - 1.5rem));
     max-height: calc(100% - 6rem);
     overflow: auto;
     display: flex;
@@ -486,10 +500,11 @@
   }
   .preview {
     display: block;
-    width: 100%;
-    max-height: 14rem;
-    object-fit: contain;
-    background: var(--color-gray-100, #eee);
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 9rem;
+    margin: 0 auto;
     border: var(--border-hair);
   }
   .row {
