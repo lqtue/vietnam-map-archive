@@ -23,6 +23,9 @@ def run(name: str, root: Path) -> Run:
     for step in prof["steps"]:
         if "series" in step:
             sr = root / step["series"]; series.run(step["series"], sr); done[step["series"]] = sr
+            from .paths import W                      # a fixed copy for later corpus stages (same bytes, so their cache holds)
+            ex = W / f"corpus-{step['series']}-routing.json"; new = (sr / "routing.json").read_bytes()
+            if not ex.exists() or ex.read_bytes() != new: ex.write_bytes(new)
             R.add_input(sr / "routing.json", f"series run {step['series']}")
         else:
             e = step["stage"]

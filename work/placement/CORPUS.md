@@ -38,3 +38,32 @@ byte for byte), both scan fetches, both twin fits.
 4. **No scout pass on the 1st edition.** Its margins print no number or diagram the readers can use; a scout there would
    record lineage only, for the cards.
 5. **Corpus record by name.** Rows join the twin file by name; move to sheet ids with item 2.
+
+## Triage: the scout and the twin sort every sheet before the parts run (design, 14 Dec)
+
+Today each edition has its own fixed chain. In one corpus the sheet, not the edition, should decide which parts run.
+A triage card per sheet (both editions) records what the sheet is and which parts apply:
+
+| Field | Values | From |
+|---|---|---|
+| style | `ticks` (frame km ticks, values without K) / `k-labels` (km labels with K at the outer corners) / `unknown` | scout: what the margin and frame print (today: the catalogue series, a stand-in) |
+| shape | `half W` / `half E` / `whole` / `odd size` / `no catalogue cell` / `draft` | catalogue record size, scout (half, provisional edition), corner frame shape |
+| own-print witnesses | ticks, diagram number, K labels, none | scout and readers |
+| twin | `same cell, placed` / `same cell, not placed` / `partial` / `none`; verdict confirm / contradict / silent | twin links + twin fit |
+| lineage | survey kind, scale, years, missions | scout card |
+| parts | corner finder (refined / U-Net), cell rule (trust unless contradicted / must be confirmed), typing page (cell / frame), straight to a person | rule table below |
+
+**Rule table (v1 = what the two chains do now, written as rules on the card):**
+1. `draft` -> a person (2nd edition's 12 drafts).
+2. style `ticks` -> refined corner finder, witnesses (ticks, ruler, diagram, misfile checks), cell rule "trust unless
+   contradicted".
+3. style `k-labels` -> U-Net corner finder, corner-value reader, cell rule "must be confirmed" (print or twin with a
+   placed twin above the floor).
+4. shape `no catalogue cell` or `odd size` -> typing page for the frame (1st edition) / a person (2nd edition).
+5. Cell not confirmed and twin silent -> typing page for the cell.
+
+**Check for v1:** the cards' parts must reproduce today's corpus run exactly (same parts per sheet, same outcome).
+Only then may a rule change, one at a time, each with its own test. Candidates already in view: a `k-labels` sheet
+whose placed twin confirms its cell above the floor could use the "trust" rule; a `ticks` sheet stopped only on S12
+whose twin confirms could be cleared (needs the harm check in `cell-rule-corpus.md`); scouting the 1st edition's
+margins would replace the catalogue series as the style source.

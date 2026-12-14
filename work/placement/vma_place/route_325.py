@@ -148,7 +148,8 @@ def twin_verdict(s):
     if not r: return "silent"
     # the twin file's candidates are offsets from the frame it was fitted around (the live-derived one, rect_live):
     # the index of the catalogue cell is its offset from that basis, whatever frame the run now computes
-    ci = round((s["record_nw"][0] * 1000 - s["rect_live"]["NW"][0]) / 37500); cj = round((s["record_nw"][1] * 1000 - s["rect_live"]["NW"][1]) / 50000)
+    if r.get("basis") == "catalogue": ci = cj = 0                 # refit v2: candidates are around the catalogue cell itself
+    else: ci = round((s["record_nw"][0] * 1000 - s["rect_live"]["NW"][0]) / 37500); cj = round((s["record_nw"][1] * 1000 - s["rect_live"]["NW"][1]) / 50000)
     if abs(ci) > 1 or abs(cj) > 1: return "silent"
     sc = {k: v["score"] for k, v in r["cands"].items() if v["score"] is not None}
     key = f"{ci},{cj}"

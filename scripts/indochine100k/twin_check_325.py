@@ -26,13 +26,16 @@ def feats(rgb):
 def affine(src, dst):
     X = np.c_[np.asarray(src, float), np.ones(len(src))]; return np.linalg.lstsq(X, np.asarray(dst, float), rcond=None)[0]
 
+ROUTING_2ND = W / "corpus-indochine-100k-2nd-routing.json"   # written by the corpus runner after the 2nd edition (CORPUS.md)
+
 def mosaic():
-    trial = json.loads((W / "grid-trial-561-refined.json").read_text())["sheets"]
-    flags = json.loads((W / "flag7-561.json").read_text())["per_sheet"]
+    """Refit v2: the 2nd-edition sheets placed automatically in the same corpus run, by sheet id, on that run's trial frames."""
+    placed = {v["sheet"] for v in json.loads(ROUTING_2ND.read_text())["placed"].values()}
+    trial = json.loads((W / "grid-trial-561-v2.json").read_text())["sheets"]
     M = []
     for s in trial:
-        if flags.get(s["name"]) or s["name"] in MISFILED or s["name"] not in flags: continue
         sid = s["sheet"]
+        if sid not in placed: continue
         if not (SC2 / f"{sid}.png").exists(): continue
         f2 = json.loads((SC2 / f"{sid}.json").read_text())["f"]
         x0, x1, y0, y1 = [(v - o) * 1000 for v, o in zip(s["frame_km"], (700, 700, 1000, 1000))]
@@ -89,13 +92,18 @@ def fit_sheet(sid, s, M):
     return dict(sheet=sid, name=s["name"], cands=res)
 
 def fit():
+    """Refit v2: candidates around the catalogue cell (basis "catalogue"); resumes only entries already fitted this way."""
     S = RT.sheets(); M = mosaic(); print("mosaic sheets", len(M), flush=True)
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
-    for sid, s in S.items():
+    done = {k: v for k, v in done.items() if v.get("basis") == "catalogue"}
+    for sid, s in sorted(S.items(), key=lambda kv: kv[1]["name"]):
         if s["name"] in done or not (SC1 / f"{sid}.png").exists(): continue
-        r = fit_sheet(sid, s, M)
-        if r: done[s["name"]] = r
+        basis = RT.catalogue_frame(s)
+        if basis is None: continue                                  # odd sheets: no catalogue cell to test
+        r = fit_sheet(sid, dict(s, rect=basis), M)
+        if r: r["basis"] = "catalogue"; done[s["name"]] = r
         OUT.write_text(json.dumps(done, indent=1, ensure_ascii=False))
+    OUT.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     print("fitted", len(done))
 
 def margins(r):

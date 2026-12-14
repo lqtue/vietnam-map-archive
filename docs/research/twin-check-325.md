@@ -173,3 +173,16 @@ other cut-off changes. Odd sheets with no catalogue cell are not fitted.
 **Check.** Every change in the 1st edition's outcome against `2026-12-14-corpus-b` is listed and explained. Must hold:
 0 testable plants confirmed; Kralanh (W) and Pnom Koulen (E) not confirmed; no sheet placed at a cell its typed values
 contradict. Otherwise the refit is not adopted.
+
+### Refit v2 result (14 Dec, run `2026-12-14-corpus-c`)
+- Mosaic: 311 2nd-edition sheets placed automatically in the same corpus run, by sheet id. 196 1st-edition sheets fitted
+  around their catalogue cell. Floor by the rule: F = 0.0788 again (highest wrong-cell score 0.0738 on 118 development
+  sheets, lowest true score 0.113).
+- **Outcome: both editions' routing byte-identical to `2026-12-14-corpus-b`.** Twin verdicts changed on 3 sheets, all
+  placed by their print either way: Pha-Lane (W), Phan-Thiet (W), Phan-Rang (W) went from confirm to silent.
+- Kralanh (W), Pnom Koulen (E), Kralanh (E): silent, not confirmed.
+- **Plants: 2 of 1,055 "confirmed", against the rule's 0.** Both are the exchanged half pair Xieng-Khouang (W) /
+  Xieng-Thouang (E) (catalogue error, in the holder report): with the catalogue cell as basis, the cell one step west
+  (resp. east) is the sheet's **true** cell, scoring 0.535 and 0.116, the same scores the true cell had in the old fit.
+  The plant count treated every non-catalogue cell as wrong, which is false on a misfiled sheet. Not a wrong
+  confirmation, but the rule as written is not met: adopting the refit needs Tuệ's yes.

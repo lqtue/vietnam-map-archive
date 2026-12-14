@@ -15,7 +15,7 @@ RT = T.RT; W = T.W; OUT = W / "twin-check-561.json"
 
 def mosaic():
     """1st-edition sheets placed in run v0.10 (automatic or typed), on their run cell."""
-    R = json.loads(T.ROUTING.read_text())
+    R = json.loads((W / "corpus-indochine-100k-1st-routing.json").read_text())   # the 1st edition of the same corpus run
     M = []
     for sid, s in RT.sheets().items():
         if s["name"] not in R["placed"] or not (T.SC1 / f"{sid}.png").exists(): continue
@@ -31,6 +31,7 @@ def fit():
     trial = json.loads((W / "grid-trial-561-refined.json").read_text())["sheets"]
     M = mosaic(); print("mosaic sheets", len(M), flush=True)
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    done = {k: v for k, v in done.items() if v.get("basis") == "corpus-v2"}
     P = T.SEARCH
     for s in trial:
         n, sid = s["name"], s["sheet"]
@@ -60,7 +61,7 @@ def fit():
                         sc = np.mean([T.ncc(A2[b][v], Bs[b][v]) for b in (0, 1)])
                         best = sc if best is None or sc > best else best
             res[f"{i},{j}"] = dict(score=None if best is None else round(best, 4), cover=round(cover, 3))
-        done[n] = dict(sheet=sid, name=n, cands=res)
+        done[n] = dict(sheet=sid, name=n, cands=res, basis="corpus-v2")
         OUT.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     print("fitted", len(done))
 
