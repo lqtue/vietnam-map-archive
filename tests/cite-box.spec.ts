@@ -14,7 +14,7 @@ import {
   pixelBoxOf,
   pixelBoxOfExtent,
 } from '../src/lib/core/geo/sheetPixels';
-import { exploreBoxUrl, withCamera } from '../src/lib/features/explore/citeBox';
+import { citationText, exploreBoxUrl, withCamera } from '../src/lib/features/explore/citeBox';
 
 /** Pure checks for "Copy link to this box": the link, the size cap, the pixels. No browser, no network. */
 
@@ -250,4 +250,53 @@ test('the Explore link puts the cited sheet first, centres the camera on the box
   expect(u.searchParams.has('at')).toBe(false);
   expect(u.hash).toBe('#@10.76543,106.70123,17.46z&base=g-satellite');
   expect(withCamera('', { lng: 1, lat: 2 }, 3)).toBe('#@2.00000,1.00000,3.00z');
+});
+
+test.describe('citationText', () => {
+  const words = {
+    detail: 'detail',
+    heldBy: 'Original held by',
+    via: 'Vietnam Map Archive',
+    accessed: 'Accessed',
+  };
+  const box = { x: 1100, y: 550, w: 300, h: 300 };
+  const link = 'https://iiif.maparchive.vn/iiif/abc/1100,550,300,300/max/0/default.jpg';
+  const day = new Date(Date.UTC(2026, 11, 14, 12));
+
+  test('full record', () => {
+    const c = citationText(
+      {
+        name: 'Đô thành Sài Gòn',
+        year: 1959,
+        creator: 'Nha Địa-Dư Quốc-Gia',
+        holder: 'AGS Library',
+        slug: '1959-do-thanh-sai-gon',
+        sheetId: 'abc',
+      },
+      box,
+      link,
+      'https://maparchive.vn/',
+      day,
+      words
+    );
+    expect(c).toBe(
+      'Nha Địa-Dư Quốc-Gia. Đô thành Sài Gòn (1959), detail 1100,550,300,300. Original held by AGS Library. ' +
+        'Vietnam Map Archive, https://maparchive.vn/catalog/1959-do-thanh-sai-gon. ' +
+        `${link}. Accessed 14 December 2026.`
+    );
+  });
+
+  test('missing parts are left out, date label wins, uuid when no slug', () => {
+    const c = citationText(
+      { name: 'Plan', year: 1882, yearLabel: 'c. 1882', sheetId: 'abc' },
+      box,
+      link,
+      'https://maparchive.vn',
+      day,
+      words
+    );
+    expect(c.startsWith('Plan (c. 1882), detail')).toBe(true);
+    expect(c).not.toContain('held by');
+    expect(c).toContain('/catalog/abc.');
+  });
 });

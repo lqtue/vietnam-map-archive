@@ -35,11 +35,11 @@
     parseVmaImage,
     type PixelBox,
   } from '$lib/core/iiif/cropLink';
-  import { exploreBoxUrl } from './citeBox';
+  import { citationText, exploreBoxUrl } from './citeBox';
   import { INK } from '$lib/core/ink';
   import { displayName } from '$lib/core/utils/displayName';
   import type { MapListItem } from '$lib/data/maps/types';
-  import { t } from '$lib/core/i18n';
+  import { locale, t } from '$lib/core/i18n';
 
   /** The catalogue rows, for the sheet's name, year and slug. */
   export let mapList: MapListItem[] = [];
@@ -62,6 +62,7 @@
     link: string;
     preview: string;
     text: string;
+    citation: string;
     explore: string;
     box: PixelBox;
     /** The dragged rectangle on the ground, `west,south,east,north` in degrees. */
@@ -239,6 +240,28 @@
       link,
       preview,
       text: boxText(image, box),
+      citation: citationText(
+        {
+          name: row?.name ?? sheetName,
+          year: row?.year ?? sheetYear,
+          yearLabel: row?.year_label,
+          creator: row?.creator,
+          holder: row?.holding_institution,
+          slug: row?.slug,
+          sheetId,
+        },
+        box,
+        link,
+        location.origin,
+        new Date(),
+        {
+          detail: $t('detail'),
+          heldBy: $t('Original held by'),
+          via: 'Vietnam Map Archive',
+          accessed: $t('Accessed'),
+        },
+        $locale
+      ),
       explore: exploreBoxUrl(location.href, refs, { lng, lat }, Math.min(zoom, 22)),
       box,
       ground: [...toLonLat([extent[0], extent[1]]), ...toLonLat([extent[2], extent[3]])]
@@ -360,6 +383,26 @@
     />
     {#if note}<p class="note">{note}</p>{/if}
     <div class="row">
+      <label class="label" for="cite-citation">{$t('Cite as')}</label>
+      <div class="field">
+        <textarea
+          id="cite-citation"
+          class="value citation"
+          readonly
+          rows="4"
+          value={result.citation}
+          data-cite-citation
+          on:focus={(e) => e.currentTarget.select()}></textarea>
+        <button class="btn is-sm" on:click={() => result && copy('citation', result.citation)}>
+          {copied.citation === 'done'
+            ? $t('Copied')
+            : copied.citation === 'failed'
+              ? $t('Could not copy')
+              : $t('Copy')}
+        </button>
+      </div>
+    </div>
+    <div class="row">
       <label class="label" for="cite-link">{$t('Link to this box')}</label>
       <div class="field">
         <input
@@ -374,21 +417,6 @@
           {copied.link === 'done'
             ? $t('Link copied')
             : copied.link === 'failed'
-              ? $t('Could not copy')
-              : $t('Copy')}
-        </button>
-      </div>
-    </div>
-    <div class="row">
-      <span class="label">{$t('Open this place in Explore')}</span>
-      <div class="field">
-        <a class="value link" href={result.explore} data-cite-explore
-          >{$t('Open this place in Explore')}</a
-        >
-        <button class="btn is-sm" on:click={() => result && copy('explore', result.explore)}>
-          {copied.explore === 'done'
-            ? $t('Link copied')
-            : copied.explore === 'failed'
               ? $t('Could not copy')
               : $t('Copy')}
         </button>
@@ -414,6 +442,9 @@
         </button>
       </div>
     </div>
+    <a class="explore-link" href={result.explore} data-cite-explore
+      >{$t('Open this place in Explore')}</a
+    >
     {#if canShare}
       <button class="btn is-sm" on:click={share}>{$t('Share')}</button>
     {/if}
@@ -535,7 +566,18 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .link {
+  .citation {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.35;
+  }
+  .field:has(.citation) {
+    align-items: flex-start;
+  }
+  .explore-link {
+    font-size: var(--text-sm);
     text-decoration: underline;
   }
   .mono {

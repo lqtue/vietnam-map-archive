@@ -36,3 +36,51 @@ export function exploreBoxUrl(
   url.hash = withCamera(url.hash, centre, zoom);
   return url.href;
 }
+
+/** What a citation of a box is made from. Missing parts are left out, never guessed. */
+export interface CiteSource {
+  name: string;
+  year?: number | null;
+  yearLabel?: string | null;
+  creator?: string | null;
+  publisher?: string | null;
+  holder?: string | null;
+  slug?: string | null;
+  sheetId: string;
+}
+
+/**
+ * One line a reader can paste into a paper or a note: who made the map, its title and date,
+ * the box, who holds the original, where VMA keeps it, the crop link, and the day it was taken.
+ * Plain text in a note-and-bibliography shape; the words that are not names come translated
+ * through `words` so the line follows the reader's language.
+ */
+export function citationText(
+  src: CiteSource,
+  box: { x: number; y: number; w: number; h: number },
+  link: string,
+  origin: string,
+  accessed: Date,
+  words: { detail: string; heldBy: string; via: string; accessed: string },
+  locale = 'en'
+): string {
+  const date = src.yearLabel?.trim() || (src.year ? String(src.year) : '');
+  const maker = [src.creator, src.publisher].map((s) => s?.trim()).find(Boolean);
+  const title = `${src.name.trim()}${date ? ` (${date})` : ''}`;
+  const page = `${origin.replace(/\/$/, '')}/catalog/${src.slug || src.sheetId}`;
+  const day = accessed.toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  return [
+    maker ? `${maker}.` : '',
+    `${title}, ${words.detail} ${box.x},${box.y},${box.w},${box.h}.`,
+    src.holder?.trim() ? `${words.heldBy} ${src.holder.trim()}.` : '',
+    `${words.via}, ${page}.`,
+    `${link}.`,
+    `${words.accessed} ${day}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}

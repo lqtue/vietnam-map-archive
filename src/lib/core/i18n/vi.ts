@@ -604,6 +604,10 @@ export const vi: Record<string, string> = {
   'Link to this box': 'Liên kết đến khung này',
   'Open this place in Explore': 'Mở nơi này trong Khám phá',
   'The box as text': 'Khung dưới dạng văn bản',
+  'Cite as': 'Trích dẫn',
+  detail: 'chi tiết',
+  'Original held by': 'Bản gốc lưu tại',
+  Accessed: 'Truy cập ngày',
   Copy: 'Sao chép',
   'The boxed part of the scan': 'Phần bản quét trong khung',
   'The box ran past the edge of the scan and was cut there.':

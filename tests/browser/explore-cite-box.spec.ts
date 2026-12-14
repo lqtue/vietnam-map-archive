@@ -117,6 +117,10 @@ test.describe('desktop', () => {
       expect(await page.locator('[data-cite-text]').inputValue()).toBe(
         `${SHEET} · ${box.x},${box.y},${box.w},${box.h}`
       );
+      const citation = await page.locator('[data-cite-citation]').inputValue();
+      expect(citation).toContain(link);
+      expect(citation).toMatch(/Vietnam Map Archive, https?:\/\/[^ ]+\/catalog\/[^ ]+\./);
+      expect(citation).toMatch(/Accessed \d{1,2} \w+ \d{4}\.$/);
       const exploreHref = (await page.locator('[data-cite-explore]').getAttribute('href')) ?? '';
       const explore = new URL(exploreHref);
       expect(explore.searchParams.get('map')).toMatch(/^[^,]+/);
@@ -177,7 +181,10 @@ test.describe('desktop', () => {
       // Copy puts the link on the clipboard.
       if (n === 1) {
         await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-        await panel.getByRole('button', { name: 'Copy', exact: true }).first().click();
+        await panel
+          .locator('.field', { has: page.locator('[data-cite-link]') })
+          .getByRole('button', { name: 'Copy', exact: true })
+          .click();
         await expect(panel.getByRole('button', { name: 'Link copied' })).toBeVisible();
         expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(link);
       }
