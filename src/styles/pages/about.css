@@ -1,72 +1,358 @@
 /**
- * /about — a short page. It used to carry a six-layer accordion, a
- * three-phase milestone grid and six audience cards (680 lines of CSS); the
- * page now says less and leans on the shared editorial classes, so all that is
- * left here is the numbers list and the plain link list.
+ * /about — tiles, in the manner of the release pictures: a big headline or number per tile, a
+ * real crop from the archive where a step can be shown. Twelve columns on a desktop, one on a
+ * phone. Tiles have no border; state is a marker plus a word, never colour alone.
  */
 
-.about-page .stats {
-  margin: 1.75rem 0 0;
+.about-page {
+  --tile-radius: 24px;
+  --tile-gap: 1rem;
+}
+
+.about-page .bento {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
   display: grid;
-  gap: 1.25rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--tile-gap);
 }
 
-.about-page .stat {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  border-bottom: var(--border-thin);
+.about-page .span-4 {
+  grid-column: span 4;
+}
+.about-page .span-5 {
+  grid-column: span 5;
+}
+.about-page .span-6 {
+  grid-column: span 6;
+}
+.about-page .span-7 {
+  grid-column: span 7;
+}
+.about-page .span-12,
+.about-page .bento-head,
+.about-page .bento-sub {
+  grid-column: 1 / -1;
 }
 
-.about-page .stat:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.about-page .stat dt {
-  font-family: var(--font-family-display);
-  font-size: 2rem;
-  font-weight: var(--font-extrabold);
-  line-height: 1;
-  min-width: 3.5rem;
-  text-align: right;
-}
-
-.about-page .stat dd {
+.about-page .tile {
   margin: 0;
+  min-width: 0;
+  padding: 1.75rem;
+  background: var(--color-white);
+  border-radius: var(--tile-radius);
+}
+
+.about-page .tile.is-blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.about-page .tile.is-ink {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.about-page .tile.is-planned {
+  background: transparent;
+  border: 2px dashed var(--color-gray-500);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-extrabold);
+  letter-spacing: -0.02em;
+}
+
+.about-page h1 {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.about-page h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  line-height: 1.15;
+}
+
+.about-page h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.about-page p,
+.about-page li {
+  line-height: 1.55;
   font-weight: var(--font-medium);
-  line-height: 1.5;
+}
+
+.about-page .tile p {
+  margin: 0.75rem 0 0;
+}
+
+.about-page .bento-head {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.about-page .bento-sub {
+  margin: 0 auto 0.5rem;
+  max-width: 40rem;
+  text-align: center;
   color: var(--color-gray-500);
 }
 
-.about-page .plain-list {
-  margin: 1.75rem 0 0;
+/* Header: words and the picture side by side. */
+.about-page .hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem;
+}
+
+.about-page .eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary);
+  font-weight: var(--font-bold);
+}
+
+.about-page .tile .lead {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.about-page .hero-pic {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.about-page .hero-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-page .hero-pic figcaption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--tile-radius);
+  background: var(--color-white);
+  font-size: 0.8rem;
+}
+
+.about-page .num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-page .num b {
+  font-family: var(--font-family-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.about-page .num span {
+  font-weight: var(--font-bold);
+}
+
+.about-page .statement {
+  text-align: center;
+  font-size: 1.25rem;
+  padding: 2rem clamp(1.75rem, 8vw, 7rem);
+}
+
+.about-page p.tile.statement {
+  margin: 0;
+}
+
+/* The four steps, and the four moments of one label. */
+.about-page .steps {
+  margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+
+.about-page .steps .tile {
+  padding: 1.25rem;
+}
+
+.about-page .steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+}
+
+.about-page .steps h3 i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.about-page .step img,
+.about-page .step-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-top: 1rem;
+  border-radius: 14px;
+}
+
+.about-page .step-pic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+  font-weight: var(--font-bold);
+  background: var(--color-bg);
+}
+
+.about-page .step .figure b {
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+}
+
+.about-page .state {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: var(--font-extrabold);
+}
+
+.about-page .mark {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+}
+
+.about-page .is-built .mark,
+.about-page .mark.is-built {
+  background: var(--color-text);
+}
+
+.about-page .is-part .mark,
+.about-page .mark.is-part {
+  background: linear-gradient(90deg, var(--color-text) 50%, transparent 50%);
+}
+
+.about-page .flow-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.about-page .flow-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.about-page .odds {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.about-page .odds i {
+  width: 1.5rem;
+  height: 2.25rem;
+  border-radius: 4px;
+  background: var(--color-text);
+}
+
+.about-page .odds i.hidden {
+  background: transparent;
+  border: 2px dashed var(--color-text);
+}
+
+.about-page .label-fig {
+  margin: 0;
+}
+
+.about-page .label-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.about-page .label-fig figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-gray-500);
+}
+
+/* The rule: three mistakes side by side on the dark tile. */
+.about-page .rule {
+  padding: 2.5rem;
+}
+
+.about-page .rule ul {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.about-page .rule strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.about-page .plain-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
 }
 
 .about-page .plain-list li {
-  padding-left: 1.25rem;
   position: relative;
-  font-weight: var(--font-medium);
-  line-height: 1.6;
-  color: var(--color-gray-500);
+  padding-left: 1.25rem;
 }
 
 .about-page .plain-list li::before {
   content: '—';
   position: absolute;
   left: 0;
-  color: var(--color-text);
-}
-
-.about-page .plain-list strong,
-.about-page .section-desc strong {
-  color: var(--color-text);
-  font-weight: var(--font-extrabold);
 }
 
 .about-page a:not(.btn) {
@@ -76,339 +362,57 @@
   text-decoration-thickness: 2px;
 }
 
+.about-page .tile.is-blue a:not(.btn) {
+  color: inherit;
+}
+
 .about-page .btn.is-lg {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
-/* The system diagram: a lane for the machine, a box for the person, arrows between. State is a
-   marker plus a border style plus a word, never colour alone. */
-.about-page .flow-fig {
-  margin: 1.75rem 0 0;
-}
-
-.about-page .flow,
-.about-page .steps {
-  --gap: 1.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--gap);
-}
-
-.about-page .steps {
-  --gap: 1.25rem;
-  margin-top: 0.75rem;
-}
-
-.about-page .step,
-.about-page .lane {
-  position: relative;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-sm);
-}
-
-.about-page .step {
-  padding: 0.8rem 1rem 0.9rem;
-  background: var(--color-white);
-}
-
-.about-page .lane {
-  padding: 0.9rem 1rem 1rem;
-  background: var(--color-bg);
-}
-
-.about-page .step.is-planned {
-  border-style: dashed;
-  background: transparent;
-}
-
-.about-page .step h3,
-.about-page .lane-title {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.05rem;
-  color: var(--color-text);
-}
-
-.about-page .lane-title {
-  font-size: 0.95rem;
-}
-
-.about-page .state {
-  margin-left: auto;
-  font-size: 0.85rem;
-  font-weight: var(--font-extrabold);
-  white-space: nowrap;
-}
-
-.about-page .step p {
-  margin: 0.4rem 0 0;
-  font-weight: var(--font-medium);
-  line-height: 1.5;
-  color: var(--color-gray-500);
-}
-
-.about-page .mark {
-  flex: none;
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  border: 2px solid var(--color-border);
-  border-radius: 50%;
-  vertical-align: -0.1rem;
-}
-
-.about-page .is-built > h3 .mark,
-.about-page .mark.is-built {
-  background: var(--color-text);
-}
-
-.about-page .is-part > h3 .mark,
-.about-page .mark.is-part {
-  background: linear-gradient(90deg, var(--color-text) 50%, transparent 50%);
-}
-
-/* The person is where a check happens, so it is the one filled box. */
-.about-page .step.person {
-  display: flex;
-  flex-direction: column;
-  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-}
-
-.about-page .step.person h3,
-.about-page .step.person p,
-.about-page .step.person .odds-row {
-  color: var(--color-text-on-yellow);
-}
-
-.about-page .odds-row {
-  margin-top: auto;
-  padding-top: 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-weight: var(--font-medium);
-  line-height: 1.4;
-}
-
-.about-page .odds {
-  flex: none;
-  display: flex;
-  gap: 0.3rem;
-}
-
-.about-page .odds i {
-  width: 1rem;
-  height: 1.4rem;
-  background: var(--color-text-on-yellow);
-  border: 2px solid var(--color-text-on-yellow);
-}
-
-.about-page .odds i.hidden {
-  background: transparent;
-  border-style: dashed;
-}
-
-/* Arrows. A down arrow leaves the box above it; an across arrow leaves the box to its left. A
-   planned step is reached by a dashed line. */
-.about-page .down::before,
-.about-page .down::after,
-.about-page .across::before,
-.about-page .across::after {
-  content: '';
-  position: absolute;
-}
-
-.about-page .down::before {
-  left: 50%;
-  top: calc(-1 * var(--gap));
-  height: calc(var(--gap) - 8px);
-  border-left: 2px solid var(--color-border);
-}
-
-.about-page .down::after {
-  left: calc(50% - 6px);
-  top: -8px;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 8px solid var(--color-border);
-}
-
-.about-page .is-planned.down::before {
-  border-left-style: dashed;
-}
-
-@media (min-width: 760px) {
-  .about-page .flow {
-    --col-gap: 3.5rem;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--col-gap);
+@media (max-width: 960px) {
+  .about-page .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .about-page .span {
+  .about-page .span-4,
+  .about-page .span-5,
+  .about-page .span-6,
+  .about-page .span-7 {
     grid-column: 1 / -1;
   }
-
-  .about-page .lane {
-    grid-column: 1;
+  .about-page .rule ul {
+    grid-template-columns: 1fr;
   }
-
-  .about-page .person {
-    grid-column: 2;
-  }
-
-  .about-page .measure {
-    grid-column: 1;
-  }
-
-  .about-page .back {
-    grid-column: 2;
-  }
-
-  /* The record is fed by the person, which sits in the right column. */
-  .about-page .record::before {
-    left: 75%;
-  }
-
-  .about-page .record::after {
-    left: calc(75% - 6px);
-  }
-
-  .about-page .across::before {
-    left: calc(-1 * var(--col-gap));
-    top: 50%;
-    width: calc(var(--col-gap) - 8px);
-    height: 0;
-    border-left: 0;
-    border-top: 2px solid var(--color-border);
-  }
-
-  .about-page .across::after {
-    left: -8px;
-    top: calc(50% - 6px);
-    border: 0;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-left: 8px solid var(--color-border);
-  }
-
-  .about-page .is-planned.across::before {
-    border-top-style: dashed;
-  }
-}
-
-/* One column: every box is reached from above. */
-@media (max-width: 759px) {
-  .about-page .across {
-    margin-top: 0;
-  }
-
-  .about-page .across::before {
-    left: 50%;
-    top: calc(-1 * var(--gap));
-    height: calc(var(--gap) - 8px);
-    border-left: 2px solid var(--color-border);
-  }
-
-  .about-page .across::after {
-    left: calc(50% - 6px);
-    top: -8px;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 8px solid var(--color-border);
-  }
-
-  .about-page .is-planned.across::before {
-    border-left-style: dashed;
-  }
-}
-
-.about-page .flow-lead {
-  margin-top: 1.5rem;
-}
-
-.about-page .subhead {
-  margin: 2rem 0 0;
-  font-size: 1rem;
-  color: var(--color-text);
-}
-
-/* The number a step has produced so far, inside its box. */
-.about-page .step p.figure {
-  margin-top: 0.6rem;
-  color: var(--color-text);
-}
-
-.about-page .figure b {
-  font-family: var(--font-family-display);
-  font-size: 1.6rem;
-  font-weight: var(--font-extrabold);
-  line-height: 1;
-  margin-right: 0.15rem;
-}
-
-.about-page .label-fig {
-  margin: 1.75rem 0 0;
-}
-
-.about-page .label-fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-sm);
-}
-
-.about-page .label-fig figcaption {
-  margin-top: 0.6rem;
-  font-weight: var(--font-medium);
-  line-height: 1.5;
-  color: var(--color-gray-500);
-}
-
-.about-page .walk {
-  margin: 1.75rem 0 0;
-  padding: 0 0 0 1.4rem;
-  display: grid;
-  gap: 1rem;
-  font-weight: var(--font-medium);
-  line-height: 1.6;
-  color: var(--color-gray-500);
-}
-
-.about-page .walk strong {
-  color: var(--color-text);
-  font-weight: var(--font-extrabold);
-}
-
-.about-page .walk + .section-desc {
-  margin-top: 1.5rem;
-}
-
-.about-page .flow-key {
-  margin-top: 1.5rem;
-  display: grid;
-  gap: 0.4rem;
-  font-weight: var(--font-medium);
-  line-height: 1.5;
-  color: var(--color-gray-500);
-}
-
-.about-page .flow-key .mark {
-  margin-right: 0.5rem;
 }
 
 @media (max-width: 600px) {
-  .about-page .stat {
-    flex-direction: column;
-    gap: 0.25rem;
+  .about-page {
+    --tile-radius: 18px;
+    --tile-gap: 0.75rem;
   }
-
-  .about-page .stat dt {
-    text-align: left;
-    min-width: 0;
+  .about-page .steps {
+    grid-template-columns: 1fr;
+  }
+  .about-page .bento {
+    padding: 0.75rem 0.75rem 3rem;
+  }
+  .about-page .tile,
+  .about-page .hero-text,
+  .about-page .rule {
+    padding: 1.25rem;
+  }
+  .about-page .tile.hero-pic {
+    padding: 0;
+  }
+  .about-page .statement {
+    font-size: 1.05rem;
+  }
+  .about-page .flow-key {
+    flex-direction: column;
+  }
+  .about-page .flow-key > span {
+    justify-content: flex-start;
   }
 }
