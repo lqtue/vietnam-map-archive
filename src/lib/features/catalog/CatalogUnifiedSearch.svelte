@@ -22,6 +22,8 @@
   import CatalogDetailDrawer from '$lib/features/catalog/CatalogDetailDrawer.svelte';
   import LabelHits from '$lib/features/shared/LabelHits.svelte';
   import { createEventDispatcher, onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { mapHref } from '$lib/core/utils/mapSlug';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import {
     favoriteIds,
@@ -152,11 +154,41 @@
   $: atRest = !$query.trim() && !Object.values($selected).some((v) => v?.length);
   $: mapCount = $mapsReady ? $total.maps : 0;
 
+  /* A phone draws the same rows /explore's Browse all does, and a tap opens the sheet's own page. The
+     list is not drawn until it has loaded, which is after mount, so no row is built at the wrong width. */
+  const PHONE_QUERY = '(max-width: 900px)';
+  let phone = false;
+  /* The find row stays under the header while the list scrolls, and the timeline that sits with it
+     steps aside once it is stuck: a screen of rows matters more than a chart that was read at the
+     top. A 1px mark above the block says when. The height the chart held is kept as a margin, so
+     the list does not jump when it goes. */
+  let root: HTMLElement | null = null;
+  let stuck = false;
+  let chartHeight = 0;
+  function watchStuck(el: HTMLElement) {
+    const io = new IntersectionObserver(([e]) => {
+      const next = !e.isIntersecting && e.boundingClientRect.top < 0;
+      if (next && !stuck)
+        chartHeight = root?.querySelector<HTMLElement>('.timeline-row')?.offsetHeight ?? 0;
+      stuck = next;
+    });
+    io.observe(el);
+    return { destroy: () => io.disconnect() };
+  }
+
   const { supabase, session } = getSupabaseContext();
   const userId = session?.user?.id;
 
   onMount(() => {
     if (userId) loadFavoriteIds(supabase, userId);
+    const narrow = findModule && !compact ? window.matchMedia(PHONE_QUERY) : null;
+    if (narrow) {
+      phone = narrow.matches;
+      narrow.addEventListener('change', onNarrowChange);
+    }
+    function onNarrowChange(e: MediaQueryListEvent) {
+      phone = e.matches;
+    }
     search.start();
     const stops = [
       query.subscribe(scheduleSearchMeasurement),
@@ -177,6 +209,7 @@
       if (v !== searchQuery) searchQuery = v;
     });
     return () => {
+      narrow?.removeEventListener('change', onNarrowChange);
       stops.forEach((stop) => stop());
       stopQueryMirror();
       if (measurementTimer) clearTimeout(measurementTimer);
@@ -184,7 +217,7 @@
   });
 
   let openedItem: any | null = null;
-  function openResult(item: any) {
+  function trackOpen(item: any) {
     const hasSearch =
       !!get(query).trim() || Object.values(get(selected)).some((value) => value?.length);
     if (!compact && hasSearch) {
@@ -196,8 +229,19 @@
         action: 'open',
       });
     }
+  }
+  function openResult(item: any) {
+    trackOpen(item);
     if (pickMode) dispatch('pick', item);
     else openedItem = item;
+  }
+
+  /** A tap on a phone's list row: the sheet's page. A scout candidate has none, so it opens the drawer. */
+  function openRow(item: any) {
+    if (phone && !pickMode && item?._table !== 'scout') {
+      trackOpen(item);
+      void goto(mapHref(item));
+    } else openResult(item);
   }
 
   /* List or grid. Two words of state, but the reader who wants pictures wants
@@ -252,7 +296,15 @@
   }
 </script>
 
-<div class="cus" class:compact class:has-find={findModule}>
+<div
+  class="cus"
+  class:compact
+  class:has-find={findModule}
+  class:is-stuck={phone && stuck}
+  style:--chart-h="{chartHeight}px"
+  bind:this={root}
+>
+  {#if findModule && !compact}<div class="cus-mark" use:watchStuck></div>{/if}
   <div class="cus-controls">
     <!-- The same module /explore wears: the field, one filter button, the facets under it and the
        two-handle timeline. /catalog gets a fourth facet there, series; nothing else passes choices. -->
@@ -291,6 +343,17 @@
         {/if}
       </svelte:fragment>
     </ArchiveFilters>
+
+    {#if findModule && !compact}
+      <!-- A phone's count line: the one Browse all draws under its filters. -->
+      <div class="phone-count" aria-live="polite">
+        {#if $mapsReady}{$total.maps} map{$total.maps === 1 ? '' : 's'}{/if}{#if $loading}<span
+            class="v2-loading"
+          >
+            …</span
+          >{/if}
+      </div>
+    {/if}
 
     {#if !compact}
       <div class="v2-toolbar">
@@ -401,7 +464,8 @@
         {showLayerActions}
         {staff}
         {groupBy}
-        on:open={(e) => openResult(e.detail)}
+        {phone}
+        on:open={(e) => openRow(e.detail)}
       />
     {/if}
   {/if}
@@ -457,12 +521,29 @@
       overflow-y: auto;
       overflow-x: hidden;
     }
-    /* The timeline is one of the filters: it is in the panel, not above the list. */
-    .cus.has-find :global(.primary.is-hidden ~ .timeline-row) {
-      display: none;
-    }
     .cus .v2-tools {
       display: none;
+    }
+    /* Stuck: the find row alone. The chart's height stays as a margin, so nothing below moves. */
+    .cus.is-stuck :global(.filters.is-phone .timeline-row) {
+      display: none;
+    }
+    .cus.is-stuck :global(.filters.is-phone) {
+      margin-bottom: var(--chart-h);
+    }
+    .cus-mark {
+      height: 0;
+      margin-bottom: -0.5rem;
+    }
+    /* Browse all's count caption, word for word (`ArchiveBrowser`'s `.count.is-phone`). */
+    .cus .phone-count {
+      display: block;
+      font-family: var(--sb-font-display);
+      font-size: var(--text-xs);
+      font-weight: var(--font-extrabold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-gray-500);
     }
     /* The title line already says how many maps there are; the count here earns its row only
        once a query or a facet has narrowed the list. */
@@ -521,15 +602,28 @@
   .cus-skel-line.is-short {
     width: 40%;
   }
+  /* A phone: the rows of Browse all (hairline rows, a 48 x 36 scan, two lines), no card around them. */
   @media (max-width: 900px) {
+    .cus-skeleton {
+      border: 0;
+      background: none;
+    }
     .cus-skel-row {
-      min-height: 4.5rem;
-      padding: 0.5rem 0.6rem;
+      min-height: 3.4rem;
+      gap: 0.6rem;
+      padding: 0.35rem 0;
+      border-bottom: var(--border-hair);
     }
     .cus-skel-thumb {
-      width: 56px;
-      height: 44px;
+      width: 48px;
+      height: 36px;
     }
+    .cus-skel-line {
+      height: 0.75rem;
+    }
+  }
+  .phone-count {
+    display: none;
   }
   .cus.compact .v2-toolbar {
     font-size: 0.78rem;

@@ -32,6 +32,7 @@
   import { applySort, type SortState } from '$lib/core/utils/tableSort';
   import { displayName } from '$lib/core/utils/displayName';
   import { sheetLabel, seriesShort } from '$lib/features/shared/catalogFilters';
+  import { mapHref } from '$lib/core/utils/mapSlug';
 
   export let rows: any[] = [];
   /** Ids to draw as "on". Null (the default) means the /explore layer stack,
@@ -51,6 +52,10 @@
   export let serverOrdered = false;
   /** The phone's panes: the table's sort header goes (year order is the default) and the rows breathe. */
   export let phone = false;
+  /** `open` mode only: rows are links to the sheet page. The scan is drawn as a plain picture (no
+   *  layer button) and the title is a real anchor, so a crawler, a middle-click and ⌘-click reach the
+   *  page; a plain tap is the row's own `open`. Scout candidates have no page and stay plain. */
+  export let rowLinks = false;
 
   const dispatch = createEventDispatcher<{
     pick: { map: any };
@@ -89,6 +94,12 @@
       ? [{ key: 'go', label: '', klass: 'col-go', srLabel: 'Open', sortable: false }]
       : []),
   ] satisfies TableColumn[];
+
+  /** A plain click is the row's; a modified one is the browser's (new tab), and must not also open the row. */
+  function onTitleClick(e: MouseEvent) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) e.stopPropagation();
+    else e.preventDefault();
+  }
 
   function onRowClick(map: any) {
     if (rowAction === 'open') return dispatch('open', map);
@@ -141,11 +152,28 @@
                    a hover on a list you are dragging a finger down. -->
               {#if on}<span class="on-mark" aria-hidden="true">✓</span>{/if}
             </button>
+          {:else if rowLinks && rowAction === 'open'}
+            <span class="pick is-static" aria-hidden="true">
+              {#if m.thumbnail}
+                <img
+                  src={atWidth(m.thumbnail, 200)}
+                  alt=""
+                  loading="lazy"
+                  on:error={(e) => stepDown(e, m.thumbnail)}
+                />
+              {/if}
+            </span>
           {/if}
         </td>
         <td class="col-year num">{m.year ?? '—'}</td>
         <td class="col-name">
-          <span class="title">{(phone ? displayName(m) : m.name) || '—'}</span>
+          {#if rowLinks && !scout}
+            <a class="title is-link" href={mapHref(m)} on:click={onTitleClick}
+              >{(phone ? displayName(m) : m.name) || '—'}</a
+            >
+          {:else}
+            <span class="title">{(phone ? displayName(m) : m.name) || '—'}</span>
+          {/if}
           {#if subOf(m)}<span class="sub">{subOf(m)}</span>{/if}
         </td>
         {#if hasLast}
@@ -248,6 +276,14 @@
     background: var(--sb-thumb-bg);
     cursor: pointer;
     overflow: hidden;
+  }
+  /* A row that is a link: the scan is a picture, not a control. */
+  .pick.is-static {
+    cursor: inherit;
+  }
+  .title.is-link {
+    color: inherit;
+    text-decoration: none;
   }
   .pick img {
     width: 100%;

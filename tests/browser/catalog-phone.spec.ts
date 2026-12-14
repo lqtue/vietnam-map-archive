@@ -57,25 +57,49 @@ test.describe('on a phone', () => {
     await page.goto('/catalog');
     const search = page.getByRole('searchbox', { name: /Search/ });
     await expect(search).toBeVisible();
-    const firstRow = page.locator('.ct tbody tr').first();
+    const firstRow = page.locator('.amr tbody tr').first();
     await expect(firstRow).toBeVisible();
     const field = (await search.boundingBox())!;
     const row = (await firstRow.boundingBox())!;
     expect(field.y + field.height).toBeLessThan(844);
     expect(row.y + row.height).toBeLessThan(844);
-    expect(row.height).toBeLessThan(100);
+    expect(row.height).toBeLessThan(80);
 
     const thumb = firstRow.locator('img').first();
     await expect(thumb).toBeVisible();
     await expect.poll(() => thumb.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
-    expect((await thumb.boundingBox())!.width).toBe(56);
+    // The scan's box is Browse all's: 48 x 36.
+    expect((await firstRow.locator('.pick').boundingBox())!.width).toBe(48);
     // At least three results show before the fold, not one.
     const visible = await page
-      .locator('.ct tbody tr')
+      .locator('.amr tbody tr')
       .evaluateAll((trs) => trs.filter((tr) => tr.getBoundingClientRect().bottom < 844).length);
     expect(visible).toBeGreaterThanOrEqual(3);
-    // The table's header and the columns it would squeeze are gone.
-    await expect(page.locator('.ct thead')).toBeHidden();
+    // The list is /explore's Browse all list: no table header, no card around the rows, the count
+    // caption above it and the timeline under the field, in the open.
+    await expect(page.locator('.amr.is-phone')).toBeVisible();
+    await expect(page.locator('.amr thead')).toBeHidden();
+    await expect(page.locator('.ct')).toHaveCount(0);
+    await expect(page.locator('.phone-count')).toHaveText(/^\s*60 maps/);
+    await expect(page.getByRole('slider', { name: 'From year' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Maps per decade' })).toBeVisible();
+    // The year is in the accent colour, the title is the short name, the place line is muted.
+    await expect(firstRow.locator('.col-year')).toHaveText('1880');
+    await expect(firstRow.locator('.sub')).toContainText('Hồ Chí Minh');
+  });
+
+  test('a tap on a row opens the sheet page, and the title is a real link to it', async ({
+    page,
+  }) => {
+    await mockArchive(page);
+    await page.goto('/catalog');
+    const firstRow = page.locator('.amr tbody tr').first();
+    await expect(firstRow).toBeVisible();
+    await expect(firstRow.locator('a.title')).toHaveAttribute('href', '/catalog/fixture-sheet-0');
+    // The scan is a picture, not a layer button: there is no map here to add a sheet to.
+    await expect(firstRow.locator('button')).toHaveCount(0);
+    await page.getByText('Fixture sheet 1', { exact: true }).first().click();
+    await expect(page).toHaveURL(/\/catalog\/fixture-sheet-1$/);
   });
 
   test('the search stays under the header while the list scrolls, and Filters opens the controls', async ({
@@ -83,13 +107,18 @@ test.describe('on a phone', () => {
   }) => {
     await mockArchive(page);
     await page.goto('/catalog');
-    await expect(page.locator('.ct tbody tr').first()).toBeVisible();
+    await expect(page.locator('.amr tbody tr').first()).toBeVisible();
     await page.mouse.wheel(0, 1500);
     await page.waitForTimeout(300);
     const search = page.getByRole('searchbox', { name: /Search/ });
     const box = (await search.boundingBox())!;
     expect(box.y).toBeGreaterThanOrEqual(0);
     expect(box.y).toBeLessThan(120);
+    // The chart steps aside while the row is stuck, and comes back at the top.
+    await expect(page.getByRole('slider', { name: 'From year' })).toBeHidden();
+    await page.mouse.wheel(0, -3000);
+    await expect(page.getByRole('slider', { name: 'From year' })).toBeVisible();
+    await page.mouse.wheel(0, 1500);
 
     // The filter button is the one /explore wears (`ArchiveFilters` with `phone`), in the same row as the field.
     const filters = page.getByRole('button', { name: /^Filters/ });
@@ -120,10 +149,10 @@ test.describe('on a phone', () => {
     await expect(skeleton).toContainText('Loading maps…');
     await expect(page.locator('.field-status .spinner')).toBeVisible();
     // No stale or empty list under it.
-    await expect(page.locator('.ct tbody tr')).toHaveCount(0);
+    await expect(page.locator('.amr tbody tr')).toHaveCount(0);
     await expect(page.locator('.empty-state')).toHaveCount(0);
 
-    await expect(page.locator('.ct tbody tr').first()).toBeVisible();
+    await expect(page.locator('.amr tbody tr').first()).toBeVisible();
     await expect(skeleton).toHaveCount(0);
     await expect(page.locator('.field-status .spinner')).toHaveCount(0);
   });
@@ -140,7 +169,7 @@ test.describe('on a phone', () => {
     const busy = page.getByRole('button', { name: 'Retrying…' });
     await expect(busy).toBeDisabled();
     await expect(busy).toHaveAttribute('aria-busy', 'true');
-    await expect(page.locator('.ct tbody tr').first()).toBeVisible();
+    await expect(page.locator('.amr tbody tr').first()).toBeVisible();
   });
 });
 
@@ -178,9 +207,49 @@ test('a slow navigation draws the progress line, with words for a screen reader'
   await expect(bar).not.toHaveClass(/is-on/);
   // The band's own link, a few taps down the page: the nav's is inside a menu.
   await page.locator('.collection-browser summary').click();
+  // Held by is one tab of four; the link to every institution sits under its rows.
+  await page.locator('.collection-browser').getByRole('tab', { name: 'Held by' }).click();
   await page.locator('.collection-browser a[href="/catalog/institutions"]').click();
   await expect(bar).toHaveClass(/is-on/);
   await expect(bar).toContainText('Loading…');
   await expect(page).toHaveURL(/\/catalog\/institutions$/);
   await expect(bar).not.toHaveClass(/is-on/);
+});
+
+test('Browse collections on a phone: four tabs, one group at a time, thumb-sized entries', async ({
+  page,
+}) => {
+  await mockArchive(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/catalog');
+  await expect(page.locator('html[data-hydrated="true"]')).toHaveCount(1);
+  const browser = page.locator('.collection-browser');
+  await browser.locator('summary').click();
+
+  const tabs = browser.getByRole('tab');
+  await expect(tabs).toHaveText(['Series', 'Area', 'Region', 'Held by']);
+  // Series first; the others are in the page but hidden.
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+
+  for (const name of ['Series', 'Area', 'Region', 'Held by']) {
+    await browser.getByRole('tab', { name }).click();
+    await expect(browser.getByRole('tab', { name })).toHaveAttribute('aria-selected', 'true');
+    const panel = browser.locator('[role="tabpanel"]:visible');
+    await expect(panel).toHaveCount(1);
+    const entries = panel.locator('a.coll-row, button.coll-row, a.coll-chip');
+    const visible = await entries.evaluateAll((els) =>
+      els.filter((el) => (el as HTMLElement).offsetParent !== null)
+    );
+    expect(visible.length, `${name} has entries`).toBeGreaterThan(0);
+    for (const el of await entries.all()) {
+      if (!(await el.isVisible())) continue;
+      const box = (await el.boundingBox())!;
+      expect(box.height, `${name} entry height`).toBeGreaterThanOrEqual(43.5);
+      expect(box.width, `${name} entry inside the screen`).toBeLessThanOrEqual(390 - 24 + 1);
+      if ((await el.evaluate((e) => e.tagName)) === 'A') {
+        expect(await el.getAttribute('href')).toBeTruthy();
+      }
+    }
+    expect((await browser.boundingBox())!.height, `${name} panel height`).toBeLessThanOrEqual(900);
+  }
 });
