@@ -1,8 +1,25 @@
 interface Env {
   TILES: R2Bucket;
+  /**
+   * `"1"` turns on IIIF Image API level 1: crops, squares and arbitrary sizes
+   * stitched from the stored tile pyramid, `profile: level1` in info.json.
+   * Unset (the default, and what wrangler.toml ships) leaves every response as
+   * it was. Not set anywhere in the repo; local runs pass `--var IIIF_LEVEL1:1`.
+   */
+  IIIF_LEVEL1?: string;
+  /** Test only: skip the edge cache so repeated timings measure the work. */
+  IIIF_CROP_NOCACHE?: string;
+  /** Test only: add X-VMA-Tiles / X-VMA-Canvas-Px headers to crop answers. */
+  IIIF_CROP_DEBUG?: string;
+  /** Test only: override the canvas pixel cap. */
+  IIIF_CROP_CANVAS?: string;
+  /** Test only: override maxArea (default 4,000,000). */
+  IIIF_CROP_MAXAREA?: string;
 }
 
 import type { FullSizeDir } from './iiifKeys';
+import { DEFAULT_LIMITS, planCrop, pyramidInfoOf } from './iiifCrop';
+import { renderCrop } from './iiifCropRender';
 import {
   explicitFullSizeToWidthOnly,
   fullMaxToSize,
@@ -103,6 +120,11 @@ async function listFullSizeDirs(
   }
 }
 
+const limitsOf = (env: Env) => {
+  const maxArea = Number(env.IIIF_CROP_MAXAREA) || DEFAULT_LIMITS.maxArea;
+  return { ...DEFAULT_LIMITS, maxArea };
+};
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (request.method === 'OPTIONS') {
@@ -132,11 +154,40 @@ export default {
     // `widthOnlySizeToExplicit` and `wholeRegionToFull` — both anchored on the
     // region — stop matching, which sends every tile of a re-tiled map to the
     // proxy instead of to the copy we just made.
-    const parts = splitIiifPath(url.pathname);
-    if (!parts) return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+    // RFC 3986 2.3: %2D is the same character as `-`. The IIIF validator
+    // percent-encodes every character of the identifier and expects it to
+    // resolve, so with level 1 on the id segment's unreserved escapes are undone
+    // first. Flag off, the path goes to splitIiifPath exactly as it came.
+    const pathname =
+      env.IIIF_LEVEL1 === '1'
+        ? url.pathname.replace(/^\/iiif\/[^/]+/, (m) => m.replace(/%2[Dd]/g, '-'))
+        : url.pathname;
+    const parts = splitIiifPath(pathname);
+    if (!parts) {
+      // Level 1: a well-formed image id followed by a path that splitIiifPath
+      // refuses on purpose (a backslash, a second escape layer, a dot segment) is
+      // a bad request (400, 4.x / 7.3), not a missing image. The validator's
+      // random-string tests send exactly that. Flag off: 404, as before.
+      if (env.IIIF_LEVEL1 === '1' && /^\/iiif\/[0-9a-f-]{36}(-\d{8})?\/./i.test(pathname)) {
+        return new Response(JSON.stringify({ error: 'Bad request' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+        });
+      }
+      return new Response('Not found', { status: 404, headers: CORS_HEADERS });
+    }
 
     const { mapId, version, rest } = parts;
     const key = iiifR2Key(mapId, version, rest);
+
+    // Level 1 asks for baseUriRedirect: the bare image URI sends a client to
+    // its info.json with a 303. Flag-on only; flag-off the bare URI is what it was.
+    if (env.IIIF_LEVEL1 === '1' && (rest === '' || rest === '/')) {
+      return new Response(null, {
+        status: 303,
+        headers: { Location: `${url.origin}/iiif/${mapId}${version}/info.json`, ...CORS_HEADERS },
+      });
+    }
 
     // ── Edge cache ────────────────────────────────────────────────────────
     // A Worker response is not cached unless we cache it, so before this every
@@ -163,7 +214,7 @@ export default {
     // The key is the URL without its query string. No IIIF request carries
     // one, so a query only ever split one image into many cache entries — and
     // anyone could skip the cache by adding `?1`, `?2`, … to every tile.
-    const cacheable = request.method === 'GET';
+    const cacheable = request.method === 'GET' && env.IIIF_CROP_NOCACHE !== '1';
     const cache = caches.default;
     const cacheUrl = new URL(url.href);
     cacheUrl.search = '';
@@ -186,6 +237,62 @@ export default {
     return response;
   },
 
+  async serveCrop(
+    env: Env,
+    mapId: string,
+    version: string,
+    rest: string
+  ): Promise<Response | null> {
+    const infoObj = await env.TILES.get(iiifR2Key(mapId, version, '/info.json'));
+    if (!infoObj) return null;
+    let pyramid;
+    try {
+      pyramid = pyramidInfoOf(JSON.parse(await infoObj.text()));
+    } catch {
+      return null;
+    }
+    if (!pyramid) return null;
+    const planned = planCrop(
+      rest,
+      pyramid,
+      limitsOf(env),
+      Number(env.IIIF_CROP_CANVAS) || undefined
+    );
+    if (!planned) {
+      // Not `{region}/{size}/{rotation}/{quality}.{format}` at all, on an image
+      // we do hold: a syntax error (400), not a missing image. (A raw backslash in
+      // the URL reaches the Worker as an extra `/`, which lands here.)
+      return new Response(JSON.stringify({ error: 'Malformed IIIF request' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+      });
+    }
+    if (!planned.ok) {
+      return new Response(JSON.stringify({ error: planned.message }), {
+        status: planned.status,
+        headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+      });
+    }
+    const out = await renderCrop(env.TILES, iiifR2Key(mapId, version, ''), planned.plan);
+    if (!out) return null;
+    const debug: Record<string, string> =
+      env.IIIF_CROP_DEBUG === '1'
+        ? {
+            'X-VMA-Tiles': String(out.stats.tiles),
+            'X-VMA-Canvas-Px': String(out.stats.canvasPx),
+            'X-VMA-Wasm-MB': `${(out.stats.wasmMB ?? 0).toFixed(1)} (${out.stats.parts})`,
+          }
+        : {};
+    return new Response(out.jpeg, {
+      headers: {
+        'Content-Type': 'image/jpeg',
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        ...debug,
+        ...CORS_HEADERS,
+      },
+    });
+  },
+
   async serveIiif(
     request: Request,
     env: Env,
@@ -200,6 +307,23 @@ export default {
     // actually wrote it to the bucket. `get` re-attaches the version prefix, so
     // each rewrite keeps working on the bare path it was written against.
     const get = (path: string) => env.TILES.get(iiifR2Key(mapId, version, path));
+
+    // Level 1: `full/400,461` asks for 400 x 461 exactly (3.0, 4.2), distorting
+    // the aspect if need be. The `w,h` -> `w,` alias below exists because
+    // info.json advertises derived heights, so it must answer only a height that
+    // is the derivative's own (within a pixel of the image's aspect); any other
+    // goes to the crop path. Flag off: the alias is unconditional, as before.
+    const aliasKeepsAspect = async (path: string, knownInfo?: any): Promise<boolean> => {
+      if (env.IIIF_LEVEL1 !== '1') return true;
+      const m = path.match(/^\/full\/(\d+),(\d+)\//);
+      if (!m) return false;
+      try {
+        const info = knownInfo ?? JSON.parse(await (await get('/info.json'))!.text());
+        return Math.abs(Number(m[2]) - Math.round((info.height * Number(m[1])) / info.width)) <= 1;
+      } catch {
+        return false;
+      }
+    };
 
     // There used to be a `?force_proxy` switch here that skipped both caches
     // and R2 and went straight to the source library. Any visitor could use
@@ -233,7 +357,7 @@ export default {
             obj = await get(full);
             // …and `full/` has a second spelling of its own, see below.
             const widthOnly = obj ? null : explicitFullSizeToWidthOnly(full);
-            if (widthOnly) obj = await get(widthOnly);
+            if (widthOnly && (await aliasKeepsAspect(full, info))) obj = await get(widthOnly);
           }
         } catch {
           // A malformed info.json is the proxy path's problem, not ours.
@@ -248,12 +372,14 @@ export default {
     // off the list gets the picture rather than the proxy.
     if (!obj) {
       const widthOnly = explicitFullSizeToWidthOnly(rest);
-      if (widthOnly) obj = await get(widthOnly);
+      if (widthOnly && (await aliasKeepsAspect(rest))) obj = await get(widthOnly);
     }
     // `full/max` — the one request level0 requires, and the one nothing ever
     // wrote a key for. It resolves to the widest derivative in the bucket,
     // which is the same one `maxWidth` in info.json declares.
-    if (!obj && /^\/full\/max\//.test(rest)) {
+    // With level 1 on, `max` means "as large as the limits allow" (4.2) and the
+    // crop path below answers it, so the 800 px derivative must not pre-empt it.
+    if (!obj && env.IIIF_LEVEL1 !== '1' && /^\/full\/max\//.test(rest)) {
       const dirs = await listFullSizeDirs(env, mapId, version);
       const widest = dirs?.[dirs.length - 1];
       const path = widest ? fullMaxToSize(rest, widest.name) : null;
@@ -269,6 +395,8 @@ export default {
     const serviceUrl = new URL(url.href);
     serviceUrl.search = '';
     const infoServiceUrl = serviceUrl.href.replace(/\/info\.json$/, '');
+
+    const level1 = env.IIIF_LEVEL1 === '1';
 
     if (obj) {
       if (key.endsWith('info.json')) {
@@ -287,7 +415,7 @@ export default {
           // a year, which was contained only because our own client
           // (`src/lib/core/iiif/level0.ts`) reconstructs dzsave's naming rules
           // and never reads this field.
-          info['profile'] = 'level0';
+          info['profile'] = level1 ? 'level1' : 'level0';
           // vips dzsave iiif3 omits tile height and the sizes array; OL's IIIFInfo
           // parser produces stretched/seamy output without them.
           if (Array.isArray(info.tiles)) {
@@ -319,7 +447,7 @@ export default {
                   ...info.tiles.map((t: any) => (typeof t?.width === 'number' ? t.width : 0))
                 )
               : 0;
-            if (widest >= tileWidth) info.maxWidth = widest;
+            if (!level1 && widest >= tileWidth) info.maxWidth = widest;
           } else if (
             dirs === null &&
             !Array.isArray(info.sizes) &&
@@ -335,13 +463,27 @@ export default {
               height: Math.ceil(info.height / f),
             }));
           }
+          if (level1) {
+            // Said out loud, as the spec asks (5.2): what the crop path will
+            // not produce. `max` is clamped to these.
+            const lim = limitsOf(env);
+            info.maxWidth = lim.maxWidth;
+            info.maxHeight = lim.maxHeight;
+            info.maxArea = lim.maxArea;
+          }
           text = JSON.stringify(info);
         } catch (e) {
           text = text.replace(/"id"\s*:\s*"[^"]*"/, `"id": "${infoServiceUrl}"`);
         }
+        // jsonldMediaType (level 1): ld+json with the context profile when the
+        // client asks for it, plain json otherwise. Flag-off: always plain.
+        const ld = level1 && /application\/ld\+json/.test(request.headers.get('Accept') ?? '');
         return new Response(text, {
           headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': ld
+              ? 'application/ld+json;profile="http://iiif.io/api/image/3/context.json"'
+              : 'application/json',
+            ...(level1 ? { Vary: 'Accept' } : {}),
             // max-age for the browser, s-maxage for the colo. The old
             // max-age=0 meant the edge would not hold this at all.
             'Cache-Control': 'public, max-age=60, s-maxage=3600',
@@ -356,6 +498,14 @@ export default {
           ...CORS_HEADERS,
         },
       });
+    }
+
+    // ── Level 1: stitch the answer from the tile pyramid ──────────────────
+    // Reached only for what level 0 could not answer. Maps with no pyramid in
+    // R2 (info.json absent or not dzsave's) fall through to the proxy, as before.
+    if (level1 && !rest.endsWith('.json')) {
+      const crop = await this.serveCrop(env, mapId, version, rest);
+      if (crop) return crop;
     }
 
     // ── R2 miss: proxy to original IIIF source ────────────────────────────
