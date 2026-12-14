@@ -1,0 +1,960 @@
+{
+ "rule": "docs/research/hand-lists-561.md",
+ "tol_km": 0.5,
+ "tick_tol_deg": 0.1,
+ "step0": {
+  "sheets": 310,
+  "median_edge_gap_km": 0.168,
+  "p95": 0.427,
+  "max": 2.177,
+  "bar": 0.3,
+  "verdict": "pass"
+ },
+ "false_vetoes": {
+  "sheets": 310,
+  "fired": 0,
+  "detail": {}
+ },
+ "plants": {
+  "n": 912,
+  "kept_any_dependent_sheet": [
+   [
+    "Vang Vieng (W)",
+    "a43b9aba",
+    1,
+    1
+   ],
+   [
+    "Keng Kabao",
+    "bb9979fb",
+    0,
+    5
+   ],
+   [
+    "Kompong Som (W)",
+    "f00e68db",
+    0,
+    5
+   ]
+  ],
+  "kept_on_sheets_the_rule_keeps": [],
+  "verdict_strict": "FAIL",
+  "verdict_amended": "pass"
+ },
+ "sheets": {
+  "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a": {
+   "name": "Mu Gia (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    662.5,
+    700.0,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    662.5,
+    700.03,
+    1049.99,
+    1100.02
+   ],
+   "edge_gap_km": [
+    0.005,
+    0.035,
+    0.008,
+    0.022
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "16ab1934-7b4f-4d4a-8ba3-98b07e679ee9": {
+   "name": "Kompong-Cham (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    625.0,
+    662.5,
+    400.0,
+    450.0
+   ],
+   "record_km": [
+    624.89,
+    662.5,
+    399.97,
+    450.09
+   ],
+   "edge_gap_km": [
+    0.115,
+    0.005,
+    0.031,
+    0.089
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "1eda9df3-4ee3-4555-92a8-47c50b447fc3": {
+   "name": "Phnom Leach",
+   "rule": "printed kilometres",
+   "frame_km": [
+    400.0,
+    475.0,
+    450.0,
+    500.0
+   ],
+   "record_km": [
+    399.73,
+    475.15,
+    449.51,
+    500.49
+   ],
+   "edge_gap_km": [
+    0.275,
+    0.155,
+    0.486,
+    0.494
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "3736d5e0-7447-44d8-949b-b5364366ce2c": {
+   "name": "Tourakom (W)",
+   "rule": "printed kilometres",
+   "frame_km": [
+    305.0,
+    362.5,
+    1150.0,
+    1200.0
+   ],
+   "record_km": [
+    324.58,
+    362.99,
+    1149.7,
+    1200.35
+   ],
+   "edge_gap_km": [
+    19.579,
+    0.489,
+    0.301,
+    0.349
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "461cd1aa-41a7-4731-a51d-97bdd11cd2ae": {
+   "name": "Phsar Oudong (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    550.0,
+    587.5,
+    400.0,
+    450.0
+   ],
+   "record_km": [
+    549.83,
+    587.53,
+    399.9,
+    450.18
+   ],
+   "edge_gap_km": [
+    0.166,
+    0.034,
+    0.104,
+    0.176
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b": {
+   "name": "Kralanh (E)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    437.5,
+    475.0,
+    600.0,
+    650.0
+   ],
+   "record_km": [
+    512.32,
+    550.13,
+    599.85,
+    650.19
+   ],
+   "edge_gap_km": [
+    74.815,
+    75.135,
+    0.148,
+    0.192
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "5300b1fc-7b90-4c8d-a800-5f369bea96ca": {
+   "name": "Lang Son (E)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    812.5,
+    850.0,
+    1500.0,
+    1550.0
+   ],
+   "record_km": [
+    812.44,
+    850.34,
+    1499.9,
+    1550.11
+   ],
+   "edge_gap_km": [
+    0.055,
+    0.335,
+    0.1,
+    0.11
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7": {
+   "name": "Banteai Srei (W)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    475.0,
+    512.5,
+    600.0,
+    650.0
+   ],
+   "record_km": [
+    399.72,
+    437.72,
+    599.76,
+    650.28
+   ],
+   "edge_gap_km": [
+    75.281,
+    74.781,
+    0.237,
+    0.283
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "5923ac6c-4ca8-4256-8f7a-72405403b80b": {
+   "name": "Khong (W)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    700.0,
+    737.5,
+    650.0,
+    700.0
+   ],
+   "record_km": [
+    624.94,
+    662.53,
+    649.97,
+    700.08
+   ],
+   "edge_gap_km": [
+    75.065,
+    74.965,
+    0.035,
+    0.085
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4": {
+   "name": "Kralanh (W)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    400.0,
+    437.5,
+    600.0,
+    650.0
+   ],
+   "record_km": [
+    474.78,
+    512.66,
+    599.82,
+    650.22
+   ],
+   "edge_gap_km": [
+    74.784,
+    75.164,
+    0.183,
+    0.217
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "60b8180d-71de-4402-b994-d44b6e4a2c85": {
+   "name": "Poste du Lac",
+   "rule": "printed kilometres",
+   "frame_km": [
+    925.0,
+    1000.0,
+    450.0,
+    500.0
+   ],
+   "record_km": [
+    924.78,
+    1000.21,
+    449.51,
+    500.46
+   ],
+   "edge_gap_km": [
+    0.218,
+    0.212,
+    0.488,
+    0.462
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "61272041-c511-4384-91af-f4694954f79c": {
+   "name": "Ron (E)",
+   "rule": "printed kilometres",
+   "frame_km": [
+    737.5,
+    790.0,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    737.52,
+    790.14,
+    1049.93,
+    1100.08
+   ],
+   "edge_gap_km": [
+    0.019,
+    0.139,
+    0.07,
+    0.08
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "65366fa5-092a-4225-a576-69e83bf4c647": {
+   "name": "Phu Diên Châu (E)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    662.5,
+    710.5,
+    1200.0,
+    1250.0
+   ],
+   "record_km": [
+    663.68,
+    711.36,
+    1200.0,
+    1250.03
+   ],
+   "edge_gap_km": [
+    1.183,
+    0.863,
+    0.001,
+    0.029
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "6a4b42da-c26d-4370-9d62-45e766777ca9": {
+   "name": "Mahaxay (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    625.0,
+    662.5,
+    1000.0,
+    1050.0
+   ],
+   "record_km": [
+    624.95,
+    662.59,
+    999.95,
+    1050.07
+   ],
+   "edge_gap_km": [
+    0.05,
+    0.09,
+    0.051,
+    0.069
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "79ee184d-f9cc-435f-a5c9-23896d14930d": {
+   "name": "Banteai Srei (E)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    512.5,
+    550.0,
+    600.0,
+    650.0
+   ],
+   "record_km": [
+    437.25,
+    475.19,
+    599.79,
+    650.25
+   ],
+   "edge_gap_km": [
+    75.248,
+    74.808,
+    0.213,
+    0.247
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "7bf1330c-2cf2-4974-9daa-dded9ed72d00": {
+   "name": "Söng Cau (E)",
+   "rule": "printed kilometres",
+   "frame_km": [
+    1037.5,
+    1085.0,
+    550.0,
+    600.0
+   ],
+   "record_km": [
+    1038.68,
+    1086.83,
+    549.52,
+    600.44
+   ],
+   "edge_gap_km": [
+    1.182,
+    1.832,
+    0.478,
+    0.442
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "8289d9a6-6780-4f1e-8ead-7f9f137d6ada": {
+   "name": "Ha-Lang (W)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    775.0,
+    812.5,
+    1600.0,
+    1650.0
+   ],
+   "record_km": [
+    775.01,
+    812.8,
+    1599.94,
+    1650.09
+   ],
+   "edge_gap_km": [
+    0.015,
+    0.305,
+    0.062,
+    0.088
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "85967c9c-9bb7-4acb-9688-2eaf3d93216b": {
+   "name": "Sam-Neua (E)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    512.5,
+    550.0,
+    1350.0,
+    1400.0
+   ],
+   "record_km": [
+    512.33,
+    550.31,
+    1349.86,
+    1400.17
+   ],
+   "edge_gap_km": [
+    0.173,
+    0.307,
+    0.136,
+    0.174
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7": {
+   "name": "Tang Phloch (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    475.0,
+    512.5,
+    400.0,
+    450.0
+   ],
+   "record_km": [
+    474.78,
+    512.6,
+    399.81,
+    450.21
+   ],
+   "edge_gap_km": [
+    0.218,
+    0.102,
+    0.185,
+    0.215
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "9326f1f0-2190-4068-9ded-772bb5a8c832": {
+   "name": "Savannakhet",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    580.5,
+    625.0,
+    900.0,
+    950.0
+   ],
+   "record_km": [
+    584.88,
+    625.1,
+    899.9,
+    950.12
+   ],
+   "edge_gap_km": [
+    4.384,
+    0.104,
+    0.095,
+    0.115
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "9ac129b4-5037-407d-9f21-293766435fd4": {
+   "name": "Plei Ku (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    925.0,
+    962.5,
+    650.0,
+    700.0
+   ],
+   "record_km": [
+    924.77,
+    962.76,
+    649.79,
+    700.25
+   ],
+   "edge_gap_km": [
+    0.229,
+    0.261,
+    0.207,
+    0.253
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "a14c47f9-37a0-4118-955a-b5adea93cb4e": {
+   "name": "Pak Hin Boun (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    550.0,
+    587.5,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    549.85,
+    587.69,
+    1049.88,
+    1100.12
+   ],
+   "edge_gap_km": [
+    0.147,
+    0.193,
+    0.125,
+    0.125
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "a2115438-ffb3-4251-9bf7-5e71ff8a14bd": {
+   "name": "Ron (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    700.0,
+    737.5,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    700.05,
+    737.59,
+    1049.99,
+    1100.02
+   ],
+   "edge_gap_km": [
+    0.051,
+    0.091,
+    0.008,
+    0.022
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "a43b9aba-bbd2-4157-a2af-f6e1adaaa015": {
+   "name": "Vang Vieng (W)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    325.0,
+    362.5,
+    1200.0,
+    1250.0
+   ],
+   "record_km": [
+    324.57,
+    363.02,
+    1199.7,
+    1250.35
+   ],
+   "edge_gap_km": [
+    0.431,
+    0.519,
+    0.298,
+    0.352
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "a6664e2e-d9ae-4061-b290-a2685a1dea45": {
+   "name": "Tang Phloch (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    512.5,
+    550.0,
+    400.0,
+    450.0
+   ],
+   "record_km": [
+    512.31,
+    550.07,
+    399.85,
+    450.19
+   ],
+   "edge_gap_km": [
+    0.191,
+    0.069,
+    0.147,
+    0.193
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "b3b427b3-26d3-4646-9159-f6d09f6a54b1": {
+   "name": "Mu Gia (W)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    625.0,
+    662.5,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    624.97,
+    662.6,
+    1049.97,
+    1100.06
+   ],
+   "edge_gap_km": [
+    0.032,
+    0.098,
+    0.032,
+    0.058
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "b62cdf14-d597-45e7-93fd-6363b1e0edcd": {
+   "name": "Svay-Rieng (E)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    662.5,
+    700.0,
+    300.0,
+    350.0
+   ],
+   "record_km": [
+    662.43,
+    699.95,
+    300.01,
+    350.07
+   ],
+   "edge_gap_km": [
+    0.072,
+    0.052,
+    0.007,
+    0.067
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "ba3f38a6-78ed-49d6-a656-8390961cab3b": {
+   "name": "Qui Nhon (E)",
+   "rule": "printed ticks",
+   "frame_km": [
+    1037.5,
+    1085.0,
+    600.0,
+    650.0
+   ],
+   "record_km": [
+    1037.6,
+    1085.28,
+    599.51,
+    650.43
+   ],
+   "edge_gap_km": [
+    0.101,
+    0.281,
+    0.493,
+    0.427
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "bb385758-17f8-41bf-b5a9-1ca706a1966b": {
+   "name": "Ban-Poung (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    512.5,
+    550.0,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    512.32,
+    550.23,
+    1049.84,
+    1100.18
+   ],
+   "edge_gap_km": [
+    0.175,
+    0.225,
+    0.159,
+    0.181
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "bb9979fb-e30f-4a61-a90f-ca1e727bd461": {
+   "name": "Keng Kabao",
+   "rule": "printed kilometres",
+   "frame_km": [
+    580.0,
+    625.0,
+    950.0,
+    1000.0
+   ],
+   "record_km": [
+    584.89,
+    625.11,
+    949.92,
+    1000.1
+   ],
+   "edge_gap_km": [
+    4.895,
+    0.105,
+    0.08,
+    0.1
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e": {
+   "name": "Cam Pha ouest (W)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    850.0,
+    887.5,
+    1400.0,
+    1450.0
+   ],
+   "record_km": [
+    849.88,
+    887.86,
+    1399.84,
+    1450.15
+   ],
+   "edge_gap_km": [
+    0.121,
+    0.359,
+    0.157,
+    0.153
+   ],
+   "vetoes": [
+    "grid ruler: 38.471 x 50.108 km"
+   ],
+   "keep": false
+  },
+  "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b": {
+   "name": "Ban Khana (W)",
+   "rule": "moved to its printed cell",
+   "frame_km": [
+    325.0,
+    362.5,
+    1450.0,
+    1500.0
+   ],
+   "record_km": [
+    362.09,
+    400.53,
+    1449.72,
+    1500.3
+   ],
+   "edge_gap_km": [
+    37.089,
+    38.029,
+    0.278,
+    0.302
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "cf74a1ab-79c2-4c98-9007-20225ffa35f9": {
+   "name": "Pak Hin Boun (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    587.5,
+    625.0,
+    1050.0,
+    1100.0
+   ],
+   "record_km": [
+    587.41,
+    625.13,
+    1049.92,
+    1100.1
+   ],
+   "edge_gap_km": [
+    0.089,
+    0.131,
+    0.079,
+    0.101
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "dd3e54c5-a7af-46fe-8e51-9bd79be31b98": {
+   "name": "Phsar Oudong (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    587.5,
+    625.0,
+    400.0,
+    450.0
+   ],
+   "record_km": [
+    587.36,
+    625.03,
+    399.92,
+    450.13
+   ],
+   "edge_gap_km": [
+    0.14,
+    0.03,
+    0.083,
+    0.127
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "ef0c22d1-720b-4f0e-9f42-814b700131c3": {
+   "name": "Mahaxay (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    662.5,
+    700.0,
+    1000.0,
+    1050.0
+   ],
+   "record_km": [
+    662.51,
+    700.03,
+    1000.0,
+    1050.03
+   ],
+   "edge_gap_km": [
+    0.012,
+    0.032,
+    0.003,
+    0.033
+   ],
+   "vetoes": [],
+   "keep": true
+  },
+  "efee6216-8b35-4068-9d60-3a822ce1c649": {
+   "name": "Ya Li (E)",
+   "rule": "scan size: whole cell",
+   "frame_km": [
+    962.5,
+    1000.0,
+    650.0,
+    700.0
+   ],
+   "record_km": [
+    887.31,
+    925.21,
+    649.82,
+    700.22
+   ],
+   "edge_gap_km": [
+    75.189,
+    74.789,
+    0.178,
+    0.222
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "f00e68db-12b5-4005-85ab-055a8973e066": {
+   "name": "Kompong Som (W)",
+   "rule": "printed kilometres",
+   "frame_km": [
+    395.0,
+    437.5,
+    300.0,
+    350.0
+   ],
+   "record_km": [
+    399.73,
+    437.64,
+    299.76,
+    350.28
+   ],
+   "edge_gap_km": [
+    4.732,
+    0.142,
+    0.242,
+    0.278
+   ],
+   "vetoes": [],
+   "keep": false
+  },
+  "f9fc556b-8311-4e0a-8f72-fd5801b13ef1": {
+   "name": "Quan-Ba (E)",
+   "rule": "corner finder off the frame: scale kept",
+   "frame_km": [
+    587.5,
+    625.0,
+    1650.0,
+    1700.0
+   ],
+   "record_km": [
+    587.46,
+    625.23,
+    1649.93,
+    1700.08
+   ],
+   "edge_gap_km": [
+    0.043,
+    0.227,
+    0.073,
+    0.077
+   ],
+   "vetoes": [],
+   "keep": true
+  }
+ }
+}

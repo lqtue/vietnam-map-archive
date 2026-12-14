@@ -20,9 +20,12 @@ def run(root: Path) -> Run:
 def route(R: Run, root: Path, profile: dict) -> None:
     """After the stages: flagger result -> routing.json, then the join and relief warnings. The pipeline saves the record."""
     flags = json.loads((W / "flag7-561.json").read_text())["per_sheet"]
-    trial = {s["name"]: s for s in json.loads((W / "grid-trial-561-refined.json").read_text())["sheets"]}
-    routing = {"placed": {n: {"sheet": trial[n]["sheet"], "gcps": trial[n]["gcps"], "how": reasons.how(None)} for n, sig in flags.items() if not sig and n in trial},
-               "to_person": {n: reasons.to_person(sig) for n, sig in flags.items() if sig}}
+    tname = profile.get("trial", "grid-trial-561-refined.json")      # the hand-list-free profile reads grid-trial-561-v2.json
+    trial = {s["name"]: s for s in json.loads((W / tname).read_text())["sheets"]}
+    # a sheet the flagger leaves alone but whose frame rests on an unconfirmed hand list goes to a person (docs/research/hand-lists-561.md)
+    held = {n: [trial[n]["needs_person"]] for n, sig in flags.items() if not sig and n in trial and trial[n].get("needs_person")}
+    routing = {"placed": {n: {"sheet": trial[n]["sheet"], "gcps": trial[n]["gcps"], "how": reasons.how(None)} for n, sig in flags.items() if not sig and n in trial and n not in held},
+               "to_person": {n: reasons.to_person(sig or held[n]) for n, sig in flags.items() if sig or n in held}}
     out = Path(root) / "routing.json"; out.write_text(json.dumps(routing, indent=1, ensure_ascii=False))
     R.add_output(out, "route", "route-561", VERSION)
     # steps 5 and 6: join check and relief check, warnings only (rule: gates/warnings-561.md); labels used only to score the test
@@ -33,7 +36,7 @@ def route(R: Run, root: Path, profile: dict) -> None:
         import flag3_561 as F3
     for f in sorted(W.glob("terrain-grid-561.part*.json")): R.add_input(f, "relief fits")
     wout = Path(root) / "warnings.json"
-    wout.write_text(json.dumps(Wn.run(W / "grid-trial-561-refined.json", out, W, F3.harm), indent=1, ensure_ascii=False))
+    wout.write_text(json.dumps(Wn.run(W / tname, out, W, F3.harm), indent=1, ensure_ascii=False))
     R.add_output(wout, "warn", "warnings-561", VERSION)
 
 

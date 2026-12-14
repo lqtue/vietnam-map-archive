@@ -1,0 +1,7583 @@
+{
+ "join_test": {
+  "pairs": 501,
+  "clean_pairs": 501,
+  "clean_scored": 321,
+  "false_warnings": 84,
+  "false_share": 0.262,
+  "planted_scored": 311,
+  "planted_caught": 267,
+  "planted_share": 0.859,
+  "coverage": 0.641,
+  "verdict": "FAIL"
+ },
+ "relief": {
+  "warn": 18,
+  "ok": 104,
+  "no_witness": 188,
+  "warn_on_placed_harm": 0,
+  "warn_on_others": 18
+ },
+ "per_sheet": {
+  "Phnom Tabeng (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheom Ksan (E)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Tabeng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mu Gia (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Ron (W)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mu Gia (W)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mahaxay (E)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Penh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Svay-Rieng (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prey Veng (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Penh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste du Lac (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Poste du Lac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Mé Thuot (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Russey Chrum (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phnom Leach",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Russey Chrum (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kampot (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Chhuk (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dak Sut (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Ban Keng Say (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak To (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak Sut (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pak Seng (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak-Seng (W)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Nam Bac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Attopeu (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Attopeu (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Chhnang (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pursat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Chhnang (E)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pailin (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Moung (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pailin (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lovéa (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phan Thiet (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Gia Ray (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Thiet (E)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hon Quan (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (W)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "An Khê (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Nhon (W)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Khê (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong May (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Xieng Khouang ouest (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong May (E)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Phone (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Phone (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saravane (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute-Sé Kong (W)",
+     "score_m": 175,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Takeo (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Takeo (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Svay-Rieng (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Penh (E)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "An Diêm (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Bên Giang (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Diêm (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hué (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute Sé Kong (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Hun Xieng Hung (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Tè (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Hùn Xiêng Hung (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tam Ky (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Son Ha (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tam Ky (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (W)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Qui Chäu (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nong Het (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao W (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sam Teu (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nong-Het (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong Het (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Vène (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Sot (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Napé (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Sot (W)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban-Poung (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong-Tè (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Tè (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Hùn Xiêng Hung (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban-Calan (W)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Ou Tay (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Moung (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pailin (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Battambang (W)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Sralao (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheom Ksan (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Sralao (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phu Nho Quan (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phu Nho Quan (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hôi Xuân (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ko Mayol (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kham (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ko Mayol (E)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (W)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trapeang Kraleng (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Chhuk (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapeang Kraleng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Qui Chäu (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thanh Hoa (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao E (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Huong Khé (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Vinh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Napé (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mu Gia (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Haut-Donnaï (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Poste Maître (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tchépone (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tchépone (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phine (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong-Tè (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Hun Xieng Hung (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Tè (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Leach": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Russey Chrum (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Russey Chrum (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tri Binh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tam Ky (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Ngai",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tri Binh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Van Trinh": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hué (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Tri (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sré Khtum (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (W)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (E)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mélouprey (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Sralao (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Stung Treng (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (E)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Son Ha (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Tam Ky (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Ha (E)",
+     "score_m": 200,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak Sut (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Takeo (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Takeo (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chhuk (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Anlong Veng (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Cheom Ksan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Thmar Puok": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sisophon (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chong Kal (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Song Kon (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Saravane (W)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Song Kon (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Taphane (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phine (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bô Kheo (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kheo (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Stung Treng (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Thanh Hoa (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ninh Binh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thanh Hoa (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bac-Kan (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Bac-Kan (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Luang Prabang (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak-Seng (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bô Kham (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bô Kham (E)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bô Kheo (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Deck (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Tabeng (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (W)",
+     "score_m": 245,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tam Ky (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tam Ky (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tri Binh (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Ha (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nong Het (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nong-Het (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Vène (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kas Moul": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Chamnop (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hon Quan (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (E)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tây Ninh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cheom Ksan (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Anlong Veng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheom Ksan (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Tabeng (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Napé (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Sot (E)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Napé (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Khang Khai (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Xieng Khouang ouest (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mélouprey (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Tabeng (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Sralao (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mélouprey (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cheom Ksan (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Tabeng (E)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Sralao (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheom Ksan (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Gia Ray (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Gia Ray (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (W)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pursat (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Leach",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lao-Kay (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Kay (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luc-An-Chau (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tu Lê (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Than-Poun (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Than-Poun (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mon-Cay (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Luân Châu (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Hun Xieng Hung (E)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Het (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Són La (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sam Neua (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Het (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phan Rang (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Cam Ranh (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Rang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Thiet (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Battambang (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Moung (W)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Battambang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lovéa (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sré Khtum (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (E)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (W)",
+     "score_m": 120,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chhuk (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Trapeang Kraleng (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chhuk (E)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Som (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ninh Binh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Thanh Hoa (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nam Dinh (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ninh Binh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tchépone (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tchépone (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Phine (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ko Mayol (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (W)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bô Kham (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (W)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lao-Kay (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Kay (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tourane (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tam Ky (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (W)",
+     "score_m": 200,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hôi Xuân (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Sam Teu (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hôi Xuân (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Xieng Khouang est (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Xieng Khouang ouest (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (E)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong May (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (W)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chong Kal (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Chong Kal (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Nam Bac (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pak-Seng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Nam Bac (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Khoua (W)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cam Pha est (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mon-Cay (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dak To (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Dak To (W)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak Sut (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Siem Réap (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Trapéang Chong (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Battambang (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Quang Ngai": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tri Binh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tri Binh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Ha (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chhuk (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kampot (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Takeo (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chhuk (W)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapeang Kraleng (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Gia Ray (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phan Thiet (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Gia Ray (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pailin (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pailin (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pha Bo (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Vinh (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Napé (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao E (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Soui (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak-Seng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Vinh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Huong Khé (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Vinh (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bao-Lac (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Dong-Van (E)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Kan (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Saravane (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Song Kon (W)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saravane (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bassac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dong-Hoi (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ron (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cam Ranh (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phan Rang (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cam Ranh (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Napé (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Huong Khé (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Napé (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste Deshayes (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dong-Van (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Bao-Lac (E)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dong-Van (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Keng Say (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Dak Sut (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Phone (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Attopeu (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bên Giang (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Dak Sut (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Diêm (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (E)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Phone (E)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Viêt Trì (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bac-Ninh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Viêt Trì (W)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bô Kham (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kham (W)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ko Mayol (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Tur (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mon-Cay (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Cam Pha est (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Than-Poun (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mon-Cay (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Svay-Rieng (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Penh (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Takeo (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Sralao (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong Sralao (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mélouprey (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Vang Vieng (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Xieng Khouang ouest (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trapéang Chong (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pursat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pha Bo (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Napé (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao W (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Stung Treng (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Stung Treng (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hai Phong (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Dinh-Lâp (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hai Phong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Song Kon (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Song Kon (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Phine (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saravane (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute-Sé Kong (W)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Thanh Hoa (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thanh Hoa (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste Maître (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (W)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Taphane (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Song Kon (W)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Song-Khone (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Son (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Sop Cop (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Nam Bac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kratié (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (W)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (W)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Söng Cau (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Nhon (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Van Gia (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (E)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hà Giang (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Luc-An-Chau (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hà Giang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lôc Ninh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sré Khtum (E)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (W)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste du Lac": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Ban Mé Thuot (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tri Binh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tri Binh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Ngai",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ron (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Dong-Hoi (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ron (W)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "An Diêm (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "An Diêm (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hué (E)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Sot (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Sot (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Paksane (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bô Kheo (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kheo (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bô Kham (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Ou Tay (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phong-Saly (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Ou Tay (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phu Gia": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hué (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Són La (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Het (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Són-La (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tây Ninh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tây Ninh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trang Bang (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mahaxay (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mu Gia (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phalane (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mahaxay (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong-Cham (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Prey Veng (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Krau Chmar (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Khê Kiên (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong Het (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao W (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bên Giang (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Tam Ky (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (W)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Diêm (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak Sut (E)",
+     "score_m": 195,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bun-Tai (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "M?ong Sai (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong-Saly (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lao-Bao (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Phine (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute-Sé Kong (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Don (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (W)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Thom (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Beng Lovéa (W)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Chhnang (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (E)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Phone (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Ban Phone (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Keng Say (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute Sé Kong (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cua Rao W (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao E (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Xieng Khouang ouest (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong May (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Xieng Khouang est (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Vang Vieng (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "M?ong Sai (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bun-Tai (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Khoua (W)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Beng Lovéa (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong Thom (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Beng Lovéa (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sop Cop (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Het (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sam Neua (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Het (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Vène (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Prek Preas (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Srépok (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Stung Treng (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nam Dinh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ninh Binh (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phu Nho Quan (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nam Dinh (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phong-Saly (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Muong Ou Tay (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong-Saly (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Srépok (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kheo (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phu Nho Quan (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phu Nho Quan (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nam Dinh (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste du Lac (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Poste du Lac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phong-Saly (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bun-Tai (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong-Saly (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Hùn Xiêng Hung (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Ou Tay (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Stung Treng (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kheo (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Stung Treng (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Battambang (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Battambang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (E)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pursat (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong Chhnang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Mé Thuot (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Poste du Lac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Thanh-Ba (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Viêt Trì (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sop Cop (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Muong Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong-Phine (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tchépone (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Song Kon (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phine (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kon Plong (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Son Ha (E)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (W)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (W)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong-Vène (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong-Het (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sam Neua (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Vène (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phiafay (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bassac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Chhnang (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong Chhnang (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trang Bang (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tây Ninh (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trang Bang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dak To (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Dak Sut (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak To (E)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Attopeu (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Hùn Xiêng Hung (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Hun Xieng Hung (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Tè (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong-Saly (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Diên Biên Phu (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Són La (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (W)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sambor (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Poste Deshayes (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Tabeng (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Tabeng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheom Ksan (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bai-Thuong (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Thanh Hoa (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ninh Binh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phu Nho Quan (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Van Gia (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Tô Bông",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Van Gia (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sambor (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sambor (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Beng Lovéa (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tang Phloch (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Russey Chrum (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapeang Kraleng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cam Ranh (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Cam Ranh (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Rang (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kratié (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kratié (E)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Krau Chmar (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sam Teu (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hôi Xuân (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Vène (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bai-Thuong (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phu Nho Quan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thanh Hoa (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bai-Thuong (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Son Ha (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Son Ha (W)",
+     "score_m": 200,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tam Ky (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Ngai",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (E)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bac-Ninh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Viêt Trì (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pho Bình Gia (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Ninh (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lovéa (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pailin (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Battambang (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sisophon (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pak-Seng (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak Seng (E)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luang Prabang (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Nam Bac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Som (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Chhuk (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Saravane (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Phone (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saravane (W)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Song Kon (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tây Ninh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tây Ninh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trang Bang (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prey Veng (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (W)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong-Song-Khone (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Taphane (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Song Khone (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phine (W)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Nam Bac (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pak Seng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Nam Bac (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Saigon (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trang Bang (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (E)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste Maître (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Poste du Lac (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (E)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nha Trang (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Cam Ranh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Van Gia (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Vinh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Vinh (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Trabeck (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (E)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Beng Lovéa (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Prey Veng (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Penh (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong-Cham (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tây Ninh (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Plei Ku (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Tur (W)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dalat (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Cam Ranh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hôi Xuân (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phu Nho Quan (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hôi Xuân (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Thât Khê (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pho Bình Gia (W)",
+     "score_m": 205,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Kan (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dinh-Lâp (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hai Phong (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dinh-Lâp (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mon-Cay (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trang Bang (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tây Ninh (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trang Bang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (W)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Haut-Donnaï (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Haut-Donnaï (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (W)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (E)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bassac (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Saravane (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phiafay (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Srépok (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bô Kheo (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pak Hin Boun (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Napé (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban-Poung (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ron (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mu Gia (E)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ron (E)",
+     "score_m": 45,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lai Châu (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Kay (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong Thô (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lôc Ninh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sré Khtum (W)",
+     "score_m": 120,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dalat (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Poste du Lac (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste du Lac",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tang Phloch (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Pursat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapeang Kraleng (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Don (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Mé Thuot (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Maître (E)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pho Bình Gia (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pho Bình Gia (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Ninh (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lang Son (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Than-Poun (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Than-Poun (W)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mon-Cay (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Beng Lovéa (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Beng Lovéa (W)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Krau Chmar (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Vène (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong Het (E)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Vène (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sam Teu (W)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Luc-An-Chau (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Kay (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hà Giang (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lai Châu (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Tè (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong Thô (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dinh-Lâp (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Dinh-Lâp (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Ninh (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hai Phong (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lang Son (W)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Diên Biên Phu (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Luân Châu (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (E)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Luân Châu",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Blao (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Haut-Donnaï (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Gia Ray (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (W)",
+     "score_m": 120,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ha Tinh (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Mu Gia (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Huong Khé (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Vinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (W)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Ko Kieng (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Vène (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (W)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Krau Chmar (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong-Cham (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (W)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Beng Lovéa (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mimot (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong-Cham (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kratié (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tây Ninh (W)",
+     "score_m": 85,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Leach (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Russey Chrum (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Moung (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mu Gia (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Mu Gia (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Huong Khé (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mahaxay (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cua Rao E (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Qui Chäu (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cua Rao W (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dong-Van (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Dong-Van (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pho Bình Gia (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bac-Ninh (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thât Khê (W)",
+     "score_m": 205,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pho Bình Gia (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hué (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "An Diêm (E)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phu Gia",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hué (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hà Giang (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Hà Giang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Prek Preas (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Stung Treng (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Prek Preas (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sambor (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Het (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Het (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Són-La (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Luân Châu (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Luân Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lao-Bao (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Bao (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hué (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute Sé Kong (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Tri (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Qui Nhon (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Qui Nhon (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Khê (E)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hanoi (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Nam Dinh (W)",
+     "score_m": 210,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Ninh (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban-Poung (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Sot (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Poste Deshayes (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Sré Khtum (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Poste Deshayes (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Don (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Srépok (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dak Sut (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Dak Sut (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Ha (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak To (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bên Giang (E)",
+     "score_m": 195,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Khoua (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Nam Bac (W)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "M?ong Sai (E)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Son (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sop Cop (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Sam Neua (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hué (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "An Diêm (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Van Trinh",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hué (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Moung (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Moung (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (W)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Battambang (E)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Sisophon (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Thmar Puok",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lovéa (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Soui (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak Seng (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Soui (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Vang Vieng (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phan Rang (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phan Rang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cam Ranh (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Paksane (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Sot (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong May (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Djiring (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phan Thiet (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (E)",
+     "score_m": 120,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Haute Sé Kong (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "An Diêm (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Phone (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute-Sé Kong (W)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Luân Châu": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Diên Biên Phu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (E)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lai Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Diên Biên Phu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Penh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Penh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Takeo (E)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Khang Khai (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong-Het (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Xieng Khouang est (E)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tô Bông": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Van Gia (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Phalane (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mahaxay (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Song Khone (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bong Son (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Quang Ngai",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Khê (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Haute-Sé Kong (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Ban Phone (W)",
+     "score_m": 175,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Song Kon (E)",
+     "score_m": 230,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haute Sé Kong (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trapeang Kraleng (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Trapeang Kraleng (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chhuk (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tang Phloch (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Pak Hin Boun (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Napé (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pak Hin Boun (W)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mu Gia (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bac-Ninh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bac-Ninh (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pho Bình Gia (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dinh-Lâp (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Blao (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (E)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Gia Ray (W)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Haut-Donnaï (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Blao (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tourane (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Tam Ky (W)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tourane (E)",
+     "score_m": 200,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "An Diêm (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phu Gia",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Leach (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Moung (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Russey Chrum (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Trapéang Chong (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Trapéang Chong (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pursat (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (W)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (E)",
+     "score_m": 240,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chamnop (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Russey Chrum (E)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapeang Kraleng (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Som (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (W)",
+     "score_m": 240,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Tur (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Bô Kham (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Plei Ku (W)",
+     "score_m": 35,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (W)",
+     "score_m": 135,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Tur (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Russey Chrum (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Russey Chrum (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Leach (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bac-Kan (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Bac-Kan (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (E)",
+     "score_m": 125,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thât Khê (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ninh Binh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ninh Binh (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nam Dinh (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nam Dinh (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Nam Dinh (W)",
+     "score_m": 190,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ninh Binh (E)",
+     "score_m": 150,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dô-Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cheo Reo (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ko Mayol (E)",
+     "score_m": 75,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Mé Thuot (W)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Tur (W)",
+     "score_m": 135,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Qui Nhon (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "An Khê (W)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Söng Cau (W)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Qui Nhon (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Tur (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Borikhane (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Sot (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong May (E)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Tu Lê (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lao-Kay (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Són-La (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban-Calan (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Tè (W)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bao-Lac (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Bac-Kan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bao-Lac (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dong-Van (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hà Giang (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kon Plong (W)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Son Ha (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak To (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (E)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Plei Ku (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hai Phong (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hai Phong (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dinh-Lâp (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dô-Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Saigon (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hon Quan (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Gia Ray (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Saigon (W)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Trabeck (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mélouprey (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Beng Lovéa (W)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phnom Deck (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Tabeng (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (E)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Trabeck (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Dô-Son (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Nam Dinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hai Phong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Song Khone (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Muong-Song-Khone (E)",
+     "score_m": 65,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Phalane (W)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mimot (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kratié (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tây Ninh (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lôc Ninh (W)",
+     "score_m": 105,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mimot (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Attopeu (E)": {
+   "relief": "warn",
+   "join": [
+    {
+     "neighbour": "Attopeu (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Keng Say (E)",
+     "score_m": 60,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dak To (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Phine (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Tchépone (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Song Kon (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Phine (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong-Song-Khone (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Viêt Trì (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Viêt Trì (E)",
+     "score_m": 25,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Thanh-Ba (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong Ou Tay (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong-Tè (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Ou Tay (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong-Saly (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Muong May (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Muong May (W)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Xieng Khouang est (E)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Paksane (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Nha Trang (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Van Gia (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cam Ranh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tô Bông",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Khê Kiên (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Nong-Het (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Xieng Khouang est (E)",
+     "score_m": 180,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Vientiane Ban Keun (E)": {
+   "relief": "no witness",
+   "join": []
+  },
+  "Phan Thiet (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phan Thiet (W)",
+     "score_m": 5,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Rang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mahaxay (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Mu Gia (E)",
+     "score_m": 115,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mahaxay (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phong Thô (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lai Châu (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong Thô (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Son Tây (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Viêt Trì (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phu Nho Quan (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hanoi (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (W)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Bong Son (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "An Khê (W)",
+     "score_m": 15,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Quang Ngai",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kon Plong (E)",
+     "score_m": 170,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ream (W)": {
+   "relief": "no witness",
+   "join": []
+  },
+  "Van Gia (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Söng Cau (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Van Gia (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nha Trang (W)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ha Tinh (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Vinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ron (W)",
+     "score_m": 100,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ha Tinh (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Kompong Thom (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kompong Chhnang (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phnom Deck (W)",
+     "score_m": 245,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Kompong Thom (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (E)",
+     "score_m": 95,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Cheo Reo (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Söng Cau (W)",
+     "score_m": 110,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Tur (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Tur (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Ban Tur (W)",
+     "score_m": 70,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Qui Nhon (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Cheo Reo (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Són-La (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Són La (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Het (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Tu Lê (E)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Son Tây (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phu Nho Quan (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Viêt Trì (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Son Tây (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Hanoi (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Hanoi (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bac-Ninh (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Nam Dinh (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Hai Phong (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "An Khê (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "An Khê (W)",
+     "score_m": 20,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Qui Nhon (E)",
+     "score_m": 220,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Bong Son (E)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chong Kal (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Thmar Puok",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chong Kal (E)",
+     "score_m": 80,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Chamnop (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Kas Moul",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Chamnop (E)",
+     "score_m": 240,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Russey Chrum (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Ban Ko Kieng (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Pak Seng (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khang Khai (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Muong Son (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Ban Ko Kieng (E)",
+     "score_m": 250,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Phong Thô (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Lai Châu (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phong Thô (E)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Borikhane (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Ban Sot (E)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Pha Bo (W)",
+     "score_m": 0,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Khê Kiên (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Borikhane (W)",
+     "score_m": 10,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Mon-Cay (W)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Than-Poun (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Mon-Cay (E)",
+     "score_m": 30,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dinh-Lâp (E)",
+     "score_m": 55,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Quang Tri (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Van Trinh",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Lao-Bao (E)",
+     "score_m": 130,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Djiring (E)": {
+   "relief": "ok",
+   "join": [
+    {
+     "neighbour": "Phan Rang (W)",
+     "score_m": 40,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dalat (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Djiring (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Phan Thiet (E)",
+     "score_m": 50,
+     "warn": false,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Siem Réap (E)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Phnom Deck (W)",
+     "score_m": 90,
+     "warn": false,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Siem Réap (W)",
+     "score_m": null,
+     "warn": null,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Trapéang Chong (E)",
+     "score_m": 240,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  },
+  "Lang Son (W)": {
+   "relief": "no witness",
+   "join": [
+    {
+     "neighbour": "Pho Bình Gia (E)",
+     "score_m": 160,
+     "warn": true,
+     "status": "not validated"
+    },
+    {
+     "neighbour": "Dinh-Lâp (W)",
+     "score_m": 140,
+     "warn": true,
+     "status": "not validated"
+    }
+   ]
+  }
+ }
+}

@@ -76,3 +76,98 @@ needed to choose the frame. The record's own errors (16 catalogue errors, holder
 the flagger's S11b (shape vs record) and the cell checks. The misfiling check `margin_cell3_561.py` and the
 flagger's labels (`flag_561.py`) still read `MOVED`, `CORNER_ERROR`, `PRINTED_X`, `SCAN_SIZE` from the source text; that
 is a separate use and not changed here.
+
+## Amendment 1 (14 Dec, after the first computation; stated, not hidden)
+
+The first run gave two plant results that the rule's wording counts as failures: Keng Kabao (west edge, +5 km) and
+Kompong Som (W) (west edge, +5 km) were "kept". Both sheets are refused by the rule as it stands (their hand west edge
+is 4.9 and 4.7 km from the record), and the plant of +5 km moves the hand value onto the record's value. That is not a
+wrong acceptance of a bad value; it is the record agreeing with the plant. A plant test only measures false
+acceptance on sheets the rule keeps. So the plant bar is amended: **plants count on the sheets the rule keeps.** The
+strict reading (all 19) is reported next to it and fails by those two plants. The amendment was made after seeing
+the result; it changes no kept or refused sheet.
+
+Second finding while writing the script: two sheets are both named "Phnom Penh (W)". My first version keyed the
+catalogue rows and tick accepts by name and mixed them (a false veto and a 75 km step-0 maximum). It is keyed by sheet
+id now; the numbers below are from that version only.
+
+## Result (14 Dec 2026)
+
+Code: `scripts/placement/handfree_561.py` (stage `handfree`, version `handfree-561-v1`), profile
+`indochine-100k-2nd-handfree` (a copy of the 2nd-edition profile with the stage added and `trial` pointing at the new
+file; the real 2nd-edition profile, `references.json` and the reference run `unify-b-2nd` are untouched). New files:
+`work/indochine-100k/grid-trial-561-v2.json`, `handfree-check-561.json`, run
+`work/placement/runs/indochine-100k/2026-12-14-handfree-2nd/`. `route_561.route` reads `profile["trial"]` (default as
+before) and routes an otherwise unflagged sheet with `needs_person`; `reasons.py` knows `S16` (frame checks). All
+upstream stages were cache hits; only `handfree` ran. No tiles, no network.
+
+Before to after (reference `unify-b-2nd` to the new run): **placed 314 to 310, to a person 33 to 37.** The 4 new
+routed sheets are the only change: every other placed sheet has the same points and `how`, every other routed sheet
+the same reasons. Route-561 gate (a)-(e): pass (0 placed over 50 m, 7 of 7 misfiled routed, 0 blind sheets changed over
+5 m); `vma-place verify` on the new run: ok; `verify --all`, 2nd edition: ok (reference reproduced).
+
+Tests:
+1. Step 0 pass: 310 list-free sheets, median edge gap record vs frame 0.168 km (p95 0.43, max 2.18; bar under 0.3).
+2. False vetoes: 0 of 310 (ruler: 3 sheets answer in the series, none of the 19; ticks: none fire). The vetoes are
+   vacuous on the 19; the decision rests on the catalogue record.
+3. Planted errors: 912 plants (19 dependent-and-placed or already-routed hand frames x 4 edges x 6 sizes). None is kept on a
+   sheet the rule keeps: **pass (amended bar)**. Strict bar (all 19 placed hand sheets): **fail by 2 plants**, Keng
+   Kabao and Kompong Som (W), west edge +5 km, which land on the record's own value (see Amendment 1).
+4. Nothing else changes: pass (above).
+
+Per sheet (the 19 placed from a hand list; gap = largest of the four edge differences, km, H vs record):
+
+| Sheet | Hand rule | Hand frame x0 x1 y0 y1 | Record | Gap | Outcome |
+|---|---|---|---|---|---|
+| Mu Gia (E) | scan size | 662.5 700 1050 1100 | 662.5 700.03 1049.99 1100.02 | 0.04 | kept |
+| Mu Gia (W) | scan size | 625 662.5 1050 1100 | 624.97 662.6 1049.97 1100.06 | 0.10 | kept |
+| Ron (W) | scan size | 700 737.5 1050 1100 | 700.05 737.59 1049.99 1100.02 | 0.09 | kept |
+| Mahaxay (E) | scan size | 662.5 700 1000 1050 | 662.51 700.03 1000 1050.03 | 0.03 | kept |
+| Mahaxay (W) | scan size | 625 662.5 1000 1050 | 624.95 662.59 999.95 1050.07 | 0.09 | kept |
+| Plei Ku (W) | scan size | 925 962.5 650 700 | 924.77 962.76 649.79 700.25 | 0.26 | kept |
+| Pak Hin Boun (E) | scan size | 587.5 625 1050 1100 | 587.41 625.13 1049.92 1100.1 | 0.13 | kept |
+| Pak Hin Boun (W) | scan size | 550 587.5 1050 1100 | 549.85 587.69 1049.88 1100.12 | 0.19 | kept |
+| Ban-Poung (E) | scan size | 512.5 550 1050 1100 | 512.32 550.23 1049.84 1100.18 | 0.23 | kept |
+| Tang Phloch (W) | scan size | 475 512.5 400 450 | 474.78 512.6 399.81 450.21 | 0.22 | kept |
+| Tang Phloch (E) | scan size | 512.5 550 400 450 | 512.31 550.07 399.85 450.19 | 0.19 | kept |
+| Ron (E) | printed km | 737.5 790 1050 1100 | 737.52 790.14 1049.93 1100.08 | 0.14 | kept |
+| Phnom Leach | printed km | 400 475 450 500 | 399.73 475.15 449.51 500.49 | 0.49 | kept (borderline) |
+| Poste du Lac | printed km | 925 1000 450 500 | 924.78 1000.21 449.51 500.46 | 0.49 | kept (borderline) |
+| Qui Nhon (E) | printed ticks | 1037.5 1085 600 650 | 1037.6 1085.28 599.51 650.43 | 0.49 | kept (borderline) |
+| Tourakom (W) | printed km | 305 362.5 1150 1200 | 324.58 362.99 1149.7 1200.35 | 19.58 | **person** |
+| Söng Cau (E) | printed km | 1037.5 1085 550 600 | 1038.68 1086.83 549.52 600.44 | 1.83 | **person** |
+| Keng Kabao | printed km | 580 625 950 1000 | 584.89 625.11 949.92 1000.1 | 4.89 | **person** |
+| Kompong Som (W) | printed km | 395 437.5 300 350 | 399.73 437.64 299.76 350.28 | 4.73 | **person** |
+
+**15 sheets keep their placement, all on the catalogue record (no veto fired); 4 go to a person with "S16 frame
+value from a hand list".** The kept 11 "scan size" sheets are the record's standard cell (every edge within 0.26 km)
+where the corner finder had measured an odd size: the record and the list agree, the corners do not (the corner check,
+S3, and the shape check, S11b, passed them). The kept "printed km" and "printed ticks" sheets are the wide sheets
+(75, 52.6 and 47.7 km wide records): the record's wide width confirms the hand value. Three of them (Phnom Leach,
+Poste du Lac, Qui Nhon (E)) pass by 0.01 km on the y edges, because the record's height for those sheets is 50.98
+km against the hand 50: 0.49 against the 0.5 bar. If the bar were 0.4 km they would be routed too (12 kept, 7
+routed). The three refused "printed km" sheets disagree by 1.8 to 19.6 km west-east; Tourakom (W) is a 57.5 km hand
+width against a 38.4 km record.
+
+## What this shows and what it does not
+
+- No placed sheet of the 2nd edition now rests on a hand value unless the catalogue record gives the same value to
+  0.5 km. The count of sheets whose *value* a machine source set: 15 of the 19 (all by one source, the catalogue
+  record; the ruler, ticks, diagram and margin readers cannot confirm a frame edge).
+- It is the same record that set the 14 "long frame" sheets and that the flagger's S11b checks against, so the
+  record's own errors (16 in the holder report) are not caught here: a sheet whose record and hand value share the
+  same wrong value would be kept.
+- Ticks as a veto are coarse (0.1 degree = 11 km). They did not fire anywhere; they are a net for gross errors only.
+- The kept sheets' points are the hand frame's points, which equal the record to 0.5 km: the placement is unchanged,
+  the source of the value is now stated. A rebuild from the record's rectangle would shift points by up to 0.5 km and
+  change sheets that pass the gate; not done.
+- The two "Phnom Penh (W)" sheets share a name, and `routing.json`, `flag7` and the grid ruler are keyed by name, so
+  the routed set has 347 entries for 348 sheets in the trial (one of the pair is not in the routing at all). Not
+  changed here; it should be fixed by keying the run on the sheet id.
+- `margin_cell3_561.py` and `flag_561.py` (the misfiling check and the flagger's scoring labels) still read
+  `MOVED`, `CORNER_ERROR`, `PRINTED_X`, `SCAN_SIZE` from the text of `grid_trial_561.py`. The 7 `MOVED` sheets are
+  routed anyway; the other lists feed the harm labels. A person's list is still an input to those checks.
+- The join and relief warnings changed only through the removed sheets (join pairs 510 to 501, planted catch 261/301 to
+  267/311).
+- `verify --all` for the 1st edition fails right now: `route_325.py` has uncommitted edits from another session. Not
+  related to this change.

@@ -1,0 +1,277 @@
+{
+ "runner": "vma_place.pipeline:run",
+ "route": "vma_place.route_561:route",
+ "inputs": [
+  {
+   "path": "W/grid-trial-561-refined.json",
+   "role": "trial (automatic chain)"
+  },
+  {
+   "path": "W/corners-refined-all-561.json",
+   "role": "corners (automatic)"
+  },
+  {
+   "path": "W/grid-cells-561.json",
+   "role": "catalogue cells"
+  },
+  {
+   "path": "MW/tick-v3-all/accepts.json",
+   "role": "tick accepts"
+  },
+  {
+   "path": "W/blind-561/points.json",
+   "role": "blind points"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "corners",
+   "name": "grid-trial",
+   "version": "grid-trial-561",
+   "script": "REPO/scripts/indochine100k/grid_trial_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/grid-trial-561.json",
+    "W/grid-trial-test-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "corners",
+   "name": "corners-refine",
+   "version": "refine-frozen",
+   "script": "REPO/scripts/indochine100k/corners_all_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/corners-refined-all-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "refine"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "corners",
+   "name": "trial-refined",
+   "version": "trial-refined",
+   "script": "REPO/scripts/indochine100k/corners_all_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/grid-trial-561-refined.json",
+    "W/corners-all-check-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "trial"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "grid-ruler",
+   "version": "S6-grid-ruler",
+   "script": "REPO/scripts/placement/grid_ruler_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/grid-ruler-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "ticks",
+   "version": "tick-reader-v3",
+   "script": "REPO/scripts/indochine100k/run_v3_all.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "MW/tick-v3-all/accepts.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "MW/tick-harvest-all",
+    "MW/tick-v3-all/accepts.json"
+   ],
+   "python": "train",
+   "env": {
+    "NN_WEIGHTS": "MW/tick-nn3/weights.pt"
+   }
+  },
+  {
+   "stage": "witnesses",
+   "name": "relief-0",
+   "version": "relief-fit",
+   "script": "REPO/scripts/indochine100k/grid_terrain_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/terrain-grid-561.part0.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "fit",
+    "--shard",
+    "0",
+    "2"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "relief-1",
+   "version": "relief-fit",
+   "script": "REPO/scripts/indochine100k/grid_terrain_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/terrain-grid-561.part1.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "fit",
+    "--shard",
+    "1",
+    "2"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "diagram-boxes",
+   "version": "diagram-box-reader+split",
+   "script": "REPO/scripts/placement/diagram_boxes_chain_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/diagram-box-reads-561.json",
+    "W/diagram-box-reads-561.presplit.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "REPO/work/placement/inputs/margin-ids-561.json"
+   ],
+   "python": "vlm",
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "diagram-fit",
+   "version": "diagram-fit",
+   "script": "REPO/scripts/placement/diagram_fit_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/diagram-fit-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "fit"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "witnesses",
+   "name": "margin-cell3",
+   "version": "misfile-check-3",
+   "script": "REPO/scripts/placement/margin_cell3_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-cell3-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "route",
+   "name": "handfree",
+   "version": "handfree-561-v1",
+   "script": "REPO/scripts/placement/handfree_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/grid-trial-561-v2.json",
+    "W/handfree-check-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "route",
+   "name": "flag",
+   "version": "flagger-run7",
+   "script": "REPO/scripts/placement/flag7_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/flag7-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "place",
+   "name": "place",
+   "version": "automatic-chain",
+   "script": "REPO/scripts/indochine100k/automatic_rerun_561.py",
+   "cwd": "MAIN",
+   "outputs": [
+    "W/automatic-rerun-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  }
+ ],
+ "trial": "grid-trial-561-v2.json"
+}
