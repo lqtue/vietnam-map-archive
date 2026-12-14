@@ -26,3 +26,17 @@ clicks cannot show gains much below that.
   2. whole-sheet answers not fewer than base less 3;
   3. median distance to the clicks not larger by more than 5 m;
   4. with the water moved 1,000 m, at least 80% recover the move within 150 m.
+
+## Result (15 December, scored once; `work/indochine-100k/river-check/v2.json`): keep base
+
+Tune (33 sheets, split-half median): base 64 m, A 61, B 37, C 34, D 39, E 33. Chosen: C (the smallest with enough answers).
+
+| Judge (114 sheets) | base | C | Mark | Met |
+|---|---|---|---|---|
+| Split-half median (41 sheets) | 42 m | 39 m | 25% smaller | no |
+| Sheets answered | 85 | 85 | at most 3 fewer | yes |
+| Median distance to clicks (81 sheets) | 105 m | 93 m | not over 5 m larger | yes |
+| Moved 1,000 m, recovered within 150 m | - | 80 of 85 | 80% | yes |
+
+The gain seen on the tune half did not hold. The check's random error (two halves of one sheet) is about 40 m, under the
+59 m by which repeat clicks differ.
