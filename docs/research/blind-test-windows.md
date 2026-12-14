@@ -6,7 +6,8 @@
 least 2 answer and half or more of those that answer say over 600 m.
 
 ## Sample
-Live public 2nd-edition sheets that no blind test has clicked.
+Live public 2nd-edition sheets that no blind test has clicked. (Note added after the draw, before any click: the code also leaves out
+sheets with earlier hand points, so it is stricter than this line.)
 - **Warned (10):** the rule fires. 5 with no ground survey, 5 others (ground survey or not stated). 2 spares of each.
 - **Not warned (5):** the rule does not fire although at least 2 patches answer. 3 with no ground survey, 2 others.
   1 spare of each.
