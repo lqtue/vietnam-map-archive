@@ -12,5 +12,8 @@
     "@cloudflare/workers-types": "^5.20260926.1",
     "typescript": "^5.0.0",
     "wrangler": "^4.143.1"
+  },
+  "dependencies": {
+    "@jsquash/jpeg": "^1.6.0"
   }
 }
