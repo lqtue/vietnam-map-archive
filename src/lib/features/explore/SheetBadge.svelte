@@ -37,13 +37,15 @@
   export let known = false;
   /** Desktop: the bar sits at the foot of the map, above the scale line (owner, 13 Dec). */
   export let bottom = false;
+  /** Desktop split: the left bar stays in the left half, so it does not run under the right one. */
+  export let half: 'left' | 'right' | null = null;
 
   /** The full name, for labels a screen reader or a hover reads; the short one is only the pill. */
   const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
 </script>
 
 {#if seriesName}
-  <div class="badge-row" class:bottom>
+  <div class="badge-row" class:bottom class:half-left={half === 'left'}>
     <div class="badge" role="group" aria-label={$t('Series on the map')}>
       <button
         type="button"
@@ -58,7 +60,7 @@
     </div>
   </div>
 {:else if map}
-  <div class="badge-row" class:bottom>
+  <div class="badge-row" class:bottom class:half-left={half === 'left'}>
     <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
       {#if !known || previous || next}
         <button
@@ -118,6 +120,11 @@
   .badge-row.bottom {
     top: auto;
     bottom: 2.25rem;
+  }
+  /* Split on a desktop: the left bar is centred in the left half (its right edge stops at the middle). */
+  .badge-row.half-left {
+    left: 0.75rem;
+    right: calc(50% + 0.75rem);
   }
   .badge {
     pointer-events: auto;

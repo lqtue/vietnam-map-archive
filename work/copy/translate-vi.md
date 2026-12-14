@@ -694,6 +694,11 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Traced | Đã số hóa |
 | Copy link to this box | Sao chép liên kết đến khung này |
 | Share this view | Chia sẻ khung nhìn này |
+| Swap sides | Đổi bên |
+| Left | Trái |
+| Right | Phải |
+| Upper | Trên |
+| Lower | Dưới |
 | Cite a box on this sheet | Trích dẫn một khung trên bản đồ này |
 | Cite this box | Trích dẫn khung này |
 | Drag a box on the sheet. Esc cancels. | Kéo một khung trên bản đồ. Nhấn Esc để hủy. |

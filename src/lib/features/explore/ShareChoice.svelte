@@ -20,7 +20,11 @@
 <svelte:window on:keydown={onKeydown} />
 
 <!-- The scrim takes a tap outside the card as a dismissal. -->
-<button type="button" class="share-scrim" aria-label={$t('Close')} on:click={() => dispatch('close')}
+<button
+  type="button"
+  class="share-scrim"
+  aria-label={$t('Close')}
+  on:click={() => dispatch('close')}
 ></button>
 <div class="share-choice" role="dialog" aria-label={$t('Share')} data-share-choice>
   <button type="button" class="btn share-option" on:click={() => pick('share')}>

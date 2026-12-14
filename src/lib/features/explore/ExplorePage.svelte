@@ -437,8 +437,34 @@
     trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
     return true;
   }
+  /**
+   * Split has two sides and no third. A picked sheet takes the side the reader last used
+   * (right by default); with one sheet up, it goes to the empty right side.
+   */
+  let splitSide: 'left' | 'right' = 'right';
+  function addSheetFromPick(map: MapListItem): boolean {
+    if (viewMode !== 'dual' || sheetOverlays.length === 0) return addMapOverlay(map);
+    const ref = toHistoricalRef(map);
+    if (!ref.allmapsId || layersStore.isOverlay(map.id)) return false;
+    if (sheetOverlays.length === 1) {
+      const old = sheetOverlays[0];
+      layersStore.addOverlay(ref);
+      const at = get(layersStore).overlays.findIndex((o) => o.id === old.id);
+      layersStore.reorderOverlay(0, at);
+      return true;
+    }
+    const target = splitSide === 'left' ? sheetOverlays[0] : sheetOverlays[1];
+    // The new sheet lands in the old one's place, then the old one goes: the map is never bare.
+    const at = get(layersStore).overlays.findIndex((o) => o.id === target.id);
+    if (!layersStore.addOverlay(ref, { opacity: target.opacity })) return false;
+    if (at > 0) layersStore.reorderOverlay(0, at);
+    layersStore.removeOverlayByMapId(target.ref.mapId);
+    return true;
+  }
+
   /** The badge's arrows: the camera stays put, as with the keys. */
   function stepPlace(direction: -1 | 1): boolean {
+    splitSide = 'left';
     if (!placeKnown) {
       // First tap on this sheet: ask now, step when the answer lands.
       placeWanted = true;
@@ -483,6 +509,7 @@
     : { previous: null, next: null };
   let pendingSide: -1 | 0 | 1 = 0;
   function stepSide(direction: -1 | 1): boolean {
+    splitSide = 'right';
     if (!sideKnown) {
       // Same rule as the top bar: the first tap asks for the place, then steps.
       placeWanted = true;
@@ -911,7 +938,7 @@
     const item = e.detail?.map ?? e.detail;
     if (!item?.id) return;
     const map = runtime.remember(item as MapListItem);
-    addMapOverlay(map);
+    addSheetFromPick(map);
     syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
@@ -922,7 +949,7 @@
     const h = e.detail;
     const map = await runtime.ensure(h.map_id);
     if (!map) return;
-    addMapOverlay(map);
+    addSheetFromPick(map);
     syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
@@ -1292,11 +1319,13 @@
         />
         <SheetBadge
           bottom={!isMobile}
+          half={isMobile ? null : 'right'}
           map={sideAltMap}
           previous={sideSteps.previous}
           next={sideSteps.next}
           known={sideKnown}
           on:details={() => {
+            splitSide = 'right';
             if (sideAltMap) void inspection.inspectMap({ mapId: sideAltMap.id, tab: 'info' });
             openSheetDetails();
           }}
@@ -1308,7 +1337,8 @@
     <svelte:fragment slot="map-overlay">
       {#if shareMenuOpen}
         <ShareChoice
-          citeAvailable={$citeBoxAvailable && sheetOverlays.some((o) => o.ref.kind === 'historical')}
+          citeAvailable={$citeBoxAvailable &&
+            sheetOverlays.some((o) => o.ref.kind === 'historical')}
           on:share={() => void shareView()}
           on:cite={() => requestCiteBox()}
           on:close={() => (shareMenuOpen = false)}
@@ -1348,11 +1378,15 @@
         seriesName={topSeries?.ref.name ?? null}
         on:series={openSeriesDetails}
         bottom={!isMobile}
+        half={dualPaneActive && !isMobile ? 'left' : null}
         map={topSeries || !topSheetReadable ? null : activeOverlayMap}
         previous={placeSteps.previous}
         next={placeSteps.next}
         known={placeKnown}
-        on:details={openSheetDetails}
+        on:details={() => {
+          splitSide = 'left';
+          openSheetDetails();
+        }}
         on:step={(e) => stepPlace(e.detail.direction)}
       />
       {#if choseMode && mode === 'location' && userPosition && !loading && !$coverage.error && matches.length === 0 && stackCount === 0}
