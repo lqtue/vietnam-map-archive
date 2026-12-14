@@ -238,6 +238,16 @@ test('the drawer is over the nav, not under it', async ({ page }) => {
   await page.locator('.series-band a.drow').first().click();
   await expect(page.getByRole('dialog', { name: /series details/i })).toBeVisible();
   await expect(page.locator('.drawer-head')).toBeVisible();
+  // Wait out the page's 0.5 s fade-in and the drawer's slide-in. While the fade
+  // runs, `.page` is a stacking context by design (that is how an opacity
+  // animation works), and the drawer moves under the probe point. A fast server
+  // (the built site) reaches the probe inside that window and fails on timing,
+  // not on the sealed-forever bug this test guards.
+  await page.waitForFunction(() =>
+    ['.page', '.drawer'].every((sel) =>
+      (document.querySelector(sel)?.getAnimations() ?? []).every((a) => a.playState !== 'running')
+    )
+  );
 
   const nav = (await page.locator('.top-nav').boundingBox())!;
   const drawer = (await page.locator('.drawer').boundingBox())!;

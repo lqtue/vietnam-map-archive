@@ -1,6 +1,5 @@
 <script lang="ts">
   import { t, splitHighlight } from '$lib/core/i18n';
-  import { onMount } from 'svelte';
 
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
@@ -13,17 +12,24 @@
     destinationsFor,
   } from '$lib/features/shared/paletteDestinations';
 
-  const { session, supabase } = getSupabaseContext();
+  const { supabase, liveSession } = getSupabaseContext();
 
   let role: string | null = null;
 
-  onMount(async () => {
-    role = await fetchUserRole(supabase, session?.user?.id);
-  });
+  // The page is prerendered, so who is reading is the browser's to say.
+  $: userId = $liveSession?.user?.id ?? null;
+  $: loadRole(userId);
+
+  async function loadRole(id: string | null) {
+    role = null;
+    if (!id) return;
+    const found = await fetchUserRole(supabase, id);
+    if (id === userId) role = found;
+  }
 
   // The same list the command palette offers, gated the same way, minus this
   // page — a directory that lists itself is a hall of mirrors.
-  $: visible = destinationsFor(role, !!session?.user).filter((d) => d.href !== '/directory');
+  $: visible = destinationsFor(role, !!$liveSession?.user).filter((d) => d.href !== '/directory');
   $: groups = DESTINATION_GROUPS.map((name) => ({
     name,
     items: visible.filter((d) => d.group === name),
@@ -76,7 +82,7 @@
         {hiddenCount}
         {hiddenCount === 1 ? 'page is' : 'pages are'} not listed because this account cannot open
         {hiddenCount === 1 ? 'it' : 'them'}.
-        {#if !session?.user}<a href="/login">{$t('Sign in')}</a> to see the contribution tools.{/if}
+        {#if !$liveSession?.user}<a href="/login">{$t('Sign in')}</a> to see the contribution tools.{/if}
       </p>
     {/if}
   </main>

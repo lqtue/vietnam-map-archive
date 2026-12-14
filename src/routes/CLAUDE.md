@@ -10,8 +10,8 @@ Modes are query params, not routes — `/explore` is the MapShell surface, `/sca
 each a ~10-line `{#if}` dispatcher. **`/scan` has no default mode** (Sept 2026): the public
 read-only viewer merged into `/catalog/[id]`, so a request with no mode — or a mode that is not in
 `$lib/core/scanModes.ts` — is redirected to `/catalog`, carrying `?map=` as `/catalog/<id>`.
-**`/` and `/vi` are prerendered** (a file at the edge, no Worker; `docs/guides/deploy.md` §The front
-page is a file): so the nav reads the session from the browser (`liveSession` in the Supabase
+**`/`, the text pages (about, changelog, research, blog, contribute, directory) and their `/vi` twins are
+prerendered** (a file at the edge, no Worker; `docs/guides/deploy.md` §The front page and the text pages are files): so the nav reads the session from the browser (`liveSession` in the Supabase
 context), never `$page.data.session`, which a prerendered page bakes as null.
 `/vi/<path>` is the Vietnamese address of `<path>`
 (`src/hooks.ts` reroute). Retired paths 301 from `src/hooks.server.ts`.

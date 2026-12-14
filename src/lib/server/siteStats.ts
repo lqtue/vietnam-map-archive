@@ -23,6 +23,17 @@ export const L7014_SERIES_KEY = 'series-l7014-vietnam-1-50-000';
 
 export type SiteStats = Awaited<ReturnType<typeof loadSiteStats>>;
 
+/** False for a result the data layer degraded to zeros after a failed query. */
+export const siteStatsComplete = (s: SiteStats) =>
+  s.published > 0 &&
+  s.labels > 0 &&
+  s.placeNames > 0 &&
+  s.shapesTraced > 0 &&
+  s.surveys > 0 &&
+  s.surveySheets > 0 &&
+  s.surveySheetsHeld > 0 &&
+  s.l7014Total > 0;
+
 /**
  * The shared stats, cached at the edge for every page that asks.
  * `setHeaders` is the calling load's own and may be passed once per load.
@@ -34,15 +45,7 @@ export function getSiteStats(
   return cached(platform, 'site-stats-v2', loadSiteStats, {
     setHeaders,
     // A failed query reads as zero; refuse it rather than serve it for the TTL.
-    ok: (s) =>
-      s.published > 0 &&
-      s.labels > 0 &&
-      s.placeNames > 0 &&
-      s.shapesTraced > 0 &&
-      s.surveys > 0 &&
-      s.surveySheets > 0 &&
-      s.surveySheetsHeld > 0 &&
-      s.l7014Total > 0,
+    ok: siteStatsComplete,
   });
 }
 
