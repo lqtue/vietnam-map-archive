@@ -110,7 +110,7 @@ Tests:
 1. Step 0 pass: 310 list-free sheets, median edge gap record vs frame 0.168 km (p95 0.43, max 2.18; bar under 0.3).
 2. False vetoes: 0 of 310 (ruler: 3 sheets answer in the series, none of the 19; ticks: none fire). The vetoes are
    vacuous on the 19; the decision rests on the catalogue record.
-3. Planted errors: 912 plants (19 dependent-and-placed or already-routed hand frames x 4 edges x 6 sizes). None is kept on a
+3. Planted errors: 912 plants (38 hand frames, the 19 placed and the 19 already routed, x 4 edges x 6 sizes; the rule text said the 19, the script ran all 38). None is kept on a
    sheet the rule keeps: **pass (amended bar)**. Strict bar (all 19 placed hand sheets): **fail by 2 plants**, Keng
    Kabao and Kompong Som (W), west edge +5 km, which land on the record's own value (see Amendment 1).
 4. Nothing else changes: pass (above).
