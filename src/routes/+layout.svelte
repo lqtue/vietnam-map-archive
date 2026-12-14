@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../styles/global.css';
   import favicon from '$lib/assets/favicon.svg';
-  import { afterNavigate, invalidate } from '$app/navigation';
+  import { afterNavigate, beforeNavigate, invalidate } from '$app/navigation';
   import { env } from '$env/dynamic/public';
   import { onMount, type ComponentType } from 'svelte';
   import { writable } from 'svelte/store';
@@ -26,7 +26,7 @@
     isPaletteShortcut,
     isTypingTarget,
   } from '$lib/core/utils/commandPalette';
-  import { page } from '$app/stores';
+  import { page, updated } from '$app/stores';
   import {
     loadDictionary,
     locale,
@@ -280,6 +280,12 @@
       window.removeEventListener('storage', onMeasurementStorage);
       teardownMeasurement();
     };
+  });
+
+  // A new version is live (svelte.config.js `version.pollInterval`): turn the next in-app link
+  // into a full load, so this tab picks up the new code. Leaving the site or reloading already does.
+  beforeNavigate(({ willUnload, to }) => {
+    if ($updated && !willUnload && to?.url) location.href = to.url.href;
   });
 </script>
 
