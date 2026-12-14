@@ -1,0 +1,16 @@
+{
+ "seed": "neighbours",
+ "order": [
+  "543d4a4b-49f2-4648-80a8-1464284136cb",
+  "9fc52532-7c6f-4367-bb74-b520e08f45bd",
+  "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+  "2d35666c-53d0-43a2-b34c-3e4135e71587"
+ ],
+ "reserve": [],
+ "names": {
+  "03d7e00d-4057-4585-a0da-dedccbb0a5cc": "Attopeu (W)",
+  "2d35666c-53d0-43a2-b34c-3e4135e71587": "Bô Kham (W)",
+  "543d4a4b-49f2-4648-80a8-1464284136cb": "Ban Keng Say (E)",
+  "9fc52532-7c6f-4367-bb74-b520e08f45bd": "Srépok (E)"
+ }
+}
