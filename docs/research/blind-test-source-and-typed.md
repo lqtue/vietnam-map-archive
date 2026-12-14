@@ -19,8 +19,11 @@ unflagged. Anything else: not adopted, undecided. Fewer than 15 scored sheets in
 with left sheets counted as bad. 20 a side can only detect a large difference.
 
 ## B. The 1st-edition sheets no click has tested
-**Sample.** Every sheet the run places from a typed value or by the twin, with no earlier ground click: all of them, no
-draw of sheets (order shuffled, seed "blind2:T"). No replacement.
+**Sample.** Every sheet the run places from a typed value or by the twin, with no earlier **blind-test** click: all of
+them, no draw of sheets (order shuffled, seed "blind2:T"). No replacement.
+*Amended the same day, before any fetch or click:* the first wording said "no earlier ground click", which left 21 sheets,
+under the 25 the verdict needs. 14 more have only hand-placement clicks (`place-61-325`, `first-325`); the run's placement
+does not use them, so they stay in. The reader has seen those 14 before.
 
 **Marks (accepted 5 Dec, unchanged).** Median sheet miss at most 300 m, upper end of its 95% bootstrap interval (seed
 561) at most 400 m, at most 20% over 600 m. Fewer than 25 scored sheets: no verdict. Reported by how each was placed.

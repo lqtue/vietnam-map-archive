@@ -271,6 +271,19 @@ def load_points():
     return json.loads(POINTS.read_text()) if POINTS.exists() else {"sheets": {}, "shifts": [], "repeat": [], "repeat_done": [], "log": []}
 
 
+# Hooks for blind_mixed.py (14 Dec); the defaults are the behaviour the harm test ran with.
+def repeat_due(P, done):
+    return False
+
+
+def undo_is_repeat(P):
+    return bool(P["repeat_done"])
+
+
+def reset_repeats(P):
+    P["repeat"] = []
+
+
 def serve():
     from PIL import Image
     names, sizes = sheet_names(), sheet_sizes()
@@ -284,7 +297,7 @@ def serve():
         P = load_points()
         q = queue(P)
         todo = [s for s in q if not P["sheets"].get(s, {}).get("done")]
-        if todo:
+        if todo and not repeat_due(P, len(q) - len(todo)):
             sid = todo[0]
             if not (PICS / f"{sid}.jpg").exists():
                 return {"stage": "missing", "name": names[sid]}
@@ -327,7 +340,7 @@ def serve():
         P = load_points()
         now = __import__("datetime").datetime.now().isoformat(timespec="seconds")
         if a["do"] == "undo":
-            if P["repeat_done"]:
+            if undo_is_repeat(P):
                 P["repeat_done"].pop()
             elif P["log"]:                     # takes back the last point, or the last "leave this sheet"
                 sid, what = P["log"].pop()
@@ -340,7 +353,7 @@ def serve():
                     else:
                         v["spare"] = []
                 v["done"] = False
-                P["repeat"] = []               # the second look is drawn again, with new shifts
+                reset_repeats(P)               # the second look is drawn again, with new shifts
         elif st["stage"] == "click" and a.get("id") == st["id"]:
             sid = st["id"]
             v = P["sheets"].setdefault(sid, {"name": names[sid], "pairs": [], "spare": [], "done": False})
