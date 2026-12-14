@@ -74,3 +74,27 @@ Not wired into any run.
 - By click error: under 300 m, 12 of 156 suspect (the check's own false alarms, about 8%); 600-1,200 m, 8 of 13;
   over 1,200 m, 10 of 10. Only 23 of the 73 clicks over 600 m get an answer.
 - So: not a judge. A suspect click is over 600 m off about half the time (18 of 33).
+
+## Sweep test: Laos and Cambodia added (rule, 14 December 2026, written before any score)
+
+**Why.** The check is meant to run on every live sheet with no click. Before that, test it on sheets it has never seen.
+
+**Data.** The Vietnam water plus Geofabrik `laos-latest` and `cambodia-latest` (fetched 14 December, md5 checked), same filter.
+
+**Frozen.** Detail 2, blur 4, clear 1.1. **New, fixed now (not tuned):** a sheet answers only if at least 2 windows answer
+and at least two thirds of the answering windows lie within 300 m of the median shift; otherwise "can't tell". Added after
+Ya Li, a Vietnam sheet, answered 67 m from windows that disagreed by kilometres.
+
+**Held sheets.** Every clicked sheet that is less than 80% inside Vietnam and has a scan here: none was used to tune or
+score the check.
+
+**Marks**, over the held sheets that answer:
+1. At least 50% of held sheets answer.
+2. With the water moved by 1,000 m (random direction, matched afresh), at least 80% answer over 600 m.
+3. With the water moved as in 2, at least 80% answer within 150 m of the first answer plus the move.
+4. With the water moved by one half-sheet (37.5 km east or west), at most 5% answer "within 600 m".
+5. Of sheets the clicks put within 300 m, at most 10% answer over 600 m.
+
+A moved sheet that answers "can't tell" counts against marks 2 and 3. **Kill:** any mark missed: no run on all sheets.
+Scored once. The check cannot see distortion of part of a sheet, or shifts beyond 2 km except as "can't tell"; "within
+600 m" is a statement about the whole sheet only.
