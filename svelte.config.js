@@ -91,7 +91,17 @@ const config = {
       directives: {
         'default-src': ['self'],
         // The optional GA tag is loaded only after explicit analytics opt-in.
-        'script-src': ['self', 'unsafe-eval', themeScriptHash, 'https://www.googletagmanager.com'],
+        // Cloudflare Web Analytics injects its beacon at the edge. On server-
+        // rendered pages it copies the response nonce; prerendered pages have a
+        // meta CSP with hashes only, so the beacon needs its host listed here or
+        // static pages go uncounted (the home page was, from #150).
+        'script-src': [
+          'self',
+          'unsafe-eval',
+          themeScriptHash,
+          'https://www.googletagmanager.com',
+          'https://static.cloudflareinsights.com',
+        ],
         'style-src': ['self', 'unsafe-inline'],
         'img-src': ['self', 'data:', 'blob:', 'https:'],
         'connect-src': ['self', 'https:'],
