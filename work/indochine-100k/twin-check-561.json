@@ -39,7 +39,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mu Gia (E)": {
   "sheet": "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a",
@@ -81,7 +82,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Penh (W)": {
   "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
@@ -123,7 +125,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste du Lac (W)": {
   "sheet": "01809df2-d722-42d6-aa62-5c9095b33679",
@@ -165,7 +168,8 @@
     "score": 0.0382,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Russey Chrum (E)": {
   "sheet": "01d5110b-9f84-4e80-9d29-d92ec940db38",
@@ -207,7 +211,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kampot (E)": {
   "sheet": "0215f697-358e-4649-959a-5e1da59921a0",
@@ -249,7 +254,8 @@
     "score": 0.0196,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dak Sut (W)": {
   "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
@@ -291,7 +297,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pak Seng (E)": {
   "sheet": "03973ced-e945-4fa1-923b-b66a526eabf8",
@@ -333,7 +340,8 @@
     "score": 0.0237,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Attopeu (W)": {
   "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
@@ -375,7 +383,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Chhnang (W)": {
   "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
@@ -417,7 +426,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pailin (E)": {
   "sheet": "0423bba3-e5ee-4e4b-b4a2-7a10079698a1",
@@ -459,7 +469,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phan Thiet (W)": {
   "sheet": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
@@ -501,7 +512,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hon Quan (E)": {
   "sheet": "04fb7b4c-13ed-456f-b4cc-63b5f36db22e",
@@ -543,7 +555,8 @@
     "score": 0.047,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "An Khê (W)": {
   "sheet": "0549534c-7354-412e-a940-0932e765932f",
@@ -585,7 +598,8 @@
     "score": 0.0195,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong May (W)": {
   "sheet": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
@@ -627,7 +641,8 @@
     "score": 0.0195,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Phone (W)": {
   "sheet": "07d62603-5fe6-4c34-82eb-c7d5161eae4b",
@@ -669,7 +684,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Phalane (E)": {
   "sheet": "09a93bb7-56f4-4e0a-99df-8bcc69a9a64a",
@@ -711,7 +727,8 @@
     "score": 0.0188,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Takeo (E)": {
   "sheet": "0c592559-86c5-4c4e-994a-6c255a614f60",
@@ -753,7 +770,8 @@
     "score": 0.0145,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "An Diêm (W)": {
   "sheet": "0c79071c-f21a-42cd-aeb6-f316bbae0779",
@@ -795,7 +813,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Hun Xieng Hung (E)": {
   "sheet": "0d026129-f521-48eb-8cd9-b86a1a256fa3",
@@ -837,7 +856,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tam Ky (W)": {
   "sheet": "0d2bc33e-f09b-4a3f-8263-075611bd265b",
@@ -879,7 +899,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Qui Chäu (W)": {
   "sheet": "0e8e7be8-6d77-43f7-96a4-a53fc1c65368",
@@ -921,7 +942,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nong-Het (W)": {
   "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
@@ -963,7 +985,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Sot (E)": {
   "sheet": "10c5ebee-97b0-4dd8-a7f1-482442a60b9f",
@@ -1005,7 +1028,8 @@
     "score": 0.0186,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong-Tè (W)": {
   "sheet": "10e6a00f-2aea-42d1-8c41-370fc0993099",
@@ -1047,7 +1071,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Moung (W)": {
   "sheet": "1369db8c-1c56-420f-8e8b-ba8b43b166f3",
@@ -1089,7 +1114,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Sralao (W)": {
   "sheet": "13b11b89-ced4-4eaf-907a-19d7806a3dca",
@@ -1131,7 +1157,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phu Nho Quan (W)": {
   "sheet": "1422e188-1841-4c32-9061-7a43b835ccb5",
@@ -1173,7 +1200,8 @@
     "score": 0.02,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ko Mayol (W)": {
   "sheet": "14279ec8-c75b-449c-ab35-913754fdf5d0",
@@ -1215,7 +1243,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trapeang Kraleng (W)": {
   "sheet": "15645cbe-4ab5-49bd-b349-0e4914828941",
@@ -1257,7 +1286,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong-Cham (W)": {
   "sheet": "16ab1934-7b4f-4d4a-8ba3-98b07e679ee9",
@@ -1299,7 +1329,8 @@
     "score": 0.0082,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Qui Chäu (E)": {
   "sheet": "16e9af6c-2c30-450e-8aaf-3dac8be15f62",
@@ -1341,7 +1372,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Huong Khé (W)": {
   "sheet": "18cf8ecc-5dc4-410f-8507-14c2dd08151e",
@@ -1383,7 +1415,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Haut-Donnaï (E)": {
   "sheet": "190264be-7e68-4c88-97be-e6287e832a3f",
@@ -1425,7 +1458,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tchépone (W)": {
   "sheet": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
@@ -1467,7 +1501,8 @@
     "score": 0.0191,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong-Tè (E)": {
   "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
@@ -1509,7 +1544,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Leach": {
   "sheet": "1eda9df3-4ee3-4555-92a8-47c50b447fc3",
@@ -1551,7 +1587,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tri Binh (W)": {
   "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
@@ -1593,7 +1630,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Van Trinh": {
   "sheet": "1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f",
@@ -1635,7 +1673,8 @@
     "score": 0.0243,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sré Khtum (E)": {
   "sheet": "2199b9d8-0d32-4852-913a-9872372d94e7",
@@ -1677,7 +1716,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mélouprey (E)": {
   "sheet": "22209777-98cc-4da9-9f40-68760cdf9870",
@@ -1719,7 +1759,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Son Ha (W)": {
   "sheet": "2293e554-3ee6-456f-a841-fde1d2a9580d",
@@ -1761,7 +1802,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Takeo (W)": {
   "sheet": "22def28f-cd1b-4f6a-9019-63e703ab22d9",
@@ -1803,7 +1845,8 @@
     "score": 0.025,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Anlong Veng (E)": {
   "sheet": "261c851c-4c2c-4243-8155-9a2dc201dd25",
@@ -1845,7 +1888,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thmar Puok": {
   "sheet": "269eb049-dbfa-4679-b1af-a2fe58bdffa0",
@@ -1887,7 +1931,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Song Kon (W)": {
   "sheet": "2705faf5-537d-4786-90a6-c278779d03ac",
@@ -1929,7 +1974,8 @@
     "score": 0.0433,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bô Kheo (W)": {
   "sheet": "27325a7c-b4b1-46aa-9361-249a7a383ce4",
@@ -1971,7 +2017,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thanh Hoa (E)": {
   "sheet": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
@@ -2013,7 +2060,8 @@
     "score": 0.0142,
     "cover": 0.743
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bac-Kan (W)": {
   "sheet": "287d7a08-d14e-4186-a0e3-e31c1456a4e2",
@@ -2055,7 +2103,8 @@
     "score": 0.0253,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tuyên-Quang (W)": {
   "sheet": "2af5a166-10ab-4aad-88c2-6a173e358be9",
@@ -2097,7 +2146,8 @@
     "score": 0.0242,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luang Prabang (E)": {
   "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
@@ -2139,7 +2189,8 @@
     "score": 0.0407,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bô Kham (W)": {
   "sheet": "2d35666c-53d0-43a2-b34c-3e4135e71587",
@@ -2181,7 +2232,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Deck (W)": {
   "sheet": "302ad01e-78c3-4fd4-98e4-552b85e0b570",
@@ -2223,7 +2275,8 @@
     "score": 0.015,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phu Diên Châu (W)": {
   "sheet": "329da7e0-8e4e-4b24-8928-ccac16a1e345",
@@ -2265,7 +2318,8 @@
     "score": 0.0094,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tam Ky (E)": {
   "sheet": "334fd258-a37e-4a9f-af6b-3b949ca91f7a",
@@ -2307,7 +2361,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nong Het (E)": {
   "sheet": "338188ee-186e-49c7-9857-338c7bd2c9fa",
@@ -2349,7 +2404,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kas Moul": {
   "sheet": "34d187dc-8046-4d01-998c-1276f54697bc",
@@ -2391,7 +2447,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hon Quan (W)": {
   "sheet": "3658780c-ef1b-401a-8447-6dd4b9e8aab1",
@@ -2433,7 +2490,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tourakom (W)": {
   "sheet": "3736d5e0-7447-44d8-949b-b5364366ce2c",
@@ -2475,7 +2533,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cheom Ksan (W)": {
   "sheet": "38305a6d-b86f-41af-8f5d-b4b8f7f6d9df",
@@ -2517,7 +2576,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Napé (W)": {
   "sheet": "38518ffe-3e88-4469-a162-abd10c4a4b32",
@@ -2559,7 +2619,8 @@
     "score": 0.0227,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Khang Khai (W)": {
   "sheet": "38d8877f-64e9-42cf-bb98-8ac90c5d3c8f",
@@ -2601,7 +2662,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mélouprey (W)": {
   "sheet": "39c8bc64-df4e-4231-b2d0-343f818b5442",
@@ -2643,7 +2705,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cheom Ksan (E)": {
   "sheet": "3a5be1b2-b181-47f7-85f2-179b72954f78",
@@ -2685,7 +2748,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Gia Ray (W)": {
   "sheet": "3a6fb0d4-3f91-4977-acd7-7f9889c840fe",
@@ -2727,7 +2791,8 @@
     "score": 0.0408,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pursat (W)": {
   "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
@@ -2769,7 +2834,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lao-Kay (E)": {
   "sheet": "3b18064c-ed8d-4a6c-9a23-b32d720a3361",
@@ -2811,7 +2877,8 @@
     "score": 0.0219,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Than-Poun (W)": {
   "sheet": "3b2b62bb-5557-477e-888f-bed1fa477fe2",
@@ -2853,7 +2920,8 @@
     "score": 0.0184,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luân Châu (W)": {
   "sheet": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb",
@@ -2895,7 +2963,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Het (W)": {
   "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
@@ -2937,7 +3006,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phan Rang (W)": {
   "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
@@ -2979,7 +3049,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Battambang (W)": {
   "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
@@ -3021,7 +3092,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sré Khtum (W)": {
   "sheet": "3f10ed47-25e7-47e0-b831-58f284ec6c1f",
@@ -3063,7 +3135,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chhuk (W)": {
   "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
@@ -3105,7 +3178,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ninh Binh (W)": {
   "sheet": "3f740ce8-2041-4f54-a556-4edebc2a1f45",
@@ -3147,7 +3221,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tchépone (E)": {
   "sheet": "3fd3527b-a79b-4556-aba3-6aba93d0cc0d",
@@ -3189,7 +3264,8 @@
     "score": 0.0267,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ko Mayol (E)": {
   "sheet": "4020fa6b-0087-4512-8cae-862d95070785",
@@ -3231,7 +3307,8 @@
     "score": 0.0588,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lao-Kay (W)": {
   "sheet": "40648c8e-4104-499b-ab19-1d03882a316a",
@@ -3273,7 +3350,8 @@
     "score": 0.0324,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tourane (E)": {
   "sheet": "40901d43-3ba9-40c5-92e9-e571fae47016",
@@ -3315,7 +3393,8 @@
     "score": 0.0254,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hôi Xuân (W)": {
   "sheet": "42ac774a-ec13-4f0a-a9dc-0f6f72783d31",
@@ -3357,7 +3436,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bi-Nhi (W)": {
   "sheet": "435063e2-5b8d-4a42-a8cd-d2b1e176592c",
@@ -3399,7 +3479,8 @@
     "score": 0.0254,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Xieng Khouang est (E)": {
   "sheet": "435e35c6-d44e-446e-8999-a165ed0cbfcb",
@@ -3441,7 +3522,8 @@
     "score": 0.0386,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chong Kal (E)": {
   "sheet": "43cc3dd1-6e1a-4419-9602-8271d589b47a",
@@ -3483,7 +3565,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Nam Bac (W)": {
   "sheet": "44176367-f159-472d-a9bd-6bd334a5737a",
@@ -3525,7 +3608,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cam Pha est (E)": {
   "sheet": "44aae444-8403-49a7-b5b6-e9657f90f7ad",
@@ -3567,7 +3651,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dak To (E)": {
   "sheet": "452e84c2-e679-4075-b281-bbe4aea41154",
@@ -3609,7 +3694,8 @@
     "score": 0.0223,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pa-Kha (E)": {
   "sheet": "45e9e857-f40a-494e-904a-3b2ef0bc0d7d",
@@ -3651,7 +3737,8 @@
     "score": 0.0128,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phsar Oudong (W)": {
   "sheet": "461cd1aa-41a7-4731-a51d-97bdd11cd2ae",
@@ -3693,7 +3780,8 @@
     "score": 0.0283,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Siem Réap (W)": {
   "sheet": "46d9171d-1447-4465-a315-89d8671a1462",
@@ -3735,7 +3823,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Quang Ngai": {
   "sheet": "48584dae-d4e3-4821-82a1-bab588ec3dd2",
@@ -3777,7 +3866,8 @@
     "score": 0.0107,
     "cover": 0.92
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luc-An-Chau (E)": {
   "sheet": "488d9453-88ba-4c6d-ade4-b221e95d735e",
@@ -3819,7 +3909,8 @@
     "score": 0.0259,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chhuk (E)": {
   "sheet": "49004e34-a1fe-4d74-bf82-d14c6ee8311b",
@@ -3861,7 +3952,8 @@
     "score": 0.0152,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Gia Ray (E)": {
   "sheet": "4981483e-68b0-485a-a7d5-d319b15b3147",
@@ -3903,7 +3995,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pailin (W)": {
   "sheet": "4d75074e-7c2e-4bd6-8014-4c3ee5a2f463",
@@ -3945,7 +4038,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kralanh (E)": {
   "sheet": "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
@@ -3987,7 +4081,8 @@
     "score": 0.0239,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pha Bo (E)": {
   "sheet": "4da1d33d-6b29-4fd7-a846-7e8473a449e4",
@@ -4029,7 +4124,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Soui (W)": {
   "sheet": "4e70153f-d765-4966-a794-e5d86c8fa6d8",
@@ -4071,7 +4167,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Vinh (W)": {
   "sheet": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
@@ -4113,7 +4210,8 @@
     "score": 0.0153,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bao-Lac (E)": {
   "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
@@ -4155,7 +4253,8 @@
     "score": 0.0247,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Saravane (W)": {
   "sheet": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0",
@@ -4197,7 +4296,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dong-Hoi (W)": {
   "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
@@ -4239,7 +4339,8 @@
     "score": 0.0309,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cam Ranh (W)": {
   "sheet": "511cc2da-8cf7-40de-8fb9-abca8adb8388",
@@ -4281,7 +4382,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Napé (E)": {
   "sheet": "51288411-20dc-4e5c-b0a0-db91ed754018",
@@ -4323,7 +4425,8 @@
     "score": 0.0412,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste Deshayes (W)": {
   "sheet": "5185e960-ddb1-4f98-9cba-f9198e91840e",
@@ -4365,7 +4468,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dong-Van (E)": {
   "sheet": "52c814cf-0256-4369-8be6-30e3ba225468",
@@ -4407,7 +4511,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lang Son (E)": {
   "sheet": "5300b1fc-7b90-4c8d-a800-5f369bea96ca",
@@ -4449,7 +4554,8 @@
     "score": -0.0088,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Keng Say (E)": {
   "sheet": "543d4a4b-49f2-4648-80a8-1464284136cb",
@@ -4491,7 +4597,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bên Giang (W)": {
   "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
@@ -4533,7 +4640,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Viêt Trì (E)": {
   "sheet": "55394603-825c-4d62-b8ff-15a2d6bb0291",
@@ -4575,7 +4683,8 @@
     "score": 0.0161,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bô Kham (E)": {
   "sheet": "557c1b72-ecbf-4113-8c29-4efb16cea25e",
@@ -4617,7 +4726,8 @@
     "score": 0.0518,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mon-Cay (E)": {
   "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
@@ -4659,7 +4769,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Svay-Rieng (W)": {
   "sheet": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
@@ -4701,7 +4812,8 @@
     "score": 0.0186,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Sralao (E)": {
   "sheet": "5621306f-dcbe-4580-a51f-54c9cbcb30f3",
@@ -4743,7 +4855,8 @@
     "score": 0.0155,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Vang Vieng (E)": {
   "sheet": "562fd87b-b04a-4d17-a06b-6f5f6b9e68d2",
@@ -4785,7 +4898,8 @@
     "score": 0.062,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trapéang Chong (W)": {
   "sheet": "5769c604-08a4-4fe6-8a36-983af5053e5a",
@@ -4827,7 +4941,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pha Bo (W)": {
   "sheet": "57f24746-d879-45ae-9ce0-0b69b5e087a4",
@@ -4869,7 +4984,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Banteai Srei (W)": {
   "sheet": "583fa8fd-e5d5-4ca8-aa46-43ef3781fca7",
@@ -4911,7 +5027,8 @@
     "score": 0.0265,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Khong (W)": {
   "sheet": "5923ac6c-4ca8-4256-8f7a-72405403b80b",
@@ -4953,7 +5070,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Stung Treng (W)": {
   "sheet": "59b5f224-ca82-426e-b0f0-14eb09e9d91f",
@@ -4995,7 +5113,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hai Phong (E)": {
   "sheet": "59b7ab12-6586-4aec-9e3a-55b5fb6624de",
@@ -5037,7 +5156,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Song Kon (E)": {
   "sheet": "59ccd22b-c179-467c-8e60-619554a72c13",
@@ -5079,7 +5199,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thanh Hoa (W)": {
   "sheet": "5a859801-db39-4998-969a-d86e3ea5c63e",
@@ -5121,7 +5242,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kralanh (W)": {
   "sheet": "5c06d0d8-65c8-453b-8313-c3dc88e0a2d4",
@@ -5163,7 +5285,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste Maître (W)": {
   "sheet": "5c36fcb3-3161-40b7-b3e5-d9762d5a485a",
@@ -5205,7 +5328,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Taphane (E)": {
   "sheet": "5d96a9d6-db2c-4ce7-a759-acc458718712",
@@ -5247,7 +5371,8 @@
     "score": 0.0515,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Son (W)": {
   "sheet": "5dfc24fb-b2c5-43fe-b74a-6d5abb564f62",
@@ -5289,7 +5414,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kratié (E)": {
   "sheet": "5e1ca3a9-4e94-4ec4-976a-86c13ad12b27",
@@ -5331,7 +5457,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Söng Cau (W)": {
   "sheet": "5e57bfba-6492-454e-ba58-54cb26dbd3e7",
@@ -5373,7 +5500,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hà Giang (W)": {
   "sheet": "5f5e9dde-4267-4b10-bd05-b8a55ab4c470",
@@ -5415,7 +5543,8 @@
     "score": 0.0238,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dong-Hoi (E)": {
   "sheet": "5f804e82-2ad6-4924-bf00-fee91291cc60",
@@ -5457,7 +5586,8 @@
     "score": 0.0219,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lôc Ninh (E)": {
   "sheet": "60a3de16-8bb6-4827-9b1b-d51a50320689",
@@ -5499,7 +5629,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste du Lac": {
   "sheet": "60b8180d-71de-4402-b994-d44b6e4a2c85",
@@ -5541,7 +5672,8 @@
     "score": 0.0214,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tri Binh (E)": {
   "sheet": "611af307-111a-4198-b954-ed364ea4df57",
@@ -5583,7 +5715,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ron (E)": {
   "sheet": "61272041-c511-4384-91af-f4694954f79c",
@@ -5625,7 +5758,8 @@
     "score": 0.0132,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "An Diêm (E)": {
   "sheet": "62fac952-29ea-4514-8a70-c75053234429",
@@ -5667,7 +5801,8 @@
     "score": 0.036,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Sot (W)": {
   "sheet": "634d132b-6b8e-47b2-87e2-37a3e3495c63",
@@ -5709,7 +5844,8 @@
     "score": 0.0357,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bô Kheo (E)": {
   "sheet": "639ea798-7042-4b9a-8594-a8f9a6887b15",
@@ -5751,7 +5887,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phu Diên Châu (E)": {
   "sheet": "65366fa5-092a-4225-a576-69e83bf4c647",
@@ -5793,7 +5930,8 @@
     "score": 0.0181,
     "cover": 0.784
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Ou Tay (W)": {
   "sheet": "65559440-3d12-4cfe-9d52-9e872564f3bd",
@@ -5835,7 +5973,8 @@
     "score": 0.0211,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phu Gia": {
   "sheet": "661ad123-b536-4d20-bd9d-ed80508a6670",
@@ -5877,7 +6016,8 @@
     "score": 0.0612,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Són La (W)": {
   "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
@@ -5919,7 +6059,8 @@
     "score": 0.0464,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Mé Thuot (E)": {
   "sheet": "69914af7-ac7d-41d4-b1ed-517f3a33fee9",
@@ -5961,7 +6102,8 @@
     "score": 0.0287,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tây Ninh (E)": {
   "sheet": "69c78109-7163-4434-bd24-1662e7b15a49",
@@ -6003,7 +6145,8 @@
     "score": 0.0245,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mahaxay (W)": {
   "sheet": "6a4b42da-c26d-4370-9d62-45e766777ca9",
@@ -6045,7 +6188,8 @@
     "score": 0.0087,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong-Cham (E)": {
   "sheet": "6b089c23-934a-46c1-b78e-c327543fa11d",
@@ -6087,7 +6231,8 @@
     "score": 0.0179,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Khê Kiên (E)": {
   "sheet": "6b40af90-88e3-444c-b8c8-1757809bbdc7",
@@ -6129,7 +6274,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bên Giang (E)": {
   "sheet": "6bd7a6dd-5863-44d0-9cf1-21940df72f24",
@@ -6171,7 +6317,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bun-Tai (E)": {
   "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
@@ -6213,7 +6360,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lao-Bao (W)": {
   "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
@@ -6255,7 +6403,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Don (W)": {
   "sheet": "6c598535-81ad-4fe9-8da6-61aa0ba7fe70",
@@ -6297,7 +6446,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Thom (E)": {
   "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
@@ -6339,7 +6489,8 @@
     "score": 0.0102,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Phone (E)": {
   "sheet": "6daf5d5b-f23f-4b55-8e35-5296a07cf9a9",
@@ -6381,7 +6532,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cua Rao W (W)": {
   "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
@@ -6423,7 +6575,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Xieng Khouang ouest (W)": {
   "sheet": "6e9b839f-2294-4307-b8f3-e38544e21907",
@@ -6465,7 +6618,8 @@
     "score": 0.0404,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "M?ong Sai (E)": {
   "sheet": "6eca3a2a-3c32-4a95-8fc6-21934716ac48",
@@ -6507,7 +6661,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Beng Lovéa (W)": {
   "sheet": "6ef896bf-d4cf-4202-b402-7693d70154bc",
@@ -6549,7 +6704,8 @@
     "score": 0.0276,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sop Cop (E)": {
   "sheet": "70951e24-876e-4b5f-8a7b-1a440ec2fd37",
@@ -6591,7 +6747,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sam Neua (W)": {
   "sheet": "730b9c0f-734f-471c-93d3-319768a89930",
@@ -6633,7 +6790,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Prek Preas (E)": {
   "sheet": "7525950b-3475-4a08-a33e-db09654e4e25",
@@ -6675,7 +6833,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nam Dinh (W)": {
   "sheet": "7530d40e-cbb0-4521-b12a-c99acffec27d",
@@ -6717,7 +6876,8 @@
     "score": 0.0116,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phong-Saly (W)": {
   "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
@@ -6759,7 +6919,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Srépok (W)": {
   "sheet": "756df82a-ee3b-40c9-9e33-7973830c8f85",
@@ -6801,7 +6962,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phu Nho Quan (E)": {
   "sheet": "7597af1f-8154-4e68-bb65-6ca187412857",
@@ -6843,7 +7005,8 @@
     "score": 0.0137,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Banteai Srei (E)": {
   "sheet": "79ee184d-f9cc-435f-a5c9-23896d14930d",
@@ -6885,7 +7048,8 @@
     "score": 0.0205,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste du Lac (E)": {
   "sheet": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1",
@@ -6927,7 +7091,8 @@
     "score": 0.052,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phong-Saly (E)": {
   "sheet": "7a5fc271-21ee-4053-9438-40a66873e691",
@@ -6969,7 +7134,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Stung Treng (E)": {
   "sheet": "7b61f45a-fca6-4244-b4f2-5a9cf79e556c",
@@ -7011,7 +7177,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Söng Cau (E)": {
   "sheet": "7bf1330c-2cf2-4974-9daa-dded9ed72d00",
@@ -7053,7 +7220,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Battambang (E)": {
   "sheet": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3",
@@ -7095,7 +7263,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pursat (E)": {
   "sheet": "7d1e6918-25a0-481b-b798-04b8df15aa57",
@@ -7137,7 +7306,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Mé Thuot (W)": {
   "sheet": "7dd84a36-b79a-4d9f-a5c4-c1aa2ffb7a6d",
@@ -7179,7 +7349,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thanh-Ba (E)": {
   "sheet": "7e292f27-1cd0-404a-ae59-5258900d5d54",
@@ -7221,7 +7392,8 @@
     "score": 0.0229,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sop Cop (W)": {
   "sheet": "7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17",
@@ -7263,7 +7435,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong-Phine (E)": {
   "sheet": "826a2182-bc32-4fa7-babe-59c784ec1440",
@@ -7305,7 +7478,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kon Plong (E)": {
   "sheet": "827cfedf-312e-43de-9448-607462f4de31",
@@ -7347,7 +7521,8 @@
     "score": 0.0284,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ha-Lang (W)": {
   "sheet": "8289d9a6-6780-4f1e-8ead-7f9f137d6ada",
@@ -7389,7 +7564,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong-Vène (W)": {
   "sheet": "83501380-a456-4687-a6b7-76f798925a7e",
@@ -7431,7 +7607,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phiafay (W)": {
   "sheet": "83de267b-a570-4534-b7ae-407998aea3e3",
@@ -7473,7 +7650,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Chhnang (E)": {
   "sheet": "84fd3f51-4dda-4e87-8b5f-925b47c7c4a3",
@@ -7515,7 +7693,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sam-Neua (E)": {
   "sheet": "85967c9c-9bb7-4acb-9688-2eaf3d93216b",
@@ -7557,7 +7736,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trang Bang (W)": {
   "sheet": "8714ef04-fd0b-44be-a324-1fefd2db9976",
@@ -7599,7 +7779,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tuyên-Quang (E)": {
   "sheet": "8777bf20-9e4e-4afb-8813-54a400c0c6c3",
@@ -7641,7 +7822,8 @@
     "score": 0.0218,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dak To (W)": {
   "sheet": "87ea4c9f-fb7a-4d9f-9540-1a62f103624e",
@@ -7683,7 +7865,8 @@
     "score": 0.0288,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Hùn Xiêng Hung (W)": {
   "sheet": "8a518936-b23a-4f7d-983e-a12288fd2ffa",
@@ -7725,7 +7908,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Diên Biên Phu (E)": {
   "sheet": "8a876d4c-7193-461b-b60d-851df9542a1f",
@@ -7767,7 +7951,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sambor (E)": {
   "sheet": "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360",
@@ -7809,7 +7994,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Tabeng (W)": {
   "sheet": "8b5306bd-a96a-4fd3-8f2e-f84dea6362d7",
@@ -7851,7 +8037,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bai-Thuong (E)": {
   "sheet": "8be2ff16-7f75-4f7c-aa18-56da5f04f88b",
@@ -7893,7 +8080,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Van Gia (E)": {
   "sheet": "8be86779-1fe3-4aa6-a942-49ec733795e9",
@@ -7935,7 +8123,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sambor (W)": {
   "sheet": "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9",
@@ -7977,7 +8166,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tang Phloch (W)": {
   "sheet": "8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7",
@@ -8019,7 +8209,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cam Ranh (E)": {
   "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
@@ -8061,7 +8252,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kratié (W)": {
   "sheet": "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802",
@@ -8103,7 +8295,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sam Teu (W)": {
   "sheet": "8e4520ca-5fd9-457b-9647-8a1f374d68ea",
@@ -8145,7 +8338,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bai-Thuong (W)": {
   "sheet": "8f06c5b2-807b-4501-9f5c-c2bedcde85c1",
@@ -8187,7 +8381,8 @@
     "score": 0.0208,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Son Ha (E)": {
   "sheet": "8fa327fe-fb39-4258-835f-5a2e8ecd635b",
@@ -8229,7 +8424,8 @@
     "score": 0.042,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bac-Ninh (W)": {
   "sheet": "8fcd3ac5-7661-4284-9e43-d9dbcd5213fc",
@@ -8271,7 +8467,8 @@
     "score": 0.02,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lovéa (E)": {
   "sheet": "9038fcc1-e05b-4217-92a5-1942e2b0da80",
@@ -8313,7 +8510,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pak-Seng (W)": {
   "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
@@ -8355,7 +8553,8 @@
     "score": 0.0391,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Savannakhet": {
   "sheet": "9326f1f0-2190-4068-9ded-772bb5a8c832",
@@ -8397,7 +8596,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Som (E)": {
   "sheet": "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05",
@@ -8439,7 +8639,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Saravane (E)": {
   "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
@@ -8481,7 +8682,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tây Ninh (W)": {
   "sheet": "968508c9-868f-4610-bb24-0ad49e9913a9",
@@ -8523,7 +8725,8 @@
     "score": 0.0241,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong-Song-Khone (E)": {
   "sheet": "96bb8a0d-67c0-4762-9eb6-85c9be8df23c",
@@ -8565,7 +8768,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Nam Bac (E)": {
   "sheet": "97d155e5-ebb5-4402-8c4d-4fdb5fe8ccd6",
@@ -8607,7 +8811,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Saigon (W)": {
   "sheet": "9839a452-f7f8-4a10-a865-4e900eaa0788",
@@ -8649,7 +8854,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste Maître (E)": {
   "sheet": "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5",
@@ -8691,7 +8897,8 @@
     "score": 0.0765,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nha Trang (W)": {
   "sheet": "99aa654e-9c50-48b9-86d1-d246ac8520c4",
@@ -8733,7 +8940,8 @@
     "score": 0.028,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Vinh (E)": {
   "sheet": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
@@ -8775,7 +8983,8 @@
     "score": 0.0101,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Trabeck (E)": {
   "sheet": "99bfdd1e-a6c2-48f7-bee4-6af18dfc860d",
@@ -8817,7 +9026,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Prey Veng (E)": {
   "sheet": "9a1808b9-be9c-4323-9574-9d56bec7b5ca",
@@ -8859,7 +9069,8 @@
     "score": 0.0188,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Plei Ku (W)": {
   "sheet": "9ac129b4-5037-407d-9f21-293766435fd4",
@@ -8901,7 +9112,8 @@
     "score": 0.0416,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dalat (E)": {
   "sheet": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370",
@@ -8943,7 +9155,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hôi Xuân (E)": {
   "sheet": "9b67946f-3053-440b-9f05-ac07a1fb236b",
@@ -8985,7 +9198,8 @@
     "score": 0.0292,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thât Khê (W)": {
   "sheet": "9c3b2401-66f9-4d0c-a86f-8101faa0fc40",
@@ -9027,7 +9241,8 @@
     "score": 0.029,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dinh-Lâp (E)": {
   "sheet": "9d1d3a7d-0d52-4120-9e37-e375ade1581f",
@@ -9069,7 +9284,8 @@
     "score": 0.0137,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trang Bang (E)": {
   "sheet": "9e32a541-d9e6-4515-ab83-2976881acd06",
@@ -9111,7 +9327,8 @@
     "score": 0.0166,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Haut-Donnaï (W)": {
   "sheet": "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
@@ -9153,7 +9370,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bassac (W)": {
   "sheet": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6",
@@ -9195,7 +9413,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Srépok (E)": {
   "sheet": "9fc52532-7c6f-4367-bb74-b520e08f45bd",
@@ -9237,7 +9456,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pak Hin Boun (W)": {
   "sheet": "a14c47f9-37a0-4118-955a-b5adea93cb4e",
@@ -9279,7 +9499,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ron (W)": {
   "sheet": "a2115438-ffb3-4251-9bf7-5e71ff8a14bd",
@@ -9321,7 +9542,8 @@
     "score": 0.0247,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lai Châu (E)": {
   "sheet": "a387ff3f-05c4-4d46-8470-079323555c40",
@@ -9363,7 +9585,8 @@
     "score": 0.024,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lôc Ninh (W)": {
   "sheet": "a38bfb69-ab45-455b-abe8-9368598edf0e",
@@ -9405,7 +9628,8 @@
     "score": 0.0268,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Vang Vieng (W)": {
   "sheet": "a43b9aba-bbd2-4157-a2af-f6e1adaaa015",
@@ -9447,7 +9671,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dalat (W)": {
   "sheet": "a4851907-0882-4ab2-9e72-6009ac35f1be",
@@ -9489,7 +9714,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tang Phloch (E)": {
   "sheet": "a6664e2e-d9ae-4061-b290-a2685a1dea45",
@@ -9531,7 +9757,8 @@
     "score": 0.0207,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Don (E)": {
   "sheet": "a7902329-39c0-4ce2-939b-fda7dd57f9b8",
@@ -9573,7 +9800,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pho Bình Gia (E)": {
   "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
@@ -9615,7 +9843,8 @@
     "score": 0.025,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Than-Poun (E)": {
   "sheet": "a8039626-c205-4a4d-a136-87acb33c2fc8",
@@ -9657,7 +9886,8 @@
     "score": 0.0303,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Beng Lovéa (E)": {
   "sheet": "aa3c4bcb-9070-40dc-8ce0-9bd098429f28",
@@ -9699,7 +9929,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Vène (E)": {
   "sheet": "ab1d3f59-f24f-4462-a398-24f53e7a0e66",
@@ -9741,7 +9972,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luc-An-Chau (W)": {
   "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
@@ -9783,7 +10015,8 @@
     "score": 0.0124,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lai Châu (W)": {
   "sheet": "ab99db79-58e1-4535-928e-49fe6c7723e8",
@@ -9825,7 +10058,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dinh-Lâp (W)": {
   "sheet": "ad354af4-724c-4ddf-86a0-3357c4c6a635",
@@ -9867,7 +10101,8 @@
     "score": 0.0191,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Diên Biên Phu (W)": {
   "sheet": "ae3c2983-9710-416b-82e6-7448c1414c78",
@@ -9909,7 +10144,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Blao (E)": {
   "sheet": "ae657f84-69bf-497a-8fac-0ecb0e95cea5",
@@ -9951,7 +10187,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ha Tinh (E)": {
   "sheet": "af1c3c1f-23e3-42ed-b1e7-817294de015e",
@@ -9993,7 +10230,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Ko Kieng (E)": {
   "sheet": "b0cc3cba-df54-42d8-80f0-5d9be95560ef",
@@ -10035,7 +10273,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Krau Chmar (E)": {
   "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
@@ -10077,7 +10316,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mimot (W)": {
   "sheet": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f",
@@ -10119,7 +10359,8 @@
     "score": 0.0425,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Leach (E)": {
   "sheet": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c",
@@ -10161,7 +10402,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mu Gia (W)": {
   "sheet": "b3b427b3-26d3-4646-9159-f6d09f6a54b1",
@@ -10203,7 +10445,8 @@
     "score": 0.024,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cua Rao E (E)": {
   "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
@@ -10245,7 +10488,8 @@
     "score": 0.02,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dong-Van (W)": {
   "sheet": "b4943ce2-14f7-40f4-a375-f9f0f5b4da5a",
@@ -10287,7 +10531,8 @@
     "score": 0.0144,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pho Bình Gia (W)": {
   "sheet": "b4c0df32-632c-48d6-ba19-42e4f49aa409",
@@ -10329,7 +10574,8 @@
     "score": 0.0123,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hué (E)": {
   "sheet": "b5bdbead-dd62-4a7c-b935-9e237211fcc6",
@@ -10371,7 +10617,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Svay-Rieng (E)": {
   "sheet": "b62cdf14-d597-45e7-93fd-6363b1e0edcd",
@@ -10413,7 +10660,8 @@
     "score": 0.0201,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hà Giang (E)": {
   "sheet": "b6db55fe-1f0d-444e-b06f-ebb883e56286",
@@ -10455,7 +10703,8 @@
     "score": 0.0229,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Prek Preas (W)": {
   "sheet": "b7195d8d-37e0-43ed-bbf0-bbae860080d5",
@@ -10497,7 +10746,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Het (E)": {
   "sheet": "b88f996a-4c14-4a61-b753-71a8b1a341b6",
@@ -10539,7 +10789,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luân Châu (E)": {
   "sheet": "b90ff4e3-f256-43f0-9316-52163827f955",
@@ -10581,7 +10832,8 @@
     "score": 0.0325,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lao-Bao (E)": {
   "sheet": "b99455b8-0b70-4dee-9457-071f7cf6e73d",
@@ -10623,7 +10875,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Qui Nhon (E)": {
   "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
@@ -10665,7 +10918,8 @@
     "score": 0.0075,
     "cover": 0.793
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hanoi (W)": {
   "sheet": "ba67ffe5-1eb4-45fa-b7df-bea82197d78a",
@@ -10707,7 +10961,8 @@
     "score": 0.0152,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban-Poung (E)": {
   "sheet": "bb385758-17f8-41bf-b5a9-1ca706a1966b",
@@ -10749,7 +11004,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Keng Kabao": {
   "sheet": "bb9979fb-e30f-4a61-a90f-ca1e727bd461",
@@ -10791,7 +11047,8 @@
     "score": 0.0196,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Poste Deshayes (E)": {
   "sheet": "bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4",
@@ -10833,7 +11090,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thât Khê (E)": {
   "sheet": "bccf5524-8214-4088-8453-2395a08927a4",
@@ -10875,7 +11133,8 @@
     "score": 0.0177,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dak Sut (E)": {
   "sheet": "bce71023-a522-4b30-91ea-d01602e1c50d",
@@ -10917,7 +11176,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Khoua (W)": {
   "sheet": "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e",
@@ -10959,7 +11219,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Son (E)": {
   "sheet": "bd52c73f-56ac-4115-a562-cbe7ec3544be",
@@ -11001,7 +11262,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hué (W)": {
   "sheet": "be1b968e-262c-412b-93c7-098c4f8d0555",
@@ -11043,7 +11305,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Moung (E)": {
   "sheet": "bee1af1a-b48f-4db1-9243-59772c86f86e",
@@ -11085,7 +11348,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Sisophon (E)": {
   "sheet": "bf9b52c4-b626-4171-87c0-c1e538fdccbe",
@@ -11127,7 +11391,8 @@
     "score": 0.0232,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Soui (E)": {
   "sheet": "c18b8494-09c5-43e6-bd9b-18f40696b32e",
@@ -11169,7 +11434,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phan Rang (E)": {
   "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
@@ -11211,7 +11477,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Paksane (E)": {
   "sheet": "c2e4834c-c81d-4666-a264-42587589851a",
@@ -11253,7 +11520,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Djiring (W)": {
   "sheet": "c2e76617-25b2-46c9-ad2c-6944de3bfee9",
@@ -11295,7 +11563,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Haute Sé Kong (E)": {
   "sheet": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009",
@@ -11337,7 +11606,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Luân Châu": {
   "sheet": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
@@ -11379,7 +11649,8 @@
     "score": 0.0199,
     "cover": 0.501
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Penh (E)": {
   "sheet": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
@@ -11421,7 +11692,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cam Pha ouest (W)": {
   "sheet": "c4a6bf0a-278d-4125-9e2e-6e7a155b7e9e",
@@ -11463,7 +11735,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Thanh-Ba (W)": {
   "sheet": "c6e8df0d-5d66-4675-a9a0-c89c00ea87b2",
@@ -11505,7 +11778,8 @@
     "score": 0.0265,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Khang Khai (E)": {
   "sheet": "c7b7949d-de54-4341-8616-a256dddd5771",
@@ -11547,7 +11821,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tô Bông": {
   "sheet": "c8846603-1059-4d7f-be78-75708191e447",
@@ -11589,7 +11864,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Phalane (W)": {
   "sheet": "cba8286c-239d-44cb-85f7-a2cbc24abb61",
@@ -11631,7 +11907,8 @@
     "score": 0.0254,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bong Son (E)": {
   "sheet": "cbc3475a-6518-49a6-a930-867fdacc6ca0",
@@ -11673,7 +11950,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Haute-Sé Kong (W)": {
   "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
@@ -11715,7 +11993,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Khana (W)": {
   "sheet": "cd980a1a-5eba-4e85-b7c7-343a38e6ea5b",
@@ -11757,7 +12036,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trapeang Kraleng (E)": {
   "sheet": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
@@ -11799,7 +12079,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pak Hin Boun (E)": {
   "sheet": "cf74a1ab-79c2-4c98-9007-20225ffa35f9",
@@ -11841,7 +12122,8 @@
     "score": 0.0253,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bac-Ninh (E)": {
   "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
@@ -11883,7 +12165,8 @@
     "score": 0.019,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Blao (W)": {
   "sheet": "d1db5882-a158-43d8-8ae8-420b57f13919",
@@ -11925,7 +12208,8 @@
     "score": 0.0362,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tourane (W)": {
   "sheet": "d381f1c3-5d92-4b25-8e36-0106480d525e",
@@ -11967,7 +12251,8 @@
     "score": 0.0264,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Leach (W)": {
   "sheet": "d4d4bb88-f2ac-42c8-856a-c048c781b1b6",
@@ -12009,7 +12294,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Trapéang Chong (E)": {
   "sheet": "d5139795-2c78-4159-a376-0ef11f1c0f46",
@@ -12051,7 +12337,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chamnop (E)": {
   "sheet": "d53fd730-3d18-413d-b711-c1a21bb74e32",
@@ -12093,7 +12380,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Tur (W)": {
   "sheet": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
@@ -12135,7 +12423,8 @@
     "score": 0.0341,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Russey Chrum (W)": {
   "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
@@ -12177,7 +12466,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bac-Kan (E)": {
   "sheet": "d7561735-d521-4aa7-ba74-de5b3e992789",
@@ -12219,7 +12509,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ninh Binh (E)": {
   "sheet": "d7a35019-ec33-4418-8733-334ee1e4d313",
@@ -12261,7 +12552,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nam Dinh (E)": {
   "sheet": "d8d61cd1-216a-4d0c-a3d2-7461eca8741e",
@@ -12303,7 +12595,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cheo Reo (W)": {
   "sheet": "d968da88-9c90-46bb-8376-b410f1bfc9fd",
@@ -12345,7 +12638,8 @@
     "score": 0.0326,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Qui Nhon (W)": {
   "sheet": "da274467-2985-43b4-a0ae-dc6f2b64ef4a",
@@ -12387,7 +12681,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban-Calan (E)": {
   "sheet": "db0171f6-564e-4d7c-94a6-cde0f8b4198f",
@@ -12429,7 +12724,8 @@
     "score": 0.0278,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Borikhane (W)": {
   "sheet": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b",
@@ -12471,7 +12767,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Tu Lê (E)": {
   "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
@@ -12513,7 +12810,8 @@
     "score": 0.0373,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phsar Oudong (E)": {
   "sheet": "dd3e54c5-a7af-46fe-8e51-9bd79be31b98",
@@ -12555,7 +12853,8 @@
     "score": 0.0309,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban-Calan (W)": {
   "sheet": "dd424aed-fd34-4882-a2b7-6953ec6d82d9",
@@ -12597,7 +12896,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bao-Lac (W)": {
   "sheet": "dd513b9b-d4de-439e-9a49-694827a647f6",
@@ -12639,7 +12939,8 @@
     "score": 0.0275,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kon Plong (W)": {
   "sheet": "df533792-d419-4d30-bb4a-3db7f2778992",
@@ -12681,7 +12982,8 @@
     "score": 0.0178,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hai Phong (W)": {
   "sheet": "dfe53d27-d8d1-4410-b107-941e5fa19061",
@@ -12723,7 +13025,8 @@
     "score": 0.0135,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Saigon (E)": {
   "sheet": "e0555f42-2f14-4075-b0d5-b0e68ce81a1e",
@@ -12765,7 +13068,8 @@
     "score": 0.0158,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Trabeck (W)": {
   "sheet": "e0aee830-25aa-4530-bf11-a8b8528f9b02",
@@ -12807,7 +13111,8 @@
     "score": 0.0256,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phnom Deck (E)": {
   "sheet": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
@@ -12849,7 +13154,8 @@
     "score": 0.0247,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Dô-Son (W)": {
   "sheet": "e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f",
@@ -12891,7 +13197,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Song Khone (W)": {
   "sheet": "e19e7743-f209-4947-a2d1-d40c3a11948d",
@@ -12933,7 +13240,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mimot (E)": {
   "sheet": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a",
@@ -12975,7 +13283,8 @@
     "score": 0.0617,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Attopeu (E)": {
   "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
@@ -13017,7 +13326,8 @@
     "score": null,
     "cover": 0.441
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Phine (W)": {
   "sheet": "e6ee3683-83a9-4497-b95e-7b38a0dc5c12",
@@ -13059,7 +13369,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Viêt Trì (W)": {
   "sheet": "e7c9b604-d451-484b-af6d-10cbc3a95f9c",
@@ -13101,7 +13412,8 @@
     "score": 0.029,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong Ou Tay (E)": {
   "sheet": "e7cc411f-63a5-46c8-81da-719ec613014b",
@@ -13143,7 +13455,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Muong May (E)": {
   "sheet": "e89efc64-76cd-4eff-84c3-d92b12819c60",
@@ -13185,7 +13498,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Nha Trang (E)": {
   "sheet": "e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2",
@@ -13227,7 +13541,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Paksane (W)": {
   "sheet": "ea1c8a7d-775c-49bc-9896-5040f07ac4c6",
@@ -13269,7 +13584,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Khê Kiên (W)": {
   "sheet": "ec38e660-4e32-4a88-abc8-aaf4d591b34f",
@@ -13311,7 +13627,8 @@
     "score": 0.0297,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Vientiane Ban Keun (E)": {
   "sheet": "edb34855-cc39-4b9b-83cd-113f5aafb505",
@@ -13353,7 +13670,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phan Thiet (E)": {
   "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
@@ -13395,7 +13713,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mahaxay (E)": {
   "sheet": "ef0c22d1-720b-4f0e-9f42-814b700131c3",
@@ -13437,7 +13756,8 @@
     "score": 0.0123,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phong Thô (E)": {
   "sheet": "ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc",
@@ -13479,7 +13799,8 @@
     "score": 0.0123,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ya Li (E)": {
   "sheet": "efee6216-8b35-4068-9d60-3a822ce1c649",
@@ -13521,7 +13842,8 @@
     "score": null,
     "cover": 0.196
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Som (W)": {
   "sheet": "f00e68db-12b5-4005-85ab-055a8973e066",
@@ -13563,7 +13885,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Son Tây (E)": {
   "sheet": "f0c155b7-7fb0-46c9-8224-70260a45e494",
@@ -13605,7 +13928,8 @@
     "score": 0.0226,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Bong Son (W)": {
   "sheet": "f1730eb8-f52f-483d-a00c-dc1d9e29e648",
@@ -13647,7 +13971,8 @@
     "score": 0.0149,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ream (W)": {
   "sheet": "f19d7c4c-c0f5-4974-999a-78a1769ab739",
@@ -13689,7 +14014,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Van Gia (W)": {
   "sheet": "f3406ea3-521d-4bb9-a252-d2b2d18b2315",
@@ -13731,7 +14057,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ha Tinh (W)": {
   "sheet": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
@@ -13773,7 +14100,8 @@
     "score": 0.023,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Kompong Thom (W)": {
   "sheet": "f4201ba5-30de-46e8-8ae6-b109b9dc6f41",
@@ -13815,7 +14143,8 @@
     "score": 0.0188,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Cheo Reo (E)": {
   "sheet": "f5f8e3ca-c814-4385-a0db-56fec17db2b0",
@@ -13857,7 +14186,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Tur (E)": {
   "sheet": "f615ed7e-c125-4768-9820-9ec44dccddec",
@@ -13899,7 +14229,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Són-La (E)": {
   "sheet": "f69076ab-fb15-4497-a411-d60d6cbb6b05",
@@ -13941,7 +14272,8 @@
     "score": 0.023,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Son Tây (W)": {
   "sheet": "f7aeeae2-162a-4f1f-96f7-ba6a62b82d44",
@@ -13983,7 +14315,8 @@
     "score": 0.0188,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Hanoi (E)": {
   "sheet": "f819c248-7cf7-4fb8-9c70-eecce06b1e2e",
@@ -14025,7 +14358,8 @@
     "score": 0.0142,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "An Khê (E)": {
   "sheet": "f889bb60-3c3c-4b0e-b14b-69754e1afa15",
@@ -14067,7 +14401,8 @@
     "score": 0.0084,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chong Kal (W)": {
   "sheet": "f8c55f03-0aa0-47ef-8c68-badf98156649",
@@ -14109,7 +14444,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Chamnop (W)": {
   "sheet": "f96d1436-5762-4120-8c52-c41234dc3ddc",
@@ -14151,7 +14487,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Ban Ko Kieng (W)": {
   "sheet": "f9dd1cd4-018d-4b59-acfa-7d5536ceb55c",
@@ -14193,7 +14530,8 @@
     "score": 0.0299,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Quan-Ba (E)": {
   "sheet": "f9fc556b-8311-4e0a-8f72-fd5801b13ef1",
@@ -14235,7 +14573,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Phong Thô (W)": {
   "sheet": "fa43ed0f-d887-4564-a23e-9550cd87d25b",
@@ -14277,7 +14616,8 @@
     "score": 0.005,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Borikhane (E)": {
   "sheet": "facf1520-9fbd-481c-914a-a7f55428972c",
@@ -14319,7 +14659,8 @@
     "score": 0.0383,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Mon-Cay (W)": {
   "sheet": "fadb82f8-32f1-4c82-93d2-2cffac7a3168",
@@ -14361,7 +14702,8 @@
     "score": 0.0159,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Quang Tri (E)": {
   "sheet": "fbb1f2cc-31e8-4d10-926a-d5de49d105ad",
@@ -14403,7 +14745,8 @@
     "score": 0.0207,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Pa-Kha (W)": {
   "sheet": "fbe9e63d-1b00-44b4-b88f-50f67a3c5871",
@@ -14445,7 +14788,8 @@
     "score": 0.0202,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Djiring (E)": {
   "sheet": "fcc45374-c84d-4901-89c8-bd7cc938791d",
@@ -14487,7 +14831,8 @@
     "score": null,
     "cover": 0.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Siem Réap (E)": {
   "sheet": "fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9",
@@ -14529,7 +14874,8 @@
     "score": 0.0076,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  },
  "Lang Son (W)": {
   "sheet": "ff489df1-78c9-40cd-a0b9-bbb5ac956310",
@@ -14571,6 +14917,7 @@
     "score": 0.0222,
     "cover": 1.0
    }
-  }
+  },
+  "basis": "corpus-v2"
  }
 }
