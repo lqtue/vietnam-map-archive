@@ -181,3 +181,70 @@
   color: var(--color-error-600);
   font-size: var(--text-sm);
 }
+
+/* ========================================
+   BROWSE COLLECTIONS — rows (series, institutions) and chips (area, region)
+   A name, then its count muted. At least 44px tall, so a thumb lands.
+   ======================================== */
+.catalog-page .coll-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.catalog-page .coll-rows.is-capped > li:nth-child(n + 9) {
+  display: none;
+}
+.catalog-page .coll-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: var(--border-thin);
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.catalog-page .coll-row:hover {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+.catalog-page .coll-name {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.catalog-page .coll-count {
+  flex-shrink: 0;
+  color: var(--color-gray-500);
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal, 400);
+  white-space: nowrap;
+}
+/* A chip: one line, the name gives way (ellipsis) before the count does. */
+.catalog-page .chip.coll-chip {
+  --btn-border: var(--border-thin);
+  --btn-pad: 0.4rem 0.9rem;
+  min-height: 2.75rem;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+.catalog-page .chip.coll-chip .coll-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

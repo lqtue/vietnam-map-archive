@@ -307,7 +307,7 @@ the catalogue.
 
 | English | Tiếng Việt |
 |---|---|
-| Browse by series | Duyệt theo bộ bản đồ |
+| Region | Vùng |
 | {held} of {total} sheets — {pct}% | {held} trên {total} mảnh — {pct}% |
 
 | English | Tiếng Việt |

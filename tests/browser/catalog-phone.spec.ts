@@ -207,9 +207,49 @@ test('a slow navigation draws the progress line, with words for a screen reader'
   await expect(bar).not.toHaveClass(/is-on/);
   // The band's own link, a few taps down the page: the nav's is inside a menu.
   await page.locator('.collection-browser summary').click();
+  // Held by is one tab of four; the link to every institution sits under its rows.
+  await page.locator('.collection-browser').getByRole('tab', { name: 'Held by' }).click();
   await page.locator('.collection-browser a[href="/catalog/institutions"]').click();
   await expect(bar).toHaveClass(/is-on/);
   await expect(bar).toContainText('Loading…');
   await expect(page).toHaveURL(/\/catalog\/institutions$/);
   await expect(bar).not.toHaveClass(/is-on/);
+});
+
+test('Browse collections on a phone: four tabs, one group at a time, thumb-sized entries', async ({
+  page,
+}) => {
+  await mockArchive(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/catalog');
+  await expect(page.locator('html[data-hydrated="true"]')).toHaveCount(1);
+  const browser = page.locator('.collection-browser');
+  await browser.locator('summary').click();
+
+  const tabs = browser.getByRole('tab');
+  await expect(tabs).toHaveText(['Series', 'Area', 'Region', 'Held by']);
+  // Series first; the others are in the page but hidden.
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+
+  for (const name of ['Series', 'Area', 'Region', 'Held by']) {
+    await browser.getByRole('tab', { name }).click();
+    await expect(browser.getByRole('tab', { name })).toHaveAttribute('aria-selected', 'true');
+    const panel = browser.locator('[role="tabpanel"]:visible');
+    await expect(panel).toHaveCount(1);
+    const entries = panel.locator('a.coll-row, button.coll-row, a.coll-chip');
+    const visible = await entries.evaluateAll((els) =>
+      els.filter((el) => (el as HTMLElement).offsetParent !== null)
+    );
+    expect(visible.length, `${name} has entries`).toBeGreaterThan(0);
+    for (const el of await entries.all()) {
+      if (!(await el.isVisible())) continue;
+      const box = (await el.boundingBox())!;
+      expect(box.height, `${name} entry height`).toBeGreaterThanOrEqual(43.5);
+      expect(box.width, `${name} entry inside the screen`).toBeLessThanOrEqual(390 - 24 + 1);
+      if ((await el.evaluate((e) => e.tagName)) === 'A') {
+        expect(await el.getAttribute('href')).toBeTruthy();
+      }
+    }
+    expect((await browser.boundingBox())!.height, `${name} panel height`).toBeLessThanOrEqual(900);
+  }
 });

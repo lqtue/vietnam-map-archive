@@ -205,7 +205,7 @@ export const vi: Record<string, string> = {
   'No maps match those filters.': 'Không có bản đồ phù hợp với bộ lọc.',
   'Available on map': 'Có sẵn trên bản đồ',
   'Static image only': 'Chỉ có hình ảnh tĩnh',
-  'Browse by series': 'Duyệt theo bộ bản đồ',
+  Region: 'Vùng',
   '{held} of {total} sheets — {pct}%': '{held} trên {total} mảnh — {pct}%',
   'Series details': 'Thông tin bộ bản đồ',
   'Distinct public cells': 'Số ô bản đồ công khai riêng biệt',

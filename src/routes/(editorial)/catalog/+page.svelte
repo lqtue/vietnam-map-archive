@@ -4,6 +4,7 @@
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
   import PageHero from '$lib/ui/PageHero.svelte';
+  import Tabs from '$lib/ui/Tabs.svelte';
   import CatalogUnifiedSearch from '$lib/features/catalog/CatalogUnifiedSearch.svelte';
   import MapEditModal from '$lib/features/admin/MapEditModal.svelte';
   import SeriesList from '$lib/features/catalog/SeriesList.svelte';
@@ -77,11 +78,31 @@
       : null;
     const series =
       !i.count && !i.sources && i.series ? `${i.series} ${vi ? 'bộ bản đồ' : 'series'}` : null;
-    return [i.count || null, sources, series].filter(Boolean).join(' · ') || '0';
+    const maps = i.count
+      ? `${formatCount(i.count, lang)} ${vi ? 'bản đồ' : i.count === 1 ? 'map' : 'maps'}`
+      : null;
+    return [maps, sources, series].filter(Boolean).join(' · ') || '0';
   }
 
   const formatCount = (n: number, lang: string) =>
     n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  /* The Browse collections panel: one group at a time, behind a tab strip. Every group stays in
+     the HTML (the hidden ones carry `hidden`), because the area, region and series links are what
+     a crawler follows to the coverage pages. A long group shows its first rows and a "Show all". */
+  const LOOK_FIRST = 8;
+  let collectionTab = 'series';
+  let expanded: Record<string, boolean> = {};
+  $: collectionTabs = [
+    series.length && { key: 'series', label: $t('Series') },
+    data.areas.length && { key: 'area', label: $t('Area') },
+    data.regions.length && { key: 'region', label: $t('Region') },
+    data.institutions.length && { key: 'institution', label: $t('Held by') },
+  ].filter((x): x is { key: string; label: string } => !!x);
+  $: shown = collectionTabs.some((x) => x.key === collectionTab)
+    ? collectionTab
+    : collectionTabs[0]?.key;
+  const expand = (key: string) => (expanded = { ...expanded, [key]: true });
 
   const CONTRIBUTE_EMAIL = 'vietnammaproject@gmail.com';
   const contributeHref = `mailto:${CONTRIBUTE_EMAIL}?subject=${encodeURIComponent('VMA — map submission')}&body=${encodeURIComponent("Hi VMA,\n\nI'd like to submit a map to the archive.\n\n• Title:\n• Year / period:\n• Location (city / region):\n• Source (URL, institution, or attachment):\n• Anything else we should know:\n\nThanks!")}`;
@@ -122,20 +143,38 @@
       <details class="collection-browser">
         <summary>{$locale === 'vi' ? 'Khám phá bộ sưu tập' : 'Browse collections'}</summary>
         <div class="collection-content">
+          <Tabs
+            tabs={collectionTabs}
+            active={shown}
+            label={$locale === 'vi' ? 'Bộ sưu tập' : 'Collections'}
+            on:change={(e) => (collectionTab = e.detail.key)}
+          />
+
           {#if series.length}
-            <section class="series-band" aria-labelledby="series-band-title">
-              <h2 id="series-band-title" class="band-title">{$t('Browse by series')}</h2>
-              <SeriesList {series} on:open={(e) => (openedSeries = e.detail)} />
+            <section class="series-band" role="tabpanel" hidden={shown !== 'series'}>
+              <SeriesList
+                {series}
+                capped={!expanded.series && series.length > LOOK_FIRST}
+                on:open={(e) => (openedSeries = e.detail)}
+              />
+              {#if !expanded.series && series.length > LOOK_FIRST}
+                <button type="button" class="btn is-sm coll-more" on:click={() => expand('series')}
+                  >{$t('Show all {N}', { N: series.length })}</button
+                >
+              {/if}
             </section>
           {/if}
 
           {#if data.areas.length}
-            <section class="coverage-band" aria-labelledby="area-band-title">
-              <h2 id="area-band-title" class="band-title">Browse by area</h2>
-              <div class="area-links">
+            <section class="coverage-band" role="tabpanel" hidden={shown !== 'area'}>
+              <div class="coll-chips">
                 {#each data.areas as area (area.slug)}
-                  <a href={`${$locale === 'vi' ? '/vi' : ''}/catalog/area/${area.slug}`}
-                    >{area[$locale].label} ({area.count})</a
+                  <a
+                    class="chip coll-chip"
+                    href={`${$locale === 'vi' ? '/vi' : ''}/catalog/area/${area.slug}`}
+                    ><span class="coll-name">{area[$locale].label}</span><span class="coll-count"
+                      >{$t('{N} maps', { N: formatCount(area.count, $locale) })}</span
+                    ></a
                   >
                 {/each}
               </div>
@@ -143,14 +182,15 @@
           {/if}
 
           {#if data.regions.length}
-            <section class="coverage-band" aria-labelledby="region-band-title">
-              <h2 id="region-band-title" class="band-title">
-                {$locale === 'vi' ? 'Khám phá theo vùng địa lý' : 'Browse by geographic region'}
-              </h2>
-              <div class="area-links">
+            <section class="coverage-band" role="tabpanel" hidden={shown !== 'region'}>
+              <div class="coll-chips">
                 {#each data.regions as region (region.key)}
-                  <a href={`${$locale === 'vi' ? '/vi' : ''}/catalog?region=${region.key}`}
-                    >{region[$locale]} ({region.count})</a
+                  <a
+                    class="chip coll-chip"
+                    href={`${$locale === 'vi' ? '/vi' : ''}/catalog?region=${region.key}`}
+                    ><span class="coll-name">{region[$locale]}</span><span class="coll-count"
+                      >{$t('{N} maps', { N: formatCount(region.count, $locale) })}</span
+                    ></a
                   >
                 {/each}
               </div>
@@ -158,18 +198,30 @@
           {/if}
 
           {#if data.institutions.length}
-            <section class="coverage-band" aria-labelledby="institution-band-title">
-              <h2 id="institution-band-title" class="band-title">
-                {$locale === 'vi' ? 'Khám phá theo cơ quan lưu trữ' : 'Browse by institution'}
-              </h2>
-              <div class="area-links">
+            <section class="coverage-band" role="tabpanel" hidden={shown !== 'institution'}>
+              <ul
+                class="coll-rows"
+                class:is-capped={!expanded.institution && data.institutions.length > LOOK_FIRST}
+              >
                 {#each data.institutions as institution (institution.slug)}
-                  <a href={`/catalog/institutions/${institution.slug}`}
-                    >{institution.label} ({institutionCount(institution, $locale)})</a
-                  >
+                  <li>
+                    <a class="coll-row" href={`/catalog/institutions/${institution.slug}`}
+                      ><span class="coll-name">{institution.label}</span><span class="coll-count"
+                        >{institutionCount(institution, $locale)}</span
+                      ></a
+                    >
+                  </li>
                 {/each}
-                <a href="/catalog/institutions">{$t('All institutions')}</a>
-              </div>
+              </ul>
+              {#if !expanded.institution && data.institutions.length > LOOK_FIRST}
+                <button
+                  type="button"
+                  class="btn is-sm coll-more"
+                  on:click={() => expand('institution')}
+                  >{$t('Show all {N}', { N: data.institutions.length })}</button
+                >
+              {/if}
+              <a class="coll-all" href="/catalog/institutions">{$t('All institutions')}</a>
             </section>
           {/if}
         </div>
@@ -230,27 +282,46 @@
   }
   .collection-content {
     display: grid;
-    gap: var(--space-4);
-    padding-top: var(--space-4);
+    gap: var(--space-3);
+    padding-top: var(--space-3);
   }
-  .series-band,
-  .coverage-band {
+  .collection-content [role='tabpanel'] {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding-bottom: 1rem;
-    border-bottom: var(--border-thin);
+    gap: var(--space-3);
   }
-  .band-title {
-    margin: 0;
-    font-family: var(--font-family-display);
-    font-weight: var(--font-extrabold);
-    font-size: 1.1rem;
+  .collection-content [role='tabpanel'][hidden] {
+    display: none;
   }
-  .area-links {
+  /* Tabs' page face is built for a title row; four labels have to fit a phone. */
+  .collection-content :global(.tab-row.is-page) {
+    gap: 0.4rem;
+  }
+  .collection-content :global(.tab-row.is-page .chip) {
+    --btn-text: var(--text-sm);
+    --btn-pad: 0.5rem 0.9rem;
+    min-height: 2.75rem;
+  }
+  .coll-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: 0.4rem;
+  }
+  .coll-all {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+  }
+  .coll-more {
+    align-self: flex-start;
+    min-height: 2.75rem;
+  }
+  @media (min-width: 901px) {
+    .collection-content [role='tabpanel'] {
+      max-width: 44rem;
+    }
   }
 
   .hero-count {

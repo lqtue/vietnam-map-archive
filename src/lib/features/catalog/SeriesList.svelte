@@ -1,6 +1,7 @@
 <!--
-  SeriesList.svelte — the series band at the top of /catalog: every series as
-  "Name (sheets held)", styled like the area and region bands beside it. The
+  SeriesList.svelte — the series tab of Browse collections on /catalog: every series as
+  a row, "Name" then "N maps" (rows are `.coll-row` in layouts/catalog.css, shared with the
+  institution rows). The
   fraction against the series' own index is the link's title; the coverage bar
   and dates are the single-series page's job.
 
@@ -12,12 +13,14 @@
   so its row is a button that opens the drawer alone.
 -->
 <script lang="ts">
-  import { t } from '$lib/core/i18n';
+  import { t, locale } from '$lib/core/i18n';
   import { createEventDispatcher } from 'svelte';
   import type { SeriesIndexEntry } from '$lib/data/maps/seriesIndex';
   import { hasDenominator } from '$lib/data/maps/seriesSheets';
 
   export let series: SeriesIndexEntry[] = [];
+  /** Only the first rows show; the page's "Show all" turns it off. */
+  export let capped = false;
 
   const dispatch = createEventDispatcher<{ open: SeriesIndexEntry }>();
 
@@ -27,6 +30,9 @@
     e.preventDefault();
     dispatch('open', s);
   }
+
+  const count = (n: number) =>
+    $t('{N} maps', { N: n.toLocaleString($locale === 'vi' ? 'vi-VN' : 'en-US') });
 
   const pct = (held: number, total: number) => (total ? Math.round((held / total) * 100) : 0);
 
@@ -43,45 +49,29 @@
         : $t('{held} sheets held', { held: s.index.held });
 </script>
 
-<ul class="rows">
+<ul class="coll-rows" class:is-capped={capped}>
   {#each series as s (s.key)}
     <li>
       {#if s.index.total > 0}
         <a
-          class="drow"
+          class="coll-row drow"
           href="/catalog/series/{encodeURIComponent(s.key)}"
           title={fraction(s)}
-          on:click={(e) => onRowClick(e, s)}>{s.name} ({s.sheets})</a
+          on:click={(e) => onRowClick(e, s)}
+        >
+          <span class="coll-name">{s.name}</span><span class="coll-count">{count(s.sheets)}</span
+          ></a
         >
       {:else}
-        <button type="button" class="drow" title={fraction(s)} on:click={() => dispatch('open', s)}
-          >{s.name} ({s.sheets})</button
+        <button
+          type="button"
+          class="coll-row drow"
+          title={fraction(s)}
+          on:click={() => dispatch('open', s)}
         >
+          <span class="coll-name">{s.name}</span><span class="coll-count">{count(s.sheets)}</span>
+        </button>
       {/if}
     </li>
   {/each}
 </ul>
-
-<style>
-  /* The same wrapping row of "Name (count)" links as the area, region and institution bands
-     beside it on /catalog; the fraction moved into the title. */
-  .rows {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-  .drow {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
-  .drow:hover {
-    text-decoration: underline;
-  }
-</style>
