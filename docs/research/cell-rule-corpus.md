@@ -100,3 +100,12 @@ sends the sheet to a person. The 2nd edition keeps its own rule. Plant check as 
 Result: 188 placed, 30 to a person (unchanged); 4 sheets now get their cell from the twin instead of typing
 (Plaine des Jarres (W) 39 m and (E) 40 m, Borikhane (W) 23 m and (E) 49 m from live). Placed without a person's typing:
 154 (150 automatic + 4 twin). Gate passes; `verify --all` passes both editions; v0.11 is the reference.
+
+### The score floor on the 2nd edition (14 Dec, diagnostic only; not wired)
+Same rule as the 1st edition's amendment (`twin-check-325.md`), floor from the 2nd edition's own placed sheets:
+F = 0.1533 (highest wrong-cell score 0.148 on 139 sheets, 639 wrong cells); 7 of 139 true cells score under it (the
+1st-edition mosaic is patchier). Run `2026-12-14-ref-2nd`: of 310 placed sheets the twin confirms 73 and contradicts 0;
+of the 37 sent to a person it confirms 10 and contradicts 0. The four misfiles with S7 (Banteai Srei (W), Khong (W),
+Kralanh (W), Ya Li (E)) are silent, not confirmed. Six of the 10 confirmed routed sheets stop only on S12 (ticks vs
+catalogue): Muong Phalane (E), Tuyên-Quang (W) and (E), Luc-An-Chau (E), Dong-Hoi (E), Thanh-Ba (W). Whether the twin may
+clear an S12-only stop needs a test against the router's known harm sheets first.
