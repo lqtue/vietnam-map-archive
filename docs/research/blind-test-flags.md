@@ -49,3 +49,8 @@ with 3 points; 3 repeats landed 29, 40 and 69 m from the first click.
   clicking. It says nothing about sheets the check passes or cannot answer.
 
 Clicks and scores: `work/indochine-100k/blind-flags/` (`points.json`, `score.json`, `click-audit.json`).
+
+**Read with care (added after the score).** "River shift" and "Apart" above compare medians. Point by point:
+Attopeu (E) and Bô Kheo (E) are off the same way at all three points; Cheom Ksan (E) at two (the third is off 1.0 km
+east, 1.1 km north); Poste Deshayes (W) is off 3.9 km west, 2.1 km north-west and 2.0 km north-east, so its 60 m
+"agreement" is the middle point alone; Bô Kheo (W) also points three ways. No single shift corrects the last two.
