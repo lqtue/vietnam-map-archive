@@ -58,8 +58,9 @@ def draw():
 
 def queue(points=None):
     """The drawn order, plus the next spare of the same arm for each arm sheet left with fewer than 2 points."""
-    d = json.loads((W / "draw.json").read_text()); q = list(d["order"])
-    if points:
+    d = json.loads((W / "draw.json").read_text()); gone = set(d.get("removed", []))     # test A, stopped 14 Dec
+    q = [s for s in d["order"] if s not in gone]
+    if points and not gone:
         used = {"F": 0, "U": 0}; i = 0
         while i < len(q):
             v = points["sheets"].get(q[i], {})

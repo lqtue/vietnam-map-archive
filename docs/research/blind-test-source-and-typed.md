@@ -36,6 +36,14 @@ does not use them, so they stay in. The reader has seen those 14 before.
   early (they were on 6 Dec). More than a quarter of the repeats over 500 m apart voids the sitting.
 - Scored once, when Tuệ says the sitting is over. No look at any miss before that.
 
+## Amendment, 14 December 2026: test A stopped
+Tuệ's decision, after 4 flagged, 4 unflagged and 6 typed or twin sheets were finished, and before any miss
+was computed or looked at. Reason: test A has low power. If 30% of flagged and 8% of unflagged sheets are truly bad,
+it passes 40% of the time (25% against 10%: 20%; 40% against 5%: 78%). This should have been worked out when the rule
+was written. The 32 unclicked sheets of test A are off the queue (`draw.json`, `removed`) and no spares are used.
+**Test A: no verdict.** Its finished sheets keep their clicks and are reported beside, not tested. Test B is unchanged:
+same sheets, same order among themselves, same marks. Repeats stay at one per 9 finished sheets.
+
 ## What "blind" does not cover
 One reader, who knows the hypothesis of A and can see a sheet's margin if they look. Sketch sheets are harder to match,
 so a larger miss there mixes drawing error, placement error and click error; the test cannot separate them.
