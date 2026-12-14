@@ -311,6 +311,7 @@ export const vi: Record<string, string> = {
   'Clear place': 'Bỏ ghim địa điểm',
   'Place on the map': 'Địa điểm trên bản đồ',
   'Sheet opacity': 'Độ mờ của tờ bản đồ',
+  'No map here': 'Không có bản đồ ở đây',
   'This sheet': 'Bản đồ này',
   'Add a map layer to see its details.': 'Thêm lớp bản đồ để xem chi tiết.',
   'Holding library': 'Thư viện lưu giữ',

@@ -199,6 +199,24 @@
   // The layer on top of everything, sheet or series: a series on top covers the
   // sheets under it, so the bar names the series and the droplet fades it.
   $: topLayer = $layersStore.overlays.find((o) => o.visible) ?? $layersStore.overlays[0] ?? null;
+  // The opacity button and ↑/↓ act on the sheet the reader sees: the highest one that is
+  // switched on and on screen, not the top of the stack (owner, 14 Dec: hidden or out-of-view
+  // top sheets made the button do nothing). Null when no sheet is in view.
+  $: shownSheet = visibleOnScreen(sheetOverlays, $mapStore);
+  function visibleOnScreen(layers: typeof sheetOverlays, _camera: unknown) {
+    const away = new Set(sheetsOffView(_camera, layers));
+    return layers.find((o) => o.visible && !away.has(o.ref.mapId)) ?? null;
+  }
+  $: shownSheetMap = shownSheet
+    ? (mapList.find((m) => m.id === shownSheet?.ref.mapId) ?? null)
+    : null;
+  let opacityNote = '';
+  let opacityNoteTimer: ReturnType<typeof setTimeout> | undefined;
+  function noteOpacity(text: string) {
+    opacityNote = text;
+    clearTimeout(opacityNoteTimer);
+    opacityNoteTimer = setTimeout(() => (opacityNote = ''), 1400);
+  }
   $: topSeries = topLayer?.ref.kind === 'series' ? topLayer : null;
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
@@ -1010,7 +1028,8 @@
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
       const delta = e.key === 'ArrowUp' ? OPACITY_STEP : -OPACITY_STEP;
-      layersStore.setOpacity(top.id, top.opacity + delta);
+      const target = shownSheet ?? top;
+      layersStore.setOpacity(target.id, target.opacity + delta);
     }
   }
 
@@ -1430,8 +1449,18 @@
 
   <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
        the "Your location" tile of the quick-actions sheet. -->
-  {#if isMobile && topLayer && openDrawer === 'none'}
-    <ExploreOpacityButton layerId={topLayer.id} opacity={topLayer.opacity} />
+  {#if isMobile && sheetOverlays.length && openDrawer === 'none' && !dualPaneActive}
+    <ExploreOpacityButton
+      layerId={shownSheet?.id ?? null}
+      opacity={shownSheet?.opacity ?? 1}
+      name={shownSheetMap
+        ? [shownSheetMap.year, displayName(shownSheetMap)].filter(Boolean).join(' ')
+        : ''}
+      on:note={(e) => noteOpacity(e.detail)}
+    />
+  {/if}
+  {#if opacityNote}
+    <LinkCopiedPill label={opacityNote} />
   {/if}
   <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
        link only switches off its arrival behaviour (`auto`). -->

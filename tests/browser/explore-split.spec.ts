@@ -105,3 +105,28 @@ test.describe('split view rules, desktop', () => {
       .toBe('1959-do-thanh-sai-gon,1898-saigon-plan');
   });
 });
+
+test.describe('opacity button, phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('a tap says which map it faded', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => {
+      localStorage.setItem('vma-explore-tour-ack-v1', 'true');
+      localStorage.setItem('vma-explore-welcome-ack-v2', 'all');
+    });
+    await page.goto('/explore?map=1959-do-thanh-sai-gon');
+    const btn = page.locator('.opacity-btn');
+    await expect(btn).toBeVisible({ timeout: 30_000 });
+    await expect(btn).not.toHaveAttribute('aria-disabled', 'true', { timeout: 30_000 });
+    await btn.click();
+    await expect(page.getByRole('status').filter({ hasText: /1959 .* · 75%/ })).toBeVisible();
+  });
+
+  test('no button in split', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto('/explore?map=1959-do-thanh-sai-gon,1923-saigon-cholon&view=split');
+    await expect(page.locator('.dual-container.dual-active')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.opacity-btn')).toHaveCount(0);
+  });
+});

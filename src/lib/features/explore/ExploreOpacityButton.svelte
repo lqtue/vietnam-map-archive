@@ -7,15 +7,31 @@
 
   It writes through `layersStore.setOpacity`, the same call the Layers pane's
   slider makes, so the two always agree. The caller mounts it only on a phone,
-  only when a sheet is on the map, and not while a pane is open.
+  only when a sheet is on the map, not in split, and not while a pane is open. It drives the
+  highest sheet that is switched on and on screen (owner, 14 Dec), and says which after a tap.
 -->
 <script lang="ts">
+  import { createEventDispatcher } from 'svelte';
   import { t } from '$lib/core/i18n';
   import { layersStore } from '$lib/map/stores/layersStore';
 
-  /** The stack row (`OverlayLayer.id`) this button drives: the top sheet. */
-  export let layerId: string;
+  /** The stack row (`OverlayLayer.id`) this button drives: the sheet in view, or null when none is. */
+  export let layerId: string | null;
   export let opacity = 1;
+  /** "1923 Saigon – Cholon", for the short note after a tap. */
+  export let name = '';
+
+  const dispatch = createEventDispatcher<{ note: string }>();
+
+  function tap() {
+    if (!layerId) {
+      dispatch('note', $t('No map here'));
+      return;
+    }
+    const next = nextPreset(opacity);
+    layersStore.setOpacity(layerId, next);
+    dispatch('note', `${name ? `${name} · ` : ''}${Math.round(next * 100)}%`);
+  }
 
   const PRESETS = [1, 0.75, 0.5, 0.25];
 
@@ -33,9 +49,11 @@
 <button
   type="button"
   class="opacity-btn"
-  aria-label="{$t('Sheet opacity')} {pct}%"
-  title="{$t('Sheet opacity')} {pct}%"
-  on:click={() => layersStore.setOpacity(layerId, nextPreset(opacity))}
+  class:idle={!layerId}
+  aria-disabled={!layerId}
+  aria-label={layerId ? `${$t('Sheet opacity')} ${name} ${pct}%` : $t('No map here')}
+  title={layerId ? `${$t('Sheet opacity')} ${pct}%` : $t('No map here')}
+  on:click={tap}
 >
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
     <defs>
@@ -55,6 +73,10 @@
 </button>
 
 <style>
+  /* No sheet in view: greyed, still tappable so it can say why. */
+  .opacity-btn.idle {
+    opacity: 0.45;
+  }
   /* Fixed, because the tab row it clears is fixed too. `--tab-h` is the bar's
      height (MobileDrawerStack); `--measurement-bar-h` is the consent bar's,
      when it is showing. It stays under the drawer stack (z 60) so an open
