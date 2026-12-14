@@ -7,31 +7,12 @@
   detected; users can also click Next manually. Final step is a
   "Got it" exit with a "Don't show again" checkbox.
 -->
-<script lang="ts" context="module">
-  import { browser } from '$app/environment';
-  import { INK, inkAlpha } from '$lib/core/ink';
-  const STORAGE_KEY = 'vma-explore-tour-ack-v1';
-
-  export function shouldShowTour(): boolean {
-    if (!browser) return false;
-    try {
-      return localStorage.getItem(STORAGE_KEY) !== 'true';
-    } catch {
-      return false;
-    }
-  }
-  export function markTourAcked() {
-    if (!browser) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, 'true');
-    } catch {}
-  }
-</script>
-
 <script lang="ts">
   import { createEventDispatcher, onDestroy } from 'svelte';
   import { driver, type Driver } from 'driver.js';
   import 'driver.js/dist/driver.css';
+  import { INK, inkAlpha } from '$lib/core/ink';
+  import { markTourAcked } from './exploreTourAck';
   import { layersStore } from '$lib/map/stores/layersStore';
   import type { Readable } from 'svelte/store';
 
