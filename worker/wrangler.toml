@@ -12,6 +12,12 @@ routes = [
   { pattern = "iiif.maparchive.vn/basemap/*", zone_name = "maparchive.vn" }
 ]
 
+# IIIF Image API level 1 (crops stitched from the tile pyramid, 2 Mpx cap):
+# worker/src/iiifCrop.ts. Set here, not on the deploy command line, so a later
+# `npm run deploy:prod` cannot switch it off by leaving out a flag. PR #153.
+[env.production.vars]
+IIIF_LEVEL1 = "1"
+
 [[env.production.r2_buckets]]
 binding = "TILES"
 bucket_name = "vma-tiles"
