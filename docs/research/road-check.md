@@ -24,3 +24,17 @@ with most sheets where the two chessboard halves (3 km squares) both answer and 
 All four: roads run on all 556 live sheets, and each gets one of: both agree / they disagree / one only / neither. Any
 missed: roads are not used. Limits: roads were built, moved and straightened since the 1950s; a straight road says nothing
 along its length; the clicks have been seen before.
+
+## Result (15 December, scored once; `work/indochine-100k/river-check/road-score.json`): FAIL on mark 2, roads not used
+
+Tune: sheets whose two halves agree, of 33: dark 1, red 5-6, both 1. Chosen: red ink, wider roads.
+
+| Judge (114 sheets; 32 answered) | Got | Mark | Met |
+|---|---|---|---|
+| Roads moved 1,000 m, recovered within 150 m | 28 of 32 | 80% | yes |
+| Agrees with rivers within 150 m | 19 of 25 (76%) | 80% | **no** |
+| Good sheets (by clicks) answering over 600 m | 1 of 24 | at most 10% | yes |
+| Roads moved one half-sheet, answering within 600 m | 0 of 114 | at most 5% | yes |
+
+**After the score (not part of the test).** In all 6 disagreements the rivers were closer to the clicks. On the six sheets the
+river check flags, roads give no answer on 5; on Bô Kheo (E) they say 1.6 km east against the rivers' 0.6 km west.
