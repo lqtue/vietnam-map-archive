@@ -12,7 +12,7 @@ match. So the hand-drawn HTML app keeps **1.x–2.x**, the SvelteKit rewrite kee
 **3.x**, and everything after that continues from `v3.3` — the last number
 anyone wrote down.
 
-Versions 6.0, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5 and 7.6 are written out in full, because that is the
+Versions 6.0 and 7.0 to 7.7 are written out in full, because that is the
 architecture that exists today. Everything earlier is summarised; the detail is in `git log`,
 and most of it has been replaced.
 
@@ -24,6 +24,7 @@ Raw history: `git log --reverse --format='%ad %s' --date=short`.
 
 | Version | Date | In one line |
 |---|---|---|
+| [7.7](#77--december-2026) | Dec 2026 | A faster site: static pages, less start-up code, IIIF level 1 crops, cite a box, the catalogue on phones |
 | [7.6](#76--december-2026) | Dec 2026 | Explore rebuilt for phones (quick actions, year steps, Find maps here), share links carry the stack, short names and year slugs, a shorter home page |
 | [7.5](#75--october-2026) | Oct 2026 | Map genre, subjects, depicted state and scan role are independent |
 | [7.4](#74--september-2026) | Sept 2026 | A sheet is addressed by its name: `/catalog/plan-de-la-ville-de-saigon-1799`, with every uuid link still landing |
@@ -45,6 +46,44 @@ Raw history: `git log --reverse --format='%ad %s' --date=short`.
 | [1.0](#10--april-2025) | Apr 2025 | One `index.html` and a folder of scanned maps |
 
 ---
+
+## 7.7 — December 2026
+
+Live 2026-12-14: PRs #148 to #159, and the image Worker redeployed with IIIF level 1 on (version
+fdcadaa0; rollback bdecbcc0). No migrations. Speed numbers are from this Mac and noisy; Cloudflare
+real-visitor numbers are the judge.
+
+**Speed.** Sheet pages read in parallel behind a 5-minute edge cache (#149). The home page (#150)
+and the text pages (#152: about, changelog, research, blog, contribute, directory) are prerendered;
+#152 also restores Cloudflare visit counting, blocked on static pages since #150. Explore starts the
+opening sheet from the route load (#151) and loads less code at start (#155: 529 → 404 kB gzip on
+phones; palette, Vietnamese dictionary, tour, story player and others load on use).
+`scripts/check-startup-js.mjs` fails the build past 445 kB (Explore) or 135 kB (home). iPhone Safari
+shows the home strip's thumbnails (#148).
+
+**IIIF level 1.** The image Worker cuts any region from the tile pyramid it already holds (#153,
+switched on by #154): `/iiif/<id>/x,y,w,h/<size>/0/default.jpg`, capped at 2 Mpx (`maxArea`).
+Every one of the 1,532 maps in use has a full pyramid; the 61 archived 1:25k sheets have none.
+Viewer tiles do not change.
+
+**Explore (#156).** Cite a box: right-click (desktop) or Share → "Cite a box on this sheet", drag,
+and get a crop link on the map's uuid (never its slug), a citation line (maker, title and date, box,
+holder, sheet page, link, access date; missing parts left out) and a link back to the spot. Share
+is the one entry for both. Split view holds exactly two sheets, one year bar per half, Left/Right
+rows with a swap button. The opacity button acts on the top map in view and says which; it is off
+in split.
+
+**Catalogue (#157, #158).** One-line title on every screen, Explore's search, filter and two-handle
+timeline, and on phones Explore's Browse all rows (a tap opens the sheet page). Browse collections
+is four tabs: Series, Area, Region, Held by. `/api/search` returns `short_name`. Phone page 11,646 →
+5,611 px. Loading cues site-wide: a top bar after 150 ms, skeleton rows, a spinner on the scan, a
+busy Retry.
+
+**Old tabs (#159).** `kit.version.pollInterval` 5 min; once a new version is out, the next in-app
+link loads the page whole.
+
+Checks at merge: `npm run check` 0/0, 562 pure tests, 60 browser tests against the built site, CI
+green; live checks after each deploy.
 
 ## 7.6 — December 2026
 

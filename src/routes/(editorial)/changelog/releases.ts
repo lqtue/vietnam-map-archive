@@ -40,6 +40,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '7.7',
+    date: '2026-12-14',
+    headline: 'Faster, and every detail citable',
+    changes: [
+      'Pages open sooner: the front page and the text pages are ready-made files, sheet pages fetch in parallel, and the map loads less code before the first old map appears.',
+      'Draw a box on a sheet to cite it: you get a link to exactly that piece of the scan and a citation line with maker, title, date, holder and the day you looked.',
+      'Any piece of a scan can now be fetched by its box, at any size up to the full scan, so other tools and papers can point at it directly.',
+      'Side by side shows exactly two maps, each with its own year arrows. The opacity button changes the map you are looking at and says which.',
+      'On a phone the catalogue lists maps the way the map does: a picture, the year, a short name. Collections sit behind four tabs.',
+      'A tab left open picks up a new version of the site the next time you follow a link.',
+    ],
+    current: true,
+  },
+  {
     version: '7.6',
     date: '2026-12-13',
     headline: 'A map that works on a phone',
@@ -51,7 +65,6 @@ export const releases: Release[] = [
       'The front page starts with a city: pick Saigon, Hà Nội or Huế, then a year. It is half as long as before.',
       'Thinner lines, no yellow on hover, and one set of page names in the menu, the footer and the search window.',
     ],
-    current: true,
   },
   {
     version: '7.5',
