@@ -249,16 +249,17 @@ test.describe('desktop', () => {
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('the Cite a box tile in quick actions starts the drag and ends in the panel', async ({
+  test('Share, then Cite a box on this sheet, starts the drag and ends in the panel', async ({
     page,
   }) => {
     test.setTimeout(120_000);
     await open(page);
     await page.getByRole('button', { name: /Tap to see quick actions/ }).click();
-    const tile = page.getByRole('button', { name: 'Cite a box' });
-    await expect(tile).toBeVisible();
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/phone-1-quick.png` });
-    await tile.click();
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
+    const choice = page.getByRole('button', { name: 'Cite a box on this sheet' });
+    await expect(choice).toBeVisible();
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/phone-1-share-menu.png` });
+    await choice.click();
     await expect(page.locator('[data-cite-select]')).toBeVisible();
     await expect(page.getByText('Drag a box on the sheet.', { exact: true })).toBeVisible();
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/phone-2-select.png` });

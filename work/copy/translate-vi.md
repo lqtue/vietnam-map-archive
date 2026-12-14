@@ -693,7 +693,8 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Your location | Vị trí của bạn |
 | Traced | Đã số hóa |
 | Copy link to this box | Sao chép liên kết đến khung này |
-| Cite a box | Trích dẫn một khung |
+| Share this view | Chia sẻ khung nhìn này |
+| Cite a box on this sheet | Trích dẫn một khung trên bản đồ này |
 | Cite this box | Trích dẫn khung này |
 | Drag a box on the sheet. Esc cancels. | Kéo một khung trên bản đồ. Nhấn Esc để hủy. |
 | Drag a box on the sheet. | Kéo một khung trên bản đồ. |

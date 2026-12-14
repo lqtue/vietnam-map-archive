@@ -61,7 +61,8 @@
   import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
   import ExploreCiteBox from './ExploreCiteBox.svelte';
-  import { requestCiteBox } from '$lib/map/stores/citeBoxStore';
+  import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
+  import ShareChoice from './ShareChoice.svelte';
   import { createExploreInspection } from './exploreInspection';
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
@@ -753,6 +754,11 @@
   let linkCopied = false;
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => clearTimeout(copiedTimer));
+  /** Share opens a two-choice menu: this view, or a box on the sheet (phone quick tile and desktop button). */
+  let shareMenuOpen = false;
+  function openShareMenu() {
+    shareMenuOpen = true;
+  }
   async function shareView(given?: { url: string; title: string }) {
     const site = 'Vietnam Map Archive';
     const url = given?.url ?? location.href;
@@ -800,7 +806,6 @@
       you: $t('You'),
       locate: $t('Your location'),
       share: $t('Share'),
-      cite: $t('Cite a box'),
       saved: $t('Saved maps'),
     },
     signedIn: !!userId,
@@ -839,9 +844,7 @@
       });
     },
     locate: locateMe,
-    share: () => void shareView(),
-    cite: () => requestCiteBox(),
-    canCite: sheetOverlays.some((o) => o.ref.kind === 'historical'),
+    share: openShareMenu,
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
@@ -1303,12 +1306,20 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      {#if shareMenuOpen}
+        <ShareChoice
+          citeAvailable={$citeBoxAvailable && sheetOverlays.some((o) => o.ref.kind === 'historical')}
+          on:share={() => void shareView()}
+          on:cite={() => requestCiteBox()}
+          on:close={() => (shareMenuOpen = false)}
+        />
+      {/if}
       {#if linkCopied}
         <LinkCopiedPill label={$t('Link copied')} />
       {/if}
       {#if !isMobile}
         <!-- Desktop: Share, Your location and the year bar sit at the foot of the map (owner, 13 Dec). -->
-        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={() => void shareView()} />
+        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={openShareMenu} />
         <ExploreMapButton
           bottom
           row={0}

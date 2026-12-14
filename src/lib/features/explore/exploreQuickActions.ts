@@ -30,7 +30,6 @@ export interface QuickLabels {
   you: string;
   locate: string;
   share: string;
-  cite: string;
   saved: string;
 }
 
@@ -52,12 +51,8 @@ export interface QuickActionContext {
   /** Fit the top sheet to the screen; the default view when none is open. */
   wholeMap: () => void;
   locate: () => void;
-  /** Hand the current link to the phone's share sheet, or copy it. */
+  /** Open the Share choice: this view, or a box on the sheet. */
   share: () => void;
-  /** Drag a box on the top sheet and get a link to that part of its scan. */
-  cite: () => void;
-  /** A catalogued sheet is in the stack, so there is a scan to box. */
-  canCite: boolean;
   /** A reader is signed in: the Saved maps tile (their hearts) shows. */
   signedIn: boolean;
 }
@@ -131,7 +126,6 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
         },
         // The View group already holds four tiles, so Share sits here.
         { id: 'share', label: l.share, icon: 'share', run: c.share },
-        { id: 'cite', label: l.cite, icon: 'crop', disabled: !c.canCite, run: c.cite },
         ...(c.signedIn
           ? [{ id: 'saved', label: l.saved, icon: 'heart' as const, run: () => c.browse('saved') }]
           : []),
