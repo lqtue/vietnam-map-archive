@@ -389,3 +389,32 @@ The area check in `tests/catalog-series.spec.ts` compares the server-rendered
 map lists with anonymous `/api/search?area=`, checks draft exclusion, sitemap
 links and unknown-area 404s, and verifies that the catalog link initializes
 the province filter with the same count after hydration. These are read-only.
+
+## Start-up JavaScript budget
+
+`npm run build` ends with `scripts/check-startup-js.mjs` (CI's `verify` job runs it through the
+build). For each page it sums the gzipped size of every chunk the browser must fetch before the page
+can draw: the two SvelteKit entry files, the route's layout and page nodes, and everything those
+import statically, walked through the Vite manifest. A dynamic `import()` is not counted, which is
+the point: code that loads on use stays out of the number. For `/explore` the warped-map layer
+(`@allmaps/openlayers`) is added by name, because the first sheet awaits it.
+
+| Page | Measured 2026-12-14 | Budget | Before the work |
+|---|---|---|---|
+| `/explore` (phone, up to the first tile) | 403.9 kB | 445 kB | 528.7 kB |
+| `/` (home) | 121.9 kB | 135 kB | 133.3 kB |
+
+Units are gzip, 1 kB = 1024 bytes. A budget is the measure plus about 10%. When the build fails,
+the output lists the largest chunks on the way to first draw and which chunk imported each; the fix
+is almost always to load the new code on use (`import()` behind the click, key or condition that
+needs it). If code truly belongs at start-up, raise `budgetKb` in `scripts/check-startup-js.mjs` in
+the same PR and say why in the PR text. The check does not time anything; it does not replace
+looking at a real phone trace after a large change.
+
+What loads on use today (2026-12-14): the command palette (the first ⌘K, `/`, nav search or seeded
+field; off `/explore` it also arrives in an idle moment), the Vietnamese dictionary (only for a
+Vietnamese page, `loadDictionary` in the root `+layout.ts`; the server registers it in
+`hooks.server.ts`), the guided tour and its coachmark library, the Archive basemap's vector-tile
+code (first time Archive is shown), the legend point editor, the story player, the press panel, the
+legend-point and footprint layers, and the phone's Browse, Layers and Info panes (first time a drawer
+opens or a `?series=` link needs one). Desktop loads the two rails at once, in parallel with the map.

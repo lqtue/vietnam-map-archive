@@ -2,11 +2,21 @@ import { createServerClient } from '@supabase/ssr';
 import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
 import { error, redirect, type Handle } from '@sveltejs/kit';
 import type { Database } from '$lib/data/supabase/types';
-import { LOCALE_COOKIE, isLocale, localeFromPath, stripLocale } from '$lib/core/i18n';
+import {
+  LOCALE_COOKIE,
+  isLocale,
+  localeFromPath,
+  registerDictionary,
+  stripLocale,
+} from '$lib/core/i18n';
+import { vi } from '$lib/core/i18n/vi';
 import { resolveScanMode } from '$lib/core/scanModes';
 import { resolveAdminTab, resolveExploreMode } from '$lib/core/routeModes';
 import { CANONICAL_HOST } from '$lib/core/site';
 import { exploreHeadHints } from '$lib/features/explore/exploreFeatured';
+
+// Server-rendered Vietnamese needs its dictionary at once; the browser fetches it on demand.
+registerDictionary('vi', vi);
 
 /** Retired route paths → their replacements (301, query string preserved). */
 const LEGACY_REDIRECTS: Record<string, string> = {

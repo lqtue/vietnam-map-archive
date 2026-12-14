@@ -314,6 +314,7 @@ export const vi: Record<string, string> = {
   'Clear place': 'Bỏ ghim địa điểm',
   'Place on the map': 'Địa điểm trên bản đồ',
   'Sheet opacity': 'Độ mờ của tờ bản đồ',
+  'No map here': 'Không có bản đồ ở đây',
   'This sheet': 'Bản đồ này',
   'Add a map layer to see its details.': 'Thêm lớp bản đồ để xem chi tiết.',
   'Holding library': 'Thư viện lưu giữ',
@@ -599,4 +600,39 @@ export const vi: Record<string, string> = {
     'Tên bạn được giữ trên những gì bạn thêm, và tất cả sẽ được công bố mở.',
   '{N} sheets are public and {D} are drafts. The archive holds {H} of the {T} sheets in its {S} surveys.':
     '{N} tờ đã công khai và {D} tờ còn là bản nháp. Kho lưu giữ {H} trong {T} tờ của {S} bộ khảo sát.',
+  'Copy link to this box': 'Sao chép liên kết đến khung này',
+  'Share this view': 'Chia sẻ khung nhìn này',
+  'Swap sides': 'Đổi bên',
+  Swap: 'Đổi bên',
+  Left: 'Trái',
+  Right: 'Phải',
+  Upper: 'Trên',
+  Lower: 'Dưới',
+  'Cite a box on this sheet': 'Trích dẫn một khung trên bản đồ này',
+  'Cite this box': 'Trích dẫn khung này',
+  'Drag a box on the sheet. Esc cancels.': 'Kéo một khung trên bản đồ. Nhấn Esc để hủy.',
+  'Drag a box on the sheet.': 'Kéo một khung trên bản đồ.',
+  'Link to this box': 'Liên kết đến khung này',
+  'Open this place in Explore': 'Mở nơi này trong Khám phá',
+  'The box as text': 'Khung dưới dạng văn bản',
+  'Cite as': 'Trích dẫn',
+  detail: 'chi tiết',
+  'Original held by': 'Bản gốc lưu tại',
+  Accessed: 'Truy cập ngày',
+  Copy: 'Sao chép',
+  'The boxed part of the scan': 'Phần bản quét trong khung',
+  'The box ran past the edge of the scan and was cut there.':
+    'Khung vượt ra ngoài mép bản quét và đã bị cắt tại đó.',
+  'Put a sheet on the map first, then drag a box on it.':
+    'Hãy đặt một bản đồ lên trước, rồi kéo một khung trên đó.',
+  'This sheet is not placed on the map, so a box on it cannot be found.':
+    'Bản đồ này chưa được đặt lên bản đồ nền, nên không thể xác định khung trên đó.',
+  'The sheet is still loading. Try again in a moment.':
+    'Bản đồ vẫn đang tải. Hãy thử lại sau giây lát.',
+  'Crop links are only available for scans held by Vietnam Map Archive.':
+    'Liên kết cắt chỉ có cho các bản quét do Vietnam Map Archive lưu giữ.',
+  'That box is outside the sheet. Drag it over the scan.':
+    'Khung nằm ngoài bản đồ. Hãy kéo nó lên trên bản quét.',
+  'That box is too small to cite. Drag a larger one.':
+    'Khung quá nhỏ để trích dẫn. Hãy kéo khung lớn hơn.',
 };

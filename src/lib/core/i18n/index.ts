@@ -1,12 +1,31 @@
 import { derived, get, writable } from 'svelte/store';
-import { vi } from './vi';
 import { CATALOG_AREAS } from '../catalogAreas';
 
 export type Locale = 'en' | 'vi';
 
 export const LOCALE_COOKIE = 'vma-lang';
 
-const DICTS: Record<Locale, Record<string, string>> = { en: {}, vi };
+/**
+ * English is the source text, so its dictionary is empty. Vietnamese is about 33 kB of source that
+ * an English reader never needs: the server registers it once at start (`hooks.server.ts`), and
+ * the browser fetches it only when the locale is Vietnamese (`loadDictionary`, awaited by the root
+ * layout's `load`, so the first paint is already translated).
+ */
+const DICTS: Record<Locale, Record<string, string>> = { en: {}, vi: {} };
+
+/** Counts dictionaries registered, so `t` recomputes when one arrives after the locale was set. */
+const dictionaryCount = writable(0);
+
+export function registerDictionary(l: Locale, dict: Record<string, string>): void {
+  DICTS[l] = dict;
+  dictionaryCount.update((n) => n + 1);
+}
+
+/** Fetch a locale's dictionary if it is not held yet. English has none to fetch. */
+export async function loadDictionary(l: Locale): Promise<void> {
+  if (l !== 'vi' || Object.keys(DICTS.vi).length) return;
+  registerDictionary('vi', (await import('./vi')).vi);
+}
 
 /**
  * The chosen locale. Two states, not three — English is the source, Vietnamese
@@ -44,8 +63,8 @@ function translate(l: Locale, en: string, vars?: TVars): string {
  * translation — `npm run i18n:check` lists those.
  */
 export const t = derived(
-  locale,
-  ($l) =>
+  [locale, dictionaryCount],
+  ([$l]) =>
     (en: string, vars?: TVars): string =>
       translate($l, en, vars)
 );

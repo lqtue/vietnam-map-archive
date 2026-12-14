@@ -12,8 +12,8 @@ import Style from 'ol/style/Style';
 import Text from 'ol/style/Text';
 import Fill from 'ol/style/Fill';
 import Stroke from 'ol/style/Stroke';
+import Collection from 'ol/Collection';
 import type BaseLayer from 'ol/layer/Base';
-import { buildPmtilesBasemapLayer, buildPmtilesRegionLayer } from './basemapStyle';
 
 export const DEFAULT_ANNOTATION_COLOR = INK.blue;
 
@@ -63,14 +63,34 @@ function buildVnClaimsLayer(): VectorLayer<VectorSource> {
 
 function buildStreetsGroup(visible: boolean): LayerGroup {
   // Optional regional archive; OpenStreetMap supplies the default global coverage.
-  return new LayerGroup({
+  const group = new LayerGroup({
     visible,
     properties: { name: 'g-archive', base: true },
     zIndex: 0,
+  });
+  // The vector-tile reader, the PMTiles client and the decompressor (about 40 kB) are fetched
+  // the first time the Archive basemap is shown, not with every map page that owns the group.
+  let filled = false;
+  const fill = async () => {
+    if (filled) return;
+    filled = true;
+    const { buildPmtilesBasemapLayer, buildPmtilesRegionLayer } = await import('./basemapStyle');
     // Two archives, one style: the wide thin one below z8, the Vietnam one above
     // it. Their zoom ranges do not overlap, so only one draws at any zoom.
-    layers: [buildPmtilesRegionLayer(true), buildPmtilesBasemapLayer(true), buildVnClaimsLayer()],
-  });
+    group.setLayers(
+      new Collection<BaseLayer>([
+        buildPmtilesRegionLayer(true),
+        buildPmtilesBasemapLayer(true),
+        buildVnClaimsLayer(),
+      ])
+    );
+  };
+  if (visible) void fill();
+  else
+    group.on('change:visible', () => {
+      if (group.getVisible()) void fill();
+    });
+  return group;
 }
 
 export const BASEMAP_DEFS: BasemapDefinition[] = [

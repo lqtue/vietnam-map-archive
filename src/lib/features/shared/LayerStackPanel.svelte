@@ -5,6 +5,7 @@
   import { getShellContext } from '$lib/map/shell/context';
   import { flip } from 'svelte/animate';
   import { createLayerFocus } from '$lib/map/shell/layerFocus';
+  import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
   import LayerInspector from './LayerInspector.svelte';
   import LayerActionsMenu from './LayerActionsMenu.svelte';
   import SeriesLayerFolder from './SeriesLayerFolder.svelte';
@@ -92,9 +93,14 @@
         )
     );
   }
+  // Split holds exactly two sheets: the list shows those two, left or upper first.
   $: rows = state.overlays
     .map((o, i) => ({ o, i }))
-    .filter(({ o }) => matchesFilter(o.ref, shown, mapList, matchingSeriesCounts));
+    .filter(
+      ({ o, i }) =>
+        (!isSideBySide || i < 2) && matchesFilter(o.ref, shown, mapList, matchingSeriesCounts)
+    );
+  $: sideLabels = phone ? [$t('Upper'), $t('Lower')] : [$t('Left'), $t('Right')];
 
   $: yearByMapId = (() => {
     const m = new Map<string, number | string>();
@@ -139,6 +145,11 @@
     }, 1000);
     announcement = `${name} moved to position ${to + 1} of ${state.overlays.length}.`;
   }
+  /** Split: the two sheets change sides. The address follows the stack (ExplorePage writes it). */
+  function swapSides() {
+    if (state.overlays.length < 2) return;
+    layersStore.reorderOverlay(1, 0);
+  }
   function reorderOneStep(id: string, direction: -1 | 1) {
     const index = state.overlays.findIndex((layer) => layer.id === id);
     const target = state.overlays[index + direction];
@@ -166,6 +177,16 @@
     <div class="lsp-sub">
       {$t('Hold and drag the three dots to reorder · tap for layer actions')}
     </div>
+  {/if}
+
+  {#if isSideBySide && state.overlays.length >= 2}
+    <button
+      type="button"
+      class="btn is-sm is-ghost lsp-swap"
+      aria-label={$t('Swap sides')}
+      title={$t('Swap sides')}
+      on:click={swapSides}><span aria-hidden="true">⇄</span> {$t('Swap')}</button
+    >
   {/if}
 
   {#if state.overlays.length === 0 && phone}
@@ -197,13 +218,13 @@
                 <span
                   class="badge-chip is-sm lsp-pane"
                   class:chip-blue={i === 0}
-                  class:chip-orange={i === 1}>{i === 0 ? 'Top' : 'Bottom'}</span
+                  class:chip-orange={i === 1}>{sideLabels[i]}</span
                 >
               {/if}
               {#if yearByMapId.get(o.ref.mapId) != null}
                 <span class="lsp-year">{yearByMapId.get(o.ref.mapId)}</span>
               {/if}
-              {#if lean && o.ref.kind === 'historical' && o.id !== topId}
+              {#if lean && o.ref.kind === 'historical' && o.id !== topId && !isSideBySide}
                 <button
                   type="button"
                   class="lsp-name is-raise"
@@ -260,11 +281,13 @@
 
               <LayerActionsMenu
                 name={o.ref.name ?? 'layer'}
-                drag={{ id: o.id, onDrag: (id) => (draggedId = id), onMove: moveLayer }}
+                drag={isSideBySide
+                  ? null
+                  : { id: o.id, onDrag: (id) => (draggedId = id), onMove: moveLayer }}
                 on:reorder={(event) => reorderOneStep(o.id, event.detail.direction)}
                 removable
-                canUp={i > 0}
-                canDown={i < state.overlays.length - 1}
+                canUp={!isSideBySide && i > 0}
+                canDown={!isSideBySide && i < state.overlays.length - 1}
                 traced={tracedIds && o.ref.kind === 'historical'
                   ? tracedIds.includes(o.ref.mapId)
                   : null}
@@ -280,11 +303,13 @@
                   })}
                 on:info={() => inspect(o.ref, 'info')}
                 on:legend={() => inspect(o.ref, 'legend')}
+                cite={$citeBoxAvailable && o.ref.kind === 'historical'}
+                on:cite={() => requestCiteBox(o.ref.mapId)}
                 on:remove={() => layersStore.removeOverlay(o.id)}
               />
             </div>
 
-            {#if !phone}<div class="lsp-bottom">
+            {#if !phone && !isSideBySide}<div class="lsp-bottom">
                 <input
                   class="lsp-range"
                   type="range"
@@ -371,6 +396,12 @@
     color: var(--sb-text-muted);
     margin: 0 0 0.4rem;
   }
+  .lsp-swap {
+    align-self: flex-end;
+    margin: 0.25rem 0.75rem 0 auto;
+    display: block;
+  }
+
   .lsp-list {
     list-style: none;
     margin: 0;

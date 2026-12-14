@@ -3,7 +3,7 @@
   import favicon from '$lib/assets/favicon.svg';
   import { afterNavigate, invalidate } from '$app/navigation';
   import { env } from '$env/dynamic/public';
-  import { onMount } from 'svelte';
+  import { onMount, type ComponentType } from 'svelte';
   import { writable } from 'svelte/store';
   import { createSupabaseBrowserClient } from '$lib/data/supabase/client';
   import { setSupabaseContext } from '$lib/data/supabase/context';
@@ -17,13 +17,18 @@
     teardownMeasurement,
     trackMeasurementPage,
   } from '$lib/data/measurement';
-  import CommandPalette from '$lib/features/shared/CommandPalette.svelte';
   import MeasurementConsent from '$lib/features/shared/MeasurementConsent.svelte';
   import NavProgress from '$lib/ui/NavProgress.svelte';
   import { resolveMeasurementActor } from '$lib/features/shared/measurementLifecycle';
-  import { openPalette, isPaletteShortcut, isTypingTarget } from '$lib/core/utils/commandPalette';
+  import {
+    openPalette,
+    paletteOpen,
+    isPaletteShortcut,
+    isTypingTarget,
+  } from '$lib/core/utils/commandPalette';
   import { page } from '$app/stores';
   import {
+    loadDictionary,
     locale,
     localeForAddress,
     isLocalizedPath,
@@ -47,6 +52,8 @@
   let mounted = false;
   $: locale.set(mounted ? localeForAddress($page.url.pathname) : data.locale);
   $: if (mounted) document.documentElement.lang = $locale;
+  // A move into Vietnamese after load (the language toggle, a link to /vi): the strings follow.
+  $: if (mounted && $locale === 'vi') void loadDictionary('vi');
 
   /**
    * Canonical and hreflang for every page in both route groups, computed once
@@ -170,6 +177,24 @@
       });
   }
 
+  // The palette is fetched the first time it is asked for (⌘K, "/", the nav button, a seeded
+  // field) rather than with every page. It opens itself on mount when the store is already set.
+  let Palette: ComponentType | null = null;
+  let paletteLoad: Promise<void> | null = null;
+  function loadPalette() {
+    paletteLoad ??= import('$lib/features/shared/CommandPalette.svelte').then((m) => {
+      Palette = m.default as unknown as ComponentType;
+    });
+  }
+  $: if ($paletteOpen) loadPalette();
+  // Off the map page the code is a few kB, so it arrives in a quiet moment and ⌘K is instant. On
+  // /explore the first sheet comes first: there it waits for the reader to ask.
+  function loadPaletteWhenIdle() {
+    if ($page.url.pathname.replace(/^\/vi/, '') === '/explore') return;
+    const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 2000));
+    idle(loadPalette);
+  }
+
   /** ⌘K / Ctrl+K anywhere; "/" only when the visitor is not already typing. */
   function onWindowKeydown(e: KeyboardEvent) {
     if (isPaletteShortcut(e)) {
@@ -199,6 +224,7 @@
     // smoke suite waits on this rather than on a timeout.
     document.documentElement.dataset.hydrated = 'true';
     mounted = true;
+    loadPaletteWhenIdle();
     consentedToMeasurement = getMeasurementConsent();
     privacySignal =
       navigator.doNotTrack === '1' ||
@@ -278,4 +304,4 @@
   on:choice={onMeasurementChoice}
 />
 
-<CommandPalette {role} {signedIn} />
+<svelte:component this={Palette} {role} {signedIn} />

@@ -6,11 +6,10 @@
 -->
 <script lang="ts">
   import { t } from '$lib/core/i18n';
-  import { createEventDispatcher, onDestroy } from 'svelte';
+  import { createEventDispatcher, onDestroy, type ComponentType } from 'svelte';
   import { get } from 'svelte/store';
   import { legendRevision, invalidateLegend } from '$lib/data/maps/legendRevision';
   import LegendTable from './LegendTable.svelte';
-  import LegendEntryEditor from './LegendEntryEditor.svelte';
   import {
     accuracyBbox,
     applyDraft,
@@ -26,6 +25,14 @@
   /** Same zoom a label hit lands at — `LABEL_ZOOM` in explore/exploreUrl.ts,
    *  which this shared panel can't import (feature isolation). */
   const LABEL_ZOOM = 17;
+
+  /* The point editor (it carries the drawing tools) is for people who can edit; everyone else
+     never fetches it. */
+  let LegendEntryEditor: ComponentType | null = null;
+  async function loadEditor() {
+    LegendEntryEditor = (await import('./LegendEntryEditor.svelte'))
+      .default as unknown as ComponentType;
+  }
 
   const dispatch = createEventDispatcher<{
     toggleLegendPoints: void;
@@ -160,6 +167,7 @@
       : [];
 
   $: editing = canEdit && !savingDrafts ? legendRows.find((p) => p.n === selectedN && p.id) : null;
+  $: if (editing && !LegendEntryEditor) void loadEditor();
   const placed = (p: LegendPoint) => p.lng != null && p.lat != null;
 
   function selectRow(p: LegendPoint) {
@@ -253,7 +261,8 @@
     <svelte:fragment slot="extra" let:row={p}>
       {#if editing && editing.n === p.n && editing.id}
         {#key `${mapId}:${editing.id}`}
-          <LegendEntryEditor
+          <svelte:component
+            this={LegendEntryEditor}
             entry={{ ...editing, id: editing.id }}
             draft={drafts[editing.id] ?? null}
             on:draft={(event) => keepDraft(event.detail)}

@@ -3,6 +3,7 @@
   import { toLonLat } from 'ol/proj';
   import { getShellContext } from '$lib/map/shell/context';
   import { layersStore } from '$lib/map/stores/layersStore';
+  import { requestCiteBox } from '$lib/map/stores/citeBoxStore';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchSeriesSheets, fetchMapsByIds } from '$lib/data/maps/service';
   import type { MapListItem } from '$lib/data/maps/types';
@@ -23,6 +24,8 @@
   let failure = false;
   let request = 0;
   let copied: 'idle' | 'done' | 'failed' = 'idle';
+  /** A sheet sits in the stack, so there is a scan to box. */
+  $: hasTopSheet = $layersStore.overlays.some((o) => o.ref.kind === 'historical');
   let menu: HTMLElement;
   let previousFocus: HTMLElement | null = null;
   function close() {
@@ -49,6 +52,11 @@
   function findHere() {
     if (!position) return;
     dispatch('findHere', { lng: position.lng, lat: position.lat });
+    close();
+  }
+  /** Hands the top sheet to the box picker, which takes the drag from here. */
+  function citeBox() {
+    requestCiteBox();
     close();
   }
   async function open(event: MouseEvent) {
@@ -168,6 +176,11 @@
             : $t('Copy lat, lon')}
       </button>
     </div>
+    {#if hasTopSheet}
+      <div class="actions">
+        <button class="btn is-sm" on:click={citeBox}>{$t('Copy link to this box')}</button>
+      </div>
+    {/if}
   </section>
 {/if}
 
