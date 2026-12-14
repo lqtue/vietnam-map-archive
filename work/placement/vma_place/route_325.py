@@ -13,7 +13,7 @@ from . import reasons
 from .record import Run
 from .series import load
 
-COMPONENT, VERSION = "route-325", "0.5.0"      # 0.3: twin witness; 0.4: one reason vocabulary; 0.5: frame from the sheet's own evidence
+COMPONENT, VERSION = "route-325", "0.6.0"      # 0.3: twin witness; 0.4: one reason vocabulary; 0.5: frame from the sheet's own evidence; 0.6: twin score floor
 from .paths import MW, W
 P = load("indochine-100k-1st")
 
@@ -138,6 +138,7 @@ TYPED = json.loads(TYPED_F.read_text())["sheets"] if TYPED_F.exists() else {}
 TYPED_ODD_F = W / "km-type-odd-325/score.json"                  # docs/research/type-odd-325.md: frame values typed by a person
 TYPED_ODD = json.loads(TYPED_ODD_F.read_text())["sheets"] if TYPED_ODD_F.exists() else {}
 
+TWIN_FLOOR = 0.0788
 TWIN_F = W / "twin-check-325.json"                                # docs/research/cell-rule-corpus.md: twin witness
 
 def twin_verdict(s):
@@ -152,9 +153,11 @@ def twin_verdict(s):
     sc = {k: v["score"] for k, v in r["cands"].items() if v["score"] is not None}
     key = f"{ci},{cj}"
     nb = [f"{a},{b}" for a in (ci - 1, ci, ci + 1) for b in (cj - 1, cj, cj + 1) if (a, b) != (ci, cj) and abs(a) <= 1 and abs(b) <= 1]
-    if key not in sc or any(k not in sc for k in nb): return "silent"
-    if all(sc[key] > sc[k] for k in nb): return "confirm"
-    return "contradict" if any(sc[k] > sc[key] for k in nb) else "silent"
+    nbs = [k for k in nb if k in sc]; own = sc.get(key)
+    # score floor (docs/research/twin-check-325.md, amendment 14 Dec): F = highest wrong-cell score on development sheets + 0.005
+    if own is not None and own >= TWIN_FLOOR and len(nbs) >= 5 and all(own > sc[k] for k in nbs): return "confirm"
+    if any(sc[k] >= TWIN_FLOOR and (own is None or sc[k] > own) for k in nbs): return "contradict"
+    return "silent"
 
 def checks(s, ok, med_ppk):
     sig = []

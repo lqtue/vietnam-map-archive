@@ -148,3 +148,15 @@ If the lowest true-cell score on the development sheets is below F, report how m
 Pnom Koulen (E) (truth: misfiled 75 km; must not be confirmed); plants: on every sheet with a twin, each scored neighbour
 in turn treated as the catalogue cell. **Pass:** 0 plants confirmed, 0 misfiled sheets confirmed, at least 8 of 16
 confirmed. **Kill:** any plant or misfiled sheet confirmed.
+
+### Result (14 Dec, scored once)
+- Floor F = 0.0788 (highest wrong-cell score 0.0738 on 118 development sheets, 670 wrong cells, + 0.005). Lowest true-cell
+  score on those sheets 0.113: none under F.
+- The 16 typed-cell sheets: **11 confirmed**, 5 silent (3 have no 2nd-edition cover on their own cell, 2 have fewer than
+  5 scored neighbours). None contradicted.
+- Kralanh (W), Pnom Koulen (E): silent (no 2nd-edition cover on the catalogue cell; no neighbour above F). Not confirmed.
+- Plants: 1,142 wrong cells tried, **0 confirmed**. Only 172 of them could have been confirmed (the rest have fewer than
+  5 scored neighbours inside the 3x3 window and are silent by construction); 0 of 172, one-sided 95% bound 1.7% per plant.
+- **Verdict: pass, as development** (the 16 sheets' scores were seen before the rule was written).
+- Run `2026-12-14-twin-floor-1st` (route-325 0.6.0): same 188 placed and 30 to a person, same frames; 11 sheets move
+  from "typed cell" to "twin cell". Placed without typing: 165 (150 print + 15 twin); typed: 23 (5 cells + 18 frames).
