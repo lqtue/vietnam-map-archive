@@ -55,3 +55,14 @@ Settings from the tune half: detail 2, blur 4, clear 1.1.
   reading of pictures, not a measurement: no score changes. Overlays: `work/indochine-100k/river-check/overlays/`.
 
 Not wired into any run.
+
+**Tuệ looked (14 Dec): point 2 on Pha Bo (E) is a wrong match.** No registered score changes.
+
+## Click audit (rule, written before it is run)
+**Question.** Can the river check catch a wrong click without a person?
+- For each blind click, the same match in a 12 km square centred on the point (settings above) gives the local offset.
+  **Suspect:** the click's error vector and the local offset differ by more than 600 m. No answer: unknown.
+- **Development**, not a test: these sheets and clicks have been seen.
+- **To be worth using:** on sheets the clicks put within 300 m, at most 5% of answered points suspect; and with a wrong
+  click planted (today's position moved 1.5 km, random direction), at least 80% of answered points suspect.
+- Reported beside, never replacing a score: each "over 600 m" sheet with its suspect points left out.
