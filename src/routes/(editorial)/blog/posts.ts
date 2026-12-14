@@ -31,6 +31,45 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'faster-on-phones-citable-2026-12',
+    title: 'December: Faster on Phones, and Every Detail Can Be Cited',
+    date: '2026-12-14',
+    category: 'update',
+    excerpt:
+      'The map viewer and the catalogue were rebuilt for phones, any box on a sheet can now be cited with its own link, two sheets sit side by side, and pages load with less code. Có bản tiếng Việt ở cuối bài.',
+    content: `
+<figure>
+<a href="/images/blog/december-2026.webp"><img src="/images/blog/december-2026.webp" alt="Three phone screens (map viewer, quick actions, catalogue) beside a cited box on a sheet and two sheets side by side" loading="lazy" width="1600" height="900" /></a>
+<figcaption><strong>New in December 2026.</strong> The phone screens are from an emulated iPhone. The citation card is shortened: the real one also gives the crop link and the access date.</figcaption>
+</figure>
+
+<h2>On a phone</h2>
+<p>Explore now opens on the 1959 plan of Saigon. A bar names the sheet on top, and its arrows step through other maps of the same place by year. One button opens the quick actions, a set of tiles for layers, search and sharing. The catalogue uses the same rows and the same search as Explore, with thumbnails, and the page is about half as long as before.</p>
+
+<h2>Cite a box</h2>
+<p>Draw a box on any sheet that is placed on the map (right-click on a computer, or Share on a phone). You get a link to that crop, a citation line with the maker, title, date, box, holding institution and sheet page, and a link back to the same spot. The crop address follows level 1 of the IIIF Image API, so other tools can ask for the same region. Sheets we no longer serve have no crops.</p>
+
+<h2>Two sheets side by side</h2>
+<p>The split view holds two sheets, each with its own year bar. A swap button exchanges them.</p>
+
+<h2>Faster</h2>
+<p>The home page and the text pages are now built ahead of time. Sheet pages are cached for five minutes. Explore loads about a fifth less code before it shows the first old map. That is a measure of code, not of seconds: we will judge speed by what real visitors see over the coming weeks.</p>
+<p>The full list is in the <a href="/changelog">changelog</a>.</p>
+
+<h2 lang="vi">Tiếng Việt</h2>
+<figure>
+<a href="/images/blog/december-2026-vi.webp"><img src="/images/blog/december-2026-vi.webp" alt="Ba màn hình điện thoại (xem bản đồ, thao tác nhanh, danh mục) bên cạnh một khung trích dẫn và hai tờ bản đồ đặt cạnh nhau" loading="lazy" width="1600" height="900" /></a>
+<figcaption lang="vi"><strong>Mới trong tháng 12/2026.</strong> Màn hình điện thoại chụp từ iPhone giả lập. Thẻ trích dẫn đã được rút gọn: bản thật còn có liên kết đến vùng cắt và ngày truy cập.</figcaption>
+</figure>
+<div lang="vi">
+<p><strong>Trên điện thoại.</strong> Trang Khám phá mở sẵn bản đồ Sài Gòn năm 1959. Một thanh ghi tên tờ đang xem, hai mũi tên chuyển sang các bản đồ khác của cùng địa điểm theo năm. Một nút mở bảng thao tác nhanh. Trang danh mục dùng chung kiểu dòng và ô tìm kiếm với trang Khám phá, có ảnh thu nhỏ, và ngắn đi khoảng một nửa.</p>
+<p><strong>Trích dẫn một khung.</strong> Kéo một khung trên bất kỳ tờ nào đã đặt lên bản đồ. Bạn nhận được liên kết đến vùng cắt, một dòng trích dẫn (tác giả, tên, năm, khung, nơi lưu giữ, trang của tờ) và liên kết quay lại đúng chỗ đó. Địa chỉ vùng cắt theo chuẩn IIIF Image API mức 1.</p>
+<p><strong>Hai tờ cạnh nhau.</strong> Chế độ chia đôi giữ hai tờ, mỗi tờ có thanh năm riêng.</p>
+<p><strong>Nhanh hơn.</strong> Trang chủ và các trang chữ được dựng sẵn. Trang Khám phá tải ít hơn khoảng một phần năm mã trước khi hiện bản đồ cũ đầu tiên. Đó là số đo về mã, chưa phải số giây: chúng tôi sẽ đánh giá tốc độ qua trải nghiệm thật của người dùng trong vài tuần tới.</p>
+</div>
+		`,
+  },
+  {
     slug: 'khanh-hoi-three-of-seven-2026-12',
     title: 'Khánh Hội, Back to 1882: Three of Seven Steps Had an Independent Source',
     date: '2026-12-01',
