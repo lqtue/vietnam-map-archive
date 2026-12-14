@@ -171,10 +171,10 @@ Before the grid placement, a blind test drew 20 sheets from the 155 first-editio
 
 ## S11 The first edition in the pipeline's stages
 
-The step-and-check chart and the sheet flow of the first edition (reference run `2026-12-14-frame-own-1st`) are kept as
+The step-and-check chart and the sheet flow of the first edition (reference run `2026-12-14-corpus-c`) are kept as
 code in `work/placement/ARCHITECTURE.md` §3.2-3.3: 218 sheets in the run; corner check stops 1, frame checks 16, cell
-checks 1 (Oudong (E), whose print contradicts the catalogue); the print confirms the cell of 150, the twin 4; 46 go to
-the typing page, of which 34 are placed from typed values and 12 stop at the cell checks. Each frame is computed from the
+checks 1 (Oudong (E), whose print contradicts the catalogue); the print confirms the cell of 150, the twin 15; 35 go to
+the typing page, of which 23 are placed from typed values and 12 stop at the cell checks. Each frame is computed from the
 sheet's own evidence (confirmed cell or typed values); every placed frame equals the published one.
 
 ## S12 One cell rule for both editions

@@ -113,7 +113,7 @@ flowchart LR
   class P per
 ```
 
-**1st edition** (reference run `2026-12-14-frame-own-1st`, route-325 0.5.0, development)
+**1st edition** (reference run `2026-12-14-corpus-c`, route-325 0.6.0, development)
 
 ```mermaid
 flowchart LR
@@ -127,13 +127,13 @@ flowchart LR
   B3 --> D3{"Cell checks"}
   D3 -->|pass| B4["Place the sheet"]
   D3 -->|"print contradicts: 1"| Q
-  D3 -->|"print silent, twin confirms: 4"| B4
-  D3 -->|"cell not read: 46"| T["Typing page"]
+  D3 -->|"print silent, twin confirms: 15"| B4
+  D3 -->|"cell not read: 35"| T["Typing page"]
   T --> D4{"Cell checks on typed values"}
-  D4 -->|"pass: 34"| B5["Place the sheet"]
+  D4 -->|"pass: 23"| B5["Place the sheet"]
   D4 -->|"stop: 12"| Q
-  B4 --> OK1(["Placed automatically: 154"])
-  B5 --> OK2(["Placed from typed values: 34"])
+  B4 --> OK1(["Placed automatically: 165"])
+  B5 --> OK2(["Placed from typed values: 23"])
   classDef step fill:#dbe8f6,stroke:#3c6e9f
   classDef chk fill:#fff2cc,stroke:#b08900
   classDef out fill:#d9ead3,stroke:#38761d
@@ -173,16 +173,16 @@ Stopped: frame checks,To a person,21
 Stopped: cell checks,To a person,15
 ```
 
-**1st edition** (reference run `2026-12-14-frame-own-1st`, development)
+**1st edition** (reference run `2026-12-14-corpus-c`, development)
 
 ```mermaid
 sankey-beta
-Sheets in the run,Placed automatically,154
-Sheets in the run,Typing page,46
+Sheets in the run,Placed automatically,165
+Sheets in the run,Typing page,35
 Sheets in the run,Stopped: corner check,1
 Sheets in the run,Stopped: frame checks,16
 Sheets in the run,Stopped: cell checks,1
-Typing page,Placed from typed values,34
+Typing page,Placed from typed values,23
 Typing page,Stopped: cell checks,12
 Stopped: corner check,To a person,1
 Stopped: frame checks,To a person,16
@@ -202,8 +202,8 @@ Som (W)). Routing is keyed by sheet id since route-561 0.5.0: two sheets are tit
 625-662.5 km (2b6b8fad) sits between Phnom Penh (E) and Prey Veng (E), so it is Prey Veng (W) with a wrong title (its cell
 is confirmed; a title error for the holder). 311 placed, 37 to a person, 348 in all (plus 12 drafts = 360).
 
-**1st edition** (reference run `2026-12-14-frame-own-1st`, development): of 218 sheets in the run, 154 are placed automatically (150 by the print,
-4 where the 2nd-edition twin confirms a cell the print could not read) and 34 from typed values (16 cells, 18 frames of
+**1st edition** (reference run `2026-12-14-corpus-c`, development): of 218 sheets in the run, 165 are placed automatically (150 by the print,
+15 where the 2nd-edition twin confirms a cell the print could not read) and 23 from typed values (5 cells, 18 frames of
 odd sheets); 30 go to a person: 1 at the corner check, 16 at the frame checks, 1 at the cell checks
 (Oudong (E): its print contradicts the catalogue) and 12 at the cell checks on typed values (11 contradict the catalogue or the frame, 1 prints no labels). The 11: 3 half-sheet pairs
 exchanged in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in
@@ -287,12 +287,18 @@ each job. Colab sometimes fails on this network (IPv6 broken): fetches and Colab
 | Edition | Reference run | Placed | To a person | Gate | Evidence |
 |---|---|---|---|---|---|
 | 2nd | `2026-12-14-ref-2nd` | 311 automatically | 37 + 12 drafts | pass | tested parts: tick reader (fresh), diagram reader, corner detector; router and run are development (cut-offs by nested CV; "harm" is mostly disagreement with the operator) |
-| 1st | `2026-12-14-frame-own-1st` | 154 automatically + 34 from typed values | 30 | pass | development: every sheet was used to build something; harm test fixed first but can only judge corners; frames all equal the published ones |
+| 1st | `2026-12-14-corpus-c` | 165 automatically + 23 from typed values | 30 | pass | development: every sheet was used to build something; harm test fixed first but can only judge corners; frames all equal the published ones |
 
 **What is and is not tested on the ground.** The blind ground tests (about 200 m median per sheet) scored the published
 placements, not these runs. On the 2nd edition the run agrees with the published placement within 50 m on every tested
 sheet; on the 1st, the harm test compared the two on blind points. A blind ground test of both reference runs on fresh
 sheets is the next test. Review round 6 (`docs/paper-placement/review-2026-12-14-r6/`) also asks for a second person.
+
+**The current run on the blind points (14 Dec, development; `docs/research/blind-pipeline-output.md`).** Machine-placed
+sheets: 2nd edition 199 m median (25 sheets), 1st 153 m (46); counting the sheets the reader could not score as over
+600 m, both miss the 20% mark. Bad sheets are placed with no flag. Fresh tests of the printed source note as a flag, and
+of the typed and twin-placed 1st-edition sheets, are drawn and not yet clicked
+(`docs/research/blind-test-source-and-typed.md`).
 
 Catalogue errors for the holder: 17 (7 2nd-edition misfiles; 1 2nd-edition title error, Prey Veng (W) catalogued as Phnom
 Penh (W); 3 exchanged 1st-edition half pairs; Kralanh (E) and (W), Pnom Koulen (E)) plus 1 misprint (Thakhek). Draft:
