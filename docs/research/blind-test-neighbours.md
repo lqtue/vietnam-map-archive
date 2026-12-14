@@ -34,3 +34,26 @@ where it is in place, the flagged sheet's join is wrong as it stands. A move nee
 
 ## Limits
 One reader, who knows these are neighbours of flagged sheets. Three points cannot describe a warped sheet.
+
+## Result (15 December 2026, scored once)
+**All four are over 600 m off.** All 12 clicks in; 3 repeats landed 18, 141 and 217 m from the first click; the sitting
+stands.
+
+| Neighbour | Median miss | Median offset (east, north) | Points within 400 m of the flagged offset | Reading | Predicted |
+|---|---|---|---|---|---|
+| Ban Keng Say (E) | 1,230 m | -1,223, -83 | 2 of 3 | same shift | same shift |
+| Attopeu (W) | 1,202 m | -1,199, -88 | 1 of 3 | off, another way | same shift |
+| Srépok (E) | 3,367 m | -3,313, 605 | 0 of 3 | off, another way | same shift |
+| Bô Kham (W) | 791 m | -26, -561 | 0 of 3 | off, another way | not the same |
+
+- Attopeu (W)'s median offset is 274 m from Attopeu (E)'s and all three points lie 0.8-1.3 km west, but only one is
+  within 400 m, so by the rule it is not "same shift".
+- A good river join did not predict a shared shift: Srépok (E) joined Bô Kheo (E) to 75 m.
+- Looked at after the score (by the assistant, not a test; `river-check/look/srepok-e.jpg`): on Srépok (E)'s southern
+  river (H. Tioba) today's line lies about 3 km east of the drawn one and follows it when moved by the clicks; the main
+  river in the north fits roughly as placed. The sheet is wrong by different amounts in different parts. The river check
+  answers neither as placed nor with the water moved.
+
+**Beside, counted after the fact** (development): in the two random 2nd-edition samples (`blind-561`, `blind-print`),
+sheets printed with no ground survey were over 600 m in 5 of 17 (median miss 315 m); sheets with a ground survey in 1 of
+32 (176 m).
