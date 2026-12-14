@@ -56,11 +56,15 @@ error, not a code-review catch.
   UI-only.
 - **The default basemap uses OpenStreetMap tiles.** Regional PMTiles on `tiles.maparchive.vn` remain an optional Archive base — see
   `docs/guides/architecture.md` §Map libraries before changing a URL, a zoom range or a build key.
+- **Start-up JavaScript has a budget** (`scripts/check-startup-js.mjs`, run by `npm run build`;
+  `docs/guides/testing.md` §Start-up JavaScript budget). A static import of a panel, editor, tour or
+  dictionary into `/explore` or the root layout counts against it; load such code with `import()` at
+  the action that needs it.
 - **`@allmaps/openlayers` is loaded on demand** — one runtime importer, `createWarpedLayer` in
   `map/shell/warpedOverlay.ts`, which is why it is `async`. Keep any new importer type-only or
   151 kB goes back in front of /explore's first paint.
-- **Command palette** is mounted once by the root layout: `features/shared/CommandPalette.svelte`,
-  ⌘K, searching pages · maps · places · labels through `/api/search`.
+- **Command palette** is mounted once by the root layout, fetched on first use:
+  `features/shared/CommandPalette.svelte`, ⌘K, searching pages · maps · places · labels through `/api/search`.
 
 Code shared across the story lifecycle (markers, playback state, point ops) lives in
 `src/lib/features/stories/shared/`. All app modes except the IIIF-canvas contribute tools share

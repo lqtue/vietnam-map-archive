@@ -11,7 +11,7 @@
   Deeplinks bypass the welcome modal entirely.
 -->
 <script lang="ts">
-  import { onMount, onDestroy, tick } from 'svelte';
+  import { onMount, onDestroy, tick, type ComponentType } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
@@ -48,24 +48,15 @@
   import MapWorkspace from '$lib/map/shell/MapWorkspace.svelte';
   import DualMapPane from '$lib/map/shell/DualMapPane.svelte';
   import GpsTracker from '$lib/map/shell/GpsTracker.svelte';
-  import StoryMarkers from '$lib/features/stories/shared/StoryMarkers.svelte';
-  import LegendPointsLayer from '$lib/features/shared/LegendPointsLayer.svelte';
   import { pairedSheets } from '$lib/core/sheetPairs';
   import FocusPulse from '$lib/features/explore/FocusPulse.svelte';
   import GpsDot from '$lib/features/explore/GpsDot.svelte';
-  import FootprintsLayer from '$lib/features/shared/FootprintsLayer.svelte';
-  import PressPanel from '$lib/features/explore/PressPanel.svelte';
-  import StoryPlayback from '$lib/features/stories/shared/StoryPlayback.svelte';
-  import LayerStackPanel from '$lib/features/shared/LayerStackPanel.svelte';
 
-  import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
   import ExploreCiteBox from './ExploreCiteBox.svelte';
   import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
   import ShareChoice from './ShareChoice.svelte';
   import { createExploreInspection } from './exploreInspection';
-  import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
-  import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
   import PlaceMarkPill from '$lib/features/explore/PlaceMarkPill.svelte';
@@ -83,7 +74,7 @@
     placeKey,
     sheetBbox,
   } from '$lib/features/explore/placeMaps';
-  import ExploreTour, { shouldShowTour } from '$lib/features/explore/ExploreTour.svelte';
+  import { shouldShowTour } from '$lib/features/explore/exploreTourAck';
   import type { MapListItem } from '$lib/data/maps/types';
   import {
     SAIGON_CENTER,
@@ -703,6 +694,7 @@
     if (pane === 'browse') sidebarTab = 'all';
     openDrawer = pane;
     if (!part) return;
+    await loadPanes();
     await tick();
     await new Promise((done) => setTimeout(done, 300));
     const el = document.querySelector<HTMLElement>(`[data-tour="${pane}-mobile"] ${part.selector}`);
@@ -1077,6 +1069,89 @@
     activeStory = null;
   }
 
+  // ── Code fetched when it is first needed ───────────────────────
+  // Everything below is off the path to the first sheet being drawn. Each piece is imported the
+  // first time the page would show it; until then `this={null}` renders nothing.
+  const asComponent = (m: { default: unknown }) => m.default as ComponentType;
+  let SidebarRail: ComponentType | null = null;
+  let InspectorRail: ComponentType | null = null;
+  let BrowsePane: ComponentType | null = null;
+  let LayersPane: ComponentType | null = null;
+  let railsLoad: Promise<void> | null = null;
+  let panesLoad: Promise<void> | null = null;
+  /** The desktop rails: on screen from the first frame, so asked for at once. */
+  function loadRails(): Promise<void> {
+    return (railsLoad ??= Promise.all([
+      import('$lib/features/explore/ExploreSidebar.svelte'),
+      import('$lib/features/explore/ExploreRightSidebar.svelte'),
+    ]).then(([left, right]) => {
+      SidebarRail = asComponent(left);
+      InspectorRail = asComponent(right);
+    }));
+  }
+  /** The phone's three panes: hidden under the map until a drawer opens (or a link needs one). */
+  function loadPanes(): Promise<void> {
+    return (panesLoad ??= Promise.all([
+      import('$lib/features/explore/ExploreBrowsePanel.svelte'),
+      import('$lib/features/explore/ExploreRightSidebar.svelte'),
+      import('$lib/features/shared/LayerStackPanel.svelte'),
+    ]).then(([browse, inspector, layers]) => {
+      BrowsePane = asComponent(browse);
+      InspectorRail = asComponent(inspector);
+      LayersPane = asComponent(layers);
+    }));
+  }
+  // `?series=` is applied by the Browse pane when it mounts, so a link that carries one needs it now.
+  $: if (mounted && !isMobile) void loadRails();
+  $: if (mounted && isMobile && (openDrawer !== 'none' || paramSeries)) void loadPanes();
+
+  let TourGuide: ComponentType | null = null;
+  let StoryLayer: ComponentType | null = null;
+  let StoryMarkersLayer: ComponentType | null = null;
+  let PressCard: ComponentType | null = null;
+  let LegendPins: ComponentType | null = null;
+  let FootprintsOverlay: ComponentType | null = null;
+  const loads: Record<string, Promise<void>> = {};
+  /** Run `fetch` once per `key`: the first ask starts it, later asks share it. */
+  function once(key: string, fetch: () => Promise<void>): void {
+    loads[key] ??= fetch();
+  }
+  function loadTour() {
+    once('tour', async () => {
+      TourGuide = asComponent(await import('$lib/features/explore/ExploreTour.svelte'));
+    });
+  }
+  function loadStory() {
+    once('story', async () => {
+      const [playback, markers] = await Promise.all([
+        import('$lib/features/stories/shared/StoryPlayback.svelte'),
+        import('$lib/features/stories/shared/StoryMarkers.svelte'),
+      ]);
+      StoryLayer = asComponent(playback);
+      StoryMarkersLayer = asComponent(markers);
+    });
+  }
+  function loadPress() {
+    once('press', async () => {
+      PressCard = asComponent(await import('$lib/features/explore/PressPanel.svelte'));
+    });
+  }
+  function loadLegendPins() {
+    once('legend-pins', async () => {
+      LegendPins = asComponent(await import('$lib/features/shared/LegendPointsLayer.svelte'));
+    });
+  }
+  function loadFootprints() {
+    once('footprints', async () => {
+      FootprintsOverlay = asComponent(await import('$lib/features/shared/FootprintsLayer.svelte'));
+    });
+  }
+  $: if (tourOpen || tourPending) loadTour();
+  $: if (activeStory) loadStory();
+  $: if (pressFor) loadPress();
+  $: if (showLegendPoints) loadLegendPins();
+  $: if (vectorMapIds.length) loadFootprints();
+
   onMount(async () => {
     mounted = true;
     // MapShell has already put the link's `#@lat,lng,zoomz` camera in the store
@@ -1130,7 +1205,8 @@
     bind:openDrawer
   >
     <svelte:fragment slot="sidebar">
-      <ExploreSidebar
+      <svelte:component
+        this={SidebarRail}
         {search}
         {viewMode}
         {mapList}
@@ -1171,7 +1247,8 @@
     </svelte:fragment>
 
     <svelte:fragment slot="right-sidebar">
-      <ExploreRightSidebar
+      <svelte:component
+        this={InspectorRail}
         placeMarked={!!placeMark}
         on:clearPlace={clearPlace}
         {viewMode}
@@ -1207,7 +1284,8 @@
 
     <svelte:fragment slot="mobile-layers">
       <div class="mobile-pane" data-tour="layers-mobile">
-        <LayerStackPanel
+        <svelte:component
+          this={LayersPane}
           phone
           inspectionInRail={true}
           {viewMode}
@@ -1225,7 +1303,8 @@
 
     <svelte:fragment slot="mobile-controls">
       <div class="mobile-pane" data-tour="controls-mobile">
-        <ExploreRightSidebar
+        <svelte:component
+          this={InspectorRail}
           embedded
           placeMarked={!!placeMark}
           on:clearPlace={clearPlace}
@@ -1264,7 +1343,8 @@
 
     <svelte:fragment slot="mobile-browse">
       <div class="mobile-pane" data-tour="browse-mobile">
-        <ExploreBrowsePanel
+        <svelte:component
+          this={BrowsePane}
           {search}
           showFilters={true}
           compact={false}
@@ -1310,7 +1390,7 @@
         on:error={handleGpsError}
       />
       {#each legendSheets as sheet (sheet.id)}
-        <LegendPointsLayer mapId={sheet.id} enabled={showLegendPoints} />
+        <svelte:component this={LegendPins} mapId={sheet.id} enabled={showLegendPoints} />
       {/each}
       <GpsDot position={userPosition} />
       <FocusPulse point={focusPoint} />
@@ -1318,13 +1398,15 @@
       {#if placeMark}
         <PlaceMarkPill label={placeMark.label} on:clear={clearPlace} />
       {/if}
-      <FootprintsLayer mapIds={vectorMapIds} />
+      <svelte:component this={FootprintsOverlay} mapIds={vectorMapIds} />
       {#if activeStory}
-        <StoryMarkers
+        <svelte:component
+          this={StoryMarkersLayer}
           points={activeStory.points}
           currentIndex={activeStoryProgress?.currentPointIndex ?? 0}
         />
-        <StoryPlayback
+        <svelte:component
+          this={StoryLayer}
           story={activeStory}
           progress={activeStoryProgress}
           on:navigatePoint={handleNavigatePoint}
@@ -1439,7 +1521,8 @@
       {#if gpsError}
         <div class="gps-error" role="alert">{gpsError}</div>
       {/if}
-      <PressPanel
+      <svelte:component
+        this={PressCard}
         q={pressFor?.q ?? null}
         year={pressFor?.year ?? null}
         on:close={() => (pressFor = null)}
@@ -1470,7 +1553,8 @@
     on:allow={(e) => chooseLocation(e.detail.asked)}
     on:skip={(e) => chooseShowAll(e.detail.quiet)}
   />
-  <ExploreTour
+  <svelte:component
+    this={TourGuide}
     open={tourOpen}
     {mapStore}
     {layerStore}
