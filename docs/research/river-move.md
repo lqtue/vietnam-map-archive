@@ -23,3 +23,19 @@ judged on the sheets it moves.
 The check's settings were chosen on click agreement (the tune half is left out of A); on the Vietnam held half it was
 already seen that the answer lies 89 m from the clicks against 119 m for no move, so A is development, not a fresh test.
 Three policies are tried. Local matches are noisy (about 8% off by over 600 m).
+
+## Result (14 December, scored once; `work/indochine-100k/river-check/move.json`): no policy supported
+
+556 sheets, 417 answered, 884 neighbour pairs, 731 edges with a river match on both sides.
+
+| | Move all (402) | Over 300 m (12) | Over 600 m (6) | Mark |
+|---|---|---|---|---|
+| Clicked sheets judged | 85 | 3 | 1 | 25 for a verdict |
+| Median miss, now -> moved | 173 -> 151 | 558 -> 177 | 610 -> 199 | falls by 30 m or more |
+| Better / worse by over 50 m | 21 / 10 | 3 / 0 | 1 / 0 | 2 to 1 |
+| Neighbour pairs opening over 300 m | 37 (4%) | 35 (4%) | 16 (2%) | at most 5% |
+| Edges with rivers over 300 m apart, now -> moved (all 731) | 217 -> 218 | 217 -> 222 | 217 -> 221 | does not rise |
+| River mismatch on the moved sheets' edges, median | 135 -> 121 | 345 -> 441 | 488 -> 1,211 | reported |
+
+Move all misses A (22 m gain, 30 needed) and C (by one edge). The large movers get better inside, on very few clicked
+sheets, and worse at their edges. The local edge matches are noisy: 30% of edges already read over 300 m apart.
