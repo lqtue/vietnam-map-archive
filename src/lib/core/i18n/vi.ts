@@ -599,6 +599,7 @@ export const vi: Record<string, string> = {
   'Copy link to this box': 'Sao chép liên kết đến khung này',
   'Share this view': 'Chia sẻ khung nhìn này',
   'Swap sides': 'Đổi bên',
+  Swap: 'Đổi bên',
   Left: 'Trái',
   Right: 'Phải',
   Upper: 'Trên',

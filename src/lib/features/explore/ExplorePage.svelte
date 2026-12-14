@@ -442,6 +442,14 @@
    * (right by default); with one sheet up, it goes to the empty right side.
    */
   let splitSide: 'left' | 'right' = 'right';
+  // Entering split with three or more sheets up keeps the top two; the rest go, so the
+  // layer list and the screen agree (two sides, two sheets).
+  $: if (viewMode === 'dual' && sheetOverlays.length > 2) trimToTwo();
+  function trimToTwo() {
+    for (const extra of sheetOverlays.slice(2)) layersStore.removeOverlayByMapId(extra.ref.mapId);
+    // The link that brought three sheets is applied by now; write the two that stay.
+    void tick().then(() => syncStack());
+  }
   function addSheetFromPick(map: MapListItem): boolean {
     if (viewMode !== 'dual' || sheetOverlays.length === 0) return addMapOverlay(map);
     const ref = toHistoricalRef(map);

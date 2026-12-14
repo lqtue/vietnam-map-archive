@@ -59,3 +59,49 @@ test.describe('split view, desktop', () => {
     expect(new URL(page.url()).searchParams.get('view')).toBe('split');
   });
 });
+
+test.describe('split view rules, desktop', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('vma-explore-tour-ack-v1', 'true');
+      localStorage.setItem('vma-explore-welcome-ack-v2', 'all');
+    });
+  });
+  const mapParam = (page: Page) => new URL(page.url()).searchParams.get('map');
+
+  test('three sheets in a split link: the top two stay, the third goes', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(
+      '/explore?map=1959-do-thanh-sai-gon,1923-saigon-cholon,1898-saigon-plan&view=split'
+    );
+    await expect(page.locator('.dual-container.dual-active')).toBeVisible();
+    await expect
+      .poll(() => mapParam(page), { timeout: 20_000 })
+      .toBe('1959-do-thanh-sai-gon,1923-saigon-cholon');
+  });
+
+  test('the right bar shows the name, not a few letters', async ({ page }) => {
+    test.setTimeout(120_000);
+    await open(page);
+    const bars = page.getByRole('group', { name: 'Sheet on the map' });
+    const boxes = await Promise.all([bars.nth(0).boundingBox(), bars.nth(1).boundingBox()]);
+    const right = boxes[0]!.x > boxes[1]!.x ? bars.nth(0) : bars.nth(1);
+    const title = right.locator('.title');
+    const cut = await title.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+    expect(cut, 'the right bar clips "Saigon - Cholon"').toBe(false);
+  });
+
+  test('a map picked in split replaces the side last used (right by default)', async ({ page }) => {
+    test.setTimeout(120_000);
+    await open(page);
+    await page.getByRole('tab', { name: 'All' }).click();
+    await page.getByRole('searchbox', { name: /Search maps/ }).fill('Saigon Plan 1898');
+    const add = page.getByRole('button', { name: 'Add Saigon Plan to the map' }).first();
+    await expect(add).toBeVisible({ timeout: 20_000 });
+    await add.click();
+    await expect
+      .poll(() => mapParam(page), { timeout: 20_000 })
+      .toBe('1959-do-thanh-sai-gon,1898-saigon-plan');
+  });
+});

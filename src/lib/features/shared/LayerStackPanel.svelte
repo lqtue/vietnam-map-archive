@@ -180,7 +180,13 @@
   {/if}
 
   {#if isSideBySide && state.overlays.length >= 2}
-    <button type="button" class="btn lsp-swap" on:click={swapSides}>{$t('Swap sides')}</button>
+    <button
+      type="button"
+      class="btn is-sm is-ghost lsp-swap"
+      aria-label={$t('Swap sides')}
+      title={$t('Swap sides')}
+      on:click={swapSides}><span aria-hidden="true">⇄</span> {$t('Swap')}</button
+    >
   {/if}
 
   {#if state.overlays.length === 0 && phone}
@@ -391,7 +397,9 @@
     margin: 0 0 0.4rem;
   }
   .lsp-swap {
-    margin: 0.5rem 0.75rem 0;
+    align-self: flex-end;
+    margin: 0.25rem 0.75rem 0 auto;
+    display: block;
   }
 
   .lsp-list {

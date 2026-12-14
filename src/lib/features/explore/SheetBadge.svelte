@@ -45,7 +45,12 @@
 </script>
 
 {#if seriesName}
-  <div class="badge-row" class:bottom class:half-left={half === 'left'}>
+  <div
+    class="badge-row"
+    class:bottom
+    class:half-left={half === 'left'}
+    class:half-right={half === 'right'}
+  >
     <div class="badge" role="group" aria-label={$t('Series on the map')}>
       <button
         type="button"
@@ -60,7 +65,12 @@
     </div>
   </div>
 {:else if map}
-  <div class="badge-row" class:bottom class:half-left={half === 'left'}>
+  <div
+    class="badge-row"
+    class:bottom
+    class:half-left={half === 'left'}
+    class:half-right={half === 'right'}
+  >
     <div class="badge" role="group" aria-label={$t('Sheet on the map')}>
       {#if !known || previous || next}
         <button
@@ -125,6 +135,12 @@
   .badge-row.half-left {
     left: 0.75rem;
     right: calc(50% + 0.75rem);
+  }
+  /* The right bar lives in the right pane: it spans that pane, clear of the share and locate
+     buttons on its right edge, so a name is not cut to a few letters. */
+  .badge-row.half-right {
+    left: 0.75rem;
+    right: 3.75rem;
   }
   .badge {
     pointer-events: auto;
