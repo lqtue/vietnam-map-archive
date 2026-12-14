@@ -30,3 +30,15 @@ their typed cell (that count read the typed frame); 211 neighbour pairs with a 1
 - Answer the best candidate if its score is at least F, beats every other scored one and at least 5 others are scored.
 - **Pass:** 0 wrong and at least 6 of 12 right. **Kill:** any wrong answer. The twin's 2 answers are reported beside.
 - These 12 have served twice before, so this is development, not a fresh test. Wiring into a run needs Tuệ's yes.
+
+## Result of stage 1 (14 Dec, scored once; `work/indochine-100k/edge-join-325.json`): KILL
+
+| Held half (30 pairs) | Got | Needed |
+|---|---|---|
+| True join ranks first of 21 | 14 | 24 |
+| True score above the floor (0.256) | 4 | 15 |
+| False scores above the floor | 2 of 600 | at most 3 |
+
+Settings from the tune half: strip 100-400 m, smoothing 2, both inks (true join first 12 of 30; the eight settings gave
+5 to 12). Held medians: true 0.159, false 0.079. So there is a signal (first 14 of 30 where chance gives about 1.4) but
+it is far too weak to place a sheet. **Stage 2 not run.** Why it is weak was not examined.
