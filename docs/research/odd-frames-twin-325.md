@@ -19,3 +19,12 @@ it beats every other scored candidate, and at least 5 other candidates are score
 
 **Truth.** The typed frame (fillers 8 of 8 in that sitting). **Pass:** 0 wrong answers and at least 6 of 12 right.
 **Kill:** any wrong answer. Each wrong candidate the rule rejects is a plant; report how many were scored.
+
+## Result (14 Dec, scored once; `work/indochine-100k/odd-frames-twin-325.json`)
+- **2 answers, both right:** Ban-Poung (cell -5,2) and Van Trinh (4,0) equal the typed frames; scores 0.243 and 0.582,
+  each against 7 other scored cells. **0 wrong.**
+- **10 silent, all for want of a name match.** Seven have no 2nd-edition sheet of that name (Cua-Sot, Hon-Gio, Tuy-Hoa,
+  Cap Pak-Loung, Poulo-Gambir, Hon-Vat, Ma-Li-Po: islands, capes and a border sheet). Three match only 2nd-edition
+  sheets that are themselves sent to a person (Savannakhet, Ha-Lang (W), Keng Kabao), which the rule excluded.
+- **Verdict: FAIL on coverage (2 of 12, bar 6), safe (0 wrong).** Not wired in. Using routed 2nd-edition sheets as hints
+  would be a change after the result and could reach at most 5 of 12; a place-name gazetteer would be the next prior.
