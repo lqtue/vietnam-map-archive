@@ -111,7 +111,7 @@
     <div slot="actions">
       <a class="btn is-lg is-primary" href={contributeHref}>{$t('Submit a map')}</a>
     </div>
-    <!-- A phone's hero is one line: the title, this, and the link above. -->
+    <!-- The hero is one line on every screen: the title, this, and the link above. -->
     {#if mapCount}<span class="hero-count"
         >{$t('{N} maps', { N: formatCount(mapCount, $locale) })}</span
       >{/if}
@@ -254,7 +254,9 @@
   }
 
   .hero-count {
-    display: none;
+    display: inline-flex;
+    color: var(--sb-text-meta);
+    font-size: var(--text-sm);
   }
 
   /* Phones. The title block is one line (title, count, the submit link); the find row under the nav
@@ -263,11 +265,6 @@
     .content {
       gap: 0.6rem;
       padding: 0 0.75rem 1rem;
-    }
-    .hero-count {
-      display: inline-flex;
-      color: var(--sb-text-meta);
-      font-size: var(--text-sm);
     }
   }
 </style>

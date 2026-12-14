@@ -73,52 +73,60 @@
    PHONES — the title block is one line
    ========================================
    Title, the count, and the submit link as small print: the search field and the
-   first rows have to be on the first screen (`catalog.css` is the only place that
+   first rows have to be on the first screen, on phones and desktop alike (`catalog.css` is the only place that
    reaches into PageHero for this; the eyebrow and the sentence are still in the
    HTML, just not drawn). */
-@media (max-width: 900px) {
+.catalog-page .editorial-hero {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+.catalog-page .editorial-hero .hero-inner {
+  max-width: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+}
+.catalog-page .editorial-hero .label-chip,
+.catalog-page .editorial-hero .hero-sub {
+  display: none;
+}
+.catalog-page .editorial-hero .hero-title {
+  order: 1;
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.catalog-page .editorial-hero .hero-title br {
+  display: none;
+}
+.catalog-page .editorial-hero .hero-count {
+  order: 2;
+}
+.catalog-page .editorial-hero .hero-actions {
+  order: 3;
+  margin-left: auto;
+}
+/* The primary button, drawn as a link. */
+.catalog-page .editorial-hero .hero-actions .btn.is-primary {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sb-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  text-decoration: underline;
+}
+
+/* Desktop: the same one line, a little roomier. */
+@media (min-width: 901px) {
   .catalog-page .editorial-hero {
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-  }
-  .catalog-page .editorial-hero .hero-inner {
-    max-width: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.1rem 0.6rem;
-  }
-  .catalog-page .editorial-hero .label-chip,
-  .catalog-page .editorial-hero .hero-sub {
-    display: none;
+    padding: 1.25rem 1.25rem 0.75rem;
   }
   .catalog-page .editorial-hero .hero-title {
-    order: 1;
-    margin: 0;
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-  }
-  .catalog-page .editorial-hero .hero-title br {
-    display: none;
-  }
-  .catalog-page .editorial-hero .hero-count {
-    order: 2;
-  }
-  .catalog-page .editorial-hero .hero-actions {
-    order: 3;
-    margin-left: auto;
-  }
-  /* The primary button, drawn as a link. */
-  .catalog-page .editorial-hero .hero-actions .btn.is-primary {
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    color: var(--sb-accent);
-    font-size: var(--text-sm);
-    font-weight: var(--font-bold);
-    text-decoration: underline;
+    font-size: 2rem;
   }
 }
 
