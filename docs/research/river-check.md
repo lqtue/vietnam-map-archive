@@ -66,3 +66,11 @@ Not wired into any run.
 - **To be worth using:** on sheets the clicks put within 300 m, at most 5% of answered points suspect; and with a wrong
   click planted (today's position moved 1.5 km, random direction), at least 80% of answered points suspect.
 - Reported beside, never replacing a score: each "over 600 m" sheet with its suspect points left out.
+
+### Click audit result (14 December, development): FAIL on the first mark
+- 430 points, 214 answered, 33 suspect. Planted 1.5 km click errors: 212 of 214 suspect (passes).
+- Good sheets: 18 of 168 answered points suspect (11%, mark 5%). The mark was badly drawn: a sheet can be good and hold one
+  wrong click. Of the 18, 7 clicks are over 600 m off (likely wrong clicks) and 9 are under 300 m (**the check is wrong**).
+- By click error: under 300 m, 12 of 156 suspect (the check's own false alarms, about 8%); 600-1,200 m, 8 of 13;
+  over 1,200 m, 10 of 10. Only 23 of the 73 clicks over 600 m get an answer.
+- So: not a judge. A suspect click is over 600 m off about half the time (18 of 33).
