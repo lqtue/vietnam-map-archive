@@ -51,7 +51,7 @@ export interface QuickActionContext {
   /** Fit the top sheet to the screen; the default view when none is open. */
   wholeMap: () => void;
   locate: () => void;
-  /** Hand the current link to the phone's share sheet, or copy it. */
+  /** Open the Share choice: this view, or a box on the sheet. */
   share: () => void;
   /** A reader is signed in: the Saved maps tile (their hearts) shows. */
   signedIn: boolean;

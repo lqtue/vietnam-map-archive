@@ -53,6 +53,9 @@
   import GpsDot from '$lib/features/explore/GpsDot.svelte';
 
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
+  import ExploreCiteBox from './ExploreCiteBox.svelte';
+  import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
+  import ShareChoice from './ShareChoice.svelte';
   import { createExploreInspection } from './exploreInspection';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
@@ -187,6 +190,24 @@
   // The layer on top of everything, sheet or series: a series on top covers the
   // sheets under it, so the bar names the series and the droplet fades it.
   $: topLayer = $layersStore.overlays.find((o) => o.visible) ?? $layersStore.overlays[0] ?? null;
+  // The opacity button and ↑/↓ act on the sheet the reader sees: the highest one that is
+  // switched on and on screen, not the top of the stack (owner, 14 Dec: hidden or out-of-view
+  // top sheets made the button do nothing). Null when no sheet is in view.
+  $: shownSheet = visibleOnScreen(sheetOverlays, $mapStore);
+  function visibleOnScreen(layers: typeof sheetOverlays, _camera: unknown) {
+    const away = new Set(sheetsOffView(_camera, layers));
+    return layers.find((o) => o.visible && !away.has(o.ref.mapId)) ?? null;
+  }
+  $: shownSheetMap = shownSheet
+    ? (mapList.find((m) => m.id === shownSheet?.ref.mapId) ?? null)
+    : null;
+  let opacityNote = '';
+  let opacityNoteTimer: ReturnType<typeof setTimeout> | undefined;
+  function noteOpacity(text: string) {
+    opacityNote = text;
+    clearTimeout(opacityNoteTimer);
+    opacityNoteTimer = setTimeout(() => (opacityNote = ''), 1400);
+  }
   $: topSeries = topLayer?.ref.kind === 'series' ? topLayer : null;
   $: activeOverlayMap = activeOverlayMapId
     ? (mapList.find((m) => m.id === activeOverlayMapId) ?? null)
@@ -425,8 +446,42 @@
     trackMeasurement('map_open', { surface: 'explore', map_id: next.id, action: 'open' });
     return true;
   }
+  /**
+   * Split has two sides and no third. A picked sheet takes the side the reader last used
+   * (right by default); with one sheet up, it goes to the empty right side.
+   */
+  let splitSide: 'left' | 'right' = 'right';
+  // Entering split with three or more sheets up keeps the top two; the rest go, so the
+  // layer list and the screen agree (two sides, two sheets).
+  $: if (viewMode === 'dual' && sheetOverlays.length > 2) trimToTwo();
+  function trimToTwo() {
+    for (const extra of sheetOverlays.slice(2)) layersStore.removeOverlayByMapId(extra.ref.mapId);
+    // The link that brought three sheets is applied by now; write the two that stay.
+    void tick().then(() => syncStack());
+  }
+  function addSheetFromPick(map: MapListItem): boolean {
+    if (viewMode !== 'dual' || sheetOverlays.length === 0) return addMapOverlay(map);
+    const ref = toHistoricalRef(map);
+    if (!ref.allmapsId || layersStore.isOverlay(map.id)) return false;
+    if (sheetOverlays.length === 1) {
+      const old = sheetOverlays[0];
+      layersStore.addOverlay(ref);
+      const at = get(layersStore).overlays.findIndex((o) => o.id === old.id);
+      layersStore.reorderOverlay(0, at);
+      return true;
+    }
+    const target = splitSide === 'left' ? sheetOverlays[0] : sheetOverlays[1];
+    // The new sheet lands in the old one's place, then the old one goes: the map is never bare.
+    const at = get(layersStore).overlays.findIndex((o) => o.id === target.id);
+    if (!layersStore.addOverlay(ref, { opacity: target.opacity })) return false;
+    if (at > 0) layersStore.reorderOverlay(0, at);
+    layersStore.removeOverlayByMapId(target.ref.mapId);
+    return true;
+  }
+
   /** The badge's arrows: the camera stays put, as with the keys. */
   function stepPlace(direction: -1 | 1): boolean {
+    splitSide = 'left';
     if (!placeKnown) {
       // First tap on this sheet: ask now, step when the answer lands.
       placeWanted = true;
@@ -471,6 +526,7 @@
     : { previous: null, next: null };
   let pendingSide: -1 | 0 | 1 = 0;
   function stepSide(direction: -1 | 1): boolean {
+    splitSide = 'right';
     if (!sideKnown) {
       // Same rule as the top bar: the first tap asks for the place, then steps.
       placeWanted = true;
@@ -743,11 +799,18 @@
   let linkCopied = false;
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => clearTimeout(copiedTimer));
-  async function shareView() {
+  /** Share opens a two-choice menu: this view, or a box on the sheet (phone quick tile and desktop button). */
+  let shareMenuOpen = false;
+  function openShareMenu() {
+    shareMenuOpen = true;
+  }
+  async function shareView(given?: { url: string; title: string }) {
     const site = 'Vietnam Map Archive';
-    const url = location.href;
+    const url = given?.url ?? location.href;
     const top = activeOverlayMap;
-    const title = top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site;
+    const title =
+      given?.title ??
+      (top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site);
     // A mouse has no share sheet to want: desktop copies the link.
     if (isMobile && typeof navigator.share === 'function') {
       try {
@@ -826,7 +889,7 @@
       });
     },
     locate: locateMe,
-    share: () => void shareView(),
+    share: openShareMenu,
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
@@ -893,7 +956,7 @@
     const item = e.detail?.map ?? e.detail;
     if (!item?.id) return;
     const map = runtime.remember(item as MapListItem);
-    addMapOverlay(map);
+    addSheetFromPick(map);
     syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
@@ -904,7 +967,7 @@
     const h = e.detail;
     const map = await runtime.ensure(h.map_id);
     if (!map) return;
-    addMapOverlay(map);
+    addSheetFromPick(map);
     syncStack(map);
     tallyMapOpen(map.id);
     trackMeasurement('map_open', { surface: 'explore', map_id: map.id, action: 'open' });
@@ -957,7 +1020,8 @@
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
       const delta = e.key === 'ArrowUp' ? OPACITY_STEP : -OPACITY_STEP;
-      layersStore.setOpacity(top.id, top.opacity + delta);
+      const target = shownSheet ?? top;
+      layersStore.setOpacity(target.id, target.opacity + delta);
     }
   }
 
@@ -1314,6 +1378,12 @@
         on:inspectMap={handleInspectMap}
         on:findHere={handleFindHere}
       />
+      <ExploreCiteBox
+        {mapList}
+        topMapId={activeOverlayMapId}
+        {isMobile}
+        on:share={(e) => void shareView(e.detail)}
+      />
       <GpsTracker
         active={gpsActive && gpsAllowed}
         on:position={handleGpsPosition}
@@ -1358,11 +1428,13 @@
         />
         <SheetBadge
           bottom={!isMobile}
+          half={isMobile ? null : 'right'}
           map={sideAltMap}
           previous={sideSteps.previous}
           next={sideSteps.next}
           known={sideKnown}
           on:details={() => {
+            splitSide = 'right';
             if (sideAltMap) void inspection.inspectMap({ mapId: sideAltMap.id, tab: 'info' });
             openSheetDetails();
           }}
@@ -1372,12 +1444,21 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
+      {#if shareMenuOpen}
+        <ShareChoice
+          citeAvailable={$citeBoxAvailable &&
+            sheetOverlays.some((o) => o.ref.kind === 'historical')}
+          on:share={() => void shareView()}
+          on:cite={() => requestCiteBox()}
+          on:close={() => (shareMenuOpen = false)}
+        />
+      {/if}
       {#if linkCopied}
         <LinkCopiedPill label={$t('Link copied')} />
       {/if}
       {#if !isMobile}
         <!-- Desktop: Share, Your location and the year bar sit at the foot of the map (owner, 13 Dec). -->
-        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={() => void shareView()} />
+        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={openShareMenu} />
         <ExploreMapButton
           bottom
           row={0}
@@ -1406,11 +1487,15 @@
         seriesName={topSeries?.ref.name ?? null}
         on:series={openSeriesDetails}
         bottom={!isMobile}
+        half={dualPaneActive && !isMobile ? 'left' : null}
         map={topSeries || !topSheetReadable ? null : activeOverlayMap}
         previous={placeSteps.previous}
         next={placeSteps.next}
         known={placeKnown}
-        on:details={openSheetDetails}
+        on:details={() => {
+          splitSide = 'left';
+          openSheetDetails();
+        }}
         on:step={(e) => stepPlace(e.detail.direction)}
       />
       {#if choseMode && mode === 'location' && userPosition && !loading && !$coverage.error && matches.length === 0 && stackCount === 0}
@@ -1447,8 +1532,18 @@
 
   <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
        the "Your location" tile of the quick-actions sheet. -->
-  {#if isMobile && topLayer && openDrawer === 'none'}
-    <ExploreOpacityButton layerId={topLayer.id} opacity={topLayer.opacity} />
+  {#if isMobile && sheetOverlays.length && openDrawer === 'none' && !dualPaneActive}
+    <ExploreOpacityButton
+      layerId={shownSheet?.id ?? null}
+      opacity={shownSheet?.opacity ?? 1}
+      name={shownSheetMap
+        ? [shownSheetMap.year, displayName(shownSheetMap)].filter(Boolean).join(' ')
+        : ''}
+      on:note={(e) => noteOpacity(e.detail)}
+    />
+  {/if}
+  {#if opacityNote}
+    <LinkCopiedPill label={opacityNote} />
   {/if}
   <!-- Always mounted: the quick-actions "Your location" tile asks it for the explainer. A shared
        link only switches off its arrival behaviour (`auto`). -->

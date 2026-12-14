@@ -698,6 +698,19 @@ also fires on a **place pick**: `handlePickLocation` sets `focusPoint`, so a Nom
 legend row both get the ring instead of moving the camera and leaving the reader to guess which of
 the hundred things under the crosshair they asked for.
 
+### Copy link to this box (Dec 2026)
+
+Right-click menu, a layer's ⋯ menu or the phone's **Cite a box** tile → `requestCiteBox()`
+(`map/stores/citeBoxStore.ts`) → `ExploreCiteBox.svelte` (in the map slot) takes a drag on a transparent
+layer, turns the dragged rectangle's outline into points on the sheet's scan with `loadedSheetFrames`
+(`map/shell/warpedOverlay.ts`: the projected transformer of the very map the layer draws, so the pixel is the
+one the picture shows and nothing is fetched twice), takes their bounding box cut to the image
+(`core/geo/sheetPixels.ts`) and builds the links (`core/iiif/cropLink.ts`). The image id and version come from
+the annotation's own `resource.id`, never the slug. Pure checks: `tests/cite-box.spec.ts`; browser:
+`tests/browser/explore-cite-box.spec.ts` (against the 1959 plan, with the box compared to a Node-side
+transformer and to the control points). The sheet's fit is what the link follows: a first-order fit left
+8–17 px between a control point (three checked) and where the sheet draws it, and the link carries that.
+
 ### How /explore gets its first old map on screen (Dec 2026)
 
 The opening sheet used to be asked for in a chain: HTML → scripts → `__data.json` → the page mounts →
@@ -1041,6 +1054,9 @@ map-selector source for `/scan?mode=prepare` and `?mode=shapes`.
 
 - `allmapsId.ts` — `deriveAllmapsId(iiifImageUrl)`.
 - `annotationUrl.ts` — `annotationUrlForSource(source)`: bare ID or full URL → annotation URL.
+- `cropLink.ts` — links to a box on a scan (IIIF level 1 on `iiif.maparchive.vn`, answer capped at 2 Mpx
+  and 4000 px a side, as in `worker/src/iiifCrop.ts`): `parseVmaImage` (permanent image uuid, `/v<N>` kept,
+  any other host refused), `cropLink`, `cropPreviewLink`, `cropSize`, `boxText`.
 
 ### API route conventions
 

@@ -692,6 +692,29 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | You | Bạn |
 | Your location | Vị trí của bạn |
 | Traced | Đã số hóa |
+| Copy link to this box | Sao chép liên kết đến khung này |
+| Share this view | Chia sẻ khung nhìn này |
+| Swap sides | Đổi bên |
+| Left | Trái |
+| Right | Phải |
+| Upper | Trên |
+| Lower | Dưới |
+| Cite a box on this sheet | Trích dẫn một khung trên bản đồ này |
+| Cite this box | Trích dẫn khung này |
+| Drag a box on the sheet. Esc cancels. | Kéo một khung trên bản đồ. Nhấn Esc để hủy. |
+| Drag a box on the sheet. | Kéo một khung trên bản đồ. |
+| Link to this box | Liên kết đến khung này |
+| Open this place in Explore | Mở nơi này trong Khám phá |
+| The box as text | Khung dưới dạng văn bản |
+| Copy | Sao chép |
+| The boxed part of the scan | Phần bản quét trong khung |
+| The box ran past the edge of the scan and was cut there. | Khung vượt ra ngoài mép bản quét và đã bị cắt tại đó. |
+| Put a sheet on the map first, then drag a box on it. | Hãy đặt một bản đồ lên trước, rồi kéo một khung trên đó. |
+| This sheet is not placed on the map, so a box on it cannot be found. | Bản đồ này chưa được đặt lên bản đồ nền, nên không thể xác định khung trên đó. |
+| The sheet is still loading. Try again in a moment. | Bản đồ vẫn đang tải. Hãy thử lại sau giây lát. |
+| Crop links are only available for scans held by Vietnam Map Archive. | Liên kết cắt chỉ có cho các bản quét do Vietnam Map Archive lưu giữ. |
+| That box is outside the sheet. Drag it over the scan. | Khung nằm ngoài bản đồ. Hãy kéo nó lên trên bản quét. |
+| That box is too small to cite. Drag a larger one. | Khung quá nhỏ để trích dẫn. Hãy kéo khung lớn hơn. |
 | Analytics choices | Tuỳ chọn phân tích |
 
 # PENDING — translated, not yet wired
