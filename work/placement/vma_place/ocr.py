@@ -12,6 +12,7 @@ VENV = Path.home() / "Work/Projects/vietnam-map-archive/work/ocr/.venv-local-vlm
 SETTINGS = {  # frozen: the corner-value readers v3-v5 were tested with exactly these
     "corner-km-v1": {"det": "PP-OCRv5_server_det", "rec": "PP-OCRv5_server_rec", "upscale": 3,
                      "autocontrast_sharpen": True, "rotations": [0, 90, 270]},
+    "margin-v1": {"det": "PP-OCRv5_mobile_det", "rec": "PP-OCRv5_mobile_rec", "upscale": 1, "rotations": [0], "boxes": True},
 }
 COLAB_SETUP = ("pip -q install paddlepaddle-gpu==3.3.1 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/ ; "
                "pip -q install paddleocr==3.7.0 paddlex==3.7.2 ; pip -q uninstall -y torch ; "

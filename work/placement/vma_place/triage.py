@@ -35,6 +35,7 @@ def cards(runs: dict) -> list[dict]:
     links = json.loads((W / "twins-325-561.json").read_text())
     cells = json.loads((W / "cells-325.json").read_text())
     S1 = {v["name"]: v for v in RT.sheets().values()}
+    sc1 = json.loads((W / "scout-cards-325.json").read_text()) if (W / "scout-cards-325.json").exists() else {}
     placed2 = {v["sheet"] for v in r2["placed"].values()}
     F2 = _twin_floor(rev, [t["name"] for t in trial if t["sheet"] in placed2])
     out = []
@@ -62,11 +63,13 @@ def cards(runs: dict) -> list[dict]:
         elif v in ("fixed", "disagree") or tv in ("confirm", "contradict"): typing = None
         elif v == "odd frame" or no_cell or odd: typing = "frame"
         else: typing = "cell"
-        out.append(dict(edition="1st", name=n, sheet=s.get("sheet") or l.get("sheet"), style="k-labels",
-                        style_source="catalogue series (stand-in for the scout)", shape=shape, provisional=None,
-                        own_print=["K labels read"] if v in ("fixed", "disagree") else [], cell_reader=v,
+        sid1 = next(x["sid"] for x in s["audit"].values()); k = sc1.get(sid1, {})
+        out.append(dict(edition="1st", name=n, sheet=sid1, style="k-labels",
+                        style_source="read from the margin (scout)" if k.get("style") == "k-labels" else "catalogue series (margin labels not read)",
+                        shape=shape, provisional=None, printed_number=k.get("number"), edition_year=k.get("edition_year"),
+                        own_print=(["K labels read"] if v in ("fixed", "disagree") else []) + (["printed number"] if k.get("number") else []), cell_reader=v,
                         twin=dict(name=(l.get("twins") or [[None, None]])[0][1], kind=l.get("kind"), name_agrees=l.get("name_agrees")),
-                        twin_verdict=tv, lineage=None,
+                        twin_verdict=tv, lineage={"years": k.get("years"), "survey": k.get("survey_lines"), "edition": k.get("edition_lines")} if k else None,
                         parts=dict(corners="U-Net finder", witnesses="corner-value reader, twin",
                                    cell_rule="must be confirmed (print, or twin above the floor)", typing=typing)))
     return out

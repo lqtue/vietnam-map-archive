@@ -23,6 +23,11 @@ def main(settings, images, out, device):
         im = im.resize((im.width * S["upscale"], im.height * S["upscale"]), Image.LANCZOS)
         if S.get("autocontrast_sharpen"):
             im = ImageOps.autocontrast(im.convert("L")).filter(ImageFilter.SHARPEN).convert("RGB")
+        if S.get("boxes"):                     # whole-page reads (margins): lines with their boxes and scores, one rotation
+            r = ocr.predict(np.asarray(im))[0]
+            texts[f] = {"lines": [str(t) for t in r["rec_texts"]], "boxes": [[int(v) for v in b] for b in r["rec_boxes"]],
+                        "scores": [round(float(x), 3) for x in r["rec_scores"]], "width": im.width, "height": im.height}
+            continue
         T = []
         for rot in S["rotations"]:
             T += [str(t) for t in ocr.predict(np.asarray(im.rotate(rot, expand=True)))[0]["rec_texts"]]

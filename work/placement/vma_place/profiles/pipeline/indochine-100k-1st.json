@@ -33,6 +33,61 @@
  ],
  "stages": [
   {
+   "stage": "scout",
+   "name": "margin-fetch",
+   "version": "margin-fetch-325-v1",
+   "script": "REPO/scripts/placement/margin_fetch_325.py",
+   "cwd": "REPO",
+   "outputs": [],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "fetch"
+   ],
+   "python": null,
+   "env": {
+    "VMA_TILES_R2": "1",
+    "PYTHONPATH": "REPO/work/placement:REPO/scripts/indochine100k"
+   }
+  },
+  {
+   "stage": "scout",
+   "name": "margin-read",
+   "version": "margin-read-325-v1",
+   "script": "REPO/scripts/placement/margin_read_325_colab.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-reads-325.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {
+    "PYTHONPATH": "REPO/work/placement"
+   }
+  },
+  {
+   "stage": "scout",
+   "name": "scout-cards",
+   "version": "scout-card-325-v1",
+   "script": "REPO/scripts/placement/scout_card_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/scout-cards-325.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
    "stage": "corners",
    "name": "corners-model",
    "version": "corner-finder-v2",
