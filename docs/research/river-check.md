@@ -29,3 +29,29 @@ half the sheets.
 **Kill:** any mark missed. The held half is scored once. Real sheets over 600 m are reported, not judged: only about 3
 of the 67 are, too few. If it passes, the next step is Laos and Cambodia (a download, ask first), where most of the bad
 sheets are.
+
+## Result (14 December, held half scored once; `work/indochine-100k/river-check/score.json`): PASS on the four marks
+
+Settings from the tune half: detail 2, blur 4, clear 1.1.
+
+| Mark (34 held sheets) | Got | Needed |
+|---|---|---|
+| Answers | 33 of 34 | at least 50% |
+| Offset within 300 m of the clicks | 32 of 33 | at least 70% |
+| Good sheets flagged | 1 of 29 | at most 10% |
+| Planted 1,000 m shift flagged | 33 of 33 | at least 80% |
+
+## Read with these (all looked at after the score)
+- **Mark 2 is weak.** A check that always answers zero gets 30 of 33 (median gap 119 m; river check 89 m).
+- **Mark 4 as written was arithmetic** (the shift was added to the answer). Re-run with the map itself moved by 1,000 m:
+  33 of 33 flagged, 32 within 100 m of the expected offset. Moved by the datum correction (-514, 27): 32 within 100 m,
+  median estimate -510, 30. **This is the good evidence: the check measures a whole-sheet shift.**
+- **It flags none of the 16 sheets the clicks put over 600 m** (all clicked sheets, both halves). 9 give no answer
+  (mostly Laos and Cambodia, where the extract has no water). 7 answer, all under 450 m.
+- **A small answer can be empty.** Ya Li reads 67 m because windows of 510-2,520 m point different ways and cancel; its
+  river is missing from the OSM lines (reservoir). Window agreement should be required; not done.
+- **Some "bad" sheets may be bad clicks.** On the Pha Bo (E) overlay the sheet's water follows OSM's, and one of its two
+  points pairs two places about 4 km apart along one river; Gia Ray (E) looks similar at one point. This is Claude's
+  reading of pictures, not a measurement: no score changes. Overlays: `work/indochine-100k/river-check/overlays/`.
+
+Not wired into any run.

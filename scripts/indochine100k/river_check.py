@@ -110,6 +110,41 @@ def selftest():
     e = estimate(ws); print("windows answering", sum(w is not None for w in ws), "estimate", e)
     assert e is not None and np.abs(e - (600, -300)).max() <= CELL
 
+def overlay(*names):
+    """Pictures for a person: the sheet on the ground at its live placement, today's water in red, and each blind click:
+    blue dot = where the live placement puts the point clicked on the sheet, black cross = where it is today."""
+    L = json.loads((M.ROOT / "live-compare/live.json").read_text()); seen = json.loads((M.ROOT / "live-compare/live-on-clicks.json").read_text())
+    pts = {}
+    for folder in ("blind-561", "harm-test-325", "grid-test-325", "blind-mixed", "blind-print"):
+        for sid, v in json.loads((M.ROOT / folder / "points.json").read_text())["sheets"].items():
+            if len(v["pairs"]) >= 2: pts[sid] = v["pairs"]
+    pics = pictures(); lines, box = water(); (W / "overlays").mkdir(exist_ok=True)
+    for r in seen:
+        if r["name"] not in names: continue
+        sid = r["sheet"]; ann = L[r["ed"]]["ann"][sid]
+        item = ann["items"][0]; warp = B.warp(ann)
+        _, inside, (x0, y1) = on_ground(ann, pics[sid]); ny, nx = inside.shape
+        gx, gy = np.meshgrid(x0 + CELL * np.arange(nx), y1 - CELL * np.arange(ny))
+        full = item["target"]["source"]["width"]; im = Image.open(pics[sid]).convert("RGB"); k = im.width / full; a = np.asarray(im)
+        poly = np.array([p.split(",") for p in re.search(r'points="([^"]+)"', item["target"]["selector"]["value"]).group(1).split()], float)
+        lo, hi = poly.min(0), poly.max(0); u, v = np.meshgrid(np.linspace(lo[0], hi[0], 12), np.linspace(lo[1], hi[1], 12))
+        px = np.stack([u.ravel(), v.ravel()], 1); xy = RT.bonne(warp(px)); mid, sc = xy.mean(0), 2e4
+        back = np.linalg.lstsq(terms((xy - mid) / sc), px, rcond=None)[0]
+        q = terms((np.stack([gx.ravel(), gy.ravel()], 1) - mid) / sc) @ back
+        rgb = np.stack([ndi.map_coordinates(a[..., c], [q[:, 1] * k, q[:, 0] * k], order=1, mode="constant", cval=255).reshape(ny, nx) for c in range(3)], 2)
+        ref = draw_lines(lines, box, (x0, y1), (ny, nx))[R:-R, R:-R] > 0
+        rgb[ref] = (0.35 * rgb[ref] + 0.65 * np.array([220, 0, 0])).astype(rgb.dtype)
+        out = Image.fromarray(rgb.astype(np.uint8)); d = ImageDraw.Draw(out)
+        at = lambda p: (float((p[0] - x0) / CELL), float((y1 - p[1]) / CELL))
+        for n, p in enumerate(pts[sid], 1):
+            ours = at(RT.bonne(warp(np.array([p["pixel"]], float)))[0]); now = at(RT.bonne(np.array([[p["modern"][1], p["modern"][0]]]))[0])
+            d.line([ours, now], fill=(0, 0, 0), width=3)
+            d.ellipse([ours[0] - 9, ours[1] - 9, ours[0] + 9, ours[1] + 9], outline=(0, 60, 255), width=5)
+            d.line([now[0] - 10, now[1] - 10, now[0] + 10, now[1] + 10], fill=(0, 0, 0), width=5); d.line([now[0] - 10, now[1] + 10, now[0] + 10, now[1] - 10], fill=(0, 0, 0), width=5)
+            d.text((ours[0] + 12, ours[1] - 6), str(n), fill=(0, 0, 0))
+        slug = re.sub(r"[^A-Za-z0-9]+", "-", r["name"]).strip("-")
+        out.save(W / "overlays" / f"{slug}.jpg", quality=85); print(W / "overlays" / f"{slug}.jpg", out.size)
+
 def score():
     out = W / "score.json"; assert not out.exists(), "scored once"
     L = json.loads((M.ROOT / "live-compare/live.json").read_text())
@@ -163,4 +198,4 @@ def score():
     print(json.dumps(m, indent=1, ensure_ascii=False, default=lambda x: x.item()))
 
 if __name__ == "__main__":
-    {"osm": osm, "selftest": selftest, "score": score}[sys.argv[1]]()
+    {"osm": osm, "selftest": selftest, "score": score, "overlay": overlay}[sys.argv[1]](*sys.argv[2:])
