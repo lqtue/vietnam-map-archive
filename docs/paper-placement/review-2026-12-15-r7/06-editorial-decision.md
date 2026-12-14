@@ -63,3 +63,9 @@ errors); the river check as a short "screen for gross errors", its offshoots to 
 ## Questions to the author
 What should a reader carry to another series: design, thresholds or code? Which positions can a user download today, and
 were they the ones tested?
+
+## After the review (15 Dec, same day)
+Fixed in the text: A1-A6, B1-B10, C1, C2 (the three works opened and checked); C3 only as a stated limit (no paragraph on
+survey control: no checked source). Not done: D (structure, maps, one blind-test table; the abstract was shortened and
+rewritten), E2-E4. E1 (blind clicks on the five unclicked flagged sheets): `docs/research/blind-test-flags.md`, drawn
+before any fetch or click.

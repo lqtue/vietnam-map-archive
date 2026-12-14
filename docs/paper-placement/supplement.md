@@ -26,7 +26,7 @@ is the bilinear blend of the four neatline corners and the grid point is
 $\mathbf{g}(u,v) = (X_W + u(X_E - X_W),\; Y_N - v(Y_N - Y_S))$. Each grid point goes through the inverse projection and
 the correction of the edition; the 25 or 9 pairs are stored as a thin-plate spline (Allmaps) with the neatline as mask. On the second edition the
 published ground points come from a first-order fit of the cell to the four found corners, so they leave the exact grid by a few metres
-(main text §7, *Frame geometry*).
+(S6, *Frame geometry*).
 
 **The correction** is applied after the inverse projection: $\lambda \mathrel{+}= \delta_e / (R_N \cos\varphi)$,
 $\varphi \mathrel{+}= \delta_n / R_M$, with $R_N, R_M$ the prime-vertical and meridian radii.
@@ -70,19 +70,19 @@ two photo mosaics). Grouped by that note after scoring, the 11 ground-survey she
 
 ## S6 Detail moved from the main text
 
-**Kilometre values (§4, step 2).** A model read the kilometre values from crops while seeing the expected value and
+**Kilometre values (§3).** A model read the kilometre values from crops while seeing the expected value and
 answering agree or disagree, so those reads are not blind. In a later blind check, with its rule written in advance, the author typed the
 printed values on 40 random corners of the 152 sheets placed this way, plus 4 crops with an edited digit. 1 of 40
 disagreed (exact one-sided 95% upper bound 11%), and there the print shows the model was right; all 4 edits were caught.
 
-**1:25,000 corner page (§5.4).** Both automatic frame detectors failed on these frames because the neatline runs past the
+**1:25,000 corner page (§8).** Both automatic frame detectors failed on these frames because the neatline runs past the
 corner into the margin. An AI agent proposed each corner and the author accepted or corrected it: 64 corners, 19 corrected, 4.5 minutes. The page held planted errors. All five wrong corner marks were rejected. One wrong value was accepted. This does not affect the result, because the corner values came from a separate transcription.
 
-**Sheet error in the blind tests (§4, step 5).** $e_s = \operatorname{median}_j \lVert \mathbf{x}_{sj}^{\mathrm{ground}} -
+**Sheet error in the blind tests (§5).** $e_s = \operatorname{median}_j \lVert \mathbf{x}_{sj}^{\mathrm{ground}} -
 \mathbf{x}_{sj}^{\mathrm{placed}} \rVert$ over the points $j$ of sheet $s$; the test statistic is the median of $e_s$
 over sheets, with a 95% interval from a seeded bootstrap over sheets (S3).
 
-**Origin-error pattern (§7).** Rule fixed in advance (`docs/research/origin-pattern-561.md`). A model passes if its 95%
+**Origin-error pattern (§8).** Rule fixed in advance (`docs/research/origin-pattern-561.md`). A model passes if its 95%
 interval includes 0 and both ends imply less than 2" (60 m) over the range of the data; it is killed if the interval excludes
 0 and the point estimate implies 2" or more. The pattern holds only if M1, M2, M3 and both terms of M5 pass. Verdict on the
 primary set: **kill**.
@@ -96,10 +96,10 @@ primary set: **kill**.
 | M5 scale | -8e-6, -9 m at 1,058 km | unclear | -7.6e-5, -81 m at 1,067 km | kill |
 
 The 13 far sheets (over 250 m from the pooled median of the 125) lie in southern Laos and along the Annamite border. The
-112-sheet set is a sensitivity analysis chosen after the primary result. Eleven of the 119 pool sheets of §5.2 are among
+112-sheet set is a sensitivity analysis chosen after the primary result. Eleven of the 119 pool sheets (§8) are among
 the 13; the two sets differ because the pool also requires acceptance under both placements and a standard frame.
 
-**Clarke 1880 read as WGS 84 (§7; post hoc, after the north trend was seen; `docs/research/review-analyses-2026-12-10.md`).**
+**Clarke 1880 read as WGS 84 (§8; post hoc, after the north trend was seen; `docs/research/review-analyses-2026-12-10.md`).**
 The sheets are placed by reading Clarke 1880 (`clrk80ign`) latitudes and longitudes as WGS 84. We modelled this as a local
 datum whose origin, the Mirador (taken as the Flag Tower of Hanoi, 21.0325 N, 105.8397 E), has the same coordinates and
 ellipsoidal height 0 on both ellipsoids, with the geocentric translation solved there. At the centres of the 112 sheets the
@@ -107,21 +107,19 @@ model predicts east offsets of -9 to +8 m and north offsets of -13 to +80 m (5th
 +0.32" per 100 km from Hanoi (+0.30 to +0.34 for an origin height of -30 to +30 m), against the measured +0.40". Other
 models of the same substitution (for example, keeping geodesic distance and azimuth from the origin) give different
 slopes, and the effect follows change in latitude more than distance. The model is a candidate for the north trend, not a
-test of it. Deflection of the vertical was not computed.
+test of it.
 
-**Frame geometry (§7).** On the second edition, the printed corner lies a median of 12 m from the published parallelogram
+**Deflection of the vertical (§8; post hoc).** From EGM2008, astronomic minus geodetic longitude is −4.2″ at the Mirador and −8.9″ at Phu Liên. The correction to the longitude was observed at Phu Liên; there, the survey records plus this term give 114-122% of the measured offset, more than all of it, so we do not count it (`docs/research/review-analyses-2026-12-10.md` for the Mirador; `scripts/indochine100k/deflection_phulien.py` for Phu Liên).
+
+**Frame geometry (§11).** On the second edition, the printed corner lies a median of 12 m from the published parallelogram
 corner (90th percentile 25 m). On the first edition, a later review moved 153 corners on 73 of 218 sheets, by a median of 9 px
 and up to 40 px. Rebuilt from the printed corners after the blind tests, the ground error stayed at 209 m over the 80 points of
 the second edition and changed from 197 to 195 m over 50 points of the first. One of the two first-edition point sets became
 worse, from 198 to 220 m, and failed its criterion.
 
-**Rule and result files (§9)**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
+**Rule and result files**, all in `docs/research/`: `edge-finder-561.md`, `terrain-coast-561.md`,
 `osm-check-561.md`, `blind-test-561.md`, `first-edition-325.md`, `place-61-325.md`, `grid-test-325.md`,
 `blind-test-25k.md`.
-
-**Clarke 1880 read as WGS 84 (§7).** After seeing the north trend, we modelled one possible cause: our method reads Clarke 1880 coordinates as WGS 84. With a datum fixed at the Mirador, this substitution gives 0.32" per 100 km in the north (0.30-0.34 for an origin height of -30 to +30 m), close to the measured trend. Its size depends on how the substitution is modelled, so it remains a candidate, not an explanation.
-
-**Frame geometry (§7).** The printed frames are not exact parallelograms, although the published frames are. On the second edition, the printed corner lies a median of 12 m from the published one. On the first edition, a later review moved 153 corners on 73 of 218 sheets, some of which had been placed on the wrong line of the frame. We rebuilt both editions from the printed corners after the blind tests. The gaps between sheets became smaller, but the ground error did not clearly change (Supplement S6). These rebuilt versions are not published, and the figures in this paper do not refer to them.
 
 ## S7 Evaluation of automated georeferencing, all studies
 
@@ -133,13 +131,13 @@ The full form of Table 1; column names as there.
 | Heitzler et al. 2018 | printed coordinates | 95.6% of symbols read correctly | no | - | random sheets, but no ground error |
 | Gede et al. 2022 | sheet number | corner detection, judged by the frame's own proportions: error under 1% of sheet size on 89% | rejects unread IDs | - | no |
 | Milleville et al. 2022 | place names | mean corner error 316 m against official outlines | no | - | no (official outlines) |
-| Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
+| Luft and Schiewe 2021a | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
 | Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
 | Meijers and Schoonman 2025 (MapEdge) | sheet frame and index | corners within a few pixels of manual corners; its checks decline doubtful sheets | yes | yes | no |
 | Chazalon et al. 2021 (ICDAR MapSeg) | benchmark: map frame and graticule intersections | Hausdorff distance (frame); F0.5 area under the threshold curve (intersections) | - | - | held-out test sheets, no ground error |
 | Goldman et al. 2025 (DARPA/USGS 2022) | benchmark: maps of unknown location | median RMSE 1.1 km | - | - | held-out maps |
 | Vaienti et al. 2025 | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
-| This paper | printed coordinates, sheet index, relief and a second edition as witnesses | planted errors accepted; median ground error per sheet, blind | yes (every step) | yes for the tests; not for development steps | for the published placements; not yet for the pipeline's output |
+| This paper | printed coordinates, sheet index, relief and a second edition as witnesses | planted errors accepted; median ground error per sheet, blind | yes (every step) | yes for the tests; not for development steps | for the published placements; for the pipeline's output on those earlier points and two fresh tests |
 
 ## S8 Checks that failed or were withdrawn
 
@@ -147,7 +145,7 @@ The full form of Table 1; column names as there.
 
 | Check | Edition | Result |
 |---|---|---|
-| Corner detector, two rounds | 2nd | failed on the largest error (§5.1) |
+| Corner detector, two rounds | 2nd | failed on the largest error (main text §6) |
 | Printed coordinate ticks as a second position | 2nd | 86 of 112 sheet pairs agree, 80% required: failed |
 | Coastlines as a check of the offset | 2nd | 1 of 3 sheets: dropped |
 | Individual offsets from relief, southern Laos | 2nd | passed two point tests, failed at the edges: withdrawn |
@@ -165,9 +163,9 @@ Before the grid placement, a blind test drew 20 sheets from the 155 first-editio
 
 ## S10 Pull toward the imagery window, and departures from the rules
 
-**Pull toward the imagery window (§5.3).** Because the imagery window follows a placement, the operator might be drawn toward it. We tested this after the fact. We regressed each point's error on the hidden displacement of its window. No test showed a pull toward the placement under test. On the second edition the estimate pointed away from it (slope -0.07, 95% interval -0.18 to 0.01). On the 1:25,000 series there was a small pull toward the uncorrected placement (0.09, 0.00 to 0.21), which works against the correction. This test cannot reach the unscorable sheets.
+**Pull toward the imagery window (§5).** Because the imagery window follows a placement, the operator might be drawn toward it. We tested this after the fact. We regressed each point's error on the hidden displacement of its window. No test showed a pull toward the placement under test. On the second edition the estimate pointed away from it (slope -0.07, 95% interval -0.18 to 0.01). On the 1:25,000 series there was a small pull toward the uncorrected placement (0.09, 0.00 to 0.21), which works against the correction. This test cannot reach the unscorable sheets.
 
-**Departures from the rules (§7).** Four departures occurred. (1) The second-edition test stopped at 27 scored sheets. The rule required three more reserve sheets, but their images had not been prepared. The decision was recorded before any error was computed, and 27 exceeds the required minimum of 25. (2) On the 1:25,000 series, the rule allowed replacement only for an unreadable corner. Viet Tri (W) had one usable point and was replaced by Nam Dinh (W). If Viet Tri counts as not closer, the result is 10 of 11. (3) The 1:25,000 corner page was used although its single planted value error was accepted. The values came from a separate transcription, not from that page. (4) The author began the first-edition test without explicitly confirming its criteria. None of these departures changes a verdict.
+**Departures from the rules (§6).** Four departures occurred. (1) The second-edition test stopped at 27 scored sheets. The rule required three more reserve sheets, but their images had not been prepared. The decision was recorded before any error was computed, and 27 exceeds the required minimum of 25. (2) On the 1:25,000 series, the rule allowed replacement only for an unreadable corner. Viet Tri (W) had one usable point and was replaced by Nam Dinh (W). If Viet Tri counts as not closer, the result is 10 of 11. (3) The 1:25,000 corner page was used although its single planted value error was accepted. The values came from a separate transcription, not from that page. (4) The author began the first-edition test without explicitly confirming its criteria. None of these departures changes a verdict.
 
 ## S11 The first edition in the pipeline's stages
 

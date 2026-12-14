@@ -285,11 +285,11 @@ def figflow():
     ax.text(0.0, 2.75, "automatic", fontsize=9, weight="bold", color=NEW, va="center")
     ax.text(0.0, 0.95, "operator", fontsize=9, weight="bold", color=INK2, va="center")
     ax.plot([0.75, 11.95], [1.82, 1.82], color=GRID, lw=0.8, ls=(0, (2, 2)))
-    cols = [("1  Corners", "detector proposes\nfour corners\n348 sheets", "311 sheets: no operator",
+    cols = [("1  Corners", "detector proposes\nfour corners\n348 sheets", "310 sheets: corners\nnot touched",
              "marks corners of 38\nflagged sheets\n(187 answers, 11 min)"),
             ("2  Grid cell", "read printed km;\ncheck the grid\n291 standard sheets", "7 misfiled, 1 mistitled",
              "approves each\ncatalogue correction"),
-            ("3  Offset", "match relief to elevation\nvs 24 displaced copies\n131 hilly sheets", "127 accepted, 4 not;\n+514 E, -27 N m",
+            ("3  Offset", "match relief to elevation\nvs 24 displaced copies\n131 hilly sheets", "125 of 131 matched;\n+514 E, -27 N m",
              "measures features on\ncurrent imagery or OSM\n(41 + 18 points)"),
             ("4  Correction", "one offset for\nthe edition,\nfixed before testing", "",
              "inspects sheet edges\nbefore any\nsheet is moved"),
@@ -310,7 +310,7 @@ def figflow():
         if i < len(cols) - 1:
             ax.add_patch(FancyArrowPatch((x + w + 0.02, 2.75), (x + w + gap - 0.02, 2.75), arrowstyle="-|>", mutation_scale=10, color=INK, lw=1))
     ax.text(x0, 0.12, "Dashed arrows: abstentions, flagged results and decisions go to the operator. "
-            "Second edition (series 561), 348 placed sheets.", fontsize=7, color=INK2, va="bottom")
+            "Second edition. Reference run: 311 placed with no person, 37 to a person, 12 drafts refused.", fontsize=7, color=INK2, va="bottom")
     f.savefig(OUT / "figure5.png", dpi=220, bbox_inches="tight", pad_inches=0.08); plt.close(f)
 
 
