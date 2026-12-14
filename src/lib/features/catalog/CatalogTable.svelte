@@ -24,10 +24,12 @@
   import type { WorkFactsById } from '$lib/core/sheetWork';
   import { inView } from '$lib/ui/inView';
   import { sliceGroups } from './sliceGroups';
-  import { sheetLabel, seriesShort, holderShort } from '$lib/features/shared/catalogFilters';
+  import { sheetLabel, seriesShort } from '$lib/features/shared/catalogFilters';
 
   export let items: MapListItem[] = [];
   export let compact: boolean = false;
+  /** A phone: the rows are `ArchiveMapRows`, the list /explore's Browse all draws, each a link to its sheet page. */
+  export let phone: boolean = false;
   export let activeId: string | null = null;
   /** Show the "+ overlay" toggle (only on the /explore sidebar). */
   export let showLayerActions: boolean = false;
@@ -92,6 +94,41 @@
 
 {#if compact}
   <ArchiveMapRows rows={sorted} rowAction="open" {activeId} on:open />
+{:else if phone}
+  <!-- Grouping still works: a heading, then that group's rows. `serverOrdered` because the order is
+       `sortRows`' (year), decided above, not the rows' own header. -->
+  <div class="ct-phone">
+    {#each drawn as g (g.label)}
+      {#if g.label !== null}
+        <button
+          type="button"
+          class="phone-group"
+          aria-expanded={!collapsed.has(g.label)}
+          on:click={() => toggleGroup(g.label)}
+        >
+          <span class="caret">{collapsed.has(g.label) ? '▸' : '▾'}</span>
+          <strong>{g.label}</strong>
+          <span class="group-count">{g.count}</span>
+        </button>
+      {/if}
+      {#if g.label === null || !collapsed.has(g.label)}
+        <ArchiveMapRows
+          phone
+          rowLinks
+          serverOrdered
+          rowAction="open"
+          showLayerActions={false}
+          activeIds={[]}
+          {activeId}
+          rows={g.rows}
+          on:open
+        />
+      {/if}
+    {/each}
+    {#if shown < total}
+      <div class="ct-more" use:inView={() => (shown += SLICE)}></div>
+    {/if}
+  </div>
 {:else}
   <!-- The `.ct` wrapper is this component's own element, so its scoped CSS can
        still reach the `<table>`, `<thead>` and `<th>`s that are DataTable's. -->
@@ -170,18 +207,9 @@
                     >
                   {/if}
                 </div>
-                <!-- The sheet number, and for a phone the line the hidden columns stood for: year · place · holder. -->
+                <!-- The sheet number. -->
                 <div class="sub">
-                  {#if sheetOf(item)}<span class="sheet">{sheetOf(item)}</span>{/if}<span
-                    class="meta"
-                    >{[
-                      item.year,
-                      area.label === '—' ? '' : area.label,
-                      holderShort(item.holding_institution),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}</span
-                  >
+                  {#if sheetOf(item)}<span class="sheet">{sheetOf(item)}</span>{/if}
                 </div>
               </td>
               <td class="num">{item.year ?? '—'}</td>
@@ -273,9 +301,6 @@
   .ct .title-col .sub:has(.sheet) {
     margin-top: 0.2rem;
   }
-  .meta {
-    display: none;
-  }
   /* `:global` because the header cell is `SortHeader`'s and the table's own
      elements are `DataTable`'s; a column's geometry has to reach both halves of
      it. The `.ct` wrapper is this component's, so it keeps them from leaking. */
@@ -331,73 +356,21 @@
   .active-row .title-link {
     text-decoration: underline;
   }
-  /* Phones: the table becomes a list. The header and every column but the picture and the title go
-     (the year, place and holder ride in the title's own `.meta` line), the picture is a fixed 56px
-     box so rows do not jump as scans arrive, and the title takes two lines at most. A row is
-     one tap, as before. The cells stay table cells, so a screen reader still reads a table. */
-  @media (max-width: 900px) {
-    .ct :global(thead) {
-      display: none;
-    }
-    .ct :global(tbody tr:not(.group-row) td:not(.thumb-col):not(.title-col)) {
-      display: none;
-    }
-    .ct :global(tbody td) {
-      padding: 0.4rem 0.6rem;
-    }
-    /* A fixed box, whatever the table makes of its columns: the picture has a max-width of 100% of
-       a cell that the title is squeezing, and without `none` it would shrink to its border. */
-    .ct :global(.thumb-col) {
-      width: 72px;
-      min-width: 72px;
-      padding: 0.4rem 0 0.4rem 0.6rem;
-    }
-    .ct :global(.thumb-col img),
-    .ct :global(.thumb-col .thumb-empty) {
-      width: 56px;
-      height: 44px;
-      max-width: none;
-    }
-    /* `width: 100%` with `max-width: 0` is the table idiom for "take what the picture leaves and
-       wrap inside it", so a long title cannot widen the table past the screen. */
-    .ct .title-col {
-      width: 100%;
-      max-width: 0;
-    }
-    .ct .title-row {
-      gap: 0.25rem;
-    }
-    .ct .title-link {
-      flex: 1;
-      min-width: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      font-size: 0.95rem;
-      line-height: 1.25;
-    }
-    .ct .title-col .sub {
-      display: flex;
-      align-items: baseline;
-      gap: 0.35rem;
-      margin-top: 0.15rem;
-      font-size: 0.75rem;
-      white-space: nowrap;
-    }
-    .ct .sheet {
-      flex: none;
-      margin-right: 0;
-    }
-    .meta {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .group-row td {
-      padding: 0.4rem 0.6rem;
-    }
+  /* Phones draw `ArchiveMapRows` (the list /explore's Browse all draws), not this table. */
+  .phone-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    background: var(--sb-group-bg);
+    border: none;
+    border-top: var(--border-hair);
+    border-bottom: var(--border-hair);
   }
 </style>

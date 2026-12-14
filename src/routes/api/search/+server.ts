@@ -540,6 +540,7 @@ async function answer(
     id: r.id,
     slug: r.slug,
     name: r.name,
+    short_name: r.short_name,
     location: r.location,
     region: r.region,
     regions: r.regions,
