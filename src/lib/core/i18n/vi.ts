@@ -186,7 +186,6 @@ export const vi: Record<string, string> = {
   'no source': 'không có nguồn',
   'Submit a map': 'Gửi bản đồ',
   'Search by title, creator, year…': 'Tìm theo tên, tác giả, năm…',
-  'Search the catalogue': 'Tìm trong danh mục',
   '{N} maps': '{N} bản đồ',
   'Retrying…': 'Đang thử lại…',
   'Loading the scan…': 'Đang tải bản quét…',

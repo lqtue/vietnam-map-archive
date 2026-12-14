@@ -17,8 +17,10 @@
   export let searchLabel = '';
   /** How many filters inside the disclosure are set — the number on the summary. */
   export let active = 0;
-  /** Draw the search box. /catalog turns it off: its field is the page's own. */
+  /** Draw the search box. A caller with a field of its own (the /catalog sidebar picker) turns it off. */
   export let showSearch = true;
+  /** A read is in flight: a small spinner and a live-region word sit in the field, before its ×. */
+  export let busy = false;
   /** Show the reset link. */
   export let resettable = false;
   /** No "Filters" disclosure: the default slot and `more` sit in the open. The caller folds its own controls. */
@@ -52,6 +54,12 @@
         aria-label={searchLabel || placeholder}
         bind:value={query}
       />
+      {#if busy}
+        <span class="field-status" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="sr-only">{$t('Searching…')}</span>
+        </span>
+      {/if}
       {#if query}
         <button
           type="button"
@@ -113,6 +121,15 @@
   }
   .filters.is-phone .sb-search-input::-webkit-search-cancel-button {
     display: none;
+  }
+  /* The field's own busy mark. */
+  .field-status {
+    display: inline-flex;
+    align-items: center;
+  }
+  .field-status .spinner {
+    --spinner-size: 14px;
+    --spinner-thickness: 2px;
   }
   .dropdowns {
     display: flex;

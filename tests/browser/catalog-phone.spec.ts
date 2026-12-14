@@ -91,12 +91,22 @@ test.describe('on a phone', () => {
     expect(box.y).toBeGreaterThanOrEqual(0);
     expect(box.y).toBeLessThan(120);
 
+    // The filter button is the one /explore wears (`ArchiveFilters` with `phone`), in the same row as the field.
     const filters = page.getByRole('button', { name: /^Filters/ });
     await expect(filters).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.v2-tools')).toBeHidden();
+    const group = page.getByRole('combobox', { name: 'Group by' });
+    await expect(group).toBeHidden();
     await filters.click();
     await expect(filters).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('.v2-tools')).toBeVisible();
+    // Grouping and list or grid sit inside the panel, beside the facets and the years.
+    await expect(group).toBeVisible();
+    await expect(
+      page.getByRole('tab', { name: 'Grid' }).or(page.getByRole('button', { name: 'Grid' }))
+    ).toBeVisible();
+    await expect(page.getByRole('spinbutton', { name: 'From' })).toBeVisible();
+    // Only one search field, and it is the shared one.
+    await expect(page.getByRole('searchbox')).toHaveCount(1);
+    await expect(page.locator('.sb-search.is-page')).toHaveCount(0);
   });
 
   test('skeleton rows and a spinner in the field stand in while the list loads', async ({
@@ -132,6 +142,25 @@ test.describe('on a phone', () => {
     await expect(busy).toHaveAttribute('aria-busy', 'true');
     await expect(page.locator('.ct tbody tr').first()).toBeVisible();
   });
+});
+
+test('the timeline is the two-handle one, and moving a handle narrows the count', async ({
+  page,
+}) => {
+  await mockArchive(page);
+  await page.goto('/catalog');
+  await expect(page.locator('.ct tbody tr').first()).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Maps per decade' })).toBeVisible();
+  const from = page.getByRole('slider', { name: 'From year' });
+  await expect(from).toBeVisible();
+  await expect(page.getByRole('slider', { name: 'To year' })).toBeVisible();
+  const count = page.locator('.v2-count');
+  await expect(count).toHaveText(/^\s*60 in archive/);
+  // Ten years up with PageUp: the earliest decade drops out of the range.
+  await from.focus();
+  await page.keyboard.press('PageUp');
+  await page.keyboard.press('PageUp');
+  await expect(count).toHaveText(/^\s*40 in archive/);
 });
 
 test('a slow navigation draws the progress line, with words for a screen reader', async ({

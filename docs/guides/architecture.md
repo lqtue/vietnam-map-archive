@@ -170,7 +170,7 @@ the results — a column that cost the table a third of the page and that nobody
 touch, which is why the table hid its Type and Collection columns under 800px while a third of the
 width sat in a filter nobody had used. The rail is gone and **`FacetRail.svelte` is deleted**; the
 three facets are the same `<details class="sb-more">` disclosure /explore wears (`ArchiveFilters`,
-now with `showSearch` so the page's own `.sb-search.is-page` stays the only search box). The trade
+and since 14 Dec the whole find module: `ArchiveFilters` with `phone`, its own field and one filter button, as /explore draws it). The trade
 is honest and worth knowing: the chips were multi-select and carried counts, the selects are one
 value per facet and carry none — the three still combine.
 

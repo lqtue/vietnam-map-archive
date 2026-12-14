@@ -29,9 +29,10 @@
   /** The search engine this bar drives. Created by the caller, because the
    *  point of the component is that several lists can share one. */
   export let search: CatalogSearchController;
-  /** Draw the search box. /catalog turns it off: its own field is the page's
-   *  `.sb-search.is-page`, at the top of the page above everything. */
+  /** Draw the search box. Only the /catalog sidebar picker turns it off: it has a field of its own. */
   export let showSearch = true;
+  /** A read is in flight: the field shows a spinner (/catalog passes the list's loading flag). */
+  export let busy = false;
   /** Decade counts to draw instead of the corpus's: /explore passes the place's own while
    *  "Maps of this place" is open (owner, 13 Dec). The range still sets the shared year filter. */
   export let bins: { decade: number; count: number }[] | null = null;
@@ -50,6 +51,8 @@
   export let staff = false;
   /** Filters the caller adds inside the same disclosure (default slot), counted on its summary. */
   export let extraActive = 0;
+  /** False when the default slot is empty for this reader (a slot with only an `{#if}` still counts as given): no "Work" label. */
+  export let extraControl = true;
   /** Removable chips for filters the caller owns (the slot's), drawn after the facets' own. */
   export let extraChips: { label: string; clear: () => void }[] = [];
   /** The phone's Search maps pane: the field and what is set, without the "+ Filter" menu or the timeline. */
@@ -182,7 +185,7 @@
     (showWhat && (seriesOpts.length > 1 || (staff && $typeChoices.length > 0))) ||
     (showWhere && ($areaChoices.length > 0 || $regionChoices.length > 0)) ||
     (showInstitution && $institutionChoices.length > 1) ||
-    (!!$$slots.default && !extraActive) ||
+    (!!$$slots.default && extraControl && !extraActive) ||
     phone;
 
   function resetFilters() {
@@ -202,6 +205,7 @@
   bind:query={$query}
   placeholder={placeholder || $t('Search maps…')}
   {showSearch}
+  {busy}
   {phone}
   flat
 >
@@ -305,7 +309,7 @@
               </select>
             </label>
           {/if}
-          {#if $$slots.default && !extraActive}
+          {#if $$slots.default && extraControl && !extraActive}
             <label>{$t('Work')} <slot /></label>
           {/if}
           {#if phone}
@@ -333,6 +337,8 @@
               >
             </div>
           {/if}
+          <!-- Phone: what the caller keeps with its list (grouping, list or grid), in the same panel. -->
+          {#if phone}<slot name="menu" />{/if}
         </div>
       </details>
     {/if}

@@ -15,7 +15,7 @@
   import { sortRows, groupRows, type GroupKey } from '$lib/features/catalog/catalogTableModel';
   import { sliceGroups } from '$lib/features/catalog/sliceGroups';
   import MapCard from '$lib/ui/MapCard.svelte';
-  import Tabs from '$lib/ui/Tabs.svelte';
+  import CatalogListTools from '$lib/features/catalog/CatalogListTools.svelte';
   import LoadError from '$lib/ui/LoadError.svelte';
   import { atWidth } from '$lib/core/iiif/thumbUrl';
   import { readJson, writeJson } from '$lib/core/utils/persistence/storage';
@@ -70,12 +70,12 @@
   export let atRest: boolean = true;
   /** Bound out: the maps the list holds, for the page's title line. Zero until the list has loaded. */
   export let mapCount: number = 0;
-  /** Bound out: a read is in flight (the list loading, or a label search), for the spinner in the page's search field. */
-  export let busy: boolean = false;
-  /** Bound out: how many facets and filters are set, for the count on the page's Filters button. */
-  export let filterCount: number = 0;
-  /** On a phone the controls (facets, timeline, grouping, list or grid) fold away until this is set. The page owns the button. */
-  export let filtersOpen: boolean = false;
+  /**
+   * The page's own find module: the search field and the filter button share a row, the facets and
+   * the timeline open under it, exactly as /explore draws them (`ArchiveFilters` with `phone`). Off
+   * for the sidebar picker, which has a field of its own and binds `searchQuery`.
+   */
+  export let findModule: boolean = false;
 
   $: staff = role === 'admin' || role === 'mod';
 
@@ -151,11 +151,6 @@
 
   $: atRest = !$query.trim() && !Object.values($selected).some((v) => v?.length);
   $: mapCount = $mapsReady ? $total.maps : 0;
-  $: busy = $loading;
-  $: filterCount =
-    Object.entries($selected).filter(([k, v]) => k !== 'kind' && v?.length).length +
-    ($selected.kind?.length ? 1 : 0) +
-    (workFilter ? 1 : 0);
 
   const { supabase, session } = getSupabaseContext();
   const userId = session?.user?.id;
@@ -208,10 +203,6 @@
   /* List or grid. Two words of state, but the reader who wants pictures wants
      them every visit, so it is remembered. */
   const VIEW_KEY = 'vma-catalog-view-v1';
-  $: VIEWS = [
-    { key: 'list', label: $t('List') },
-    { key: 'grid', label: $t('Grid') },
-  ];
   let view: string = readJson<string>(VIEW_KEY, 'list');
   $: writeJson(VIEW_KEY, view);
 
@@ -261,17 +252,19 @@
   }
 </script>
 
-<div class="cus" class:compact>
-  <div class="cus-controls" class:is-open={filtersOpen} id="cus-controls">
-    <!-- The facets are the same disclosure /explore wears: a page with a left
-       rail of chips put its filters in a column nobody scrolled back up to,
-       and the rail cost the results a third of the page's width. /catalog
-       gets a fourth control there, series; nothing else passes choices. -->
+<div class="cus" class:compact class:has-find={findModule}>
+  <div class="cus-controls">
+    <!-- The same module /explore wears: the field, one filter button, the facets under it and the
+       two-handle timeline. /catalog gets a fourth facet there, series; nothing else passes choices. -->
     <ArchiveFilters
       {search}
-      showSearch={false}
+      showSearch={findModule}
+      phone={findModule}
+      busy={findModule && $loading}
+      placeholder={findModule ? $t('Search by title, creator, year…') : ''}
       {seriesChoices}
       {staff}
+      extraControl={staff && !compact}
       extraActive={workFilter ? 1 : 0}
       extraChips={workFilter
         ? [
@@ -289,6 +282,14 @@
           {/each}
         </select>
       {/if}
+      <!-- On a phone grouping and list or grid live in the filter panel; elsewhere the toolbar below has them. -->
+      <svelte:fragment slot="menu">
+        {#if findModule && !compact}
+          <div class="menu-tools">
+            <CatalogListTools {staff} bind:groupBy bind:view bind:includeScout={$includeScout} />
+          </div>
+        {/if}
+      </svelte:fragment>
     </ArchiveFilters>
 
     {#if !compact}
@@ -308,27 +309,7 @@
           {#if $loading}<span class="v2-loading">…</span>{/if}
         </span>
         <div class="v2-tools">
-          {#if role === 'admin' || role === 'mod'}
-            <label class="v2-scout-toggle">
-              <input type="checkbox" bind:checked={$includeScout} />{$t(
-                'Include scout queue'
-              )}</label
-            >
-          {/if}
-          <select bind:value={groupBy} aria-label={$t('Group by')}>
-            <option value="none">{$t('Group by')}: {$t('None')}</option>
-            <option value="year">{$t('Group by')}: {$t('Year')}</option>
-            <option value="region">{$t('Group by')}: {$t('Area')}</option>
-            <option value="collection">{$t('Group by')}: {$t('Series')}</option>
-            <option value="holding_institution">{$t('Group by')}: {$t('Institution')}</option>
-          </select>
-          <Tabs
-            tone="rail"
-            tabs={VIEWS}
-            active={view}
-            label={$t('Catalog view')}
-            on:change={(e) => (view = e.detail.key)}
-          />
+          <CatalogListTools {staff} bind:groupBy bind:view bind:includeScout={$includeScout} />
         </div>
       </div>
     {/if}
@@ -453,28 +434,53 @@
     flex-direction: column;
     gap: 0.75rem;
   }
-  /* On a phone the controls are one tap away, behind the page's Filters button. What is set
-     stays in view as chips (`.active-chips`, not hidden) and the count line stays. The facet
-     bar is `FilterBar`'s own element, hence the :global. */
+  /* On a phone the find row (field + filter button) is the one that stays under the header while the
+     list scrolls; `.cus-controls` steps aside so that row's containing block is the whole list. What is
+     set stays in view as chips, and the count line shows only once something narrows the list. */
   @media (max-width: 900px) {
-    .cus-controls {
-      gap: 0.4rem;
+    .cus.has-find {
+      gap: 0.5rem;
     }
-    .cus-controls:not(.is-open) :global(.filters),
-    .cus-controls:not(.is-open) .v2-tools {
+    .cus.has-find .cus-controls {
+      display: contents;
+    }
+    .cus.has-find :global(.filters.is-phone) {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 20;
+      margin: 0 -0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--color-bg);
+      border-bottom: var(--border-hair);
+      /* An open panel taller than the screen scrolls inside itself. */
+      max-height: calc(100dvh - var(--nav-height));
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    /* The timeline is one of the filters: it is in the panel, not above the list. */
+    .cus.has-find :global(.primary.is-hidden ~ .timeline-row) {
+      display: none;
+    }
+    .cus .v2-tools {
       display: none;
     }
     /* The title line already says how many maps there are; the count here earns its row only
        once a query or a facet has narrowed the list. */
-    .cus-controls:not(.is-open) .v2-count.is-at-rest {
+    .cus .v2-count.is-at-rest {
       display: none;
     }
-    .cus-controls:not(.is-open) .v2-toolbar:not(:has(.v2-count:not(.is-at-rest))) {
+    .cus .v2-toolbar:not(:has(.v2-count:not(.is-at-rest))) {
       display: none;
     }
-    .cus-controls.is-open {
-      padding-bottom: 0.6rem;
-      border-bottom: var(--border-hair);
+  }
+  /* A wide screen: the find module keeps the width it has in /explore's rail, doubled, instead of
+     stretching its field, selects and timeline across 1,300px. */
+  @media (min-width: 901px) {
+    .cus.has-find :global(.filters.is-phone) {
+      max-width: 44rem;
+    }
+    .menu-tools {
+      display: none;
     }
   }
 
@@ -540,11 +546,6 @@
     font-size: 0.8rem;
     color: var(--sb-text-meta);
   }
-  .v2-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
   .v2-loading {
     margin-left: 0.4rem;
     opacity: 0.6;
@@ -552,12 +553,6 @@
   .v2-drafts {
     margin-left: 0.3rem;
     opacity: 0.65;
-  }
-  .v2-scout-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    cursor: pointer;
   }
 
   /* `MapCard` carries its own 3px border and 4px drop, so the track is sized

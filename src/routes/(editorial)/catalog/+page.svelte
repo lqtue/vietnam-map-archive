@@ -30,13 +30,8 @@
 
   /** True until the reader narrows the list — see `CatalogUnifiedSearch`. */
   let atRest = true;
-  /* Bound out of the list, for the three things on this page that are about it: the
-     count in the title line, the spinner in the search field, and the Filters button
-     a phone folds the controls behind. */
+  /* Bound out of the list, for the count in the title line. */
   let mapCount = 0;
-  let searchBusy = false;
-  let filterCount = 0;
-  let filtersOpen = false;
 
   /* The open survey, or null. A row is still a link to the coverage page —
      the drawer is what an unmodified click gets, the same bargain a map row
@@ -50,7 +45,6 @@
   const { supabase, session } = getSupabaseContext();
 
   let role: 'user' | 'mod' | 'admin' = 'user';
-  let searchQuery: string = '';
 
   // Admin edit. The drawer item is the search-result shape (subset of columns);
   // load the full row first so saving can't clobber fields it didn't carry.
@@ -124,58 +118,6 @@
   </PageHero>
 
   <main class="content">
-    <!-- One row, and on a phone the one that stays: the field and the Filters button
-         that opens everything else (facets, timeline, grouping, list or grid). -->
-    <div class="search-row">
-      <label class="sb-search is-page">
-        <svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <input
-          class="sb-search-input"
-          type="search"
-          aria-label={$t('Search the catalogue')}
-          placeholder={$t('Search by title, creator, year…')}
-          bind:value={searchQuery}
-        />
-        <span class="field-status" role="status" aria-live="polite">
-          {#if searchBusy}
-            <span class="spinner" aria-hidden="true"></span>
-            <span class="sr-only">{$t('Searching…')}</span>
-          {/if}
-        </span>
-        {#if searchQuery}
-          <button
-            type="button"
-            class="sb-search-clear"
-            on:click={() => (searchQuery = '')}
-            aria-label={$t('Clear')}>×</button
-          >
-        {/if}
-      </label>
-      <button
-        type="button"
-        class="btn filters-btn"
-        class:is-on={filtersOpen || filterCount > 0}
-        aria-expanded={filtersOpen}
-        aria-controls="cus-controls"
-        on:click={() => (filtersOpen = !filtersOpen)}
-      >
-        {$t('Filters')}{#if filterCount}<span class="filters-n"> · {filterCount}</span>{/if}
-      </button>
-    </div>
-
     {#if atRest && (series.length || data.areas.length || data.regions.length || data.institutions.length)}
       <details class="collection-browser">
         <summary>{$locale === 'vi' ? 'Khám phá bộ sưu tập' : 'Browse collections'}</summary>
@@ -237,12 +179,9 @@
     {#key `${data.initialArea}|${data.initialRegion}`}
       <CatalogUnifiedSearch
         bind:this={searchRef}
-        bind:searchQuery
+        findModule
         bind:atRest
         bind:mapCount
-        bind:busy={searchBusy}
-        bind:filterCount
-        {filtersOpen}
         {seriesChoices}
         {role}
         initialArea={data.initialArea}
@@ -269,9 +208,6 @@
 </div>
 
 <style>
-  /* The search field itself is `.sb-search.is-page` (components/sidebar.css) —
-     the same bar both /explore rails wear, one size up. It was 40 lines of a
-     fourth design here. */
   .content {
     display: flex;
     flex-direction: column;
@@ -317,66 +253,19 @@
     gap: var(--space-4);
   }
 
-  /* The field's own busy mark: a small spinner where the query is in flight. */
-  .field-status {
-    display: inline-flex;
-    align-items: center;
-  }
-  .field-status .spinner {
-    --spinner-size: 14px;
-    --spinner-thickness: 2px;
-  }
-  .hero-count,
-  .filters-btn {
+  .hero-count {
     display: none;
   }
 
-  /* Phones. The title block is one line (title, count, the submit link) and the
-     search field stays under the nav while the list scrolls, so the first result is
-     on the first screen. Everything that narrows the list folds behind Filters. */
+  /* Phones. The title block is one line (title, count, the submit link); the find row under the nav
+     is `CatalogUnifiedSearch`'s, so the first result is on the first screen. */
   @media (max-width: 900px) {
     .content {
       gap: 0.6rem;
       padding: 0 0.75rem 1rem;
     }
-    .search-row {
-      position: sticky;
-      top: var(--nav-height);
-      z-index: 20;
-      display: flex;
-      align-items: stretch;
-      gap: 0.5rem;
-      margin: 0 -0.75rem;
-      padding: 0.5rem 0.75rem;
-      background: var(--color-bg);
-      border-bottom: var(--border-hair);
-    }
-    .search-row .sb-search {
-      flex: 1 1 0;
-      min-width: 0;
-      min-height: 44px;
-      box-sizing: border-box;
-      padding-block: 0.3rem;
-      gap: 0.5rem;
-      box-shadow: none;
-    }
-    /* 16px keeps iOS from zooming the page on focus. */
-    .search-row .sb-search-input {
-      font-size: 1rem;
-    }
-    .search-row .sb-search-input::-webkit-search-cancel-button {
-      display: none;
-    }
-    .hero-count,
-    .filters-btn {
-      display: inline-flex;
-    }
-    .filters-btn {
-      align-items: center;
-      min-height: 44px;
-      padding-inline: 0.8rem;
-    }
     .hero-count {
+      display: inline-flex;
       color: var(--sb-text-meta);
       font-size: var(--text-sm);
     }
