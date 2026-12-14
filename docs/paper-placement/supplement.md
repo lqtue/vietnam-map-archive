@@ -1,4 +1,4 @@
-# Supplementary material: Georeferencing a map series by machine, and measuring the result
+# Supplementary material: Measuring a machine that georeferences a map series
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
