@@ -140,6 +140,13 @@ flowchart LR
 The 1st edition has no catalogue-size check, no join or relief warnings, and its relief cell check failed its test
 (not used). The 2nd edition has no typing page: its cell rule trusts the catalogue unless a witness contradicts it.
 
+**Where the 1st edition's frame comes from (route-325 0.5.0, 14 Dec; `docs/research/frame-own-325.md`).** The frame (ground
+km of the four corners) is computed by the run, not copied from the live placement: the catalogue cell where the print,
+the twin or a typed value confirms the cell; for an odd sheet, the values a person typed at its corners (axes from the
+corner pairs, signs from the order of the two edge values); otherwise no frame, and the sheet goes to a person with
+`S17 no frame of its own`. The live placement is read only to compare (`rect_live`) and as the basis the twin file was
+fitted around. Run `2026-12-14-frame-own-1st`: same 188 placed, same 30 to a person.
+
 ### How sheets flow through it
 
 ### 3.3 How sheets flow through it

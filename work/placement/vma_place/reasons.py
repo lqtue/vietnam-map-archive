@@ -10,7 +10,7 @@ STAGES = ["catalogue size", "corner check", "frame checks", "cell checks"]
 STAGE_OF = {"S3": "corner check",
             "S6": "frame checks", "S16": "frame checks", "S10": "frame checks", "S11b": "frame checks", "S14": "frame checks",
             "S7": "cell checks", "S12": "cell checks", "S13": "cell checks", "S15": "cell checks",
-            "S16": "cell checks"}      # S16 no frame of its own (1st edition, 0.5.0): the frame is the cell step's output
+            "S17": "cell checks"}      # S17 no frame of its own (1st edition, 0.5.0): the frame is the cell step's output (S16 = 2nd edition hand list)
 HOW = {None: "automatic", "twin confirms": "twin cell", "typed by a person": "typed cell",
        "frame typed by a person": "typed frame"}
 

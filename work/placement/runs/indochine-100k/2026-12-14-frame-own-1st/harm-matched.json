@@ -1,0 +1,306 @@
+{
+ "shift_both": [
+  480.0,
+  -26.0
+ ],
+ "all": {
+  "sheets": 30,
+  "harmed": [],
+  "median_auto": 146.45,
+  "median_live": 140.05,
+  "median_paired_diff": -5.9,
+  "largest": "Trang - Bang (W)",
+  "largest_diff": 44.4
+ },
+ "finder_not_trained": {
+  "sheets": 13,
+  "harmed": [],
+  "median_auto": 135.9,
+  "median_live": 135.9,
+  "median_paired_diff": -4.3,
+  "largest": "Mon - Cay (W)",
+  "largest_diff": 22.4
+ },
+ "finder_trained": {
+  "sheets": 17,
+  "harmed": [],
+  "median_auto": 164.1,
+  "median_live": 169.9,
+  "median_paired_diff": -7.8,
+  "largest": "Trang - Bang (W)",
+  "largest_diff": 44.4
+ },
+ "train_ids_found": 120,
+ "sheets": [
+  {
+   "name": "Phu - Tinh - Gia (W)",
+   "n": 3,
+   "e_auto": 99.6,
+   "e_live": 101.8,
+   "diff": -2.2,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Long - Xuyën (E)",
+   "n": 2,
+   "e_auto": 152.6,
+   "e_live": 159.5,
+   "diff": -6.9,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Cam- Ranh (W)",
+   "n": 3,
+   "e_auto": 599.3,
+   "e_live": 620.8,
+   "diff": -21.6,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Cheo - Reo (E)",
+   "n": 3,
+   "e_auto": 239.8,
+   "e_live": 242.2,
+   "diff": -2.4,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Rach- Gia (E)",
+   "n": 3,
+   "e_auto": 123.5,
+   "e_live": 128.4,
+   "diff": -5.0,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Trang - Bang (W)",
+   "n": 3,
+   "e_auto": 519.9,
+   "e_live": 475.6,
+   "diff": 44.4,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Krau - Chmar (W)",
+   "n": 2,
+   "e_auto": 179.0,
+   "e_live": 181.0,
+   "diff": -2.0,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Phnom - Deck (W)",
+   "n": 3,
+   "e_auto": 166.3,
+   "e_live": 169.9,
+   "diff": -3.6,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Thanh-Ba (E)",
+   "n": 3,
+   "e_auto": 164.1,
+   "e_live": 172.9,
+   "diff": -8.8,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "My - Tho (W)",
+   "n": 3,
+   "e_auto": 135.9,
+   "e_live": 140.2,
+   "diff": -4.3,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Viêt- Trì (E)",
+   "n": 3,
+   "e_auto": 98.7,
+   "e_live": 106.5,
+   "diff": -7.8,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Phu - Tinh - Gia (E)",
+   "n": 3,
+   "e_auto": 63.0,
+   "e_live": 65.4,
+   "diff": -2.4,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Angkor (W)",
+   "n": 3,
+   "e_auto": 435.3,
+   "e_live": 448.6,
+   "diff": -13.3,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Mon - Cay (W)",
+   "n": 3,
+   "e_auto": 140.3,
+   "e_live": 117.9,
+   "diff": 22.4,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Phong - Thô (E)",
+   "n": 3,
+   "e_auto": 542.3,
+   "e_live": 547.7,
+   "diff": -5.4,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Tam - Ky (W)",
+   "n": 3,
+   "e_auto": 129.5,
+   "e_live": 135.9,
+   "diff": -6.4,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Hué (E)",
+   "n": 3,
+   "e_auto": 56.9,
+   "e_live": 50.1,
+   "diff": 6.9,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Rach - Gia (W)",
+   "n": 3,
+   "e_auto": 157.8,
+   "e_live": 135.4,
+   "diff": 22.4,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Kon - tum (W)",
+   "n": 3,
+   "e_auto": 90.8,
+   "e_live": 97.7,
+   "diff": -6.9,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Bac - Kan (W)",
+   "n": 3,
+   "e_auto": 84.8,
+   "e_live": 93.6,
+   "diff": -8.8,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Kompong Thom (E)",
+   "n": 3,
+   "e_auto": 131.7,
+   "e_live": 139.9,
+   "diff": -8.2,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Long - Xuyën (W)",
+   "n": 3,
+   "e_auto": 425.3,
+   "e_live": 434.1,
+   "diff": -8.9,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Phnom - Penh (E)",
+   "n": 3,
+   "e_auto": 494.1,
+   "e_live": 471.5,
+   "diff": 22.6,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Yên-Bay (E)",
+   "n": 3,
+   "e_auto": 95.8,
+   "e_live": 97.7,
+   "diff": -1.9,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Pha-Lane (E)",
+   "n": 3,
+   "e_auto": 23.8,
+   "e_live": 63.3,
+   "diff": -39.5,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Hai -Phong (W)",
+   "n": 3,
+   "e_auto": 260.4,
+   "e_live": 417.3,
+   "diff": -156.9,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Kon - tum (E)",
+   "n": 2,
+   "e_auto": 644.7,
+   "e_live": 648.7,
+   "diff": -4.0,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Tu - Lê (E)",
+   "n": 3,
+   "e_auto": 65.5,
+   "e_live": 101.0,
+   "diff": -35.5,
+   "harm": false,
+   "finder_trained": true
+  },
+  {
+   "name": "Phu - Nho-Quan (E)",
+   "n": 3,
+   "e_auto": 21.4,
+   "e_live": 34.0,
+   "diff": -12.6,
+   "harm": false,
+   "finder_trained": false
+  },
+  {
+   "name": "Pak-Hin-Boun (E)",
+   "n": 3,
+   "e_auto": 806.7,
+   "e_live": 825.8,
+   "diff": -19.1,
+   "harm": false,
+   "finder_trained": true
+  }
+ ]
+}

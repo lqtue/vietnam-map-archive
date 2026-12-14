@@ -1,6 +1,9 @@
 """1st-edition run (development). Rule: ../PLAN-325.md (committed 0469b709 before any number was computed).
-Inputs are cached; nothing is fetched. The cell (printed frame) still rests on Claude's reads of the corner km,
-taken here from the live placement those reads produced; the local reader replaces it only after a version passes."""
+Inputs are cached; nothing is fetched. Since 0.5.0 the frame (ground km of the four corners) is computed from the
+sheet's own evidence: the catalogue cell where the print, the twin or a typed value confirms it, or the typed frame
+values of an odd sheet; otherwise no frame and the sheet goes to a person (docs/research/frame-own-325.md, committed
+before any number). The live placement is read only to compare (`rect_live`, `ground`, `px`) and as the basis the
+twin file was fitted around."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -10,7 +13,7 @@ from . import reasons
 from .record import Run
 from .series import load
 
-COMPONENT, VERSION = "route-325", "0.4.0"      # 0.3: twin witness; 0.4: one reason vocabulary
+COMPONENT, VERSION = "route-325", "0.5.0"      # 0.3: twin witness; 0.4: one reason vocabulary; 0.5: frame from the sheet's own evidence
 from .paths import MW, W
 P = load("indochine-100k-1st")
 
@@ -57,17 +60,76 @@ def sheets():
         gm = bonne([f["geometry"]["coordinates"] for f in feats]) - sh            # live, shift removed
         x0, x1 = np.round(gm[:, 0].min() / 100) * 100, np.round(gm[:, 0].max() / 100) * 100
         y0, y1 = np.round(gm[:, 1].min() / 100) * 100, np.round(gm[:, 1].max() / 100) * 100
-        rect = {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}
+        rect_live = {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}     # comparison only (frame-own-325.md)
         c = cat.get(sid)
         nw = None if c is None else (round(c[2] / 37.5) * 37.5, round(c[3] / 50) * 50)
-        out[sid] = dict(name=names.get(sid, sid), px=px, ground=gm + sh, rect=rect, audit=audit.get(sid, {}),
+        out[sid] = dict(name=names.get(sid, sid), px=px, ground=gm + sh, rect_live=rect_live, audit=audit.get(sid, {}),
                         record=None if c is None else c[:2], record_nw=nw,
                         record_wkm=None if c is None else round(c[0] / 1000 / 37.5) * 37.5)
+    for s in out.values():
+        s["rect"], s["frame_source"] = own_frame(s)
     return out
+
+def _json(path):
+    return json.loads(Path(path).read_text()) if Path(path).exists() else {}
+
+def catalogue_frame(s):
+    """The catalogue cell on the 37.5 x 50 km lattice (frame-own-325.md, source a)."""
+    if s.get("record_nw") is None: return None
+    x0, y1 = s["record_nw"][0] * 1000, s["record_nw"][1] * 1000
+    x1, y0 = x0 + (s["record_wkm"] or 37.5) * 1000, y1 - 50000
+    return {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}
+
+def typed_frame(s):
+    """Frame from the values a person typed at an odd sheet's corners (frame-own-325.md, source b); None if the print does not
+    give both edges of both axes. Values are unsigned: the sign of an axis comes from the order of its two edge values."""
+    from itertools import product
+    D = W / "km-type-odd-325"
+    if not (D / "key.json").exists(): return None
+    key = json.loads((D / "key.json").read_text()); ans = {a["i"]: a for a in json.loads((D / "answers.json").read_text())}
+    t = {}
+    for k in key:
+        a = ans.get(k["i"], {})
+        if k["kind"] == "sample" and k["name"] == s["name"] and a.get("status") == "typed" and a.get("vals") and len(a["vals"]) == 2:
+            t[k["corner"]] = a["vals"]
+    cs = sorted(t); sols = set()
+    for orders in product((0, 1), repeat=len(cs)):
+        xy = {c: (t[c][o], t[c][1 - o]) for c, o in zip(cs, orders)}
+        def edge(names, ax):
+            v = [abs(xy[c][ax]) for c in names if c in xy]
+            return None if not v or max(v) - min(v) > 0.5 else v[0]
+        xw, xe, yn, ys = edge(("NW", "SW"), 0), edge(("NE", "SE"), 0), edge(("NW", "NE"), 1), edge(("SW", "SE"), 1)
+        bad = any(c in xy for c in ("NW", "SW")) and xw is None or any(c in xy for c in ("NE", "SE")) and xe is None \
+            or any(c in xy for c in ("NW", "NE")) and yn is None or any(c in xy for c in ("SW", "SE")) and ys is None
+        if bad or None in (xw, xe, yn, ys) or abs(xw - xe) < .5 or abs(yn - ys) < .5: continue
+        sols.add((xw, xe, yn, ys))
+    if not sols: return None
+    if len(sols) > 1:                                   # whole-sheet swap: the sheet's own pixels say which way it is
+        pts = {c: np.array(a["new"], float) for c, a in s["audit"].items() if a.get("ok") and a.get("new")}
+        hs = [np.hypot(*(pts[a] - pts[b])) for a, b in (("NW", "NE"), ("SW", "SE")) if a in pts and b in pts]
+        vs = [np.hypot(*(pts[a] - pts[b])) for a, b in (("NW", "SW"), ("NE", "SE")) if a in pts and b in pts]
+        if not hs or not vs: return None
+        pa = np.mean(hs) / np.mean(vs)
+        sc = sorted((abs(np.log((abs(x[0] - x[1]) / abs(x[2] - x[3])) / pa)), x) for x in sols)
+        if sc[1][0] - sc[0][0] < .1: return None
+        sols = {sc[0][1]}
+    xw, xe, yn, ys = sols.pop()
+    sx = -1 if xw > xe else 1; sy = 1 if yn > ys else -1
+    x0, x1, y1, y0 = sx * xw * 1000, sx * xe * 1000, sy * yn * 1000, sy * ys * 1000
+    return {"NW": (x0, y1), "NE": (x1, y1), "SE": (x1, y0), "SW": (x0, y0)}
+
+def own_frame(s):
+    """(frame, source). First match wins; no live placement here (frame-own-325.md)."""
+    cells = _json(CELLS); v = cells.get(s["name"], {}).get("verdict")
+    if v == "fixed": return catalogue_frame(s), "catalogue cell (print)"
+    if v == "decline" and twin_verdict(s) == "confirm": return catalogue_frame(s), "catalogue cell (twin)"
+    if v != "fixed" and TYPED.get(s["name"]) == "fixed by typing": return catalogue_frame(s), "catalogue cell (typed)"
+    if TYPED_ODD.get(s["name"]) == "fixed by typing": return typed_frame(s), "typed frame values"
+    return None, None
 
 def place(s):
     ok = {c: a["new"] for c, a in s["audit"].items() if a.get("ok") and a.get("new")}
-    if len(ok) < P["corners"]["min_corners"]: return None, ok
+    if len(ok) < P["corners"]["min_corners"] or s["rect"] is None: return None, ok
     cs = sorted(ok); return fit([ok[c] for c in cs], [s["rect"][c] for c in cs]), ok
 
 CELLS = W / "cells-325.json"
@@ -83,7 +145,9 @@ def twin_verdict(s):
     if not TWIN_F.exists() or not s.get("record_nw"): return "silent"
     r = json.loads(TWIN_F.read_text()).get(s["name"])
     if not r: return "silent"
-    ci = round((s["record_nw"][0] * 1000 - s["rect"]["NW"][0]) / 37500); cj = round((s["record_nw"][1] * 1000 - s["rect"]["NW"][1]) / 50000)
+    # the twin file's candidates are offsets from the frame it was fitted around (the live-derived one, rect_live):
+    # the index of the catalogue cell is its offset from that basis, whatever frame the run now computes
+    ci = round((s["record_nw"][0] * 1000 - s["rect_live"]["NW"][0]) / 37500); cj = round((s["record_nw"][1] * 1000 - s["rect_live"]["NW"][1]) / 50000)
     if abs(ci) > 1 or abs(cj) > 1: return "silent"
     sc = {k: v["score"] for k, v in r["cands"].items() if v["score"] is not None}
     key = f"{ci},{cj}"
@@ -111,19 +175,22 @@ def checks(s, ok, med_ppk):
                 if to == "contradicts": sig.append("S15 typed print contradicts frame")
                 elif to != "fixed by typing": sig.append("S15 cell not read")
     if len(ok) < P["checks"]["S3_min_corners"]: return ["S3 fewer than 2 corners"]
-    w_km = s["rect"]["NE"][0] - s["rect"]["NW"][0]; h_km = s["rect"]["NW"][1] - s["rect"]["SW"][1]
+    if s["rect"] is None: sig.append("S17 no frame of its own")        # frame-own-325.md (c); S10 and S11b need no frame
+    w_km = h_km = None
+    if s["rect"] is not None:
+        w_km = s["rect"]["NE"][0] - s["rect"]["NW"][0]; h_km = s["rect"]["NW"][1] - s["rect"]["SW"][1]
     pts = {c: np.array(v, float) for c, v in ok.items()}
     def d(a, b): return float(np.hypot(*(pts[a] - pts[b])))
     ws = [d(a, b) for a, b in (("NW", "NE"), ("SW", "SE")) if a in pts and b in pts]
     hs = [d(a, b) for a, b in (("NW", "SW"), ("NE", "SE")) if a in pts and b in pts]
-    if ws and hs:
-        rec = s["record"] or (w_km, h_km)
+    rec = s["record"] or ((w_km, h_km) if w_km else None)
+    if ws and hs and rec is not None:
         ratio = (np.mean(hs) / np.mean(ws)) / ((rec[1] / rec[0]) * P["checks"]["S11b_pixel_aspect"])
         if abs(ratio - 1) * 100 > P["checks"]["S11b_shape_vs_record_pct"]: sig.append("S11b shape vs record")
     if len(pts) == 4:
         pairs = [(d("NW", "NE"), d("SW", "SE")), (d("NW", "SW"), d("NE", "SE")), (d("NW", "SE"), d("NE", "SW"))]
         if max(abs(a - b) / ((a + b) / 2) for a, b in pairs) * 100 > P["checks"]["S10_opposite_sides_pct"]: sig.append("S10 opposite sides")
-    ppk = [x / (w_km / 1000) for x in ws] + [x / (h_km / 1000) for x in hs]
+    ppk = [] if w_km is None else [x / (w_km / 1000) for x in ws] + [x / (h_km / 1000) for x in hs]     # S14 needs the frame
     modes = P["checks"].get("S14_scan_px_per_km") or [med_ppk]
     if ppk and med_ppk and min(abs(np.mean(ppk) / m - 1) for m in modes) * 100 > P["checks"]["S14_px_per_km_vs_median_pct"]: sig.append("S14 scale vs edition")
     return sig
@@ -161,7 +228,10 @@ def route(R: Run, root: Path, profile: dict) -> None:
             good = ~np.isnan(ref).any(1)
             dev = float(np.max(np.hypot(*(auto[good] - ref[good]).T))) if good.any() else None
             harm = dev is not None and dev > 50
-        rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm)
+        fr = None if s["rect"] is None else dict(source=s["frame_source"], km=[round(s["rect"]["NW"][0] / 1000, 1), round(s["rect"]["NE"][0] / 1000, 1),
+                                                    round(s["rect"]["SW"][1] / 1000, 1), round(s["rect"]["NW"][1] / 1000, 1)],
+                                              max_vs_live_km=round(max(float(np.hypot(*(np.array(s["rect"][c]) - np.array(s["rect_live"][c])))) for c in s["rect"]) / 1000, 2))
+        rows[s["name"]] = dict(sheet=sid, corners=len(s["ok"]), signals=sig, deviation_m=None if dev is None else round(dev, 1), harm=harm, frame=fr)
         if sig: to_person[s["name"]] = reasons.to_person(sig)
         else:
             v = json.loads(CELLS.read_text()).get(s["name"], {}).get("verdict")
