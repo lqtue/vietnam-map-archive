@@ -385,14 +385,25 @@
     <div class="row">
       <label class="label" for="cite-citation">{$t('Cite as')}</label>
       <div class="field">
-        <textarea
-          id="cite-citation"
-          class="value citation"
-          readonly
-          rows="4"
-          value={result.citation}
-          data-cite-citation
-          on:focus={(e) => e.currentTarget.select()}></textarea>
+        {#if isMobile}
+          <input
+            id="cite-citation"
+            class="value"
+            readonly
+            value={result.citation}
+            data-cite-citation
+            on:focus={(e) => e.currentTarget.select()}
+          />
+        {:else}
+          <textarea
+            id="cite-citation"
+            class="value citation"
+            readonly
+            rows="4"
+            value={result.citation}
+            data-cite-citation
+            on:focus={(e) => e.currentTarget.select()}></textarea>
+        {/if}
         <button class="btn is-sm" on:click={() => result && copy('citation', result.citation)}>
           {copied.citation === 'done'
             ? $t('Copied')
@@ -507,8 +518,29 @@
     border: var(--border-hair);
     box-shadow: none;
   }
+  /* Phones: a small card in the middle of the screen, one line per item, each with Copy. */
   :global(.explore-mode.mobile) .cite-panel {
-    bottom: calc(72px + 0.75rem);
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: min(20rem, calc(100% - 2rem));
+    gap: 0.35rem;
+  }
+  :global(.explore-mode.mobile) .cite-panel .sheet {
+    display: none;
+  }
+  /* Labels stay for screen readers; the line itself shows what it is. */
+  :global(.explore-mode.mobile) .cite-panel .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :global(.explore-mode.mobile) .cite-panel .preview {
+    max-height: 4.5rem;
   }
   .head {
     display: flex;
