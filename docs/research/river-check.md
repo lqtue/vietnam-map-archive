@@ -111,3 +111,40 @@ Scored once. The check cannot see distortion of part of a sheet, or shifts beyon
 
 One held sheet reads over 600 m: Chong Kal (E), 780 m (clicks 610 m). Of 13 held sheets the clicks put over 600 m, the
 check calls 6 "within 600 m" and gives no answer on 6: it measures the whole sheet, not one part.
+
+## Sweep of every live public sheet (14 December; `work/indochine-100k/river-check/sweep.json`)
+
+178 missing scans fetched at quarter size (6,343 tile-host requests, none failed). Reads only; nothing on VMA changed.
+
+| Live public sheets | 1st edition | 2nd edition |
+|---|---|---|
+| Total | 219 | 337 |
+| Within 300 m | 162 | 243 |
+| 300-600 m | 2 | 4 |
+| Over 600 m | 0 | 6 |
+| Can't tell (too little water, or windows disagree) | 55 | 84 |
+
+300-600 m: Pak-sane (W) (1st, 319 m), Xieng - Khouang (W) (1st, 499 m), Kon Plong (E) (2nd, 390 m), Dak To (W) (2nd, 404 m), Russey Chrum (W) (2nd, 481 m), Ya Li (E) (2nd, 400 m).
+
+Over 600 m (metres east and north by which the sheet's water sits from OSM's):
+
+| Sheet (2nd edition) | Off | East | North |
+|---|---|---|---|
+| Poste Deshayes (W) | 2054 | -1800 | 990 |
+| Cheom Ksan (E) | 1583 | -720 | 1410 |
+| Bô Kheo (W) | 1324 | -1290 | 300 |
+| Attopeu (E) | 1148 | -1080 | -390 |
+| Chong Kal (E) | 778 | 360 | -690 |
+| Bô Kheo (E) | 708 | -600 | -375 |
+
+All six are printed as compiled from air photos (sketch or mosaic), with no ground survey.
+
+**Looked at (Claude, pictures in `river-check/look/`; not a measurement).** Poste Deshayes (W), Cheom Ksan (E), Attopeu (E),
+Chong Kal (E), Bô Kheo (E): the river misses OSM's as placed and lies on it once moved. Bô Kheo (W): moving fixes one
+river and breaks another, so it is off unevenly. None had been clicked except Chong Kal (E) (610 m).
+
+**Neighbours.** The only neighbour pairs that both answer are Bô Kheo W/E (differ 965 m) and Attopeu (E)/Dak To (W) (differ
+789 m). Moving a single sheet would open gaps of that order at those edges; most neighbours can't be checked at all.
+
+"Within 300 m" speaks for the whole sheet only: it does not rule out a part that is off.
+

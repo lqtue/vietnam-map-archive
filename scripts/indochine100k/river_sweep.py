@@ -130,5 +130,46 @@ def sweep():
         print(ed, "sheets", len(x), "answered", len(a), "within 300", sum(v <= NEAR for v in a), "300-600", sum(NEAR < v <= FAR for v in a), "over 600", sum(v > FAR for v in a))
     for r in sorted((r for r in out if r.get("off", 0) > FAR), key=lambda r: -r["off"]): print(f"   {r['off']:6} m  east {r['east']:6} north {r['north']:6}  {r['name']} ({r['ed']})")
 
+def look():
+    """For each sheet over 600 m: an 8 km square where its windows agree, today's water in red, left as placed now,
+    right moved by the check's answer. Also prints the nine windows and the printed source."""
+    from scipy import ndimage as ndi
+    from PIL import Image, ImageDraw
+    res = json.loads((RC.W / "sweep.json").read_text()); L, lines, box, pics = load()
+    cards = json.loads((M.ROOT / "scout-cards-561.json").read_text()); (RC.W / "look").mkdir(exist_ok=True)
+    for r in sorted((r for r in res if r.get("off", 0) > FAR), key=lambda r: -r["off"]):
+        sid = r["sheet"]; ann = L[r["ed"]]["ann"][sid]; e = np.array([r["east"], r["north"]], float)
+        blue, inside, (x0, y1) = RC.on_ground(ann, pics[sid]); ny, nx = blue.shape
+        ws = RC.windows(blue, inside, RC.draw_lines(lines, box, (x0, y1), blue.shape), ST)
+        fine = np.where(inside, np.clip(blue - ndi.gaussian_filter(blue, ST["detail"]), 0, None), 0)
+        # the 8 km square, inside a window that agrees, where the sheet's blue lies most on the moved water
+        moved = RC.draw_lines([l + e for l in lines], box, (x0, y1), blue.shape)[RC.R:-RC.R, RC.R:-RC.R]
+        hit = ndi.uniform_filter(((fine > .03) & (ndi.maximum_filter(moved, 5) > 0)).astype(np.float32), int(8000 / RC.CELL))
+        ok = np.zeros(blue.shape, bool)
+        for k, w in enumerate(ws):
+            if w is not None and np.hypot(*(np.array(w) - e)) <= NEAR: ok[(k // 3) * ny // 3:(k // 3 + 1) * ny // 3, (k % 3) * nx // 3:(k % 3 + 1) * nx // 3] = True
+        cy, cx = np.unravel_index(np.where(ok, hit, -1).argmax(), blue.shape); h = int(4000 / RC.CELL)
+        # the scan on the ground, in colour, for this square
+        item = ann["items"][0]; warp = B.warp(ann); full = item["target"]["source"]["width"]
+        im = Image.open(pics[sid]).convert("RGB"); s = im.width / full; a = np.asarray(im)
+        gx, gy = np.meshgrid(x0 + RC.CELL * np.arange(cx - h, cx + h, 1 / 3), y1 - RC.CELL * np.arange(cy - h, cy + h, 1 / 3))
+        u, v = np.meshgrid(np.linspace(0, full, 12), np.linspace(0, item["target"]["source"]["height"], 12))
+        px = np.stack([u.ravel(), v.ravel()], 1); xy = RT.bonne(warp(px)); mid, sc = xy.mean(0), 2e4
+        back = np.linalg.lstsq(RC.terms((xy - mid) / sc), px, rcond=None)[0]
+        q = RC.terms((np.stack([gx.ravel(), gy.ravel()], 1) - mid) / sc) @ back
+        rgb = np.stack([ndi.map_coordinates(a[..., c], [q[:, 1] * s, q[:, 0] * s], order=1, mode="constant", cval=255).reshape(gx.shape) for c in range(3)], 2).astype(np.uint8)
+        panels = []
+        for move in (np.zeros(2), e):
+            out = Image.fromarray(rgb); d = ImageDraw.Draw(out)
+            near = np.where((box[:, 0] < gx.max() + 4000) & (box[:, 2] > gx.min() - 4000) & (box[:, 1] < gy.max() + 4000) & (box[:, 3] > gy.min() - 4000))[0]
+            for i in near:
+                l = lines[i] + move
+                d.line([(float((x - gx[0, 0]) / RC.CELL * 3), float((gy[0, 0] - y) / RC.CELL * 3)) for x, y in l], fill=(220, 0, 0), width=2)
+            panels.append(out)
+        w, hh = panels[0].size; both = Image.new("RGB", (w * 2 + 30, hh), (0, 0, 0)); both.paste(panels[0], (0, 0)); both.paste(panels[1], (w + 30, 0))
+        slug = "".join(c if c.isascii() and c.isalnum() else "-" for c in r["name"]).strip("-")
+        both.save(RC.W / "look" / f"{slug}.jpg", quality=88)
+        print(f"{r['name']:20} {r['off']:5} m | windows {[None if w is None else (int(round(w[0], -1)), int(round(w[1], -1))) for w in ws]} | source {cards.get(r['name'], {}).get('survey_kinds')} | {RC.W / 'look' / (slug + '.jpg')}")
+
 if __name__ == "__main__":
-    {"test": test, "fetch": fetch, "sweep": sweep}[sys.argv[1]]()
+    {"test": test, "fetch": fetch, "sweep": sweep, "look": look}[sys.argv[1]]()
