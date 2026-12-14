@@ -6,7 +6,7 @@ from pathlib import Path
 from . import reasons
 from .record import Run
 
-VERSION = "0.4.0"   # 0.2: stages through stage.py; 0.3: grid trial, corner refine and refined trial are stages too; 0.4: one reason vocabulary
+VERSION = "0.5.0"   # 0.2: stages through stage.py; 0.3: grid trial, corner refine and refined trial are stages too; 0.4: one reason vocabulary
 from .paths import REPO, W
 MISFILED = {"Kralanh (W)", "Kralanh (E)", "Banteai Srei (W)", "Banteai Srei (E)", "Khong (W)", "Ya Li (E)", "Ban Khana (W)"}
 
@@ -19,13 +19,16 @@ def run(root: Path) -> Run:
 
 def route(R: Run, root: Path, profile: dict) -> None:
     """After the stages: flagger result -> routing.json, then the join and relief warnings. The pipeline saves the record."""
-    flags = json.loads((W / "flag7-561.json").read_text())["per_sheet"]
+    flags = json.loads((W / "flag7-561.json").read_text())["per_sheet_id"]   # 0.5: keyed by sheet id (two sheets share a name)
     tname = profile.get("trial", "grid-trial-561-refined.json")      # the hand-list-free profile reads grid-trial-561-v2.json
-    trial = {s["name"]: s for s in json.loads((W / tname).read_text())["sheets"]}
+    T = json.loads((W / tname).read_text())["sheets"]
+    trial = {s["sheet"]: s for s in T}
+    dup = {n for n in (s["name"] for s in T) if sum(t["name"] == n for t in T) > 1}
+    key = {sid: (t["name"] if t["name"] not in dup else f'{t["name"]} [{sid[:8]}]') for sid, t in trial.items()}
     # a sheet the flagger leaves alone but whose frame rests on an unconfirmed hand list goes to a person (docs/research/hand-lists-561.md)
-    held = {n: [trial[n]["needs_person"]] for n, sig in flags.items() if not sig and n in trial and trial[n].get("needs_person")}
-    routing = {"placed": {n: {"sheet": trial[n]["sheet"], "gcps": trial[n]["gcps"], "how": reasons.how(None)} for n, sig in flags.items() if not sig and n in trial and n not in held},
-               "to_person": {n: reasons.to_person(sig or held[n]) for n, sig in flags.items() if sig or n in held}}
+    held = {i: [trial[i]["needs_person"]] for i, sig in flags.items() if not sig and i in trial and trial[i].get("needs_person")}
+    routing = {"placed": {key[i]: {"sheet": i, "gcps": trial[i]["gcps"], "how": reasons.how(None)} for i, sig in flags.items() if not sig and i in trial and i not in held},
+               "to_person": {key.get(i, i): reasons.to_person(sig or held[i]) for i, sig in flags.items() if sig or i in held}}
     out = Path(root) / "routing.json"; out.write_text(json.dumps(routing, indent=1, ensure_ascii=False))
     R.add_output(out, "route", "route-561", VERSION)
     # steps 5 and 6: join check and relief check, warnings only (rule: gates/warnings-561.md); labels used only to score the test

@@ -222,6 +222,24 @@
   },
   {
    "stage": "route",
+   "name": "handfree",
+   "version": "handfree-561-v1",
+   "script": "REPO/scripts/placement/handfree_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/grid-trial-561-v2.json",
+    "W/handfree-check-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "route",
    "name": "flag",
    "version": "flagger-run7",
    "script": "REPO/scripts/placement/flag7_561.py",
@@ -254,5 +272,6 @@
    "python": null,
    "env": {}
   }
- ]
+ ],
+ "trial": "grid-trial-561-v2.json"
 }

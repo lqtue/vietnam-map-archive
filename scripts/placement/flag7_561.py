@@ -26,5 +26,5 @@ out = {"k_px_ratio": round(k, 4), "flagged": len(flagged),
                             "verdict": "pass" if len(ff) <= .10 * len(other) else "FAIL", "sheets": {n: by(n) for n in ff}},
        "bar3_correctness": {"unflagged_over_50m": {n: over50[n] for n in bad50}, "verdict": "pass" if not bad50 else "FAIL"},
        "S11b_fires": sum("S11b shape vs record" in v for v in sig.values())}
-Path("work/indochine-100k/flag7-561.json").write_text(json.dumps({**out, "per_sheet": {names[s]: sig[s] for s in sig}}, indent=1, ensure_ascii=False))
+Path("work/indochine-100k/flag7-561.json").write_text(json.dumps({**out, "per_sheet": {names[s]: sig[s] for s in sig}, "per_sheet_id": {s: sig[s] for s in sig}}, indent=1, ensure_ascii=False))
 print(json.dumps(out, indent=1, ensure_ascii=False))

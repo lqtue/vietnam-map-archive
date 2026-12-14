@@ -94,11 +94,11 @@ def score_pair(sheets, a, b, axis, at, lo, hi, ea, plant_m=0.0):
 
 def load(trial, routing):
     T = json.loads(Path(trial).read_text())["sheets"]
-    T = T if isinstance(T, dict) else {s["name"]: s for s in T}
+    T = T if isinstance(T, dict) else {s["sheet"]: s for s in T}
     R = json.loads(Path(routing).read_text())
     sheets = {}
-    for n in R["placed"]:
-        e = T[n]; c = e["corners"]; c = json.loads(c.replace("'", '"')) if isinstance(c, str) else c
+    for n, v in R["placed"].items():
+        e = T[v["sheet"]]; c = e["corners"]; c = json.loads(c.replace("'", '"')) if isinstance(c, str) else c
         rect = e["rect_km"]; rect = json.loads(rect) if isinstance(rect, str) else rect
         sheets[n] = dict(sheet=e["sheet"], corners=c, rect=rect)
     return sheets

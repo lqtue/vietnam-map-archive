@@ -171,3 +171,12 @@ width against a 38.4 km record.
   267/311).
 - `verify --all` for the 1st edition fails right now: `route_325.py` has uncommitted edits from another session. Not
   related to this change.
+
+## Folded into the reference (14 Dec, Claude after checking)
+- The hand-list-free pipeline is now the 2nd edition's own profile; the test profile `indochine-100k-2nd-handfree` is removed.
+- route-561 0.5.0 keys routing by sheet id (flag7 writes `per_sheet_id`; warnings look up by sheet). The two sheets titled
+  "Phnom Penh (W)" are now both in the run and both placed: 311 placed + 37 to a person = 348. No other entry changed.
+- 2b6b8fad ("Phnom Penh (W)", 625-662.5 km E, 350-400 km N) lies between Phnom Penh (E) (587.5-625) and Prey Veng (E)
+  (662.5-700); the 1st-edition Prey-Veng (W) is its twin. It is Prey Veng (W) with a wrong catalogue title.
+- References: 2nd `runs/indochine-100k/2026-12-14-ref-2nd`, 1st `runs/indochine-100k/2026-12-14-frame-own-1st`;
+  `verify --all` passes both.

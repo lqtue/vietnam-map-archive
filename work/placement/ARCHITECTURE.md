@@ -188,14 +188,12 @@ check (drafts), 1 at the corner check, 17 at the frame checks and 15 at the cell
 catalogue-size check, 21 would have been placed wrong and 12 are false flags (in-sample; held out: 19 of 21 caught,
 3.7% false flags).
 
-**Hand lists (14 Dec, test run `2026-12-14-handfree-2nd`, not the reference).** In the reference run 19 of the 314 placed
-sheets took their frame from a person's list in `grid_trial_561.py` (11 "scan size", 7 "printed kilometres", 1
-"printed ticks"); the other 295 use the catalogue cell and the automatic corners. Rule and result:
-`docs/research/hand-lists-561.md`. A new stage `handfree` keeps such a sheet only if the catalogue record's rectangle
-agrees with the list to 0.5 km on all four edges (15 do, 3 of them by 0.01 km); the other 4 (Tourakom (W), Söng Cau (E),
-Keng Kabao, Kompong Som (W)) go to a person with "S16 frame value from a hand list" (frame checks). Result: 310 placed,
-37 to a person; nothing else changes; gate passes. Profile `indochine-100k-2nd-handfree`; the reference profile is
-unchanged until the run is made the reference.
+**Hand lists (14 Dec, now the reference run `2026-12-14-ref-2nd`).** 19 placed sheets had frames from hand lists in
+`grid_trial_561.py`. A stage `handfree` keeps such a sheet only if the catalogue record's rectangle gives the same frame
+within 0.5 km (`docs/research/hand-lists-561.md`): 15 kept, 4 to a person (Tourakom (W), Söng Cau (E), Keng Kabao, Kompong
+Som (W)). Routing is keyed by sheet id since route-561 0.5.0: two sheets are titled "Phnom Penh (W)"; the one at
+625-662.5 km (2b6b8fad) sits between Phnom Penh (E) and Prey Veng (E), so it is Prey Veng (W) with a wrong title (its cell
+is confirmed; a title error for the holder). 311 placed, 37 to a person, 348 in all.
 
 **1st edition** (run v0.11, development): of 218 sheets in the run, 154 are placed automatically (150 by the print,
 4 where the 2nd-edition twin confirms a cell the print could not read) and 34 from typed values (16 cells, 18 frames of
