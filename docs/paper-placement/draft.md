@@ -283,8 +283,8 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
   Historical Topographic Map Collection*. USGS Techniques and Methods 11-B6. https://doi.org/10.3133/tm11b6
 - Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., Lei, L. (2025). Learn then test: calibrating
   predictive algorithms to achieve risk control. *Annals of Applied Statistics* 19(2): 1641-1662. arXiv:2110.01052
-- Basarić, V., Jakovljević, G., Sekulović, D. [CHECK initials] (2022). Georeferencer X. *Abstracts of the ICA* 5: 138.
-  https://doi.org/10.5194/ica-abs-5-138-2022
+- Basarić, M., Jakovljević, G., Sekulović, D. (2022). Georeferencer X: tool for automatic georeferencing of the topographic
+  maps. *Abstracts of the ICA* 5: 138. https://doi.org/10.5194/ica-abs-5-138-2022
 - Barthelme, P., Darbyshire, E., Spracklen, D. V., Watmough, G. R. (2025). Large-scale historical land use mapping in
   Vietnam and Laos using military topographic maps. *Environmental Research Letters* 20: 124014.
   https://doi.org/10.1088/1748-9326/ae1bbe
@@ -299,20 +299,21 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
   historical map segmentation. In *Document Analysis and Recognition, ICDAR 2021*. arXiv:2105.13265
 - Cheng, Y., Wu, Y., Chang, Y. (2026). When VLMs trust context: evaluating scene text recognition under misleading
   context. arXiv:2609.34781 .
-- Dong, W., Zheng, Z., Chang, J., Yan, X. [CHECK initials] (2018). Corner points localization in electronic topographic maps with deep
-  neural networks. *Earth Science Informatics* 11: 47-57. https://doi.org/10.1007/s12145-017-0317-3
-- Dong, W., Yan, X., Zheng, Z. [CHECK initials] (2019). Robust graticule intersection localization for rotated topographic maps.
-  *Machine Vision and Applications*. https://doi.org/10.1007/s00138-019-01025-9
+- Dong, L., Zheng, F., Chang, H., Yan, Q. (2018). Corner points localization in electronic topographic maps with deep neural
+  networks. *Earth Science Informatics* 11(1): 47-57. https://doi.org/10.1007/s12145-017-0317-3
+- Dong, L., Yan, Q., Zheng, F. (2019). Robust graticule intersection localization for rotated topographic maps. *Machine Vision
+  and Applications* 30(4): 737-747. https://doi.org/10.1007/s00138-019-01025-9
 - Favretto, A. (2012). Georeferencing historical cartography: a quality-control method. *Cartographica* 47(3): 161-167.
   https://doi.org/10.3138/carto.47.3.1147
-- Gede, M., Varga, L. (2021). [CHECK title] Automatic georeferencing of topographic map series. *Proceedings of the ICA* 4: 38.
-  https://doi.org/10.5194/ica-proc-4-38-2021
+- Gede, M., Varga, L. (2021). Automatic georeferencing of topographic map sheets using OpenCV and Tesseract. *Proceedings of the
+  ICA* 4: 38. https://doi.org/10.5194/ica-proc-4-38-2021
 - Gede, M., Kerkovits, K., Varga, L. (2022). Automatic georeferencing of the 1951-53 topographic map series of Hungary.
   *e-Perimetron* 17(4): 192-202. http://www.e-perimetron.org/Vol_17_4/Gede_et_al.pdf
 - Geifman, Y., El-Yaniv, R. (2017). Selective classification for deep neural networks. *Advances in Neural
   Information Processing Systems* 30. arXiv:1705.08500
-- Goldman, M. A., et al. [CHECK authors and title] (2025). [The DARPA/USGS AI for Critical Mineral Assessment competition].
-  *Applied Computing and Geosciences* 27: 100274. https://doi.org/10.1016/j.acags.2025.100274
+- Goldman, M. A., Lederer, G. W., Rosera, J. M., Graham, G. E., Mishra, A., Yepremyan, A. (2025). Extracting data from maps:
+  lessons learned from the artificial intelligence for critical mineral assessment competition. *Applied Computing and
+  Geosciences* 27: 100274. https://doi.org/10.1016/j.acags.2025.100274
 - Heitzler, M., Gkonos, C., Tsorlini, A., Hurni, L. (2018). A modular process to improve the georeferencing of the
   Siegfried map. *e-Perimetron* 13(2): 85-100. http://www.e-perimetron.org/Vol_13_2/Heitzler_et_al.pdf
 - Hettiachchi, D., Schaekermann, M., McKinney, T., Lease, M. (2021). The challenge of variable effort crowdsourcing
@@ -324,8 +325,8 @@ We georeferenced both editions of the Indochina 1:100,000 and validated the resu
 - Jongepier, I., Soens, T., Temmerman, S., Missiaen, T. (2016). Assessing the planimetric accuracy of historical maps
   (sixteenth to nineteenth centuries). *The Cartographic Journal* 53(2): 114-132.
   https://doi.org/10.1179/1743277414Y.0000000095
-- Kaim, D., Kozak, J., Kolecka, N., et al. [CHECK authors] (2014). Uncertainty in historical land-use reconstructions with topographic
-  maps. *Quaestiones Geographicae*. https://doi.org/10.2478/quageo-2014-0029
+- Kaim, D., Kozak, J., Ostafin, K., Dobosz, M., Ostapowicz, K., Kolecka, N., Gimmi, U. (2014). Uncertainty in historical land-use
+  reconstructions with topographic maps. *Quaestiones Geographicae* 33(3): 55-63. https://doi.org/10.2478/quageo-2014-0029
 - Lê, Q. T. (2026). Count the wrong accepts: a blind test of printed-graticule readers for map-series
   georeferencing. Unpublished manuscript. https://github.com/lqtue/vietnam-map-archive/blob/main/docs/paper-ticks/draft.md
 - Lieskovský, T., Kotleba, T., Šperka, J., Ďuračiová, R. (2025). Airborne lidar refines georeferencing
