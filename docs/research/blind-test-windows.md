@@ -29,3 +29,24 @@ A sheet is **bad** if its median miss is over 600 m.
 ## What follows
 If it holds, a warned sheet gets "position warning" in the draft labels. If not, the rule is dropped. No label goes live
 without Tuệ's yes. One reader, who knows how the rule works and not which sheet is which.
+
+## Result (15 December 2026, scored once)
+**The rule holds.** 7 of 10 warned sheets are over 600 m, 1 of 5 not warned. All 15 sheets answered with 3 points; 4
+repeats landed 54, 72, 170 and 195 m from the first click.
+
+| Group | Over 600 m | Median misses (m) |
+|---|---|---|
+| Warned, no ground survey | 4 of 5 | 67, 1,253, 1,352, 1,508, 1,604 |
+| Warned, other | 3 of 5 | 186, 278, 835, 1,092, 1,110 |
+| Not warned, no ground survey | 0 of 3 | 162, 169, 312 |
+| Not warned, other | 1 of 2 | 68, 730 |
+
+- **A ground survey does not clear a sheet.** Of the 4 warned sheets with a ground survey, 2 are bad: Diên Biên Phu (W)
+  (835 m) and Stung Treng (E) (1,092 m). The fifth "other", Thmar Puok (1,110 m), states no survey. All three print
+  "Edition Provisoire" (looked at after the score); the two good ones do not.
+- **Bad sheets are bad in parts.** The points of one sheet differ widely: Diên Biên Phu (W) 94, 835 and 3,082 m; Thmar
+  Puok 275, 1,110 and 2,449 m. Three points give a coarse median.
+- During the sitting Tuệ said a Kratié sheet seemed stretched. Kratié (W) is in the sample: 133, 186 and 420 m, not over
+  600 m by the median; some of its river patches say over 1 km. Its placement does not stretch the paper (same scale
+  across and down as other sheets).
+- Small sample: the exact 95% range for 7 of 10 is 35-93%.

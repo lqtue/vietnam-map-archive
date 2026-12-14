@@ -11,7 +11,7 @@
 - **Why it was silent.** The pipeline places from the printed frame and numbers and never checks the drawing. The river
   check gives an answer only when windows agree, and a sheet wrong by different amounts reads "cannot tell".
 
-## A warning from disagreeing windows (not tested)
+## A warning from disagreeing windows
 `why_off.py windows` keeps the river check's nine windows for all 556 public sheets (554 answer or not as in the sweep).
 Rule, **picked from five tried, on these same sheets**: at least 2 windows answer and half or more say over 600 m.
 
@@ -21,12 +21,13 @@ Rule, **picked from five tried, on these same sheets**: at least 2 windows answe
 | Without those the river check flagged | 8 of 11 | 2 of 43 |
 | Random samples only | 4 of 6 | 2 of 33 |
 
-It fires on 47 of 337 live public 2nd-edition sheets (34 with no ground survey, 12 surveyed, 1 not stated), 30 of them
-never clicked, 13 of them outside every other warning. It needs a fresh blind test before any label uses it.
+It fires on 47 of 337 live public 2nd-edition sheets (34 with no ground survey, 12 surveyed, 1 not stated).
+**Tested the same day on 15 sheets never clicked (`blind-test-windows.md`): it holds**, 7 of 10 warned sheets over 600 m,
+1 of 5 not warned. It is now one reason for a warning in the draft labels.
 
 ## Draft labels, live public 2nd-edition sheets (`why_off_labels.py`; `river-check/labels-2nd.csv`, not sent anywhere)
-- **Position warning** (109): no ground survey, or the river check flags it, or measured over 600 m.
+- **Position warning** (123): no ground survey, the river check or the patch rule flags it, or measured over 600 m.
 - **No problem found** (181): ground survey and the river check answers within 300 m. Not "correct".
-- **Not checked** (47): the rest.
+- **Not checked** (33): the rest.
 
 The 1st edition is not sorted yet.
