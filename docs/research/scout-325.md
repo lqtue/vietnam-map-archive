@@ -35,3 +35,15 @@ the lineage; no routing decision changes.
   one rotation). Edition year read on 130.
 - **Wired:** scout stages (margin fetch, read, cards) run first in the 1st edition's pipeline; triage cards take style,
   printed number, edition year and survey lines from them. Routing of both editions unchanged (`2026-12-14-corpus-e`).
+
+## Sideways read (14 Dec, after the result above)
+
+The same 436 strips, turned 90 and 270 degrees (setting `margin-side-v1`, Colab T4, 252 s,
+`scripts/placement/margin_side_325.py`). K labels from both reads now count; the rule (two or more = `k-labels`) is unchanged.
+
+- **Style:** `k-labels` on **184 of 218** (was 110); 34 unknown. 74 sheets owe it to the sideways read.
+- The values read are round kilometre figures (75, 150, 300, 550 ...), which is what frame labels look like.
+  **False positives were not checked.**
+- Number, edition year and catalogue agreement are unchanged (104, 130, 88 agree, 0 disagree).
+- **Not done:** the side read is not yet a pipeline stage, and the corpus was not rerun, so triage cards still show the old style.
+
