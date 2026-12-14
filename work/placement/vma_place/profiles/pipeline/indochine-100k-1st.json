@@ -72,6 +72,24 @@
   },
   {
    "stage": "scout",
+   "name": "margin-side",
+   "version": "margin-side-325-v1",
+   "script": "REPO/scripts/placement/margin_side_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-side-325.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {
+    "PYTHONPATH": "REPO/work/placement"
+   }
+  },
+  {
+   "stage": "scout",
    "name": "scout-cards",
    "version": "scout-card-325-v1",
    "script": "REPO/scripts/placement/scout_card_325.py",

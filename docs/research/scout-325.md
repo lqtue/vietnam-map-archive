@@ -45,5 +45,7 @@ The same 436 strips, turned 90 and 270 degrees (setting `margin-side-v1`, Colab 
 - The values read are round kilometre figures (75, 150, 300, 550 ...), which is what frame labels look like.
   **False positives were not checked.**
 - Number, edition year and catalogue agreement are unchanged (104, 130, 88 agree, 0 disagree).
-- **Not done:** the side read is not yet a pipeline stage, and the corpus was not rerun, so triage cards still show the old style.
+- **Wired:** stage `margin-side` runs between `margin-read` and `scout-cards`. Corpus run `2026-12-14-corpus-f`:
+  routing of both editions and `corpus-sheets.json` byte-identical to the reference; 74 triage cards now say the style was
+  read from the margin; 34 still take it from the catalogue. `verify --all` passes both editions and the corpus.
 

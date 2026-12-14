@@ -1,0 +1,239 @@
+{
+ "series": "indochine-100k-1st",
+ "title": "Carte de l'Indochine 1:100,000, 1st edition (1900-47)",
+ "status": "development: v0.10 = v0.9 plus frame values of 21 odd sheets typed by a person; 188 placed",
+ "grid": {
+  "projection": "+proj=bonne +lat_1=17.1 +lon_0=105.8372291667 +ellps=clrk80ign +units=m +no_defs",
+  "cell_km": [
+   37.5,
+   50.0
+  ],
+  "false_origin_km": [
+   700.0,
+   1000.0
+  ],
+  "false_origin_sheets": [
+   "Borikhane (W)",
+   "Borikhane (E)",
+   "Battambang (E)",
+   "Battambang (W)"
+  ]
+ },
+ "shift_m": [
+  514.0,
+  -27.0
+ ],
+ "compare_shift_m": [
+  480.0,
+  -26.0
+ ],
+ "readers": {
+  "margin": false,
+  "assembly_diagram": false,
+  "ticks": false,
+  "corner_values": "local reader v11 (km_reader11_325: v10 on all four corners + the sibling half supplies the up value when the half's own print gives the across value; 0 of all plants incl. W/E swaps, 157 of 196 fixed; development). Before: local reader v10 on all four corners (km_reader10_325: v9b + bottom corners + strict K look-alikes; passes the plant check amended after results (Kralanh (W), Pnom Koulen (E) skipped, both confirmed misfiled by a blind look), 149 of 196 fixed; development); before: v9b (km_reader9b_325 = v6 pooled axes + printed longitude fixes the across sign in the mirror zone; development, passes 0 planted wrong cells, same 120 of 196 sheets fixed on run v4); v5 base (km_reader5_325; development: 0 of 2,676 planted wrong cells, 61% fixed; v3 passed the fresh blind test but accepts ~0.4% of wrong cells); GPU texts from Colab; cell step vma_place.cell_325"
+ },
+ "corners": {
+  "source": "corner finder v2 (U-Net, frozen 511c6ebe; test: 97.4% answered, 7 of 382 wrong after blind clicks, bound 3.4%)",
+  "min_corners": 2,
+  "two_corner_fallback": "similarity, untested",
+  "file": "corner-audit-325/model-v2/corners-all.json"
+ },
+ "checks": {
+  "S3_min_corners": 2,
+  "S10_opposite_sides_pct": 0.45,
+  "S11b_shape_vs_record_pct": 2.0,
+  "S11b_pixel_aspect": 1.0055,
+  "S14_px_per_km_vs_median_pct": 2.0,
+  "S15_reader_cell": "route unless v5 fixes the catalogue cell",
+  "S14_scan_px_per_km": [
+   117.9,
+   121.5
+  ],
+  "S14_note": "amended 12 Dec after seeing run v0.3 (Tuệ's ok): two scan batches, pass within 2% of either"
+ },
+ "frozen_at": {
+  "plan": "0469b709"
+ },
+ "runner": "vma_place.pipeline:run",
+ "gate": "route-325",
+ "route": "vma_place.route_325:route",
+ "inputs": [
+  {
+   "path": "W/first-325/live-after-write-2026-12-07.json",
+   "role": "reference (live, Tuệ's corners)"
+  },
+  {
+   "path": "W/corner-audit-325/model-v2/corners-all.json",
+   "role": "corners: {corners[source]}"
+  },
+  {
+   "path": "MW/grid-325/halves.geojson",
+   "role": "catalogue boxes (record size)"
+  },
+  {
+   "path": "W/grid-test-325/points.json",
+   "role": "blind points"
+  },
+  {
+   "path": "W/km-type-325/score.json",
+   "role": "corner values typed by a person (type-cells-325)"
+  },
+  {
+   "path": "W/km-type-odd-325/score.json",
+   "role": "frame values of odd sheets typed by a person (type-odd-325)"
+  },
+  {
+   "path": "W/twin-check-325.json",
+   "role": "twin check against the 2nd edition (twin-check-325)"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "scout",
+   "name": "margin-fetch",
+   "version": "margin-fetch-325-v1",
+   "script": "REPO/scripts/placement/margin_fetch_325.py",
+   "cwd": "REPO",
+   "outputs": [],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "fetch"
+   ],
+   "python": null,
+   "env": {
+    "VMA_TILES_R2": "1",
+    "PYTHONPATH": "REPO/work/placement:REPO/scripts/indochine100k"
+   }
+  },
+  {
+   "stage": "scout",
+   "name": "margin-read",
+   "version": "margin-read-325-v1",
+   "script": "REPO/scripts/placement/margin_read_325_colab.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-reads-325.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {
+    "PYTHONPATH": "REPO/work/placement"
+   }
+  },
+  {
+   "stage": "scout",
+   "name": "margin-side",
+   "version": "margin-side-325-v1",
+   "script": "REPO/scripts/placement/margin_side_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-side-325.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {
+    "PYTHONPATH": "REPO/work/placement"
+   }
+  },
+  {
+   "stage": "scout",
+   "name": "scout-cards",
+   "version": "scout-card-325-v1",
+   "script": "REPO/scripts/placement/scout_card_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/scout-cards-325.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "corners",
+   "name": "corners-model",
+   "version": "corner-finder-v2",
+   "script": "REPO/scripts/indochine100k/corner_model_test_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/corner-audit-325/model-v2/corners-all.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "W/corner-audit-325/model-v2/train-data",
+    "all"
+   ],
+   "python": "train",
+   "env": {}
+  },
+  {
+   "stage": "cell",
+   "name": "cell",
+   "version": "reader-v11-sibling",
+   "script": "REPO/work/placement/vma_place/cell_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/cells-325.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "gpu"
+   ],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "typed",
+   "name": "typed-cells",
+   "version": "type-cells-325-amended",
+   "script": "REPO/scripts/indochine100k/km_type_score_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/km-type-325/score.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
+   "stage": "typed",
+   "name": "typed-odd",
+   "version": "type-odd-325",
+   "script": "REPO/scripts/indochine100k/km_type_odd_325.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/km-type-odd-325/score.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [
+    "score"
+   ],
+   "python": null,
+   "env": {}
+  }
+ ]
+}

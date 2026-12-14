@@ -1,0 +1,39 @@
+{
+ "version": "triage-v1",
+ "cards": 566,
+ "by_edition": {
+  "2nd": 348,
+  "1st": 218
+ },
+ "typing_predicted": {
+  "null": 184,
+  "frame": 23,
+  "cell": 11
+ },
+ "typing_actual": {
+  "null": 184,
+  "frame": 23,
+  "cell": 11
+ },
+ "typed_before_the_twin_now_superseded": [
+  "Battambang (W)",
+  "Borikhane (E)",
+  "Borikhane (W)",
+  "Ha- Giang (E)",
+  "Huong Khé (E)",
+  "Lao -Bao (E)",
+  "Mahaxay (E)",
+  "Mahaxay (W)",
+  "Muong- Phine (W)",
+  "Plaine des Jarres (E)",
+  "Plaine des Jarres (W)",
+  "Poulo - Canton (W)",
+  "Ron (W)",
+  "Stung - Treng (W)",
+  "Tchépone (E)",
+  "Tchépone (W)"
+ ],
+ "needs_typing_but_never_typed": [],
+ "mismatches": [],
+ "reproduces": true
+}

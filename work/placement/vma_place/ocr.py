@@ -53,7 +53,9 @@ def _colab(tmp: Path, session: str):
     with tarfile.open(tmp / "job.tgz", "w:gz") as t:
         for n in ("img", "settings.json"): t.add(tmp / n, arcname=n)
         t.add(HERE / "ocr_worker.py", arcname="ocr_worker.py")
-    run = lambda *a, **k: subprocess.run(["colab", *a], capture_output=True, text=True, **k)
+    import time
+    # every call has a local limit: `colab exec --timeout` once hung for 55 min after the VM had finished
+    run = lambda *a, limit=900, **k: subprocess.run(["colab", *a], capture_output=True, text=True, timeout=limit, **k)
     run("new", "-s", session, "--gpu", "T4", check=True)
     try:
         run("upload", "-s", session, str(tmp / "job.tgz"), "/content/job.tgz", check=True)
@@ -62,10 +64,11 @@ def _colab(tmp: Path, session: str):
                   "shell=True)\nprint('launched')\n")
         run("exec", "-s", session, "--timeout", "120", input=launch, check=True)
         poll = "import subprocess\nprint(subprocess.run('tail -c 300 /content/job.log', shell=True, capture_output=True, text=True).stdout)\n"
-        import time
-        for _ in range(240):                                   # up to 2 h
+        deadline = time.time() + 7200                          # up to 2 h on the clock
+        while time.time() < deadline:
             time.sleep(30)
-            o = run("exec", "-s", session, "--timeout", "60", input=poll).stdout
+            try: o = run("exec", "-s", session, "--timeout", "60", limit=120, input=poll).stdout
+            except subprocess.TimeoutExpired: continue         # a stuck poll: ask again
             if "DONE" in o: break
             if "Traceback" in o or "Error" in o: raise RuntimeError(o[-1500:])
         else:
