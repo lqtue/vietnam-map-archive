@@ -1,4 +1,4 @@
-# Supplementary material: Measuring a machine that georeferences a map series
+# Supplementary material: Georeferencing the Indochina 1:100,000 map series, and validating it
 
 *Detail moved out of the main text. Every number has a row in `docs/paper-placement/claim-ledger.md`.*
 
