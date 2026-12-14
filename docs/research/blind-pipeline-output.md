@@ -23,3 +23,25 @@ reader left counted as over.
 
 **Also reported:** sheets over 600 m by name; and how many placed sheets of each group have no blind click at all. That
 gap, not this score, is what a new click sitting would be for.
+
+## Result (14 Dec, `scripts/placement/blind_pipeline.py` -> `work/indochine-100k/blind-pipeline-output.json`; D)
+
+Machine-placed sheets only:
+
+| Edition, sample | Sheets (points) | Median sheet miss (95% interval) | Over 600 m | With left sheets counted as over | Verdict on the marks |
+|---|---|---|---|---|---|
+| 2nd, blind-561 | 25 (74) | 199 m (110-304) | 4 (16%) | 12 of 33 (36%) | pass |
+| 1st, harm-test sample | 30 (87) | 130 m (111-206) | 2 | 4 of 32 | pass |
+| 1st, grid-test sample | 16 (48) | 215 m (133-287) | 1 | 7 of 22 | no verdict (under 25) |
+| 1st, both | 46 (135) | 153 m (124-251) | 3 (7%) | 11 of 54 (20.4%) | pass |
+
+- **With left sheets counted as over 600 m, both editions miss the 20% mark** (36% and 20.4%). The pass speaks for
+  sheets where the reader could find two things.
+- **The run does not flag its bad sheets.** All four 2nd-edition sheets over 600 m (Srépok (W), Kratié (E), Chamnop (W),
+  Pha Bo (E)) and the three 1st-edition ones (Kon-tum (E), Pak-Hin-Boun (E), Muong-May (W)) are placed by machine with
+  no signal. `blind-test-561.md` found, after its result, that the 2nd-edition four print "air-photo sketch" or "photo
+  mosaic": a lead, not tested.
+- The two misfiled sheets the blind test had clicked (Ya Li (E), Khong (W)) are sent to a person by the run, so they
+  drop out of this score.
+- **No blind click:** 1st edition typed frame 17 of 18, twin cell 14 of 15, typed cell 4 of 5 (35 sheets). Two typed
+  sheets were clicked (one over 600 m, Ma-Li-Po): too few to say anything.
