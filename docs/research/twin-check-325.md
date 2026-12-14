@@ -129,3 +129,22 @@ The twin witness independently confirms 15 cells that rested on a person's typin
 at the cell checks, the twin agrees with the placed (print-supported) cell on Battambang (E), Vang-Vieng (E),
 Xieng-Khouang (W), Ron (W) and Xieng-Thouang (E); the rest have no usable twin (their 2nd-edition twin is misfiled or
 routed). Limits: 18 sheets; the corrected threshold was fixed after the development result.
+
+## Amendment: a score floor, so a twin can speak with neighbours missing (14 Dec; written before computing the floor)
+
+**Why.** The run (route-325 0.5.0) lets the twin confirm only when all 8 neighbouring cells have 2nd-edition cover. On 13
+of the 16 sheets placed from typed cells, the own cell scores far above every scored neighbour but one or two neighbours
+lie on the coast, the border or a flagged 2nd-edition sheet, so the twin stays silent. **I saw those scores before
+writing this rule** (14 Dec, while asking why the typing page is used), so the result on those 16 is development, not a
+test.
+
+**Rule.** Floor F = the highest score of any wrong cell (every neighbour candidate) on the development sheets (the
+1st-edition sheets placed automatically by the print, with a usable twin), plus 0.005. The twin **confirms** a catalogue
+cell when its score is at least F, at least 5 neighbours are scored, and it beats every scored neighbour. It
+**contradicts** when a neighbour scores at least F and beats the catalogue cell (scored or not). Otherwise silent.
+If the lowest true-cell score on the development sheets is below F, report how many true cells fall under it.
+
+**Checks (no tuning on them).** The 16 typed-cell sheets (truth: the typed values = the catalogue cell); Kralanh (W) and
+Pnom Koulen (E) (truth: misfiled 75 km; must not be confirmed); plants: on every sheet with a twin, each scored neighbour
+in turn treated as the catalogue cell. **Pass:** 0 plants confirmed, 0 misfiled sheets confirmed, at least 8 of 16
+confirmed. **Kill:** any plant or misfiled sheet confirmed.
