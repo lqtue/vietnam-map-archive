@@ -1,0 +1,58 @@
+{
+ "seed": "flags",
+ "population": 43,
+ "flagged": [
+  "5185e960-ddb1-4f98-9cba-f9198e91840e",
+  "3a5be1b2-b181-47f7-85f2-179b72954f78",
+  "27325a7c-b4b1-46aa-9361-249a7a383ce4",
+  "e4bde047-eb08-4db5-a7b2-c91464f63073",
+  "639ea798-7042-4b9a-8594-a8f9a6887b15"
+ ],
+ "controls": [
+  "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e",
+  "69914af7-ac7d-41d4-b1ed-517f3a33fee9",
+  "0c79071c-f21a-42cd-aeb6-f316bbae0779",
+  "6b40af90-88e3-444c-b8c8-1757809bbdc7",
+  "8a518936-b23a-4f7d-983e-a12288fd2ffa",
+  "ea1c8a7d-775c-49bc-9896-5040f07ac4c6",
+  "a14c47f9-37a0-4118-955a-b5adea93cb4e"
+ ],
+ "reserve": [
+  "39c8bc64-df4e-4231-b2d0-343f818b5442",
+  "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+  "9b67946f-3053-440b-9f05-ac07a1fb236b",
+  "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb"
+ ],
+ "order": [
+  "5185e960-ddb1-4f98-9cba-f9198e91840e",
+  "69914af7-ac7d-41d4-b1ed-517f3a33fee9",
+  "27325a7c-b4b1-46aa-9361-249a7a383ce4",
+  "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e",
+  "e4bde047-eb08-4db5-a7b2-c91464f63073",
+  "ea1c8a7d-775c-49bc-9896-5040f07ac4c6",
+  "6b40af90-88e3-444c-b8c8-1757809bbdc7",
+  "a14c47f9-37a0-4118-955a-b5adea93cb4e",
+  "0c79071c-f21a-42cd-aeb6-f316bbae0779",
+  "8a518936-b23a-4f7d-983e-a12288fd2ffa",
+  "3a5be1b2-b181-47f7-85f2-179b72954f78",
+  "639ea798-7042-4b9a-8594-a8f9a6887b15"
+ ],
+ "names": {
+  "5185e960-ddb1-4f98-9cba-f9198e91840e": "Poste Deshayes (W)",
+  "69914af7-ac7d-41d4-b1ed-517f3a33fee9": "Ban Mé Thuot (E)",
+  "27325a7c-b4b1-46aa-9361-249a7a383ce4": "Bô Kheo (W)",
+  "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e": "Muong Khoua (W)",
+  "e4bde047-eb08-4db5-a7b2-c91464f63073": "Attopeu (E)",
+  "ea1c8a7d-775c-49bc-9896-5040f07ac4c6": "Paksane (W)",
+  "6b40af90-88e3-444c-b8c8-1757809bbdc7": "Khê Kiên (E)",
+  "a14c47f9-37a0-4118-955a-b5adea93cb4e": "Pak Hin Boun (W)",
+  "0c79071c-f21a-42cd-aeb6-f316bbae0779": "An Diêm (W)",
+  "8a518936-b23a-4f7d-983e-a12288fd2ffa": "Muong Hùn Xiêng Hung (W)",
+  "3a5be1b2-b181-47f7-85f2-179b72954f78": "Cheom Ksan (E)",
+  "639ea798-7042-4b9a-8594-a8f9a6887b15": "Bô Kheo (E)",
+  "39c8bc64-df4e-4231-b2d0-343f818b5442": "Mélouprey (W)",
+  "9f0506bd-e3b6-4f1e-83c8-93015b6db101": "Haut-Donnaï (W)",
+  "9b67946f-3053-440b-9f05-ac07a1fb236b": "Hôi Xuân (E)",
+  "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb": "Luân Châu (W)"
+ }
+}
