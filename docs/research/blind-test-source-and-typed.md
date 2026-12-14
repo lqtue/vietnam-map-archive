@@ -1,7 +1,7 @@
 # Two blind tests in one sitting (rule, 14 Dec 2026, written before the draw, any fetch or any click)
 
 Both score the run `2026-12-14-corpus-f` as it stands; nothing in it may change between the draw and the score.
-The new pass marks in test A wait for Tuệ's yes and are fixed from the first click.
+**Tuệ accepted the new pass marks of test A, and the fetch (85 half-size scans, about 13,600 requests to the tiles host), on 14 December 2026, before any fetch or click: they are now fixed.**
 
 ## A. Does the printed source note flag the bad sheets? (2nd edition)
 **Lead (seen after a result, so not evidence).** `blind-pipeline-output.md`: 4 of 9 flagged sheets over 600 m, 0 of 16 others.
