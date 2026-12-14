@@ -1,0 +1,22 @@
+# Cloudflare Pages redirects. The retired blog addresses used to be 301ed by the
+# Worker (`blog/[slug]/+page.ts`, still there as the dev-server fallback). The
+# blog is built at deploy and skips the Worker (`/blog/*` in `_routes.json`), so
+# a static rule does it. Same targets as `MOVED_TO_CHANGELOG` in `blog/posts.ts`
+# (`tests/prerender-entries.spec.ts` fails if the two drift); /vi/blog lands on
+# the English changelog, as it did.
+/blog/march-2026-update /changelog#v4-1 301
+/vi/blog/march-2026-update /changelog#v4-1 301
+/blog/platform-notes-april-2026 /changelog#v5-0 301
+/vi/blog/platform-notes-april-2026 /changelog#v5-0 301
+/blog/mid-april-2026-platform-notes /changelog#v5-0 301
+/vi/blog/mid-april-2026-platform-notes /changelog#v5-0 301
+/blog/layer-stack-2026-05 /changelog#v5-1 301
+/vi/blog/layer-stack-2026-05 /changelog#v5-1 301
+/blog/explore-and-trip-2026-06 /changelog#v5-2 301
+/vi/blog/explore-and-trip-2026-06 /changelog#v5-2 301
+/blog/cleanup-2026-08 /changelog#v6-0 301
+/vi/blog/cleanup-2026-08 /changelog#v6-0 301
+/blog/self-hosted-basemap-2026-09 /changelog#v7-0 301
+/vi/blog/self-hosted-basemap-2026-09 /changelog#v7-0 301
+/blog/routes-design-ocr-2026-09 /changelog#v7-0 301
+/vi/blog/routes-design-ocr-2026-09 /changelog#v7-0 301

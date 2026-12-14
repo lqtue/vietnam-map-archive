@@ -17,6 +17,11 @@
 # CSP cannot carry `frame-ancestors`; so the two front-page addresses drop the
 # strict policy above (which would block the inline scripts) and send only
 # `frame-ancestors 'none'` as a header. The other headers from `/*` still apply.
+# The text pages (about, changelog, research, blog, contribute, directory) are
+# built the same way and listed the same way, in English and under /vi. The blog
+# posts take a splat: it matches static files only, so the old post addresses
+# that redirect (rendered by the Worker) are not touched. Keep this list and
+# `staticPaths` in svelte.config.js in step.
 
 /*
   X-Frame-Options: DENY
@@ -31,6 +36,70 @@
   Content-Security-Policy: frame-ancestors 'none'
 
 /vi
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/about
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/about
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/changelog
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/changelog
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/research
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/research
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/blog
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/blog
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/contribute
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/contribute
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/contribute/georef
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/contribute/georef
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/directory
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/directory
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/blog/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/vi/blog/*
   ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
 

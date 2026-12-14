@@ -1,6 +1,5 @@
 <script lang="ts">
   import { t, splitHighlight } from '$lib/core/i18n';
-  import { onMount } from 'svelte';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
   import PageHero from '$lib/ui/PageHero.svelte';
@@ -8,16 +7,24 @@
 
   $: heroTitle = splitHighlight($t('Build the archive **together.**'));
 
-  const { session, supabase } = getSupabaseContext();
+  const { supabase, liveSession } = getSupabaseContext();
 
   export let data: PageData;
   $: stats = data.stats;
 
   let role = 'user';
 
-  onMount(async () => {
-    role = (await fetchUserRole(supabase, session?.user?.id)) ?? 'user';
-  });
+  // The page is prerendered, so who is reading is the browser's to say: the
+  // staff cards appear once the auth listener has spoken and the role is known.
+  $: userId = $liveSession?.user?.id ?? null;
+  $: loadRole(userId);
+
+  async function loadRole(id: string | null) {
+    role = 'user';
+    if (!id) return;
+    const found = (await fetchUserRole(supabase, id)) ?? 'user';
+    if (id === userId) role = found;
+  }
 </script>
 
 <svelte:head>

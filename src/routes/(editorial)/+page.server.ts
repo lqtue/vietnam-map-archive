@@ -11,11 +11,10 @@
  * behind a tab nobody signed out can open.
  */
 
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
-import { building } from '$app/environment';
 import type { PageServerLoad } from './$types';
 import { adminClient } from '$lib/server/supabaseAdmin';
 import { cached } from '$lib/server/edgeCache';
+import { refuseIncompleteBuild } from '$lib/server/buildGuard';
 import { fetchPlaceSpread, SAIGON_PLACE } from '$lib/data/maps/service';
 import { getSiteStats } from '$lib/server/siteStats';
 import { fetchSeriesIndex } from '$lib/data/maps/seriesIndex';
@@ -102,14 +101,8 @@ export const load: PageServerLoad = async ({ platform, setHeaders }) => {
     },
     { ok: complete, setHeaders }
   );
-  // A bad day for the database must fail the build, not ship an empty front
-  // page as the file everyone is served until the next deploy. CI builds
-  // against the local Supabase stack's address with no stack running
-  // (`.env.test`); that build is never deployed, so a loopback URL may bake an
-  // empty page rather than fail the check.
-  const localStack = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(PUBLIC_SUPABASE_URL);
-  if (building && !localStack && !complete(data)) {
-    throw new Error('Front page data is incomplete (a query failed); refusing to build it.');
-  }
+  // A bad day for the database must fail the build, not ship an empty front page
+  // as the file everyone is served until the next deploy.
+  refuseIncompleteBuild(complete(data), 'Front page');
   return data;
 };

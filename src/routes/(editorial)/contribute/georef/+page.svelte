@@ -15,7 +15,7 @@
     type GeorefFixItem,
   } from '$lib/data/maps/georef';
 
-  const { supabase, session } = getSupabaseContext();
+  const { supabase, liveSession } = getSupabaseContext();
 
   let maps: GeorefMapItem[] = [];
   let fixable: GeorefFixItem[] = [];
@@ -28,12 +28,7 @@
     loading = true;
     loadFailed = false;
     try {
-      [maps, role] = await Promise.all([
-        fetchGeorefQueue(supabase),
-        fetchUserRole(supabase, session?.user?.id).then((r) => r ?? 'user'),
-      ]);
-      // Same gate as the share page's "Fix georeference" button.
-      if (role === 'admin' || role === 'mod') fixable = await fetchGeorefFixList(supabase);
+      maps = await fetchGeorefQueue(supabase);
     } catch (e) {
       console.error('georef load failed:', e);
       loadFailed = true;
@@ -43,6 +38,29 @@
   }
 
   onMount(load);
+
+  // The page is prerendered, so who is reading is the browser's to say: the
+  // fix list appears once the auth listener has spoken and the role is known.
+  $: userId = $liveSession?.user?.id ?? null;
+  $: loadRole(userId);
+
+  async function loadRole(id: string | null) {
+    role = 'user';
+    fixable = [];
+    if (!id) return;
+    try {
+      const found = (await fetchUserRole(supabase, id)) ?? 'user';
+      if (id !== userId) return;
+      role = found;
+      // Same gate as the share page's "Fix georeference" button.
+      if (found === 'admin' || found === 'mod') {
+        const list = await fetchGeorefFixList(supabase);
+        if (id === userId) fixable = list;
+      }
+    } catch (e) {
+      console.error('georef fix list failed:', e);
+    }
+  }
 
   $: pending = maps.filter((m) => !m.georef_done);
   $: canFix = role === 'admin' || role === 'mod';

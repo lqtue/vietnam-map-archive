@@ -80,27 +80,47 @@ symptom is `Failed to fetch dynamically imported module` (WebKit:
 `scripts/check-bundle.mjs` guards against a genuinely inconsistent bundle at build time, which is a
 different failure.
 
-## The front page is a file (Dec 2026)
+## The front page and the text pages are files (Dec 2026)
 
-`/` and `/vi` are prerendered (`src/routes/(editorial)/+page.ts`; `kit.prerender` in
-`svelte.config.js` names both and turns link-following off). The build writes `index.html` and
-`vi.html`; `_routes.json` excludes them, so Pages serves them from the edge and **no Worker runs**.
+Static (built at deploy, served from the edge, **no Worker runs**), English and under `/vi`:
+`/`, `/about`, `/changelog`, `/research`, `/blog`, every `/blog/<slug>`, `/contribute`,
+`/contribute/georef`, `/directory`. Each route exports `prerender = true`; `kit.prerender.entries` in
+`svelte.config.js` names every address (`staticPaths`; the blog slugs are read off `blog/posts.ts`) and turns
+link-following off. The build writes `<name>.html`, and `_routes.json` excludes them. Not static, on purpose:
+`/catalog` and its sheet, area and place pages, `/login`, `/profile`, `/admin`, `/screens` (per reader or
+per request), the `(app)` tools (`ssr = false`), and the retired blog addresses (a static 301, below).
 Consequences to remember:
 
-- **The counts and the featured sheets are as old as the last deploy.** A publish shows on `/` at the
-  next build, not in five minutes. Keep it fresh with a Pages deploy hook on a schedule (a daily
-  cron that POSTs to the hook); until one exists it refreshes on every merge to `main`.
-- **The build reads the production database** with the service key (read only), and **fails** if the
-  data comes back degraded (`+page.server.ts`), rather than shipping an empty front page.
-- **Nothing per reader may be rendered on the server there.** Who is signed in, the hearts and the
-  cookie language come from the browser (`liveSession` in the Supabase context; `localeForAddress`).
-  Read `url.searchParams` in no hook or load that the page runs: SvelteKit refuses it at build.
-- **Headers.** The static file bypasses `hooks.server.ts`, so its CSP is a `<meta>` tag with hashes
-  (no `frame-ancestors`; `_headers` sends that for `/` and `/vi`, detaching the strict policy that
-  would block the inline bootstrap). The theme script in `src/app.html` has no nonce and is allowed
-  by hash (`svelte.config.js`): a template that carries the nonce placeholder cannot be prerendered.
-- **`vmabeta.pages.dev/` no longer 301s** to `maparchive.vn` (the redirect is in the hook, which a file
-  never reaches). The page's canonical link still points at the real host.
+- **The numbers are as old as the last deploy.** The counts and featured sheets on `/`, and the counts on
+  `/about` and `/contribute`, show at the next build, not in five minutes. Keep them fresh with a Pages
+  deploy hook on a schedule (a daily cron that POSTs to it); until one exists they refresh on every merge to `main`.
+- **The build reads the production database** with the service key (read only) and **fails** if the data
+  comes back degraded (`$lib/server/buildGuard.ts`, `refuseIncompleteBuild`), rather than shipping an empty
+  page. CI builds against `.env.test` (a loopback URL, no stack running) and bakes empty pages instead; that
+  build is never deployed.
+- **Nothing per reader may be rendered on the server.** Who is signed in, the hearts, the staff cards and the
+  cookie language come from the browser (`liveSession` in the Supabase context, never `getSupabaseContext().session`
+  or `$page.data.session`, which a static page bakes as null; `localeForAddress`). Read `url.searchParams` in no
+  hook or load that these pages run: SvelteKit refuses it at build.
+- **Headers.** The static file bypasses `hooks.server.ts`, so its CSP is a `<meta>` tag with hashes (no
+  `frame-ancestors`; `_headers` sends that for each address, detaching the strict policy that would block the
+  inline bootstrap). The theme script in `src/app.html` has no nonce and is allowed by hash (`svelte.config.js`).
+- **`_routes.json` holds at most 100 rules**, and the adapter drops the excess silently (those pages would run
+  the Worker). So `svelte.config.js` passes its own `routes.exclude`: wildcards for `/images`, `/fonts`, `/video`,
+  `/projects/fabric` and `/blog/*`, and each other built page with its `__data.json`. A splat may not overlap
+  another rule. `scripts/check-routes.mjs` (run by `npm run build`) fails the build if any built file is left out.
+- **Retired blog addresses** are 301s in `_redirects` (same targets as `MOVED_TO_CHANGELOG`;
+  `tests/prerender-entries.spec.ts` keeps them in step), because `/blog/*` never reaches the Worker. An unknown
+  `/blog/<slug>` is Pages' plain 404, not the app's error page.
+- **`vmabeta.pages.dev/` no longer 301s** to `maparchive.vn` (the redirect is in the hook, which a file never
+  reaches). The page's canonical link still points at the real host.
+
+**To make another page static:** only if every visitor gets the same HTML. Export `prerender = true` from its
+`+page.ts` (or `+page.server.ts`); add its English path to `staticPaths` in `svelte.config.js` (`/vi` is added
+for you); add both addresses to `_headers` with `frame-ancestors 'none'` (the Worker-skip rules
+are derived from `staticPaths`); move any per-reader read to `liveSession` in the
+browser; if it reads the database, call `refuseIncompleteBuild`. Then `npm run build` and look in
+`.svelte-kit/output/prerendered/pages/`.
 
 ## One address
 
