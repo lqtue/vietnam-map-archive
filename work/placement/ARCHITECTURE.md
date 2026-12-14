@@ -3,7 +3,7 @@
 Updated 13 December 2026. **The one design document for placing a printed map series.** It merges the earlier
 `DESIGN.md` (the contract), `COMPONENTS.md` (bars per part) and `PACKAGE.md` (packaging state); those files now point
 here. Rules and every result, kept as written: `PLAN-100k.md` (2nd edition), `PLAN-325.md` (1st edition),
-`gates/*.md`, `docs/research/*.md`. Open build task: `UNIFY.md` (one runner for every series).
+`gates/*.md`, `docs/research/*.md`. One runner for every series (`UNIFY.md`, done 13 Dec).
 
 ## 1. What the system does
 
@@ -77,24 +77,24 @@ catalogue enters only at the cell stage, as a witness.
 Both editions use the same step names. Numbers are sheets stopped at that check; each sheet counts at the first
 check that stops it.
 
-**2nd edition** (packaged run v4)
+**2nd edition** (reference run `2026-12-14-ref-2nd`, route-561 0.5.0)
 
 ```mermaid
 flowchart LR
-  A0["Sheets in the run: 359"] --> C0{"Catalogue size sensible?"}
+  A0["Sheets in the run: 360"] --> C0{"Catalogue size sensible?"}
   C0 -->|yes| A1["Find the corners"]
-  C0 -->|"no: 12"| P(["To a person: 45"])
+  C0 -->|"no: 12"| P(["To a person: 49"])
   A1 --> C1{"Corner check"}
   C1 -->|pass| A2["Measure the frame"]
   C1 -->|"stop: 1"| P
   A2 --> C2{"Frame checks"}
   C2 -->|pass| A3["Read the cell"]
-  C2 -->|"stop: 17"| P
+  C2 -->|"stop: 21 (4 hand-list frames the record does not confirm)"| P
   A3 --> C3{"Cell checks"}
   C3 -->|pass| A4["Place the sheet"]
   C3 -->|"stop: 15"| P
   A4 --> W{{"Join and relief warnings"}}
-  W --> OK(["Placed automatically: 314"])
+  W --> OK(["Placed automatically: 311"])
   classDef step fill:#dbe8f6,stroke:#3c6e9f
   classDef chk fill:#fff2cc,stroke:#b08900
   classDef warn fill:#ead1dc,stroke:#a64d79
@@ -107,7 +107,7 @@ flowchart LR
   class P per
 ```
 
-**1st edition** (packaged run v0.11, development)
+**1st edition** (reference run `2026-12-14-frame-own-1st`, route-325 0.5.0, development)
 
 ```mermaid
 flowchart LR
@@ -117,9 +117,10 @@ flowchart LR
   D1 -->|"stop: 1"| Q(["To a person: 30"])
   B2 --> D2{"Frame checks"}
   D2 -->|pass| B3["Read the cell"]
-  D2 -->|"stop: 17"| Q
+  D2 -->|"stop: 16"| Q
   B3 --> D3{"Cell checks"}
   D3 -->|pass| B4["Place the sheet"]
+  D3 -->|"print contradicts: 1"| Q
   D3 -->|"print silent, twin confirms: 4"| B4
   D3 -->|"cell not read: 46"| T["Typing page"]
   T --> D4{"Cell checks on typed values"}
@@ -147,61 +148,62 @@ corner pairs, signs from the order of the two edge values); otherwise no frame, 
 `S17 no frame of its own`. The live placement is read only to compare (`rect_live`) and as the basis the twin file was
 fitted around. Run `2026-12-14-frame-own-1st`: same 188 placed, same 30 to a person.
 
-### How sheets flow through it
-
 ### 3.3 How sheets flow through it
 
 Same names in both charts.
 
-**2nd edition** (packaged run v4)
+**2nd edition** (reference run `2026-12-14-ref-2nd`)
 
 ```mermaid
 sankey-beta
-Sheets in the run,Placed automatically,314
+Sheets in the run,Placed automatically,311
 Sheets in the run,Stopped: catalogue size,12
 Sheets in the run,Stopped: corner check,1
-Sheets in the run,Stopped: frame checks,17
+Sheets in the run,Stopped: frame checks,21
 Sheets in the run,Stopped: cell checks,15
 Stopped: catalogue size,To a person,12
 Stopped: corner check,To a person,1
-Stopped: frame checks,To a person,17
+Stopped: frame checks,To a person,21
 Stopped: cell checks,To a person,15
 ```
 
-**1st edition** (packaged run v0.11, development)
+**1st edition** (reference run `2026-12-14-frame-own-1st`, development)
 
 ```mermaid
 sankey-beta
 Sheets in the run,Placed automatically,154
 Sheets in the run,Typing page,46
 Sheets in the run,Stopped: corner check,1
-Sheets in the run,Stopped: frame checks,17
+Sheets in the run,Stopped: frame checks,16
+Sheets in the run,Stopped: cell checks,1
 Typing page,Placed from typed values,34
 Typing page,Stopped: cell checks,12
 Stopped: corner check,To a person,1
-Stopped: frame checks,To a person,17
-Stopped: cell checks,To a person,12
+Stopped: frame checks,To a person,16
+Stopped: cell checks,To a person,13
 ```
 
-**2nd edition:** of 359 sheets in the run, 314 are placed automatically and 45 go to a person: 12 at the catalogue-size
-check (drafts), 1 at the corner check, 17 at the frame checks and 15 at the cell checks. Of the 33 stopped after the
-catalogue-size check, 21 would have been placed wrong and 12 are false flags (in-sample; held out: 19 of 21 caught,
-3.7% false flags).
+**2nd edition:** of 360 sheets in the run, 311 are placed automatically and 49 go to a person: 12 at the catalogue-size
+check (drafts), 1 at the corner check, 21 at the frame checks (17 + 4 hand-list frames) and 15 at the cell checks. The
+router's score: of the 21 sheets it is scored on, 7 are misfiled (known errors) and 14 are sheets whose automatic placement
+lies more than 50 m from the operator's (disagreement, not known error); in sample it flags all 21 with 4.0% false flags,
+held out 19 of 21 (95% interval 70-99%) with 3.7%.
 
 **Hand lists (14 Dec, now the reference run `2026-12-14-ref-2nd`).** 19 placed sheets had frames from hand lists in
 `grid_trial_561.py`. A stage `handfree` keeps such a sheet only if the catalogue record's rectangle gives the same frame
 within 0.5 km (`docs/research/hand-lists-561.md`): 15 kept, 4 to a person (Tourakom (W), Söng Cau (E), Keng Kabao, Kompong
 Som (W)). Routing is keyed by sheet id since route-561 0.5.0: two sheets are titled "Phnom Penh (W)"; the one at
 625-662.5 km (2b6b8fad) sits between Phnom Penh (E) and Prey Veng (E), so it is Prey Veng (W) with a wrong title (its cell
-is confirmed; a title error for the holder). 311 placed, 37 to a person, 348 in all.
+is confirmed; a title error for the holder). 311 placed, 37 to a person, 348 in all (plus 12 drafts = 360).
 
-**1st edition** (run v0.11, development): of 218 sheets in the run, 154 are placed automatically (150 by the print,
+**1st edition** (reference run `2026-12-14-frame-own-1st`, development): of 218 sheets in the run, 154 are placed automatically (150 by the print,
 4 where the 2nd-edition twin confirms a cell the print could not read) and 34 from typed values (16 cells, 18 frames of
-odd sheets); 30 go to a person: 1 at the corner check, 17 at the frame checks and 12 at the cell
-checks on typed values (11 contradict the catalogue or the frame, 1 prints no labels). The 11: 3 half-sheet pairs
+odd sheets); 30 go to a person: 1 at the corner check, 16 at the frame checks, 1 at the cell checks
+(Oudong (E): its print contradicts the catalogue) and 12 at the cell checks on typed values (11 contradict the catalogue or the frame, 1 prints no labels). The 11: 3 half-sheet pairs
 exchanged in the catalogue, Kralanh (E), Kralanh (W), Pnom Koulen (E) (catalogue errors, in
 `docs/research/holder-report-indochine-100k.md`), Battambang (E) (a false-origin label) and Thakhek (a misprint).
-No would-be-wrong count: the 1st edition's harm test drew from the automatic sheets only.
+No would-be-wrong count: the 1st edition's harm test drew from the automatic sheets only. Every placed frame equals the
+published one, so the run reaches the published frames on its own but has not yet shown a case where it corrects one.
 
 The charts are Mermaid code in this file; change the numbers here.
 
@@ -274,24 +276,31 @@ Every image comes from the tile host, never the Worker. OCR (PaddleOCR PP-OCRv5 
 about 10 s a crop on the Mac and 0.5 s on a Colab T4; only crops go up and only text comes back; the VM stops after
 each job. Colab sometimes fails on this network (IPv6 broken): fetches and Colab calls run IPv4 only.
 
-## 8. Where it stands (13 Dec, night)
+## 8. Where it stands (14 Dec)
 
-| Edition | Placed | To a person | Gate | Evidence |
-|---|---|---|---|---|
-| 2nd | 314 automatically | 33 + 12 drafts | pass | tested: tick reader fresh, router held-out, blind test fixed first |
-| 1st | 150 automatically + 38 from typed values | 30 | pass (blind harm test) | development: every sheet was used to build something; the harm test is the one fixed-first test |
+| Edition | Reference run | Placed | To a person | Gate | Evidence |
+|---|---|---|---|---|---|
+| 2nd | `2026-12-14-ref-2nd` | 311 automatically | 37 + 12 drafts | pass | tested parts: tick reader (fresh), diagram reader, corner detector; router and run are development (cut-offs by nested CV; "harm" is mostly disagreement with the operator) |
+| 1st | `2026-12-14-frame-own-1st` | 154 automatically + 34 from typed values | 30 | pass | development: every sheet was used to build something; harm test fixed first but can only judge corners; frames all equal the published ones |
 
-Catalogue errors for the holder: 16 (7 2nd-edition misfiles; 3 swapped 1st-edition half pairs, Kralanh (E) and (W),
-Pnom Koulen (E) and others) plus 1 misprint (Thakhek). Draft: `docs/research/holder-report-indochine-100k.md`, not sent.
+**What is and is not tested on the ground.** The blind ground tests (about 200 m median per sheet) scored the published
+placements, not these runs. On the 2nd edition the run agrees with the published placement within 50 m on every tested
+sheet; on the 1st, the harm test compared the two on blind points. A blind ground test of both reference runs on fresh
+sheets is the next test. Review round 6 (`docs/paper-placement/review-2026-12-14-r6/`) also asks for a second person.
+
+Catalogue errors for the holder: 17 (7 2nd-edition misfiles; 1 2nd-edition title error, Prey Veng (W) catalogued as Phnom
+Penh (W); 3 exchanged 1st-edition half pairs; Kralanh (E) and (W), Pnom Koulen (E)) plus 1 misprint (Thakhek). Draft:
+`docs/research/holder-report-indochine-100k.md`, not sent.
 
 **Next, in dependency order:**
-1. Twin check: passed its fresh test on the typed sheets. Next: use it as the 1st edition's contradiction witness (the 2nd edition's cell rule for sheets with a twin), with planted wrong cells.
-   1:25k: the corner finder does not transfer (outer border); run its value reader and frame checks on the checked corners (T2, T3).
-2. `UNIFY.md`: one runner, stages declared per profile, one vocabulary for reasons (cheap agent, byte-identical checks).
-3. Margin reads: accept on content (Tuệ's call) or keep as a saved input.
-4. Per-style parts: corner model trained on both styles, a no-K label parser; then a third style (Tonkin 1:25k) with
+1. Blind ground test of both reference runs on fresh sheets (rule first; Tuệ's clicks, about an hour).
+2. A second person on a small blind sample with plants (the self-validation gap).
+3. Twin offsets measured against the run's own frame, not the live basis; the cell step and twin fit made to run on
+   sheets with no frame (`cell_325.targets()`, `twin_check_325.py fit`).
+4. Margin reads: accept on content (Tuệ's call) or keep as a saved input; key them by sheet id, not name.
+5. Per-style parts: corner model trained on both styles, a no-K label parser; then a third style (Tonkin 1:25k) with
    frozen cut-offs only.
-5. A join check that passes.
-6. Transfer series outside Vietnam (Sénégal 1:100,000) with a person's labels: the fresh test of readers and router.
-7. Parked: the same-artifact check (same place, plate, copy, file; `~/Work/knowledge/leads-parked-2026-12-11.md`),
+6. A join check that passes.
+7. Transfer series outside Vietnam (Sénégal 1:100,000) with a person's labels: the fresh test of readers and router.
+8. Parked: the same-artifact check (same place, plate, copy, file; `~/Work/knowledge/leads-parked-2026-12-11.md`),
    the contributor lane.

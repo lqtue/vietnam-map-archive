@@ -285,9 +285,9 @@ def figflow():
     ax.text(0.0, 2.75, "automatic", fontsize=9, weight="bold", color=NEW, va="center")
     ax.text(0.0, 0.95, "operator", fontsize=9, weight="bold", color=INK2, va="center")
     ax.plot([0.75, 11.95], [1.82, 1.82], color=GRID, lw=0.8, ls=(0, (2, 2)))
-    cols = [("1  Corners", "detector proposes\nfour corners\n348 sheets", "310 sheets: no operator",
+    cols = [("1  Corners", "detector proposes\nfour corners\n348 sheets", "311 sheets: no operator",
              "marks corners of 38\nflagged sheets\n(187 answers, 11 min)"),
-            ("2  Grid cell", "read printed km;\ncheck the grid\n291 standard sheets", "7 cataloguing errors",
+            ("2  Grid cell", "read printed km;\ncheck the grid\n291 standard sheets", "7 misfiled, 1 mistitled",
              "approves each\ncatalogue correction"),
             ("3  Offset", "match relief to elevation\nvs 24 displaced copies\n131 hilly sheets", "127 accepted, 4 not;\n+514 E, -27 N m",
              "measures features on\ncurrent imagery or OSM\n(41 + 18 points)"),

@@ -171,14 +171,15 @@ Before the grid placement, a blind test drew 20 sheets from the 155 first-editio
 
 ## S11 The first edition in the pipeline's stages
 
-The step-and-check chart and the sheet flow of the first edition (run v0.11) are kept as code in
-`work/placement/ARCHITECTURE.md` §3.2-3.3: 218 sheets in the run; corner check stops 1, frame checks 17; the print
-confirms the cell of 150, the twin 4; 46 go to the typing page, of which 34 are placed from typed values and 12 stop at
-the cell checks.
+The step-and-check chart and the sheet flow of the first edition (reference run `2026-12-14-frame-own-1st`) are kept as
+code in `work/placement/ARCHITECTURE.md` §3.2-3.3: 218 sheets in the run; corner check stops 1, frame checks 16, cell
+checks 1 (Oudong (E), whose print contradicts the catalogue); the print confirms the cell of 150, the twin 4; 46 go to
+the typing page, of which 34 are placed from typed values and 12 stop at the cell checks. Each frame is computed from the
+sheet's own evidence (confirmed cell or typed values); every placed frame equals the published one.
 
 ## S12 One cell rule for both editions
 
 Rule and results: `docs/research/cell-rule-corpus.md`. The catalogue cell stands if the print or the twin confirms it and
 neither contradicts it. Planted cells placed: 0 of 1,568 (1st edition) and 0 of 2,784 (2nd). Placed against today's
-rules: +4 on the 1st edition, -12 on the 2nd (302 against 314). The twin is therefore used only inside the first
+rules: +4 on the 1st edition, -12 on the 2nd (302 against the 314 of the run at the time). The twin is therefore used only inside the first
 edition's rule.
