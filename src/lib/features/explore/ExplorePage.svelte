@@ -60,6 +60,8 @@
 
   import ExploreSidebar from '$lib/features/explore/ExploreSidebar.svelte';
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
+  import ExploreCiteBox from './ExploreCiteBox.svelte';
+  import { requestCiteBox } from '$lib/map/stores/citeBoxStore';
   import { createExploreInspection } from './exploreInspection';
   import ExploreRightSidebar from '$lib/features/explore/ExploreRightSidebar.svelte';
   import ExploreBrowsePanel from '$lib/features/explore/ExploreBrowsePanel.svelte';
@@ -751,11 +753,13 @@
   let linkCopied = false;
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => clearTimeout(copiedTimer));
-  async function shareView() {
+  async function shareView(given?: { url: string; title: string }) {
     const site = 'Vietnam Map Archive';
-    const url = location.href;
+    const url = given?.url ?? location.href;
     const top = activeOverlayMap;
-    const title = top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site;
+    const title =
+      given?.title ??
+      (top ? `${top.year ? `${top.year} ` : ''}${displayName(top)} · ${site}` : site);
     // A mouse has no share sheet to want: desktop copies the link.
     if (isMobile && typeof navigator.share === 'function') {
       try {
@@ -796,6 +800,7 @@
       you: $t('You'),
       locate: $t('Your location'),
       share: $t('Share'),
+      cite: $t('Cite a box'),
       saved: $t('Saved maps'),
     },
     signedIn: !!userId,
@@ -835,6 +840,8 @@
     },
     locate: locateMe,
     share: () => void shareView(),
+    cite: () => requestCiteBox(),
+    canCite: sheetOverlays.some((o) => o.ref.kind === 'historical'),
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
@@ -1233,6 +1240,12 @@
         {mapList}
         on:inspectMap={handleInspectMap}
         on:findHere={handleFindHere}
+      />
+      <ExploreCiteBox
+        {mapList}
+        topMapId={activeOverlayMapId}
+        {isMobile}
+        on:share={(e) => void shareView(e.detail)}
       />
       <GpsTracker
         active={gpsActive && gpsAllowed}

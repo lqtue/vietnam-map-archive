@@ -12,6 +12,8 @@
    *  address. They left the Info tab on 13 Dec (owner); the menu keeps them one click away. */
   export let traced: boolean | null = null;
   export let studioHref: string | null = null;
+  /** Explore only: offer "Copy link to this box" for this sheet. */
+  export let cite = false;
   export let drag: {
     id: string;
     onDrag: (id: string | null) => void;
@@ -23,6 +25,7 @@
     legend: void;
     remove: void;
     traced: void;
+    cite: void;
     reorder: { direction: -1 | 1 };
   }>();
   function reorder(direction: -1 | 1) {
@@ -99,7 +102,7 @@
       },
     };
   }
-  function choose(action: 'zoom' | 'info' | 'legend' | 'remove' | 'traced') {
+  function choose(action: 'zoom' | 'info' | 'legend' | 'remove' | 'traced' | 'cite') {
     menu.hidePopover();
     dispatch(action);
   }
@@ -137,6 +140,16 @@
       >
       {$t('Legend')}
     </button>
+    {#if cite}
+      <button type="button" class="lm-item" on:click={() => choose('cite')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 12h6"
+          /></svg
+        >
+        {$t('Copy link to this box')}
+      </button>
+    {/if}
     {#if traced !== null || studioHref}
       <hr class="lm-rule" />
       {#if traced !== null}

@@ -5,6 +5,7 @@
   import { getShellContext } from '$lib/map/shell/context';
   import { flip } from 'svelte/animate';
   import { createLayerFocus } from '$lib/map/shell/layerFocus';
+  import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
   import LayerInspector from './LayerInspector.svelte';
   import LayerActionsMenu from './LayerActionsMenu.svelte';
   import SeriesLayerFolder from './SeriesLayerFolder.svelte';
@@ -280,6 +281,8 @@
                   })}
                 on:info={() => inspect(o.ref, 'info')}
                 on:legend={() => inspect(o.ref, 'legend')}
+                cite={$citeBoxAvailable && o.ref.kind === 'historical'}
+                on:cite={() => requestCiteBox(o.ref.mapId)}
                 on:remove={() => layersStore.removeOverlay(o.id)}
               />
             </div>

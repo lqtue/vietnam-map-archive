@@ -26,6 +26,45 @@ export function loadedSheetEdges(map: Map, source: string): number[][][] {
   return rings;
 }
 
+/**
+ * One loaded sheet's own georeference, read back from the layer that draws it, so the
+ * pixel an answer names is the pixel the picture shows (same annotation, same fit, no
+ * second fetch). `toPixel`/`toLonLat` go both ways between the scan's pixels and the ground.
+ */
+export interface SheetFrame {
+  /** The image service the annotation was made on, and that image's size in pixels. */
+  resource: { id: string; width: number; height: number };
+  toPixel(lngLat: [number, number]): [number, number];
+  toLonLat(pixel: [number, number]): [number, number];
+}
+
+export function loadedSheetFrames(map: Map, source: string): SheetFrame[] {
+  const frames: SheetFrame[] = [];
+  for (const layer of layersByMap.get(map) ?? []) {
+    for (const id of idsBySource.get(layer)?.get(source) ?? []) {
+      const warped = layer.getWarpedMap(id);
+      const transformer = warped?.projectedTransformer;
+      const resource = warped?.georeferencedMap?.resource;
+      if (!warped || !transformer || !resource?.id) continue;
+      const [, , fullWidth, fullHeight] = warped.resourceFullMaskBbox ?? [0, 0, 0, 0];
+      const width = Number(resource.width) || fullWidth;
+      const height = Number(resource.height) || fullHeight;
+      if (!(width > 0 && height > 0)) continue;
+      frames.push({
+        resource: { id: resource.id, width, height },
+        toPixel: (lngLat) =>
+          transformer.transformToResource(transformer.lonLatToProjection(lngLat)) as [
+            number,
+            number,
+          ],
+        toLonLat: (pixel) =>
+          transformer.projectionToLonLat(transformer.transformToGeo(pixel)) as [number, number],
+      });
+    }
+  }
+  return frames;
+}
+
 // ── Create / destroy ─────────────────────────────────────────────
 
 /**
