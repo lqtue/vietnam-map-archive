@@ -110,7 +110,8 @@ Scored once. The check cannot see distortion of part of a sheet, or shifts beyon
 | Sheets the clicks put within 300 m: over 600 m | 0 of 36 | at most 10% |
 
 One held sheet reads over 600 m: Chong Kal (E), 780 m (clicks 610 m). Of 13 held sheets the clicks put over 600 m, the
-check calls 6 "within 600 m" and gives no answer on 6: it measures the whole sheet, not one part.
+check flags 1, calls 5 "within 600 m" and gives no answer on 7 (first written here as 6 and 6; corrected 15 December):
+it measures the whole sheet, not one part.
 
 ## Sweep of every live public sheet (14 December; `work/indochine-100k/river-check/sweep.json`)
 

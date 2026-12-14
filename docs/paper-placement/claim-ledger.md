@@ -356,3 +356,7 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Relief matches feeding the pool | 125 of 131 under the grid placement | ledger (relief) | A |
 | Blind sheets outside the relief pool | 187 m on 17 | `docs/research/review-analyses-2026-12-10.md` | A |
 | Operating time | 156 min over 499 placed sheets (0.31 min each) | Table 6 rows; reference runs | B (estimate) |
+| River check, 80 held sheets | 53 answered; 51 of 53 flagged and recovered; 0 of 80 half-sheet; 0 of 36 good; of 13 bad: 1 flagged, 5 passed, 7 no answer | `river-check.md`; `river_sweep.py test` | A |
+| River check, 556 public sheets | 1st 162/2/0, 55 cannot tell; 2nd 243/4/6, 84 cannot tell | `river-check.md`; `river_sweep.py sweep` | A |
+| Moving sheets (simulation) | 173 -> 151 m; edges 345 -> 441 m | `river-move.md`; `river_move.py` | A |
+| Roads, sharper check, click audit | failed their marks | `road-check.md`, `river-v2.md`, `river-check.md` | A |
