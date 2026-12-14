@@ -6,7 +6,7 @@
  * is pure, so it is at home here; the palette itself is
  * `features/shared/CommandPalette.svelte`, mounted once by the root layout.
  */
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 
 export const paletteOpen = writable(false);
 
@@ -19,7 +19,9 @@ export const paletteOpen = writable(false);
 export const paletteSeed = writable('');
 
 export function openPaletteWith(seed: string): void {
-  paletteSeed.set(seed);
+  // The palette is fetched on first use, so a reader typing into a hero field can get a few
+  // characters in before it has mounted and taken the seed: those join it, none is replaced.
+  paletteSeed.update((pending) => (get(paletteOpen) && pending ? pending + seed : seed));
   paletteOpen.set(true);
 }
 
