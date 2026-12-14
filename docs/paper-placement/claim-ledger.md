@@ -359,6 +359,7 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | River check, 80 held sheets | 53 answered; 51 of 53 flagged and recovered; 0 of 80 half-sheet; 0 of 36 good; of 13 bad: 1 flagged, 5 passed, 7 no answer | `river-check.md`; `river_sweep.py test` | B |
 | River check, 556 public sheets | 1st 162/2/0, 55 cannot tell; 2nd 243/4/6, 84 cannot tell | `river-check.md`; `river_sweep.py sweep` | B |
 | Blind test of the river flags (rule before draw) | 4 of 5 flagged over 600 m (579 m on the fifth); 1 of 7 controls (Muong Khoua (W), points disagree); offsets agree with river shift within 500 m on 4 of 5; repeats 29, 40, 69 m | `blind-test-flags.md`; `blind_flags.py score`; `blind-flags/score.json` | B |
+| Blind test of four neighbours of flagged sheets (rule before draw) | all 4 over 600 m (1,230 / 1,202 / 791 / 3,367 m); check cannot tell on all 4; repeats 18, 141, 217 m | `blind-test-neighbours.md`; `blind_neighbours.py score`; `blind-neighbours/score.json` | B |
 | Moving sheets (simulation) | 173 -> 151 m; edges 345 -> 441 m | `river-move.md`; `river_move.py` | B |
 | Roads, sharper check, click audit | failed their marks | `road-check.md`, `river-v2.md`, `river-check.md` | B |
 | Fresh blind test, print-placed sheets | 30 sheets, 89 points; 173 m (145-227); 2 of 30 over 600 m; 7 over 300 m, 2 over 1 km | `blind-test-print.md`; `blind-print/score.json` | B |
