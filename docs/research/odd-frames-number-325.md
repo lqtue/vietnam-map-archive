@@ -18,3 +18,14 @@ scored candidate is a plant; report the count, and for each silent sheet whether
 odd sheets (`number-cell-325.md`), so this is not a fresh test.
 
 **Use.** Diagnostic. Wiring it into the 1st edition's run needs a pass and Tuệ's yes.
+
+## Result (14 Dec, scored once; `work/indochine-100k/odd-frames-number-325.json`)
+- **2 answers, both right** (Ban-Poung, Van Trinh: the same two as before), **0 wrong**, 68 wrong candidates scored and
+  rejected. **FAIL on coverage (2 of 12, bar 6). Not wired.**
+- **All 10 silent sheets have no score at the true cell**, so no starting point can help: the twin has nothing to compare.
+  Checked after the result against the 2nd-edition frames:
+  - 6 have no 2nd-edition sheet over half of the true cell (0 to 40%): Cua-Sot, Hon-Gio, Tuy-Hoa, Cap Pak-Loung,
+    Poulo-Gambir, Hon-Vat (coast, capes, islands).
+  - 4 have one that is itself waiting for a person: Savannakhet, Ha-Lang (W), Keng Kabao, Quan-Ba (E) (over Ma-Li-Po).
+- **So** the twin can place at most 6 of the 12 odd sheets, and only after those 4 2nd-edition sheets are placed. The
+  "gazetteer as next prior" idea in `odd-frames-twin-325.md` is closed: the limit is coverage, not the prior.
