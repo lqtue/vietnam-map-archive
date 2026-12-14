@@ -186,3 +186,5 @@ contradict. Otherwise the refit is not adopted.
   (resp. east) is the sheet's **true** cell, scoring 0.535 and 0.116, the same scores the true cell had in the old fit.
   The plant count treated every non-catalogue cell as wrong, which is false on a misfiled sheet. Not a wrong
   confirmation, but the rule as written is not met: adopting the refit needs Tuệ's yes.
+- **Adopted 14 Dec with Tuệ's yes:** the two Xieng cells count as true cells of a known misfile, not failed plants.
+  `2026-12-14-corpus-c` is the reference.

@@ -31,7 +31,7 @@ def check(name: str, ref: dict) -> dict:
     return out
 
 
-CORPORA = {"indochine-100k": "runs/indochine-100k/2026-12-14-corpus-b"}
+CORPORA = {"indochine-100k": "runs/indochine-100k/2026-12-14-corpus-c"}
 
 
 def check_corpus(name: str, ref: str) -> list[str]:
