@@ -54,7 +54,7 @@
       <img
         src="/images/about/1959-on-today.webp"
         width="1000"
-        height="904"
+        height="1017"
         alt="The 1959 plan of Saigon laid over today’s map; the Saigon River runs on past the edge of the sheet."
       />
       <figcaption>Saigon, 1959, on today’s map. © OpenStreetMap contributors</figcaption>
