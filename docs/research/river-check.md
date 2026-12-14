@@ -98,3 +98,16 @@ score the check.
 A moved sheet that answers "can't tell" counts against marks 2 and 3. **Kill:** any mark missed: no run on all sheets.
 Scored once. The check cannot see distortion of part of a sheet, or shifts beyond 2 km except as "can't tell"; "within
 600 m" is a statement about the whole sheet only.
+
+### Sweep test result (14 December, scored once; `work/indochine-100k/river-check/sweep-test.json`): PASS
+
+| Mark (80 held sheets) | Got | Needed |
+|---|---|---|
+| Answers | 53 of 80 | at least 50% |
+| Water moved 1,000 m: over 600 m | 51 of 53 | at least 80% |
+| Water moved 1,000 m: move recovered within 150 m | 51 of 53 | at least 80% |
+| Water moved one half-sheet: answered "within 600 m" | 0 of 80 | at most 5% |
+| Sheets the clicks put within 300 m: over 600 m | 0 of 36 | at most 10% |
+
+One held sheet reads over 600 m: Chong Kal (E), 780 m (clicks 610 m). Of 13 held sheets the clicks put over 600 m, the
+check calls 6 "within 600 m" and gives no answer on 6: it measures the whole sheet, not one part.
