@@ -60,13 +60,14 @@ sheets. Code: `scripts/indochine100k/terrain_pool_561.py`.
 
 Rule first (`docs/research/lineage-100k.md`). On the second edition, the individual offset of each sheet from relief matching was compared with the source its margin prints. The test set in advance was inconclusive: air-photo and mosaic sheets lie 84 m from the common offset at the median, ground-survey sheets 64 m (ratio 1.31, p = 0.07); the year of the ground survey explains
 none of the spread. Looked at afterwards, the difference is in the tail: 1 of 49 ground-survey sheets lies over 300 m from the common offset, against 8 of 51 air-photo sketches and 2 of 4 mosaics, most of them sketches from the RAF
-missions of 1950. One offset per series remains adequate, and the margin note indicates which sheets deserve inspection.
+missions of 1950. One offset per series remains adequate, and the margin note indicates which sheets deserve inspection. The source here is a machine reading of the note, which takes some sheets with a ground survey for sheets without one.
 
 ## S5 Second-edition sheets with large errors (exploratory)
 
-All four second-edition blind-test sheets over 600 m print that they have no ground survey (two air-photo sketches,
-two photo mosaics). Grouped by that note after scoring, the 11 ground-survey sheets have median 217 m and none over
-321 m; the three mosaics median 1,380 m. This grouping is a hypothesis for a new test and not a result.
+All four second-edition blind-test sheets over 600 m are printed as compiled from air photos (two air-photo sketches,
+two photo mosaics), and none cites a ground survey, though one, Chamnop (W), adds route traverses. Grouped by the note after
+scoring, and with the notes checked by eye, the 17 ground-survey sheets have median 131 m and none over 321 m; the three
+mosaics median 1,380 m. This grouping is a hypothesis for a new test and not a result.
 
 ## S6 Detail moved from the main text
 

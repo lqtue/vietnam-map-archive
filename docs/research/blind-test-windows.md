@@ -50,3 +50,7 @@ repeats landed 54, 72, 170 and 195 m from the first click.
   600 m by the median; some of its river patches say over 1 km. Its placement does not stretch the paper (same scale
   across and down as other sheets).
 - Small sample: the exact 95% range for 7 of 10 is 35-93%.
+
+**Correction, same day.** The survey groups were drawn from the margin reader, which was wrong for Kompong-Cham (E),
+Banteai Srei (E) (both warned) and Haut-Donnaï (W) (not warned): all three have a ground survey. The marks and the
+verdict do not use the groups. Of the 6 warned sheets with a ground survey, 3 are over 600 m.

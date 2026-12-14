@@ -55,5 +55,5 @@ stands.
   answers neither as placed nor with the water moved.
 
 **Beside, counted after the fact** (development): in the two random 2nd-edition samples (`blind-561`, `blind-print`),
-sheets printed with no ground survey were over 600 m in 5 of 17 (median miss 315 m); sheets with a ground survey in 1 of
-32 (176 m).
+sheets printed with no ground survey were over 600 m in 4 of 15, one with rough ground work was, and sheets with a ground
+survey in 1 of 33 (corrected after all notes were read by eye, `survey-checked-561.json`).

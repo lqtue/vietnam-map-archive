@@ -29,11 +29,13 @@ def main():
     S = {r["sheet"]: r for r in json.loads((RW / "sweep.json").read_text()) if r["ed"] == "2nd"}
     cards = json.loads((M.ROOT / "scout-cards-561.json").read_text())
     miss = clicked(L["ann"]); rows = []
+    K = json.loads((M.REPO / "docs/research/survey-checked-561.json").read_text())      # read by eye; overrides the margin reader
     for r in L["rows"]:
         if r["status"] != "public": continue
         s = r["id"]; v = S.get(s); name = v["name"] if v else None
         kinds = set(cards.get(name, {}).get("survey_kinds", []))
         survey = "ground survey" if kinds & M.SURVEY else "no ground survey" if kinds else "not stated"
+        survey = "ground survey" if name in K["ground"] else "rough ground work" if name in K["rough_ground"] else survey
         off = v.get("off") if v else None; win = half_over(W.get(s, [])); m = miss.get(s)
         why = [w for w, on in (("no ground survey", survey == "no ground survey"), ("rivers flag it", off is not None and off > 600),
                                ("measured over 600 m", bool(m) and m[0] > 600), ("river patches say far off", win)) if on]
