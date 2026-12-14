@@ -83,6 +83,10 @@ const config = {
   preprocess: vitePreprocess(),
 
   kit: {
+    // A tab left open across a deploy asks for /_app/version.json every five minutes; once it
+    // differs, the next link click loads the page whole (root +layout.svelte), so an old tab
+    // never mixes old code with new chunks.
+    version: { pollInterval: 300_000 },
     // SvelteKit nonces its SSR scripts (including the bootstrap); a fixed
     // response header cannot safely describe them. Allmaps needs eval for its
     // runtime transformer and a blob worker for warped tiles.
