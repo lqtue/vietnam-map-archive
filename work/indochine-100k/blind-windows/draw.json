@@ -1,0 +1,98 @@
+{
+ "seed": "windows",
+ "population": {
+  "warned, no ground survey": 15,
+  "warned, other": 8,
+  "not warned, no ground survey": 43,
+  "not warned, other": 145
+ },
+ "groups": {
+  "warned, no ground survey": [
+   "6b089c23-934a-46c1-b78e-c327543fa11d",
+   "79ee184d-f9cc-435f-a5c9-23896d14930d",
+   "7525950b-3475-4a08-a33e-db09654e4e25",
+   "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05",
+   "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360"
+  ],
+  "warned, other": [
+   "ae3c2983-9710-416b-82e6-7448c1414c78",
+   "269eb049-dbfa-4679-b1af-a2fe58bdffa0",
+   "46d9171d-1447-4465-a315-89d8671a1462",
+   "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802",
+   "7b61f45a-fca6-4244-b4f2-5a9cf79e556c"
+  ],
+  "not warned, no ground survey": [
+   "b90ff4e3-f256-43f0-9316-52163827f955",
+   "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+   "16e9af6c-2c30-450e-8aaf-3dac8be15f62"
+  ],
+  "not warned, other": [
+   "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
+   "3a6fb0d4-3f91-4977-acd7-7f9889c840fe"
+  ]
+ },
+ "reserve_by": {
+  "warned, no ground survey": [
+   "54f97629-6c09-4168-ae68-9f60b8644948",
+   "02e923e5-efbb-4c55-bd67-962f7fae8e33"
+  ],
+  "warned, other": [
+   "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9",
+   "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b"
+  ],
+  "not warned, no ground survey": [
+   "edb34855-cc39-4b9b-83cd-113f5aafb505"
+  ],
+  "not warned, other": [
+   "6783fbf2-9ea1-45a1-9d5d-70316c9249ff"
+  ]
+ },
+ "reserve": [
+  "54f97629-6c09-4168-ae68-9f60b8644948",
+  "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+  "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9",
+  "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b",
+  "edb34855-cc39-4b9b-83cd-113f5aafb505",
+  "6783fbf2-9ea1-45a1-9d5d-70316c9249ff"
+ ],
+ "order": [
+  "3a6fb0d4-3f91-4977-acd7-7f9889c840fe",
+  "6b089c23-934a-46c1-b78e-c327543fa11d",
+  "7525950b-3475-4a08-a33e-db09654e4e25",
+  "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802",
+  "46d9171d-1447-4465-a315-89d8671a1462",
+  "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05",
+  "269eb049-dbfa-4679-b1af-a2fe58bdffa0",
+  "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+  "ae3c2983-9710-416b-82e6-7448c1414c78",
+  "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
+  "79ee184d-f9cc-435f-a5c9-23896d14930d",
+  "7b61f45a-fca6-4244-b4f2-5a9cf79e556c",
+  "16e9af6c-2c30-450e-8aaf-3dac8be15f62",
+  "b90ff4e3-f256-43f0-9316-52163827f955",
+  "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360"
+ ],
+ "names": {
+  "6b089c23-934a-46c1-b78e-c327543fa11d": "Kompong-Cham (E)",
+  "79ee184d-f9cc-435f-a5c9-23896d14930d": "Banteai Srei (E)",
+  "7525950b-3475-4a08-a33e-db09654e4e25": "Prek Preas (E)",
+  "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05": "Kompong Som (E)",
+  "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360": "Sambor (E)",
+  "ae3c2983-9710-416b-82e6-7448c1414c78": "Diên Biên Phu (W)",
+  "269eb049-dbfa-4679-b1af-a2fe58bdffa0": "Thmar Puok",
+  "46d9171d-1447-4465-a315-89d8671a1462": "Siem Réap (W)",
+  "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802": "Kratié (W)",
+  "7b61f45a-fca6-4244-b4f2-5a9cf79e556c": "Stung Treng (E)",
+  "b90ff4e3-f256-43f0-9316-52163827f955": "Luân Châu (E)",
+  "9f0506bd-e3b6-4f1e-83c8-93015b6db101": "Haut-Donnaï (W)",
+  "16e9af6c-2c30-450e-8aaf-3dac8be15f62": "Qui Chäu (E)",
+  "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea": "Muong May (W)",
+  "3a6fb0d4-3f91-4977-acd7-7f9889c840fe": "Gia Ray (W)",
+  "54f97629-6c09-4168-ae68-9f60b8644948": "Bên Giang (W)",
+  "02e923e5-efbb-4c55-bd67-962f7fae8e33": "Dak Sut (W)",
+  "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9": "Sambor (W)",
+  "4d762955-14f8-4209-9e6e-7bd2e4cdcc1b": "Kralanh (E)",
+  "edb34855-cc39-4b9b-83cd-113f5aafb505": "Vientiane Ban Keun (E)",
+  "6783fbf2-9ea1-45a1-9d5d-70316c9249ff": "Són La (W)"
+ }
+}
