@@ -1,0 +1,32 @@
+# Why sheets are far off without a warning (15 December 2026, development: looked at after the blind tests)
+
+## Cause
+- **The frame is right, the drawing inside is wrong.** Printed corners sit on the neat line (six flagged sheets, four
+  neighbours). Removing the 514 m datum correction makes surveyed and unsurveyed sheets much worse; neither class has a
+  common offset left (medians under 50 m), so the correction is not the cause.
+- **How the sheet was compiled.** 72 2nd-edition sheets have blind points (not one random sample: it includes sheets the
+  river check flagged and their neighbours). 16 are over 600 m: 15 printed with no ground survey, 14 "Edition
+  Provisoire". By source note, "air photos; photo mosaic" is worst: 7 of 10. In the two random samples alone, no ground
+  survey 5 of 17 over 600 m, ground survey 1 of 32.
+- **Why it was silent.** The pipeline places from the printed frame and numbers and never checks the drawing. The river
+  check gives an answer only when windows agree, and a sheet wrong by different amounts reads "cannot tell".
+
+## A warning from disagreeing windows (not tested)
+`why_off.py windows` keeps the river check's nine windows for all 556 public sheets (554 answer or not as in the sweep).
+Rule, **picked from five tried, on these same sheets**: at least 2 windows answer and half or more say over 600 m.
+
+| Clicked 2nd-edition sheets | Bad (over 600 m) caught | Good (300 m or less) warned |
+|---|---|---|
+| All | 13 of 16 | 2 of 43 |
+| Without those the river check flagged | 8 of 11 | 2 of 43 |
+| Random samples only | 4 of 6 | 2 of 33 |
+
+It fires on 47 of 337 live public 2nd-edition sheets (34 with no ground survey, 12 surveyed, 1 not stated), 30 of them
+never clicked, 13 of them outside every other warning. It needs a fresh blind test before any label uses it.
+
+## Draft labels, live public 2nd-edition sheets (`why_off_labels.py`; `river-check/labels-2nd.csv`, not sent anywhere)
+- **Position warning** (109): no ground survey, or the river check flags it, or measured over 600 m.
+- **No problem found** (181): ground survey and the river check answers within 300 m. Not "correct".
+- **Not checked** (47): the rest.
+
+The 1st edition is not sorted yet.
