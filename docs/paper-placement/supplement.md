@@ -123,7 +123,7 @@ worse, from 198 to 220 m, and failed its criterion.
 
 **Frame geometry (§7).** The printed frames are not exact parallelograms, although the published frames are. On the second edition, the printed corner lies a median of 12 m from the published one. On the first edition, a later review moved 153 corners on 73 of 218 sheets, some of which had been placed on the wrong line of the frame. We rebuilt both editions from the printed corners after the blind tests. The gaps between sheets became smaller, but the ground error did not clearly change (Supplement S6). These rebuilt versions are not published, and the figures in this paper do not refer to them.
 
-## S7 Evaluation of automated georeferencing, all eight studies
+## S7 Evaluation of automated georeferencing, all studies
 
 The full form of Table 1; column names as there.
 
@@ -135,8 +135,11 @@ The full form of Table 1; column names as there.
 | Milleville et al. 2022 | place names | mean corner error 316 m against official outlines | no | - | no (official outlines) |
 | Luft and Schiewe 2021 | symbols | 101 m median at corners, inside the assumed frame | - | - | no |
 | Wu et al. 2026 | road junctions, VLM-named | error at the matched control points | - | - | no |
-| Vaienti et al. 2025b | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
-| This paper | printed coordinates and relief | median ground error per sheet, blind | yes (steps 1-3) | yes for the blind test; mixed for single steps | yes |
+| Meijers and Schoonman 2025 (MapEdge) | sheet frame and index | corners within a few pixels of manual corners; its checks decline doubtful sheets | yes | yes | no |
+| Chazalon et al. 2021 (ICDAR MapSeg) | benchmark: map frame and graticule intersections | Hausdorff distance (frame); F0.5 area under the threshold curve (intersections) | - | - | held-out test sheets, no ground error |
+| Goldman et al. 2025 (DARPA/USGS 2022) | benchmark: maps of unknown location | median RMSE 1.1 km | - | - | held-out maps |
+| Vaienti et al. 2025 | image keypoints | RMSE under 1% of the diagonal on 71 of 86 maps | yes (100 matches) | no (derived from the evaluation maps) | no (manual georeferencing) |
+| This paper | printed coordinates, sheet index, relief and a second edition as witnesses | planted errors accepted; median ground error per sheet, blind | yes (every step) | yes for the tests; not for development steps | for the published placements; not yet for the pipeline's output |
 
 ## S8 Checks that failed or were withdrawn
 

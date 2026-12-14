@@ -338,3 +338,21 @@ Plan: `paragraph-map.md` (one job per paragraph; one term per thing). No number 
 | Corner detector v2 | registered 26 of 382 wrong; 7 of 382 after blind clicks (bound 3.4%) | `docs/research/corner-finder2-325.md` | A (amended) |
 | 1:25k transfer of detector v2 | 40 of 64 answered, median 118 px | `docs/research/profile-25k.md`; `work/indochine-25k/.../t1.json` | A |
 | Person's time to 13 Dec | 560 min (fix 156, check 257, tools 146); 4,304 items, 64 sittings; 334 min weak | `python3 -I ~/Work/knowledge/human-cost-sittings-2026-12-13.py` (private) | B (estimate) |
+
+## Draft 11 additions (14 Dec, round-6 revision)
+
+| Claim | Value | Source | Grade |
+|---|---|---|---|
+| 2nd edition reference run | 360 records: 311 placed, 37 to a person (corner 1, frame 21, cell 15), 12 drafts | `work/placement/runs/indochine-100k/2026-12-14-ref-2nd/routing.json` (route-561 0.5.0) | A |
+| Hand-list frames | 19 placed sheets; 15 confirmed by the catalogue record within 0.5 km, 4 to a person | `docs/research/hand-lists-561.md` | A (plant bar amended after the result, no outcome changed) |
+| 1st edition reference run | 188 placed (150 auto, 4 twin, 16 typed cell, 18 typed frame), 30 to a person; every placed frame = live | `runs/indochine-100k/2026-12-14-frame-own-1st` (route-325 0.5.0); `docs/research/frame-own-325.md` | A |
+| Prey Veng (W) title error | record 2b6b8fad titled "Phnom Penh (W)" | `docs/research/hand-lists-561.md`; `holder-report-indochine-100k.md` | A |
+| Router held-out interval | 19 of 21: Clopper-Pearson 95% 69.6-98.8% | arithmetic | A |
+| Corner detector per sheet | 6 of 98 sheets with a wrong corner; bound 11.7% | review r6 seat R1 count; arithmetic | B (count not rerun by Claude) |
+| Reader v11 per sheet | 0 of 196 sheets; bound 1.5% | `km-plant11-325.json`; arithmetic | A |
+| Harm test, informative sheets | 10 of 30 differ by > 50 m; 0 harmed (bound 25.9%); auto closer on 7 | review r6 seat R1 from `unify-c-1st`; arithmetic | B |
+| Person's plants | typed 22 of 22 (fillers 10, 8; blind value check 4); corner y/n 27 of 27 (21 + 6); tick y/n 31 of 36; 1:25k 0 of 3 | `type-cells-325.md`, `type-odd-325.md`, `km-read-blind-325.md`, `corner-fix-325.md`, `four-corner-rebuild.md`, `tick-blind-gate-325c.md`, `blind-test-25k.md` | A |
+| Unshifted medians | 586 m (2nd), 562 m (1st grid placement) | ledger rows above (blind tests) | A |
+| Relief matches feeding the pool | 125 of 131 under the grid placement | ledger (relief) | A |
+| Blind sheets outside the relief pool | 187 m on 17 | `docs/research/review-analyses-2026-12-10.md` | A |
+| Operating time | 156 min over 499 placed sheets (0.31 min each) | Table 6 rows; reference runs | B (estimate) |
