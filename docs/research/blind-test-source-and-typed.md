@@ -47,3 +47,29 @@ same sheets, same order among themselves, same marks. Repeats stay at one per 9 
 ## What "blind" does not cover
 One reader, who knows the hypothesis of A and can see a sheet's margin if they look. Sketch sheets are harder to match,
 so a larger miss there mixes drawing error, placement error and click error; the test cannot separate them.
+
+## Results (14 December, scored once; `work/indochine-100k/blind-mixed/score.json`)
+
+**B: PASS.** 35 sheets, 32 scored (90 points), 3 left (Phu - Gia, Hon -Vat, Cua - Sot).
+
+| Mark | Got | Needed |
+|---|---|---|
+| Median sheet miss | 190 m | at most 300 m |
+| Upper end of its 95% interval (140-277 m) | 277 m | at most 400 m |
+| Sheets over 600 m | 3 of 32 (exact 95% interval 2-25%); 6 of 35 with left counted | at most 20% |
+| Scored sheets | 32 | at least 25 |
+
+| Placed by | Sheets | Median | Over 600 m |
+|---|---|---|---|
+| twin cell | 14 | 219 m | 1 |
+| typed cell | 4 | 137 m | 0 |
+| typed frame | 14 | 204 m | 2 |
+
+**A: no verdict** (stopped; 4 flagged and 4 unflagged sheets, 1 over 600 m in each). The script's line "with left as bad:
+kill" ignores the floor of 15 sheets an arm and does not count.
+
+**Repeats:** 11, 18, 275, 565 m. One of four over 500 m: not more than a quarter, so the sitting stands, at the limit.
+
+**After the score (diagnostic, changes nothing).** Over 600 m in B: Ya Li 1,408 m, Borikhane (E) 1,212 m, Bô - Kham
+866 m. On each, some pairs of points differ by over 1 km, so a shift of the whole sheet does not explain them;
+inaccurate drawing and a wrong match cannot be told apart here. None carried a warning.

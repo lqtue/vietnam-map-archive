@@ -296,16 +296,16 @@ sheets is the next test. Review round 6 (`docs/paper-placement/review-2026-12-14
 
 **The current run on the blind points (14 Dec, development; `docs/research/blind-pipeline-output.md`).** Machine-placed
 sheets: 2nd edition 199 m median (25 sheets), 1st 153 m (46); counting the sheets the reader could not score as over
-600 m, both miss the 20% mark. Bad sheets are placed with no flag. Fresh tests of the printed source note as a flag, and
-of the typed and twin-placed 1st-edition sheets, are drawn and not yet clicked
-(`docs/research/blind-test-source-and-typed.md`).
+600 m, both miss the 20% mark. Bad sheets are placed with no flag. A fresh test of the typed and twin-placed
+1st-edition sheets passed (14 Dec: 190 m median on 32 sheets, 3 over 600 m); the test of the printed source note as a
+flag was stopped before scoring for low power (`docs/research/blind-test-source-and-typed.md`).
 
 Catalogue errors for the holder: 17 (7 2nd-edition misfiles; 1 2nd-edition title error, Prey Veng (W) catalogued as Phnom
 Penh (W); 3 exchanged 1st-edition half pairs; Kralanh (E) and (W), Pnom Koulen (E)) plus 1 misprint (Thakhek). Draft:
 `docs/research/holder-report-indochine-100k.md`, not sent.
 
 **Next, in dependency order:**
-1. Blind ground test of both reference runs on fresh sheets (rule first; Tuệ's clicks, about an hour).
+1. Blind ground test of the sheets placed from the print alone, both editions, on fresh sheets (rule first; Tuệ's clicks).
 2. A second person on a small blind sample with plants (the self-validation gap).
 3. Twin offsets measured against the run's own frame, not the live basis; the cell step and twin fit made to run on
    sheets with no frame (`cell_325.targets()`, `twin_check_325.py fit`).
