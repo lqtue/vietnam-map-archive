@@ -552,6 +552,13 @@ Every block of loaded data has four states, and each looks different:
 {/if}
 ```
 
+**Loading cues (Dec 2026).** A list that is on its way draws `.skeleton` rows the size of the real
+ones inside a `role="status"` region that says "Loading maps…", never a blank or a stale list. A
+field whose query is in flight shows a `.spinner` and a live-region word ("Searching…"). A button
+whose fetch has started keeps its place, takes `disabled` and `aria-busy` and says what it is doing
+("Retrying…"). A page change draws `NavProgress` (the hairline at the top, mounted once in the root
+layout), only after 150 ms. Under `prefers-reduced-motion` all of them stand still.
+
 Order matters: `failed` is tested before `rows.length === 0`. No wrapper component: it would
 hide that order, and the four faces already exist. A first load shows the error; a refresh that
 fails after a good load keeps the old rows and shows `LoadError` above them.

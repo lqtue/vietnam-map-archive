@@ -478,6 +478,24 @@
 
         <div class="sc-item">
           <div class="sc-item-head">
+            <code class="sc-code">NavProgress</code>
+            <span class="sc-role"
+              >The hairline across the top while a page change is under way, drawn only after 150 ms
+              so a quick one does not flash. Mounted once in the root layout, so it is not rendered
+              here. Its companions: <code>.skeleton</code> for a block that will be a row or a
+              picture, the
+              <code>.spinner</code>, and <code>aria-busy</code> on a button whose fetch has started
+              (<code>LoadError</code>' Retry).</span
+            >
+          </div>
+          <div class="sc-stage">
+            <span class="skeleton" style="width: 12rem; height: 1rem"></span>
+            <span class="spinner"></span>
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
             <code class="sc-code">Tabs</code>
             <span class="sc-role">
               The one tab strip. Two tones because there are two design systems, not because there

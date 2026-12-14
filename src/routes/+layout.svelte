@@ -19,6 +19,7 @@
   } from '$lib/data/measurement';
   import CommandPalette from '$lib/features/shared/CommandPalette.svelte';
   import MeasurementConsent from '$lib/features/shared/MeasurementConsent.svelte';
+  import NavProgress from '$lib/ui/NavProgress.svelte';
   import { resolveMeasurementActor } from '$lib/features/shared/measurementLifecycle';
   import { openPalette, isPaletteShortcut, isTypingTarget } from '$lib/core/utils/commandPalette';
   import { page } from '$app/stores';
@@ -268,6 +269,7 @@
   {/if}
 </svelte:head>
 
+<NavProgress />
 <slot />
 
 <MeasurementConsent

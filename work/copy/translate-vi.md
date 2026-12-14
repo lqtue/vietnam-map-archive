@@ -278,7 +278,11 @@ The number lives in its own `<dt>`, so these captions are keyed without it.
 | English | Tiếng Việt |
 |---|---|
 | Submit a map | Gửi bản đồ |
-| Search by title, creator, year, or description… | Tìm theo tiêu đề, tác giả, năm hoặc mô tả… |
+| Search by title, creator, year… | Tìm theo tên, tác giả, năm… |
+| Search the catalogue | Tìm trong danh mục |
+| {N} maps | {N} bản đồ |
+| Retrying… | Đang thử lại… |
+| Loading the scan… | Đang tải bản quét… |
 | {N} in archive · {M} in scout queue | {N} trong kho lưu trữ · {M} trong hàng chờ |
 | · {N} drafts | · {N} bản nháp |
 | Include scout queue | Bao gồm hàng chờ sơ duyệt |
@@ -824,7 +828,6 @@ To wire one: reshape the markup so the whole sentence is one text node (or one
 | English | Tiếng Việt |
 |---|---|
 | {name} — everything the archive holds about one place name. | {name} — toàn bộ thông tin lưu trữ về một địa danh. |
-| {N} maps | {N} bản đồ |
 | {N} mentions | {N} lượt nhắc đến |
 | Also written | Tên gọi khác |
 | Position is warped through each sheet's own georeference, whose control points sit about {N} m from where they claim to be on the least accurate of these maps. | Vị trí được định vị qua thông số tọa độ của từng bản đồ, với độ lệch khoảng {N} m trên bản đồ có độ chính xác thấp nhất. |

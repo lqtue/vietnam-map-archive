@@ -17,6 +17,7 @@ import {
   sheetLabel,
   seriesShort,
   yearLine,
+  holderShort,
 } from '../src/lib/features/shared/catalogFilters';
 
 const rows = [
@@ -106,4 +107,21 @@ test('the Info year shows the survey year and, when it differs, the item date', 
   expect(yearLine(1900, '1898–1902')).toBe('1898–1902');
   expect(yearLine(null, '1931')).toBe('1931');
   expect(yearLine(undefined, undefined)).toBe('');
+});
+
+test('a holder is named short enough for a phone row', () => {
+  expect(holderShort('Perry-Castañeda Library Map Collection, University of Texas at Austin')).toBe(
+    'Perry-Castañeda Library'
+  );
+  expect(holderShort("IGN (Institut national de l'information géographique et forestière)")).toBe(
+    'IGN'
+  );
+  // Unknown to the registry: the name up to its first comma or bracket.
+  expect(holderShort('Cartomundi (Aix-Marseille Université / CNRS)')).toBe('Cartomundi');
+  expect(holderShort('Michigan State University, Vietnam Group Archive')).toBe(
+    'Michigan State University'
+  );
+  expect(holderShort('Bibliothèque nationale de France')).toBe('Bibliothèque nationale de France');
+  expect(holderShort(null)).toBe('');
+  expect(holderShort('  ')).toBe('');
 });
