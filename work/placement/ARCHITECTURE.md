@@ -44,6 +44,11 @@ planted cells) but reads only 15%. The method carries over; trained parts are pe
 
 ## 3. Workflow
 
+**One corpus run (14 Dec, `CORPUS.md`).** `vma-place run --corpus indochine-100k <dir>` runs the 2nd edition, then the
+corpus stages (scans, twin links, twin fit), then the 1st edition, then the reverse twin fit, and writes one row per
+sheet of both editions (`corpus-sheets.json`). Reference `runs/indochine-100k/2026-12-14-corpus-b`; `verify --all`
+reruns it byte for byte.
+
 ### 3.1 The stage order
 
 Every series runs the same stages in the same order. A profile switches stages on or off for a style; it cannot
@@ -56,7 +61,7 @@ catalogue size | corner check | frame checks | cell checks, "signals": [...]}`; 
 
 | # | Stage | What it does | Unit | Person | 2nd edition | 1st edition |
 |---|---|---|---|---|---|---|
-| 0 | scout | one card per sheet: number, half, edition, lineage, oddities | sheet | y/n on cards (with plants) | margin and diagram readers | off |
+| 0 | scout | one card per sheet: number, half, edition, lineage, oddities | sheet | y/n on cards (with plants) | margin reads + scout cards (stages since 14 Dec) | off |
 | 1 | corners | find the four frame corners; may decline | sheet | clicks where it declines | refined finder | finder v2 (U-Net) |
 | 2 | witnesses | readings the cell check will use | sheet | | ticks, grid ruler, diagram fit, relief fit, misfile check | off |
 | 3 | cell | decide the sheet's cell from the print | sheet | typing page where unread | catalogue **unless contradicted** | print **must confirm** (reader v11) |

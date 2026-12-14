@@ -25,6 +25,41 @@
  ],
  "stages": [
   {
+   "stage": "scout",
+   "name": "margin-read",
+   "version": "margin-read-ppocrv5",
+   "script": "REPO/scripts/placement/margin_read_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/margin-reads-561.json"
+   ],
+   "roots": [
+    "REPO",
+    "MAIN"
+   ],
+   "args": [
+    "REPO/work/placement/inputs/margin-ids-561.json"
+   ],
+   "python": "vlm",
+   "env": {}
+  },
+  {
+   "stage": "scout",
+   "name": "scout-cards",
+   "version": "scout-card-561",
+   "script": "REPO/scripts/placement/scout_card_561.py",
+   "cwd": "REPO",
+   "outputs": [
+    "W/scout-cards-561.json"
+   ],
+   "roots": [
+    "REPO"
+   ],
+   "args": [],
+   "python": null,
+   "env": {}
+  },
+  {
    "stage": "corners",
    "name": "grid-trial",
    "version": "grid-trial-561",

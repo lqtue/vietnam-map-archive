@@ -1,0 +1,5063 @@
+[
+ {
+  "edition": "2nd",
+  "name": "Phnom Tabeng (E)",
+  "sheet": "00270fcf-9db6-47a3-ab4b-a012a811cbc0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mu Gia (E)",
+  "sheet": "00be6ac3-8fd5-4ac7-be8f-18313ba2dd2a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Penh (W) [00fecb6f]",
+  "sheet": "00fecb6f-b40f-4d54-b94b-27fcc0d5921c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste du Lac (W)",
+  "sheet": "01809df2-d722-42d6-aa62-5c9095b33679",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Russey Chrum (E)",
+  "sheet": "01d5110b-9f84-4e80-9d29-d92ec940db38",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kampot (E)",
+  "sheet": "0215f697-358e-4649-959a-5e1da59921a0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dak Sut (W)",
+  "sheet": "02e923e5-efbb-4c55-bd67-962f7fae8e33",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pak Seng (E)",
+  "sheet": "03973ced-e945-4fa1-923b-b66a526eabf8",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Attopeu (W)",
+  "sheet": "03d7e00d-4057-4585-a0da-dedccbb0a5cc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Chhnang (W)",
+  "sheet": "03e339a6-e196-41df-a7bc-5f77491634f1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pailin (E)",
+  "sheet": "0423bba3-e5ee-4e4b-b4a2-7a10079698a1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phan Thiet (W)",
+  "sheet": "04f35f4f-b19a-4992-bfc7-d1da75a9ddba",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hon Quan (E)",
+  "sheet": "04fb7b4c-13ed-456f-b4cc-63b5f36db22e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "An Khê (W)",
+  "sheet": "0549534c-7354-412e-a940-0932e765932f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong May (W)",
+  "sheet": "0576d9eb-38d0-4ca0-bae6-fa4a4bfb2fea",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Phone (W)",
+  "sheet": "07d62603-5fe6-4c34-82eb-c7d5161eae4b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Takeo (E)",
+  "sheet": "0c592559-86c5-4c4e-994a-6c255a614f60",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "An Diêm (W)",
+  "sheet": "0c79071c-f21a-42cd-aeb6-f316bbae0779",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Hun Xieng Hung (E)",
+  "sheet": "0d026129-f521-48eb-8cd9-b86a1a256fa3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tam Ky (W)",
+  "sheet": "0d2bc33e-f09b-4a3f-8263-075611bd265b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Qui Chäu (W)",
+  "sheet": "0e8e7be8-6d77-43f7-96a4-a53fc1c65368",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nong-Het (W)",
+  "sheet": "108624bd-4043-44ef-8177-174ae53e06b1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Sot (E)",
+  "sheet": "10c5ebee-97b0-4dd8-a7f1-482442a60b9f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong-Tè (W)",
+  "sheet": "10e6a00f-2aea-42d1-8c41-370fc0993099",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Moung (W)",
+  "sheet": "1369db8c-1c56-420f-8e8b-ba8b43b166f3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Sralao (W)",
+  "sheet": "13b11b89-ced4-4eaf-907a-19d7806a3dca",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phu Nho Quan (W)",
+  "sheet": "1422e188-1841-4c32-9061-7a43b835ccb5",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ko Mayol (W)",
+  "sheet": "14279ec8-c75b-449c-ab35-913754fdf5d0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trapeang Kraleng (W)",
+  "sheet": "15645cbe-4ab5-49bd-b349-0e4914828941",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Qui Chäu (E)",
+  "sheet": "16e9af6c-2c30-450e-8aaf-3dac8be15f62",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Huong Khé (W)",
+  "sheet": "18cf8ecc-5dc4-410f-8507-14c2dd08151e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Haut-Donnaï (E)",
+  "sheet": "190264be-7e68-4c88-97be-e6287e832a3f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tchépone (W)",
+  "sheet": "1a47d0a9-0b84-4dbc-a9b0-4822d70a4ad9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong-Tè (E)",
+  "sheet": "1ce2d961-4147-44eb-964c-9a7f64ea48d4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Leach",
+  "sheet": "1eda9df3-4ee3-4555-92a8-47c50b447fc3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tri Binh (W)",
+  "sheet": "1f025a9f-ea9e-4816-ad35-edfba60bf518",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Van Trinh",
+  "sheet": "1f8b34e6-bdc8-4c29-b7fb-bf411f3d0d7f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sré Khtum (E)",
+  "sheet": "2199b9d8-0d32-4852-913a-9872372d94e7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mélouprey (E)",
+  "sheet": "22209777-98cc-4da9-9f40-68760cdf9870",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Son Ha (W)",
+  "sheet": "2293e554-3ee6-456f-a841-fde1d2a9580d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Takeo (W)",
+  "sheet": "22def28f-cd1b-4f6a-9019-63e703ab22d9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Anlong Veng (E)",
+  "sheet": "261c851c-4c2c-4243-8155-9a2dc201dd25",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Thmar Puok",
+  "sheet": "269eb049-dbfa-4679-b1af-a2fe58bdffa0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Song Kon (W)",
+  "sheet": "2705faf5-537d-4786-90a6-c278779d03ac",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bô Kheo (W)",
+  "sheet": "27325a7c-b4b1-46aa-9361-249a7a383ce4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Thanh Hoa (E)",
+  "sheet": "283ae0d8-dca7-4a2d-a86e-1e56dc08527e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bac-Kan (W)",
+  "sheet": "287d7a08-d14e-4186-a0e3-e31c1456a4e2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Luang Prabang (E)",
+  "sheet": "2b289c7e-b8fb-4f91-8718-7baa688f6db4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Penh (W) [2b6b8fad]",
+  "sheet": "2b6b8fad-f328-4f42-8fe2-21a8bc09d947",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bô Kham (W)",
+  "sheet": "2d35666c-53d0-43a2-b34c-3e4135e71587",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Deck (W)",
+  "sheet": "302ad01e-78c3-4fd4-98e4-552b85e0b570",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tam Ky (E)",
+  "sheet": "334fd258-a37e-4a9f-af6b-3b949ca91f7a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nong Het (E)",
+  "sheet": "338188ee-186e-49c7-9857-338c7bd2c9fa",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kas Moul",
+  "sheet": "34d187dc-8046-4d01-998c-1276f54697bc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hon Quan (W)",
+  "sheet": "3658780c-ef1b-401a-8447-6dd4b9e8aab1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cheom Ksan (W)",
+  "sheet": "38305a6d-b86f-41af-8f5d-b4b8f7f6d9df",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Napé (W)",
+  "sheet": "38518ffe-3e88-4469-a162-abd10c4a4b32",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Khang Khai (W)",
+  "sheet": "38d8877f-64e9-42cf-bb98-8ac90c5d3c8f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mélouprey (W)",
+  "sheet": "39c8bc64-df4e-4231-b2d0-343f818b5442",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cheom Ksan (E)",
+  "sheet": "3a5be1b2-b181-47f7-85f2-179b72954f78",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Gia Ray (W)",
+  "sheet": "3a6fb0d4-3f91-4977-acd7-7f9889c840fe",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pursat (W)",
+  "sheet": "3a931ab3-d936-4d8b-9b57-67c80c332141",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lao-Kay (E)",
+  "sheet": "3b18064c-ed8d-4a6c-9a23-b32d720a3361",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Than-Poun (W)",
+  "sheet": "3b2b62bb-5557-477e-888f-bed1fa477fe2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Luân Châu (W)",
+  "sheet": "3b61a7ea-09dc-41cf-9a0c-a29402dfadeb",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Het (W)",
+  "sheet": "3c0fb979-fbf6-4451-8352-abfd657a0059",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phan Rang (W)",
+  "sheet": "3d0a6cca-5ca3-4ceb-9334-5374d4d2afb4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Battambang (W)",
+  "sheet": "3d8d139e-7609-4d57-94dc-733e35032ae6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sré Khtum (W)",
+  "sheet": "3f10ed47-25e7-47e0-b831-58f284ec6c1f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chhuk (W)",
+  "sheet": "3f1b49b5-cf33-4e79-9c75-737c5ddf0e59",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ninh Binh (W)",
+  "sheet": "3f740ce8-2041-4f54-a556-4edebc2a1f45",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tchépone (E)",
+  "sheet": "3fd3527b-a79b-4556-aba3-6aba93d0cc0d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ko Mayol (E)",
+  "sheet": "4020fa6b-0087-4512-8cae-862d95070785",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lao-Kay (W)",
+  "sheet": "40648c8e-4104-499b-ab19-1d03882a316a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tourane (E)",
+  "sheet": "40901d43-3ba9-40c5-92e9-e571fae47016",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hôi Xuân (W)",
+  "sheet": "42ac774a-ec13-4f0a-a9dc-0f6f72783d31",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Xieng Khouang est (E)",
+  "sheet": "435e35c6-d44e-446e-8999-a165ed0cbfcb",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chong Kal (E)",
+  "sheet": "43cc3dd1-6e1a-4419-9602-8271d589b47a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Nam Bac (W)",
+  "sheet": "44176367-f159-472d-a9bd-6bd334a5737a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cam Pha est (E)",
+  "sheet": "44aae444-8403-49a7-b5b6-e9657f90f7ad",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dak To (E)",
+  "sheet": "452e84c2-e679-4075-b281-bbe4aea41154",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Siem Réap (W)",
+  "sheet": "46d9171d-1447-4465-a315-89d8671a1462",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Quang Ngai",
+  "sheet": "48584dae-d4e3-4821-82a1-bab588ec3dd2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chhuk (E)",
+  "sheet": "49004e34-a1fe-4d74-bf82-d14c6ee8311b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Gia Ray (E)",
+  "sheet": "4981483e-68b0-485a-a7d5-d319b15b3147",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pailin (W)",
+  "sheet": "4d75074e-7c2e-4bd6-8014-4c3ee5a2f463",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pha Bo (E)",
+  "sheet": "4da1d33d-6b29-4fd7-a846-7e8473a449e4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Soui (W)",
+  "sheet": "4e70153f-d765-4966-a794-e5d86c8fa6d8",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Vinh (W)",
+  "sheet": "4e7b87fc-2f55-4e43-b5a5-9794b664dca3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bao-Lac (E)",
+  "sheet": "4f3addb2-6a27-48f6-a30e-bc848eb4b7ec",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Saravane (W)",
+  "sheet": "4f54f188-d50c-4c11-8f4f-11fbe4529ac0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dong-Hoi (W)",
+  "sheet": "50689317-5dbf-46db-ba84-0fa4c0a67213",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cam Ranh (W)",
+  "sheet": "511cc2da-8cf7-40de-8fb9-abca8adb8388",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Napé (E)",
+  "sheet": "51288411-20dc-4e5c-b0a0-db91ed754018",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste Deshayes (W)",
+  "sheet": "5185e960-ddb1-4f98-9cba-f9198e91840e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dong-Van (E)",
+  "sheet": "52c814cf-0256-4369-8be6-30e3ba225468",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Keng Say (E)",
+  "sheet": "543d4a4b-49f2-4648-80a8-1464284136cb",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bên Giang (W)",
+  "sheet": "54f97629-6c09-4168-ae68-9f60b8644948",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Viêt Trì (E)",
+  "sheet": "55394603-825c-4d62-b8ff-15a2d6bb0291",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bô Kham (E)",
+  "sheet": "557c1b72-ecbf-4113-8c29-4efb16cea25e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mon-Cay (E)",
+  "sheet": "559ba082-a861-45a8-bbff-e0285f727bd9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Svay-Rieng (W)",
+  "sheet": "55a96be2-22a2-47e7-88b3-5013cfdb1498",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Sralao (E)",
+  "sheet": "5621306f-dcbe-4580-a51f-54c9cbcb30f3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Vang Vieng (E)",
+  "sheet": "562fd87b-b04a-4d17-a06b-6f5f6b9e68d2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trapéang Chong (W)",
+  "sheet": "5769c604-08a4-4fe6-8a36-983af5053e5a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pha Bo (W)",
+  "sheet": "57f24746-d879-45ae-9ce0-0b69b5e087a4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Stung Treng (W)",
+  "sheet": "59b5f224-ca82-426e-b0f0-14eb09e9d91f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hai Phong (E)",
+  "sheet": "59b7ab12-6586-4aec-9e3a-55b5fb6624de",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Song Kon (E)",
+  "sheet": "59ccd22b-c179-467c-8e60-619554a72c13",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Thanh Hoa (W)",
+  "sheet": "5a859801-db39-4998-969a-d86e3ea5c63e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste Maître (W)",
+  "sheet": "5c36fcb3-3161-40b7-b3e5-d9762d5a485a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Taphane (E)",
+  "sheet": "5d96a9d6-db2c-4ce7-a759-acc458718712",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Son (W)",
+  "sheet": "5dfc24fb-b2c5-43fe-b74a-6d5abb564f62",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kratié (E)",
+  "sheet": "5e1ca3a9-4e94-4ec4-976a-86c13ad12b27",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Söng Cau (W)",
+  "sheet": "5e57bfba-6492-454e-ba58-54cb26dbd3e7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hà Giang (W)",
+  "sheet": "5f5e9dde-4267-4b10-bd05-b8a55ab4c470",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lôc Ninh (E)",
+  "sheet": "60a3de16-8bb6-4827-9b1b-d51a50320689",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste du Lac",
+  "sheet": "60b8180d-71de-4402-b994-d44b6e4a2c85",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tri Binh (E)",
+  "sheet": "611af307-111a-4198-b954-ed364ea4df57",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ron (E)",
+  "sheet": "61272041-c511-4384-91af-f4694954f79c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "An Diêm (E)",
+  "sheet": "62fac952-29ea-4514-8a70-c75053234429",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Sot (W)",
+  "sheet": "634d132b-6b8e-47b2-87e2-37a3e3495c63",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bô Kheo (E)",
+  "sheet": "639ea798-7042-4b9a-8594-a8f9a6887b15",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Ou Tay (W)",
+  "sheet": "65559440-3d12-4cfe-9d52-9e872564f3bd",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phu Gia",
+  "sheet": "661ad123-b536-4d20-bd9d-ed80508a6670",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Són La (W)",
+  "sheet": "6783fbf2-9ea1-45a1-9d5d-70316c9249ff",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tây Ninh (E)",
+  "sheet": "69c78109-7163-4434-bd24-1662e7b15a49",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mahaxay (W)",
+  "sheet": "6a4b42da-c26d-4370-9d62-45e766777ca9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong-Cham (E)",
+  "sheet": "6b089c23-934a-46c1-b78e-c327543fa11d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Khê Kiên (E)",
+  "sheet": "6b40af90-88e3-444c-b8c8-1757809bbdc7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bên Giang (E)",
+  "sheet": "6bd7a6dd-5863-44d0-9cf1-21940df72f24",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bun-Tai (E)",
+  "sheet": "6bdd9ab8-22dd-460d-b511-0a29d5dd843f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lao-Bao (W)",
+  "sheet": "6c42c7e0-bfb6-45ea-a4a7-dbf507f2e229",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Don (W)",
+  "sheet": "6c598535-81ad-4fe9-8da6-61aa0ba7fe70",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Thom (E)",
+  "sheet": "6d7a282f-d568-4466-b6e2-e00b5b7d531b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Phone (E)",
+  "sheet": "6daf5d5b-f23f-4b55-8e35-5296a07cf9a9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cua Rao W (W)",
+  "sheet": "6e6c2e02-8b2c-49f2-beaa-e3aa09a67dcf",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Xieng Khouang ouest (W)",
+  "sheet": "6e9b839f-2294-4307-b8f3-e38544e21907",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "M?ong Sai (E)",
+  "sheet": "6eca3a2a-3c32-4a95-8fc6-21934716ac48",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Beng Lovéa (W)",
+  "sheet": "6ef896bf-d4cf-4202-b402-7693d70154bc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sop Cop (E)",
+  "sheet": "70951e24-876e-4b5f-8a7b-1a440ec2fd37",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sam Neua (W)",
+  "sheet": "730b9c0f-734f-471c-93d3-319768a89930",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Prek Preas (E)",
+  "sheet": "7525950b-3475-4a08-a33e-db09654e4e25",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nam Dinh (W)",
+  "sheet": "7530d40e-cbb0-4521-b12a-c99acffec27d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phong-Saly (W)",
+  "sheet": "753b93ac-e569-4a49-8018-e089354e2be2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Srépok (W)",
+  "sheet": "756df82a-ee3b-40c9-9e33-7973830c8f85",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phu Nho Quan (E)",
+  "sheet": "7597af1f-8154-4e68-bb65-6ca187412857",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste du Lac (E)",
+  "sheet": "7a51e6e8-8e6e-40a8-9c0a-9b3294d9dbe1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phong-Saly (E)",
+  "sheet": "7a5fc271-21ee-4053-9438-40a66873e691",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Stung Treng (E)",
+  "sheet": "7b61f45a-fca6-4244-b4f2-5a9cf79e556c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Battambang (E)",
+  "sheet": "7c7b90fa-a2ef-4978-8765-75127fc5b0a3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pursat (E)",
+  "sheet": "7d1e6918-25a0-481b-b798-04b8df15aa57",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Mé Thuot (W)",
+  "sheet": "7dd84a36-b79a-4d9f-a5c4-c1aa2ffb7a6d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Thanh-Ba (E)",
+  "sheet": "7e292f27-1cd0-404a-ae59-5258900d5d54",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sop Cop (W)",
+  "sheet": "7ec6dcc4-ba07-4fb3-87ff-78ae548fcf17",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong-Phine (E)",
+  "sheet": "826a2182-bc32-4fa7-babe-59c784ec1440",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kon Plong (E)",
+  "sheet": "827cfedf-312e-43de-9448-607462f4de31",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong-Vène (W)",
+  "sheet": "83501380-a456-4687-a6b7-76f798925a7e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phiafay (W)",
+  "sheet": "83de267b-a570-4534-b7ae-407998aea3e3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Chhnang (E)",
+  "sheet": "84fd3f51-4dda-4e87-8b5f-925b47c7c4a3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trang Bang (W)",
+  "sheet": "8714ef04-fd0b-44be-a324-1fefd2db9976",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dak To (W)",
+  "sheet": "87ea4c9f-fb7a-4d9f-9540-1a62f103624e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Hùn Xiêng Hung (W)",
+  "sheet": "8a518936-b23a-4f7d-983e-a12288fd2ffa",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Diên Biên Phu (E)",
+  "sheet": "8a876d4c-7193-461b-b60d-851df9542a1f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sambor (E)",
+  "sheet": "8aecc8d9-3d3e-4fdf-9804-3f7de42ad360",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Tabeng (W)",
+  "sheet": "8b5306bd-a96a-4fd3-8f2e-f84dea6362d7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bai-Thuong (E)",
+  "sheet": "8be2ff16-7f75-4f7c-aa18-56da5f04f88b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Van Gia (E)",
+  "sheet": "8be86779-1fe3-4aa6-a942-49ec733795e9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sambor (W)",
+  "sheet": "8c05c8f8-eb60-471e-a1ff-9e1ed694d6d9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tang Phloch (W)",
+  "sheet": "8cee7a7c-9dac-44b6-8d56-0ac9999f3ec7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cam Ranh (E)",
+  "sheet": "8de9e954-dc8d-468f-8dca-bae49e0ef081",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kratié (W)",
+  "sheet": "8e1cc8c5-76bd-4801-8a21-b3e8e61fe802",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sam Teu (W)",
+  "sheet": "8e4520ca-5fd9-457b-9647-8a1f374d68ea",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bai-Thuong (W)",
+  "sheet": "8f06c5b2-807b-4501-9f5c-c2bedcde85c1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Son Ha (E)",
+  "sheet": "8fa327fe-fb39-4258-835f-5a2e8ecd635b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bac-Ninh (W)",
+  "sheet": "8fcd3ac5-7661-4284-9e43-d9dbcd5213fc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lovéa (E)",
+  "sheet": "9038fcc1-e05b-4217-92a5-1942e2b0da80",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pak-Seng (W)",
+  "sheet": "90b6dcd2-269e-4829-9d22-32e92c5d68ee",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Som (E)",
+  "sheet": "964a6bcc-c839-4bc4-a6e7-b2e8e4f7dd05",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Saravane (E)",
+  "sheet": "96773ca7-1f10-4969-93d0-ee8b35a33522",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tây Ninh (W)",
+  "sheet": "968508c9-868f-4610-bb24-0ad49e9913a9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong-Song-Khone (E)",
+  "sheet": "96bb8a0d-67c0-4762-9eb6-85c9be8df23c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Nam Bac (E)",
+  "sheet": "97d155e5-ebb5-4402-8c4d-4fdb5fe8ccd6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Saigon (W)",
+  "sheet": "9839a452-f7f8-4a10-a865-4e900eaa0788",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste Maître (E)",
+  "sheet": "9931b535-4baa-4cfe-b9e1-eb45ce77d6e5",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nha Trang (W)",
+  "sheet": "99aa654e-9c50-48b9-86d1-d246ac8520c4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Vinh (E)",
+  "sheet": "99adde4f-9d56-4a66-b186-6c8e81b63d39",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Trabeck (E)",
+  "sheet": "99bfdd1e-a6c2-48f7-bee4-6af18dfc860d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Prey Veng (E)",
+  "sheet": "9a1808b9-be9c-4323-9574-9d56bec7b5ca",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Plei Ku (W)",
+  "sheet": "9ac129b4-5037-407d-9f21-293766435fd4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dalat (E)",
+  "sheet": "9b6715c9-6c2d-4446-a0ba-f402ce1fa370",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hôi Xuân (E)",
+  "sheet": "9b67946f-3053-440b-9f05-ac07a1fb236b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Thât Khê (W)",
+  "sheet": "9c3b2401-66f9-4d0c-a86f-8101faa0fc40",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dinh-Lâp (E)",
+  "sheet": "9d1d3a7d-0d52-4120-9e37-e375ade1581f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trang Bang (E)",
+  "sheet": "9e32a541-d9e6-4515-ab83-2976881acd06",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Haut-Donnaï (W)",
+  "sheet": "9f0506bd-e3b6-4f1e-83c8-93015b6db101",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bassac (W)",
+  "sheet": "9f4f3b60-0538-4605-a126-ec9dfe94a5b6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Srépok (E)",
+  "sheet": "9fc52532-7c6f-4367-bb74-b520e08f45bd",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pak Hin Boun (W)",
+  "sheet": "a14c47f9-37a0-4118-955a-b5adea93cb4e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ron (W)",
+  "sheet": "a2115438-ffb3-4251-9bf7-5e71ff8a14bd",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lai Châu (E)",
+  "sheet": "a387ff3f-05c4-4d46-8470-079323555c40",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lôc Ninh (W)",
+  "sheet": "a38bfb69-ab45-455b-abe8-9368598edf0e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dalat (W)",
+  "sheet": "a4851907-0882-4ab2-9e72-6009ac35f1be",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tang Phloch (E)",
+  "sheet": "a6664e2e-d9ae-4061-b290-a2685a1dea45",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Don (E)",
+  "sheet": "a7902329-39c0-4ce2-939b-fda7dd57f9b8",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pho Bình Gia (E)",
+  "sheet": "a7f065d8-3c46-447c-a7fd-23e9455db6b4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Than-Poun (E)",
+  "sheet": "a8039626-c205-4a4d-a136-87acb33c2fc8",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Beng Lovéa (E)",
+  "sheet": "aa3c4bcb-9070-40dc-8ce0-9bd098429f28",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Vène (E)",
+  "sheet": "ab1d3f59-f24f-4462-a398-24f53e7a0e66",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Luc-An-Chau (W)",
+  "sheet": "ab592683-7ea2-43e7-bf78-bbcbc8dc1045",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lai Châu (W)",
+  "sheet": "ab99db79-58e1-4535-928e-49fe6c7723e8",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dinh-Lâp (W)",
+  "sheet": "ad354af4-724c-4ddf-86a0-3357c4c6a635",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Diên Biên Phu (W)",
+  "sheet": "ae3c2983-9710-416b-82e6-7448c1414c78",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Blao (E)",
+  "sheet": "ae657f84-69bf-497a-8fac-0ecb0e95cea5",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ha Tinh (E)",
+  "sheet": "af1c3c1f-23e3-42ed-b1e7-817294de015e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Ko Kieng (E)",
+  "sheet": "b0cc3cba-df54-42d8-80f0-5d9be95560ef",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Krau Chmar (E)",
+  "sheet": "b12f0296-9d70-4ec2-83fd-90fb57fba38a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mimot (W)",
+  "sheet": "b2ced5b1-57e4-4406-93ff-9f2d44d25f9f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Leach (E)",
+  "sheet": "b32de2dc-e2ec-4ca4-8769-24c111fb8b9c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mu Gia (W)",
+  "sheet": "b3b427b3-26d3-4646-9159-f6d09f6a54b1",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cua Rao E (E)",
+  "sheet": "b3d24e3f-eeb0-47dc-9d81-3456c27794ba",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dong-Van (W)",
+  "sheet": "b4943ce2-14f7-40f4-a375-f9f0f5b4da5a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pho Bình Gia (W)",
+  "sheet": "b4c0df32-632c-48d6-ba19-42e4f49aa409",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hué (E)",
+  "sheet": "b5bdbead-dd62-4a7c-b935-9e237211fcc6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hà Giang (E)",
+  "sheet": "b6db55fe-1f0d-444e-b06f-ebb883e56286",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Prek Preas (W)",
+  "sheet": "b7195d8d-37e0-43ed-bbf0-bbae860080d5",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Het (E)",
+  "sheet": "b88f996a-4c14-4a61-b753-71a8b1a341b6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Luân Châu (E)",
+  "sheet": "b90ff4e3-f256-43f0-9316-52163827f955",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lao-Bao (E)",
+  "sheet": "b99455b8-0b70-4dee-9457-071f7cf6e73d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Qui Nhon (E)",
+  "sheet": "ba3f38a6-78ed-49d6-a656-8390961cab3b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hanoi (W)",
+  "sheet": "ba67ffe5-1eb4-45fa-b7df-bea82197d78a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban-Poung (E)",
+  "sheet": "bb385758-17f8-41bf-b5a9-1ca706a1966b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Poste Deshayes (E)",
+  "sheet": "bcb3c495-d935-4ba7-b505-7ba8fbdd2fd4",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dak Sut (E)",
+  "sheet": "bce71023-a522-4b30-91ea-d01602e1c50d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Khoua (W)",
+  "sheet": "bcf2da50-f093-41aa-b1bf-a3c9e53d8b4e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Son (E)",
+  "sheet": "bd52c73f-56ac-4115-a562-cbe7ec3544be",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hué (W)",
+  "sheet": "be1b968e-262c-412b-93c7-098c4f8d0555",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Moung (E)",
+  "sheet": "bee1af1a-b48f-4db1-9243-59772c86f86e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Sisophon (E)",
+  "sheet": "bf9b52c4-b626-4171-87c0-c1e538fdccbe",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Soui (E)",
+  "sheet": "c18b8494-09c5-43e6-bd9b-18f40696b32e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phan Rang (E)",
+  "sheet": "c19c68a6-5ce8-4b74-86ec-9272f0c98a21",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Paksane (E)",
+  "sheet": "c2e4834c-c81d-4666-a264-42587589851a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Djiring (W)",
+  "sheet": "c2e76617-25b2-46c9-ad2c-6944de3bfee9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Haute Sé Kong (E)",
+  "sheet": "c46c6f64-8a24-4d88-a68c-ca8cb3ec2009",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Luân Châu",
+  "sheet": "c4963daf-5b8a-4448-a1d2-8fbebfafcbed",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Penh (E)",
+  "sheet": "c4a278c5-dc5d-4375-879b-2a7bc95f68ad",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Khang Khai (E)",
+  "sheet": "c7b7949d-de54-4341-8616-a256dddd5771",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tô Bông",
+  "sheet": "c8846603-1059-4d7f-be78-75708191e447",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Phalane (W)",
+  "sheet": "cba8286c-239d-44cb-85f7-a2cbc24abb61",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bong Son (E)",
+  "sheet": "cbc3475a-6518-49a6-a930-867fdacc6ca0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Haute-Sé Kong (W)",
+  "sheet": "cd6025f9-4e9b-46ab-8554-94053bcb6e97",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trapeang Kraleng (E)",
+  "sheet": "cdd7b58e-a6b5-421e-be3e-f8e3a2ad4916",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Pak Hin Boun (E)",
+  "sheet": "cf74a1ab-79c2-4c98-9007-20225ffa35f9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bac-Ninh (E)",
+  "sheet": "d09fc5ba-d87e-4504-bb1d-e16c133cf4f7",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Blao (W)",
+  "sheet": "d1db5882-a158-43d8-8ae8-420b57f13919",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tourane (W)",
+  "sheet": "d381f1c3-5d92-4b25-8e36-0106480d525e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Leach (W)",
+  "sheet": "d4d4bb88-f2ac-42c8-856a-c048c781b1b6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Trapéang Chong (E)",
+  "sheet": "d5139795-2c78-4159-a376-0ef11f1c0f46",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chamnop (E)",
+  "sheet": "d53fd730-3d18-413d-b711-c1a21bb74e32",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Tur (W)",
+  "sheet": "d5482d05-911f-46dd-b02d-c0f85dae5abd",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Russey Chrum (W)",
+  "sheet": "d6a87608-2a5a-4fe5-a6b2-f67ecfc66bf9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bac-Kan (E)",
+  "sheet": "d7561735-d521-4aa7-ba74-de5b3e992789",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ninh Binh (E)",
+  "sheet": "d7a35019-ec33-4418-8733-334ee1e4d313",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nam Dinh (E)",
+  "sheet": "d8d61cd1-216a-4d0c-a3d2-7461eca8741e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cheo Reo (W)",
+  "sheet": "d968da88-9c90-46bb-8376-b410f1bfc9fd",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Qui Nhon (W)",
+  "sheet": "da274467-2985-43b4-a0ae-dc6f2b64ef4a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Borikhane (W)",
+  "sheet": "dcc604ec-7a19-4b8f-b850-88e2dd360c6b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Tu Lê (E)",
+  "sheet": "dcfb2452-b976-4092-bddb-8c9e04300db3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban-Calan (W)",
+  "sheet": "dd424aed-fd34-4882-a2b7-6953ec6d82d9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bao-Lac (W)",
+  "sheet": "dd513b9b-d4de-439e-9a49-694827a647f6",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kon Plong (W)",
+  "sheet": "df533792-d419-4d30-bb4a-3db7f2778992",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hai Phong (W)",
+  "sheet": "dfe53d27-d8d1-4410-b107-941e5fa19061",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Saigon (E)",
+  "sheet": "e0555f42-2f14-4075-b0d5-b0e68ce81a1e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Trabeck (W)",
+  "sheet": "e0aee830-25aa-4530-bf11-a8b8528f9b02",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phnom Deck (E)",
+  "sheet": "e13bcdfc-b852-4349-8119-f988ff6e44ec",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Dô-Son (W)",
+  "sheet": "e19c409d-e2bb-469e-8c6c-ed7c8d3fcf3f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Song Khone (W)",
+  "sheet": "e19e7743-f209-4947-a2d1-d40c3a11948d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mimot (E)",
+  "sheet": "e43f0089-a1bf-4fc1-a8db-1defaeb24e9a",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Attopeu (E)",
+  "sheet": "e4bde047-eb08-4db5-a7b2-c91464f63073",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Phine (W)",
+  "sheet": "e6ee3683-83a9-4497-b95e-7b38a0dc5c12",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Viêt Trì (W)",
+  "sheet": "e7c9b604-d451-484b-af6d-10cbc3a95f9c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Ou Tay (E)",
+  "sheet": "e7cc411f-63a5-46c8-81da-719ec613014b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong May (E)",
+  "sheet": "e89efc64-76cd-4eff-84c3-d92b12819c60",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Nha Trang (E)",
+  "sheet": "e8b02c15-5e15-4bc5-bf99-b5d4e2c008e2",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Khê Kiên (W)",
+  "sheet": "ec38e660-4e32-4a88-abc8-aaf4d591b34f",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Vientiane Ban Keun (E)",
+  "sheet": "edb34855-cc39-4b9b-83cd-113f5aafb505",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phan Thiet (E)",
+  "sheet": "edd8be90-fa2d-422f-aa46-cbc1f6c657ac",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mahaxay (E)",
+  "sheet": "ef0c22d1-720b-4f0e-9f42-814b700131c3",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phong Thô (E)",
+  "sheet": "ef26c8fc-32b2-49ab-b1ed-ddbf8e7378dc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Son Tây (E)",
+  "sheet": "f0c155b7-7fb0-46c9-8224-70260a45e494",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Bong Son (W)",
+  "sheet": "f1730eb8-f52f-483d-a00c-dc1d9e29e648",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ream (W)",
+  "sheet": "f19d7c4c-c0f5-4974-999a-78a1769ab739",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Van Gia (W)",
+  "sheet": "f3406ea3-521d-4bb9-a252-d2b2d18b2315",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ha Tinh (W)",
+  "sheet": "f352f638-c8e5-4480-ba1b-2bf81043b1d5",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Thom (W)",
+  "sheet": "f4201ba5-30de-46e8-8ae6-b109b9dc6f41",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Cheo Reo (E)",
+  "sheet": "f5f8e3ca-c814-4385-a0db-56fec17db2b0",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Tur (E)",
+  "sheet": "f615ed7e-c125-4768-9820-9ec44dccddec",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Són-La (E)",
+  "sheet": "f69076ab-fb15-4497-a411-d60d6cbb6b05",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Son Tây (W)",
+  "sheet": "f7aeeae2-162a-4f1f-96f7-ba6a62b82d44",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Hanoi (E)",
+  "sheet": "f819c248-7cf7-4fb8-9c70-eecce06b1e2e",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "An Khê (E)",
+  "sheet": "f889bb60-3c3c-4b0e-b14b-69754e1afa15",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chong Kal (W)",
+  "sheet": "f8c55f03-0aa0-47ef-8c68-badf98156649",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Chamnop (W)",
+  "sheet": "f96d1436-5762-4120-8c52-c41234dc3ddc",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Ko Kieng (W)",
+  "sheet": "f9dd1cd4-018d-4b59-acfa-7d5536ceb55c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Phong Thô (W)",
+  "sheet": "fa43ed0f-d887-4564-a23e-9550cd87d25b",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Borikhane (E)",
+  "sheet": "facf1520-9fbd-481c-914a-a7f55428972c",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Mon-Cay (W)",
+  "sheet": "fadb82f8-32f1-4c82-93d2-2cffac7a3168",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Quang Tri (E)",
+  "sheet": "fbb1f2cc-31e8-4d10-926a-d5de49d105ad",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Djiring (E)",
+  "sheet": "fcc45374-c84d-4901-89c8-bd7cc938791d",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Siem Réap (E)",
+  "sheet": "fdbf4d00-3080-47b9-ad55-e7ab7f8cadc9",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Lang Son (W)",
+  "sheet": "ff489df1-78c9-40cd-a0b9-bbb5ac956310",
+  "outcome": "placed",
+  "how": "automatic"
+ },
+ {
+  "edition": "2nd",
+  "name": "Muong Phalane (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong-Cham (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Tuyên-Quang (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Phu Diên Châu (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Tourakom (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S16 frame value from a hand list"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Bi-Nhi (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Pa-Kha (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Phsar Oudong (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Luc-An-Chau (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Kralanh (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Lang Son (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Banteai Srei (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S7 catalogue mismatch",
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Khong (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S7 catalogue mismatch",
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Kralanh (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S7 catalogue mismatch",
+   "S10 opposite sides",
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Dong-Hoi (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Phu Diên Châu (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Mé Thuot (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Banteai Srei (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Söng Cau (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S16 frame value from a hand list"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Ha-Lang (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides",
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Sam-Neua (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Tuyên-Quang (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Savannakhet",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Vang Vieng (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "corner check",
+  "signals": [
+   "S3 corner declined",
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Svay-Rieng (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S12 ticks vs catalogue",
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Keng Kabao",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S16 frame value from a hand list"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Thât Khê (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Cam Pha ouest (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S6 grid ruler",
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Thanh-Ba (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban Khana (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Ban-Calan (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S12 ticks vs catalogue"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Phsar Oudong (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Paksane (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Ya Li (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S7 catalogue mismatch"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Kompong Som (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S16 frame value from a hand list"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Quan-Ba (E)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ]
+ },
+ {
+  "edition": "2nd",
+  "name": "Pa-Kha (W)",
+  "sheet": null,
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ]
+ },
+ {
+  "edition": "1st",
+  "name": "My - Tho (W)",
+  "sheet": "01895e7a-033d-4263-b1b6-f582a1152802",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Gia",
+  "sheet": "08d92d98-fbff-4e65-9e43-71d2613c8826",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Phu Gia",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tam - Ky (E)",
+  "sheet": "076e8bb9-2914-4502-a85f-8eaa6c12f73e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tam Ky (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Cam- Ranh (W)",
+  "sheet": "0823467d-5f04-44d7-8e90-b0dd7d8f804a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cam Ranh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Porong (E)",
+  "sheet": "062006ba-0ae0-49be-9491-41eb8004baa8",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Beng Lovéa (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Trang - Bang (W)",
+  "sheet": "09cbc4a5-dae2-41f1-ba3f-097106975994",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Trang Bang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ya Li",
+  "sheet": "03d09a78-2197-4762-ac79-f0c85962eba1",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cua - Sot",
+  "sheet": "0cd26d16-2a68-4706-bc25-cd37cff90409",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Vinh (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Krau- Chmar (E)",
+  "sheet": "0ce803a8-8dcb-4aca-8b07-9ea60071e97e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Krau Chmar (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Plaine des Jarres (W)",
+  "sheet": "0be89446-1689-4220-bb94-481a253e5937",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Khang Khai (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hué (W)",
+  "sheet": "0b2a324d-9e75-439a-8554-2ece9c30ea0b",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hué (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Dong-Hoi (W)",
+  "sheet": "0d8f077a-916a-49ad-a015-d99f1ddc0d0d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dong-Hoi (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Prey - Veng (W)",
+  "sheet": "0f858548-0542-454d-a8d8-4058492c1879",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phnom Penh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Pha-Lane (W)",
+  "sheet": "13c46626-ec75-4dbc-a117-fbb9fa85565e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Phalane (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Saravane (W)",
+  "sheet": "185cc073-18a4-42be-826d-c6a02fb17277",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Saravane (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Pho Bình Gia (E)",
+  "sheet": "19d4396c-6449-412e-ab17-c253351096f9",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Pho Bình Gia (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon-Gio",
+  "sheet": "14d25f66-bc76-4f3d-8812-5c4df694deac",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Ron (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Dalat (E)",
+  "sheet": "1acdba18-814c-431e-be1d-2dd78b26529d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dalat (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kon - tum (E)",
+  "sheet": "14b5e9c9-cfba-4764-881c-f5a6027138c6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ya Li (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - My (W)",
+  "sheet": "137019d6-29f3-48bf-90e2-a270eff533a0",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "An Khê (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Van - Yên (W)",
+  "sheet": "1c72e59e-9a04-460b-aabc-5d7a154df3db",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban-Poung",
+  "sheet": "26ab0e48-cd8c-4ab7-ad30-dc91cae40670",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Ban-Poung (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ke - Bao (E)",
+  "sheet": "1cc1b0aa-5157-4ef0-af5f-5a991b130647",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cam Pha est (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Bac - Ninh (E)",
+  "sheet": "20ca3c18-d5a2-4f81-a94a-740599acd864",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bac-Ninh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tam - Ky (W)",
+  "sheet": "21d9bfd5-4a1f-4773-a9c7-a047138e0f10",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tam Ky (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Pak-sane (W)",
+  "sheet": "1e5b6160-ca9a-457a-aa6a-20cd31797b47",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Paksane (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Pha-Lane (E)",
+  "sheet": "1cc01b6d-fb57-41e9-82be-51b1ff4cf576",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Phalane (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Viêt- Trì (E)",
+  "sheet": "2d9602ee-408c-4cec-8ef2-d7539d42ddfe",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Viêt Trì (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Nho-Quan (E)",
+  "sheet": "30ccc9f2-d0de-41fd-803e-7b4f1183d0b5",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phu Nho Quan (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ke - Bao (W)",
+  "sheet": "2bb8c8a2-0a68-46f1-acb5-2d89759c2e7c",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cam Pha ouest (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Son - Tây (W)",
+  "sheet": "3088c85a-4e5d-4adb-a6d9-400525506076",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Son Tây (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong -Soui (E)",
+  "sheet": "2b8d670c-eca2-4c9a-9d0c-13eaa49a4936",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Soui (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tây - Ninh (E)",
+  "sheet": "28e5d86f-6a84-426b-a944-0f4c27c778eb",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tây Ninh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Yên - Minh (E)",
+  "sheet": "30905575-c341-4e31-84d7-68c42d8188f6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dong-Van (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Bac - Ninh (W)",
+  "sheet": "31831ade-c90c-4486-a6d0-eea57fc3515f",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bac-Ninh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tuy -Hoa",
+  "sheet": "365cd561-0a3f-47a3-ae11-58f311ccbdb2",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Söng Cau (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Rach - Gia (W)",
+  "sheet": "34ef3598-8406-4f43-b5cf-42373df0610f",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Trang- Bang (E)",
+  "sheet": "3b1e9a6f-3d4e-4b69-95fd-f765a5461dba",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Trang Bang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Són - La (E)",
+  "sheet": "3258f393-e69d-4621-af29-1191ce88851c",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Són-La (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Paksé",
+  "sheet": "3a559e64-809b-4cad-a027-6142eca2270c",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tuyên- Quang (E)",
+  "sheet": "331d201f-5d94-4635-9739-5dd326a4d496",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tuyên-Quang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tuyên-Quang (W)",
+  "sheet": "3c89705e-e390-4e29-9716-38282a775633",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tuyên-Quang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Thanh-Ba (E)",
+  "sheet": "4113b924-8e24-4614-bfe2-3df752cf61ae",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Thanh-Ba (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Lao -Bao (E)",
+  "sheet": "41b944b2-ab0a-4604-947b-061956f01ee2",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Lao-Bao (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Long - Xuyën (W)",
+  "sheet": "40a63c9c-bae3-402e-b932-4f92660b56ff",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "An -Châu (W)",
+  "sheet": "427427a1-7b44-49c7-96fe-34048cbdd20f",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dinh-Lâp (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phong - Thô (W)",
+  "sheet": "447742a8-a489-43a1-93c9-a4a41d07c10e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phong Thô (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cap Pak - Loung",
+  "sheet": "45d39f7a-750d-4f09-a002-b26fcad50eef",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Tinh - Gia (E)",
+  "sheet": "487d48ce-4c9b-467f-80a7-e0f99cd03d65",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Thanh Hoa (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Kon - tum (W)",
+  "sheet": "42fcdb33-d461-4285-af3d-dd07f49b236f",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Plei Ku (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Plaine des Jarres (E)",
+  "sheet": "4860f2ef-c283-4aca-9b9c-c2aba578eacd",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Khang Khai (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phat-Diêm (E)",
+  "sheet": "446bed8d-1934-4d8d-a13b-aa7849bab45a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ninh Binh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Soukhouma",
+  "sheet": "495ef497-0785-409f-bdaf-f09e22ca89b1",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Mon - Cay (E)",
+  "sheet": "4bb33f0c-ce4a-46b5-b978-d606ac49b772",
+  "outcome": "placed",
+  "how": "typed cell",
+  "twin": "Mon-Cay (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Pa -Kha (W)",
+  "sheet": "4891053d-8b36-4842-b705-1b7243c03d5d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Pa-Kha (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Nam- Dinh (W)",
+  "sheet": "4f388ac7-35b6-415e-90af-a0e05475b5be",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Nam Dinh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong- Phine (E)",
+  "sheet": "53076632-dd16-4a70-ae0f-2a3878c93d6c",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong-Phine (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "An - Châu (E)",
+  "sheet": "49d28930-8c4b-4970-8fa0-ccc0e2714599",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dinh-Lâp (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Xuyên- Moc (W)",
+  "sheet": "4e7cac73-256c-4231-8ed4-bd9057c137a6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tchépone (W)",
+  "sheet": "5a9491f7-0a8e-46d1-bde5-69ce046335bc",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Tchépone (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ba -Xa (W)",
+  "sheet": "58bb9367-2c02-42d5-96ca-498337bb7b5b",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Than-Poun (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Lai- Châu (W)",
+  "sheet": "5622d2fc-f2a7-4e47-8ee2-ef9b2009e838",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lai Châu (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tây - Ninh (W)",
+  "sheet": "5454a767-0c05-4f9a-8d17-4db899c76569",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tây Ninh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Nam - Dinh (E)",
+  "sheet": "59e9bd38-a561-4701-b001-04c36e35ace6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Nam Dinh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong - May (W)",
+  "sheet": "54ad3ca5-27f6-48b4-8e3d-cd20c993c268",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong May (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phiafay (W)",
+  "sheet": "5a12144b-a171-4d42-9b3e-484b58f72643",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phiafay (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon -Dau (W)",
+  "sheet": "5ae08c9c-2e97-4ea6-b5ef-6fc239be936d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dô-Son (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Poulo-Gambir",
+  "sheet": "5b2d3c2f-3e04-4783-95f9-0fd0144415a1",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Qui Nhon (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong- Sralao (E)",
+  "sheet": "60bc0dd7-fec5-4736-94b1-f26bcb233562",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Kompong Sralao (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Bao- Lac (E)",
+  "sheet": "5ba27947-0a68-4175-b9f3-85a75336e4c0",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bao-Lac (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban - Mé - Thuot (W)",
+  "sheet": "5e00f655-6cd5-4383-9db6-11fc42d5f8fc",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ban Mé Thuot (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Mon - Cay (W)",
+  "sheet": "5cbd1eeb-199a-4856-9bbd-9bc5ca90f6a4",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Mon-Cay (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon - Quan (W)",
+  "sheet": "636afdbe-2d0d-4295-8a9f-6ce9ef025034",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hon Quan (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hà - Giang (W)",
+  "sheet": "6bc2c66d-d86e-4f51-8dae-8eff5e481dcd",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hà Giang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Yên -Bay (W)",
+  "sheet": "6e2228cc-8381-438e-ba77-15dd7d9662ba",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Luc- An - Chau (W)",
+  "sheet": "683dad2d-faea-45f8-a848-aafc9bba2736",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Luc-An-Chau (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Bac - Kan (W)",
+  "sheet": "705f1ee9-7898-4567-934a-c98f4adb0c1e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bac-Kan (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Stung - Treng (W)",
+  "sheet": "6408a404-f8d3-425f-9d4f-1970903e6716",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Stung Treng (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Mu-Gia (W)",
+  "sheet": "6a797234-a42a-4534-ba4d-7b8a56f13eff",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Mu Gia (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong Thom (E)",
+  "sheet": "6d360ba3-fd14-4ee0-9228-1707dd57562b",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Kompong Thom (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ron (E)",
+  "sheet": "711f723c-dd45-4852-b337-5b95d4c3400d",
+  "outcome": "placed",
+  "how": "typed cell",
+  "twin": "Ron (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Savannakhet",
+  "sheet": "75554cca-2864-463e-9a2e-5a436fa49af9",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Savannakhet",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Song- Khone (W)",
+  "sheet": "737a720f-65f9-4649-bf14-449237014ba2",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Song Khone (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Pak-Hin-Boun (W)",
+  "sheet": "73beda89-8d01-491f-ae5e-db14163cb7a7",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Pak Hin Boun (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Quang Tri (W)",
+  "sheet": "79a34e70-836d-4691-8eec-3b5371feb925",
+  "outcome": "placed",
+  "how": "typed cell",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha-Lang",
+  "sheet": "74b3514d-0f39-4adf-b99d-45b293035646",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Ha-Lang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Tinh - Gia (W)",
+  "sheet": "744055c6-1e8d-4b66-ab98-68ca00bc9050",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Thanh Hoa (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Son - Tây (E)",
+  "sheet": "75bbffc7-a490-468c-bfd1-3e0f1f4f3ad4",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Son Tây (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong-Cham (E)",
+  "sheet": "78e814df-07ec-4006-85d3-cde3a70d9224",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Kompong-Cham (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tourane (E)",
+  "sheet": "840d85cc-07b8-4b31-82b0-7e08e61d5c61",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tourane (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hai -Phong (E)",
+  "sheet": "7e18a262-cd46-4be7-841e-2667c097970a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hai Phong (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Keng-Kabao",
+  "sheet": "7fe5e2ef-4fb6-41b9-be17-1cd97e53805c",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Keng Kabao",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phong -Saly (E)",
+  "sheet": "83f3e6e6-405a-464e-a56b-1a1e8144083a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phong-Saly (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hanoi (W)",
+  "sheet": "79ec6c29-8051-4afa-9ef0-44c428f79395",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hanoi (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phong -Saly (W)",
+  "sheet": "79c1a4a8-a53d-474b-a3fc-9c2d79b95906",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phong-Saly (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Lang Son (W)",
+  "sheet": "7be8a136-5263-4e8c-9aea-5fdf712de542",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lang Son (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cheo - Reo (E)",
+  "sheet": "84b6d9a2-fd5c-44ed-a2c1-2252261c01e3",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cheo Reo (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Bac - Kan (E)",
+  "sheet": "87d9f32c-1c86-476b-af1f-ab62ecde50a2",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bac-Kan (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong -Soui (W)",
+  "sheet": "8c864114-fa2e-4b03-8195-c8abf44b90bd",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Soui (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Thanh-Ba (W)",
+  "sheet": "88670b1a-5d5f-4e6c-9eff-1173772aae76",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Thanh-Ba (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Hué (E)",
+  "sheet": "858bcf84-bd8b-4358-94d7-c39644c84276",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hué (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phnom -Penh (W)",
+  "sheet": "8740fc58-5e41-4387-aa9f-66c9e0977644",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phnom Penh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phnom - Deck (W)",
+  "sheet": "86b44aba-9b6a-4d94-9d75-fca0ce3ef389",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phnom Deck (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Lang - Son (E)",
+  "sheet": "85cce041-aece-449d-9a19-20e4d74ba2aa",
+  "outcome": "placed",
+  "how": "typed cell",
+  "twin": "Lang Son (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban - Tur (W)",
+  "sheet": "910f8bed-20da-4633-9130-65bb73f1dafe",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ban Tur (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Krau - Chmar (W)",
+  "sheet": "8fb1e1bf-e61d-4f82-8525-6456f18bd9ac",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Mahaxay (E)",
+  "sheet": "8ccbd5b2-d31a-4e13-acd8-effd8d3303b8",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Mahaxay (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha-Tinh (W)",
+  "sheet": "8e6b5e5e-a0ea-417b-a31c-f0d5501969aa",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ha Tinh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kam-Keut (W)",
+  "sheet": "8d96b643-9a73-421c-ae92-67601fd3c4d6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Napé (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Lai-Châu (E)",
+  "sheet": "8ef5dcf3-e57f-458e-8185-46496f28bf87",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lai Châu (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Angkor (W)",
+  "sheet": "8d33887c-7e7f-49dc-8c67-a1280bef9bb4",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Siem Réap (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Sisophon (E)",
+  "sheet": "9a3a9b04-7ae9-4bc7-ba8f-016aef670fd6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Sisophon (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Angkor (E)",
+  "sheet": "9843602c-a0d1-41b9-9431-97a4579636a9",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Siem Réap (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Rach- Gia (E)",
+  "sheet": "987e53c0-e9c0-421f-9794-98a6ab3fb4db",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Qui - Nhon",
+  "sheet": "97cfe43a-7e91-4e8f-ac45-3d8559286c5b",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Qui Nhon (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Luc- An- Chau (E)",
+  "sheet": "9cbf096c-4c6a-41f3-a6d1-db27b601545e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Luc-An-Chau (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Gia Ray (W)",
+  "sheet": "9d2ddd65-c466-4aeb-9576-2c8164120ddf",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Gia Ray (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Yên - Minh (W)",
+  "sheet": "97641c41-d1d4-406e-8882-2e5a5c4c1cda",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dong-Van (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon - Dau (E)",
+  "sheet": "a05f4196-8fab-4229-87bc-e2e5d5222c92",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong Thom (W)",
+  "sheet": "a2104ba5-a3d6-491b-b877-a91b56902a84",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Kompong Thom (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Song- Khone (E)",
+  "sheet": "a2fd46f9-d765-45e5-92b1-dab46b29ba1e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong-Song-Khone (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Nha - Trang (W)",
+  "sheet": "a04a2c88-6847-4483-8694-752082101a2e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Nha Trang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Porong (W)",
+  "sheet": "9e1da627-6092-41dc-ab4a-29d6e2612fb9",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Beng Lovéa (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Paksane (E)",
+  "sheet": "9f3d7f8f-e3b6-4222-a912-f012bccc9324",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Paksane (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Van - Yên (E)",
+  "sheet": "a37f34c9-f0a2-4cf0-bc62-8be897a4c2ff",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha-Tinh (E)",
+  "sheet": "a73229cf-7048-4228-8dbf-2724b5d6358f",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Thanh -Hoa (W)",
+  "sheet": "a3bf28bc-65ae-47db-9902-56dcc49e0f3a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bai-Thuong (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha - Tiên (E)",
+  "sheet": "a8d7f718-e5d5-4d1a-8862-dc74231dca44",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Prey - Veng (E)",
+  "sheet": "a38c46e8-1f07-4805-bbf7-7f04ad9a3b93",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Prey Veng (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Bong - Son (W)",
+  "sheet": "a60d49f2-da90-4d3a-9bc1-02112f4860ab",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bong Son (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ke-Bang (E)",
+  "sheet": "a94ca672-522c-41db-af6b-079062652a28",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Poulo - Canton (E)",
+  "sheet": "b5f07444-4a4f-44ae-8c95-edd6e5cef875",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tri Binh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha- Tiên (W)",
+  "sheet": "b0c0941c-cee2-4641-8717-b0c1014422d0",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban - Mé - Thuot (E)",
+  "sheet": "aa072191-861f-43a8-a1f3-c77baf5acc59",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ban Mé Thuot (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Borikhane (W)",
+  "sheet": "b16b2c17-4d4d-458f-995c-ecd09d8589ba",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Borikhane (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Lao -Bao (W)",
+  "sheet": "b9c9f624-e0a3-4e3a-8324-2e7437fcb16d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lao-Bao (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong- Phine (W)",
+  "sheet": "b80a4119-2480-4aa6-937b-96b2f33894f2",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Muong Phine (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tu - Lê (W)",
+  "sheet": "bd61f95b-c548-4391-98fb-beb4147a84d1",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Bô - Kham",
+  "sheet": "c5a6776f-79d6-47a2-81d6-fc5897f2bd8e",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Bô Kham (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Huong Khé (E)",
+  "sheet": "c450a73b-a98a-45c5-9a32-e24f12bb4b7c",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Ha Tinh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phong - Thô (E)",
+  "sheet": "bb1a2d57-a049-4bd8-9cc4-f5f04f0872db",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phong Thô (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cheo - Reo (W)",
+  "sheet": "c2291893-4d17-4370-a25e-075016f4db68",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cheo Reo (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong - Het (E)",
+  "sheet": "bc6ee7e5-ae13-4d4d-b370-21a01fd4fa49",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong Het (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu My (E)",
+  "sheet": "bc9767f2-e270-4b33-8a6b-af39a68f3372",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "An Khê (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Lao - Kay (E)",
+  "sheet": "c8af856b-9d1f-4c2c-8054-b638fd28126d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lao-Kay (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Thât- Khê (W)",
+  "sheet": "c8d3e7fa-77a8-4f2c-ac41-0ceea7ba6cb3",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Thât Khê (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Lao - Kay (W)",
+  "sheet": "c8137f51-b9be-41d9-9e46-bdf79c278cb2",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Lao-Kay (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Pa -Kha (E)",
+  "sheet": "c92d6c6c-3998-490a-b0aa-6a7ff036d3d7",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Pa-Kha (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Muong - May (E)",
+  "sheet": "c5fe64ef-62fb-4e30-a525-166259681009",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Muong May (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Tu - Lê (E)",
+  "sheet": "c612a2a9-691c-4ba1-9520-0f38d3bfaf57",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Tu Lê (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phat -Diêm (W)",
+  "sheet": "c8f3ed4d-ff3d-4096-833e-656e6473a3ec",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ninh Binh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Thanh-Hoa (E)",
+  "sheet": "cc43ed9f-86e1-4b7d-a48f-4c10f4259d81",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bai-Thuong (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Saravane (E)",
+  "sheet": "d073eebe-bf59-469c-936f-0159b61ae3ba",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Saravane (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Yên-Bay (E)",
+  "sheet": "cbe53ed1-58c4-4123-9670-8a11dde97fc6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Van Trinh",
+  "sheet": "d13824cc-ee41-49e8-bb2c-df77dcb32465",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Van Trinh",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cam - Link (E)",
+  "sheet": "cca5f602-655c-4528-a48c-8fd4b81b58ba",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Cam Ranh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Saigon -Thu-Duc (W)",
+  "sheet": "ce907fa2-17df-4fe0-974f-7cc5bb4797cb",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Saigon (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon Quan (E)",
+  "sheet": "cf029676-c4d9-4552-ba71-720c530b702b",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hon Quan (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Pak-Hin-Boun (E)",
+  "sheet": "d60287ef-6904-49ab-8ec6-e24a648d25cb",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Pak Hin Boun (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Cap St. Jacques (W)",
+  "sheet": "d86e53a5-038b-4586-ba36-457d236f221a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Khong (W)",
+  "sheet": "d5048941-9e76-4054-9b8a-7dac86e679db",
+  "outcome": "placed",
+  "how": "typed cell",
+  "twin": "Khong (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Poulo - Canton (W)",
+  "sheet": "d454fe24-da36-4cd9-be43-2c22925f3d17",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Tri Binh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phnom - Penh (E)",
+  "sheet": "db37ae35-e0ed-4dab-8449-070e79955de7",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phnom Penh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban - Tur (E)",
+  "sheet": "d56304d8-2f43-4943-8827-2bef96277ff3",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Ban Tur (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Nho-Quan (W)",
+  "sheet": "d7e6d96e-d46a-4f93-b2f7-7dfdd949e67d",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Phu Nho Quan (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Gia Ray (E)",
+  "sheet": "e2c531ea-7b66-49be-aac6-5de2b085baf6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Gia Ray (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hon -Vat",
+  "sheet": "de1e5390-1eaf-4ebf-b247-ab7d290ab54d",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Phu Diên Châu (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Battambang (W)",
+  "sheet": "dfc05a73-6f27-4b97-91c7-72c7d543d9af",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Battambang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Dalat (W)",
+  "sheet": "dea7e283-8eff-4c6a-b9f2-9f23b1373be6",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dalat (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ha- Giang (E)",
+  "sheet": "e31a3d7e-ae24-478b-bd53-8b166b9ef834",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Hà Giang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Ba -Xa (E)",
+  "sheet": "e178b85b-4722-461c-b006-7a11b541dc58",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Than-Poun (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Bong - Son (E)",
+  "sheet": "dc9a16f6-91da-4b95-91c6-1357d4a4bca9",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bong Son (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Borikhane (E)",
+  "sheet": "e60aef9c-381a-4e1e-863f-a5a4704ba6cb",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Borikhane (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Mahaxay (W)",
+  "sheet": "eaf942d9-470c-4adf-b12c-6597df607a16",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Mahaxay (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Long - Xuyën (E)",
+  "sheet": "f41b75cf-e555-47e4-bc7e-c0299db15622",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Quang Tri (E)",
+  "sheet": "efb843b4-2230-4f0f-924c-7be00abdb335",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Quang Tri (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Són - La (W)",
+  "sheet": "f38da67e-97fa-4049-9f0d-cac08ad81203",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Són La (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Can - Tho (W)",
+  "sheet": "e7e21eb1-9ef8-4b7e-aa7b-990d84047f67",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Vinh (E)",
+  "sheet": "f02210c2-f72d-46a9-9784-6b88c38ba536",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Vinh (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Pak - Song (W)",
+  "sheet": "efe53260-9710-4513-b4af-8485e9c64f72",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Bassac (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ma-Li-Po",
+  "sheet": "f982ae5a-f622-4919-8bba-5cbc25d384c9",
+  "outcome": "placed",
+  "how": "typed frame",
+  "twin": "Quan-Ba (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tchépone (E)",
+  "sheet": "f7100a99-105f-4327-bafc-0ba1e36b6ce2",
+  "outcome": "placed",
+  "how": "twin cell",
+  "twin": "Tchépone (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Hanoi (E)",
+  "sheet": "fb316eef-cc4c-4962-be72-998e45f7daa0",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hanoi (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong - Chhnang (E)",
+  "sheet": "fb91658a-b6f7-4b7a-80d5-c8db7d66a811",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Kompong Chhnang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Xuyên- Moc (E)",
+  "sheet": "fbe07d12-2977-48bd-a332-b40b159b7145",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Hai -Phong (W)",
+  "sheet": "f6dad58d-cd7e-4ed5-9a2a-896cfd299d4e",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Hai Phong (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Dong-Hoi (E)",
+  "sheet": "f9425582-3d97-4b2c-a2fe-8993b9c09f6a",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Dong-Hoi (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Vinh (W)",
+  "sheet": "fe62430e-0ba8-42e0-950c-59bb75a83cb8",
+  "outcome": "placed",
+  "how": "automatic",
+  "twin": "Vinh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Diên (W)",
+  "sheet": "03cb6e47-b2a3-4716-a972-907bc9980f11",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Phu Diên Châu (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Thakhek",
+  "sheet": "0bde07b3-291c-4a51-9425-3610862a4b06",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 typed print contradicts frame",
+   "S17 no frame of its own"
+  ],
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ron (W)",
+  "sheet": "130371ca-84f2-4cdf-b327-682e6b039426",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Ron (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Vang - Vieng (W)",
+  "sheet": "17a0da3d-fd2f-4cb9-8ad1-e374d0081e17",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Vang Vieng (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Oudong (W)",
+  "sheet": "28566824-7c09-45cd-8a6f-69a03d7d2b90",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S14 scale vs edition"
+  ],
+  "twin": "Phsar Oudong (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Kompong -Cham (W)",
+  "sheet": "2ddb90d9-dfd6-4e82-89db-de7ff47a27a6",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S14 scale vs edition"
+  ],
+  "twin": "Kompong-Cham (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phu - Diên (E)",
+  "sheet": "3c3da051-3c82-451d-9d8f-3eb4d581affc",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Phu Diên Châu (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Mu-Gia (E)",
+  "sheet": "41fbee2b-35bd-4791-8e97-06ed8213387d",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Mu Gia (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Thât- Khê (E)",
+  "sheet": "3d8d5d6c-4dd3-40a8-bbb7-0e28656d32cd",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Thât Khê (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Kralanh (W)",
+  "sheet": "3f82b037-dfbf-41d4-bb81-2b87874238bc",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 typed print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Kralanh (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Ban Sot (E)",
+  "sheet": "46410e03-6e71-4943-bdf7-da01063b9cd4",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Ban Sot (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cao - Bang (W)",
+  "sheet": "43b6937f-a42c-446e-b0a0-c5a79a38a454",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ],
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Quang Ngai",
+  "sheet": "49717028-2032-437e-a57e-c2732d6855a1",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S17 no frame of its own",
+   "S10 opposite sides"
+  ],
+  "twin": "Quang Ngai",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phan -Thiet (E)",
+  "sheet": "56264af3-3248-4382-83a4-62b753501e49",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S17 no frame of its own",
+   "S11b shape vs record"
+  ],
+  "twin": "Phan Thiet (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phan - Rang (E)",
+  "sheet": "610c3bda-4307-4de1-80e6-5e673b7273f0",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ],
+  "twin": "Phan Rang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Xieng - Khouang (W)",
+  "sheet": "7f2e5c30-65b7-44bf-8a4e-f52dc64ffa22",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Xieng Khouang ouest (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "contradict"
+ },
+ {
+  "edition": "1st",
+  "name": "Pnom Koulen (E)",
+  "sheet": "9308ff93-2642-4e00-ae30-99ffd5a4522a",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 typed print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Banteai Srei (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Cao -Bang (E)",
+  "sheet": "9b425ee7-4a13-49f7-8948-8a2c9fa3b010",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own",
+   "S11b shape vs record"
+  ],
+  "twin": null,
+  "twin_kind": "no twin",
+  "twin_name_agrees": null,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phan - Thiet (W)",
+  "sheet": "a04bb796-19e4-4130-a47f-411400f5e085",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S17 no frame of its own",
+   "S11b shape vs record"
+  ],
+  "twin": "Phan Thiet (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Haut - Donnaï",
+  "sheet": "a5e4cf58-266f-4f43-bcc3-a6e9b517fc53",
+  "outcome": "to a person",
+  "stage": "corner check",
+  "signals": [
+   "S3 fewer than 2 corners"
+  ],
+  "twin": "Haut-Donnaï (W)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Viêt - Trì (W)",
+  "sheet": "a563ec9b-5c21-440d-9a2c-09bb33341f0b",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Viêt Trì (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Tourane (W)",
+  "sheet": "b3a2b6cf-fc44-4722-98a1-904cae863c8b",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Tourane (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Vang - Vieng (E)",
+  "sheet": "adcbef30-0861-4e37-a945-8c90d428b7e0",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Vang Vieng (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "contradict"
+ },
+ {
+  "edition": "1st",
+  "name": "Oudong (E)",
+  "sheet": "bd2fc4d2-b2a9-4a45-9d81-28ae7b98488f",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Phsar Oudong (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Phan - Rang (W)",
+  "sheet": "c657b26a-a144-492f-8c91-4b573e8955c9",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S11b shape vs record"
+  ],
+  "twin": "Phan Rang (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Vientiane Ban Keun",
+  "sheet": "d1704060-65df-4738-ad09-d4b95fa0ae84",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 cell not read",
+   "S17 no frame of its own"
+  ],
+  "twin": "Vientiane Ban Keun (E)",
+  "twin_kind": "partial overlap",
+  "twin_name_agrees": false,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Pho Bình Gia (W)",
+  "sheet": "d51c7031-b35a-4f11-8085-66bbcb4aed54",
+  "outcome": "to a person",
+  "stage": "frame checks",
+  "signals": [
+   "S10 opposite sides"
+  ],
+  "twin": "Pho Bình Gia (W)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Battambang (E)",
+  "sheet": "f364df16-c729-43cd-ad9c-85703085a684",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Battambang (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "confirm"
+ },
+ {
+  "edition": "1st",
+  "name": "Kralanh (E)",
+  "sheet": "f834ac44-b644-48e6-90fe-d20032e45e60",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Kralanh (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": true,
+  "twin_verdict": "silent"
+ },
+ {
+  "edition": "1st",
+  "name": "Xieng - Thouang (E)",
+  "sheet": "fe09ee69-a37a-48ae-a5f0-aac6df3212c3",
+  "outcome": "to a person",
+  "stage": "cell checks",
+  "signals": [
+   "S15 print contradicts catalogue cell",
+   "S17 no frame of its own"
+  ],
+  "twin": "Xieng Khouang est (E)",
+  "twin_kind": "same cell (IoU>0.9)",
+  "twin_name_agrees": false,
+  "twin_verdict": "contradict"
+ }
+]

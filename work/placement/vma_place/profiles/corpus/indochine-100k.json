@@ -1,0 +1,103 @@
+{
+ "name": "indochine-100k",
+ "status": "one corpus: both 1:100,000 editions on one grid; 2nd edition first (its placed sheets are the twin mosaic)",
+ "steps": [
+  {
+   "series": "indochine-100k-2nd"
+  },
+  {
+   "stage": {
+    "name": "scans-1st",
+    "version": "relief-cell-fetch-325",
+    "script": "REPO/scripts/indochine100k/relief_cell_fetch_325.py",
+    "cwd": "REPO",
+    "outputs": [],
+    "roots": [
+     "REPO",
+     "MAIN"
+    ],
+    "args": [],
+    "python": null,
+    "env": {}
+   }
+  },
+  {
+   "stage": {
+    "name": "scans-2nd",
+    "version": "twin-fetch-561",
+    "script": "REPO/scripts/indochine100k/twin_fetch_561.py",
+    "cwd": "REPO",
+    "outputs": [],
+    "roots": [
+     "REPO",
+     "MAIN"
+    ],
+    "args": [],
+    "python": null,
+    "env": {}
+   }
+  },
+  {
+   "stage": {
+    "name": "twin-links",
+    "version": "twins-link-v1",
+    "script": "REPO/scripts/indochine100k/twins_link.py",
+    "cwd": "REPO",
+    "outputs": [
+     "W/twins-325-561.json"
+    ],
+    "roots": [
+     "REPO",
+     "MAIN"
+    ],
+    "args": [],
+    "python": null,
+    "env": {}
+   }
+  },
+  {
+   "stage": {
+    "name": "twin-fit-1st",
+    "version": "twin-check-325-fit",
+    "script": "REPO/scripts/indochine100k/twin_check_325.py",
+    "cwd": "REPO",
+    "outputs": [
+     "W/twin-check-325.json"
+    ],
+    "roots": [
+     "REPO",
+     "MAIN"
+    ],
+    "args": [
+     "fit"
+    ],
+    "python": null,
+    "env": {}
+   }
+  },
+  {
+   "series": "indochine-100k-1st"
+  },
+  {
+   "stage": {
+    "name": "twin-fit-2nd",
+    "version": "twin-check-561-fit",
+    "script": "REPO/scripts/indochine100k/twin_check_561.py",
+    "cwd": "REPO",
+    "outputs": [
+     "W/twin-check-561.json"
+    ],
+    "roots": [
+     "REPO",
+     "MAIN"
+    ],
+    "args": [
+     "fit"
+    ],
+    "python": null,
+    "env": {}
+   }
+  }
+ ],
+ "record": "vma_place.corpus:sheets"
+}

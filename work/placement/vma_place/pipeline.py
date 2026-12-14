@@ -9,7 +9,7 @@ from . import stage
 from .paths import python, resolve
 from .record import Run
 
-ORDER = ["corners", "witnesses", "cell", "typed", "route", "place", "warnings"]    # inputs come before all of them
+ORDER = ["scout", "corners", "witnesses", "cell", "typed", "route", "place", "warnings"]    # inputs come before all of them
 
 
 def run(root: Path, profile: dict) -> Run:

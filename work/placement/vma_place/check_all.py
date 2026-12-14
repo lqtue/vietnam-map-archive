@@ -31,6 +31,21 @@ def check(name: str, ref: dict) -> dict:
     return out
 
 
+CORPORA = {"indochine-100k": "runs/indochine-100k/2026-12-14-corpus-b"}
+
+
+def check_corpus(name: str, ref: str) -> list[str]:
+    """Rerun the corpus into a scratch folder; every series routing and the corpus record must match byte for byte."""
+    from . import corpus
+    refdir = BASE / ref; problems = []
+    with tempfile.TemporaryDirectory(prefix=f"corpus-{name}-") as tmp:
+        corpus.run(name, Path(tmp))
+        files = ["corpus-sheets.json"] + [f"{d.name}/routing.json" for d in refdir.iterdir() if (d / "routing.json").exists()]
+        for f in files:
+            if (refdir / f).read_bytes() != (Path(tmp) / f).read_bytes(): problems.append(f"{f} differs from the reference")
+    return problems
+
+
 def main(only: list[str] | None = None) -> int:
     refs = json.loads((HERE / "references.json").read_text())
     bad = 0
@@ -38,4 +53,8 @@ def main(only: list[str] | None = None) -> int:
         if only and name not in only: continue
         r = check(name, ref); bad += bool(r["problems"])
         print(name, "|", r.get("verdict"), "|", "ok" if not r["problems"] else "; ".join(r["problems"]))
+    for name, ref in CORPORA.items():
+        if only and name not in only: continue
+        p = check_corpus(name, ref); bad += bool(p)
+        print("corpus", name, "|", "ok" if not p else "; ".join(p))
     return 1 if bad else 0

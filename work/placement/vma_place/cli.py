@@ -27,7 +27,7 @@ def main(argv=None):
     v = sub.add_parser("verify"); v.add_argument("run", nargs="?"); v.add_argument("--all", action="store_true")
     v.add_argument("--series", nargs="*")
     p = sub.add_parser("run-561"); p.add_argument("run")
-    r = sub.add_parser("run"); r.add_argument("--series", required=True); r.add_argument("run")
+    r = sub.add_parser("run"); g2 = r.add_mutually_exclusive_group(required=True); g2.add_argument("--series"); g2.add_argument("--corpus"); r.add_argument("run")
     sub.add_parser("series")
     wr = sub.add_parser("write"); wr.add_argument("run"); wr.add_argument("--published", required=True)
     c = sub.add_parser("check-publish"); c.add_argument("--run", required=True); c.add_argument("--package", nargs="*", default=[])
@@ -52,6 +52,9 @@ def main(argv=None):
         for n in series.names(): print(n, "|", series.load(n)["status"])
         return 0
     if a.cmd == "run":
+        if a.corpus:
+            from . import corpus
+            corpus.run(a.corpus, Path(a.run)); print("ran corpus", a.corpus, "->", a.run); return 0
         from . import series
         series.run(a.series, Path(a.run)); print("ran", a.series, "->", a.run); return 0
     if a.cmd == "run-561":

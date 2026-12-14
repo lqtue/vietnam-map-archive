@@ -1,0 +1,40 @@
+# One corpus: both Indochina 1:100,000 editions in one run (14 Dec 2026)
+
+**Command.** `PYTHONPATH=work/placement:scripts/indochine100k python3 -m vma_place.cli run --corpus indochine-100k <dir>`
+(from the vma-indochine root). Profile: `vma_place/profiles/corpus/indochine-100k.json`; runner: `vma_place/corpus.py`.
+`vma-place verify --all` reruns both series and the corpus and compares them byte for byte with the references.
+
+## Order (the 1st edition needs the 2nd edition's placed sheets for its twin)
+
+| # | Step | Kind | What it writes |
+|---|---|---|---|
+| 1 | 2nd edition (`indochine-100k-2nd`) | series | scout (margin reads, scout cards) -> corners -> witnesses -> route -> place |
+| 2 | `scans-1st` | corpus stage | 1st-edition scans at 1/8 size for the twin (fetches only missing ones, tile host) |
+| 3 | `scans-2nd` | corpus stage | 2nd-edition scans at 1/16 size for the mosaic (same) |
+| 4 | `twin-links` | corpus stage | `twins-325-561.json`: each 1st-edition sheet's twin by frame overlap, name agreement |
+| 5 | `twin-fit-1st` | corpus stage | `twin-check-325.json`: each 1st-edition sheet scored on its cell and 8 neighbours against the 2nd-edition mosaic |
+| 6 | 1st edition (`indochine-100k-1st`) | series | corners -> cell (print, twin with the score floor) -> typed -> route |
+| 7 | `twin-fit-2nd` | corpus stage | `twin-check-561.json`: the reverse check (diagnostic; not used in decisions) |
+| 8 | corpus record | record | `corpus-sheets.json`: one row per sheet of both editions: outcome, how placed or why stopped, twin, twin verdict |
+
+**Reference:** `runs/indochine-100k/2026-12-14-corpus-b` (route-561 0.5.0, route-325 0.6.0). 2nd edition 311 placed, 37 to a
+person, 12 drafts; 1st edition 150 automatic, 15 twin cell, 5 typed cell, 18 typed frame, 30 to a person. Both gates pass.
+The 2nd edition's routing equals `2026-12-14-ref-2nd` byte for byte; the 1st edition's equals `2026-12-14-twin-floor-1st`.
+Against the previous 1st-edition reference (`frame-own-1st`) one gate row changed: Ron (W) now has a twin-confirmed
+cell and so a frame; the frame check (S10) still stops it.
+
+**Packaged 14 Dec without changing any result:** the scout pass of the 2nd edition (margin reads were a saved input; the
+rerun writes the same bytes), the twin links (new script `scripts/indochine100k/twins_link.py`, reproduces the saved file
+byte for byte), both scan fetches, both twin fits.
+
+## Still loose (each changes results, so each needs its own check)
+1. **Twin fit around the operator's frame.** `twin_check_325.py` scores candidates around `rect_live`; the run converts
+   back to its own frame. Fit around the run's own frame instead.
+2. **Twin mosaic from old files.** The 2nd-edition mosaic comes from the refined trial and `flag7-561.json` keyed by
+   name (the two "Phnom Penh (W)" collide) plus a hand list of misfiles; it should come from the 2nd edition's run in the
+   same corpus run, by sheet id. The reverse fit reads the 1st-edition run v0.10.
+3. **Scan fetches have no outputs.** The fetch stages rerun only when their code changes; the fits trace the scans
+   they read, so a changed scan still reruns the fit.
+4. **No scout pass on the 1st edition.** Its margins print no number or diagram the readers can use; a scout there would
+   record lineage only, for the cards.
+5. **Corpus record by name.** Rows join the twin file by name; move to sheet ids with item 2.
