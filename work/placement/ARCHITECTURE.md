@@ -47,7 +47,8 @@ planted cells) but reads only 15%. The method carries over; trained parts are pe
 **One corpus run (14 Dec, `CORPUS.md`).** `vma-place run --corpus indochine-100k <dir>` runs the 2nd edition, then the
 corpus stages (scans, twin links, twin fit), then the 1st edition, then the reverse twin fit, and writes one row per
 sheet of both editions (`corpus-sheets.json`). Reference `runs/indochine-100k/2026-12-14-corpus-b`; `verify --all`
-reruns it byte for byte.
+reruns it byte for byte. Each corpus run also writes a triage card per sheet (`triage-cards.json`: style, shape,
+own-print witnesses, twin verdict, lineage, which parts apply); v1 reproduces the run (`CORPUS.md` "Triage").
 
 ### 3.1 The stage order
 

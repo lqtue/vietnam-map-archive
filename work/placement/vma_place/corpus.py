@@ -60,6 +60,12 @@ def sheets(R: Run, root: Path, runs: dict):
             row["twin_kind"] = l.get("kind"); row["twin_name_agrees"] = l.get("name_agrees")
             s = S1.get(row["name"])
             row["twin_verdict"] = RT.twin_verdict(s) if s else None
+    from . import triage
+    tc = triage.cards(runs); chk = triage.check(tc, runs)
+    (root / "triage-cards.json").write_text(json.dumps(tc, indent=1, ensure_ascii=False))
+    (root / "triage-check.json").write_text(json.dumps(chk, indent=1, ensure_ascii=False))
+    R.add_output(root / "triage-cards.json", "corpus", "triage", triage.VERSION)
+    R.m["triage"] = {k: chk[k] for k in ("version", "cards", "reproduces")} | {"mismatches": len(chk["mismatches"])}
     out = root / "corpus-sheets.json"
     out.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     R.add_output(out, "corpus", "corpus-sheets", "1")

@@ -62,6 +62,13 @@ A triage card per sheet (both editions) records what the sheet is and which part
 4. shape `no catalogue cell` or `odd size` -> typing page for the frame (1st edition) / a person (2nd edition).
 5. Cell not confirmed and twin silent -> typing page for the cell.
 
+**v1 built 14 Dec (`vma_place/triage.py`, written by every corpus run as `triage-cards.json` + `triage-check.json`).**
+566 cards (348 2nd edition, 218 1st). The 1st edition's typing decisions reproduce the run exactly: 11 sheets rest on
+the cell page, 23 on the frame page, 1 goes to a person before typing (Haut-Donnaï: corner check first), 0 mismatches.
+16 sheets were typed before the twin existed and the twin now decides them (typing kept as a second witness).
+The 2nd edition's cards are descriptive in v1 (one chain for all; 124 provisional editions, 82 twin-confirmed,
+10 with neither a printed nor a diagram number); style still comes from the catalogue series, not the scout.
+
 **Check for v1:** the cards' parts must reproduce today's corpus run exactly (same parts per sheet, same outcome).
 Only then may a rule change, one at a time, each with its own test. Candidates already in view: a `k-labels` sheet
 whose placed twin confirms its cell above the floor could use the "trust" rule; a `ticks` sheet stopped only on S12
