@@ -149,3 +149,4 @@ river and breaks another, so it is off unevenly. None had been clicked except Ch
 
 "Within 300 m" speaks for the whole sheet only: it does not rule out a part that is off.
 
+**Blind test of the flags (15 December, `blind-test-flags.md`):** 4 of the 5 unclicked flagged sheets are over 600 m off (fifth 579 m); 1 of 7 controls over 600 m.
