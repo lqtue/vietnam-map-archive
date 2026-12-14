@@ -8,6 +8,7 @@
 import { canonicalMapType } from '$lib/core/mapTaxonomy';
 import { matchesCoverageArea } from '$lib/core/catalogAreas';
 import { matchesGeographicRegion } from '$lib/core/catalogRegions';
+import { institutionFor } from '$lib/data/maps/institutionRegistry';
 
 export type Row = Record<string, any>;
 export type Selected = Record<string, string[]>;
@@ -105,4 +106,11 @@ export function seriesOptions(rows: Row[]): { value: string; label: string }[] {
     seen.set(r.series_key, e);
   }
   return [...seen].sort((a, b) => b[1].n - a[1].n).map(([value, { label }]) => ({ value, label }));
+}
+
+/** A holder's name short enough for a phone row: the registry's short name, else the name up to its
+ *  first comma or bracket ("Bibliothèque nationale de France", "Cartomundi"). Empty when none is set. */
+export function holderShort(holder?: string | null): string {
+  if (!holder?.trim()) return '';
+  return institutionFor(holder).short ?? holder.trim().split(/ \(|, /)[0];
 }

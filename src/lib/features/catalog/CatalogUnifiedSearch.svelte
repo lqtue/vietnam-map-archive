@@ -15,7 +15,7 @@
   import { sortRows, groupRows, type GroupKey } from '$lib/features/catalog/catalogTableModel';
   import { sliceGroups } from '$lib/features/catalog/sliceGroups';
   import MapCard from '$lib/ui/MapCard.svelte';
-  import Tabs from '$lib/ui/Tabs.svelte';
+  import CatalogListTools from '$lib/features/catalog/CatalogListTools.svelte';
   import LoadError from '$lib/ui/LoadError.svelte';
   import { atWidth } from '$lib/core/iiif/thumbUrl';
   import { readJson, writeJson } from '$lib/core/utils/persistence/storage';
@@ -68,6 +68,14 @@
    * component owns, and the query is only half the answer.
    */
   export let atRest: boolean = true;
+  /** Bound out: the maps the list holds, for the page's title line. Zero until the list has loaded. */
+  export let mapCount: number = 0;
+  /**
+   * The page's own find module: the search field and the filter button share a row, the facets and
+   * the timeline open under it, exactly as /explore draws them (`ArchiveFilters` with `phone`). Off
+   * for the sidebar picker, which has a field of its own and binds `searchQuery`.
+   */
+  export let findModule: boolean = false;
 
   $: staff = role === 'admin' || role === 'mod';
 
@@ -142,6 +150,7 @@
   }
 
   $: atRest = !$query.trim() && !Object.values($selected).some((v) => v?.length);
+  $: mapCount = $mapsReady ? $total.maps : 0;
 
   const { supabase, session } = getSupabaseContext();
   const userId = session?.user?.id;
@@ -194,15 +203,13 @@
   /* List or grid. Two words of state, but the reader who wants pictures wants
      them every visit, so it is remembered. */
   const VIEW_KEY = 'vma-catalog-view-v1';
-  $: VIEWS = [
-    { key: 'list', label: $t('List') },
-    { key: 'grid', label: $t('Grid') },
-  ];
   let view: string = readJson<string>(VIEW_KEY, 'list');
   $: writeJson(VIEW_KEY, view);
 
   /* The grid draws a slice and the sentinel under it asks for the next, as CatalogTable does. */
   const SLICE = 60;
+  /** Rows of skeleton drawn while the list loads: enough to fill a tall phone. */
+  const SKELETON_ROWS = Array.from({ length: 10 }, (_, i) => i);
   let shown = SLICE;
   $: resetSlice($results);
   function resetSlice(_: unknown) {
@@ -245,77 +252,91 @@
   }
 </script>
 
-<div class="cus" class:compact>
-  <!-- The facets are the same disclosure /explore wears: a page with a left
-       rail of chips put its filters in a column nobody scrolled back up to,
-       and the rail cost the results a third of the page's width. /catalog
-       gets a fourth control there, series; nothing else passes choices. -->
-  <ArchiveFilters
-    {search}
-    showSearch={false}
-    {seriesChoices}
-    {staff}
-    extraActive={workFilter ? 1 : 0}
-    extraChips={workFilter
-      ? [
-          {
-            label: `${$t('Work')}: ${$t(WORK_FILTERS.find((w) => w.key === workFilter)?.label ?? workFilter)}`,
-            clear: () => (workFilter = ''),
-          },
-        ]
-      : []}
-  >
-    {#if staff && !compact}
-      <select bind:value={workFilter} aria-label="Filter by work">
-        {#each WORK_FILTERS as w (w.key)}
-          <option value={w.key}>{$t(w.label)}</option>
-        {/each}
-      </select>
-    {/if}
-  </ArchiveFilters>
+<div class="cus" class:compact class:has-find={findModule}>
+  <div class="cus-controls">
+    <!-- The same module /explore wears: the field, one filter button, the facets under it and the
+       two-handle timeline. /catalog gets a fourth facet there, series; nothing else passes choices. -->
+    <ArchiveFilters
+      {search}
+      showSearch={findModule}
+      phone={findModule}
+      busy={findModule && $loading}
+      placeholder={findModule ? $t('Search by title, creator, year…') : ''}
+      {seriesChoices}
+      {staff}
+      extraControl={staff && !compact}
+      extraActive={workFilter ? 1 : 0}
+      extraChips={workFilter
+        ? [
+            {
+              label: `${$t('Work')}: ${$t(WORK_FILTERS.find((w) => w.key === workFilter)?.label ?? workFilter)}`,
+              clear: () => (workFilter = ''),
+            },
+          ]
+        : []}
+    >
+      {#if staff && !compact}
+        <select bind:value={workFilter} aria-label="Filter by work">
+          {#each WORK_FILTERS as w (w.key)}
+            <option value={w.key}>{$t(w.label)}</option>
+          {/each}
+        </select>
+      {/if}
+      <!-- On a phone grouping and list or grid live in the filter panel; elsewhere the toolbar below has them. -->
+      <svelte:fragment slot="menu">
+        {#if findModule && !compact}
+          <div class="menu-tools">
+            <CatalogListTools {staff} bind:groupBy bind:view bind:includeScout={$includeScout} />
+          </div>
+        {/if}
+      </svelte:fragment>
+    </ArchiveFilters>
 
-  {#if !compact}
-    <div class="v2-toolbar">
-      <span class="v2-count">
-        {#if $includeScout}{$t('{N} in archive · {M} in scout queue', {
-            N: $total.maps,
-            M: $total.scout,
-          })}{:else}{$t('{N} in archive', { N: $total.maps })}{/if}
-        <!-- Drafts are in that count, because they are in the list under it.
+    {#if !compact}
+      <div class="v2-toolbar">
+        <span class="v2-count" class:is-at-rest={atRest}>
+          {#if $mapsReady}{#if $includeScout}{$t('{N} in archive · {M} in scout queue', {
+                N: $total.maps,
+                M: $total.scout,
+              })}{:else}{$t('{N} in archive', { N: $total.maps })}{/if}{/if}
+          <!-- Drafts are in that count, because they are in the list under it.
              Saying so is the whole fix: a reader sees no drafts and no suffix,
              staff saw 153 called "in archive" while /about said 103. Gated on
              the number, not the role — the API decides which rows arrive. -->
-        {#if $total.drafts}<span class="v2-drafts">{$t('· {N} drafts', { N: $total.drafts })}</span
-          >{/if}
-        {#if $loading}<span class="v2-loading">…</span>{/if}
-      </span>
-      <div class="v2-tools">
-        {#if role === 'admin' || role === 'mod'}
-          <label class="v2-scout-toggle">
-            <input type="checkbox" bind:checked={$includeScout} />{$t('Include scout queue')}</label
-          >
-        {/if}
-        <select bind:value={groupBy} aria-label={$t('Group by')}>
-          <option value="none">{$t('Group by')}: {$t('None')}</option>
-          <option value="year">{$t('Group by')}: {$t('Year')}</option>
-          <option value="region">{$t('Group by')}: {$t('Area')}</option>
-          <option value="collection">{$t('Group by')}: {$t('Series')}</option>
-          <option value="holding_institution">{$t('Group by')}: {$t('Institution')}</option>
-        </select>
-        <Tabs
-          tone="rail"
-          tabs={VIEWS}
-          active={view}
-          label={$t('Catalog view')}
-          on:change={(e) => (view = e.detail.key)}
-        />
+          {#if $total.drafts}<span class="v2-drafts"
+              >{$t('· {N} drafts', { N: $total.drafts })}</span
+            >{/if}
+          {#if $loading}<span class="v2-loading">…</span>{/if}
+        </span>
+        <div class="v2-tools">
+          <CatalogListTools {staff} bind:groupBy bind:view bind:includeScout={$includeScout} />
+        </div>
       </div>
-    </div>
-  {/if}
+    {/if}
+  </div>
 
   <LabelHits hits={$labels} />
   {#if $mapsError && $results.length === 0}
-    <LoadError message={$t('Could not load the catalog.')} on:retry={search.refresh} />
+    <LoadError
+      message={$t('Could not load the catalog.')}
+      busy={$loading}
+      on:retry={search.refresh}
+    />
+  {:else if !$mapsReady}
+    <!-- The list is on its way (the first load, or a refresh after an edit). Rows the size of
+         the real ones, so nothing moves when they arrive. -->
+    <div class="cus-skeleton" role="status" aria-live="polite">
+      <span class="sr-only">{$t('Loading maps…')}</span>
+      {#each SKELETON_ROWS as n (n)}
+        <div class="cus-skel-row" aria-hidden="true">
+          <span class="skeleton cus-skel-thumb"></span>
+          <span class="cus-skel-text">
+            <span class="skeleton cus-skel-line"></span>
+            <span class="skeleton cus-skel-line is-short"></span>
+          </span>
+        </div>
+      {/each}
+    </div>
   {:else if $results.length === 0 && $labels.length === 0 && !$loading}
     <!-- `state-title`/`state-desc` carry no rule here; they are the hooks
          layouts/catalog.css uses for the two type sizes. The `state-panel`
@@ -408,6 +429,108 @@
   .cus.compact {
     gap: 0.5rem;
   }
+  .cus-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  /* On a phone the find row (field + filter button) is the one that stays under the header while the
+     list scrolls; `.cus-controls` steps aside so that row's containing block is the whole list. What is
+     set stays in view as chips, and the count line shows only once something narrows the list. */
+  @media (max-width: 900px) {
+    .cus.has-find {
+      gap: 0.5rem;
+    }
+    .cus.has-find .cus-controls {
+      display: contents;
+    }
+    .cus.has-find :global(.filters.is-phone) {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 20;
+      margin: 0 -0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--color-bg);
+      border-bottom: var(--border-hair);
+      /* An open panel taller than the screen scrolls inside itself. */
+      max-height: calc(100dvh - var(--nav-height));
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    /* The timeline is one of the filters: it is in the panel, not above the list. */
+    .cus.has-find :global(.primary.is-hidden ~ .timeline-row) {
+      display: none;
+    }
+    .cus .v2-tools {
+      display: none;
+    }
+    /* The title line already says how many maps there are; the count here earns its row only
+       once a query or a facet has narrowed the list. */
+    .cus .v2-count.is-at-rest {
+      display: none;
+    }
+    .cus .v2-toolbar:not(:has(.v2-count:not(.is-at-rest))) {
+      display: none;
+    }
+  }
+  /* A wide screen: the find module keeps the width it has in /explore's rail, doubled, instead of
+     stretching its field, selects and timeline across 1,300px. */
+  @media (min-width: 901px) {
+    .cus.has-find :global(.filters.is-phone) {
+      max-width: 44rem;
+    }
+    .menu-tools {
+      display: none;
+    }
+  }
+
+  /* Skeleton rows: the table's own row height, thumbnail and two lines of text. */
+  .cus-skeleton {
+    display: flex;
+    flex-direction: column;
+    border: var(--border-hair);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+  }
+  .cus-skel-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 5.5rem;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px dashed var(--color-gray-300);
+  }
+  .cus-skel-row:last-child {
+    border-bottom: 0;
+  }
+  .cus-skel-thumb {
+    flex: none;
+    width: 84px;
+    height: 64px;
+  }
+  .cus-skel-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .cus-skel-line {
+    height: 0.9rem;
+    width: 70%;
+  }
+  .cus-skel-line.is-short {
+    width: 40%;
+  }
+  @media (max-width: 900px) {
+    .cus-skel-row {
+      min-height: 4.5rem;
+      padding: 0.5rem 0.6rem;
+    }
+    .cus-skel-thumb {
+      width: 56px;
+      height: 44px;
+    }
+  }
   .cus.compact .v2-toolbar {
     font-size: 0.78rem;
     padding: 0.35rem 0.55rem;
@@ -423,11 +546,6 @@
     font-size: 0.8rem;
     color: var(--sb-text-meta);
   }
-  .v2-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
   .v2-loading {
     margin-left: 0.4rem;
     opacity: 0.6;
@@ -435,12 +553,6 @@
   .v2-drafts {
     margin-left: 0.3rem;
     opacity: 0.65;
-  }
-  .v2-scout-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    cursor: pointer;
   }
 
   /* `MapCard` carries its own 3px border and 4px drop, so the track is sized

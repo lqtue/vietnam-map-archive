@@ -16,7 +16,8 @@ test('catalog begins with compact disclosures while collection links remain in t
   await page.locator('.collection-browser > summary').click();
   await expect(page.locator('.series-band')).toBeVisible();
   await page.locator('.collection-browser > summary').click();
-  await page.locator('.primary .add-filter > summary').click();
+  // The facets open from the filter button, the one /explore has.
+  await page.getByRole('button', { name: /^Filters/ }).click();
   await expect(page.getByLabel('Series or type')).toBeVisible();
   await expect(page.getByLabel('Place')).toBeVisible();
 });

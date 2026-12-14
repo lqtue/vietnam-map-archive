@@ -26,6 +26,7 @@
 -->
 <script lang="ts">
   import { tick } from 'svelte';
+  import type { Action } from 'svelte/action';
   import type OlMap from 'ol/Map';
   import { t } from '$lib/core/i18n';
   import { atWidth, stepDown } from '$lib/core/iiif/thumbUrl';
@@ -36,6 +37,8 @@
   /** Stored still, already at some width. Null when the row has neither. */
   export let preview: string | null = null;
   export let title: string;
+  /** Width over height of the sheet, when the row knows it: the still's box is that shape before the picture arrives. */
+  export let ratio: number | null = null;
 
   $: infoUrl = iiifImage ? `${iiifImage.replace(/\/$/, '')}/info.json` : null;
   $: previewSrc = (preview ? atWidth(preview, 800) : null) ?? preview;
@@ -59,6 +62,28 @@
       shellPromise = import('$lib/map/shell/ImageShell.svelte').then((m) => m.default);
     zoomed = true;
   }
+
+  /* The still is server-rendered, so it may have loaded before this script ran. Only a picture that
+     is still on its way when the page wakes up gets the placeholder and spinner; one that is
+     already there, or a page with no script, never shows one. */
+  let waiting = false;
+  const watchLoad: Action<HTMLImageElement> = (img) => {
+    if (!img.complete) waiting = true;
+    const done = () => (waiting = false);
+    // `stepDown` retries at two other widths; a picture that fails twice is not coming, so stop spinning.
+    let failures = 0;
+    const failed = () => {
+      if (++failures >= 2) waiting = false;
+    };
+    img.addEventListener('load', done);
+    img.addEventListener('error', failed);
+    return {
+      destroy: () => {
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', failed);
+      },
+    };
+  };
 
   let figure: HTMLElement;
 
@@ -114,7 +139,14 @@
       {/await}
     </div>
   {:else if previewSrc}
-    <button type="button" class="sheet-zoom-still" on:click={openZoom} disabled={!infoUrl}>
+    <button
+      type="button"
+      class="sheet-zoom-still"
+      class:is-waiting={waiting}
+      style:aspect-ratio={waiting ? (ratio ?? 4 / 3) : null}
+      on:click={openZoom}
+      disabled={!infoUrl}
+    >
       <!-- The largest thing above the fold, so it is fetched first (the page is the
            landing page for a search hit). -->
       <img
@@ -122,8 +154,15 @@
         alt={title}
         fetchpriority="high"
         decoding="async"
+        use:watchLoad
         on:error={(e) => stepDown(e, preview ?? undefined)}
       />
+      {#if waiting}
+        <span class="sheet-zoom-wait" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="sr-only">{$t('Loading the scan…')}</span>
+        </span>
+      {/if}
       {#if infoUrl}
         <span class="sheet-zoom-hint">{$t('Zoom into the scan')}</span>
       {/if}
@@ -181,6 +220,16 @@
   .sheet-zoom-still img {
     display: block;
     width: 100%;
+  }
+  /* While the scan is on its way: the box already has its shape, so nothing jumps when it lands. */
+  .sheet-zoom-still.is-waiting img {
+    opacity: 0;
+  }
+  .sheet-zoom-wait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
   }
   .sheet-zoom-hint {
     position: absolute;

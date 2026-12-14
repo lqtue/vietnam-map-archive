@@ -196,13 +196,14 @@ export function createCatalogSearch(opts: CatalogSearchOptions = {}): CatalogSea
     if (mapsLoaded) return mapsLoaded;
     mapsPending = true;
     mapsReady.set(false);
-    mapsError.set(false);
+    // The error stays up while a retry runs, so the Retry button can say it is busy; success clears it.
     syncLoading();
     mapsLoaded = (async () => {
       try {
         const res = await fetch(`/api/search?include=maps&limit=${FETCH_LIMIT}`);
         if (!res.ok) throw new Error(await res.text());
         rawMaps.set((await res.json()).maps ?? []);
+        mapsError.set(false);
         mapsReady.set(true);
       } catch (e) {
         mapsLoaded = null; // so the next keystroke tries again

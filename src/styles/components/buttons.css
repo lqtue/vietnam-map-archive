@@ -109,6 +109,12 @@
   background: var(--color-gray-100);
 }
 
+/* A button that has started its fetch: still there, not pressable again. */
+.btn[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
 .btn:focus-visible,
 .chip:focus-visible {
   /* The focus ring was the hover shadow; with the shadows gone it has to be a

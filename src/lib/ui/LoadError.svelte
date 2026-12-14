@@ -9,13 +9,21 @@
   import { t } from '$lib/core/i18n';
 
   export let message: string;
+  /** The retry is under way: the button stays, says so, and cannot be pressed twice. */
+  export let busy = false;
 
   const dispatch = createEventDispatcher<{ retry: void }>();
 </script>
 
 <div class="empty-state is-block error" role="alert">
   <p>{message}</p>
-  <button type="button" class="btn is-sm" on:click={() => dispatch('retry')}>{$t('Retry')}</button>
+  <button
+    type="button"
+    class="btn is-sm"
+    disabled={busy}
+    aria-busy={busy}
+    on:click={() => dispatch('retry')}>{busy ? $t('Retrying…') : $t('Retry')}</button
+  >
 </div>
 
 <style>

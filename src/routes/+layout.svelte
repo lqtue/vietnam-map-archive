@@ -18,6 +18,7 @@
     trackMeasurementPage,
   } from '$lib/data/measurement';
   import MeasurementConsent from '$lib/features/shared/MeasurementConsent.svelte';
+  import NavProgress from '$lib/ui/NavProgress.svelte';
   import { resolveMeasurementActor } from '$lib/features/shared/measurementLifecycle';
   import {
     openPalette,
@@ -294,6 +295,7 @@
   {/if}
 </svelte:head>
 
+<NavProgress />
 <slot />
 
 <MeasurementConsent

@@ -30,6 +30,8 @@
 
   /** True until the reader narrows the list — see `CatalogUnifiedSearch`. */
   let atRest = true;
+  /* Bound out of the list, for the count in the title line. */
+  let mapCount = 0;
 
   /* The open survey, or null. A row is still a link to the coverage page —
      the drawer is what an unmodified click gets, the same bargain a map row
@@ -43,7 +45,6 @@
   const { supabase, session } = getSupabaseContext();
 
   let role: 'user' | 'mod' | 'admin' = 'user';
-  let searchQuery: string = '';
 
   // Admin edit. The drawer item is the search-result shape (subset of columns);
   // load the full row first so saving can't clobber fields it didn't carry.
@@ -79,6 +80,9 @@
     return [i.count || null, sources, series].filter(Boolean).join(' · ') || '0';
   }
 
+  const formatCount = (n: number, lang: string) =>
+    n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
+
   const CONTRIBUTE_EMAIL = 'vietnammaproject@gmail.com';
   const contributeHref = `mailto:${CONTRIBUTE_EMAIL}?subject=${encodeURIComponent('VMA — map submission')}&body=${encodeURIComponent("Hi VMA,\n\nI'd like to submit a map to the archive.\n\n• Title:\n• Year / period:\n• Location (city / region):\n• Source (URL, institution, or attachment):\n• Anything else we should know:\n\nThanks!")}`;
 
@@ -107,40 +111,13 @@
     <div slot="actions">
       <a class="btn is-lg is-primary" href={contributeHref}>{$t('Submit a map')}</a>
     </div>
+    <!-- The hero is one line on every screen: the title, this, and the link above. -->
+    {#if mapCount}<span class="hero-count"
+        >{$t('{N} maps', { N: formatCount(mapCount, $locale) })}</span
+      >{/if}
   </PageHero>
 
   <main class="content">
-    <label class="sb-search is-page">
-      <svg
-        viewBox="0 0 24 24"
-        width="20"
-        height="20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-      </svg>
-      <input
-        class="sb-search-input"
-        type="search"
-        placeholder={$t('Search by title, creator, year, or description…')}
-        bind:value={searchQuery}
-      />
-      {#if searchQuery}
-        <button
-          type="button"
-          class="sb-search-clear"
-          on:click={() => (searchQuery = '')}
-          aria-label={$t('Clear')}>×</button
-        >
-      {/if}
-    </label>
-
     {#if atRest && (series.length || data.areas.length || data.regions.length || data.institutions.length)}
       <details class="collection-browser">
         <summary>{$locale === 'vi' ? 'Khám phá bộ sưu tập' : 'Browse collections'}</summary>
@@ -202,8 +179,9 @@
     {#key `${data.initialArea}|${data.initialRegion}`}
       <CatalogUnifiedSearch
         bind:this={searchRef}
-        bind:searchQuery
+        findModule
         bind:atRest
+        bind:mapCount
         {seriesChoices}
         {role}
         initialArea={data.initialArea}
@@ -230,9 +208,6 @@
 </div>
 
 <style>
-  /* The search field itself is `.sb-search.is-page` (components/sidebar.css) —
-     the same bar both /explore rails wear, one size up. It was 40 lines of a
-     fourth design here. */
   .content {
     display: flex;
     flex-direction: column;
@@ -276,5 +251,20 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
+  }
+
+  .hero-count {
+    display: inline-flex;
+    color: var(--sb-text-meta);
+    font-size: var(--text-sm);
+  }
+
+  /* Phones. The title block is one line (title, count, the submit link); the find row under the nav
+     is `CatalogUnifiedSearch`'s, so the first result is on the first screen. */
+  @media (max-width: 900px) {
+    .content {
+      gap: 0.6rem;
+      padding: 0 0.75rem 1rem;
+    }
   }
 </style>

@@ -24,7 +24,7 @@
   import type { WorkFactsById } from '$lib/core/sheetWork';
   import { inView } from '$lib/ui/inView';
   import { sliceGroups } from './sliceGroups';
-  import { sheetLabel, seriesShort } from '$lib/features/shared/catalogFilters';
+  import { sheetLabel, seriesShort, holderShort } from '$lib/features/shared/catalogFilters';
 
   export let items: MapListItem[] = [];
   export let compact: boolean = false;
@@ -170,11 +170,19 @@
                     >
                   {/if}
                 </div>
-                {#if sheetOf(item)}
-                  <div class="sub">
-                    {#if sheetOf(item)}<span class="sheet">{sheetOf(item)}</span>{/if}
-                  </div>
-                {/if}
+                <!-- The sheet number, and for a phone the line the hidden columns stood for: year · place · holder. -->
+                <div class="sub">
+                  {#if sheetOf(item)}<span class="sheet">{sheetOf(item)}</span>{/if}<span
+                    class="meta"
+                    >{[
+                      item.year,
+                      area.label === '—' ? '' : area.label,
+                      holderShort(item.holding_institution),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}</span
+                  >
+                </div>
               </td>
               <td class="num">{item.year ?? '—'}</td>
               <td
@@ -261,7 +269,12 @@
   .ct .title-col .sub {
     font-size: 0.8rem;
     color: var(--sb-text-soft);
+  }
+  .ct .title-col .sub:has(.sheet) {
     margin-top: 0.2rem;
+  }
+  .meta {
+    display: none;
   }
   /* `:global` because the header cell is `SortHeader`'s and the table's own
      elements are `DataTable`'s; a column's geometry has to reach both halves of
@@ -318,14 +331,73 @@
   .active-row .title-link {
     text-decoration: underline;
   }
-  @media (max-width: 800px) {
-    .ct :global(th:nth-child(5)),
-    .ct td:nth-child(5) {
+  /* Phones: the table becomes a list. The header and every column but the picture and the title go
+     (the year, place and holder ride in the title's own `.meta` line), the picture is a fixed 56px
+     box so rows do not jump as scans arrive, and the title takes two lines at most. A row is
+     one tap, as before. The cells stay table cells, so a screen reader still reads a table. */
+  @media (max-width: 900px) {
+    .ct :global(thead) {
       display: none;
     }
-    .ct :global(th:nth-child(6)),
-    .ct td:nth-child(6) {
+    .ct :global(tbody tr:not(.group-row) td:not(.thumb-col):not(.title-col)) {
       display: none;
+    }
+    .ct :global(tbody td) {
+      padding: 0.4rem 0.6rem;
+    }
+    /* A fixed box, whatever the table makes of its columns: the picture has a max-width of 100% of
+       a cell that the title is squeezing, and without `none` it would shrink to its border. */
+    .ct :global(.thumb-col) {
+      width: 72px;
+      min-width: 72px;
+      padding: 0.4rem 0 0.4rem 0.6rem;
+    }
+    .ct :global(.thumb-col img),
+    .ct :global(.thumb-col .thumb-empty) {
+      width: 56px;
+      height: 44px;
+      max-width: none;
+    }
+    /* `width: 100%` with `max-width: 0` is the table idiom for "take what the picture leaves and
+       wrap inside it", so a long title cannot widen the table past the screen. */
+    .ct .title-col {
+      width: 100%;
+      max-width: 0;
+    }
+    .ct .title-row {
+      gap: 0.25rem;
+    }
+    .ct .title-link {
+      flex: 1;
+      min-width: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+    .ct .title-col .sub {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    .ct .sheet {
+      flex: none;
+      margin-right: 0;
+    }
+    .meta {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .group-row td {
+      padding: 0.4rem 0.6rem;
     }
   }
 </style>
