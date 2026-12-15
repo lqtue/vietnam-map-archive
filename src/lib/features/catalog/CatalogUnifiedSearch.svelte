@@ -32,6 +32,7 @@
   } from '$lib/features/shared/favoritesStore';
   import { get } from 'svelte/store';
   import { trackMeasurement } from '$lib/data/measurement';
+  import { labelKind, searchSession } from '$lib/features/shared/searchMeasurement';
   import { createCatalogSearch } from '$lib/features/shared/catalogSearch';
   import { inView } from '$lib/ui/inView';
   import SheetStatus from '$lib/features/catalog/SheetStatus.svelte';
@@ -119,6 +120,7 @@
   // Mirror the parent's search box into the engine's query store.
   $: query.set(searchQuery);
 
+  const measured = searchSession('catalog');
   let measurementTimer: ReturnType<typeof setTimeout> | null = null;
   let lastMeasuredSearch = '';
   function scheduleSearchMeasurement() {
@@ -129,6 +131,7 @@
     const hasFilters = Object.values(currentFilters).some((value) => value?.length);
     if (!currentQuery && !hasFilters) {
       lastMeasuredSearch = '';
+      measured.ended();
       return;
     }
     measurementTimer = setTimeout(() => {
@@ -142,12 +145,15 @@
       )
         return;
       lastMeasuredSearch = signature;
-      trackMeasurement('search_completed', {
-        surface: 'catalog',
-        workflow: 'search',
-        result_count: get(results).length,
-        action: 'complete',
-      });
+      // Typed words go through the shared tracker; a filter-only narrowing has no words to count.
+      if (currentQuery) measured.completed(currentQuery, get(results).length + get(labels).length);
+      else
+        trackMeasurement('search_completed', {
+          surface: 'catalog',
+          workflow: 'search',
+          result_count: get(results).length,
+          action: 'complete',
+        });
     }, 500);
   }
 
@@ -221,13 +227,8 @@
     const hasSearch =
       !!get(query).trim() || Object.values(get(selected)).some((value) => value?.length);
     if (!compact && hasSearch) {
-      trackMeasurement('search_result_open', {
-        surface: 'catalog',
-        workflow: 'search',
-        result_kind: 'map',
-        map_id: item?.id,
-        action: 'open',
-      });
+      const rank = get(results).findIndex((r: any) => r.id === item?.id) + 1;
+      measured.opened('map', rank || 1, item?.id);
     }
   }
   function openResult(item: any) {
@@ -378,7 +379,10 @@
     {/if}
   </div>
 
-  <LabelHits hits={$labels} />
+  <LabelHits
+    hits={$labels}
+    on:open={(e) => measured.opened(labelKind(e.detail.category), $labels.indexOf(e.detail) + 1)}
+  />
   {#if $mapsError && $results.length === 0}
     <LoadError
       message={$t('Could not load the catalog.')}

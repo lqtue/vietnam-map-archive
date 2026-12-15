@@ -25,7 +25,7 @@
   import { debounce } from '$lib/core/utils/debounce';
   import { destinationsFor, matchDestinations, type Destination } from './paletteDestinations';
   import { placeHref } from '$lib/core/utils/placeKey';
-  import { trackMeasurement } from '$lib/data/measurement';
+  import { labelKind, searchSession } from '$lib/features/shared/searchMeasurement';
 
   /** Role of the signed-in visitor, or null. Gates which pages are offered. */
   export let role: string | null = null;
@@ -55,7 +55,14 @@
     | { kind: 'page'; href: string; title: string; sub: string }
     | { kind: 'map'; href: string; title: string; sub: string; mapId: string }
     | { kind: 'place'; href: string; title: string; sub: string }
-    | { kind: 'label'; href: string; title: string; sub: string; lettering: string };
+    | {
+        kind: 'label';
+        href: string;
+        title: string;
+        sub: string;
+        lettering: string;
+        category: string | null;
+      };
 
   const GROUPS: { kind: Row['kind']; heading: string }[] = [
     { kind: 'page', heading: 'Go to' },
@@ -116,6 +123,7 @@
       // A close spelling, not the words typed (`$lib/core/search/labelMatch`); listed last.
       sub: `${l.near ? `${$t('Close spelling')} · ` : ''}${l.map_name ?? 'On a map'}`,
       lettering: letteringClass(l.category),
+      category: l.category,
     })),
   ];
 
@@ -142,18 +150,15 @@
     searchError = '';
   }
 
+  const measured = searchSession('palette');
   function recordSearchCompleted(a: Answer, q: string) {
     if (!q.trim() || query.trim() !== q.trim()) return;
-    trackMeasurement('search_completed', {
-      surface: 'palette',
-      workflow: 'search',
-      result_count: a.maps.length + a.places.length + a.labels.length + pages.length,
-      action: 'complete',
-    });
+    measured.completed(q, a.maps.length + a.places.length + a.labels.length + pages.length);
   }
 
   const search = debounce(async (q: string) => {
     if (!q.trim()) {
+      measured.ended();
       searchCtrl?.abort();
       searchCtrl = null;
       maps = [];
@@ -237,6 +242,7 @@
 
   /** Close and hand focus back to whatever opened us. */
   function dismiss() {
+    measured.ended();
     closePalette();
     opener?.focus?.();
     opener = null;
@@ -244,15 +250,12 @@
 
   function choose(row: Row | undefined) {
     if (!row) return;
-    if (row.kind === 'map' || row.kind === 'place') {
-      trackMeasurement('search_result_open', {
-        surface: 'palette',
-        workflow: 'search',
-        result_kind: row.kind,
-        ...(row.kind === 'map' ? { map_id: row.mapId } : {}),
-        action: 'open',
-      });
-    }
+    measured.opened(
+      row.kind === 'label' ? labelKind(row.category) : row.kind,
+      rows.indexOf(row) + 1,
+      row.kind === 'map' ? row.mapId : undefined
+    );
+    measured.ended();
     // Navigating away is its own focus change, so don't restore the opener here.
     closePalette();
     opener = null;
@@ -376,7 +379,10 @@
           {#if loading}
             {$t('Searching…')}
           {:else if query.trim()}
-            {`Nothing matches “${query.trim()}”.`}
+            {`${$t('Nothing matches')} “${query.trim()}”.`}
+            <span class="cp-hint"
+              >{$t('Try another spelling, a year such as 1882, or a province.')}</span
+            >
           {:else}
             {$t('Type to search.')}
           {/if}
@@ -575,6 +581,11 @@
     text-align: center;
     font-size: 0.85rem;
     opacity: 0.6;
+  }
+  .cp-hint {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-gray-500);
   }
   .cp-error {
     padding: 0.5rem 0.75rem;

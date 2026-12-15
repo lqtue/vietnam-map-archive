@@ -269,3 +269,42 @@ test('preview hosts and invalid property IDs cannot load the tracker even with c
     teardownMeasurement();
   }
 });
+
+test('search sessions count results, the opened rank and a left search, never the words', async () => {
+  const { searchSession } = await import('../src/lib/features/shared/searchMeasurement');
+  const { adapter } = setup({ granted: true });
+  trackMeasurementPage('/explore');
+  const s = searchSession('palette');
+
+  s.completed('Rue Catinat', 7);
+  s.completed('Rue Catinat ', 7); // same settled query: not counted twice
+  s.opened('street', 3);
+  s.ended(); // opened, so not abandoned
+  s.completed('Hanoi', 4);
+  s.ended(); // left with results
+  s.completed('xyzqq', 0);
+  s.ended(); // nothing to open: not abandoned
+
+  const sent = adapter.events.filter((e) => e.event.startsWith('search'));
+  expect(sent.map((e) => e.event)).toEqual([
+    'search_completed',
+    'search_result_open',
+    'search_completed',
+    'search_abandoned',
+    'search_completed',
+  ]);
+  expect(sent[0].params).toMatchObject({ surface: 'palette', result_count: 7, query_words: 2 });
+  expect(sent[1].params).toMatchObject({ result_kind: 'street', result_rank: 3, result_count: 7 });
+  expect(sent[3].params).toMatchObject({ action: 'dismiss', result_count: 4 });
+  expect(sent[4].params).toMatchObject({ result_count: 0 });
+  expect(JSON.stringify(sent)).not.toMatch(/Catinat|Hanoi|xyzqq/);
+  teardownMeasurement();
+});
+
+test('search counts are capped and only whole numbers pass', () => {
+  expect(sanitizeMeasurementParams({ result_rank: 500, query_words: 99 })).toEqual({
+    result_rank: 100,
+    query_words: 20,
+  });
+  expect(sanitizeMeasurementParams({ result_rank: 0, query_words: 1.5 })).toEqual({});
+});

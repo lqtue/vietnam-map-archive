@@ -85,6 +85,9 @@ export const vi: Record<string, string> = {
   'Type to search.': 'Nhập để tìm kiếm.',
   'On the map': 'Trên bản đồ',
   'Close spellings': 'Cách viết gần giống',
+  'Nothing matches': 'Không có kết quả cho',
+  'Try another spelling, a year such as 1882, or a province.':
+    'Thử cách viết khác, một năm như 1882, hoặc tên tỉnh.',
   'Close spelling': 'Cách viết gần giống',
   'Show all {N}': 'Xem tất cả {N}',
   'Show fewer': 'Thu gọn',

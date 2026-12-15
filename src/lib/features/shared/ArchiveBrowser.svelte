@@ -28,8 +28,9 @@
   import LabelHits from '$lib/features/shared/LabelHits.svelte';
   import ArchiveFilters from './ArchiveFilters.svelte';
   import ArchiveMapRows from './ArchiveMapRows.svelte';
+  import { labelKind, searchSession, type SearchSurface } from './searchMeasurement';
 
-  const dispatch = createEventDispatcher<{ pickLabel: LabelHit }>();
+  const dispatch = createEventDispatcher<{ pickLabel: LabelHit; pick: any }>();
 
   /** Oldest → newest comparator, supplied by the parent so both modes sort alike. */
   export let sortRows: (a: any, b: any) => number;
@@ -56,6 +57,8 @@
   export let waiting = false;
   /** The phone's panes: the count takes the one caption style and rows drop the table header. */
   export let phone = false;
+  /** Measure searches made in this list as this box (`searchMeasurement`). Null: not measured. */
+  export let measureAs: SearchSurface | null = null;
 
   const engine = search ?? createCatalogSearch({ requireGeoref });
   const { results, loading, labels, total, mapsError } = engine;
@@ -63,7 +66,25 @@
   const hasNext = engine.pagination?.hasNext ?? writable(false);
   // Idempotent: a shared engine has already been started by its owner.
   onMount(() => engine.start());
+  const measured = measureAs ? searchSession(measureAs) : null;
+  const { query: typed } = engine;
+  // Once per settled query; an emptied box ends the search.
+  $: if (measured && !$loading) {
+    if ($typed.trim())
+      measured.completed($typed, shownRows.length + (showLabels ? $labels.length : 0));
+    else measured.ended();
+  }
+  function pickRow(e: CustomEvent<any>) {
+    const rank = shownRows.findIndex((r) => r.id === e.detail?.id) + 1;
+    if (rank) measured?.opened('map', rank, e.detail?.id);
+    dispatch('pick', e.detail);
+  }
+  function pickLabel(hit: LabelHit) {
+    measured?.opened(labelKind(hit.category), $labels.indexOf(hit) + 1);
+    dispatch('pickLabel', hit);
+  }
   onDestroy(() => {
+    measured?.ended();
     if (!search) engine.destroy?.();
   });
 
@@ -87,7 +108,7 @@
 </div>
 
 {#if showLabels}
-  <LabelHits hits={$labels} mode="pick" on:pick={(e) => dispatch('pickLabel', e.detail)} />
+  <LabelHits hits={$labels} mode="pick" on:pick={(e) => pickLabel(e.detail)} />
 {/if}
 
 {#if $mapsError}
@@ -99,7 +120,7 @@
     {phone}
     {activeIds}
     {badges}
-    on:pick
+    on:pick={pickRow}
     on:remove
   />
 {:else if $loading || waiting}

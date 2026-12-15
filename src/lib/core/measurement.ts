@@ -5,6 +5,8 @@ export const MEASUREMENT_EVENTS = [
   'map_open',
   'search_completed',
   'search_result_open',
+  /** A search that ended (box closed or cleared) with no result opened. */
+  'search_abandoned',
   'contribution_open',
   'draft_started',
   'save_success',
@@ -30,7 +32,7 @@ const ALLOWED_VALUES: Record<string, readonly string[]> = {
     'donation',
     'studio',
   ],
-  result_kind: ['map', 'place', 'street', 'building', 'institution', 'hydrology', 'other'],
+  result_kind: ['map', 'place', 'street', 'building', 'institution', 'hydrology', 'other', 'page'],
   action: ['open', 'save', 'submit', 'export', 'dismiss', 'complete'],
   mode: ['browse', 'studio', 'story', 'inspect', 'prepare', 'text', 'shapes', 'legend', 'walk'],
   result: ['success', 'failure'],
@@ -46,6 +48,8 @@ const ALLOWED_KEYS = new Set([
   'result',
   'actor',
   'result_count',
+  'result_rank',
+  'query_words',
   'map_id',
 ]);
 
@@ -71,6 +75,13 @@ export function sanitizeMeasurementParams(input?: Record<string, unknown>): Meas
       if (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 100_000) {
         output[key] = value;
       }
+      continue;
+    }
+    // Where the opened result stood in the list (1 = first), and how many words were typed. Counts
+    // only: the words themselves never leave the browser. Capped so neither can carry an id.
+    if (key === 'result_rank' || key === 'query_words') {
+      if (typeof value === 'number' && Number.isInteger(value) && value >= 1)
+        output[key] = Math.min(value, key === 'result_rank' ? 100 : 20);
       continue;
     }
     const allowed = ALLOWED_VALUES[key];

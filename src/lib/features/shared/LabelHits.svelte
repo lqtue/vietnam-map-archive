@@ -30,7 +30,8 @@
   /** Rows drawn before the "Show all" line. */
   export let max = 5;
 
-  const dispatch = createEventDispatcher<{ pick: LabelHit }>();
+  /** `open` fires as a link row is followed, so a caller can measure it; `pick` replaces the link. */
+  const dispatch = createEventDispatcher<{ pick: LabelHit; open: LabelHit }>();
 
   let expanded = false;
   // A new result set collapses again — the reader expanded *that* search, and
@@ -67,7 +68,7 @@
             class="hit"
             type={mode === 'pick' ? 'button' : undefined}
             href={mode === 'pick' ? undefined : href(h)}
-            on:click={mode === 'pick' ? () => dispatch('pick', h) : undefined}
+            on:click={() => dispatch(mode === 'pick' ? 'pick' : 'open', h)}
           >
             <span class="dot" style:background={CAT_COLORS[h.category] ?? CAT_COLORS.other}></span>
             <span class="text {letteringClass(h.category)}">{h.text}</span>
