@@ -199,6 +199,42 @@
     const away = new Set(sheetsOffView(_camera, layers));
     return layers.find((o) => o.visible && !away.has(o.ref.mapId)) ?? null;
   }
+  // The droplet fades the top layer the reader sees, sheet **or series**: it used to look at sheets
+  // only, so with a series on the map it faded nothing, or a sheet hidden under the series.
+  $: shownLayer = visibleLayer($layersStore.overlays, $mapStore);
+  function visibleLayer(layers: typeof $layersStore.overlays, _camera: unknown) {
+    const away = new Set(sheetsOffView(_camera, layers.filter(isSheetLayer)));
+    const ext = viewExtent();
+    return (
+      layers.find((o) =>
+        !o.visible
+          ? false
+          : o.ref.kind === 'series'
+            ? !ext || intersects(o.ref.bounds, ext)
+            : !away.has(o.ref.mapId)
+      ) ?? null
+    );
+  }
+  function viewExtent(): [number, number, number, number] | null {
+    const view = shellMap?.getView();
+    const size = shellMap?.getSize();
+    if (!view || !size) return null;
+    return transformExtent(view.calculateExtent(size), view.getProjection(), 'EPSG:4326') as [
+      number,
+      number,
+      number,
+      number,
+    ];
+  }
+  $: shownLayerName =
+    shownLayer?.ref.kind === 'series'
+      ? shownLayer.ref.name
+      : shownLayer
+        ? (() => {
+            const m = mapList.find((x) => x.id === shownLayer?.ref.mapId);
+            return m ? [m.year, displayName(m)].filter(Boolean).join(' ') : '';
+          })()
+        : '';
   $: shownSheetMap = shownSheet
     ? (mapList.find((m) => m.id === shownSheet?.ref.mapId) ?? null)
     : null;
@@ -1575,13 +1611,11 @@
 
   <!-- Phone: the top sheet's opacity, hidden under an open pane. Locating lives on
        the "Your location" tile of the quick-actions sheet. -->
-  {#if isMobile && sheetOverlays.length && openDrawer === 'none' && !dualPaneActive}
+  {#if isMobile && $layersStore.overlays.length && openDrawer === 'none' && !dualPaneActive}
     <ExploreOpacityButton
-      layerId={shownSheet?.id ?? null}
-      opacity={shownSheet?.opacity ?? 1}
-      name={shownSheetMap
-        ? [shownSheetMap.year, displayName(shownSheetMap)].filter(Boolean).join(' ')
-        : ''}
+      layerId={shownLayer?.id ?? null}
+      opacity={shownLayer?.opacity ?? 1}
+      name={shownLayerName}
       on:note={(e) => noteOpacity(e.detail)}
     />
   {/if}
