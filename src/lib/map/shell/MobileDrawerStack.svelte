@@ -303,6 +303,8 @@
   .drawer-stack.is-quick.open .drawer-body,
   .drawer-stack.is-quick.open.is-expanded .drawer-body {
     max-height: 70dvh;
+    box-sizing: border-box;
+    padding-bottom: var(--measurement-bar-h, 0px);
   }
   .drawer-stack.open.is-picking .drawer-body {
     max-height: 24vh;
@@ -403,7 +405,8 @@
     -webkit-overflow-scrolling: touch;
     background: var(--color-bg);
     border-top: var(--border-hair);
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    /* The consent bar sits over the foot until it is answered: leave it room, so the last row can be reached. */
+    padding: var(--space-2) var(--space-3) calc(var(--space-3) + var(--measurement-bar-h, 0px));
   }
   .quick-title {
     margin: var(--space-2) 0 var(--space-1);

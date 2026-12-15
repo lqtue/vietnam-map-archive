@@ -267,14 +267,6 @@
     };
     window.addEventListener('storage', onMeasurementStorage);
 
-    // Service worker, for offline caching. Fire and forget: a registration
-    // failure is a console line, never a broken page.
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .catch((e) => console.error('Service worker registration failed:', e));
-    }
-
     return () => {
       subscription.unsubscribe();
       window.removeEventListener('storage', onMeasurementStorage);
