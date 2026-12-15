@@ -120,6 +120,8 @@
   }
   .if-desc {
     margin: 0.6rem 0 0;
+    /* A blank line in a description sets a note apart (a position warning, a caveat). */
+    white-space: pre-line;
     font-size: 0.76rem;
     line-height: 1.45;
     color: var(--sb-text-meta);

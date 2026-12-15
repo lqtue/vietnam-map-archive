@@ -40,6 +40,13 @@
   /** Desktop split: the left bar stays in the left half, so it does not run under the right one. */
   export let half: 'left' | 'right' | null = null;
 
+  /* A sheet known or suspected to be far out of place says so in its description (15 Dec 2026). The pill
+     marks it, so a reader on the map need not open the details to find out. */
+  $: warned = !!map?.dc_description?.includes('Position warning:');
+  $: detailsLabel = map
+    ? `${warned ? `${$t('Position warning')}. ` : ''}${$t('Details of this sheet')}: ${map.name}`
+    : '';
+
   /** The full name, for labels a screen reader or a hover reads; the short one is only the pill. */
   const label = (m: MapListItem | null) => (m ? [m.year, m.name].filter(Boolean).join(' ') : '');
 </script>
@@ -87,10 +94,11 @@
       <button
         type="button"
         class="name"
-        title={`${$t('Details of this sheet')}: ${map.name}`}
-        aria-label={`${$t('Details of this sheet')}: ${map.name}`}
+        title={detailsLabel}
+        aria-label={detailsLabel}
         on:click={() => dispatch('details')}
       >
+        {#if warned}<span class="warn" aria-hidden="true">⚠</span>{/if}
         {#if map.year != null}<span class="year">{map.year}</span>{/if}
         <span class="title">{displayName(map)}</span>
       </button>
@@ -194,6 +202,11 @@
     font-weight: var(--font-extrabold);
     color: var(--sb-accent);
     font-variant-numeric: tabular-nums;
+  }
+  .warn {
+    flex: none;
+    font-size: var(--text-sm);
+    line-height: 1;
   }
   .title {
     min-width: 0;
