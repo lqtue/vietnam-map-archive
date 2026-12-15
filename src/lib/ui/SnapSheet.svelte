@@ -145,7 +145,8 @@
   .sheet-body {
     flex: 1;
     overflow-y: auto;
-    padding: 0.85rem 1rem calc(env(safe-area-inset-bottom) + 1rem);
+    /* Room for the consent bar while it is up (MeasurementConsent sets the height). */
+    padding: 0.85rem 1rem calc(env(safe-area-inset-bottom) + 1rem + var(--measurement-bar-h, 0px));
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
