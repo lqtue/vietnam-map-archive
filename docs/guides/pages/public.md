@@ -251,7 +251,7 @@ Files: `src/routes/(editorial)/+layout.svelte` (25); root `src/routes/+layout.sv
 - **Requirements:**
   - Mount nav and footer once; a page never renders them.
   - Pass `session` and `role` to `NavBar` (`ui/` may not import `data/`).
-  - Root layout adds canonical and hreflang for every page, the command palette, the consent banner, the `/` and `⌘K` shortcut, the service worker, and measurement.
+  - Root layout adds canonical and hreflang for every page, the command palette, the consent banner, the `/` and `⌘K` shortcut, and measurement.
 - **Layout:** `NavBar` → `<slot />` → `EditorialFooter`; palette and consent banner are mounted by the root layout after the slot.
 - **Interaction:** `/` opens the palette unless the target is an input; `⌘K`/`Ctrl K` always. `data-hydrated` is set on `<html>` after mount for tests.
 - **i18n · a11y · mobile:** locale is set synchronously from `data.locale` (`$: locale.set`); `<html lang>` is filled by `hooks.server.ts`. No skip-to-content link anywhere in the shell.

@@ -50,7 +50,7 @@
     </header>
     <figure class="tile hero-pic span-5">
       <img
-        src="/images/about/1959-on-today.webp"
+        src="/images/about/1959-on-today.webp?v=2"
         width="1000"
         height="1017"
         alt="The 1959 plan of Saigon laid over today’s map; the Saigon River runs on past the edge of the sheet."
