@@ -1,4 +1,7 @@
 import { canonicalMapType } from '$lib/core/mapTaxonomy';
+import { SHEET_NUMBER, toTsQuery } from '$lib/core/search/query';
+import { rankMaps } from '$lib/core/search/rank';
+import { judgeLabels } from '$lib/core/search/labelMatch';
 // Unified search across `maps` and (admin-only) `scout_candidates`.
 // Powers the upgraded /catalog search bar + facet rail.
 //
@@ -75,6 +78,8 @@ export interface LabelHit {
   lat: number | null;
   /** Further sheets carrying this same name, collapsed into this row. */
   other_sheets: number;
+  /** A close spelling, not the words asked for (`$lib/core/search/labelMatch`). */
+  near: boolean;
 }
 
 /**
@@ -121,14 +126,10 @@ function csvParam(v: string | null): string[] {
 }
 
 /**
- * The query as a prefix tsquery: `192` → `192:*`, which is what finds 1920–1929
- * (the year is a token of `search_vector`), and `hano` finds Hanoi. `plain`
- * matched whole tokens only, so a half-typed word or year found nothing. A
- * decade written `1920s` folds to its prefix. Tokens are letters and digits
- * only, so nothing here can be tsquery syntax. Null when there is nothing to
- * match (a query of pure punctuation).
+ * The scout queue's own index (`scout_candidates.search_vector`, mig 046) keeps its accents, so it
+ * takes the query as typed, lowercased, every word a prefix — not the folded map rule.
  */
-function prefixQuery(q: string): string | null {
+function accentedPrefixQuery(q: string): string | null {
   const tokens = q
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
@@ -225,7 +226,10 @@ async function answer(
     // The select string is read *literally* by PostgREST's types, so a ternary
     // inside `select()` resolves to a ParserError. Pick the string first.
     const columns: string = slim ? SLIM_MAP_COLUMNS : FULL_MAP_COLUMNS;
-    const tsq = prefixQuery(q);
+    // Folded, with other spellings of the same place (`$lib/core/search/query`), against the
+    // accent-free index Explore searches (mig 126). `search_vector` keeps its accents, so "Lang
+    // Son" missed every sheet spelled "Lạng Sơn" there and the reverse.
+    const tsq = toTsQuery(q);
     // A builder is mutable — `.range()` rewrites its own URL — so two pages in flight need two
     // builders, not one shared. A shared one answered with whichever range was set last.
     const build = () => {
@@ -236,8 +240,8 @@ async function answer(
       }
       // A sheet number ("5929-3") is not in `search_vector`, so it matches the sheet_number the series
       // rows carry. The dash form only: a bare four digits is also a year. Digits only, so no filter syntax.
-      if (/^\d{4}-\d$/.test(q)) qMaps = qMaps.eq('sheet_number', q);
-      else if (tsq) qMaps = qMaps.textSearch('search_vector', tsq, { config: 'simple' });
+      if (SHEET_NUMBER.test(q)) qMaps = qMaps.eq('sheet_number', q);
+      else if (tsq) qMaps = qMaps.filter('explore_search_vector', 'fts(simple)', tsq);
       return qMaps;
     };
     // Slim callers get no facets, so there is nothing to tally the broad set
@@ -246,7 +250,8 @@ async function answer(
     // `.limit(2000)` was silently cut to PostgREST's 1,000 with no order, so once the archive passed
     // 1,000 rows every facet and filter ran over an arbitrary subset (L7014 showed 172 of 510).
     const { data, error: err } =
-      slim && !area.length && !region.length
+      // With a query the matches are ranked here (`rankMaps`), so all of them are read first.
+      slim && !q && !area.length && !region.length
         ? await build().limit(Math.min(limit + offset, MAX_LIMIT))
         : await readAllParallel((from, to) => build().order('id').range(from, to));
     if (err) dbError(err, 'Map search failed');
@@ -264,7 +269,7 @@ async function answer(
         'id,title,creator,publisher,date,year,holding_institution,collection,source,external_id,source_url,manifest_url,thumbnail,score,category,status:review_status,rights,language'
       )
       .neq('review_status', 'ingested'); // ingested rows already show up under maps
-    const tsq = prefixQuery(q);
+    const tsq = accentedPrefixQuery(q);
     if (tsq) qScout = qScout.textSearch('search_vector', tsq, { config: 'simple' });
     const { data, error: err } = await readAll((from, to) => qScout.order('id').range(from, to));
     if (err) dbError(err, 'Scout search failed');
@@ -318,12 +323,36 @@ async function answer(
   const loadLabels = async (): Promise<LabelHit[]> => {
     const labels: LabelHit[] = [];
     if (!includeLabels) return labels;
-    const { data: hits, error: err } = await supabase.rpc('search_labels', {
+    // Three times what is shown: `judgeLabels` drops near spellings and lone fragments, and the
+    // rows left should still fill the list.
+    const wanted = slim ? SLIM_LABEL_LIMIT : LABEL_LIMIT;
+    const { data: raw, error: err } = await supabase.rpc('search_labels', {
       p_q: q,
       p_public_only: role !== 'admin' && role !== 'mod',
-      p_limit: slim ? SLIM_LABEL_LIMIT : LABEL_LIMIT,
+      p_limit: Math.min(wanted * 3, 200),
     });
     if (err) dbError(err, 'Label search failed');
+    // A row a person approved comes before an unchecked one of the same kind.
+    const approved = new Set<string>();
+    if (raw?.length) {
+      const { data: reviewed } = await supabase
+        .from('ocr_labels')
+        .select('id')
+        .in(
+          'id',
+          raw.map((h) => h.id)
+        )
+        .eq('review_status', 'validated');
+      for (const r of reviewed ?? []) approved.add(r.id);
+    }
+    const judged = judgeLabels(
+      raw ?? [],
+      q,
+      (h) => h.label,
+      (h) => approved.has(h.id)
+    ).slice(0, wanted);
+    const near = new Set(judged.filter((j) => !j.exact).map((j) => j.hit.id));
+    const hits = judged.map((j) => j.hit);
 
     const mapIds = [...new Set((hits ?? []).map((h) => h.map_id))];
     if (mapIds.length) {
@@ -384,6 +413,7 @@ async function answer(
           lng,
           lat,
           other_sheets: 0,
+          near: near.has(h.id),
         });
       }
     }
@@ -525,8 +555,12 @@ async function answer(
     (r) => passScoutSource(r) && passCategory(r) && passScoutInstitution(r) && passScoutPeriod(r)
   );
 
-  // Stable ordering: when q is present, supabase preserves rank order; otherwise by year then name.
-  if (!q) {
+  // With a query, best match first (`$lib/core/search/rank`): PostgREST returns full-text
+  // matches in the order it reads them (by id here), not by relevance. Without one, by year then name.
+  if (q) {
+    const ranked = rankMaps(filteredMaps as { name?: unknown }[], q);
+    filteredMaps.splice(0, filteredMaps.length, ...(ranked as typeof filteredMaps));
+  } else {
     filteredMaps.sort((a, b) => {
       const ay = (a.year as number) ?? 9999,
         by = (b.year as number) ?? 9999;

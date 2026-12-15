@@ -5,7 +5,11 @@ const params = (values: Record<string, string> = {}, staff = false) =>
   exploreMapsParameters(new URLSearchParams(values), staff);
 
 test('Explore folds accents and tokenizes safely without accepting tsquery operators', () => {
-  expect(params({ q: 'Huế Đà Nẵng | !' }).p_query).toBe('hue:* & da:* & nang:*');
+  // The typed `|` and `!` are gone; the ORs are the shared rule's other spellings
+  // (`$lib/core/search/query`), not the reader's operators.
+  expect(params({ q: 'Huế Đà Nẵng | !' }).p_query).toBe(
+    '(hue:* & (da:* <-> nang:*)) | (hue:* & danang:*) | (hue:* & tourane:*)'
+  );
   expect(params({ q: '6330-4' }).p_query).toBe('6330-4');
   expect(params({ q: '1960s' }).p_query).toBe('196:*');
   expect(params({ filters: '{"type":["plan"]}' }).p_filters.type).toEqual(['city_plan']);

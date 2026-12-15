@@ -1,0 +1,82 @@
+{
+  "about": "Fixed search test (scripts/search-eval.mjs). `maps`: each group is one place or term under every spelling a reader might type. A map is expected when its name, original title, short name, location or province fields, folded and with spaces removed, contain any of `match`. That is a name-based standard, set before the fixes: it says which maps a search should find, not that every other hit is wrong. `labels`: words printed on the city plans; a returned row counts as on target when its folded text contains the word.",
+  "maps": [
+    { "id": "saigon", "queries": ["Saigon", "Sài Gòn", "Sai Gon", "Saïgon"], "match": ["saigon"] },
+    {
+      "id": "hcmc",
+      "queries": ["Hồ Chí Minh", "Ho Chi Minh", "Ho Chi Minh City", "TP HCM"],
+      "match": ["hochiminh"]
+    },
+    { "id": "hanoi", "queries": ["Hanoi", "Hà Nội", "Ha Noi", "Hanoï"], "match": ["hanoi"] },
+    { "id": "hue", "queries": ["Huế", "Hue"], "match": ["hue"], "word": true },
+    {
+      "id": "danang",
+      "queries": ["Đà Nẵng", "Da Nang", "Danang", "Tourane"],
+      "match": ["danang", "tourane"]
+    },
+    { "id": "cholon", "queries": ["Chợ Lớn", "Cho Lon", "Cholon"], "match": ["cholon"] },
+    { "id": "giadinh", "queries": ["Gia Định", "Gia Dinh"], "match": ["giadinh"] },
+    { "id": "bienhoa", "queries": ["Biên Hòa", "Bien Hoa"], "match": ["bienhoa"] },
+    { "id": "haiphong", "queries": ["Hải Phòng", "Hai Phong", "Haiphong"], "match": ["haiphong"] },
+    { "id": "dalat", "queries": ["Đà Lạt", "Da Lat", "Dalat"], "match": ["dalat"] },
+    {
+      "id": "vungtau",
+      "queries": ["Vũng Tàu", "Vung Tau", "Cap Saint-Jacques"],
+      "match": ["vungtau", "capsaintjacques", "capstjacques"]
+    },
+    { "id": "mytho", "queries": ["Mỹ Tho", "My Tho"], "match": ["mytho"] },
+    { "id": "cantho", "queries": ["Cần Thơ", "Can Tho"], "match": ["cantho"] },
+    { "id": "phuquoc", "queries": ["Phú Quốc", "Phu Quoc"], "match": ["phuquoc"] },
+    { "id": "langson", "queries": ["Lạng Sơn", "Lang Son"], "match": ["langson"] },
+    { "id": "caobang", "queries": ["Cao Bằng", "Cao Bang"], "match": ["caobang"] },
+    {
+      "id": "dienbienphu",
+      "queries": ["Điện Biên Phủ", "Dien Bien Phu"],
+      "match": ["dienbienphu"]
+    },
+    { "id": "quinhon", "queries": ["Quy Nhơn", "Qui Nhon"], "match": ["quinhon", "quynhon"] },
+    {
+      "id": "banmethuot",
+      "queries": ["Buôn Ma Thuột", "Ban Me Thuot"],
+      "match": ["buonmathuot", "banmethuot"]
+    },
+    { "id": "kontum", "queries": ["Kontum", "Kon Tum"], "match": ["kontum"] },
+    { "id": "thuduc", "queries": ["Thủ Đức", "Thu Duc"], "match": ["thuduc"] },
+    { "id": "nhatrang", "queries": ["Nha Trang"], "match": ["nhatrang"] },
+    {
+      "id": "cochinchina",
+      "queries": ["Cochinchine", "Cochinchina", "Nam Kỳ"],
+      "match": ["cochinchine", "namky"]
+    },
+    {
+      "id": "indochina",
+      "queries": ["Indochine", "Indochina", "Đông Dương"],
+      "match": ["indochine", "dongduong"]
+    },
+    { "id": "tonkin", "queries": ["Tonkin", "Bắc Kỳ"], "match": ["tonkin", "backy"] },
+    { "id": "annam", "queries": ["Annam", "Trung Kỳ"], "match": ["annam", "trungky"] },
+    { "id": "mekong", "queries": ["Mekong", "Cửu Long"], "match": ["mekong", "cuulong"] }
+  ],
+  "labels": [
+    "Catinat",
+    "Norodom",
+    "Charner",
+    "Chasseloup",
+    "Mac Mahon",
+    "Arroyo Chinois",
+    "Khánh Hội",
+    "Bến Nghé",
+    "Thị Nghè",
+    "Tân Định",
+    "Da Kao",
+    "Cầu Ông Lãnh",
+    "Marché",
+    "Cathédrale",
+    "Hoàn Kiếm",
+    "Hàng Đậu",
+    "Canal",
+    "Pagode",
+    "Église",
+    "Bến Thành"
+  ]
+}

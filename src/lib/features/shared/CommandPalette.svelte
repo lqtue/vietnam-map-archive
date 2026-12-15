@@ -47,6 +47,8 @@
     category: string | null;
     lng: number | null;
     lat: number | null;
+    /** A close spelling rather than the words typed. */
+    near?: boolean;
   };
 
   type Row =
@@ -111,7 +113,8 @@
           ? `/explore?map=${l.map_id}&at=${l.lng.toFixed(6)},${l.lat.toFixed(6)}`
           : `/explore?map=${l.map_id}`,
       title: l.text,
-      sub: l.map_name ?? 'On a map',
+      // A close spelling, not the words typed (`$lib/core/search/labelMatch`); listed last.
+      sub: `${l.near ? `${$t('Close spelling')} · ` : ''}${l.map_name ?? 'On a map'}`,
       lettering: letteringClass(l.category),
     })),
   ];

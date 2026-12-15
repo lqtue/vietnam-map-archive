@@ -51,6 +51,8 @@ export interface LabelHit {
   lat: number | null;
   /** Further sheets carrying the same name, collapsed into this row by /api/search. */
   other_sheets: number;
+  /** A close spelling rather than the words asked for; listed after the exact ones. */
+  near?: boolean;
 }
 
 export interface CatalogSearchController {
