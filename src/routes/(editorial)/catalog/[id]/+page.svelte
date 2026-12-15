@@ -10,7 +10,7 @@
   import { t } from '$lib/core/i18n';
   import { institutionHref } from '$lib/data/maps/institutionRegistry';
   import { coverageAreas } from '$lib/core/catalogAreas';
-  import { CATALOG_REGIONS, geographicRegions } from '$lib/core/catalogRegions';
+  import { CATALOG_REGIONS, geographicRegions, isAbroad } from '$lib/core/catalogRegions';
   import PageHero from '$lib/ui/PageHero.svelte';
   import { onMount } from 'svelte';
   import {
@@ -116,7 +116,9 @@
           ? coverageAreas(map).map((name) => ({
               '@type': 'Place',
               name,
-              description: 'Estimated map coverage, using province boundaries before July 2025',
+              description: isAbroad(name)
+                ? 'Estimated map coverage, using present-day province boundaries'
+                : 'Estimated map coverage, using province boundaries before July 2025',
             }))
           : undefined,
         isPartOf: {
@@ -177,7 +179,13 @@
       ['Shelfmark', m.shelfmark],
       ['Rights', m.rights],
       ['Collection', m.collection],
-      ['Provinces / cities (before July 2025)', coverageAreas(m).join(', ')],
+      [
+        'Provinces / cities (before July 2025)',
+        coverageAreas(m)
+          .filter((a) => !isAbroad(a))
+          .join(', '),
+      ],
+      ['Provinces abroad', coverageAreas(m).filter(isAbroad).join('; ')],
       [
         'Geographic regions',
         geographicRegions(m)

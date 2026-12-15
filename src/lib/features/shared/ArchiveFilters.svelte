@@ -19,7 +19,7 @@
 <script lang="ts">
   import { mapTypeLabel } from '$lib/core/mapTaxonomy';
   import { t, locale } from '$lib/core/i18n';
-  import { CATALOG_REGIONS } from '$lib/core/catalogRegions';
+  import { CATALOG_REGIONS, areaLabel, isAbroad } from '$lib/core/catalogRegions';
   import Tabs from '$lib/ui/Tabs.svelte';
   import type { CatalogSearchController } from '$lib/features/shared/catalogSearch';
   import FilterBar from './FilterBar.svelte';
@@ -120,7 +120,9 @@
           },
         ]
       : []),
-    ...($selected.area?.[0] ? [{ key: 'area', facet: 'Place', label: $selected.area[0] }] : []),
+    ...($selected.area?.[0]
+      ? [{ key: 'area', facet: 'Place', label: areaLabel($selected.area[0], $locale) }]
+      : []),
     ...($selected.region?.[0]
       ? [
           {
@@ -178,6 +180,12 @@
   /** Facets with nothing chosen yet are the only ones the menu offers. */
   $: showWhat = !$selected.series_key?.length && !$selected.type?.length;
   $: showWhere = !$selected.region?.length && !$selected.area?.length;
+  // Vietnam's regions and provinces first; the neighbouring countries and their provinces apart.
+  $: shownRegions = CATALOG_REGIONS.filter((region) => $regionChoices.includes(region.key));
+  $: homeRegions = shownRegions.filter((region) => !('country' in region));
+  $: countries = shownRegions.filter((region) => 'country' in region);
+  $: homeAreas = $areaChoices.filter((a) => !isAbroad(a));
+  $: abroadAreas = $areaChoices.filter(isAbroad);
   $: showInstitution = !$selected.institution?.length;
   $: showMenu =
     (showWhat && (seriesOpts.length > 1 || (staff && $typeChoices.length > 0))) ||
@@ -274,19 +282,33 @@
                 )}
               >
                 <option value="">{$t('Anywhere')}</option>
-                {#if $regionChoices.length}
+                {#if homeRegions.length}
                   <optgroup label={$t('Regions')}>
-                    {#each CATALOG_REGIONS.filter( (region) => $regionChoices.includes(region.key) ) as region (region.key)}
+                    {#each homeRegions as region (region.key)}
                       <option value={`region:${region.key}`}>{region[$locale]}</option>
                     {/each}
                   </optgroup>
                 {/if}
-                {#if $areaChoices.length}
+                {#if countries.length}
+                  <optgroup label={$t('Neighbouring countries')}>
+                    {#each countries as region (region.key)}
+                      <option value={`region:${region.key}`}>{region[$locale]}</option>
+                    {/each}
+                  </optgroup>
+                {/if}
+                {#if homeAreas.length}
                   <optgroup
                     label={`${$t('Provinces')} · ${$locale === 'vi' ? 'trước 7/2025' : 'before July 2025'}`}
                   >
-                    {#each $areaChoices as a (a)}
+                    {#each homeAreas as a (a)}
                       <option value={`area:${a}`}>{a}</option>
+                    {/each}
+                  </optgroup>
+                {/if}
+                {#if abroadAreas.length}
+                  <optgroup label={$t('Provinces abroad')}>
+                    {#each abroadAreas as a (a)}
+                      <option value={`area:${a}`}>{areaLabel(a, $locale)}</option>
                     {/each}
                   </optgroup>
                 {/if}

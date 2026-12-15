@@ -48,6 +48,41 @@ export const CATALOG_AREAS = [
         'Khám phá bản đồ Huế xưa và vùng Thừa Thiên Huế. Xem bản đồ đô thị và các tờ bản đồ khảo sát theo niên đại, mở bản quét và tra cứu thông tin từ cơ quan lưu giữ bản gốc.',
     },
   },
+  {
+    slug: 'laos',
+    name: 'Laos',
+    /** A country page: it lists every map the `laos` region holds (`catalogRegions`), not one province. */
+    region: 'laos',
+    en: {
+      title: 'Historical maps of Laos',
+      label: 'Laos',
+      intro:
+        'Explore old maps of Laos: French Indochina survey sheets of the early and mid twentieth century, and the border sheets they share with Vietnam. Compare dated sheets, read their original titles, and follow each record back to the institution holding the scan.',
+    },
+    vi: {
+      title: 'Bản đồ Lào xưa',
+      label: 'Lào',
+      intro:
+        'Khám phá bản đồ Lào xưa: các tờ bản đồ khảo sát của Đông Dương thuộc Pháp từ đầu đến giữa thế kỷ XX, cùng các tờ vùng biên giới với Việt Nam. Đối chiếu các bản đồ theo năm, đọc nhan đề gốc và tìm nguồn lưu giữ từng bản đồ.',
+    },
+  },
+  {
+    slug: 'cambodia',
+    name: 'Cambodia',
+    region: 'cambodia',
+    en: {
+      title: 'Historical maps of Cambodia',
+      label: 'Cambodia',
+      intro:
+        'Explore old maps of Cambodia: French Indochina survey sheets of the early and mid twentieth century, and the border sheets they share with Vietnam. Compare dated sheets, read their original titles, and follow each record back to the institution holding the scan.',
+    },
+    vi: {
+      title: 'Bản đồ Campuchia xưa',
+      label: 'Campuchia',
+      intro:
+        'Khám phá bản đồ Campuchia xưa: các tờ bản đồ khảo sát của Đông Dương thuộc Pháp từ đầu đến giữa thế kỷ XX, cùng các tờ vùng biên giới với Việt Nam. Đối chiếu các bản đồ theo năm, đọc nhan đề gốc và tìm nguồn lưu giữ từng bản đồ.',
+    },
+  },
 ] as const;
 
 export function coverageAreas(row: { regions?: unknown; region?: unknown }): string[] {
@@ -86,4 +121,15 @@ export function catalogAreaSummary(row: { regions?: unknown; region?: unknown })
     label: label ? `${label}${areas.length > 1 ? ` +${areas.length - 1}` : ''}` : '—',
     full: ordered.join(', '),
   };
+}
+
+/** Whether a map belongs on an area's page: a country page by its region, a city page by its province. */
+export function inCatalogArea(
+  row: { regions?: unknown; region?: unknown },
+  area: (typeof CATALOG_AREAS)[number],
+  regionsOf: (row: { regions?: unknown; region?: unknown }) => string[]
+): boolean {
+  return 'region' in area
+    ? regionsOf(row).includes(area.region)
+    : coverageAreas(row).includes(area.name);
 }

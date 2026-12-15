@@ -8,7 +8,7 @@
   import { mapTypeLabel, MAP_SUBJECTS } from '$lib/core/mapTaxonomy';
   import { t } from '$lib/core/i18n';
   import { institutionHref } from '$lib/data/maps/institutionRegistry';
-  import { CATALOG_REGIONS, geographicRegions } from '$lib/core/catalogRegions';
+  import { CATALOG_REGIONS, geographicRegions, isAbroad } from '$lib/core/catalogRegions';
   import { mapHref, exploreHref, mapRef } from '$lib/core/utils/mapSlug';
   import { createEventDispatcher, onMount, onDestroy } from 'svelte';
   import { getSupabaseContext } from '$lib/data/supabase/context';
@@ -87,8 +87,11 @@
         ],
         [
           'Provinces / cities (before July 2025)',
-          (shown.regions?.length ? shown.regions : [shown.region]).filter(Boolean).join(', '),
+          (shown.regions?.length ? shown.regions : [shown.region])
+            .filter((a: string | null | undefined) => !!a && !isAbroad(a))
+            .join(', '),
         ],
+        ['Provinces abroad', (shown.regions ?? []).filter((a: string) => isAbroad(a)).join('; ')],
         ['Type', shown.map_type ? mapTypeLabel(shown.map_type) : null],
         [
           'Subjects',
