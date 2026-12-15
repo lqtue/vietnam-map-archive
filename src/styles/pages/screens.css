@@ -41,8 +41,8 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: var(--text-sm);
   background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: 0 var(--space-2);
   white-space: nowrap;
 }
@@ -68,9 +68,8 @@
   column-gap: var(--space-4);
   align-items: center;
   background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-solid-xs);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: var(--space-3) var(--space-4);
 }
 
@@ -78,8 +77,8 @@
   grid-row: 1 / 4;
   width: 56px;
   height: 56px;
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 /* ── type ────────────────────────────────────────────────────────────────── */
@@ -95,7 +94,7 @@
   grid-template-columns: 10rem 5rem 1fr;
   gap: var(--space-4);
   align-items: baseline;
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   padding-bottom: var(--space-3);
 }
 
@@ -103,13 +102,6 @@
   font-family: var(--font-family-display);
   font-weight: var(--font-bold);
   line-height: 1.2;
-}
-
-.screens-page .sc-hero-sample {
-  font-family: var(--font-family-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: var(--font-extrabold);
-  margin: 0;
 }
 
 /* ── surface + generic stages ────────────────────────────────────────────── */
@@ -131,8 +123,8 @@
   width: 100%;
   height: 72px;
   background: var(--color-white);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 .screens-page .sc-row {
@@ -151,13 +143,13 @@
    run of centred text with a lot of air. */
 .screens-page .sc-stack > * {
   border: 1px dashed var(--color-gray-300);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
 }
 
 /* ── component entries ───────────────────────────────────────────────────── */
 
 .screens-page .sc-item {
-  border-top: var(--border-thin);
+  border-top: var(--border-hair);
   padding: var(--space-6) 0;
 }
 
@@ -173,8 +165,8 @@
 .screens-page .sc-stage {
   position: relative;
   background: var(--color-bg);
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: var(--space-6);
 }
 
@@ -199,8 +191,8 @@
   max-width: 320px;
   padding: var(--space-3);
   background: var(--sb-panel-bg, var(--color-bg));
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 /* ── tables ──────────────────────────────────────────────────────────────── */
@@ -216,12 +208,12 @@
   text-align: left;
   font-family: var(--font-family-display);
   font-weight: var(--font-bold);
-  border-bottom: var(--border-thick);
+  border-bottom: var(--border-hair);
   padding: var(--space-2) var(--space-3);
 }
 
 .screens-page .sc-table td {
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   padding: var(--space-2) var(--space-3);
   vertical-align: top;
 }

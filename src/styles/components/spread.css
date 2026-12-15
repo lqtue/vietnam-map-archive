@@ -1,0 +1,119 @@
+/* THE SPREAD: the one desktop layout for a page you read or scroll.
+
+     rail | head     The rail (contents, filters, versions) starts level with the title and
+          | body     sticks while the text scrolls; title and text share the second column.
+
+   <main class="editorial-main spread">
+     <PageHero …/>  or  <header class="spread-head">
+     <nav class="spread-rail"><ul class="rail-list">…</ul></nav>
+     <div class="spread-body">…</div>
+
+   Every page with a rail uses it, so the title and the text never change place between pages.
+   Below 900px it is one column in that order. */
+.spread {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+.spread > .editorial-hero,
+.spread > .spread-head {
+  grid-area: 1 / 2;
+  padding: 0;
+}
+.spread-rail {
+  grid-area: 1 / 1 / span 2;
+  position: sticky;
+  top: calc(var(--nav-height) + 2.5rem);
+  max-height: calc(100vh - var(--nav-height) - 4rem);
+  padding-top: 0.35rem; /* the first line sits on the title's */
+  overflow-y: auto;
+}
+.spread-body {
+  grid-area: 2 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+}
+.spread-body > section {
+  padding-top: 1.5rem;
+  border-top: var(--border-hair);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.spread-body > section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.spread-body > section > h2 {
+  margin: 0 0 1rem;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+.rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail-list a,
+.rail-list button {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-gray-500);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.rail-list a:hover,
+.rail-list button:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+.rail-list button[aria-pressed='true'] {
+  color: var(--color-text);
+  font-weight: var(--font-bold);
+}
+.rail-back {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+}
+@media (max-width: 900px) {
+  .spread {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .spread-rail {
+    position: static;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+  /* On a phone a list of headings or versions is a screen of links before the first word; only a
+     filter earns its place there, as one row that scrolls sideways. */
+  .spread-rail:has(a):not(:has(.rail-back)),
+  .spread-rail .rail-list:has(a) {
+    display: none;
+  }
+  .spread-rail:has(.rail-back) {
+    order: -1;
+  }
+  .rail-list:has(button) {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+  }
+  .rail-list button {
+    width: auto;
+    white-space: nowrap;
+  }
+}

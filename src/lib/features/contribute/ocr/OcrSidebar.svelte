@@ -558,7 +558,7 @@
     background: var(--tone-red-pale);
     color: var(--tone-red-ink);
     font-size: 0.72rem;
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     flex-shrink: 0;
   }
   .ocr-notice {
@@ -566,13 +566,13 @@
     background: var(--tone-amber-pale);
     color: var(--tone-amber-ink);
     font-size: 0.72rem;
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     flex-shrink: 0;
   }
   .batch-scope {
     padding: 0.3rem 0.75rem;
     background: var(--tone-blue-wash);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     color: var(--color-text);
     font-size: 0.66rem;
     font-variant-numeric: tabular-nums;
@@ -583,7 +583,7 @@
   .ocr-filters {
     padding: 0.6rem 0.75rem;
     background: var(--color-white);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     flex-shrink: 0;
   }
   .text-preset {
@@ -613,7 +613,7 @@
     font-size: 0.68rem;
     color: var(--color-text);
     background: var(--color-bg);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     flex-shrink: 0;
   }
   .gap-list {
@@ -626,7 +626,7 @@
     padding: 0.5rem;
     background: none;
     border: 0;
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     font: inherit;
     font-size: 0.68rem;
     color: var(--color-text);

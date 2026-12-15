@@ -46,7 +46,6 @@
 
 <div class="page cartomundi-page">
   <PageHero
-    eyebrow="External catalogue"
     title="CartoMundi index"
     sub="Map series that may cover Vietnam, including broader Indochina surveys."
   />
@@ -171,8 +170,8 @@
     width: 100%;
     min-height: 2.75rem;
     padding: var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: var(--color-text);
     font: inherit;
@@ -196,7 +195,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-4);
     padding: var(--space-4) 0;
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
   .series-row h3 {
     margin: 0 0 var(--space-1);

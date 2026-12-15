@@ -37,18 +37,16 @@
 
 <div class="page">
   <PageHero
-    eyebrow="Open contribution"
     sub="Trace a building, anchor a scan, or check what the OCR read. Anyone with an account can contribute; an admin reviews before anything is published."
   >
     <svelte:fragment slot="title">
-      {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-        >{/if}{heroTitle[2]}
+      {heroTitle[0]}{#if heroTitle[1]}<br />{heroTitle[1]}{/if}{heroTitle[2]}
     </svelte:fragment>
   </PageHero>
 
   <main class="editorial-main">
     <section class="contribute-grid">
-      <a href="/scan?mode=prepare" class="section-card card-link">
+      <a href="/scan?mode=prepare" class="section-card is-sm is-link card-link">
         <div class="section-card-header">
           <div>
             <h2 class="section-title-sm">{$t('Prepare a sheet')}</h2>
@@ -66,7 +64,7 @@
         <span class="card-cta">{$t('Start preparing')}</span>
       </a>
 
-      <a href="/scan?mode=shapes" class="section-card card-link">
+      <a href="/scan?mode=shapes" class="section-card is-sm is-link card-link">
         <div class="section-card-header">
           <div>
             <h2 class="section-title-sm">{$t('Trace buildings')}</h2>
@@ -81,7 +79,7 @@
         <span class="card-cta">{$t('Open the tracer')}</span>
       </a>
 
-      <a href="/contribute/georef" class="section-card card-link">
+      <a href="/contribute/georef" class="section-card is-sm is-link card-link">
         <div class="section-card-header">
           <div>
             <h2 class="section-title-sm">{$t('Georeference a map')}</h2>
@@ -96,7 +94,7 @@
       </a>
 
       {#if role === 'admin' || role === 'mod'}
-        <a href="/scan?mode=legend" class="section-card card-link">
+        <a href="/scan?mode=legend" class="section-card is-sm is-link card-link">
           <div class="section-card-header">
             <div>
               <h2 class="section-title-sm">{$t('Place the legend')}</h2>
@@ -110,7 +108,7 @@
           <span class="card-cta">{$t('Open legend tool')}</span>
         </a>
 
-        <a href="/scan?mode=shapes&amp;tab=validate" class="section-card card-link mod-card">
+        <a href="/scan?mode=shapes&amp;tab=validate" class="section-card is-sm is-link card-link">
           <div class="section-card-header">
             <div>
               <h2 class="section-title-sm">{$t('Review footprints')}</h2>
@@ -124,7 +122,7 @@
           <span class="card-cta">{$t('Open the review queue')}</span>
         </a>
 
-        <a href="/catalog" class="section-card card-link catalog-card">
+        <a href="/catalog" class="section-card is-sm is-link card-link">
           <div class="section-card-header">
             <div>
               <h2 class="section-title-sm">{$t('Catalog metadata')}</h2>
@@ -162,21 +160,6 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    transition:
-      transform 0.1s,
-      box-shadow 0.1s;
-  }
-
-  .card-link:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-solid-hover);
-  }
-
-  .mod-card:hover {
-    border-color: var(--color-green);
-  }
-  .catalog-card:hover {
-    border-color: var(--color-purple);
   }
 
   .card-cta {

@@ -221,8 +221,7 @@
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius);
   }
   .layer-options:popover-open {
     display: flex;
@@ -238,7 +237,7 @@
     background: transparent;
     color: inherit;
     border: none;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     font: inherit;
     font-size: 0.875rem;
     text-align: left;
@@ -281,7 +280,7 @@
     width: 100%;
     margin: 0.25rem 0;
     border: none;
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     opacity: 0.35;
   }
   /* A finger, not a mouse. */

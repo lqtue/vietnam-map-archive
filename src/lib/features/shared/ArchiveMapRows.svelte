@@ -271,7 +271,7 @@
     width: 48px;
     height: 36px;
     padding: 0;
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
     background: var(--sb-thumb-bg);
     cursor: pointer;

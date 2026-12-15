@@ -320,7 +320,7 @@
     background: var(--color-white);
     color: var(--color-text);
     border: var(--border-hair);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     padding: 0.1rem 0.7rem;
   }
 
@@ -408,7 +408,7 @@
     top: 0;
     left: 0;
     width: calc(100% + var(--space-4));
-    border-top: 2px solid var(--color-border);
+    border-top: var(--border-hair);
   }
 
   .fs-tile-wrap:last-child .fs-tick::before {
@@ -451,7 +451,7 @@
     right: 0;
     bottom: -6px;
     height: 3px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     background: transparent;
   }
 
@@ -494,7 +494,7 @@
     background: var(--color-white);
     color: var(--color-text);
     border: var(--border-hair);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     padding: 0 0.45rem;
   }
 
@@ -526,8 +526,8 @@
     height: 24px;
     line-height: 1;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     cursor: pointer;
     color: var(--color-gray-500);
     padding: 0;

@@ -8,7 +8,7 @@
   color: var(--color-text);
   text-decoration: none;
   transition: all 0.1s;
-  border: var(--border-thin);
+  border: var(--border-hair);
   background: var(--color-white);
 }
 

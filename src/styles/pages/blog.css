@@ -1,269 +1,57 @@
-/*
-  Neutral text greys are expressed as token mixes rather than raw hex:
-  `color-mix(in srgb, var(--color-text) N%, var(--color-white))` reproduces
-  #222…#888 exactly (--color-text is #111, a neutral), so tokenising here is
-  pixel-identical. White overlays use the same form against `transparent`.
-*/
-body {
+/* /blog: one dated list. The page head, rail and measure come from editorial.css and spread.css. */
+.blog-page .post-list {
   margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
+  padding: 0;
+  list-style: none;
 }
-
-/* HERO */
-.blog-page .hero {
-  background: var(--color-blue);
-  color: var(--color-on-accent);
-  border-bottom: var(--border-thick);
-  padding: 5rem 2rem;
-}
-
-.blog-page .hero-inner {
-  max-width: 720px;
-}
-
-.blog-page .label-chip {
-  display: inline-block;
-  background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 1rem;
-  font-family: var(--font-family-display);
-  font-weight: var(--font-bold);
-  font-size: 0.875rem;
-  margin-bottom: 1.25rem;
-  box-shadow: 2px 2px 0 var(--shadow-ink);
-}
-
-.blog-page .hero-title {
-  font-family: var(--font-family-display);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: var(--font-extrabold);
-  letter-spacing: -0.03em;
-  margin: 0 0 1.25rem 0;
-  color: var(--color-white);
-  -webkit-text-stroke: 1.5px var(--color-border);
-  text-shadow: 3px 3px 0 var(--color-border);
-}
-
-.blog-page .hero-sub {
-  font-family: var(--font-family-base);
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.6;
-  background: color-mix(in srgb, var(--color-white) 90%, transparent);
-  padding: 1rem 1.25rem;
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-solid-sm);
-  margin: 0;
-  max-width: 560px;
-}
-/* MAIN */
-.blog-page .main {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-/* FEATURED POST */
-.blog-page .featured-post {
-  display: block;
-  background: var(--color-white);
-  border: var(--border-thick);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  box-shadow: var(--shadow-solid);
-  text-decoration: none;
-  color: inherit;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
-}
-
-.blog-page .featured-post:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: var(--shadow-solid-hover);
-}
-
-.blog-page .featured-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.blog-page .cat-chip {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-pill);
-  border: var(--border-thin);
-  /* the fill arrives inline from posts.ts, always one of the accents */
-  color: var(--color-on-accent);
-}
-
-.blog-page .post-date {
-  font-size: 0.875rem;
-  font-weight: var(--font-semibold);
-  color: color-mix(in srgb, var(--color-text) 57%, var(--color-white));
-}
-
-.blog-page .latest-tag {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 0.75rem;
-  background: var(--color-white);
-  color: var(--color-text);
-  border: var(--border-hair);
-  border-radius: var(--radius-pill);
-  padding: 0.2rem 0.6rem;
-  box-shadow: 2px 2px 0 var(--shadow-ink);
-}
-
-.blog-page .featured-title {
-  font-family: var(--font-family-display);
-  font-size: 1.75rem;
-  font-weight: var(--font-extrabold);
-  margin: 0 0 1rem 0;
-  line-height: 1.2;
-}
-
-.blog-page .featured-excerpt {
-  font-family: var(--font-family-base);
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--color-text) 79%, var(--color-white));
-  margin: 0 0 1.5rem 0;
-}
-
-/* POSTS GRID */
-.blog-page .section-title {
-  font-family: var(--font-family-display);
-  font-size: 1.25rem;
-  font-weight: var(--font-extrabold);
-  margin: 0 0 1.5rem 0;
-}
-
-.blog-page .posts-grid {
+.blog-page .post-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 10rem minmax(0, var(--measure));
+  gap: 0.35rem 2rem;
+  padding: 1.5rem 0;
+  border-top: var(--border-hair);
+  color: inherit;
+  text-decoration: none;
 }
-
-/* The card is `.section-card.is-sm.is-link` (editorial.css); the gap between
-   its lines is the only thing left that is this page's. */
-.blog-page .post-card {
-  gap: 0.75rem;
+.blog-page li:first-child .post-row {
+  padding-top: 0;
+  border-top: 0;
 }
-
 .blog-page .post-meta {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.blog-page .post-title {
-  font-family: var(--font-family-display);
-  font-size: 1.2rem;
-  font-weight: var(--font-extrabold);
-  margin: 0;
-  line-height: 1.3;
-}
-
-.blog-page .post-excerpt {
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--color-text) 71%, var(--color-white));
-  margin: 0;
-  flex: 1;
-}
-
-/* SUBSCRIBE NUDGE */
-/* `.section-card.is-sm` plus the dashed edge that marks it as a nudge rather
-   than a post. */
-.blog-page .subscribe-card {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  border-style: dashed;
-}
-
-.blog-page .subscribe-text h3 {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem 0;
-}
-
-.blog-page .subscribe-text p {
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--color-text) 79%, var(--color-white));
-  margin: 0;
-}
-
-.blog-page .subscribe-text a {
-  color: var(--color-primary);
-  font-weight: var(--font-bold);
-}
-/* FOOTER */
-.blog-page .footer {
-  padding: 3rem 2rem;
-  margin-top: 2rem;
-}
-
-.blog-page .footer-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
-  display: flex;
   flex-direction: column;
-  gap: 1rem;
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
 }
-
-.blog-page .footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.blog-page .footer-links a,
-.blog-page .footer a {
-  color: inherit;
-  text-decoration: none;
-  font-weight: var(--font-bold);
-  font-family: var(--font-family-display);
-}
-
-.blog-page .footer p {
-  font-family: var(--font-family-base);
-  font-weight: 500;
+.blog-page .post-text h2 {
   margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-
-@media (max-width: 600px) {
-  .blog-page .posts-grid {
-    grid-template-columns: 1fr;
+.blog-page .post-row:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+.blog-page .post-text p {
+  margin: 0.5rem 0 0;
+  line-height: 1.55;
+}
+.blog-page .post-nudge {
+  margin: 0;
+  color: var(--color-gray-500);
+}
+@media (max-width: 768px) {
+  .blog-page .post-row {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .blog-page .nav-links {
-    display: none;
+  .blog-page .post-meta {
+    flex-direction: row;
+    gap: 0.75rem;
   }
-
-  .blog-page .subscribe-card {
-    flex-direction: column;
+  .blog-page .post-text h2 {
+    font-size: var(--text-xl);
   }
 }

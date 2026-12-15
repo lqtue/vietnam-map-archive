@@ -14,6 +14,7 @@ import {
   pixelBoxOf,
   pixelBoxOfExtent,
 } from '../src/lib/core/geo/sheetPixels';
+import { CITE_STYLES, cite, partsHtml, partsText } from '../src/lib/features/explore/citeStyles';
 import { citationText, exploreBoxUrl, withCamera } from '../src/lib/features/explore/citeBox';
 
 /** Pure checks for "Copy link to this box": the link, the size cap, the pixels. No browser, no network. */
@@ -298,5 +299,84 @@ test.describe('citationText', () => {
     expect(c.startsWith('Plan (c. 1882), detail')).toBe(true);
     expect(c).not.toContain('held by');
     expect(c).toContain('/catalog/abc.');
+  });
+});
+
+test.describe('citation styles', () => {
+  const words = {
+    detail: 'detail',
+    heldBy: 'Original held by',
+    via: 'Vietnam Map Archive',
+    accessed: 'Accessed',
+  };
+  const full = {
+    name: 'Đô thành Sài Gòn',
+    year: 1959,
+    creator: 'Nha Địa-Dư Quốc-Gia',
+    holder: 'AGS Library',
+    slug: '1959-do-thanh-sai-gon',
+    sheetId: 'abc',
+  };
+  const bare = { name: 'Plan', sheetId: 'abc' };
+  const link = 'https://iiif.maparchive.vn/iiif/abc/1100,550,300,300/max/0/default.jpg';
+  const page = 'https://maparchive.vn/catalog/1959-do-thanh-sai-gon';
+  const base = {
+    origin: 'https://maparchive.vn',
+    accessed: new Date(2026, 8, 4, 12),
+    words,
+    locale: 'en',
+  };
+  const whole = (style: (typeof CITE_STYLES)[number]['id'], src: typeof full | typeof bare) =>
+    partsText(cite(style, { ...base, src, box: null }));
+
+  test('the whole sheet, every part known', () => {
+    expect(whole('plain', full)).toBe(
+      `Nha Địa-Dư Quốc-Gia. Đô thành Sài Gòn (1959). Original held by AGS Library. Vietnam Map Archive, ${page}. Accessed 4 September 2026.`
+    );
+    expect(whole('chicago', full)).toBe(
+      `Nha Địa-Dư Quốc-Gia. Đô thành Sài Gòn. Map. 1959. AGS Library. Vietnam Map Archive. Accessed September 4, 2026. ${page}.`
+    );
+    expect(whole('apa', full)).toBe(
+      `Nha Địa-Dư Quốc-Gia. (1959). Đô thành Sài Gòn [Map]. AGS Library; Vietnam Map Archive. ${page}`
+    );
+    expect(whole('mla', full)).toBe(
+      `Nha Địa-Dư Quốc-Gia. Đô thành Sài Gòn. 1959. AGS Library. Vietnam Map Archive, ${page}. Accessed 4 Sept. 2026.`
+    );
+    expect(whole('harvard', full)).toBe(
+      `Nha Địa-Dư Quốc-Gia (1959) Đô thành Sài Gòn [Map]. AGS Library. Available at: ${page} (Accessed: 4 September 2026).`
+    );
+    expect(whole('bibtex', full)).toContain('  author = {{Nha Địa-Dư Quốc-Gia}},\n');
+    expect(whole('ris', full)).toMatch(/^TY {2}- MAP\nAU {2}- Nha .*\nER {2}- $/s);
+  });
+
+  test('missing parts leave no gap, no double stop and no guess', () => {
+    expect(whole('apa', bare)).toBe(
+      'Plan [Map]. (n.d.). Vietnam Map Archive. https://maparchive.vn/catalog/abc'
+    );
+    expect(whole('harvard', bare)).toMatch(/^Plan \(n\.d\.\) \[Map\]\. Available at/);
+    for (const { id } of CITE_STYLES) {
+      const text = whole(id, bare);
+      expect(text, id).not.toMatch(/undefined|null|\.\.| {2}(?![-\w])|\{\}/);
+    }
+    expect(whole('bibtex', bare)).not.toMatch(/author|year|note/);
+  });
+
+  test('a box puts its crop link in every style, and keeps the sheet page', () => {
+    for (const { id } of CITE_STYLES) {
+      const text = partsText(
+        cite(id, { ...base, src: full, box: { box: { x: 1100, y: 550, w: 300, h: 300 }, link } })
+      );
+      expect(text, id).toContain(link);
+      expect(text, id).toContain(page);
+    }
+  });
+
+  test('titles are italic in the rich copy, and a name cannot break HTML or BibTeX', () => {
+    const src = { ...bare, name: 'Sài Gòn <b> & 50%_{x}' };
+    const parts = cite('apa', { ...base, src, box: null });
+    expect(partsHtml(parts)).toContain('<i>Sài Gòn &lt;b&gt; &amp; 50%_{x}</i>');
+    expect(partsText(cite('bibtex', { ...base, src, box: null }))).toContain(
+      'title = {{Sài Gòn <b> \\& 50\\%\\_\\{x\\}}}'
+    );
   });
 });

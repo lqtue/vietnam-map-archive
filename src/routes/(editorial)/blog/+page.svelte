@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/core/i18n';
-  import { posts, CATEGORY_LABELS, CATEGORY_COLORS } from './posts';
+  import { posts, CATEGORY_LABELS } from './posts';
   import { topics } from '../research/cards';
   import PageHero from '$lib/ui/PageHero.svelte';
   import '$styles/pages/blog.css';
@@ -27,8 +27,6 @@
   ];
 
   $: shown = topic ? sortedPosts.filter((p) => p.topic === topic) : sortedPosts;
-  $: latestPost = shown[0];
-  $: olderPosts = shown.slice(1);
 </script>
 
 <svelte:head>
@@ -40,97 +38,45 @@
 </svelte:head>
 
 <div class="page blog-page">
-  <PageHero
-    eyebrow="Field notes"
-    title={$t('Updates from the archive')}
-    sub="Notes on the research built on the archive, written when there is something to report. Build notes are in the version history."
-  />
-
-  <main class="main">
-    <div class="topic-chips" role="group" aria-label={$t('Research')}>
-      <button type="button" aria-pressed={topic === ''} on:click={() => (topic = '')}>
-        {$t('All')}
-      </button>
-      {#each chips as c (c.key)}
-        <button type="button" aria-pressed={topic === c.key} on:click={() => (topic = c.key)}>
-          {c.label}
-        </button>
-      {/each}
+  <main class="editorial-main spread">
+    <PageHero
+      title={$t('Updates from the archive')}
+      sub="Notes on the research built on the archive, written when there is something to report. Build notes are in the version history."
+    />
+    <div class="spread-rail" role="group" aria-label={$t('Research')}>
+      <ul class="rail-list">
+        {#each [{ key: '', label: $t('All') }, ...chips] as c (c.key)}
+          <li>
+            <button type="button" aria-pressed={topic === c.key} on:click={() => (topic = c.key)}>
+              {c.label}
+            </button>
+          </li>
+        {/each}
+      </ul>
     </div>
 
-    <!-- FEATURED / LATEST POST -->
-    {#if latestPost}
-      <a href="/blog/{latestPost.slug}" class="featured-post">
-        <div class="featured-meta">
-          <span class="cat-chip" style="background: {CATEGORY_COLORS[latestPost.category]}">
-            {CATEGORY_LABELS[latestPost.category]}
-          </span>
-          <span class="post-date">{formatDate(latestPost.date)}</span>
-          <span class="latest-tag">{$t('Latest')}</span>
-        </div>
-        <h2 class="featured-title">{latestPost.title}</h2>
-        <p class="featured-excerpt">{latestPost.excerpt}</p>
-      </a>
-    {/if}
-
-    <!-- OLDER POSTS -->
-    {#if olderPosts.length > 0}
-      <div class="posts-section">
-        <h2 class="section-title">{$t('Earlier posts')}</h2>
-        <div class="posts-grid">
-          {#each olderPosts as post (post.slug)}
-            <a href="/blog/{post.slug}" class="section-card is-sm is-link post-card">
-              <div class="post-meta">
-                <span class="cat-chip" style="background: {CATEGORY_COLORS[post.category]}">
-                  {CATEGORY_LABELS[post.category]}
-                </span>
-                <span class="post-date">{formatDate(post.date)}</span>
-              </div>
-              <h3 class="post-title">{post.title}</h3>
-              <p class="post-excerpt">{post.excerpt}</p>
+    <div class="spread-body">
+      <ol class="post-list">
+        {#each shown as post (post.slug)}
+          <li>
+            <a href="/blog/{post.slug}" class="post-row">
+              <span class="post-meta">
+                <time datetime={post.date}>{formatDate(post.date)}</time>
+                <span>{CATEGORY_LABELS[post.category]}</span>
+              </span>
+              <span class="post-text">
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+              </span>
             </a>
-          {/each}
-        </div>
-      </div>
-    {/if}
+          </li>
+        {/each}
+      </ol>
 
-    <!-- SUBSCRIBE NUDGE -->
-    <div class="section-card is-sm subscribe-card">
-      <div class="subscribe-text">
-        <h3>{$t('No newsletter')}</h3>
-        <p>
-          Everything's here. Bookmark this page, or check
-          <a href="/about">{$t('About')}</a> for live project progress. If you'd rather be pinged
-          when something big lands, email
-          <a href="mailto:vietnamma.project@gmail.com">vietnamma.project@gmail.com</a>
-          and we'll add you to a short, infrequent announcement list.
-        </p>
-      </div>
+      <p class="post-nudge">
+        {$t('No newsletter')}. To hear when something big lands, email
+        <a href="mailto:vietnamma.project@gmail.com">vietnamma.project@gmail.com</a>.
+      </p>
     </div>
   </main>
 </div>
-
-<style>
-  .topic-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .topic-chips button {
-    font: inherit;
-    font-size: var(--text-sm);
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  .topic-chips button[aria-pressed='true'] {
-    border-color: var(--color-primary);
-    font-weight: var(--font-semibold);
-  }
-</style>

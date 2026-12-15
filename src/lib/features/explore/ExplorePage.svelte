@@ -55,7 +55,8 @@
   import ExploreMapContextMenu from './ExploreMapContextMenu.svelte';
   import ExploreCiteBox from './ExploreCiteBox.svelte';
   import { citeBoxAvailable, requestCiteBox } from '$lib/map/stores/citeBoxStore';
-  import ShareChoice from './ShareChoice.svelte';
+  import SharePane from './SharePane.svelte';
+  import type { CitedBox } from './citeBox';
   import { createExploreInspection } from './exploreInspection';
   import ExplorePrivacyNotice from '$lib/features/explore/ExplorePrivacyNotice.svelte';
   import PlaceMarker from '$lib/features/explore/PlaceMarker.svelte';
@@ -111,7 +112,7 @@
   let sidebarCollapsed = false;
   let rightSidebarCollapsed = false;
   let isMobile = false;
-  let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'legacy' = 'none';
+  let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'share' | 'legacy' = 'none';
   /** Which tab the desktop left rail shows. Here rather than inside the rail
    *  because the tour has to open the pane each of its steps talks about. */
   let sidebarTab: 'all' | 'picked' = 'all';
@@ -684,8 +685,6 @@
   let privacy: ExplorePrivacyNotice | undefined;
   /** Which Find maps tile opened the Browse pane; the pane shows only that list. */
   let browseView: BrowseTarget | null = null;
-  /** Only the search tile lands the cursor in a field; the other panes start at their top. */
-  const SEARCH_FIELD = { selector: '.sb-search-input', focus: true };
   /** Open a drawer, then bring a part of it into reach once it has slid up. */
   async function openPane(
     pane: 'browse' | 'layers' | 'controls',
@@ -793,17 +792,40 @@
       if (pane) pane.scrollTop = 0;
       if (pane?.parentElement) pane.parentElement.scrollTop = 0;
     });
-    void openPane('browse', target === 'search' ? SEARCH_FIELD : undefined);
+    void openPane('browse');
   }
   /** The Share tile: the phone's share sheet when there is one, otherwise the link on the clipboard. */
   let linkCopied = false;
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
   onDestroy(() => clearTimeout(copiedTimer));
-  /** Share opens a two-choice menu: this view, or a box on the sheet (phone quick tile and desktop button). */
-  let shareMenuOpen = false;
-  function openShareMenu() {
-    shareMenuOpen = true;
+  /** Share and Cite: a quick-menu pane on a phone, a card on the map on desktop. */
+  let shareCardOpen = false;
+  /** The box on show in it, why the last one failed, and the sheet they are on (null: the top one). */
+  let citedBox: CitedBox | null = null;
+  let citeError = '';
+  let citedSheetId: string | null = null;
+  $: shareOpen = isMobile ? openDrawer === 'share' : shareCardOpen;
+  $: citedMap =
+    mapList.find((m) => m.id === (citedSheetId ?? activeOverlayMapId)) ??
+    (citedSheetId ? null : (activeOverlayMap ?? null));
+  function showShare(box: CitedBox | null = null, error = '', sheetId: string | null = null) {
+    citedBox = box;
+    citeError = error;
+    citedSheetId = sheetId;
+    if (isMobile) openDrawer = 'share';
+    else shareCardOpen = true;
   }
+  function closeShare() {
+    shareCardOpen = false;
+    if (openDrawer === 'share') openDrawer = 'none';
+  }
+  $: shareProps = {
+    map: citedMap,
+    box: citedBox,
+    error: citeError,
+    canBox: $citeBoxAvailable && sheetOverlays.some((o) => o.ref.kind === 'historical'),
+    isMobile,
+  };
   async function shareView(given?: { url: string; title: string }) {
     const site = 'Vietnam Map Archive';
     const url = given?.url ?? location.href;
@@ -836,7 +858,6 @@
       find: $t('Find maps'),
       place: $t('Maps of this place'),
       all: $t('Browse all'),
-      search: $t('Search maps'),
       series: $t('Series'),
       sheet: $t('This sheet'),
       info: $t('Sheet info'),
@@ -889,7 +910,7 @@
       });
     },
     locate: locateMe,
-    share: openShareMenu,
+    share: () => showShare(),
   });
 
   // ── Welcome chooser ────────────────────────────────────────────
@@ -994,6 +1015,7 @@
 
     // Escape puts out whatever is lit: the pulse, the pin and the legend row behind it.
     if (e.key === 'Escape') {
+      if (shareOpen) closeShare();
       if (placeMark) clearPlace();
       focusPoint = null;
       legendN = null;
@@ -1372,6 +1394,18 @@
       </div>
     </svelte:fragment>
 
+    <svelte:fragment slot="mobile-share">
+      {#if openDrawer === 'share'}
+        <SharePane
+          {...shareProps}
+          on:view={() => void shareView()}
+          on:link={(e) => void shareView(e.detail)}
+          on:whole={() => showShare(null, '', citedSheetId)}
+          on:box={() => requestCiteBox(citedSheetId)}
+        />
+      {/if}
+    </svelte:fragment>
+
     <svelte:fragment slot="map-children">
       <ExploreMapContextMenu
         {mapList}
@@ -1382,7 +1416,10 @@
         {mapList}
         topMapId={activeOverlayMapId}
         {isMobile}
-        on:share={(e) => void shareView(e.detail)}
+        keepOutline={shareOpen && !!citedBox}
+        on:start={closeShare}
+        on:result={(e) => showShare(e.detail, '', e.detail.sheetId)}
+        on:error={(e) => showShare(null, e.detail.message, e.detail.sheetId || null)}
       />
       <GpsTracker
         active={gpsActive && gpsAllowed}
@@ -1444,13 +1481,14 @@
     </svelte:fragment>
 
     <svelte:fragment slot="map-overlay">
-      {#if shareMenuOpen}
-        <ShareChoice
-          citeAvailable={$citeBoxAvailable &&
-            sheetOverlays.some((o) => o.ref.kind === 'historical')}
-          on:share={() => void shareView()}
-          on:cite={() => requestCiteBox()}
-          on:close={() => (shareMenuOpen = false)}
+      {#if shareCardOpen && !isMobile}
+        <SharePane
+          {...shareProps}
+          on:view={() => void shareView()}
+          on:link={(e) => void shareView(e.detail)}
+          on:whole={() => showShare(null, '', citedSheetId)}
+          on:box={() => requestCiteBox(citedSheetId)}
+          on:close={closeShare}
         />
       {/if}
       {#if linkCopied}
@@ -1458,7 +1496,12 @@
       {/if}
       {#if !isMobile}
         <!-- Desktop: Share, Your location and the year bar sit at the foot of the map (owner, 13 Dec). -->
-        <ExploreMapButton bottom row={1} label={$t('Share')} on:click={openShareMenu} />
+        <ExploreMapButton
+          bottom
+          row={1}
+          label={$t('Share')}
+          on:click={() => (shareCardOpen ? closeShare() : showShare())}
+        />
         <ExploreMapButton
           bottom
           row={0}

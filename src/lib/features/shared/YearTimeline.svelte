@@ -341,7 +341,7 @@
   .bars {
     position: relative;
     height: 2.8rem;
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
   }
   .bar {
     position: absolute;
@@ -358,8 +358,8 @@
     top: 0;
     height: calc(1.2rem + 2.8rem);
     box-sizing: border-box;
-    border-left: 2px solid var(--color-text);
-    border-right: 2px solid var(--color-text);
+    border-left: var(--border-hair);
+    border-right: var(--border-hair);
     background: color-mix(in srgb, var(--sb-accent) 14%, transparent);
     pointer-events: none;
   }
@@ -422,9 +422,8 @@
     height: 22px;
     box-sizing: border-box;
     background: var(--sb-card-bg);
-    border: 2px solid var(--color-text);
+    border: var(--border-hair);
     border-radius: 50%;
-    box-shadow: var(--shadow-solid-xs);
   }
   .handle:focus-visible {
     outline: none;
@@ -460,7 +459,7 @@
     padding: 0.25rem 0.35rem;
     font: inherit;
     background: var(--sb-card-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
   }
 </style>

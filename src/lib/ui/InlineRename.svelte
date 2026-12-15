@@ -85,7 +85,7 @@
     padding: 2px 4px;
     font-family: var(--sb-font-display);
     font-size: 1.05rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     line-height: 1.2;
     color: var(--sb-text);
     overflow: hidden;
@@ -119,7 +119,7 @@
     padding: 2px 4px;
     font-family: var(--sb-font-display);
     font-size: 1.05rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     line-height: 1.2;
     color: var(--sb-text);
     background: var(--sb-card-bg);

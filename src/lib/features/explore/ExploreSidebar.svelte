@@ -346,8 +346,8 @@
     padding: 0 0.6rem;
     background: transparent;
     color: var(--sb-text);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm, 8px);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font: inherit;
     font-size: 0.85rem;
     text-align: left;

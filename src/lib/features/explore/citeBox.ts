@@ -2,6 +2,7 @@
  * The address that opens Explore on a cited box: the current share link, the cited sheet on
  * top, the camera centred on the box. Pure (no `$app`), so a test can run it.
  */
+import type { PixelBox } from '$lib/core/iiif/cropLink';
 
 /** `#@<lat>,<lng>,<zoom>z`, keeping any `&base=` the link already carries. */
 export function withCamera(
@@ -37,7 +38,24 @@ export function exploreBoxUrl(
   return url.href;
 }
 
-/** What a citation of a box is made from. Missing parts are left out, never guessed. */
+/** A box drawn on a sheet, as `ExploreCiteBox` hands it to the Share pane. */
+export interface CitedBox {
+  sheetId: string;
+  box: PixelBox;
+  /** The crop, as large as the image server allows. */
+  link: string;
+  /** The same crop, small, for the pane's picture. */
+  preview: string;
+  text: string;
+  /** Explore, opened on this box. */
+  explore: string;
+  /** The dragged rectangle on the ground, `west,south,east,north` in degrees. */
+  ground: string;
+  /** The drag ran past the scan's edge and was cut there. */
+  cut: boolean;
+}
+
+/** What a citation is made from. Missing parts are left out, never guessed. */
 export interface CiteSource {
   name: string;
   year?: number | null;
@@ -49,16 +67,21 @@ export interface CiteSource {
   sheetId: string;
 }
 
+/** The sheet's own page on VMA. */
+export const sheetPage = (src: CiteSource, origin: string): string =>
+  `${origin.replace(/\/$/, '')}/catalog/${src.slug || src.sheetId}`;
+
 /**
  * One line a reader can paste into a paper or a note: who made the map, its title and date,
- * the box, who holds the original, where VMA keeps it, the crop link, and the day it was taken.
+ * the box (none for a whole sheet), who holds the original, where VMA keeps it, the crop link, and
+ * the day it was taken.
  * Plain text in a note-and-bibliography shape; the words that are not names come translated
  * through `words` so the line follows the reader's language.
  */
 export function citationText(
   src: CiteSource,
-  box: { x: number; y: number; w: number; h: number },
-  link: string,
+  box: PixelBox | null,
+  link: string | null,
   origin: string,
   accessed: Date,
   words: { detail: string; heldBy: string; via: string; accessed: string },
@@ -67,7 +90,6 @@ export function citationText(
   const date = src.yearLabel?.trim() || (src.year ? String(src.year) : '');
   const maker = [src.creator, src.publisher].map((s) => s?.trim()).find(Boolean);
   const title = `${src.name.trim()}${date ? ` (${date})` : ''}`;
-  const page = `${origin.replace(/\/$/, '')}/catalog/${src.slug || src.sheetId}`;
   const day = accessed.toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-GB', {
     day: 'numeric',
     month: 'long',
@@ -75,10 +97,10 @@ export function citationText(
   });
   return [
     maker ? `${maker}.` : '',
-    `${title}, ${words.detail} ${box.x},${box.y},${box.w},${box.h}.`,
+    box ? `${title}, ${words.detail} ${box.x},${box.y},${box.w},${box.h}.` : `${title}.`,
     src.holder?.trim() ? `${words.heldBy} ${src.holder.trim()}.` : '',
-    `${words.via}, ${page}.`,
-    `${link}.`,
+    `${words.via}, ${sheetPage(src, origin)}.`,
+    link ? `${link}.` : '',
     `${words.accessed} ${day}.`,
   ]
     .filter(Boolean)

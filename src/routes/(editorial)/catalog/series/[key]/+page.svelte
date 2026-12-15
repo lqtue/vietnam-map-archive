@@ -262,7 +262,7 @@
   <a slot="actions" class="btn is-lg is-primary" href={mapHref}>{$t('Open in map')}</a>
 </PageHero>
 
-<div class="page-wrap">
+<main class="page-wrap">
   {#if note}
     <!-- What the survey is, before how much of it we hold. A reader who has
          landed on a sheet number needs to know what they are looking at first;
@@ -520,14 +520,14 @@
       {/if}
     </svelte:fragment>
   </DataTable>
-</div>
+</main>
 
 <style>
   .page-wrap {
-    max-width: 60rem;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding-block: var(--space-6);
-    padding-inline: var(--space-4);
+    padding-inline: var(--page-pad);
   }
   .coverage {
     margin-bottom: var(--space-6);
@@ -607,7 +607,7 @@
   .correction {
     margin: var(--space-4) 0 0;
     padding-left: var(--space-3);
-    border-left: 2px solid var(--color-border);
+    border-left: var(--border-hair);
     font-size: 0.92rem;
     color: var(--color-gray-500);
     max-width: 68ch;
@@ -619,7 +619,7 @@
   .bar {
     display: flex;
     height: 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--color-border);
   }
@@ -666,7 +666,7 @@
   .dot {
     width: 0.6rem;
     height: 0.6rem;
-    border-radius: 999px;
+    border-radius: 50%;
     display: inline-block;
   }
   .num {
@@ -683,7 +683,7 @@
   .ver-more {
     margin-left: 0.4rem;
     padding: 0.05rem 0.4rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     background: var(--color-bg);
     color: var(--color-gray-500);
     font-size: 0.78rem;
@@ -743,7 +743,7 @@
   .p-head {
     margin: 0.6rem 0 0;
     padding-top: 0.5rem;
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     font-size: 0.7rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;

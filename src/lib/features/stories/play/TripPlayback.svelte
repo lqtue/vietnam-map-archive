@@ -250,10 +250,10 @@
     justify-content: center;
     background: var(--sb-accent);
     color: var(--color-white);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: 50%;
     font-family: var(--sb-font-display);
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     font-size: 0.85rem;
   }
   .num.done {
@@ -266,7 +266,7 @@
   .head-title {
     font-family: var(--sb-font-display);
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     line-height: 1.15;
     white-space: nowrap;
     overflow: hidden;
@@ -310,7 +310,7 @@
     height: 5px;
     background: color-mix(in srgb, var(--color-text) 5%, transparent);
     border: 1px solid color-mix(in srgb, var(--color-text) 13%, transparent);
-    border-radius: 99px;
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .bar-fill {
@@ -332,7 +332,7 @@
     background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
     color: var(--color-text);
     border: var(--sb-border);
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
 
   .challenge {
@@ -341,13 +341,13 @@
     gap: 0.45rem;
     padding: 0.65rem 0.75rem;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: 10px;
+    border: var(--border-hair);
+    border-radius: var(--radius);
   }
   .challenge-label {
     font-family: var(--sb-font-display);
     font-size: 0.65rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--sb-accent);
@@ -365,7 +365,7 @@
     flex: 1;
     padding: 0.55rem 0.7rem;
     border: var(--sb-border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-family: inherit;
     font-size: 0.9rem;
     background: var(--color-white);
@@ -382,9 +382,8 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.7rem 0.85rem;
-    border: var(--border-thin);
-    border-radius: 10px;
-    box-shadow: var(--shadow-solid-xs);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font-size: 0.9rem;
   }
   .status-banner.is-correct {
@@ -395,7 +394,7 @@
   }
   .status-banner strong {
     display: block;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     font-size: 0.95rem;
   }
   .status-banner .status-sub {
@@ -412,7 +411,7 @@
     background: var(--color-text);
     color: var(--color-white);
     border-radius: 50%;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
 
   .actions {

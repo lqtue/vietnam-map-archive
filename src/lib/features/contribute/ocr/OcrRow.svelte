@@ -258,7 +258,7 @@
     display: inline-block;
     margin: 0.1rem 0 0 0.3rem;
     padding: 0 0.3rem;
-    border-radius: 0.6rem;
+    border-radius: var(--radius);
     font-size: 0.58rem;
     font-weight: var(--font-bold);
     color: var(--tone-red-ink);

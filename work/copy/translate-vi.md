@@ -9,7 +9,7 @@ Source list: `translate.md`. Full deck: `copy-deck.md`.
 
 ## 0 · Page titles
 
-The second half of each title is lit in `.text-highlight`, and `**` marks it.
+`**` marks where a title breaks into its second line.
 Vietnamese word order may put the marker on a different part of the sentence —
 that is the point of keying the whole line rather than the two halves.
 
@@ -21,7 +21,6 @@ that is the point of keying the whole line rather than the two halves.
 | The **Archive.** | Kho **Lưu Trữ.** |
 | Every version, **and what it changed.** | Lịch sử phiên bản **và các thay đổi.** |
 | All the pages, **one list.** | Tất cả các trang **trong một danh sách.** |
-| Your **profile.** | Hồ sơ **cá nhân.** |
 
 ## 1 · Shared atoms
 
@@ -169,7 +168,6 @@ keyed on its own rather than as part of a sentence.
 | Trace buildings | Số hóa công trình |
 | Outline buildings, roads and waterways | Khoanh vẽ tòa nhà, đường sá và sông ngòi |
 | Pin a scan to real coordinates in the Allmaps Editor | Ghim bản scan vào tọa độ thực tế trong Allmaps Editor |
-| About the project | Về dự án |
 | Where things stand | Trạng thái hiện tại |
 | What will you find? | Bạn sẽ tìm thấy gì? |
 | Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way. | Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập. |
@@ -372,20 +370,13 @@ the catalogue.
 | English | Tiếng Việt |
 |---|---|
 | Updates from the archive | Cập nhật từ kho lưu trữ |
-| Latest | Mới nhất |
-| Earlier posts | Bài viết trước |
 | Press | Báo chí |
 | No newsletter | Không có bản tin email |
 | All posts | Tất cả bài viết |
+| On this page | Trên trang này |
+| Security | Bảo mật |
 | Since this was written | Kể từ khi bài viết được đăng |
-| Want to help? | Bạn muốn hỗ trợ dự án? |
-| Every traced building, tagged photo, and cited source is permanently attributed in the archive. | Mọi công trình số hóa, ảnh được gán nhãn và nguồn trích dẫn đều được ghi nhận vĩnh viễn trong kho lưu trữ. |
-| Start contributing | Bắt đầu đóng góp |
-| Read the project overview | Đọc tổng quan dự án |
-| Vietnam Map Archive puts old maps of Vietnam back in place, reads what is printed on them, and links each one to other maps and to the city today. Saigon is where the work goes deepest. | Kho Lưu trữ Bản đồ Việt Nam đưa bản đồ lịch sử Việt Nam về đúng vị trí, đọc những gì in trên đó và liên kết từng bản đồ với các bản đồ khác và với thành phố ngày nay. Sài Gòn là nơi công việc đi sâu nhất. |
-| Project overview | Tổng quan dự án |
 | More posts | Bài viết khác |
-| Funder, researcher, volunteer, or just curious? | Nhà tài trợ, nhà nghiên cứu, tình nguyện viên hay bạn đang tò mò? |
 
 ## 15b · Research
 
@@ -416,7 +407,6 @@ the catalogue.
 | Buildings traced | Công trình đã số hóa |
 | Staff tools | Công cụ quản trị |
 | Pages only staff can open. Start at System status — it says what the archive holds and what is currently blocked. | Các trang chỉ dành cho quản trị viên. Bắt đầu từ trạng thái hệ thống để kiểm tra dữ liệu hiện tại. |
-| Preferences | Tùy chọn |
 | Language | Ngôn ngữ |
 | Switch between English and Tiếng Việt — translation is beta | Chuyển đổi giữa Tiếng Anh và Tiếng Việt — bản dịch thử nghiệm |
 
@@ -686,7 +676,6 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Quick actions | Thao tác nhanh |
 | Find maps | Tìm bản đồ |
 | Browse all | Xem tất cả |
-| Search maps | Tìm bản đồ theo tên |
 | Sheet info | Thông tin tờ |
 | View | Chế độ xem |
 | Basemap | Bản đồ nền |
@@ -703,8 +692,6 @@ resolves to two points ~480 m apart — both are offered, labelled by datum.
 | Right | Phải |
 | Upper | Trên |
 | Lower | Dưới |
-| Cite a box on this sheet | Trích dẫn một khung trên bản đồ này |
-| Cite this box | Trích dẫn khung này |
 | Drag a box on the sheet. Esc cancels. | Kéo một khung trên bản đồ. Nhấn Esc để hủy. |
 | Drag a box on the sheet. | Kéo một khung trên bản đồ. |
 | Link to this box | Liên kết đến khung này |

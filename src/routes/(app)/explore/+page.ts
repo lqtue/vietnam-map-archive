@@ -9,5 +9,6 @@ export const ssr = false;
  * through the runtime (`exploreStart.ts`).
  */
 export const load: PageLoad = ({ url, fetch }) => {
-  startExplore(url, fetch);
+  // A plain copy: in dev, SvelteKit makes `url.hash` throw inside a load, and the camera is in it.
+  startExplore(new URL(url.href), fetch);
 };

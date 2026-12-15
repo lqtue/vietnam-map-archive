@@ -39,7 +39,8 @@
   /* The masthead is a left column and the sheet keeps the rest of the frame —
      the plate used to sit dead centre, over the one thing worth looking at. */
   justify-content: flex-start;
-  padding: 3rem clamp(1.5rem, 5vw, 4.5rem) 4rem;
+  /* The words start on the same line as the sections under the picture. */
+  padding: 3rem max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad))) 4rem;
   /* No colour of its own. The map is the hero; this is only what shows for the
      moment before it loads. */
   background: var(--color-bg);
@@ -144,14 +145,6 @@
   padding: 0;
 }
 
-/* The highlight keeps its ink outline against the dark edge — under
-   `.on-ink-plate` both the fill and the stroke would resolve to paper. */
-.home-page .hero-content .text-highlight {
-  color: var(--light-paper);
-  -webkit-text-stroke: 2px var(--light-ink);
-  text-shadow: 4px 4px 0 var(--light-ink);
-}
-
 @media (max-width: 640px) {
   .home-page .hero-content {
     width: 100%;
@@ -161,16 +154,10 @@
 .home-page .hero-title {
   font-family: var(--font-family-display);
   font-size: clamp(2.4rem, 6.5vw, 4.5rem);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   line-height: 1.05;
   letter-spacing: -0.03em;
   margin: 0 0 0.85rem 0;
-}
-
-.home-page .text-highlight {
-  color: var(--color-white);
-  -webkit-text-stroke: 2px var(--color-text);
-  text-shadow: 4px 4px 0px var(--color-text);
 }
 
 .home-page .hero-subtitle {
@@ -203,7 +190,7 @@
   padding: 0.7rem 1rem;
   background: var(--color-bg);
   border: var(--border-hair);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   color: color-mix(in srgb, var(--color-text) 70%, var(--color-white));
   transition: color 0.15s ease;
 }
@@ -356,8 +343,8 @@
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.15rem 0.4rem;
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   background: var(--color-white);
   color: var(--color-text);
 }
@@ -376,7 +363,7 @@
    text column would otherwise get *narrower* as the page got plainer.
    ======================================== */
 .home-page .main {
-  max-width: 1240px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 3rem 1.5rem 4rem;
   display: flex;
@@ -399,7 +386,7 @@
 }
 
 /* Section head: the title and its standfirst sit in a measure of their own
-   rather than running the full 1240, which is unreadable for prose. On wide
+   rather than running the full width, which is unreadable for prose. On wide
    screens the tabs pull up beside them instead of costing another row. */
 .home-page .section-head {
   display: flex;
@@ -419,7 +406,7 @@
 .home-page .feature-title {
   font-family: var(--font-family-display);
   font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   margin: 0;
   line-height: 1.15;
   display: flex;
@@ -472,7 +459,7 @@
   --btn-bg: transparent;
   --btn-pad: 0.1rem 0;
   --btn-border: 0;
-  border-radius: 0;
+  border-radius: var(--radius);
   border-bottom: 2px solid transparent;
   opacity: 0.65;
 }
@@ -556,7 +543,7 @@
 .home-page .band-title {
   font-family: var(--font-family-display);
   font-size: 1.0625rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   margin: 0;
   display: flex;
   align-items: center;
@@ -582,7 +569,7 @@
 .home-page .micro-link-card:hover .mlc-title::after,
 .home-page .info-link {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 0.875rem;
   color: var(--color-primary);
   text-decoration: none;

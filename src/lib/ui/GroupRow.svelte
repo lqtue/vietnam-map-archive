@@ -25,15 +25,15 @@
   }
   .group-row td {
     padding: var(--space-2) var(--space-3);
-    border-top: 1.5px solid var(--color-border);
-    border-bottom: 1.5px solid var(--color-border);
+    border-top: var(--border-hair);
+    border-bottom: var(--border-hair);
   }
   .group-count {
     margin-left: var(--space-2);
     padding: 0.05rem 0.45rem;
     background: var(--color-text);
     color: var(--color-white);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     font-size: 0.72rem;
     font-weight: var(--font-extrabold);
   }

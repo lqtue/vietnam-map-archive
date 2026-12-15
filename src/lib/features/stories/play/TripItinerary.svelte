@@ -59,12 +59,11 @@
     padding: 0.5rem 0.65rem;
     background: var(--color-white);
     border: 1.5px solid color-mix(in srgb, var(--color-text) 20%, transparent);
-    border-radius: 10px;
+    border-radius: var(--radius);
     font-size: 0.9rem;
   }
   .itinerary li.current {
     border-color: var(--color-border);
-    box-shadow: var(--shadow-solid-xs);
   }
   .itinerary li.done {
     opacity: 0.75;
@@ -80,7 +79,7 @@
     color: var(--color-white);
     border: var(--sb-border);
     border-radius: 50%;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     font-size: 0.72rem;
   }
   .li-num.done {

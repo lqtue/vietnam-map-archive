@@ -94,6 +94,15 @@ test('a retired element name does not come back', () => {
     'source-type-chip',
     'ocr-cat-chip',
     'essentials-pill',
+    // the plate and Swiss looks → one line, one corner, no shadow (Dec 2026)
+    'swiss',
+    'text-highlight',
+    'label-chip',
+    'shadow-ink',
+    'shadow-solid',
+    'border-thick',
+    'border-thin',
+    '(?<!sb-)radius-(sm|md|lg|pill)(?=\\))',
   ];
   const src = ['src/lib', 'src/routes', 'src/styles'].flatMap((dir) => walk(resolve(root, dir)));
 
@@ -114,6 +123,18 @@ test('a retired element name does not come back', () => {
       `${name} is back`
     ).toEqual([]);
   }
+});
+
+test('a corner is square or a circle, never a literal in between', () => {
+  // Three looks were live at once in December 2026 because components wrote their own corner.
+  const bad = ['src/lib', 'src/routes', 'src/styles']
+    .flatMap((dir) => walk(resolve(root, dir)))
+    .flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(/border-radius:\s*([^;]+);/g)]
+        .filter((m) => /\d(px|rem)/.test(m[1]))
+        .map((m) => `${f.slice(root.length + 1)}: ${m[1]}`)
+    );
+  expect(bad).toEqual([]);
 });
 
 function walk(dir: string): string[] {

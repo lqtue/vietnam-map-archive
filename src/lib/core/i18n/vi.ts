@@ -12,7 +12,6 @@ export const vi: Record<string, string> = {
   'The **Archive.**': 'Kho **Lưu Trữ.**',
   'Every version, **and what it changed.**': 'Lịch sử phiên bản **và các thay đổi.**',
   'All the pages, **one list.**': 'Tất cả các trang **trong một danh sách.**',
-  'Your **profile.**': 'Hồ sơ **cá nhân.**',
   'Loading…': 'Đang tải…',
   Save: 'Lưu',
   Cancel: 'Hủy',
@@ -99,7 +98,6 @@ export const vi: Record<string, string> = {
   'Imagery © Esri, Maxar, Earthstar Geographics · Sheet: Plan Cadastral de Saïgon, 1882':
     'Hình ảnh © Esri, Maxar, Earthstar Geographics · Bản đồ: Plan Cadastral de Saïgon, 1882',
   'Trace buildings': 'Số hóa công trình',
-  'About the project': 'Về dự án',
   'Where things stand': 'Trạng thái hiện tại',
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
     "Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập.",
@@ -258,23 +256,11 @@ export const vi: Record<string, string> = {
   'On these maps': 'Trên các bản đồ này',
   'Sheet details': 'Chi tiết bản đồ',
   'Updates from the archive': 'Cập nhật từ kho lưu trữ',
-  Latest: 'Mới nhất',
-  'Earlier posts': 'Bài viết trước',
   Press: 'Báo chí',
   'No newsletter': 'Không có bản tin email',
   'All posts': 'Tất cả bài viết',
   'Since this was written': 'Kể từ khi bài viết được đăng',
-  'Want to help?': 'Bạn muốn hỗ trợ dự án?',
-  'Every traced building, tagged photo, and cited source is permanently attributed in the archive.':
-    'Mọi công trình số hóa, ảnh được gán nhãn và nguồn trích dẫn đều được ghi nhận vĩnh viễn trong kho lưu trữ.',
-  'Start contributing': 'Bắt đầu đóng góp',
-  'Read the project overview': 'Đọc tổng quan dự án',
-  'Vietnam Map Archive puts old maps of Vietnam back in place, reads what is printed on them, and links each one to other maps and to the city today. Saigon is where the work goes deepest.':
-    'Kho Lưu trữ Bản đồ Việt Nam đưa bản đồ lịch sử Việt Nam về đúng vị trí, đọc những gì in trên đó và liên kết từng bản đồ với các bản đồ khác và với thành phố ngày nay. Sài Gòn là nơi công việc đi sâu nhất.',
-  'Project overview': 'Tổng quan dự án',
   'More posts': 'Bài viết khác',
-  'Funder, researcher, volunteer, or just curious?':
-    'Nhà tài trợ, nhà nghiên cứu, tình nguyện viên hay bạn đang tò mò?',
   'The research built on the archive': 'Nghiên cứu dựa trên kho bản đồ',
   'Each result names the files it comes from. Studies that stopped are listed too.':
     'Mỗi kết quả ghi rõ tệp gốc. Các nghiên cứu đã dừng cũng được liệt kê.',
@@ -294,7 +280,6 @@ export const vi: Record<string, string> = {
   'Staff tools': 'Công cụ quản trị',
   'Pages only staff can open. Start at System status — it says what the archive holds and what is currently blocked.':
     'Các trang chỉ dành cho quản trị viên. Bắt đầu từ trạng thái hệ thống để kiểm tra dữ liệu hiện tại.',
-  Preferences: 'Tùy chọn',
   Language: 'Ngôn ngữ',
   'Switch between English and Tiếng Việt — translation is beta':
     'Chuyển đổi giữa Tiếng Anh và Tiếng Việt — bản dịch thử nghiệm',
@@ -524,7 +509,6 @@ export const vi: Record<string, string> = {
   'Quick actions': 'Thao tác nhanh',
   'Find maps': 'Tìm bản đồ',
   'Browse all': 'Xem tất cả',
-  'Search maps': 'Tìm bản đồ theo tên',
   'Sheet info': 'Thông tin tờ',
   View: 'Chế độ xem',
   Basemap: 'Bản đồ nền',
@@ -571,8 +555,6 @@ export const vi: Record<string, string> = {
   'No maps for this place yet. Open a sheet or move the map.':
     'Chưa có bản đồ nào cho nơi này. Mở một tờ bản đồ hoặc di chuyển bản đồ.',
   '{N} series': '{N} bộ bản đồ',
-  'Type a title, place or year to search the archive.':
-    'Nhập tên, địa danh hoặc năm để tìm trong kho bản đồ.',
   'Analytics choices': 'Tuỳ chọn phân tích',
   'This spot': 'Điểm này',
   Info: 'Thông tin',
@@ -608,14 +590,11 @@ export const vi: Record<string, string> = {
   Right: 'Phải',
   Upper: 'Trên',
   Lower: 'Dưới',
-  'Cite a box on this sheet': 'Trích dẫn một khung trên bản đồ này',
-  'Cite this box': 'Trích dẫn khung này',
   'Drag a box on the sheet. Esc cancels.': 'Kéo một khung trên bản đồ. Nhấn Esc để hủy.',
   'Drag a box on the sheet.': 'Kéo một khung trên bản đồ.',
   'Link to this box': 'Liên kết đến khung này',
   'Open this place in Explore': 'Mở nơi này trong Khám phá',
   'The box as text': 'Khung dưới dạng văn bản',
-  'Cite as': 'Trích dẫn',
   detail: 'chi tiết',
   'Original held by': 'Bản gốc lưu tại',
   Accessed: 'Truy cập ngày',
@@ -635,4 +614,13 @@ export const vi: Record<string, string> = {
     'Khung nằm ngoài bản đồ. Hãy kéo nó lên trên bản quét.',
   'That box is too small to cite. Drag a larger one.':
     'Khung quá nhỏ để trích dẫn. Hãy kéo khung lớn hơn.',
+  'On this page': 'Trên trang này',
+  Security: 'Bảo mật',
+  Cite: 'Trích dẫn',
+  'The whole map': 'Cả bản đồ',
+  'A box on it': 'Một khung trên bản đồ',
+  'Draw another box': 'Vẽ khung khác',
+  'Citation style': 'Kiểu trích dẫn',
+  'Plain text': 'Văn bản thường',
+  'Link to this map': 'Liên kết đến bản đồ này',
 };

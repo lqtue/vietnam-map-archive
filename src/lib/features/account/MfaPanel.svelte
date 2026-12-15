@@ -76,8 +76,8 @@
   }
 </script>
 
-<section class="settings-section">
-  <h3 class="section-title">Staff sign-in security</h3>
+<section id="security">
+  <h2>Staff sign-in security</h2>
   {#if level === null}
     <p>Checking authenticator status…</p>
   {:else if level === 'aal2'}

@@ -26,7 +26,6 @@
   export let loading = false;
   /** Capitalised singular used in the dialog headings ("New Story"). */
   export let noun = 'Item';
-  export let eyebrow = 'Tools';
   export let sub = '';
   export let thumbIcon = '📄';
   export let createLabel = '+ New';
@@ -76,7 +75,7 @@
 </script>
 
 <div class="page">
-  <PageHero {eyebrow} {sub}>
+  <PageHero {sub}>
     <svelte:fragment slot="title"><slot name="title" /></svelte:fragment>
     <div slot="actions">
       {#if showCreate}

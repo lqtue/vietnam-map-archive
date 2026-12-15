@@ -61,7 +61,7 @@
   flex-direction: column;
   height: 100%;
   background: var(--sb-bg);
-  border-right: var(--border-thick);
+  border-right: var(--border-hair);
   overflow: hidden;
   min-width: 0;
 }
@@ -120,7 +120,7 @@
   height: 46px;
   padding: 0 0.75rem;
   background: var(--color-white);
-  border-top: var(--border-thick);
+  border-top: var(--border-hair);
   flex-shrink: 0;
   z-index: 20;
 }
@@ -143,7 +143,7 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: var(--color-gray-300);
-  border-radius: 999px;
+  border-radius: var(--radius);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
@@ -173,6 +173,6 @@
   font-size: 0.68rem;
   background: var(--sb-bg);
   padding: 0.05rem 0.3rem;
-  border-radius: 3px;
+  border-radius: var(--radius);
   border: var(--sb-border);
 }

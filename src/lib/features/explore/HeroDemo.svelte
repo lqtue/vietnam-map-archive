@@ -292,8 +292,8 @@
     aspect-ratio: 16 / 9;
     max-height: 70vh;
     overflow: hidden;
-    border: var(--border-thick);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-bg);
   }
 
@@ -340,8 +340,8 @@
     gap: 0.5rem;
     padding: 0.35rem 0.75rem;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font-family: var(--font-family-display);
     font-size: 0.68rem;
     font-weight: 700;
@@ -354,8 +354,8 @@
     margin: 0;
     padding: 0.2rem 0.6rem;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font-size: 0.66rem;
     color: var(--color-gray-500);
     white-space: nowrap;

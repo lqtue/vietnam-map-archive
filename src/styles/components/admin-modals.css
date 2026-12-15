@@ -24,14 +24,13 @@
 
 .modal {
   background: var(--color-white);
-  border: var(--border-thick);
-  border-radius: var(--radius-lg);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   max-width: 720px;
   width: 100%;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-solid);
   animation: slideUp 0.25s ease;
 }
 
@@ -52,14 +51,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.5rem;
-  border-bottom: var(--border-thick);
+  border-bottom: var(--border-hair);
   background: var(--color-bg);
 }
 
 .modal-title {
   font-family: var(--font-family-display);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   color: var(--color-text);
   margin: 0;
   text-transform: uppercase;
@@ -71,7 +70,7 @@
 .tabs {
   display: flex;
   gap: 0.5rem;
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   padding: 0.75rem 1.5rem;
   background: var(--color-white);
 }
@@ -118,8 +117,8 @@
   padding: 0.6rem 0.75rem;
   font-family: var(--font-family-base);
   font-size: 0.9rem;
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   background: var(--color-bg);
   color: var(--color-text);
   outline: none;
@@ -132,7 +131,6 @@
 .form-textarea:focus {
   border-color: var(--color-primary);
   background: var(--color-white);
-  box-shadow: 3px 3px 0px var(--shadow-ink);
   transform: translate(-1px, -1px);
 }
 
@@ -158,8 +156,8 @@
   margin: 0 0 1.5rem 0;
   padding: 1rem;
   background: var(--color-bg);
-  border-radius: var(--radius-md);
-  border: var(--border-thin);
+  border-radius: var(--radius);
+  border: var(--border-hair);
 }
 
 /* Inside a box that already has its own stock, the note is just the prose. */
@@ -178,8 +176,8 @@
   word-break: break-all;
   padding: 0.75rem;
   background: color-mix(in srgb, var(--color-green) 18%, var(--color-white));
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 .detail-row {
@@ -205,8 +203,8 @@
 code.detail-value {
   background: var(--color-bg);
   padding: 0.2rem 0.4rem;
-  border-radius: var(--radius-sm);
-  border: var(--border-thin);
+  border-radius: var(--radius);
+  border: var(--border-hair);
   font-size: 0.8rem;
 }
 
@@ -221,7 +219,7 @@ code.detail-value {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  border-top: var(--border-thick);
+  border-top: var(--border-hair);
   background: var(--color-bg);
 }
 
@@ -239,7 +237,7 @@ code.detail-value {
   background: #1e1e1e;
   color: #d4d4d4;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   overflow-x: auto;
   white-space: pre;
   margin: 0;
@@ -253,12 +251,12 @@ code.detail-value {
 
 .alert {
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   font-family: var(--font-family-base);
   font-size: 0.9rem;
   margin-bottom: 1rem;
   font-weight: 700;
-  border: var(--border-thin);
+  border: var(--border-hair);
 }
 
 .alert-error {
@@ -370,7 +368,7 @@ code.detail-value {
   gap: 1rem;
   padding: 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background: var(--color-gray-100);
 }
 .source-info {
@@ -396,7 +394,7 @@ code.detail-value {
   align-items: center;
   gap: 0.2rem;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   color: var(--color-green);
   letter-spacing: 0.02em;
 }
@@ -424,7 +422,7 @@ code.detail-value {
 .add-source-form {
   padding: 1rem;
   border: 1px dashed var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   margin-top: 0.5rem;
 }
 .input-row {
@@ -462,7 +460,7 @@ code.detail-value {
   padding: 0.75rem 1rem;
   background: color-mix(in srgb, var(--color-yellow) 8%, var(--color-white));
   border: 1px solid var(--color-orange);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--color-orange) 60%, var(--color-text));
   font-weight: 600;
@@ -471,7 +469,7 @@ code.detail-value {
   padding: 0.75rem 1rem;
   background: var(--color-gray-100);
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -535,7 +533,7 @@ code.detail-value {
 
 .ocr-review-panel {
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   overflow: hidden;
   margin-top: 0.25rem;
 }
@@ -592,7 +590,7 @@ code.detail-value {
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.1rem 0.3rem;
-  border-radius: 3px;
+  border-radius: var(--radius);
   text-align: center;
 }
 .ocr-status-pending {
@@ -639,7 +637,7 @@ code.detail-value {
   color: var(--color-gray-500);
   margin: 1.4rem 0 0.6rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1.5px solid var(--color-text);
+  border-bottom: var(--border-hair);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -678,7 +676,7 @@ code.detail-value {
   align-items: center;
   padding: 0.55rem 1rem;
   background: var(--color-white);
-  border-bottom: 2px solid var(--color-text);
+  border-bottom: var(--border-hair);
   font-size: 0.85rem;
 }
 .quick-status,
@@ -694,8 +692,8 @@ code.detail-value {
   cursor: pointer;
 }
 .status-select {
-  border: 1.5px solid var(--color-text);
-  border-radius: 999px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: 0.2rem 0.7rem;
   font-family: inherit;
   font-weight: 700;
@@ -717,8 +715,8 @@ code.detail-value {
 }
 .priority-input {
   width: 50px;
-  border: 1.5px solid var(--color-text);
-  border-radius: 4px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: 0.15rem 0.35rem;
   font-family: inherit;
   font-size: 0.82rem;
@@ -789,7 +787,7 @@ code.detail-value {
   padding: 0.2rem 0.55rem;
   font-size: 0.85rem;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--color-white);
   cursor: pointer;
   line-height: 1.4;
@@ -821,7 +819,7 @@ code.detail-value {
   max-height: 65vh;
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--color-text);
   touch-action: none;
   user-select: none;
@@ -919,14 +917,14 @@ code.detail-value {
   font-size: 0.75rem;
   font-weight: var(--font-bold);
   padding: 0.1rem 0.45rem;
-  border-radius: 3px;
+  border-radius: var(--radius);
 }
 
 .neatline-editor .coord-input {
   width: 90px;
   padding: 0.2rem 0.35rem;
   border: 1px solid var(--color-border);
-  border-radius: 3px;
+  border-radius: var(--radius);
   font-size: 0.82rem;
   text-align: right;
 }
@@ -938,7 +936,7 @@ code.detail-value {
 /* Datum panel */
 .neatline-editor .datum-panel {
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   font-size: 0.85rem;
 }
 .neatline-editor .datum-summary {
@@ -971,7 +969,7 @@ code.detail-value {
 .neatline-editor .datum-select {
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   font-size: 0.83rem;
 }
 .neatline-editor .datum-actions {

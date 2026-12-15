@@ -85,12 +85,8 @@
   <PageHero
     sub="Place control points in the Allmaps Editor to anchor each map to real-world coordinates. No specialist software needed — just a browser."
   >
-    <svelte:fragment slot="eyebrow"
-      ><a href="/contribute" class="chip-back">Contribute</a></svelte:fragment
-    >
     <svelte:fragment slot="title">
-      {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-        >{/if}{heroTitle[2]}
+      {heroTitle[0]}{#if heroTitle[1]}<br />{heroTitle[1]}{/if}{heroTitle[2]}
     </svelte:fragment>
   </PageHero>
 
@@ -219,8 +215,8 @@
     margin-bottom: 0.75rem;
     padding: 0.5rem 0.75rem;
     font: inherit;
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: var(--color-text);
   }
@@ -229,15 +225,6 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-family-base);
-  }
-
-  .chip-back {
-    color: inherit;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .chip-back:hover {
-    text-decoration: underline;
   }
 
   .section-label {
@@ -260,7 +247,7 @@
     background: var(--color-border);
     color: var(--color-white);
     padding: 0.1rem 0.5rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     opacity: 1;
   }
 
@@ -297,8 +284,8 @@
     gap: 1rem;
     padding: 0.875rem 1rem;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
   }
 
   .map-row.done {
@@ -334,8 +321,8 @@
     justify-content: center;
     gap: 0.75rem;
     padding: 3rem;
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     color: var(--color-text);
     opacity: 0.6;
   }

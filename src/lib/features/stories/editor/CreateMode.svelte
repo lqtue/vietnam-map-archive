@@ -386,8 +386,7 @@
     on:rename={handleLibraryRename}
     on:remove={(e) => storyLibrary.deleteStory(e.detail.item.id)}
   >
-    <svelte:fragment slot="title">Your <span class="text-highlight">stories.</span></svelte:fragment
-    >
+    <svelte:fragment slot="title">Your stories.</svelte:fragment>
 
     <svelte:fragment slot="banner">
       {#if isMobile}
@@ -565,7 +564,7 @@
     padding: 0.75rem 1rem;
     background: var(--sb-accent-yellow);
     border: var(--sb-border);
-    border-radius: 10px;
+    border-radius: var(--radius);
     font-family: var(--font-family-base);
     font-size: 0.86rem;
     color: var(--color-text);
@@ -574,7 +573,7 @@
   .mobile-banner strong {
     display: block;
     margin-bottom: 0.2rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
 
   /* Match mobile drawer wrapper used by /view */

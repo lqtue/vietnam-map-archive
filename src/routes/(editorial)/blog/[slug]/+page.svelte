@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/core/i18n';
   import type { PageData } from './$types';
-  import { CATEGORY_LABELS, CATEGORY_COLORS, posts } from '../posts';
+  import { CATEGORY_LABELS, posts } from '../posts';
   import '$styles/pages/blog-post.css';
 
   export let data: PageData;
@@ -15,7 +15,20 @@
     });
   }
 
-  // Other posts for the sidebar (excluding current)
+  /** The post's own headings, for the rail, and its body with an id on each. */
+  type Heading = { id: string; html: string };
+  function withHeadings(html: string): { html: string; headings: Heading[] } {
+    const headings: Heading[] = [];
+    const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
+      const id = `s${headings.length + 1}`;
+      headings.push({ id, html: inner.replace(/<[^>]+>/g, '') });
+      return `<h2 id="${id}">${inner}</h2>`;
+    });
+    return { html: out, headings };
+  }
+  $: body = withHeadings(post.content);
+
+  // Other posts for the foot of the page (excluding current)
   $: otherPosts = posts
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -28,91 +41,62 @@
 </svelte:head>
 
 <div class="page blog-post-page">
-  <div class="layout">
-    <!-- ARTICLE -->
-    <article class="article">
-      <header class="article-header">
-        <a href="/blog" class="back-link">{$t('All posts')}</a>
-        <div class="article-meta">
-          <span class="cat-chip" style="background: {CATEGORY_COLORS[post.category]}">
-            {CATEGORY_LABELS[post.category]}
-          </span>
-          <time class="post-date">{formatDate(post.date)}</time>
-        </div>
-        <h1 class="article-title">{post.title}</h1>
-        <p class="article-excerpt">{post.excerpt}</p>
-        <div class="article-divider"></div>
-      </header>
+  <main class="editorial-main spread">
+    <header class="spread-head">
+      <h1 class="page-title">{post.title}</h1>
+      <p class="page-sub">{post.excerpt}</p>
+      <p class="article-meta">
+        <time datetime={post.date}>{formatDate(post.date)}</time>
+        <span>{CATEGORY_LABELS[post.category]}</span>
+      </p>
+    </header>
 
-      {#if post.note}
-        <aside class="article-note">
-          <span class="note-label">{$t('Since this was written')}</span>
-          <!-- Same trust boundary as post.content below: a committed module. -->
-          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-          <p>{@html post.note}</p>
-        </aside>
+    <div class="spread-rail">
+      <a href="/blog" class="rail-back">{$t('All posts')}</a>
+      {#if body.headings.length > 1}
+        <nav aria-label={$t('On this page')}>
+          <ul class="rail-list">
+            {#each body.headings as h (h.id)}
+              <!-- A heading from posts.ts, tags stripped; entities stay. -->
+              <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+              <li><a href="#{h.id}">{@html h.html}</a></li>
+            {/each}
+          </ul>
+        </nav>
       {/if}
+    </div>
 
-      <div class="article-body">
-        <!-- post.content comes from src/routes/(editorial)/blog/posts.ts, a
-          committed module. No user input reaches this, so there is nothing to
-          sanitise; if posts ever come from the database, this must change. -->
-        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-        {@html post.content}
-      </div>
+    <div class="spread-body">
+      <article>
+        {#if post.note}
+          <aside class="article-note">
+            <h2 class="note-label">{$t('Since this was written')}</h2>
+            <!-- Same trust boundary as post.content below: a committed module. -->
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+            <p>{@html post.note}</p>
+          </aside>
+        {/if}
+
+        <div class="article-body">
+          <!-- post.content comes from src/routes/(editorial)/blog/posts.ts, a
+            committed module. No user input reaches this, so there is nothing to
+            sanitise; if posts ever come from the database, this must change. -->
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+          {@html body.html}
+        </div>
+      </article>
 
       <footer class="article-footer">
-        <div class="footer-cta">
-          <h3>{$t('Want to help?')}</h3>
-          <p>
-            {$t(
-              'Every traced building, tagged photo, and cited source is permanently attributed in the archive.'
-            )}
-          </p>
-          <div class="footer-cta-links">
-            <a href="/contribute" class="btn is-lg is-primary">{$t('Start contributing')}</a>
-            <a href="/about" class="btn is-lg">{$t('Read the project overview')}</a>
-          </div>
-        </div>
+        <h2>{$t('More posts')}</h2>
+        <ul class="more-posts">
+          {#each otherPosts as p (p.slug)}
+            <li>
+              <a href="/blog/{p.slug}">{p.title}</a>
+              <time datetime={p.date}>{formatDate(p.date)}</time>
+            </li>
+          {/each}
+        </ul>
       </footer>
-    </article>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="section-card is-sm sidebar-card">
-        <h3 class="sidebar-title">{$t('About the project')}</h3>
-        <p class="sidebar-text">
-          {$t(
-            'Vietnam Map Archive puts old maps of Vietnam back in place, reads what is printed on them, and links each one to other maps and to the city today. Saigon is where the work goes deepest.'
-          )}
-        </p>
-        <a href="/about" class="sidebar-link">{$t('Project overview')}</a>
-      </div>
-
-      {#if otherPosts.length > 0}
-        <div class="section-card is-sm sidebar-card">
-          <h3 class="sidebar-title">{$t('More posts')}</h3>
-          <div class="other-posts">
-            {#each otherPosts as p (p.slug)}
-              <a href="/blog/{p.slug}" class="other-post">
-                <span class="other-cat" style="background: {CATEGORY_COLORS[p.category]}"></span>
-                <div class="other-post-info">
-                  <span class="other-post-title">{p.title}</span>
-                  <span class="other-post-date">{formatDate(p.date)}</span>
-                </div>
-              </a>
-            {/each}
-          </div>
-        </div>
-      {/if}
-
-      <div class="section-card is-sm sidebar-card sidebar-contact">
-        <h3 class="sidebar-title">{$t('Get in touch')}</h3>
-        <p class="sidebar-text">{$t('Funder, researcher, volunteer, or just curious?')}</p>
-        <a href="mailto:vietnamma.project@gmail.com" class="sidebar-link">
-          vietnamma.project@gmail.com
-        </a>
-      </div>
-    </aside>
-  </div>
+    </div>
+  </main>
 </div>

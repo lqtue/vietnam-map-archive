@@ -280,7 +280,7 @@
   .kf-thumb-fallback {
     font-family: var(--sb-font-display);
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     opacity: 0.55;
   }
 

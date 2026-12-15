@@ -44,9 +44,8 @@
     width: min(440px, calc(100vw - 1.5rem));
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius);
-    box-shadow: var(--shadow-solid-sm);
     padding: 0.65rem 0.85rem 0.8rem;
     z-index: 90;
   }

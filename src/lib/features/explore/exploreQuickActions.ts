@@ -8,14 +8,13 @@
  */
 import type { QuickGroup } from '$lib/map/shell/quickActions';
 
-export type BrowseTarget = 'place' | 'all' | 'search' | 'series' | 'saved';
+export type BrowseTarget = 'place' | 'all' | 'series' | 'saved';
 
 /** The words on the sheet. The page translates them (`$t('…')` in a .svelte file, where `tests/i18n.spec.ts` looks for keys). */
 export interface QuickLabels {
   find: string;
   place: string;
   all: string;
-  search: string;
   series: string;
   sheet: string;
   info: string;
@@ -66,7 +65,6 @@ export function buildQuickGroups(c: QuickActionContext): QuickGroup[] {
       tiles: [
         { id: 'place', label: l.place, icon: 'pin', run: () => c.browse('place') },
         { id: 'all', label: l.all, icon: 'grid', run: () => c.browse('all') },
-        { id: 'search', label: l.search, icon: 'search', run: () => c.browse('search') },
         { id: 'series', label: l.series, icon: 'series', run: () => c.browse('series') },
       ],
     },

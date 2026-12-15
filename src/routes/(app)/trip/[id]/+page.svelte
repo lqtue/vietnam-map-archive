@@ -341,15 +341,13 @@
     margin-top: 0.5rem;
     padding: 0.55rem 1rem;
     background: var(--sb-card-bg, var(--color-white));
-    border: 2px solid var(--color-border);
-    border-radius: var(--sb-radius, 10px);
-    box-shadow: 3px 3px 0 var(--shadow-ink);
+    border: var(--border-hair);
+    border-radius: var(--sb-radius);
     font-weight: 700;
     cursor: pointer;
   }
   .back-btn:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--shadow-ink);
   }
 
   .gps-toggle {
@@ -362,9 +360,8 @@
     align-items: center;
     justify-content: center;
     background: var(--color-white);
-    border: 2px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: 50%;
-    box-shadow: 3px 3px 0 var(--shadow-ink);
     font-size: 1.1rem;
     cursor: pointer;
     z-index: 110;
@@ -375,7 +372,6 @@
   }
   .gps-toggle:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--shadow-ink);
   }
 
   .gps-error {
@@ -386,8 +382,8 @@
     max-width: 80%;
     padding: 0.5rem 0.75rem;
     background: color-mix(in srgb, var(--color-primary) 12%, var(--color-white));
-    border: 2px solid var(--color-border);
-    border-radius: var(--sb-radius-sm, 6px);
+    border: var(--border-hair);
+    border-radius: var(--sb-radius-sm);
     font-size: 0.8rem;
     z-index: 110;
   }

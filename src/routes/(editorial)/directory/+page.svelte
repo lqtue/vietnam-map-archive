@@ -47,54 +47,52 @@
 </svelte:head>
 
 <div class="page directory-page">
-  <PageHero
-    eyebrow="Directory"
-    sub="Every page in the archive, in one list. The same list ⌘K searches — so if you would rather type than click, press it from anywhere."
-  >
-    <svelte:fragment slot="title">
-      {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-        >{/if}{heroTitle[2]}
-    </svelte:fragment>
-  </PageHero>
+  <main class="editorial-main spread">
+    <PageHero
+      sub="Every page in the archive, in one list. The same list ⌘K searches — so if you would rather type than click, press it from anywhere."
+    >
+      <svelte:fragment slot="title">
+        {heroTitle[0]}{#if heroTitle[1]}<br />{heroTitle[1]}{/if}{heroTitle[2]}
+      </svelte:fragment>
+    </PageHero>
+    <nav class="spread-rail" aria-label={$t('All pages')}>
+      <ul class="rail-list">
+        {#each groups as group (group.name)}
+          <li><a href="#{group.name.toLowerCase()}">{group.name}</a></li>
+        {/each}
+      </ul>
+    </nav>
+    <div class="spread-body">
+      {#each groups as group (group.name)}
+        <section id={group.name.toLowerCase()}>
+          <h2>{group.name}</h2>
+          <ul class="dir-list">
+            {#each group.items as d (d.href)}
+              <li>
+                <a href={d.href} class="dir-row">
+                  <span class="dir-label">{d.label}</span>
+                  <span class="dir-hint">{d.hint}</span>
+                  <code class="dir-href">{d.href}</code>
+                </a>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/each}
 
-  <main class="editorial-main">
-    {#each groups as group (group.name)}
-      <section class="section-card">
-        <div class="section-card-header">
-          <h2 class="section-title-sm">{group.name}</h2>
-        </div>
-        <ul class="dir-list">
-          {#each group.items as d (d.href)}
-            <li>
-              <a href={d.href} class="dir-row">
-                <span class="dir-label">{d.label}</span>
-                <span class="dir-hint">{d.hint}</span>
-                <code class="dir-href">{d.href}</code>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/each}
-
-    {#if hiddenCount > 0}
-      <p class="dir-note">
-        {hiddenCount}
-        {hiddenCount === 1 ? 'page is' : 'pages are'} not listed because this account cannot open
-        {hiddenCount === 1 ? 'it' : 'them'}.
-        {#if !$liveSession?.user}<a href="/login">{$t('Sign in')}</a> to see the contribution tools.{/if}
-      </p>
-    {/if}
+      {#if hiddenCount > 0}
+        <p class="dir-note">
+          {hiddenCount}
+          {hiddenCount === 1 ? 'page is' : 'pages are'} not listed because this account cannot open
+          {hiddenCount === 1 ? 'it' : 'them'}.
+          {#if !$liveSession?.user}<a href="/login">{$t('Sign in')}</a> to see the contribution tools.{/if}
+        </p>
+      {/if}
+    </div>
   </main>
 </div>
 
 <style>
-  /* .section-card-header is sized for a title plus a paragraph; here it holds
-     one word, so the gap below it comes back down. */
-  .directory-page :global(.section-card-header) {
-    margin-bottom: 0.35rem;
-  }
-
   .dir-list {
     list-style: none;
     margin: 0;
@@ -106,19 +104,13 @@
     grid-template-columns: minmax(9rem, 14rem) 1fr auto;
     align-items: baseline;
     gap: 0.75rem;
-    padding: 0.6rem 0.5rem;
+    padding: 0.75rem 0;
     text-decoration: none;
     color: var(--color-text);
-    border: 2px solid transparent;
-    border-radius: var(--radius-sm);
-    transition:
-      background 0.12s,
-      border-color 0.12s;
+    border-bottom: 1px solid var(--color-gray-300);
   }
-  .dir-row:hover {
-    background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-    color: var(--color-text);
-    border-color: var(--color-border);
+  .dir-row:hover .dir-label {
+    text-decoration: underline;
   }
 
   .dir-label {

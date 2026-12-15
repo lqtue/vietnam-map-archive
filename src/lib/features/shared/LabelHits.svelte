@@ -110,7 +110,7 @@
   .more {
     margin-left: var(--space-1);
     padding: 0 4px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--color-gray-100);
     color: var(--color-gray-500);
     font-variant-numeric: tabular-nums;
@@ -146,8 +146,8 @@
     gap: var(--space-2);
     width: 100%;
     padding: var(--space-1) var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: var(--color-text);
     text-decoration: none;
@@ -184,8 +184,8 @@
     width: 100%;
     margin-top: 2px;
     padding: var(--space-1) var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-gray-50);
     color: var(--color-gray-500);
     font: inherit;
@@ -204,8 +204,8 @@
     display: inline-flex;
     align-items: center;
     padding: 0 var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: var(--color-gray-500);
     font-size: var(--text-xs);

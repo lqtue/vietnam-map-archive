@@ -33,7 +33,6 @@
   }));
 
   $: tab = resolveAdminTab($page.url.searchParams.get('tab'));
-  $: tabLabel = TAB_LABELS[tab];
 </script>
 
 <svelte:head>
@@ -42,7 +41,7 @@
 </svelte:head>
 
 <div class="page admin-page">
-  <PageHero eyebrow={tabLabel} title="Admin" />
+  <PageHero title="Admin" />
 
   <!-- Scout's queue and Bulk's upload grid are tables, not prose, and both ran
        wider than the 1100px measure before they moved inside this wrapper. -->

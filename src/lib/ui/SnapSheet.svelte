@@ -114,9 +114,8 @@
     bottom: 0;
     height: var(--sheet-height);
     background: var(--sb-card-bg);
-    border-top: var(--border-thin);
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -6px 0 color-mix(in srgb, var(--color-text) 9%, transparent);
+    border-top: var(--border-hair);
+    border-radius: var(--radius);
     z-index: 100;
     color: var(--sb-text);
     font-family: var(--sb-font-base);
@@ -140,7 +139,7 @@
     height: 4px;
     margin: 0.25rem auto 0.55rem;
     background: color-mix(in srgb, var(--color-text) 20%, transparent);
-    border-radius: 99px;
+    border-radius: var(--radius);
   }
 
   .sheet-body {

@@ -570,7 +570,7 @@
     display: flex;
     flex-direction: column;
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--color-white);
   }
   .cus-skel-row {
@@ -664,8 +664,8 @@
     cursor: pointer;
     background: var(--sb-group-bg);
     border: none;
-    border-top: 1.5px solid var(--color-border);
-    border-bottom: 1.5px solid var(--color-border);
+    border-top: var(--border-hair);
+    border-bottom: var(--border-hair);
   }
   .cus-group:hover {
     background: var(--sb-group-bg-hover);
@@ -678,7 +678,7 @@
     padding: 0.05rem 0.45rem;
     background: var(--color-text);
     color: var(--color-white);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     font-size: 0.72rem;
     font-weight: var(--font-extrabold);
   }

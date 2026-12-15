@@ -147,9 +147,8 @@
     font-family: inherit;
     font-size: 0.82rem;
     background: var(--sb-card-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
-    box-shadow: 1px 1px 0 var(--shadow-ink);
     cursor: pointer;
   }
 

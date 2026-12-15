@@ -2,17 +2,16 @@
   PageHero.svelte — Standardized editorial hero.
 
   Props:
-    eyebrow  — small label chip above the title (optional)
-    title    — main heading text (required); wrap a word in <span class="text-highlight"> for stroke effect
+    title    — main heading text (required)
     sub      — subtitle / description paragraph (optional)
     badges   — array of { label, color } badge chips to show below sub (optional)
     compact  — a shorter plate for record pages, where the content under it is what
                the reader came for (optional; styles in editorial.css)
 
   Usage:
-    <PageHero eyebrow="About" title="Vietnam Map Archive" sub="...">
+    <PageHero title="Vietnam Map Archive" sub="...">
       <svelte:fragment slot="title">
-        Vietnam <span class="text-highlight">Map</span> Archive
+        Vietnam <em>Map</em> Archive
       </svelte:fragment>
     </PageHero>
 
@@ -20,7 +19,6 @@
   Slot "actions" renders below sub/badges (for CTA buttons).
 -->
 <script lang="ts">
-  export let eyebrow: string = '';
   export let title: string = '';
   export let sub: string = '';
   export let badges: { label: string; color?: string }[] = [];
@@ -29,12 +27,6 @@
 
 <section class="editorial-hero" class:is-compact={compact}>
   <div class="hero-inner">
-    {#if $$slots.eyebrow}
-      <span class="label-chip"><slot name="eyebrow" /></span>
-    {:else if eyebrow}
-      <span class="label-chip">{eyebrow}</span>
-    {/if}
-
     <h1 class="hero-title">
       {#if $$slots.title}
         <slot name="title" />
@@ -72,17 +64,11 @@
 </section>
 
 <style>
-  .hero-badges {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-  }
+  .hero-badges,
   .hero-actions {
     display: flex;
-    justify-content: center;
-    gap: 1rem;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
   }
 </style>

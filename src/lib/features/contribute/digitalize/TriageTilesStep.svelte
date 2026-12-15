@@ -135,7 +135,7 @@
   .ts-swatch {
     width: 14px;
     height: 14px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     border: 1.5px solid;
     flex-shrink: 0;
   }

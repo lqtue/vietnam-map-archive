@@ -89,7 +89,7 @@ export function setLocale(next: Locale): void {
 
 /**
  * A hero title is one sentence with its second half lit: `Old maps of
- * Vietnam,` then `put back in place.` in `.text-highlight`. Keying the two
+ * Vietnam,` then `put back in place.` on the next line. Keying the two
  * halves separately would hand a translator "together." on its own, which is
  * not a translatable unit — so the key is the whole sentence and `**` marks
  * the run to light up. Vietnamese word order can put it anywhere.

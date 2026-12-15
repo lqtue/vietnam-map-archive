@@ -61,9 +61,8 @@
     transform: translateX(-50%);
     z-index: 20;
     background: var(--color-white);
-    border: var(--border-thick);
+    border: var(--border-hair);
     border-radius: var(--sb-radius);
-    box-shadow: var(--shadow-solid-sm);
     padding: 0.7rem;
     display: flex;
     flex-direction: column;

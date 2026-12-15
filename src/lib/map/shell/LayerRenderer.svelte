@@ -414,7 +414,7 @@
     max-width: 80%;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius);
     font-size: 0.75rem;
     pointer-events: none;

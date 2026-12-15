@@ -303,8 +303,8 @@
   .hero-caption span {
     display: inline-block;
     background: var(--color-white);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     padding: 0.4rem 0.9rem;
     font-family: var(--font-family-display);
     font-weight: 700;

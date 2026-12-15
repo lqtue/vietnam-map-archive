@@ -53,13 +53,12 @@
 
 <div class="page cartomundi-series-page">
   <PageHero
-    eyebrow="CartoMundi series"
     title={data.series.title}
     sub={`${data.series.zone} · ${scaleLabel(data.series.scale)}`}
   />
 
   <main class="editorial-main">
-    <a class="back-link" href="/catalog/institutions/cartomundi">All CartoMundi series</a>
+    <a class="rail-back" href="/catalog/institutions/cartomundi">All CartoMundi series</a>
 
     <section class="section-card" aria-labelledby="series-about">
       <div class="section-card-header">
@@ -271,15 +270,6 @@
 </div>
 
 <style>
-  .back-link {
-    display: inline-block;
-    /* the shared .back-link is a 40px round icon button; this one holds words */
-    width: auto;
-    height: auto;
-    padding: 0.4rem 0.875rem;
-    white-space: nowrap;
-    margin-bottom: var(--space-4);
-  }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -326,8 +316,8 @@
     width: 100%;
     min-height: 2.75rem;
     padding: var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: var(--color-text);
     font: inherit;
@@ -347,7 +337,7 @@
   th,
   td {
     padding: var(--space-2) var(--space-3);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     vertical-align: top;
   }
   th:first-child,

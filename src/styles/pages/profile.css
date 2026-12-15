@@ -1,175 +1,57 @@
-/* No page-root rule: `.page` (components/editorial.css) carries the height
-   and the mount fade. */
-
-/* `.section-card` (editorial.css) with no padding of its own — this one is a
-   header strip over a body, and each supplies its own. */
-.profile-page .profile-card {
-  --card-pad: 0;
-  overflow: hidden;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
+/* /profile: who you are, then one labelled row per subject (`.spread`, spread.css). */
 .profile-page .profile-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  padding: 2rem;
-  border-bottom: var(--border-thin);
-  background: var(--color-bg);
+  gap: 1.25rem;
 }
-
 .profile-page .avatar-large {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: var(--border-thick);
-  box-shadow: var(--shadow-solid-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-family-display);
-  font-size: 2.5rem;
-  font-weight: var(--font-extrabold);
-  color: var(--color-text-on-yellow);
-  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-gray-100);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
 }
-
 .profile-page .avatar-large img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .profile-page .profile-info {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
+  flex: 1 1 14rem;
+  min-width: 0;
 }
-
-.profile-page .profile-name {
-  font-size: 1.5rem;
-  font-weight: var(--font-extrabold);
+.profile-page .profile-email,
+.profile-page .profile-quiet {
   margin: 0;
-}
-
-.profile-page .profile-email {
   color: var(--color-gray-500);
-  margin: 0 0 0.5rem 0;
+  overflow-wrap: anywhere;
 }
-
-.profile-page .role-badge {
-  font-size: 0.75rem;
-  font-weight: var(--font-bold);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-gray-300);
-  color: var(--color-gray-500);
-  border: 1.5px solid var(--color-gray-300);
-}
-
-.profile-page .role-badge.mod {
-  background: var(--color-yellow);
-  color: var(--color-text-on-yellow);
-  border-color: var(--color-border);
-}
-
-.profile-page .role-badge.admin {
-  background: var(--color-orange);
-  color: var(--color-on-accent);
-  border-color: var(--color-border);
-}
-
-.profile-page .stats-section {
-  padding: 2rem;
-}
-
-.profile-page .section-title {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 1.25rem;
-  margin: 0 0 1.5rem 0;
-}
-
-.profile-page .loading-pulse {
-  animation: pulse 2s infinite;
-  color: var(--color-gray-500);
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-}
-
 .profile-page .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.5rem;
-}
-
-.profile-page .settings-section {
-  padding: 2rem;
-  border-top: var(--border-thin);
-}
-
-.profile-page .settings-grid {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 1rem;
+  max-width: var(--measure);
 }
-
 .profile-page .setting-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem;
-  background: var(--color-bg);
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
+  gap: 1rem;
+  max-width: var(--measure);
 }
-
-.profile-page .setting-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+.profile-page .setting-item p {
+  margin: 0;
 }
-
-.profile-page .setting-name {
-  font-weight: var(--font-bold);
-  color: var(--color-text);
-}
-
-.profile-page .setting-desc {
-  font-size: 0.85rem;
-  color: var(--color-gray-500);
-}
-
-/* Staff-only shortcuts, shown on /profile when the role is admin or mod.
-   The admin pages have no nav entry by design; this is how they are found. */
-.staff-blurb {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-sm);
-  opacity: 0.75;
-  max-width: 60ch;
-  line-height: 1.5;
-}
-
-.staff-links {
+.profile-page .staff-links {
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.staff-links .btn {
-  text-decoration: none;
+  gap: 0.5rem;
 }

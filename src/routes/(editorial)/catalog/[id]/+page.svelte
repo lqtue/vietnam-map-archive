@@ -235,7 +235,7 @@
   <!-- Open on the map sits in the title block so it is on the first phone screen;
        the scan's own Zoom button is right below it, and both stay under the
        description for a reader who has read it through. -->
-  <PageHero eyebrow="Archive" title={map.name} sub={subtitle} compact>
+  <PageHero title={map.name} sub={subtitle} compact>
     <svelte:fragment slot="actions">
       {#if map.georef_done}
         <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
@@ -386,8 +386,8 @@
     display: block;
     overflow-x: auto;
     padding: var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-gray-100);
     font-size: var(--text-xs);
     white-space: nowrap;
@@ -412,8 +412,8 @@
   .share-places a {
     display: inline-block;
     padding: 2px var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: inherit;
     font-size: var(--text-sm);
@@ -433,15 +433,15 @@
      children here include the paragraphs of one description, not cards — are
      this page's own. */
   .share-page {
-    max-width: 56rem;
+    max-width: var(--page-max);
     gap: var(--space-6);
   }
 
   .share-draft {
     margin: 0;
     padding: var(--space-3);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-gray-100);
     font-size: var(--text-sm);
     color: var(--color-gray-500);
@@ -474,7 +474,7 @@
     gap: var(--space-4);
     margin: 0;
     padding-top: var(--space-4);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
 
   .share-fact dt {

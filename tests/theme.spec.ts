@@ -133,13 +133,4 @@ for (const theme of THEMES) {
       contrast(token('--light-paper').light, token('--light-ink').light)
     ).toBeGreaterThanOrEqual(7);
   });
-
-  test(`${theme}: the offset shadow reads against the card it falls from`, () => {
-    // Not a contrast requirement — a visibility one. The drop has to differ
-    // from both the card above it and the ground behind it, or it disappears.
-    // Dark has little room below the ground, so the floor there is low on
-    // purpose: 1.3 against the card is a hint of a second plate, not a shadow.
-    expect(contrast(t('--shadow-ink'), t('--color-white'))).toBeGreaterThanOrEqual(1.3);
-    expect(contrast(t('--shadow-ink'), t('--color-bg'))).toBeGreaterThanOrEqual(1.15);
-  });
 }

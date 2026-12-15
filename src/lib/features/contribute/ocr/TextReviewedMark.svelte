@@ -65,7 +65,7 @@
     padding: 0.4rem 0.75rem;
     font-size: 0.75rem;
     color: var(--sb-text-meta);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     flex-shrink: 0;
   }
 </style>

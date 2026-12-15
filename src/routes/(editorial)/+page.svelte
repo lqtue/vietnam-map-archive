@@ -386,7 +386,7 @@
     </p>
     <div class="hero-content on-ink-plate">
       <h1 class="hero-title">
-        Vietnam<br /><span class="text-highlight">Map Archive</span>
+        Vietnam<br />Map Archive
       </h1>
       <p class="hero-subtitle">
         {$t('{N} sheets of Vietnam, {A} to {B}, placed on the map of today.', {
