@@ -38,19 +38,11 @@
          HTML and the first painted word. That is what the two `preconnect`
          hints here were for, and both are gone with it.
 
-         These two are on every page above the fold — body text and the display
-         face — and they are the only ones worth preloading: the rest of the
-         subsets are fetched only if a page needs them. -->
+         This one is on every page above the fold (the whole site is set in Inter), so it is the only
+         one worth preloading: the rest are fetched only if a page needs them. -->
     <link
       rel="preload"
       href="/fonts/inter-400-800-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/be-vietnam-pro-800-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
