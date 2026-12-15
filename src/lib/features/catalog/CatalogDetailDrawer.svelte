@@ -283,6 +283,7 @@
   }
   .description {
     margin: 1rem 1.25rem 0;
+    white-space: pre-line;
     font-size: 0.92rem;
     line-height: 1.5;
     color: var(--sb-text-meta);

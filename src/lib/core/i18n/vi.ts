@@ -504,6 +504,7 @@ export const vi: Record<string, string> = {
   'No earlier map of this place': 'Không có bản đồ nào sớm hơn của nơi này',
   'No later map of this place': 'Không có bản đồ nào muộn hơn của nơi này',
   'Details of this sheet': 'Chi tiết tờ bản đồ này',
+  'Position warning': 'Cảnh báo vị trí',
   'Maps of this place': 'Bản đồ của nơi này',
   'Not now': 'Để sau',
   'Centre the map on where you are and list the maps that cover it.':
