@@ -21,6 +21,7 @@
  * state — the `warp` job fills it in once the map is georeferenced.
  */
 
+import { batchWindow, isCopy, type SpotRow } from '$lib/core/ocr/sameSpot';
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireClaimedJob } from '$lib/server/workerJob';
@@ -114,17 +115,43 @@ export const POST: RequestHandler = async ({ request }) => {
       return clean;
     });
 
-    const { error: err, count } = await supabase
-      .from('ocr_labels')
-      .upsert(cleanRows as any, { onConflict: UPSERT_KEY, ignoreDuplicates: true, count: 'exact' });
+    // A re-run must not store a word again where another run already read it
+    // (`$lib/core/ocr/sameSpot`). Only the labels near this batch are read.
+    const [x0, y0, x1, y1] = batchWindow(rows as SpotRow[]);
+    const stored: SpotRow[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error: readErr } = await supabase
+        .from('ocr_labels')
+        .select('run_id, text, text_corrected, global_x, global_y, global_w, global_h')
+        .eq('map_id', job.map_id)
+        .neq('run_id', rows[0].run_id)
+        .gte('global_x', x0)
+        .lte('global_x', x1)
+        .gte('global_y', y0)
+        .lte('global_y', y1)
+        .order('id')
+        .range(from, from + 999);
+      if (readErr) dbError(readErr, 'Could not read stored labels');
+      stored.push(...((data ?? []) as SpotRow[]));
+      if (!data || data.length < 1000) break;
+    }
+    const fresh = cleanRows.filter((_: unknown, i: number) => !isCopy(rows[i] as SpotRow, stored));
+    const copies = cleanRows.length - fresh.length;
+    if (copies) applied.extractions_copies_skipped = copies;
+
+    const { error: err, count } = fresh.length
+      ? await supabase
+          .from('ocr_labels')
+          .upsert(fresh as any, { onConflict: UPSERT_KEY, ignoreDuplicates: true, count: 'exact' })
+      : { error: null, count: 0 };
     if (err) dbError(err, 'Could not write extractions');
     // Report what the database accepted *and* what was offered. They differed
     // silently before migration 077: the key was (map_id, run_id, tile_x,
     // tile_y, text), so 18 of a 337-row merge collapsed into each other and the
     // count came back 319 with nothing to compare it against.
     applied.extractions = rows.length;
-    if (count != null && count < rows.length)
-      applied.extractions_already_present = rows.length - count;
+    if (count != null && count < fresh.length)
+      applied.extractions_already_present = fresh.length - count;
   }
 
   // The layout job's output. Merged, not replaced: the neatline and tile grid

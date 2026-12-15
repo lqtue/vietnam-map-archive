@@ -108,4 +108,17 @@ except RuntimeError:
 else:
     raise AssertionError("a short write must raise")
 
+# ── copies from earlier runs: the same cases as tests/ocr-same-spot.spec.ts ──
+def _at(run, text, x=100, y=100, **extra):
+    return {"run_id": run, "text": text, "global_x": x, "global_y": y,
+            "global_w": 120, "global_h": 30, **extra}
+_stored = [_at("r1", "Hồ Hoàn Kiếm"), _at("r1", "Rue Catinat", 900, 900, text_corrected="Rue Catinat N° 16")]
+assert db.is_copy(_at("r2", "Hồ Hoàn Kiếm", 104, 98), _stored)
+assert db.is_copy(_at("r2", "HO HOAN KIEM", 104, 98), _stored)
+assert db.is_copy(_at("r2", "Rue Catinat Nº 16", 900, 900), _stored)
+assert not db.is_copy(_at("r1", "Hồ Hoàn Kiếm", 104, 98), _stored)
+assert not db.is_copy(_at("r2", "Hồ Hoàn", 104, 98), _stored)
+assert not db.is_copy(_at("r2", "Hồ Hoàn Kiếm", 600, 100), _stored)
+assert not db.is_copy(_at("r2", "", 100, 100), _stored)
+
 print(f"test_core.py ok: paths, {len(defined(iiif)) + len(defined(georef)) + len(defined(db))} names re-exported")
