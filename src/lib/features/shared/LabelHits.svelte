@@ -49,8 +49,12 @@
   <section class="label-hits" aria-label="Labels found on maps">
     <h3 class="title">{$t('On the map')} <span class="n">{hits.length}</span></h3>
     <ul>
-      {#each shown as h (h.id)}
+      {#each shown as h, i (h.id)}
         {@const place = placeHrefFor(h.text, h.category)}
+        {#if h.near && (i === 0 || !shown[i - 1].near)}
+          <!-- The server lists exact matches first; what follows only looks like the query. -->
+          <li class="near-head">{$t('Close spellings')}</li>
+        {/if}
         <li>
           <!--
             One element, two behaviours. The button and the anchor carried
@@ -90,6 +94,11 @@
 {/if}
 
 <style>
+  .near-head {
+    padding: 0.35rem 0.5rem 0.15rem;
+    font-size: 0.75rem;
+    color: var(--color-gray-500);
+  }
   .label-hits {
     margin: var(--space-1) 0 var(--space-3);
   }

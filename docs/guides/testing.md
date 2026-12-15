@@ -418,3 +418,17 @@ Vietnamese page, `loadDictionary` in the root `+layout.ts`; the server registers
 code (first time Archive is shown), the legend point editor, the story player, the press panel, the
 legend-point and footprint layers, and the phone's Browse, Layers and Info panes (first time a drawer
 opens or a `?series=` link needs one). Desktop loads the two rails at once, in parallel with the map.
+
+## Search quality score
+
+`node scripts/search-eval.mjs <base-url> [out.json]` scores the three map searches (⌘K and other
+`/api/search` callers, the catalogue's in-browser search, Explore) and the map-text search against
+the fixed set in `tests/fixtures/search-golden.json`. Read-only GETs; run it against the live site
+and a local server and compare. The map standard is name-based (a map is expected when its name or
+province fields carry the place under any spelling), so "hits outside the standard" are not all
+wrong: Indochina queries find the whole Indochine series through its collection name. The rule all
+three share is `$lib/core/search/` (`query.ts`, `rank.ts`, `labelMatch.ts`), unit-tested in
+`tests/search-query.spec.ts`.
+
+Dec 2026, live → this rule: maps found 20% / 53% / 53% → 99% each; queries finding nothing
+19 / 8 / 8 → 0; map-text rows containing the word asked for 31% → 88%.

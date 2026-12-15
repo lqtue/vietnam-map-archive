@@ -1,6 +1,6 @@
 import { CATALOG_REGIONS } from '$lib/core/catalogRegions';
 import { canonicalMapType } from '$lib/core/mapTaxonomy';
-import { foldForSearch } from '$lib/core/utils/unaccent';
+import { SHEET_NUMBER, toTsQuery } from '$lib/core/search/query';
 import { MAP_BASE_COLUMNS } from '$lib/data/maps/columns';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -63,13 +63,9 @@ export function exploreMapsParameters(params: URLSearchParams, staff: boolean) {
   )
     throw new Error('Invalid ids');
   const q = (params.get('q') ?? '').trim().slice(0, 500);
-  const tokens = foldForSearch(q)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean)
-    .map((t) => (/^\d{3}0s$/.test(t) ? t.slice(0, 3) : t));
   const limit = Number(params.get('limit') ?? 60);
   return {
-    p_query: /^\d{4}-\d$/.test(q) ? q : tokens.map((t) => `${t}:*`).join(' & '),
+    p_query: SHEET_NUMBER.test(q) ? q : (toTsQuery(q) ?? ''),
     p_filters: filters,
     p_regions: Object.fromEntries(CATALOG_REGIONS.map((r) => [r.key, r.provinces])),
     p_staff: staff,
