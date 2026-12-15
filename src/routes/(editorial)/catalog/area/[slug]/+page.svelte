@@ -38,8 +38,11 @@
       <h2>{vietnamese ? 'Bản đồ theo trình tự thời gian' : 'Maps in chronological order'}</h2>
       <a
         class="btn is-sm"
-        href={`${vietnamese ? '/vi' : ''}/catalog?area=${encodeURIComponent(data.area.name)}`}
-        >{vietnamese ? 'Tìm kiếm và lọc' : 'Search and filter'}</a
+        href={`${vietnamese ? '/vi' : ''}/catalog?${
+          'region' in data.area
+            ? `region=${data.area.region}`
+            : `area=${encodeURIComponent(data.area.name)}`
+        }`}>{vietnamese ? 'Tìm kiếm và lọc' : 'Search and filter'}</a
       >
     </div>
     <ul id="area-maps">
@@ -77,9 +80,15 @@
     <section class="about-area">
       <p>{copy.intro}</p>
       <p>
-        {vietnamese
-          ? `Danh sách gồm các bản đồ có phạm vi địa lý giao với ${data.area.name}, theo ranh giới tỉnh trước tháng 7 năm 2025. Một số tờ cũng bao phủ các tỉnh lân cận; cách phân nhóm này không có nghĩa tên gọi hoặc ranh giới đó xuất hiện trên bản đồ gốc.`
-          : `This collection includes maps whose geographic bounds overlap ${data.area.name}, using province boundaries before July 2025. Some sheets also cover neighbouring provinces; this grouping does not imply that these names or boundaries appeared on the original map.`}
+        {#if 'region' in data.area}
+          {vietnamese
+            ? `Danh sách gồm các bản đồ có ít nhất 5% diện tích nằm trong một tỉnh của ${copy.label}, theo ranh giới tỉnh hiện nay (geoBoundaries). Nhiều tờ cũng bao phủ Việt Nam hoặc nước láng giềng khác; cách phân nhóm này không có nghĩa tên gọi hoặc ranh giới đó xuất hiện trên bản đồ gốc.`
+            : `This collection includes maps with at least 5% of their area inside a province of ${copy.label}, using present-day province boundaries (geoBoundaries). Many sheets also cover Vietnam or another neighbour; this grouping does not imply that these names or boundaries appeared on the original map.`}
+        {:else}
+          {vietnamese
+            ? `Danh sách gồm các bản đồ có phạm vi địa lý giao với ${data.area.name}, theo ranh giới tỉnh trước tháng 7 năm 2025. Một số tờ cũng bao phủ các tỉnh lân cận; cách phân nhóm này không có nghĩa tên gọi hoặc ranh giới đó xuất hiện trên bản đồ gốc.`
+            : `This collection includes maps whose geographic bounds overlap ${data.area.name}, using province boundaries before July 2025. Some sheets also cover neighbouring provinces; this grouping does not imply that these names or boundaries appeared on the original map.`}
+        {/if}
       </p>
     </section>
     <a href={vietnamese ? '/vi/catalog' : '/catalog'}

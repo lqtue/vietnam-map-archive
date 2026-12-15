@@ -11,7 +11,10 @@ import {
 } from '../src/lib/core/catalogAreas';
 
 test('geographic regions cover all 63 provinces once and keep mergers separate', () => {
-  const provinces = CATALOG_REGIONS.flatMap((r) => [...r.provinces]);
+  // Vietnam's six regions; the neighbouring countries (`country: true`) list their own provinces.
+  const provinces = CATALOG_REGIONS.filter((r) => !('country' in r)).flatMap((r) => [
+    ...r.provinces,
+  ]);
   expect(provinces).toHaveLength(63);
   expect(new Set(provinces).size).toBe(63);
   const row = { regions: ['Hồ Chí Minh', 'Long An'], regions_2025: ['Hồ Chí Minh', 'Tây Ninh'] };

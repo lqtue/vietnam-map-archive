@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '$lib/data/supabase/types';
-import { CATALOG_AREAS, coverageAreas } from '$lib/core/catalogAreas';
+import { CATALOG_AREAS, inCatalogArea } from '$lib/core/catalogAreas';
 import { CATALOG_REGIONS, geographicRegions } from '$lib/core/catalogRegions';
 import { readAllParallel } from '$lib/data/supabase/paged';
 
@@ -32,7 +32,7 @@ export async function fetchCoverageIndex(client: SupabaseClient<Database>) {
   if (error) throw error;
   const areas = CATALOG_AREAS.map((area) => ({
     ...area,
-    count: maps.filter((map) => coverageAreas(map).includes(area.name)).length,
+    count: maps.filter((map) => inCatalogArea(map, area, geographicRegions)).length,
   })).filter((area) => area.count > 0);
   const counts = new Map<string, number>();
   for (const map of maps)
