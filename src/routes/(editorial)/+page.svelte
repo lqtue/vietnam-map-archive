@@ -52,12 +52,18 @@
    * The two come out of one shoot, which is why the ends of the slider line up
    * to the pixel.
    *
-   * They are a **pinned close-up, kept on purpose**. `scripts/gen/gen-hero-still.mjs`
-   * shoots `HeroDemo`'s stage, which the front page no longer renders, so it
-   * cannot be re-run as it stands; the committed pair is the header's only copy.
+   * They are a **pinned close-up, kept on purpose**: centre 106.706116, 10.772994, zoom 16.75,
+   * rotation 2.4014, on a 1122×631 stage (the frame `HeroDemo` opened on in Sept 2026), shot at
+   * 3200 px and cut to 1600 / 1200 / 800. Reshot Dec 2026 with the sheet's current placement, the
+   * traced plots and no label layer (the labels repeated the printed names in a modern face).
+   * `scripts/gen/gen-hero-still.mjs` shoots `HeroDemo`'s stage, which the front page no longer
+   * renders, so a reshoot mounts `HeroSequence` (`play={false}`, so no labels; set `overlayOpacity`
+   * again once the sheet has loaded, or it stays at 0) and
+   * `FootprintsLayer` on a throwaway page at that camera. Each reshoot gets new file names: the
+   * images are cached for a week under one address.
    */
-  const HERO_NOW = '/images/hero-now.webp';
-  const HERO_1882 = '/images/hero-1882.webp';
+  const HERO_NOW = '/images/header-now.webp';
+  const HERO_1882 = '/images/header-1882.webp';
 
   /**
    * The same frames as AVIF (about a third smaller than the WebP at the same look) and a 1200
