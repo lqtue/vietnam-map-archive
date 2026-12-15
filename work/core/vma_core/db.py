@@ -119,6 +119,54 @@ def check_write_complete(intended: int, present: int, map_id: str, run_id: str) 
         )
 
 
+# ── Copies from earlier runs ───────────────────────────────────────────────
+# Mirrors src/lib/core/ocr/sameSpot.ts; keep the two in step (test_core.py and
+# tests/ocr-same-spot.spec.ts pin the same cases). The unique key carries
+# run_id, so before this every re-run stored every word again: 811 copies of
+# the same word at the same spot by Dec 2026, rejected one by one in review.
+SAME_SPOT_IOU = 0.2
+
+
+def compact_text(s: str | None) -> str:
+    """Lower case, no accents, letters and digits only: 'Hồ Hoàn Kiếm' -> 'hohoankiem'."""
+    import unicodedata
+    t = unicodedata.normalize("NFD", (s or "").lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn").replace("đ", "d")
+    return "".join(c for c in t if c.isascii() and c.isalnum())
+
+
+def _box(r: dict[str, Any]) -> tuple[float, float, float, float]:
+    x, y = float(r["global_x"]), float(r["global_y"])
+    return (x, y, x + float(r.get("global_w") or 0), y + float(r.get("global_h") or 0))
+
+
+def same_spot(a: tuple, b: tuple) -> bool:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    if union > 0 and inter / union > SAME_SPOT_IOU:
+        return True
+    dx = (a[0] + a[2]) / 2 - (b[0] + b[2]) / 2
+    dy = (a[1] + a[3]) / 2 - (b[1] + b[3]) / 2
+    side = max(a[2] - a[0], a[3] - a[1], b[2] - b[0], b[3] - b[1], 20)
+    return (dx * dx + dy * dy) ** 0.5 < 0.5 * side
+
+
+def is_copy(row: dict[str, Any], stored: list[dict[str, Any]]) -> bool:
+    """True when another run already holds this text (folded) at this spot."""
+    t = compact_text(row.get("text"))
+    if not t:
+        return False
+    box = _box(row)
+    return any(
+        s.get("run_id") != row.get("run_id")
+        and (compact_text(s.get("text")) == t or compact_text(s.get("text_corrected")) == t)
+        and same_spot(box, _box(s))
+        for s in stored
+    )
+
+
 def upsert_ocr_extractions(map_id: str, run_id: str, rows: list[dict[str, Any]]) -> int:
     """Upsert a batch of extraction rows into ocr_labels.
 
@@ -178,16 +226,30 @@ def upsert_ocr_extractions(map_id: str, run_id: str, rows: list[dict[str, Any]])
         # Count what the *database* accepted, not what we posted. The route
         # returns the upsert's own count, so a chunk that lands short says so
         # here rather than at the next person to look at the sheet.
+        # The route skips copies of other runs' readings (sameSpot.ts) and
+        # counts them as handled, so they do not trip the completeness check.
         accepted = 0
+        copies = 0
         for i in range(0, len(payload), _CHUNK_SIZE):
             chunk = payload[i : i + _CHUNK_SIZE]
             out = _post_results({"extractions": chunk})
             got = out.get("extractions")
             accepted += int(got) if isinstance(got, int) else len(chunk)
+            copies += int(out.get("extractions_copies_skipped") or 0)
+        if copies:
+            print(f"  note: {copies} rows repeat another run's reading at the same spot; not stored")
         check_write_complete(len(payload), accepted, map_id, run_id)
         return accepted
 
     url, key = _load_config()
+    stored = [r for r in fetch_ocr_extractions(map_id) if r.get("run_id") != run_id]
+    kept = [r for r in payload if not is_copy(r, stored)]
+    if len(kept) < len(payload):
+        print(f"  note: {len(payload) - len(kept)} rows repeat another run's reading "
+              f"at the same spot; not stored")
+    payload = kept
+    if not payload:
+        return 0
     # PostgREST requires on_conflict param to resolve conflicts on non-PK unique indexes
     endpoint = f"{url}/rest/v1/ocr_labels?on_conflict={_CONFLICT_COLS}"
     total = 0
