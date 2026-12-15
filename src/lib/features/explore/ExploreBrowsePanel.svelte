@@ -324,6 +324,7 @@
       <ArchiveFilters search={engine} phone />
       <ArchiveBrowser
         sortRows={byYear}
+        measureAs="explore"
         search={engine}
         showFilters={false}
         showLabels={false}
@@ -484,6 +485,7 @@
       </summary>
       <ArchiveBrowser
         sortRows={byYear}
+        measureAs="explore"
         search={engine}
         {showFilters}
         showLabels={false}

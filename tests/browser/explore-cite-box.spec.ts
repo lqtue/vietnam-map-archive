@@ -59,7 +59,9 @@ test.describe('desktop', () => {
     page,
   }) => {
     test.setTimeout(120_000);
-    await open(page);
+    // A view well inside the sheet: a link with no view fits the whole plan, and the
+    // corner boxes would then run off the paper, where the app clips them.
+    await open(page, '#@10.7765,106.701,15z');
     const { transformer } = await reference(page);
     const view = (await page.locator('.shell-map').boundingBox())!;
     const cam = await camera(page);

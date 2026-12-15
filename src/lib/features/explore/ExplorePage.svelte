@@ -624,6 +624,9 @@
 
   async function applyDeeplink() {
     const key = deeplinkKey;
+    // Read before any await: while the sheet loads, the map writes its own opening camera into the
+    // hash, which then looked like a camera the link had asked for, and the sheet was never shown.
+    const arrivedWithCamera = hasHashCamera(location.hash);
     const selected = (
       await Promise.all(parseMapRefs(paramMapId).map((r) => runtime.ensure(r)))
     ).filter((m): m is MapListItem => !!m);
@@ -645,7 +648,7 @@
       },
       setViewMode: (m) => layerStore.setViewMode(m),
       stories,
-      keepCamera: hasHashCamera(location.hash),
+      keepCamera: arrivedWithCamera,
       addMapOverlay,
       tallyMapOpen,
       zoomToMap,
