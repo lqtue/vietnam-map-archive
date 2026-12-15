@@ -77,7 +77,10 @@
     background: var(--sb-card-bg);
     border-top: var(--border-hair);
     border-radius: var(--radius);
-    padding: 0.5rem 1.1rem calc(env(safe-area-inset-bottom) + 1.25rem);
+    /* The analytics consent bar covers the foot until it is answered: leave it room, or a
+       first-time visitor cannot reach Start. */
+    padding: 0.5rem 1.1rem
+      calc(env(safe-area-inset-bottom) + 1.25rem + var(--measurement-bar-h, 0px));
     color: var(--sb-text);
     font-family: var(--sb-font-base);
     max-height: 85vh;

@@ -35,15 +35,33 @@ function cssVar(name: string, fallback: string): string {
   return v || fallback;
 }
 
+/**
+ * A colour token as a colour OpenLayers can parse. A custom property reads back as its raw text,
+ * and the theme tokens are `light-dark(#…, #…)` (tokens.css), which OpenLayers cannot parse: it
+ * threw on every redraw, so from the second stop of a story the map stayed blank (Dec 2026). The
+ * browser resolves the token on a hidden element and hands back plain `rgb(…)`, in the current
+ * theme.
+ */
+function cssColor(names: string[], fallback: string): string {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return fallback;
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  probe.style.color = names.reduceRight((inner, n) => `var(${n}, ${inner})`, fallback);
+  document.documentElement.appendChild(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved || fallback;
+}
+
 export function markerPalette(): MarkerPalette {
   return {
     // `--marker-*` lets a theme override the markers on their own; without one
     // they track the sidebar accents, which is where the literals came from.
-    pending: cssVar('--marker-pending', cssVar('--sb-accent', FALLBACK.pending)),
-    current: cssVar('--marker-current', cssVar('--sb-accent-warm', FALLBACK.current)),
-    done: cssVar('--marker-done', FALLBACK.done),
-    border: cssVar('--color-border', FALLBACK.border),
-    label: cssVar('--color-white', FALLBACK.label),
+    pending: cssColor(['--marker-pending', '--sb-accent'], FALLBACK.pending),
+    current: cssColor(['--marker-current', '--sb-accent-warm'], FALLBACK.current),
+    done: cssColor(['--marker-done'], FALLBACK.done),
+    border: cssColor(['--color-border'], FALLBACK.border),
+    label: cssColor(['--color-white'], FALLBACK.label),
     font: cssVar('--font-family-display', FALLBACK.font),
   };
 }
