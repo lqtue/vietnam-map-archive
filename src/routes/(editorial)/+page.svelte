@@ -60,13 +60,14 @@
   const HERO_1882 = '/images/hero-1882.webp';
 
   /**
-   * The header image is full-bleed, so a 390px phone was being handed the whole
-   * 1600px frame — 331 kB for the pair, a third of the front page at rest, most
-   * of it pixels the screen cannot draw. `gen-hero-still.mjs` writes an 800px
-   * cut beside each one; this is the naming convention, in the one place that
-   * needs to know it.
+   * The same frames as AVIF (about a third smaller than the WebP at the same look) and a 1200
+   * cut, which is what a 390px phone at 3x asks for: with only 800 and 1600 it took the 1600.
+   * Browsers without AVIF take the WebP `<img>`.
    */
-  const twoCuts = (src: string) => `${src.replace('.webp', '-800.webp')} 800w, ${src} 1600w`;
+  const cuts = (src: string, ext: 'avif' | 'webp') => {
+    const stem = src.replace('.webp', '');
+    return `${stem}-800.${ext} 800w, ${stem}-1200.${ext} 1200w, ${stem}.${ext} 1600w`;
+  };
 
   /**
    * How much of the 1882 sheet the header shows: 1 is the sheet, 0 is the
@@ -74,6 +75,20 @@
    * and the city underneath is what the reader already knows.
    */
   let heroSheet = 1;
+
+  /**
+   * Today's imagery sits under the sheet and is not seen until the split moves, but it used to
+   * download beside it, and Chrome timed the page's largest paint on it. It is fetched once the
+   * page has finished loading (or at the first pointer move), and the sweep waits for it.
+   */
+  let loadNow = false;
+  let stopSweep: (() => void) | undefined;
+  function fetchNow() {
+    loadNow = true;
+  }
+  function nowArrived() {
+    if (!stopSweep && !heroTouched) stopSweep = sweepHeroSlider();
+  }
 
   /**
    * The header shows what it does, and keeps showing it until someone takes
@@ -124,6 +139,7 @@
     const box = heroEl.getBoundingClientRect();
     const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
     heroTouched = true;
+    loadNow = true;
     heroSheet = 1 - x;
   }
   /** The header stays a plain landmark: the move listener rides on an action, not a handler. */
@@ -268,7 +284,14 @@
         : favoriteIds.filter((id) => id !== mapId);
   }
 
-  onMount(sweepHeroSlider);
+  onMount(() => {
+    if (document.readyState === 'complete') fetchNow();
+    else window.addEventListener('load', fetchNow, { once: true });
+    return () => {
+      window.removeEventListener('load', fetchNow);
+      stopSweep?.();
+    };
+  });
 
   /**
    * The hero's field and the nav's Search button open the same palette, and for
@@ -319,6 +342,15 @@
     content="The 1882 cadastral survey of Saigon laid over the modern city"
   />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- The sheet is the first thing on screen: ask for it before the page's scripts. -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={cuts(HERO_1882, 'avif')}
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
   <meta name="twitter:title" content="Vietnam Map Archive" />
   <meta name="twitter:description" content={metaDescription} />
   <meta name="twitter:image" content={shareImage} />
@@ -333,8 +365,8 @@
   <header class="hero" bind:this={heroEl} use:followPointer>
     <!-- Two stills of one frame, the slider below fading between them. The
          city sits underneath and only shows as the sheet comes off it, so it
-         is `low` priority — the sheet is the LCP element and nothing else on
-         this page should compete with it.
+         is fetched after the page has loaded (`loadNow`) — the sheet is the
+         LCP element and nothing else on this page should compete with it.
 
          One name for the pair, on the wrapper: it is a single picture in two
          states, and either one can be the visible one. Describing only the
@@ -347,29 +379,36 @@
         'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is'
       )}
     >
-      <img
-        class="hero-still"
-        src={HERO_NOW}
-        srcset={twoCuts(HERO_NOW)}
-        sizes="100vw"
-        alt=""
-        width="1600"
-        height="900"
-        fetchpriority="low"
-        decoding="async"
-      />
-      <img
-        class="hero-still"
-        src={HERO_1882}
-        srcset={twoCuts(HERO_1882)}
-        sizes="100vw"
-        alt=""
-        width="1600"
-        height="900"
-        fetchpriority="high"
-        decoding="async"
-        style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
-      />
+      {#if loadNow}
+        <picture>
+          <source type="image/avif" srcset={cuts(HERO_NOW, 'avif')} sizes="100vw" />
+          <img
+            class="hero-still"
+            src={HERO_NOW}
+            srcset={cuts(HERO_NOW, 'webp')}
+            sizes="100vw"
+            alt=""
+            width="1600"
+            height="900"
+            decoding="async"
+            on:load={nowArrived}
+          />
+        </picture>
+      {/if}
+      <picture>
+        <source type="image/avif" srcset={cuts(HERO_1882, 'avif')} sizes="100vw" />
+        <img
+          class="hero-still"
+          src={HERO_1882}
+          srcset={cuts(HERO_1882, 'webp')}
+          sizes="100vw"
+          alt=""
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
+        />
+      </picture>
       <div
         class="hero-split"
         class:is-off={heroSheet > 0.995 || heroSheet < 0.005}
