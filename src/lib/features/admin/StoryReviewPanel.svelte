@@ -121,8 +121,8 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: var(--space-4);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
   }
 

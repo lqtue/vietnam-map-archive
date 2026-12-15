@@ -107,7 +107,7 @@
   .if-dl dt {
     font-family: var(--sb-font-display);
     font-size: 0.62rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--sb-text-meta);

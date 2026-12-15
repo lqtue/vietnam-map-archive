@@ -87,7 +87,7 @@
     margin: 0.4rem 0 0.15rem;
     font-family: var(--sb-font-display);
     font-size: 1.45rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
   .subtitle {
     margin: 0 0 1rem;
@@ -111,9 +111,8 @@
     padding: 0.7rem 0.85rem;
     margin-bottom: 0.85rem;
     background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-    border: var(--border-thin);
-    border-radius: 12px;
-    box-shadow: var(--shadow-solid-xs);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     cursor: pointer;
     font-family: inherit;
     color: var(--color-text);
@@ -124,7 +123,6 @@
   }
   .save-row:active {
     transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--color-border);
   }
 
   .actions {

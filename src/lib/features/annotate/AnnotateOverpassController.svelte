@@ -193,9 +193,8 @@
     gap: 0.6rem;
     padding: 0.55rem 0.75rem;
     background: var(--color-white);
-    border: var(--border-thick);
-    border-radius: 10px;
-    box-shadow: var(--shadow-solid-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     z-index: 150;
     font-size: 0.85rem;
     max-width: calc(100vw - 2rem);
@@ -208,6 +207,6 @@
     font-size: 0.78rem;
     padding: 0.2rem 0.4rem;
     background: var(--color-bg);
-    border-radius: 4px;
+    border-radius: var(--radius);
   }
 </style>

@@ -208,8 +208,8 @@
     display: block;
     width: 100%;
     padding: 0;
-    border: var(--border-thin);
-    border-radius: var(--radius-lg);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-gray-100);
     overflow: hidden;
     cursor: zoom-in;
@@ -236,9 +236,9 @@
     right: var(--space-3);
     bottom: var(--space-3);
     padding: 2px var(--space-2);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     background: var(--color-white);
-    border: var(--border-thin);
+    border: var(--border-hair);
     font-size: var(--text-sm);
   }
 
@@ -247,8 +247,8 @@
   .sheet-zoom-frame {
     position: relative;
     height: min(70vh, 34rem);
-    border: var(--border-thin);
-    border-radius: var(--radius-lg);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     overflow: hidden;
   }
 
@@ -270,11 +270,11 @@
     flex: 1;
     height: auto;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius);
   }
   .sheet-zoom.is-full .sheet-zoom-bar {
     padding: var(--space-2) var(--space-3);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
   .sheet-zoom-status {
     margin: 0;

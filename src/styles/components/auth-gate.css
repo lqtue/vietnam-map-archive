@@ -15,35 +15,29 @@
 .auth-gate-card {
   background: var(--color-white);
   padding: 2.5rem;
-  border-radius: var(--radius-lg);
-  border: var(--border-thick);
-  box-shadow: var(--shadow-solid);
+  border-radius: var(--radius);
+  border: var(--border-hair);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 400px;
+  max-width: 26rem;
   width: 100%;
 }
 
 .auth-gate-title {
   font-family: var(--font-family-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin: 1.5rem 0 0.5rem;
-  text-transform: uppercase;
+  font-size: 1.75rem;
+  font-weight: var(--font-extrabold);
+  margin: 0 0 0.5rem;
 }
 
 .auth-gate-text {
   color: var(--color-text);
-  margin-bottom: 2rem;
+  margin: 0 0 1.5rem;
   opacity: 0.8;
 }
 
-/* The sign-in button is a `.chip` (buttons.css) — shape, hover and focus all
+/* The sign-in button is a `.btn` (buttons.css) — shape, hover and focus all
    come from there. Only its width is particular to this card. */
-.auth-gate-card .chip {
-  --btn-font: var(--font-family-base);
-  --btn-pad: 0.75rem;
+.auth-gate-card .btn {
   width: 100%;
 }

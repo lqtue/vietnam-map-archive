@@ -15,7 +15,7 @@
   caller's `run` sets `openDrawer`); while a drawer is open the bar reads "Tap to
   go back to quick actions" and returns to the sheet. Without the prop nothing here changes.
 
-  Slots: layers · controls · browse · legacy
+  Slots: layers · controls · browse · share · legacy. `share` has no tab: only a quick tile opens it.
 -->
 <script lang="ts">
   import { t } from '$lib/core/i18n';
@@ -25,7 +25,7 @@
   type DrawerKey = 'layers' | 'controls' | 'browse';
 
   /** Which drawer is open. Bindable so a parent (e.g. the /explore tour) can switch tabs. */
-  export let openDrawer: 'none' | DrawerKey | 'legacy' = 'none';
+  export let openDrawer: 'none' | DrawerKey | 'share' | 'legacy' = 'none';
   /** Tab order. Routes that want a different default (e.g. /explore = browse first) pass their own. */
   export let tabOrder: DrawerKey[] = ['layers', 'controls', 'browse'];
 
@@ -164,6 +164,11 @@
         style="order: {orderOf('browse')}"
       >
         <slot name="browse" />
+      </div>
+    {/if}
+    {#if quickActions}
+      <div class="drawer-pane" class:active={openDrawer === 'share'}>
+        <slot name="share" />
       </div>
     {/if}
     {#if showLegacy}
@@ -348,7 +353,7 @@
     padding: 0 var(--space-2);
     background: var(--color-white);
     border: none;
-    border-left: 1.5px solid var(--color-border);
+    border-left: var(--border-hair);
     font: inherit;
     font-family: var(--font-family-base);
     font-weight: var(--font-bold);
@@ -424,8 +429,8 @@
     padding: 0.4rem 0.25rem;
     background: var(--color-white);
     color: var(--color-text);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font: inherit;
     font-family: var(--font-family-base);
     cursor: pointer;

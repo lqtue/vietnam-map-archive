@@ -253,7 +253,6 @@
     background: var(--sb-bg);
     border: var(--sb-border);
     border-radius: var(--sb-radius);
-    box-shadow: var(--shadow-solid);
     z-index: 201;
     overflow: hidden;
   }
@@ -269,7 +268,7 @@
     margin: 0;
     font-family: var(--sb-font-display);
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -376,6 +375,6 @@
   }
   .result-summary strong {
     font-family: var(--sb-font-display);
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
 </style>

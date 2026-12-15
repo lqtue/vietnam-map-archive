@@ -375,9 +375,7 @@
     on:rename={handleLibraryRename}
     on:remove={(e) => projectStore.deleteProject(e.detail.item.id)}
   >
-    <svelte:fragment slot="title"
-      >My <span class="text-highlight">Annotations.</span></svelte:fragment
-    >
+    <svelte:fragment slot="title">My Annotations.</svelte:fragment>
 
     <svelte:fragment slot="meta" let:item>
       <span class="badge-chip is-sm chip-gray"

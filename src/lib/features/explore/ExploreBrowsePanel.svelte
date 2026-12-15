@@ -75,7 +75,7 @@
   /**
    * Phone only (`compact` false): which Find maps tile opened this pane. Each one
    * shows only its own list: the sheets of this place, the whole archive with its
-   * filter, the search field and what it finds, or the series. Null is the whole
+   * search and filter, or the series. Null is the whole
    * archive, for a drawer opened without a tile (the tour). The desktop rail never
    * sets it.
    */
@@ -225,7 +225,7 @@
   $: allCount = engine.pagination ? $engineTotal.maps : $engineResults.length;
   const mapsReady = engine.mapsReady;
   const seriesCounts = engine.seriesCounts ?? writable<Record<string, number>>({});
-  // The phone's Series pane lists every survey: a word typed in Search maps would
+  // The phone's Series pane lists every survey: a word typed in Browse all would
   // thin it out with nothing on the pane to say why.
   $: filtering =
     $mapsReady &&
@@ -319,21 +319,6 @@
         />
       {:else}
         <p class="empty-state">{$t('Loading maps…')}</p>
-      {/if}
-    {:else if view === 'search'}
-      <ArchiveFilters search={engine} searchOnly phone />
-      {#if typing}
-        <ArchiveBrowser
-          sortRows={byYear}
-          search={engine}
-          showFilters={false}
-          showLabels={false}
-          phone
-          on:pick
-          on:remove
-        />
-      {:else}
-        <p class="empty-state">{$t('Type a title, place or year to search the archive.')}</p>
       {/if}
     {:else}
       <ArchiveFilters search={engine} phone />

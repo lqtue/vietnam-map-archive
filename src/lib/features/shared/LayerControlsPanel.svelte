@@ -203,7 +203,7 @@
     width: 44px;
     font-family: var(--sb-font-display);
     font-size: 0.62rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--sb-text-meta);
@@ -228,7 +228,7 @@
   }
   .mcp-legend-dot {
     font-family: var(--sb-font-display);
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
   .mcp-lbl {
     /* Hidden on a narrow sidebar; the icons stay readable. This used to be a

@@ -45,9 +45,8 @@
     padding: 0 0.25rem 0 0.7rem;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
-    border-radius: 22px;
-    box-shadow: var(--shadow-solid-xs);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }
@@ -56,7 +55,7 @@
     width: 12px;
     height: 12px;
     background: var(--color-primary);
-    border: 2px solid var(--color-text);
+    border: var(--border-hair);
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
   }

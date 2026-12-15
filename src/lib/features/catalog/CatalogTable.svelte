@@ -280,7 +280,7 @@
     width: 84px;
     height: 64px;
     object-fit: cover;
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
     background: var(--sb-thumb-bg);
     display: block;
@@ -318,8 +318,8 @@
   }
   .group-row td {
     padding: var(--space-2) var(--space-3);
-    border-top: 1.5px solid var(--color-border);
-    border-bottom: 1.5px solid var(--color-border);
+    border-top: var(--border-hair);
+    border-bottom: var(--border-hair);
   }
   .group-row:hover {
     background: var(--sb-group-bg-hover);
@@ -333,7 +333,7 @@
     padding: 0.05rem 0.45rem;
     background: var(--color-text);
     color: var(--color-white);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     font-size: 0.72rem;
     font-weight: var(--font-extrabold);
   }

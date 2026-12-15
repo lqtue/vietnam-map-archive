@@ -55,7 +55,7 @@
 
 <PageHero {title} sub={series.name} />
 
-<div class="page-wrap">
+<main class="page-wrap">
   <p class="crumb">
     <a href="/catalog/series/{encodeURIComponent(series.key)}">All sheets in this survey</a>
   </p>
@@ -128,7 +128,7 @@
   {#if exploreHref}
     <p class="cta"><a class="btn is-primary is-lg" href={exploreHref}>Open on the map</a></p>
   {/if}
-</div>
+</main>
 
 <style>
   .records {
@@ -142,10 +142,13 @@
     margin-left: 0.35rem;
   }
   .page-wrap {
-    max-width: 46rem;
+    max-width: var(--page-max);
     margin: 0 auto;
     padding-block: var(--space-6);
-    padding-inline: var(--space-4);
+    padding-inline: var(--page-pad);
+  }
+  .page-wrap > * {
+    max-width: 46rem;
   }
   .crumb {
     margin: 0 0 var(--space-4);

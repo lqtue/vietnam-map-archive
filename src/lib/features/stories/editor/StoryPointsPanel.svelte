@@ -198,7 +198,7 @@
     color: var(--color-white);
     border-radius: 50%;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
   .pt-row.selected .pt-num {
     background: var(--sb-accent-warm);

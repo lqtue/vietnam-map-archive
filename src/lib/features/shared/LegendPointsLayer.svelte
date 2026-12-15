@@ -168,15 +168,14 @@
   .legend-popup {
     background: var(--color-white);
     color: var(--color-text);
-    border: 1.5px solid var(--color-border);
-    border-radius: 4px;
+    border: var(--border-hair);
+    border-radius: var(--radius);
     padding: 3px 7px;
     font:
       600 12px 'Be Vietnam Pro',
       sans-serif;
     white-space: nowrap;
     pointer-events: none;
-    box-shadow: var(--shadow-solid-xs);
   }
   .legend-popup:empty {
     display: none;

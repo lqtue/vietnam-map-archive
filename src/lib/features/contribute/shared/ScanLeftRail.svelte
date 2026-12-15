@@ -140,7 +140,7 @@
   .rail-swatch {
     width: 10px;
     height: 10px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     flex-shrink: 0;
     box-shadow: 0 0 0 1px var(--color-border);
   }

@@ -73,74 +73,50 @@
 </div>
 
 <style>
-  /* `.page` (editorial.css) supplies the height and the mount fade; the card
-     is deliberately chromeless, so there is no PageHero above it. */
   .auth-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    background-color: var(--color-bg);
-    background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
-    background-size: 32px 32px;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
   }
 
   .auth-card {
     width: 100%;
-    max-width: 400px;
+    max-width: 26rem;
     padding: 2.5rem;
     background: var(--color-white);
-    border: var(--border-thick);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-solid);
+    border: var(--border-hair);
+    border-radius: var(--radius);
   }
 
   .auth-title {
-    font-family: var(--font-family-display);
-    font-size: 2.25rem;
-    font-weight: 800;
-    color: var(--color-text);
-    margin: 0 0 2rem;
-    text-align: center;
-    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+    font-size: var(--text-3xl);
+    line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
-  /* Tinted from the error ink rather than given its own three literals. */
   .auth-error {
-    padding: var(--space-3) var(--space-4);
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
     background: color-mix(in srgb, var(--color-error-600) 15%, var(--color-white));
-    border: 2px solid var(--color-error-600);
-    border-radius: var(--radius-md);
-    color: var(--color-text);
+    border-radius: var(--radius);
     font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-    margin-bottom: var(--space-6);
-    box-shadow: var(--shadow-solid-sm);
   }
 
-  .auth-options {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  /* `.btn.is-lg` (buttons.css) is already the page-CTA size. Only the
-     layout it cannot know about is local: this one fills the card. */
   .auth-btn {
     width: 100%;
-    justify-content: center;
-    text-transform: uppercase;
   }
 
   .auth-notice {
-    text-align: center;
-    margin: 2rem 0 0;
-    font-family: var(--font-family-base);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--color-text);
-    opacity: 0.6;
+    margin: 1.5rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-gray-500);
+  }
+
+  @media (max-width: 600px) {
+    .auth-card {
+      padding: 1.5rem;
+    }
   }
 </style>

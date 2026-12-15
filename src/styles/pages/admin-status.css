@@ -26,11 +26,10 @@
 /* ── the one thing to look at first ──────────────────────────────────────── */
 
 .status-headline {
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   background: var(--color-yellow);
   color: var(--color-text-on-yellow);
-  box-shadow: var(--shadow-solid);
   padding: var(--space-6);
   margin-bottom: var(--space-12);
 }
@@ -80,10 +79,9 @@
 
 .status-row {
   background: var(--color-white);
-  border: var(--border-thin);
+  border: var(--border-hair);
   border-left-width: 10px;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-solid-xs);
+  border-radius: var(--radius);
   padding: var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
@@ -135,8 +133,8 @@
   font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: 0 var(--space-2);
   margin-right: var(--space-2);
 }

@@ -116,7 +116,7 @@
     flex-wrap: nowrap;
     gap: var(--space-3);
     padding: var(--space-3) 0;
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
   }
   .map-record {
     /* A small basis so the thumbnail and the record share a row on a phone. */
@@ -142,6 +142,6 @@
     display: block;
     object-fit: contain;
     background: var(--sb-thumb-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
   }
 </style>

@@ -55,8 +55,6 @@
   export let extraControl = true;
   /** Removable chips for filters the caller owns (the slot's), drawn after the facets' own. */
   export let extraChips: { label: string; clear: () => void }[] = [];
-  /** The phone's Search maps pane: the field and what is set, without the "+ Filter" menu or the timeline. */
-  export let searchOnly = false;
   /**
    * The phone's presentation of the same filters: the field and one 44px filter
    * button share a row (the field takes the free width, the button carries the
@@ -143,7 +141,7 @@
       : []),
   ]
     // The phone's timeline states the range and clears it, so a chip would say it twice.
-    .filter((c) => !(phone && !searchOnly && c.key === 'year'))
+    .filter((c) => !(phone && c.key === 'year'))
     .map((c) => {
       const label = c.label || $selected[c.key][0];
       return {
@@ -210,7 +208,7 @@
   flat
 >
   <svelte:fragment slot="before">
-    {#if phone && !searchOnly}
+    {#if phone}
       <button
         type="button"
         class="filter-btn"
@@ -224,7 +222,7 @@
       </button>
     {/if}
   </svelte:fragment>
-  <div class="primary" class:is-hidden={searchOnly || (phone && !menuOpen)} class:is-phone={phone}>
+  <div class="primary" class:is-hidden={phone && !menuOpen} class:is-phone={phone}>
     {#if hasKinds}
       <div class="kinds">
         <Tabs
@@ -344,7 +342,7 @@
     {/if}
   </div>
   <svelte:fragment slot="more">
-    {#if shownBins.length && !searchOnly}
+    {#if shownBins.length}
       <div class="timeline-row">
         <YearTimeline
           {phone}
@@ -411,9 +409,8 @@
     font-family: inherit;
     font-size: 0.82rem;
     background: var(--sb-card-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
-    box-shadow: 1px 1px 0 var(--shadow-ink);
     cursor: pointer;
   }
 
@@ -488,7 +485,7 @@
     place-items: center;
     background: var(--sb-accent);
     color: var(--color-on-accent);
-    border-radius: 9px;
+    border-radius: 50%;
     font-size: 0.7rem;
     font-weight: var(--font-extrabold);
     line-height: 1;
@@ -496,7 +493,7 @@
   .primary.is-phone {
     padding: 0.6rem;
     background: var(--sb-card-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
   }
   .primary.is-phone .add-filter summary {
@@ -534,7 +531,7 @@
     padding: 0.3rem 0.45rem;
     font-family: inherit;
     background: var(--sb-card-bg);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
   }
   .primary {

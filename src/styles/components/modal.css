@@ -51,7 +51,6 @@
   background: var(--sb-card-bg);
   border: var(--sb-border);
   border-radius: var(--sb-radius);
-  box-shadow: var(--shadow-solid);
   overflow: hidden;
   font-family: var(--sb-font-base);
 }
@@ -72,7 +71,7 @@
 .mo-dialog-title {
   font-family: var(--sb-font-display);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--sb-text);
@@ -109,7 +108,7 @@
 .mo-field-label {
   font-family: var(--sb-font-display);
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--sb-text-meta);
@@ -123,7 +122,7 @@
 .mo-results-label {
   font-family: var(--sb-font-display);
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--sb-text-meta);

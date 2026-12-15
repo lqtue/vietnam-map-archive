@@ -69,7 +69,6 @@
     ['--color-text', 'Primary text; also the footer background'],
     ['--color-border', 'Every border'],
     ['--rule', 'Hairlines and printed rules'],
-    ['--shadow-ink', 'Every offset shadow'],
     ['--color-primary', 'CTAs, links, active states, errors'],
     ['--color-yellow', 'A control that is on; a state or category in a legend'],
     ['--color-blue', 'Info, in progress, research'],
@@ -90,23 +89,9 @@
     ['--text-2xl', '1.5rem'],
     ['--text-xl', '1.25rem'],
     ['--text-lg', '1.125rem'],
-    ['--text-base', '1rem'],
+    ['--text-base', '1.0625rem'],
     ['--text-sm', '0.875rem'],
     ['--text-xs', '0.75rem'],
-  ];
-
-  const SHADOWS = [
-    ['--shadow-solid-xs', '2px 2px 0', 'Chips, dense controls'],
-    ['--shadow-solid-sm', '4px 4px 0', 'Smaller cards, badges, secondary buttons'],
-    ['--shadow-solid', '6px 6px 0', 'Feature cards, primary CTAs'],
-    ['--shadow-solid-hover', '8px 8px 0', 'Hover lift only — never static'],
-  ];
-
-  const RADII = [
-    ['--radius-sm', '8px', 'Tags'],
-    ['--radius-md', '16px', 'Cards, inputs'],
-    ['--radius-lg', '24px', 'Feature cards'],
-    ['--radius-pill', '999px', 'Buttons, chips'],
   ];
 
   /*
@@ -122,15 +107,11 @@
   */
   const CARDS_GLOBAL = [
     ['.section-card', 'components/editorial.css', 'The card. `--card-pad` sets its padding'],
-    [
-      '.section-card.is-sm',
-      'components/editorial.css',
-      'The column size — blog grid, post sidebar',
-    ],
+    ['.section-card.is-sm', 'components/editorial.css', 'The column size — research, contribute'],
     [
       '.section-card.is-link',
       'components/editorial.css',
-      'When the whole card is a link; it lifts',
+      'When the whole card is a link; its edge turns red on hover',
     ],
     [
       '.stat-tile',
@@ -184,11 +165,10 @@
 
 <div class="page screens-page">
   <PageHero
-    eyebrow="Design system"
     sub="Every token, part and component in one place, so you can see what exists before building a second one. No data — nothing here can break."
   >
     <svelte:fragment slot="title">
-      Screens<br /><span class="text-highlight">one page, whole system.</span>
+      Screens<br />one page, whole system.
     </svelte:fragment>
   </PageHero>
 
@@ -224,10 +204,8 @@
       <section class="sc-section">
         <h2 class="sc-h2">Type</h2>
         <p class="sc-blurb">
-          <strong>Google Sans</strong> where the reader's machine has it, otherwise
-          <strong>Be Vietnam Pro</strong> for headings, nav, badges, labels and buttons and
-          <strong>Inter</strong> for body text. Hero titles use
-          <code>clamp(2.5rem, 6vw, 4rem)</code> — always fluid.
+          One typeface: <strong>Google Sans</strong> where the reader's machine has it, otherwise
+          <strong>Inter</strong>. One heading weight, 700. Every page title is <code>--title</code>.
         </p>
         <div class="sc-typelist">
           {#each TYPE as [name, size] (name)}
@@ -255,49 +233,27 @@
           Six routes carried that boolean and four carried an identical copy of the CSS.
         </p>
         <p class="sc-blurb">
-          <code>.editorial-main</code> caps the measure at 1100px.
-          <code>.editorial-main.is-wide</code> opens it to 1400 for a dense table —
-          <code>/admin?tab=scout</code> is the only caller, and prose never takes it.
+          One width: <code>--page-max</code> (1200px). One reading measure: <code>--measure</code>
+          (40rem). <code>.editorial-main.is-wide</code> opens to 1400 for a dense table in
+          <code>/admin</code>.
+        </p>
+        <p class="sc-blurb">
+          <code>.spread</code> (<code>components/spread.css</code>) is the layout of every page with
+          a rail: blog, posts, research, version history, all pages, profile. The rail starts level
+          with the title; the title and the text share the second column.
         </p>
 
-        <h2 class="sc-h2">Surface</h2>
+        <h2 class="sc-h2">Edges</h2>
         <p class="sc-blurb">
-          Borders, shadows and radii. The shadow is always solid, never blurred.
+          One line, one corner, no shadow. Round is for things that are circles: an avatar, a
+          marker, a slider's knob, a floating map button.
         </p>
         <div class="sc-grid3">
-          {#each SHADOWS as [name, value, role] (name)}
-            <div class="sc-demo">
-              <div class="sc-box" style="box-shadow: var({name})"></div>
-              <code class="sc-code">{name}</code>
-              <span class="sc-hex">{value}</span>
-              <span class="sc-role">{role}</span>
-            </div>
-          {/each}
-          {#each RADII as [name, value, role] (name)}
-            <div class="sc-demo">
-              <div class="sc-box" style="border-radius: var({name})"></div>
-              <code class="sc-code">{name}</code>
-              <span class="sc-hex">{value}</span>
-              <span class="sc-role">{role}</span>
-            </div>
-          {/each}
           <div class="sc-demo">
-            <div class="sc-box" style="border: var(--border-hair)"></div>
+            <div class="sc-box"></div>
             <code class="sc-code">--border-hair</code>
-            <span class="sc-hex">1px</span>
-            <span class="sc-role">Chrome and controls: header, menus, panels, map buttons</span>
-          </div>
-          <div class="sc-demo">
-            <div class="sc-box" style="border: var(--border-thin)"></div>
-            <code class="sc-code">--border-thin</code>
-            <span class="sc-hex">2px</span>
-            <span class="sc-role">Inline labels, dividers</span>
-          </div>
-          <div class="sc-demo">
-            <div class="sc-box" style="border: var(--border-thick)"></div>
-            <code class="sc-code">--border-thick</code>
-            <span class="sc-hex">3px</span>
-            <span class="sc-role">Older cards, until each is next touched</span>
+            <code class="sc-code">--radius</code>
+            <span class="sc-role">1px, square. Cards, panels, buttons, fields, menus</span>
           </div>
         </div>
       </section>
@@ -333,8 +289,8 @@
 
         <h3 class="sc-h3">.chip — a choice</h3>
         <p class="sc-blurb">
-          A tab, a facet, a filter. It fills yellow under the cursor because it is a thing you are
-          about to pick rather than a thing you are about to do, and
+          A tab, a facet, a filter. It tints grey under the cursor and fills ink when picked: a
+          thing you are about to pick rather than a thing you are about to do, and
           <code>.is-on</code> is the one that is picked — the same word as
           <code>.sb-pill.is-on</code>.
         </p>
@@ -403,7 +359,6 @@
           a private yellow tint until Sept 2026.
         </p>
         <div class="sc-row">
-          <span class="label-chip">Label chip</span>
           <span class="badge-chip chip-blue">Blue</span>
           <span class="badge-chip chip-green">Green</span>
           <span class="badge-chip chip-yellow">Yellow</span>
@@ -414,8 +369,8 @@
         </div>
         <h3 class="sc-h3">.badge-chip.is-sm — inside a table row</h3>
         <p class="sc-blurb">
-          The dense face: base font, no offset shadow. A display-size chip in a table row reaches
-          into the row below. Four components had a private copy of this.
+          The dense face: base font. A display-size chip in a table row reaches into the row below.
+          Four components had a private copy of this.
         </p>
         <div class="sc-row">
           <span class="badge-chip is-sm chip-green">1882</span>
@@ -434,16 +389,6 @@
             ><span class="value">7</span><span class="label">Stops</span></span
           >
         </div>
-      </section>
-
-      <section class="sc-section">
-        <h2 class="sc-h2">Text highlight</h2>
-        <p class="sc-blurb">
-          <code>.text-highlight</code> belongs on one or two words of a hero title — never in body text.
-        </p>
-        <p class="sc-hero-sample">
-          Vietnam <span class="text-highlight">across time.</span>
-        </p>
       </section>
     {/if}
 
@@ -746,7 +691,7 @@
             <span class="sc-role">Project and story libraries. Items need only id and title.</span>
           </div>
           <div class="sc-stage">
-            <LibraryGrid items={demoItems} noun="Story" eyebrow="Demo" showCreate={false} />
+            <LibraryGrid items={demoItems} noun="Story" showCreate={false} />
           </div>
         </div>
 
@@ -878,8 +823,8 @@
         <p class="sc-blurb">
           {CARDS_GLOBAL.length + CARDS_SCOPED.length} distinct card patterns exist.
           {CARDS_GLOBAL.length} are reusable; {CARDS_SCOPED.length} are locked to a single page and cannot
-          be used anywhere else. Almost all of them are the same object — a white box with a thick border
-          and a solid shadow.
+          be used anywhere else. Almost all of them are the same object — a white box with a border round
+          it.
           <strong>Check this list before writing another.</strong>
         </p>
 
@@ -888,7 +833,7 @@
           <div class="section-card">
             <h4 class="section-title-sm">.section-card</h4>
             <p class="section-desc">
-              The editorial default. Thick border, large radius, solid shadow. Padding is
+              The editorial default. One line round card stock. Padding is
               <code>--card-pad</code>, so a caller that wants a tighter one sets a property rather
               than declaring a fifth card.
             </p>
@@ -896,8 +841,8 @@
           <div class="section-card is-sm">
             <h4 class="section-title-sm">.section-card.is-sm</h4>
             <p class="section-desc">
-              The column size: smaller radius, lighter shadow. The blog grid, a post's sidebar and
-              the subscribe nudge were three separate cards that were each this one.
+              The column size: less padding. Research, contribute and the subscribe nudge were three
+              separate cards that were each this one.
             </p>
           </div>
         </div>

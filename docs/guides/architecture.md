@@ -248,22 +248,15 @@ Four registers. The register decides the shell and the CSS.
 Nav and footer come from the group layout, so a page renders only its own body:
 
 ```svelte
-<div class="page my-page" class:mounted>
-  <header class="editorial-hero">
-    <div class="hero-inner">
-      <div class="label-chip">Context label</div>
-      <h1 class="hero-title">Headline<br /><span class="text-highlight">key word.</span></h1>
-      <p class="hero-sub">Supporting sentence.</p>
-    </div>
-  </header>
-  <main class="editorial-main"><!-- .section-card blocks --></main>
+<div class="page my-page">
+  <PageHero title="Headline" sub="Supporting sentence." />
+  <main class="editorial-main"><!-- sections --></main>
 </div>
 ```
 
-The shared classes (`.editorial-hero`, `.editorial-main`, `.section-card`, `.label-chip`,
-`.text-highlight`, `.action-btn`, `.pill-btn`, `.badge-chip`, `.chip-*`) live in
-`src/styles/components/editorial.css`, imported globally. **Do not redefine them per component** —
-add a modifier class or extend the sheet. Page-specific CSS goes in `src/styles/pages/<page>.css`.
+A page with a side column uses `.spread` instead (`docs/guides/design-system.md` § The spread). The
+shared classes live in `src/styles/components/editorial.css` and `spread.css`, imported globally.
+**Do not redefine them per component** — add a modifier class or extend the sheet. Page-specific CSS goes in `src/styles/pages/<page>.css`.
 
 #### Geo-map tool
 
@@ -698,9 +691,14 @@ also fires on a **place pick**: `handlePickLocation` sets `focusPoint`, so a Nom
 legend row both get the ring instead of moving the camera and leaving the reader to guess which of
 the hundred things under the crosshair they asked for.
 
-### Copy link to this box (Dec 2026)
+### Share and Cite (Dec 2026)
 
-Right-click menu, a layer's ⋯ menu or the phone's **Cite a box** tile → `requestCiteBox()`
+One screen, `SharePane.svelte`: share this view, then cite the whole map or a box on it, in one of the
+styles of `citeStyles.ts` (pure; parts the record lacks are left out). On a phone it is the quick menu's
+`share` pane (`MobileDrawerStack`), so the foot bar goes back and there is no close button; on desktop it is
+a card on the map. The box itself comes from `ExploreCiteBox`, which only draws and measures:
+
+Right-click menu, a layer's ⋯ menu or **A box on it** in the pane → `requestCiteBox()`
 (`map/stores/citeBoxStore.ts`) → `ExploreCiteBox.svelte` (in the map slot) takes a drag on a transparent
 layer, turns the dragged rectangle's outline into points on the sheet's scan with `loadedSheetFrames`
 (`map/shell/warpedOverlay.ts`: the projected transformer of the very map the layer draws, so the pixel is the

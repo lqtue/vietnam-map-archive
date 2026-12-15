@@ -1,16 +1,15 @@
 <!--
-  ExploreCiteBox.svelte — "Copy link to this box".
+  ExploreCiteBox.svelte — the box on a sheet, drawn.
 
-  The reader asks (right-click menu, a layer's ⋯ menu, the phone's quick tile), drags a rectangle
-  on the map, and gets a link to exactly that part of the sheet's scan, so a claim about it can be
-  cited and anyone can open the link and check. Three steps, all here:
+  The reader asks (the Share pane, right-click menu, a layer's ⋯ menu) and drags a rectangle on the
+  map. Two steps, both here:
 
     1. select — a transparent layer takes the drag (the map itself would pan); Esc cancels.
     2. measure — the rectangle's outline goes through the sheet's own georeference, read back from
        the layer that draws it (`loadedSheetFrames`), to a box in the scan's pixels.
-    3. show — a preview of that crop, the link, "Open this place in Explore", and the box as text.
 
-  Headless until asked: nothing renders, and nothing is fetched, before the first request.
+  The box leaves as `result` (or the reason there is none as `error`) and `SharePane` shows it;
+  the outline stays on the map while `keepOutline` holds. Headless until asked.
 -->
 <script lang="ts">
   import { createEventDispatcher, onDestroy, onMount } from 'svelte';
@@ -35,41 +34,30 @@
     parseVmaImage,
     type PixelBox,
   } from '$lib/core/iiif/cropLink';
-  import { citationText, exploreBoxUrl } from './citeBox';
+  import { exploreBoxUrl, type CitedBox } from './citeBox';
   import { INK } from '$lib/core/ink';
-  import { displayName } from '$lib/core/utils/displayName';
   import type { MapListItem } from '$lib/data/maps/types';
-  import { locale, t } from '$lib/core/i18n';
+  import { t } from '$lib/core/i18n';
 
-  /** The catalogue rows, for the sheet's name, year and slug. */
+  /** The catalogue rows, for the sheet's slug. */
   export let mapList: MapListItem[] = [];
   /** The sheet on top: the one a request without a named sheet means. */
   export let topMapId: string | null = null;
   export let isMobile = false;
+  /** The box is still on show: its outline stays on the map. */
+  export let keepOutline = false;
 
-  const dispatch = createEventDispatcher<{ share: { url: string; title: string } }>();
+  const dispatch = createEventDispatcher<{
+    /** A drag begins: whatever shows the last box should step aside. */
+    start: void;
+    result: CitedBox;
+    error: { sheetId: string; message: string };
+  }>();
   const { map } = getShellContext();
 
-  type Phase = 'idle' | 'selecting' | 'result' | 'error';
-  let phase: Phase = 'idle';
-  let message = '';
-  let note = '';
+  let selecting = false;
   let sheetId = '';
-  let sheetName = '';
-  let sheetYear: number | null = null;
   let frames: SheetFrame[] = [];
-  let result: {
-    link: string;
-    preview: string;
-    text: string;
-    citation: string;
-    explore: string;
-    box: PixelBox;
-    /** The dragged rectangle on the ground, `west,south,east,north` in degrees. */
-    ground: string;
-  } | null = null;
-  let copied: Record<string, 'done' | 'failed'> = {};
-  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
   // The rubber band, in pixels of the selection layer.
   let layerEl: HTMLElement | null = null;
@@ -80,30 +68,24 @@
   let outline: VectorLayer<VectorSource> | null = null;
   let outlineMap: OlMap | null = null;
 
-  $: canShare =
-    isMobile && typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-
   function clearOutline() {
     if (outline && outlineMap) outlineMap.removeLayer(outline);
     outline = null;
     outlineMap = null;
   }
 
+  $: if (!keepOutline) clearOutline();
+
   function close() {
-    phase = 'idle';
+    selecting = false;
     drag = null;
-    result = null;
     frames = [];
-    copied = {};
-    clearOutline();
   }
 
-  function fail(text: string) {
-    drag = null;
-    result = null;
+  function fail(message: string) {
+    close();
     clearOutline();
-    message = text;
-    phase = 'error';
+    dispatch('error', { sheetId, message });
   }
 
   /** Check the sheet can be cited at all, then take the drag. */
@@ -111,14 +93,13 @@
     const olMap = $map;
     const id = mapId ?? topMapId;
     close();
+    clearOutline();
+    dispatch('start');
     const overlay = $layersStore.overlays.find(
       (o) => o.ref.kind === 'historical' && o.ref.mapId === id
     );
     const ref = overlay?.ref.kind === 'historical' ? overlay.ref : null;
-    const row = mapList.find((m) => m.id === id);
     sheetId = id ?? '';
-    sheetName = row ? displayName(row) : (ref?.name ?? '');
-    sheetYear = row?.year ?? null;
     if (!olMap || !ref) return fail($t('Put a sheet on the map first, then drag a box on it.'));
     if (!ref.allmapsId)
       return fail($t('This sheet is not placed on the map, so a box on it cannot be found.'));
@@ -126,7 +107,7 @@
     if (!frames.length) return fail($t('The sheet is still loading. Try again in a moment.'));
     if (!frames.some((f) => parseVmaImage(f.resource.id)))
       return fail($t('Crop links are only available for scans held by Vietnam Map Archive.'));
-    phase = 'selecting';
+    selecting = true;
   }
 
   $: if ($citeBoxRequest) {
@@ -236,39 +217,9 @@
     const preview = cropPreviewLink(image.base, box);
     if (!link || !preview)
       return fail($t('Crop links are only available for scans held by Vietnam Map Archive.'));
-    result = {
-      link,
-      preview,
-      text: boxText(image, box),
-      citation: citationText(
-        {
-          name: row?.name ?? sheetName,
-          year: row?.year ?? sheetYear,
-          yearLabel: row?.year_label,
-          creator: row?.creator,
-          holder: row?.holding_institution,
-          slug: row?.slug,
-          sheetId,
-        },
-        box,
-        link,
-        location.origin,
-        new Date(),
-        {
-          detail: $t('detail'),
-          heldBy: $t('Original held by'),
-          via: 'Vietnam Map Archive',
-          accessed: $t('Accessed'),
-        },
-        $locale
-      ),
-      explore: exploreBoxUrl(location.href, refs, { lng, lat }, Math.min(zoom, 22)),
-      box,
-      ground: [...toLonLat([extent[0], extent[1]]), ...toLonLat([extent[2], extent[3]])]
-        .map((v) => v.toFixed(7))
-        .join(','),
-    };
-    note = cut ? $t('The box ran past the edge of the scan and was cut there.') : '';
+    const ground = [...toLonLat([extent[0], extent[1]]), ...toLonLat([extent[2], extent[3]])]
+      .map((v) => v.toFixed(7))
+      .join(',');
     clearOutline();
     outline = new VectorLayer({
       source: new VectorSource({ features: [new Feature(new Polygon([[...ring, ring[0]]]))] }),
@@ -280,29 +231,21 @@
     });
     outlineMap = olMap;
     olMap.addLayer(outline);
-    copied = {};
-    phase = 'result';
-  }
-
-  async function copy(key: string, value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      copied = { ...copied, [key]: 'done' };
-    } catch {
-      copied = { ...copied, [key]: 'failed' };
-    }
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => (copied = {}), 2500);
-  }
-
-  function share() {
-    if (!result) return;
-    const title = `${sheetYear ? `${sheetYear} ` : ''}${sheetName} · Vietnam Map Archive`.trim();
-    dispatch('share', { url: result.link, title });
+    close();
+    dispatch('result', {
+      sheetId,
+      box,
+      link,
+      preview,
+      text: boxText(image, box),
+      explore: exploreBoxUrl(location.href, refs, { lng, lat }, Math.min(zoom, 22)),
+      ground,
+      cut,
+    });
   }
 
   function key(event: KeyboardEvent) {
-    if (event.key === 'Escape' && phase !== 'idle') close();
+    if (event.key === 'Escape' && selecting) close();
   }
 
   onMount(() => {
@@ -310,7 +253,6 @@
   });
   onDestroy(() => {
     citeBoxAvailable.set(false);
-    clearTimeout(copiedTimer);
     clearOutline();
   });
 
@@ -324,7 +266,7 @@
 
 <svelte:window on:keydown={key} />
 
-{#if phase === 'selecting'}
+{#if selecting}
   <!-- svelte-ignore a11y-no-static-element-interactions -->
   <div
     class="select-layer"
@@ -353,113 +295,6 @@
     >
     <button class="btn is-sm" on:click={close}>{$t('Cancel')}</button>
   </div>
-{:else if phase === 'error'}
-  <section class="cite-panel section-card is-sm" aria-label={$t('Cite this box')} data-cite-panel>
-    <div class="head">
-      <strong>{$t('Cite this box')}</strong>
-      <button class="btn is-sm is-icon is-ghost" on:click={close} aria-label={$t('Close')}>×</button
-      >
-    </div>
-    <p class="note" role="alert">{message}</p>
-  </section>
-{:else if phase === 'result' && result}
-  <section
-    class="cite-panel section-card is-sm"
-    aria-label={$t('Cite this box')}
-    data-cite-panel
-    data-cite-ground={result.ground}
-  >
-    <div class="head">
-      <strong>{$t('Cite this box')}</strong>
-      <button class="btn is-sm is-icon is-ghost" on:click={close} aria-label={$t('Close')}>×</button
-      >
-    </div>
-    <p class="sheet" title={sheetName}>{sheetYear ? `${sheetYear} · ` : ''}{sheetName}</p>
-    <img
-      class="preview"
-      src={result.preview}
-      alt={$t('The boxed part of the scan')}
-      data-cite-preview
-    />
-    {#if note}<p class="note">{note}</p>{/if}
-    <div class="row">
-      <label class="label" for="cite-citation">{$t('Cite as')}</label>
-      <div class="field">
-        {#if isMobile}
-          <input
-            id="cite-citation"
-            class="value"
-            readonly
-            value={result.citation}
-            data-cite-citation
-            on:focus={(e) => e.currentTarget.select()}
-          />
-        {:else}
-          <textarea
-            id="cite-citation"
-            class="value citation"
-            readonly
-            rows="4"
-            value={result.citation}
-            data-cite-citation
-            on:focus={(e) => e.currentTarget.select()}></textarea>
-        {/if}
-        <button class="btn is-sm" on:click={() => result && copy('citation', result.citation)}>
-          {copied.citation === 'done'
-            ? $t('Copied')
-            : copied.citation === 'failed'
-              ? $t('Could not copy')
-              : $t('Copy')}
-        </button>
-      </div>
-    </div>
-    <div class="row">
-      <label class="label" for="cite-link">{$t('Link to this box')}</label>
-      <div class="field">
-        <input
-          id="cite-link"
-          class="value"
-          readonly
-          value={result.link}
-          data-cite-link
-          on:focus={(e) => e.currentTarget.select()}
-        />
-        <button class="btn is-sm" on:click={() => result && copy('link', result.link)}>
-          {copied.link === 'done'
-            ? $t('Link copied')
-            : copied.link === 'failed'
-              ? $t('Could not copy')
-              : $t('Copy')}
-        </button>
-      </div>
-    </div>
-    <div class="row">
-      <label class="label" for="cite-text">{$t('The box as text')}</label>
-      <div class="field">
-        <input
-          id="cite-text"
-          class="value mono"
-          readonly
-          value={result.text}
-          data-cite-text
-          on:focus={(e) => e.currentTarget.select()}
-        />
-        <button class="btn is-sm" on:click={() => result && copy('text', result.text)}>
-          {copied.text === 'done'
-            ? $t('Copied')
-            : copied.text === 'failed'
-              ? $t('Could not copy')
-              : $t('Copy')}
-        </button>
-      </div>
-    </div>
-    <a class="explore-link" href={result.explore} data-cite-explore
-      >{$t('Open this place in Explore')}</a
-    >
-    {#if canShare}
-      <button class="btn is-sm" on:click={share}>{$t('Share')}</button>
-    {/if}
-  </section>
 {/if}
 
 <style>
@@ -492,7 +327,7 @@
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }
@@ -500,119 +335,5 @@
   :global(.explore-mode.mobile) .hint {
     top: auto;
     bottom: calc(72px + 0.75rem);
-  }
-  .cite-panel {
-    position: absolute;
-    z-index: 45;
-    left: 0.75rem;
-    bottom: 4.5rem;
-    width: min(21rem, calc(100% - 1.5rem));
-    max-height: calc(100% - 6rem);
-    overflow: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    background: var(--sb-card-bg);
-    color: var(--sb-text);
-    border: var(--border-hair);
-    box-shadow: none;
-  }
-  /* Phones: a small card in the middle of the screen, one line per item, each with Copy. */
-  :global(.explore-mode.mobile) .cite-panel {
-    top: 50%;
-    left: 50%;
-    bottom: auto;
-    transform: translate(-50%, -50%);
-    width: min(20rem, calc(100% - 2rem));
-    gap: 0.35rem;
-  }
-  :global(.explore-mode.mobile) .cite-panel .sheet {
-    display: none;
-  }
-  /* Labels stay for screen readers; the line itself shows what it is. */
-  :global(.explore-mode.mobile) .cite-panel .label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  :global(.explore-mode.mobile) .cite-panel .preview {
-    max-height: 4.5rem;
-  }
-  .head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-  }
-  p {
-    margin: 0;
-  }
-  .sheet {
-    font-size: var(--text-sm);
-    font-weight: var(--font-bold);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .note {
-    font-size: var(--text-sm);
-  }
-  .preview {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 9rem;
-    margin: 0 auto;
-    border: var(--border-hair);
-  }
-  .row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-  .label {
-    font-size: var(--text-xs);
-    color: var(--color-gray-500);
-  }
-  .field {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
-  }
-  .value {
-    flex: 1;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 0.3rem 0.45rem;
-    border: var(--border-hair);
-    border-radius: var(--radius-sm);
-    background: var(--sb-card-bg);
-    color: inherit;
-    font-size: var(--text-sm);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .citation {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    resize: none;
-    font-family: inherit;
-    line-height: 1.35;
-  }
-  .field:has(.citation) {
-    align-items: flex-start;
-  }
-  .explore-link {
-    font-size: var(--text-sm);
-    text-decoration: underline;
-  }
-  .mono {
-    font-variant-numeric: tabular-nums;
   }
 </style>

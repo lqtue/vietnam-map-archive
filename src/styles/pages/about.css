@@ -1,18 +1,17 @@
 /**
  * /about — tiles, in the manner of the release pictures: a big headline or number per tile, a
  * real crop from the archive where a step can be shown. Twelve columns on a desktop, one on a
- * phone. Tiles have no border; state is a marker plus a word, never colour alone.
+ * phone. State is a marker plus a word, never colour alone.
  */
 
 .about-page {
-  --tile-radius: 24px;
   --tile-gap: 1rem;
 }
 
 .about-page .bento {
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 2.5rem var(--page-pad) 4rem;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--tile-gap);
@@ -41,7 +40,8 @@
   min-width: 0;
   padding: 1.75rem;
   background: var(--color-white);
-  border-radius: var(--tile-radius);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 .about-page .tile.is-blue {
@@ -56,7 +56,7 @@
 
 .about-page .tile.is-planned {
   background: transparent;
-  border: 2px dashed var(--color-gray-500);
+  border: 1px dashed var(--color-gray-500);
 }
 
 .about-page h1,
@@ -69,7 +69,7 @@
 }
 
 .about-page h1 {
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-size: var(--title);
   line-height: 1.12;
   text-wrap: balance;
 }
@@ -114,12 +114,6 @@
   padding: 2.5rem;
 }
 
-.about-page .eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--color-primary);
-  font-weight: var(--font-bold);
-}
-
 .about-page .tile .lead {
   margin-top: 1.25rem;
   font-size: 1.125rem;
@@ -143,7 +137,7 @@
   left: 0.75rem;
   bottom: 0.75rem;
   padding: 0.3rem 0.7rem;
-  border-radius: var(--tile-radius);
+  border-radius: var(--radius);
   background: var(--color-white);
   font-size: 0.8rem;
 }
@@ -218,7 +212,7 @@
   aspect-ratio: 1;
   object-fit: cover;
   margin-top: 1rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .about-page .step-pic {
@@ -252,7 +246,7 @@
   flex: none;
   width: 0.75rem;
   height: 0.75rem;
-  border: 2px solid var(--color-text);
+  border: var(--border-hair);
   border-radius: 50%;
 }
 
@@ -289,13 +283,13 @@
 .about-page .odds i {
   width: 1.5rem;
   height: 2.25rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--color-text);
 }
 
 .about-page .odds i.hidden {
   background: transparent;
-  border: 2px dashed var(--color-text);
+  border: 1px dashed var(--color-text);
 }
 
 .about-page .label-fig {
@@ -306,7 +300,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .about-page .label-fig figcaption {
@@ -389,7 +383,6 @@
 
 @media (max-width: 600px) {
   .about-page {
-    --tile-radius: 18px;
     --tile-gap: 0.75rem;
   }
   .about-page .steps {

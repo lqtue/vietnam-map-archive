@@ -31,7 +31,6 @@
   --light-meta: #66614f;
   --light-rule: #c4bfb2;
   --light-fill: #e2ded5;
-  --light-shadow: #63615a;
 
   /* ========================================
      PLATE-TONE PALETTE
@@ -42,7 +41,7 @@
      page reading as a wellness brand. Card stock (`--color-white`) is a shade
      lighter than the page, the way a mounted sheet sits on a backing board.
 
-     The accents keep their functional jobs — blue is active, yellow is hover,
+     The accents keep their functional jobs — blue is active, yellow is a control that is on,
      green is success, red is danger — because a palette that loses those
      distinctions is a downgrade, not a polish. What changed is the register:
      every one is pulled from candy saturation to a printable ink, and each was
@@ -56,7 +55,7 @@
   ); /* plate tone — the sheet / the room at night */
   --color-text: light-dark(var(--light-ink), #e8e4da); /* lithographic black, warm, never #000 */
   /* In light this is the text ink exactly. In dark it is deliberately dimmer:
-     the house style is a 3px border on every card, and at full paper-white
+     the house style is a line round every card, and at full paper-white
      that is a neon outline, not a printed edge. 4.6:1 on the dark ground, so
      it still clears the 3:1 floor for a UI boundary. */
   --color-border: light-dark(var(--light-ink), #7f7969);
@@ -64,7 +63,7 @@
 
   --color-primary: light-dark(#a63a2b, #dd7360); /* the administrative overprint — use it once */
   --color-blue: light-dark(#2f5d78, #7aa8c8); /* ink blue — active, selected */
-  --color-yellow: light-dark(#e0b544, #d9b04a); /* ochre — hover */
+  --color-yellow: light-dark(#e0b544, #d9b04a); /* ochre — a control that is on */
   --color-green: light-dark(#3d6b4a, #78a888); /* plate green — success */
   --color-orange: light-dark(#a85f2b, #cf8a55); /* burnt sienna — warning */
   --color-purple: light-dark(#5a4b80, #a294cc); /* indigo — the fifth thing */
@@ -102,8 +101,8 @@
      which Inter also is, so no third face is needed for diacritics). */
   --font-family-base:
     'Google Sans Text', 'Google Sans', 'Inter', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-family-display:
-    'Google Sans Display', 'Google Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  /* One typeface. The second name stays so a heading can say what it is. */
+  --font-family-display: var(--font-family-base);
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -117,47 +116,19 @@
   --font-medium: 500;
   --font-semibold: 600;
   --font-bold: 700;
-  --font-extrabold: 800;
+  --font-extrabold: 700; /* one heading weight */
 
   /* ========================================
-     BORDERS & SHADOWS
+     EDGES: one line, one corner, no shadow
+
+     The Line style (owner, 15 Dec 2026), for every page and every tool. Four
+     radii, three border weights and four offset shadows were here before, and
+     a second scope flattened them on some pages only, which is how three
+     looks came to be live at once. Round is kept for things that are circles:
+     an avatar, a marker, a slider's knob, the floating map buttons (50%).
      ======================================== */
-  --border-thick: 3px solid var(--color-border);
-  --border-thin: 2px solid var(--color-border);
-  /* Controls that sit on the map or in the bar: a hairline, so the map leads (owner, 13 Dec). */
   --border-hair: 1px solid var(--color-border);
-
-  /* The offset shadow is the one piece of chrome the plate-tone pass left
-     alone. It keeps its shape — a hard offset, no blur, which on a sheet reads
-     as a second plate a hair out of register — but not its ink: at full
-     `--color-border` a 6px drop is a poster effect, and 190 of them made every
-     card shout. `--shadow-ink` is the ink thinned to about 65% over the page,
-     so the border stays the hard edge and the drop sits behind it.
-
-     Change this one value to re-weight every shadow in the app; the literal
-     offsets in the component sheets all point at it. In dark it is flat black,
-     and deliberately quiet: the card is lighter than the ground there, so the
-     drop only has 1.3:1 against the card and 1.2:1 against the page to work
-     with. The border carries the plate edge at night; the drop is a hint. */
-  --shadow-ink: light-dark(var(--light-shadow), #000000);
-
-  --shadow-solid: 6px 6px 0px var(--shadow-ink);
-  --shadow-solid-sm: 4px 4px 0px var(--shadow-ink);
-  --shadow-solid-xs: 2px 2px 0px var(--shadow-ink);
-  --shadow-solid-hover: 8px 8px 0px var(--shadow-ink);
-
-  /* Legacy shadow mappings */
-  --shadow-sm: var(--shadow-solid-sm);
-  --shadow-md: var(--shadow-solid);
-  --shadow-lg: var(--shadow-solid-hover);
-
-  /* ========================================
-     RADIUS
-     ======================================== */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  --radius: 0;
 
   /* ========================================
      SPACING
@@ -194,12 +165,20 @@
      LAYOUT
      ======================================== */
   --nav-height: 56px;
+
+  /* One page width, one side rail, one reading measure, for every editorial page. */
+  --page-max: 1200px;
+  --page-pad: 1.5rem;
+  --rail: 13rem;
+  --title: clamp(1.75rem, 3.6vw, 2.75rem); /* every page title */
+  --measure: 40rem; /* about 75 characters of 17px Inter */
 }
 
 /* Phones: a lower bar, so the map gets the height (owner, 13 Dec). */
 @media (max-width: 640px) {
   :root {
     --nav-height: 46px;
+    --page-pad: 1rem;
   }
 }
 

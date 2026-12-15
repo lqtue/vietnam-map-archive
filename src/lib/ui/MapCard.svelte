@@ -115,12 +115,11 @@
     cursor: pointer;
     flex-direction: column;
     background: var(--color-white);
-    border: var(--border-thick);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    box-shadow: var(--shadow-solid-sm);
     transition:
       transform 0.2s,
       box-shadow 0.2s;
@@ -129,7 +128,6 @@
 
   .map-card:hover {
     transform: translate(-4px, -4px) rotate(-1deg);
-    box-shadow: var(--shadow-solid-hover);
   }
 
   .map-card-wrapper:nth-child(even) .map-card:hover {
@@ -140,7 +138,7 @@
     position: relative;
     aspect-ratio: 4 / 3;
     background: var(--color-bg);
-    border-bottom: var(--border-thick);
+    border-bottom: var(--border-hair);
     overflow: hidden;
   }
 
@@ -180,7 +178,7 @@
   .map-name {
     font-family: var(--font-family-base);
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     margin: 0 0 0.5rem 0;
     line-height: 1.3;
     display: -webkit-box;

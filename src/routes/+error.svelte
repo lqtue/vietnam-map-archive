@@ -40,7 +40,7 @@
 <NavBar session={$liveSession} />
 
 <div class="page">
-  <PageHero eyebrow={String(status)} {title} sub={message} />
+  <PageHero {title} sub={message} />
   <main class="editorial-main">
     <div class="error-links">
       <a class="btn" href="/">{$t('Home')}</a>

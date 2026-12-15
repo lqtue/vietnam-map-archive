@@ -166,7 +166,7 @@
   .ts-regions li {
     display: flex;
     align-items: center;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
   }
   .ts-regions li.selected {
     background: var(--color-gray-100);
@@ -192,14 +192,14 @@
     flex: none;
     width: 14px;
     height: 14px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     border: 1.5px solid;
   }
   .ts-region-cat {
     flex: 1;
     min-width: 0;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: none;
     color: inherit;
     font: inherit;

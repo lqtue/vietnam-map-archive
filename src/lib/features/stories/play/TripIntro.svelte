@@ -75,9 +75,8 @@
     width: 100%;
     max-width: 560px;
     background: var(--sb-card-bg);
-    border-top: var(--border-thin);
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -6px 0 color-mix(in srgb, var(--color-text) 9%, transparent);
+    border-top: var(--border-hair);
+    border-radius: var(--radius);
     padding: 0.5rem 1.1rem calc(env(safe-area-inset-bottom) + 1.25rem);
     color: var(--sb-text);
     font-family: var(--sb-font-base);
@@ -89,7 +88,7 @@
     height: 4px;
     margin: 0.4rem auto 0.6rem;
     background: color-mix(in srgb, var(--color-text) 20%, transparent);
-    border-radius: 99px;
+    border-radius: var(--radius);
   }
   .intro-eyebrow {
     font-family: var(--sb-font-display);
@@ -104,7 +103,7 @@
     font-family: var(--sb-font-display);
     font-size: 1.65rem;
     line-height: 1.15;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
   .meta-row {
     display: flex;

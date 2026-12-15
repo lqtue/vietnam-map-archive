@@ -117,7 +117,7 @@
     margin: 0 0 0.45rem;
     font-family: var(--sb-font-display);
     font-size: 0.62rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--sb-text-meta);

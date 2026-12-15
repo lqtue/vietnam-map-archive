@@ -59,7 +59,7 @@
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-hair);
-    border-radius: 18px;
+    border-radius: var(--radius);
     font-size: var(--text-sm);
   }
   .open {

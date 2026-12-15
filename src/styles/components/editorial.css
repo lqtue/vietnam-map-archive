@@ -44,7 +44,7 @@
   text-decoration: none;
   color: var(--color-text);
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   border: 1px solid transparent;
   transition: background-color 0.15s;
 }
@@ -114,8 +114,8 @@
 
   `--color-yellow` is the one surface that does not flip, so a hero keeps its
   ochre ground at night. Everything nested in it then goes wrong at once: a
-  `.hero-sub` card takes the dark card stock, a `.label-chip` likewise, the
-  3px borders take the dimmed dark-theme border, and all of them inherit the
+  `.hero-sub` card takes the dark card stock, the
+  borders take the dimmed dark-theme border, and all of them inherit the
   plate's fixed dark ink — a dark box with dark text on a bright yellow field.
 
   Pinning the palette to its light face for the subtree fixes every descendant
@@ -134,94 +134,50 @@
   --color-gray-100: var(--light-fill);
   --color-gray-300: var(--light-rule);
   --color-gray-500: var(--light-meta);
-  --shadow-ink: var(--light-shadow);
   color: var(--color-text);
 }
 
 .editorial-hero {
-  /* Paper, not ochre (Dec 2026): yellow is kept for a control that is on. */
-  background: var(--color-white);
-  border-bottom: var(--border-hair);
-  padding: 5rem 2rem;
+  padding: 2.5rem var(--page-pad) 0;
   color: var(--color-text);
-  text-align: center;
 }
 .editorial-hero .hero-inner {
-  max-width: 800px;
+  max-width: calc(var(--page-max) - 2 * var(--page-pad));
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
+.page-title,
 .editorial-hero .hero-title {
+  max-width: 20em;
+  margin: 0;
   font-family: var(--font-family-display);
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: var(--title);
   font-weight: var(--font-extrabold);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin: 0 0 1.5rem 0;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
+.page-sub,
 .editorial-hero .hero-sub {
-  font-family: var(--font-family-base);
-  font-size: 1.1rem;
-  font-weight: var(--font-medium);
-  line-height: 1.6;
-  max-width: 600px;
-  background: var(--color-white);
-  padding: 1rem 1.25rem;
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-solid-sm);
-  margin: 0 0 2rem 0;
-  text-align: left; /* Keep the paragraph text left-aligned for readability while the container is centered */
+  max-width: var(--measure);
+  margin: 1rem 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-gray-500);
 }
-/* A shorter plate for record pages (a sheet, a list of sheets): the title and
-   the one action still lead, but the content under it must start in the first
-   phone screen. Opt in with <PageHero compact>. */
-.editorial-hero.is-compact {
-  padding: 2.5rem 2rem;
-}
+/* A record page (a sheet, a list of sheets): a smaller title, so the record starts sooner. */
 .editorial-hero.is-compact .hero-title {
-  font-size: clamp(1.6rem, 5vw, 2.6rem);
-  margin-bottom: 0.9rem;
-}
-.editorial-hero.is-compact .label-chip {
-  margin-bottom: 0.9rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 .editorial-hero.is-compact .hero-sub {
-  font-size: 1rem;
-  padding: 0.6rem 0.9rem;
-  margin-bottom: 1rem;
-}
-.editorial-hero.is-compact .hero-actions {
-  gap: 0.5rem;
-}
-@media (max-width: 600px) {
-  .editorial-hero.is-compact {
-    padding: 1.25rem 1rem;
-  }
-  .editorial-hero.is-compact .label-chip {
-    display: none;
-  }
-  .editorial-hero.is-compact .hero-title {
-    margin-bottom: 0.6rem;
-  }
-  .editorial-hero.is-compact .hero-sub {
-    font-size: var(--text-sm);
-    line-height: 1.4;
-    padding: 0.5rem 0.7rem;
-    margin-bottom: 0.75rem;
-  }
-}
-/* White text with bold stroke — used for hero title highlights */
-.text-highlight {
-  color: var(--color-white);
-  -webkit-text-stroke: 2px var(--color-border);
-  text-shadow: 4px 4px 0 var(--color-border);
+  margin-top: 0.5rem;
+  font-size: var(--text-base);
 }
 @media (max-width: 600px) {
   .editorial-hero {
-    padding: 3rem 1.25rem;
+    padding-top: 1.5rem;
+  }
+  .editorial-hero .hero-sub {
+    font-size: var(--text-base);
   }
 }
 
@@ -273,22 +229,6 @@
 }
 
 /* ----------------------------------------
-   LABEL CHIP — eyebrow label above hero title
-   ---------------------------------------- */
-.label-chip {
-  display: inline-block;
-  background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 1rem;
-  font-family: var(--font-family-display);
-  font-weight: var(--font-bold);
-  font-size: 0.875rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 2px 2px 0 var(--shadow-ink);
-}
-
-/* ----------------------------------------
    BADGE CHIPS — status / category labels
    ---------------------------------------- */
 .badge-chip {
@@ -296,9 +236,8 @@
   font-weight: var(--font-bold);
   font-size: 0.8rem;
   padding: 0.4rem 0.9rem;
-  border-radius: var(--radius-pill);
-  border: var(--border-thin);
-  box-shadow: 2px 2px 0 var(--shadow-ink);
+  border-radius: var(--radius);
+  border: var(--border-hair);
 }
 .chip-green {
   background: var(--color-green);
@@ -355,9 +294,8 @@
   gap: 0.15rem;
   padding: 1.25rem;
   background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-solid-xs);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 .stat-tile .value {
   font-family: var(--font-family-display);
@@ -389,7 +327,7 @@
 }
 
 /* ----------------------------------------
-   SECTION CARD — white card with thick border + shadow
+   SECTION CARD — card stock inside one line
    ---------------------------------------- */
 /* The card. Two sizes, and they are the only two the app was actually using:
    the large editorial one and a smaller one for a column of them (the blog
@@ -401,30 +339,29 @@
    instead of declaring a fifth card. */
 .section-card {
   background: var(--color-white);
-  border: var(--border-thick);
-  border-radius: var(--radius-lg);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: var(--card-pad, 2.5rem);
-  box-shadow: var(--shadow-solid);
 }
-/* The column size: smaller radius, lighter shadow. */
+/* The column size. */
 .section-card.is-sm {
   --card-pad: 2rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-solid-sm);
+  border-radius: var(--radius);
 }
-/* A card that lifts because the whole of it is a link. */
+/* The whole card is a link: its edge says so. */
 .section-card.is-link {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
 }
 .section-card.is-link:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-solid);
+  border-color: var(--color-primary);
+}
+@media (max-width: 600px) {
+  .section-card {
+    --card-pad: 1.25rem;
+  }
 }
 .section-card-header {
   display: flex;
@@ -465,18 +402,23 @@
 }
 
 .editorial-main {
-  max-width: 1100px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 2.5rem var(--page-pad) 5rem;
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 3rem;
 }
 @media (max-width: 600px) {
   .editorial-main {
-    padding: 2.5rem 1rem;
-    gap: 2.5rem;
+    padding: 1.5rem var(--page-pad) 3rem;
+    gap: 2rem;
   }
+}
+
+/* Prose never runs the full page width; `:where` so any page rule still wins. */
+:where(.editorial-main) :where(p) {
+  max-width: var(--measure);
 }
 
 /* ----------------------------------------
@@ -508,7 +450,6 @@
   --color-border: var(--light-paper);
   --color-gray-300: var(--light-rule);
   --color-gray-500: var(--light-rule);
-  --shadow-ink: var(--light-shadow);
   background: var(--light-ink);
   color: var(--color-text);
 }

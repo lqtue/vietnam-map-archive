@@ -31,7 +31,7 @@
   text-align: left;
   padding: var(--table-head-pad, 0.5rem 0.6rem);
   background: var(--table-head-bg, var(--color-gray-100));
-  border-bottom: var(--table-head-rule, var(--border-thin));
+  border-bottom: var(--table-head-rule, var(--border-hair));
   font-family: var(--table-head-font, var(--font-family-base));
   font-size: var(--table-head-text, 0.72rem);
   font-weight: var(--table-head-weight, var(--font-bold));
@@ -101,7 +101,7 @@
   --table-head-text: 0.65rem;
   --table-head-weight: 800;
   --table-head-bg: var(--color-white);
-  --table-head-rule: var(--border-thick);
+  --table-head-rule: var(--border-hair);
   --table-cell-pad: 0.2rem 0.4rem;
 }
 .data-table.is-dense thead {
@@ -139,9 +139,8 @@
   --table-row-hover: var(--sb-row-hover);
   border-spacing: 0;
   background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: 10px;
-  box-shadow: var(--shadow-solid-xs);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 

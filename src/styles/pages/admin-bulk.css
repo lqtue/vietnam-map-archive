@@ -57,8 +57,8 @@
 .admin-bulk-page .grid input {
   width: 100%;
   padding: 0.45rem 0.6rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 4px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   font: inherit;
   font-size: 0.85rem;
   box-sizing: border-box;
@@ -72,7 +72,7 @@
 
 .admin-bulk-page .grid-wrap {
   overflow-x: auto;
-  border: 1.5px solid var(--color-border);
+  border: var(--border-hair);
 }
 /* Base from `.data-table`; the bulk grid is denser still and boxes inputs. */
 .admin-bulk-page .grid {
@@ -146,7 +146,7 @@
 }
 .admin-bulk-page .script {
   padding: var(--space-4);
-  border-radius: 4px;
+  border-radius: var(--radius);
   overflow-x: auto;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 0.78rem;

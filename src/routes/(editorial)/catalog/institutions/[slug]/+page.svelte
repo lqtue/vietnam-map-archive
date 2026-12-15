@@ -48,11 +48,7 @@
 </svelte:head>
 
 <div class="page">
-  <PageHero
-    eyebrow={$t('Institution catalog')}
-    title={institution.name}
-    sub={institution.about ?? undefined}
-  />
+  <PageHero title={institution.name} sub={institution.about ?? undefined} />
   <main class="editorial-main">
     <p class="summary">
       {maps.length}
@@ -161,6 +157,7 @@
 <style>
   main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
   label {

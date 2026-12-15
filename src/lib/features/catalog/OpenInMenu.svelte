@@ -39,7 +39,7 @@
     list-style: none;
     min-width: 8rem;
     background: var(--color-white);
-    border: 1.5px solid var(--color-border);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
   }
   .oi a {

@@ -39,10 +39,8 @@
 <div class="page about-page">
   <main class="bento">
     <header class="tile hero-text span-7">
-      <p class="eyebrow">About</p>
       <h1>
-        {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-          >{/if}{heroTitle[2]}
+        {heroTitle[0]}{#if heroTitle[1]}<br />{heroTitle[1]}{/if}{heroTitle[2]}
       </h1>
       <p class="lead">
         A research project. It puts old maps of Vietnam back on the ground they drew, reads what is

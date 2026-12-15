@@ -63,13 +63,13 @@
 
   --sb-bg: var(--color-bg);
   --sb-card-bg: var(--color-white);
-  /* 1.5px, not var(--border-thin): a sidebar stacks a dozen rules in 300px, and
+  /* 1.5px, not var(--border-hair): a sidebar stacks a dozen rules in 300px, and
      at 2px each the panel reads as a grid rather than a card. Ink is the token. */
   --sb-border: var(--border-hair);
   --sb-border-soft: 1px dashed var(--color-gray-300);
-  --sb-radius: var(--radius-sm);
-  --sb-radius-sm: calc(var(--radius-sm) - 2px);
-  --sb-radius-pill: var(--radius-pill);
+  --sb-radius: var(--radius);
+  --sb-radius-sm: var(--radius);
+  --sb-radius-pill: var(--radius);
 
   --sb-card-margin: 0.5rem 0.6rem;
   --sb-card-pad-x: 0.65rem;
@@ -131,7 +131,7 @@
 }
 .sb-bar-title {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--sb-text);
@@ -151,7 +151,7 @@
 }
 .sb-card.is-flush {
   margin: 0;
-  border-radius: 0;
+  border-radius: var(--radius);
   border: none;
 }
 
@@ -170,7 +170,7 @@
   min-width: 0;
   font-family: var(--sb-font-display);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--sb-text);
@@ -223,7 +223,7 @@
 .sb-section-label {
   font-family: var(--sb-font-display);
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--sb-text-meta);
@@ -461,7 +461,6 @@
 .sb-search.is-page {
   gap: 0.85rem;
   padding: 0.8rem var(--space-4);
-  box-shadow: var(--shadow-solid-xs);
 }
 .sb-search.is-page .sb-search-input {
   font-size: 1.05rem;
@@ -470,7 +469,6 @@
 /* Pressed in, rather than lifted: the shadow shrinks as the field takes the
    offset. Same gesture as `.btn:active`. */
 .sb-search.is-page:focus-within {
-  box-shadow: 1px 1px 0 var(--shadow-ink);
   transform: translate(1px, 1px);
 }
 

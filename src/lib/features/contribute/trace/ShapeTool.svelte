@@ -413,7 +413,6 @@
     z-index: 50;
     pointer-events: none;
     white-space: nowrap;
-    box-shadow: var(--shadow-solid-xs);
   }
 
   .shape-status.drawing {
@@ -424,7 +423,7 @@
     left: 0;
     right: 0;
     transform: none;
-    border-radius: 0;
+    border-radius: var(--radius);
     padding: 0.45rem 0.9rem;
   }
 
@@ -435,7 +434,7 @@
   }
 
   .pts-badge {
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     font-size: 0.8rem;
     background: color-mix(in srgb, var(--color-text) 12%, transparent);
     padding: 0.1rem 0.4rem;
@@ -453,7 +452,7 @@
     font-size: 0.7rem;
     background: color-mix(in srgb, var(--color-text) 15%, transparent);
     padding: 0.05rem 0.3rem;
-    border-radius: 3px;
+    border-radius: var(--radius);
     border: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent);
   }
 
@@ -481,7 +480,7 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     flex-shrink: 0;
   }
 

@@ -179,9 +179,8 @@
     transform: translateX(-50%);
     z-index: 20;
     background: var(--color-white);
-    border: var(--border-thick);
+    border: var(--border-hair);
     border-radius: var(--sb-radius);
-    box-shadow: var(--shadow-solid-sm);
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -259,7 +258,6 @@
     background: var(--color-white);
     border: var(--sb-border);
     border-radius: var(--sb-radius-sm);
-    box-shadow: var(--shadow-solid-sm);
   }
   /* The buttons are `.sb-btn.is-sm` (sidebar.css). Only the two tones are
      local: validate and reject answer in green and red rather than the shared

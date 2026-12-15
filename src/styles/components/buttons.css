@@ -58,8 +58,8 @@
   background: var(--btn-bg, var(--color-white));
   color: var(--btn-ink, var(--color-text));
 
-  border: var(--btn-border, var(--border-thick));
-  border-radius: var(--radius-pill);
+  border: var(--btn-border, var(--border-hair));
+  border-radius: var(--radius);
   /* No offset-block shadow: buttons are flat. `--btn-shadow` stays as the
      opt-in for a caller that wants one back. */
   box-shadow: var(--btn-shadow, none);
@@ -129,13 +129,12 @@
    inside a form, and the display face shouted over both. */
 .btn {
   --btn-font: var(--font-family-base);
-  --btn-border: var(--border-thin);
+  --btn-border: var(--border-hair);
   --btn-pad: 0.6rem 1.2rem;
   --btn-disabled-opacity: 0.5;
 }
 
-/* A choice. The display face, and it fills yellow under the cursor because it
-   is a thing you are about to pick rather than a thing you are about to do. */
+/* A choice. The display face, and it fills ink when it is the picked one. */
 .chip {
   min-height: 2.5rem;
 }
@@ -167,7 +166,7 @@
 .is-primary {
   --btn-bg: var(--color-blue);
   --btn-ink: var(--color-on-accent);
-  --btn-border: var(--border-thick);
+  --btn-border: var(--border-hair);
 }
 .chip.is-primary:hover:not(:disabled) {
   background: var(--color-primary-700);

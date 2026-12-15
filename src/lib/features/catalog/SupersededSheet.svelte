@@ -82,8 +82,8 @@
   .superseded {
     margin: 0;
     padding: var(--space-3);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-gray-50);
     text-align: left;
   }
@@ -112,8 +112,8 @@
   .superseded a {
     display: inline-block;
     padding: 2px var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-pill);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: inherit;
     font-size: var(--text-sm);

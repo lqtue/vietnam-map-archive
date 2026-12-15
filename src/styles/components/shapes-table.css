@@ -29,7 +29,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem;
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   background: var(--color-white);
   flex-shrink: 0;
 }
@@ -41,8 +41,8 @@
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.3rem 0.4rem;
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   background: var(--color-bg);
   color: var(--color-text);
   cursor: pointer;
@@ -110,7 +110,7 @@
 .cell-input:focus {
   background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
   color: var(--color-text);
-  border-radius: 2px;
+  border-radius: var(--radius);
   padding: 0.2rem 0.25rem;
   margin: 0 -0.25rem;
 }
@@ -122,7 +122,7 @@
 .cell-select {
   width: 100%;
   border: 1px solid var(--color-gray-300);
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: var(--color-bg);
   font-family: var(--font-family-base);
   font-size: 0.7rem;
@@ -153,7 +153,7 @@
   cursor: pointer;
   color: var(--color-text);
   opacity: 0.3;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   transition: all 0.1s;
   padding: 0;
 }
@@ -169,7 +169,7 @@
   font-size: 0.7rem;
   color: var(--color-text);
   opacity: 0.5;
-  border-top: var(--border-thin);
+  border-top: var(--border-hair);
   background: var(--color-white);
   flex-shrink: 0;
   text-align: center;
@@ -180,7 +180,7 @@
   font-size: 0.65rem;
   font-family: var(--font-family-base);
   background: var(--color-bg);
-  border: var(--border-thin);
-  border-radius: 3px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   font-weight: 700;
 }

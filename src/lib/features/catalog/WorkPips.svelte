@@ -63,7 +63,7 @@
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
-    border: 1.5px solid var(--color-text);
+    border: var(--border-hair);
     background: transparent;
   }
   .pip.is-done {

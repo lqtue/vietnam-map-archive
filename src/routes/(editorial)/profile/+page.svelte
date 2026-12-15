@@ -1,14 +1,11 @@
 <script lang="ts">
-  import { t, locale, setLocale, splitHighlight } from '$lib/core/i18n';
+  import { t, locale, setLocale } from '$lib/core/i18n';
   import { onMount } from 'svelte';
   import { getSupabaseContext } from '$lib/data/supabase/context';
-  import PageHero from '$lib/ui/PageHero.svelte';
   import LoadError from '$lib/ui/LoadError.svelte';
   import MfaPanel from '$lib/features/account/MfaPanel.svelte';
   import type { PageData } from './$types';
   import '$styles/pages/profile.css';
-
-  $: heroTitle = splitHighlight($t('Your **profile.**'));
 
   export let data: PageData;
   const { supabase } = getSupabaseContext();
@@ -28,6 +25,7 @@
     : '?';
 
   const role = data.role;
+  const isStaff = role === 'admin' || role === 'mod';
   let stats = { pins: 0, traces: 0, reviews: 0 };
   let loading = true;
   // No reload: `t` is a derived store, so every string on screen re-renders
@@ -82,37 +80,38 @@
 </svelte:head>
 
 <div class="page profile-page">
-  <PageHero eyebrow="Account" sub="Your contributions, your settings, in one place.">
-    <svelte:fragment slot="title">
-      {heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-        >{/if}{heroTitle[2]}
-    </svelte:fragment>
-  </PageHero>
-
-  <main class="editorial-main">
-    <div class="section-card profile-card">
-      <div class="profile-header">
-        <div class="avatar-large">
-          {#if avatarUrl}
-            <img src={avatarUrl} alt={displayName} />
-          {:else}
-            <span>{initials}</span>
-          {/if}
-        </div>
-        <div class="profile-info">
-          <h2 class="profile-name">{displayName}</h2>
-          <p class="profile-email">{user.email}</p>
-          <span class="role-badge" class:admin={role === 'admin'} class:mod={role === 'mod'}>
-            {role.toUpperCase()}
-          </span>
-        </div>
-        <button class="btn" on:click={handleSignOut}>{$t('Sign out')}</button>
+  <main class="editorial-main spread">
+    <header class="spread-head profile-header">
+      <div class="profile-info">
+        <h1 class="page-title">{displayName}</h1>
+        <p class="profile-email">{user.email}</p>
       </div>
+      <div class="avatar-large">
+        {#if avatarUrl}
+          <img src={avatarUrl} alt="" />
+        {:else}
+          <span>{initials}</span>
+        {/if}
+      </div>
+      <button class="btn" on:click={handleSignOut}>{$t('Sign out')}</button>
+    </header>
 
-      <div class="stats-section">
-        <h3 class="section-title">{$t('Your contributions')}</h3>
+    <nav class="spread-rail" aria-label={$t('Your profile')}>
+      <ul class="rail-list">
+        <li><a href="#contributions">{$t('Your contributions')}</a></li>
+        <li><a href="#language">{$t('Language')}</a></li>
+        {#if isStaff}
+          <li><a href="#security">{$t('Security')}</a></li>
+          <li><a href="#staff">{$t('Staff tools')}</a></li>
+        {/if}
+      </ul>
+    </nav>
+
+    <div class="spread-body">
+      <section id="contributions">
+        <h2>{$t('Your contributions')}</h2>
         {#if loading}
-          <div class="loading-pulse">{$t('Counting…')}</div>
+          <p class="profile-quiet">{$t('Counting…')}</p>
         {:else if statsFailed}
           <LoadError message={$t('Could not load your contributions.')} on:retry={loadStats} />
         {:else}
@@ -127,13 +126,24 @@
             </div>
           </div>
         {/if}
-      </div>
+      </section>
 
-      {#if role === 'admin' || role === 'mod'}
+      <section id="language">
+        <h2>{$t('Language')}</h2>
+        <div class="setting-item">
+          <p>{$t('Switch between English and Tiếng Việt — translation is beta')}</p>
+          <button class="btn" on:click={toggleLanguage}>
+            {$locale === 'vi' ? 'English' : 'Tiếng Việt'}
+          </button>
+        </div>
+      </section>
+
+      {#if isStaff}
         <MfaPanel />
-        <div class="settings-section">
-          <h3 class="section-title">{$t('Staff tools')}</h3>
-          <p class="staff-blurb">
+
+        <section id="staff">
+          <h2>{$t('Staff tools')}</h2>
+          <p class="profile-quiet">
             {$t(
               'Pages only staff can open. Start at System status — it says what the archive holds and what is currently blocked.'
             )}
@@ -145,25 +155,8 @@
             <a class="btn" href="/admin?tab=scout">Scout review</a>
             <a class="btn" href="/admin?tab=bulk">Bulk upload</a>
           </div>
-        </div>
+        </section>
       {/if}
-
-      <div class="settings-section">
-        <h3 class="section-title">{$t('Preferences')}</h3>
-        <div class="settings-grid">
-          <div class="setting-item">
-            <div class="setting-info">
-              <span class="setting-name">{$t('Language')}</span>
-              <span class="setting-desc"
-                >{$t('Switch between English and Tiếng Việt — translation is beta')}</span
-              >
-            </div>
-            <button class="chip is-primary" on:click={toggleLanguage}>
-              {$locale === 'vi' ? '🇬🇧 English' : '🇻🇳 Tiếng Việt'}
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   </main>
 </div>

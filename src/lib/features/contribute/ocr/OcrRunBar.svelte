@@ -64,7 +64,7 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 0.75rem;
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     background: var(--color-bg);
     flex-shrink: 0;
   }

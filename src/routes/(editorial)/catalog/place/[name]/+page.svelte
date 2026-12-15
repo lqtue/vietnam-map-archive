@@ -214,7 +214,7 @@
      page only widens the measure and drops the card rhythm, since its children
      are paragraphs and headings rather than sections. */
   .place {
-    max-width: 60rem;
+    max-width: var(--page-max);
     gap: 0;
   }
   .facts {
@@ -270,14 +270,11 @@
     display: grid;
     gap: var(--space-1);
     padding: var(--space-2);
-    border: var(--border-thin);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
     color: inherit;
     text-decoration: none;
-  }
-  .maps .card:hover {
-    box-shadow: var(--shadow-sm);
   }
   /* Secondary by weight, not by being hidden until hover: on a touch screen
      there is no hover to reveal it with. */
@@ -298,7 +295,7 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
   }
   .year {
     font-family: var(--font-family-display);

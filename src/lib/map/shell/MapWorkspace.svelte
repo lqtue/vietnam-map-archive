@@ -8,6 +8,7 @@
     sidebar         — desktop sidebar panel
     mobile-layers   — mobile "Layers" drawer body
     mobile-browse   — mobile "Browse" drawer body
+    mobile-share    — a quick-actions pane with no tab of its own (/explore's Share)
     mobile-sidebar  — legacy single-drawer fallback for other modes
     floating        — extra bottom-right buttons
     map-children    — children injected inside MapShell's default slot
@@ -82,7 +83,7 @@
   /** Forwarded to ToolLayout — phone quick-actions tiles (opt-in). */
   export let quickActions: QuickGroup[] | null = null;
   /** Mobile drawer open state — bindable so callers can drive tabs. */
-  export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'legacy' = 'none';
+  export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'share' | 'legacy' = 'none';
   /** Reactive map list. */
   export let mapList: MapListItem[] = [];
   /** Derived from mapList + activeMapId; read-only for callers. */
@@ -216,5 +217,9 @@
 
   <svelte:fragment slot="mobile-browse">
     <slot name="mobile-browse" />
+  </svelte:fragment>
+
+  <svelte:fragment slot="mobile-share">
+    <slot name="mobile-share" />
   </svelte:fragment>
 </ToolLayout>

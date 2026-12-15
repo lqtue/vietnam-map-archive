@@ -24,7 +24,7 @@
 
 .empty-title {
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   font-size: 1.5rem;
   color: var(--color-text);
   margin-bottom: 1rem;

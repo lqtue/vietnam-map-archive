@@ -132,9 +132,8 @@
     padding: 0.25rem 0.25rem 0.25rem 0.6rem;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
-    box-shadow: var(--shadow-solid-xs);
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }
@@ -153,7 +152,7 @@
     padding: 0 0.6rem;
     background: var(--color-primary);
     color: var(--color-on-accent);
-    border: var(--border-thin);
+    border: var(--border-hair);
     border-radius: var(--sb-radius-sm);
     font: inherit;
     font-weight: var(--font-bold);

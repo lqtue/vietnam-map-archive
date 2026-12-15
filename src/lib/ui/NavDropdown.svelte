@@ -118,8 +118,7 @@
     left: 0;
     background: var(--color-white);
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius);
     padding: 0.5rem;
     min-width: 200px;
     z-index: 200;

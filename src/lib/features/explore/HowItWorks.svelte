@@ -159,7 +159,7 @@
     aspect-ratio: 3 / 2;
     object-fit: cover;
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--color-bg);
   }
 

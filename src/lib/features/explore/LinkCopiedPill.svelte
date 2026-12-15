@@ -29,8 +29,8 @@
     padding: 0 1rem;
     background: var(--sb-card-bg);
     color: var(--sb-text);
-    border: var(--border-thin);
-    border-radius: 18px;
+    border: var(--border-hair);
+    border-radius: var(--radius);
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
   }

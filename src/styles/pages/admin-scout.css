@@ -32,8 +32,8 @@
 }
 .scout-page .kbd-hint kbd {
   font-family: ui-monospace, monospace;
-  border: var(--border-thin);
-  border-radius: 3px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   padding: 0 0.3em;
 }
 
@@ -122,7 +122,7 @@
   z-index: 2;
   background: color-mix(in srgb, var(--color-white) 90%, transparent);
   padding: 0.15rem 0.3rem;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 .scout-page .thumb-link {
   display: block;
@@ -160,7 +160,6 @@
 .scout-page .meta .badge-chip {
   font-size: 0.68rem;
   padding: 0.1rem 0.45rem;
-  box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 /* The one badge that has to be noticed: this candidate cannot be ingested.
    It stays a white badge marked by the red ink it borrows from `.is-danger`

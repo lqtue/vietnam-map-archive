@@ -237,9 +237,9 @@
 
 <style>
   :global(.driver-popover) {
-    border: var(--border-thin) !important;
+    border: var(--border-hair) !important;
     border-radius: var(--sb-radius) !important;
-    box-shadow: var(--shadow-solid-sm) !important;
+    box-shadow: none !important;
     font-family: var(--sb-font-base) !important;
     background: var(--sb-card-bg) !important;
   }
@@ -259,9 +259,9 @@
     font-weight: var(--font-bold) !important;
   }
   :global(.driver-popover-navigation-btns button) {
-    border: var(--border-thin) !important;
+    border: var(--border-hair) !important;
     border-radius: var(--sb-radius-sm) !important;
-    box-shadow: var(--shadow-solid-xs) !important;
+    box-shadow: none !important;
     background: var(--sb-card-bg) !important;
     color: var(--sb-text) !important;
     font-weight: var(--font-bold) !important;

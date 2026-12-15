@@ -106,7 +106,7 @@
     gap: 0.4rem 1rem;
     padding: 0.5rem max(0.75rem, env(safe-area-inset-right))
       calc(0.5rem + env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     background: var(--color-bg);
     color: var(--color-text);
     font-size: 0.75rem;

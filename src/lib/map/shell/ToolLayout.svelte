@@ -16,6 +16,7 @@
     mobile-layers     — mobile drawer 1 body  (label: "Layers")
     mobile-controls   — mobile drawer 2 body  (label: "Controls")
     mobile-browse     — mobile drawer 3 body  (label: "Browse")
+    mobile-share      — a quick-actions pane; no tab, only a tile opens it
 
   A page that fills both `sidebar` and `right-sidebar` and no mobile slot gets
   them as two drawers automatically — left under "Browse", right under
@@ -62,7 +63,7 @@
 
   /** Mobile: which drawer is open. Exposed so a parent (e.g. the
       /explore tour) can programmatically switch tabs. */
-  export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'legacy' = 'none';
+  export let openDrawer: 'none' | 'layers' | 'controls' | 'browse' | 'share' | 'legacy' = 'none';
 
   // ── Sidebar resizing (desktop) ───────────────────────────────
   let resizing: 'left' | 'right' | null = null;
@@ -256,6 +257,7 @@
           <slot name="sidebar" compact={true} />
         {/if}
       </svelte:fragment>
+      <slot name="mobile-share" slot="share" />
       <svelte:fragment slot="legacy">
         {#if hasMobileSidebar}
           <slot name="mobile-sidebar" />
@@ -311,7 +313,7 @@
     width: 3px;
     height: 28px;
     background: var(--color-text);
-    border-radius: 2px;
+    border-radius: var(--radius);
     transition: all 0.15s ease;
     box-shadow: 0 0 0 1px var(--color-white);
   }

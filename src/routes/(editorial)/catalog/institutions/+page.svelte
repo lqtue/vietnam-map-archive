@@ -32,7 +32,6 @@
 
 <div class="page">
   <PageHero
-    eyebrow="Sources"
     title={$t('Institution catalog')}
     sub={$t('Libraries, archives and source platforms represented in our records.')}
   />
@@ -143,7 +142,7 @@
     font-weight: var(--font-semibold);
   }
   details {
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     padding: var(--space-3) 0;
   }
   summary {

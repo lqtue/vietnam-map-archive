@@ -40,7 +40,7 @@
 .catalog-page .filter-label {
   font-family: var(--font-family-display);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-gray-500);
@@ -52,10 +52,9 @@
   font-size: 0.8rem;
   font-weight: 700;
   background: var(--color-white);
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
+  border: var(--border-hair);
+  border-radius: var(--radius);
   cursor: pointer;
-  box-shadow: 1.5px 1.5px 0px var(--shadow-ink);
   transition: all 0.1s;
   white-space: nowrap;
 }
@@ -74,20 +73,20 @@
    ========================================
    Title, the count, and the submit link as small print: the search field and the
    first rows have to be on the first screen, on phones and desktop alike (`catalog.css` is the only place that
-   reaches into PageHero for this; the eyebrow and the sentence are still in the
+   reaches into PageHero for this; the sentence is still in the
    HTML, just not drawn). */
 .catalog-page .editorial-hero {
   padding: 0.6rem 0.75rem;
   text-align: left;
 }
 .catalog-page .editorial-hero .hero-inner {
-  max-width: none;
+  display: flex;
+  max-width: calc(1400px - 2.5rem);
   flex-direction: row;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.1rem 0.6rem;
 }
-.catalog-page .editorial-hero .label-chip,
 .catalog-page .editorial-hero .hero-sub {
   display: none;
 }
@@ -105,7 +104,7 @@
 }
 .catalog-page .editorial-hero .hero-actions {
   order: 3;
-  margin-left: auto;
+  margin: 0 0 0 auto;
 }
 /* The primary button, drawn as a link. */
 .catalog-page .editorial-hero .hero-actions .btn.is-primary {
@@ -141,7 +140,7 @@
 .catalog-page .state-title {
   font-family: var(--font-family-display);
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: var(--font-extrabold);
   margin: 0 0 0.5rem 0;
 }
 
@@ -176,7 +175,7 @@
 .edit-error {
   margin: var(--space-2) 0;
   padding: var(--space-2) var(--space-3);
-  border: var(--border-thin);
+  border: var(--border-hair);
   background: var(--color-white);
   color: var(--color-error-600);
   font-size: var(--text-sm);
@@ -206,7 +205,7 @@
   min-height: 2.75rem;
   padding: 0.4rem 0;
   border: 0;
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   background: none;
   font: inherit;
   color: inherit;
@@ -235,7 +234,7 @@
 }
 /* A chip: one line, the name gives way (ellipsis) before the count does. */
 .catalog-page .chip.coll-chip {
-  --btn-border: var(--border-thin);
+  --btn-border: var(--border-hair);
   --btn-pad: 0.4rem 0.9rem;
   min-height: 2.75rem;
   min-width: 0;

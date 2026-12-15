@@ -91,7 +91,7 @@ test.describe('desktop', () => {
       await expect(page.getByText('Drag a box on the sheet. Esc cancels.')).toBeVisible();
       if (SHOTS && n === 1) await page.screenshot({ path: `${SHOTS}/desktop-2-select.png` });
       await drag(page, from, to);
-      const panel = page.locator('[data-cite-panel]');
+      const panel = page.locator('[data-share-pane]');
       await expect(panel).toBeVisible();
       const link = await page.locator('[data-cite-link]').inputValue();
       expect(link).toMatch(LINK);
@@ -117,7 +117,7 @@ test.describe('desktop', () => {
       expect(await page.locator('[data-cite-text]').inputValue()).toBe(
         `${SHEET} · ${box.x},${box.y},${box.w},${box.h}`
       );
-      const citation = await page.locator('[data-cite-citation]').inputValue();
+      const citation = await page.locator('[data-cite-citation]').innerText();
       expect(citation).toContain(link);
       expect(citation).toMatch(/Vietnam Map Archive, https?:\/\/[^ ]+\/catalog\/[^ ]+\./);
       expect(citation).toMatch(/Accessed \d{1,2} \w+ \d{4}\.$/);
@@ -236,7 +236,7 @@ test.describe('desktop', () => {
     await expect(page.locator('[data-cite-select]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-cite-select]')).toBeHidden();
-    await expect(page.locator('[data-cite-panel]')).toBeHidden();
+    await expect(page.locator('[data-share-pane]')).toBeHidden();
     await page.mouse.click(view.x + 300, view.y + 300, { button: 'right' });
     await page.getByRole('button', { name: 'Copy link to this box' }).click();
     await drag(page, [view.x + 100, view.y + 100], [view.x + 300, view.y + 260]);
@@ -249,15 +249,27 @@ test.describe('desktop', () => {
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('Share, then Cite a box on this sheet, starts the drag and ends in the panel', async ({
-    page,
-  }) => {
+  test('Share, then A box on it, starts the drag and ends in the panel', async ({ page }) => {
     test.setTimeout(120_000);
     await open(page);
     await page.getByRole('button', { name: /Tap to see quick actions/ }).click();
     await page.getByRole('button', { name: 'Share', exact: true }).click();
-    const choice = page.getByRole('button', { name: 'Cite a box on this sheet' });
+    const choice = page.getByRole('button', { name: 'A box on it' });
     await expect(choice).toBeVisible();
+    // A pane of the quick menu: the whole map is cited already, and the foot bar is the way back.
+    const whole = page.locator('[data-share-pane]');
+    await expect(whole.getByRole('button', { name: 'Close' })).toHaveCount(0);
+    await expect(whole.locator('[data-cite-link]')).toHaveValue(
+      /\/catalog\/1959-do-thanh-sai-gon$/
+    );
+    await page.locator('[data-cite-style]').selectOption('bibtex');
+    await expect(whole.locator('[data-cite-citation]')).toContainText(
+      '@misc{1959-do-thanh-sai-gon'
+    );
+    await page.locator('[data-cite-style]').selectOption('plain');
+    await page.getByRole('button', { name: 'Tap to go back to quick actions' }).click();
+    await expect(whole).toHaveCount(0);
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/phone-1-share-menu.png` });
     await choice.click();
     await expect(page.locator('[data-cite-select]')).toBeVisible();
@@ -267,7 +279,7 @@ test.describe('phone', () => {
     const cx = view.x + view.width / 2;
     const cy = view.y + view.height / 2 - 60;
     await drag(page, [cx - 100, cy - 80], [cx + 100, cy + 80]);
-    const panel = page.locator('[data-cite-panel]');
+    const panel = page.locator('[data-share-pane]');
     await expect(panel).toBeVisible();
     const link = await page.locator('[data-cite-link]').inputValue();
     expect(link).toMatch(LINK);

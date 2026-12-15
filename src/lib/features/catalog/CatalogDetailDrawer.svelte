@@ -224,8 +224,7 @@
     bottom: 0;
     width: min(460px, 100vw);
     background: var(--color-white);
-    border-left: 2.5px solid var(--color-border);
-    box-shadow: -6px 0 0 var(--color-border);
+    border-left: var(--border-hair);
     z-index: 151;
     display: flex;
     flex-direction: column;
@@ -241,7 +240,7 @@
     gap: 0.75rem;
     padding: 1rem 1.25rem;
     background: var(--sb-head-bg);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     z-index: 1;
   }
   .drawer-title {
@@ -270,8 +269,8 @@
     max-height: 280px;
     object-fit: contain;
     background: var(--sb-thumb-bg);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     display: block;
   }
   /* A badge, not a control — it states what the sheet is, and nothing happens
@@ -329,7 +328,7 @@
     flex-wrap: wrap;
     padding: 1rem 1.25rem;
     background: var(--sb-head-bg);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
   /* Width only: the actions share the footer row equally and wrap together.
      Everything else is `.chip` / `.chip.primary`. */

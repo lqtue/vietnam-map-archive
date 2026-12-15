@@ -364,7 +364,7 @@
     padding: 0.35rem 0.6rem;
     background: var(--color-bg);
     border: var(--border-hair);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     font-family: var(--font-family-base);
     font-size: 0.8rem;
     color: var(--color-text);
@@ -391,7 +391,7 @@
     font-weight: var(--font-bold);
     padding: 0.05rem 0.28rem;
     border: 1.5px solid currentColor;
-    border-radius: 4px;
+    border-radius: var(--radius);
     opacity: 0.6;
   }
   @media (max-width: 900px) {
@@ -435,7 +435,7 @@
     flex-shrink: 0;
     background: var(--color-bg);
     border: var(--border-hair);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     color: var(--color-text);
     cursor: pointer;
     opacity: 0.75;
@@ -479,7 +479,7 @@
     font-size: 0.875rem;
     text-decoration: none;
     color: var(--color-text);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     border: 2px solid transparent;
     transition:
       background 0.12s,
@@ -502,9 +502,8 @@
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    border: var(--border-thin);
+    border: var(--border-hair);
     overflow: hidden;
-    box-shadow: 2px 2px 0 var(--shadow-ink);
     transition:
       transform 0.1s,
       box-shadow 0.1s;
@@ -512,7 +511,6 @@
   }
   .avatar-pill:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--shadow-ink);
   }
   .avatar-img {
     width: 100%;
@@ -539,17 +537,16 @@
     gap: 4px;
     background: none;
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     padding: 6px 8px;
     cursor: pointer;
-    box-shadow: 2px 2px 0 var(--shadow-ink);
   }
   .hamburger span {
     display: block;
     width: 18px;
     height: 2px;
     background: var(--color-text);
-    border-radius: 2px;
+    border-radius: var(--radius);
   }
 
   /* ── Mobile drawer ── */
@@ -566,7 +563,7 @@
     right: 0;
     background: var(--color-white);
     border-top: var(--border-hair);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
     z-index: 300;
     padding: 0 1.25rem 2rem;
     max-height: 85vh;
@@ -581,7 +578,7 @@
   .drawer-close {
     background: none;
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     padding: 4px;
     cursor: pointer;
     display: flex;
@@ -619,7 +616,7 @@
     background: none;
     color: var(--color-text);
     border: var(--border-hair);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     cursor: pointer;
   }
   .drawer-nav {
@@ -683,7 +680,7 @@
       align-items: center;
       justify-content: center;
       background: var(--color-bg);
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius);
       box-shadow: none;
     }
   }

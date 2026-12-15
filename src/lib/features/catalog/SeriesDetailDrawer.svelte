@@ -191,8 +191,7 @@
     bottom: 0;
     width: min(460px, 100vw);
     background: var(--color-white);
-    border-left: 2.5px solid var(--color-border);
-    box-shadow: -6px 0 0 var(--color-border);
+    border-left: var(--border-hair);
     z-index: 151;
     display: flex;
     flex-direction: column;
@@ -208,7 +207,7 @@
     gap: 0.75rem;
     padding: 1rem 1.25rem;
     background: var(--sb-head-bg);
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     z-index: 1;
   }
   .drawer-title {
@@ -244,7 +243,7 @@
   .bar {
     display: flex;
     height: 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--color-border);
   }
@@ -284,7 +283,7 @@
     width: 0.6rem;
     height: 0.6rem;
     flex-shrink: 0;
-    border-radius: 999px;
+    border-radius: 50%;
     display: inline-block;
   }
 
@@ -326,7 +325,7 @@
     flex-wrap: wrap;
     padding: 1rem 1.25rem;
     background: var(--sb-head-bg);
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
   }
   /* 9rem, not the map drawer's 110px: three labels rather than up to five, and
      at 110 all three fitted one row at 134px against 128px of text — correct,

@@ -122,12 +122,10 @@
 
 <div class="page catalog-page">
   <PageHero
-    eyebrow="Collection"
     sub="Every historical map in the archive — georeferenced, searchable, and linked back to the library or collection that holds the scan."
   >
     <svelte:fragment slot="title"
-      >{heroTitle[0]}{#if heroTitle[1]}<br /><span class="text-highlight">{heroTitle[1]}</span
-        >{/if}{heroTitle[2]}</svelte:fragment
+      >{heroTitle[0]}{#if heroTitle[1]}<br />{heroTitle[1]}{/if}{heroTitle[2]}</svelte:fragment
     >
     <div slot="actions">
       <a class="btn is-lg is-primary" href={contributeHref}>{$t('Submit a map')}</a>
@@ -273,7 +271,7 @@
      nesting `.section-card` exists to stop. The rule under it is what separates
      the band from the search results, at the width the page already uses. */
   .collection-browser {
-    border-bottom: var(--border-thin);
+    border-bottom: var(--border-hair);
     padding-bottom: var(--space-3);
   }
   .collection-browser summary {

@@ -233,10 +233,9 @@
     max-height: min(28rem, 60vh);
     overflow-y: auto;
     padding: var(--space-3);
-    border: var(--border-thick);
-    border-radius: var(--radius-md);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     background: var(--color-white);
-    box-shadow: var(--shadow-md);
   }
   header {
     display: flex;
@@ -298,13 +297,13 @@
     display: flex;
     align-items: flex-end;
     background: var(--color-gray-100);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
   }
   .bar i {
     display: block;
     width: 100%;
     height: var(--h);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--color-gray-300);
   }
   /* The decades the clippings below are drawn from, against the whole run. */
@@ -351,7 +350,7 @@
     color: inherit;
     text-decoration: none;
     padding: var(--space-1);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
   }
   a:hover {
     background: var(--color-gray-50);
@@ -360,8 +359,8 @@
     width: 64px;
     height: 64px;
     object-fit: cover;
-    border: var(--border-thin);
-    border-radius: var(--radius-sm);
+    border: var(--border-hair);
+    border-radius: var(--radius);
     flex: none;
   }
   .meta {

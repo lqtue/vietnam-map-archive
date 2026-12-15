@@ -1,389 +1,91 @@
-/*
-  Neutral text greys are expressed as token mixes rather than raw hex:
-  `color-mix(in srgb, var(--color-text) N%, var(--color-white))` reproduces
-  #222…#888 exactly (--color-text is #111, a neutral), so tokenising here is
-  pixel-identical. White overlays use the same form against `transparent`.
-*/
-body {
-  margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
+/* A blog post: the rail holds its headings, the column holds the words at the reading measure,
+   and a figure or a table may run the full width of the column's track. */
+.blog-post-page .article-body > *,
+.blog-post-page .article-note {
+  max-width: var(--measure);
 }
-
-/* LAYOUT */
-.blog-post-page .layout {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 3rem;
-  align-items: start;
-}
-/* ARTICLE */
-.blog-post-page .article {
-  background: var(--color-white);
-  border: var(--border-thick);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-solid);
-  overflow: hidden;
-}
-
-.blog-post-page .article-header {
-  padding: 2.5rem 3rem 2rem;
-  border-bottom: var(--border-thick);
-}
-
-.blog-post-page .back-link {
-  display: inline-block;
-  /* the shared .back-link is a 40px round icon button; this one holds words */
-  width: auto;
-  height: auto;
-  white-space: nowrap;
-  font-family: var(--font-family-display);
-  font-weight: var(--font-bold);
-  font-size: 0.875rem;
-  text-decoration: none;
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-  padding: 0.4rem 0.875rem;
-  background: var(--color-bg);
-  border: var(--border-thin);
-  border-radius: var(--radius-pill);
-  transition: all 0.15s;
-}
-
-.blog-post-page .back-link:hover {
-  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-  color: var(--color-text);
-}
-
 .blog-post-page .article-meta {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
 }
-
-.blog-post-page .cat-chip {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-pill);
-  border: var(--border-thin);
-  /* the fill arrives inline from posts.ts, always one of the accents */
-  color: var(--color-on-accent);
+.blog-post-page .article-note {
+  margin: 0 0 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-white);
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
-
-.blog-post-page .post-date {
-  font-size: 0.875rem;
-  font-weight: var(--font-semibold);
-  color: color-mix(in srgb, var(--color-text) 57%, var(--color-white));
+.blog-post-page .article-note .note-label {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-sm);
 }
-
-.blog-post-page .article-title {
-  font-family: var(--font-family-display);
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: var(--font-extrabold);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin: 0 0 1rem 0;
-}
-
-.blog-post-page .article-excerpt {
-  font-family: var(--font-family-base);
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--color-text) 71%, var(--color-white));
+.blog-post-page .article-note p {
   margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
 }
-
-.blog-post-page .article-divider {
-  height: 0;
-}
-/* ARTICLE BODY */
 .blog-post-page .article-body {
-  padding: 2.5rem 3rem;
-  font-family: var(--font-family-base);
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.75;
-  color: color-mix(in srgb, var(--color-text) 93%, var(--color-white));
+  line-height: 1.7;
 }
-
 .blog-post-page .article-body h2 {
+  margin: 2.75rem 0 0.75rem;
   font-family: var(--font-family-display);
-  font-size: 1.4rem;
-  font-weight: var(--font-extrabold);
-  margin: 2.5rem 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: var(--border-thick);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
-
+.blog-post-page .article-body > :first-child {
+  margin-top: 0;
+}
 .blog-post-page .article-body p {
   margin: 0 0 1.25rem;
 }
-
 .blog-post-page .article-body strong {
-  font-weight: var(--font-extrabold);
-  color: var(--color-text);
+  font-weight: var(--font-bold);
 }
-
-.blog-post-page .article-body em {
-  font-style: italic;
-}
-
 .blog-post-page .article-body a {
   color: var(--color-primary);
-  font-weight: var(--font-bold);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
 }
-
-.blog-post-page .article-body code {
+.blog-post-page .article-body code,
+.blog-post-page .article-note code {
+  padding: 0.1em 0.3em;
   font-family: monospace;
-  background: var(--color-bg);
-  border: var(--border-thin);
-  border-radius: 4px;
-  padding: 0.1em 0.4em;
   font-size: 0.9em;
+  background: var(--color-gray-100);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
 }
-/* ARTICLE FOOTER */
 .blog-post-page .article-footer {
-  padding: 2.5rem 3rem;
-  border-top: var(--border-thick);
-  background: var(--color-bg);
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: var(--border-hair);
 }
-
-.blog-post-page .footer-cta h3 {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem 0;
+.blog-post-page .article-footer h2 {
+  margin: 0 0 1rem;
+  font-size: var(--text-xl);
 }
-
-.blog-post-page .footer-cta p {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--color-text) 71%, var(--color-white));
-  margin: 0 0 1.25rem 0;
-}
-
-.blog-post-page .footer-cta-links {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-/* SIDEBAR */
-.blog-post-page .sidebar {
-  display: flex;
-  flex-direction: column;
+.blog-post-page .more-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1.5rem;
-  position: sticky;
-  top: 5rem;
 }
-
-/* `.section-card.is-sm` (editorial.css), at the sidebar's tighter padding. The
-   `.is-sm` is carried here too: it sets `--card-pad` at the same specificity,
-   and a tie goes to whichever sheet the bundler happened to put last. */
-.blog-post-page .sidebar-card.is-sm {
-  --card-pad: 1.5rem;
-}
-
-.blog-post-page .sidebar-title {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 1rem;
-  margin: 0 0 0.75rem 0;
-}
-
-.blog-post-page .sidebar-text {
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--color-text) 71%, var(--color-white));
-  margin: 0 0 0.75rem 0;
-}
-
-.blog-post-page .sidebar-link {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-extrabold);
-  font-size: 0.875rem;
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-.blog-post-page .sidebar-link:hover {
-  text-decoration: underline;
-}
-
-.blog-post-page .other-posts {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.blog-post-page .other-post {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  text-decoration: none;
-  color: inherit;
-  padding: 0.625rem;
-  border-radius: var(--radius-sm);
-  border: var(--border-thin);
-  transition: background 0.15s;
-}
-
-.blog-post-page .other-post:hover {
-  background: var(--color-bg);
-}
-
-.blog-post-page .other-cat {
-  width: 6px;
-  border-radius: 3px;
-  align-self: stretch;
-  flex-shrink: 0;
-  min-height: 36px;
-}
-
-.blog-post-page .other-post-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.blog-post-page .other-post-title {
+.blog-post-page .more-posts a {
+  display: block;
   font-weight: var(--font-bold);
-  font-size: 0.875rem;
   line-height: 1.35;
 }
-
-.blog-post-page .other-post-date {
-  font-size: 0.75rem;
-  color: color-mix(in srgb, var(--color-text) 50%, var(--color-white));
-  font-weight: 500;
-}
-
-.blog-post-page .sidebar-contact {
-}
-
-.blog-post-page .sidebar-contact .sidebar-title {
-  color: var(--color-white);
-}
-
-.blog-post-page .sidebar-contact .sidebar-text {
-  color: color-mix(in srgb, var(--color-white) 75%, transparent);
-}
-
-.blog-post-page .sidebar-contact .sidebar-link {
-  color: inherit;
-}
-/* FOOTER */
-.blog-post-page .footer {
-  padding: 3rem 2rem;
-  margin-top: 2rem;
-}
-
-.blog-post-page .footer-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.blog-post-page .footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.blog-post-page .footer-links a,
-.blog-post-page .footer a {
-  color: inherit;
-  text-decoration: none;
-  font-weight: var(--font-bold);
-  font-family: var(--font-family-display);
-}
-
-.blog-post-page .footer p {
-  font-family: var(--font-family-base);
-  font-weight: 500;
-  margin: 0;
-}
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .blog-post-page .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .blog-post-page .sidebar {
-    position: static;
-  }
-}
-
-@media (max-width: 600px) {
-  .blog-post-page .article-header,
-  .blog-post-page .article-body,
-  .blog-post-page .article-footer {
-    padding: 1.5rem;
-  }
-
-  .blog-post-page .nav-links {
-    display: none;
-  }
-}
-
-/* Dated correction above the post body — see BlogPost.note. Yellow is the one
-   surface that stays light in both themes, hence the pinned ink token. */
-.blog-post-page .article-note {
-  margin: 2rem 3rem 0;
-  padding: 1rem 1.25rem;
-  background: color-mix(in srgb, var(--color-text) 7%, var(--color-white));
-  border: var(--border-hair);
-  border-radius: 6px;
-  color: var(--color-text);
-}
-
-.blog-post-page .article-note .note-label {
-  display: block;
-  font-family: var(--font-family-display);
-  font-size: 0.7rem;
-  font-weight: var(--font-extrabold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.4rem;
-}
-
-.blog-post-page .article-note p {
-  margin: 0;
-  font-family: var(--font-family-base);
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.blog-post-page .article-note code {
-  font-family: monospace;
-  font-size: 0.9em;
-  border: var(--border-thin);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
-}
-
-@media (max-width: 600px) {
-  .blog-post-page .article-note {
-    margin: 1.5rem 1.5rem 0;
-  }
+.blog-post-page .more-posts time {
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
 }
 
 /* ── FIGURES, CHARTS AND TABLES IN A POST BODY ────────────────────────────
@@ -392,20 +94,25 @@ body {
    through a token so a figure flips with the theme like the prose does.
    The `f-*` vocabulary is the one set of SVG classes posts draw with. */
 .blog-post-page .article-body figure {
-  margin: 0 0 1.75rem;
+  max-width: none;
+  margin: 2rem 0;
+}
+
+.blog-post-page .article-body figcaption {
+  max-width: var(--measure);
 }
 
 .blog-post-page .article-body figure img {
   display: block;
   width: 100%;
   height: auto;
-  border: var(--border-thick);
-  border-radius: 4px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
 }
 
 .blog-post-page .article-body .fig-plate {
-  border: var(--border-thick);
-  border-radius: 4px;
+  border: var(--border-hair);
+  border-radius: var(--radius);
   background: var(--color-white);
   padding: 1.25rem 1rem 0.85rem;
   overflow-x: auto;
@@ -513,6 +220,7 @@ body {
 
 /* Number tables */
 .blog-post-page .article-body .table-wrap {
+  max-width: none;
   overflow-x: auto;
   margin: 0 0 1.75rem;
 }
@@ -538,7 +246,7 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-gray-500);
-  border-bottom: var(--border-thin);
+  border-bottom: var(--border-hair);
   white-space: nowrap;
 }
 

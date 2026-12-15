@@ -358,7 +358,7 @@
     font-weight: var(--font-semibold);
     background: var(--color-gray-100);
     color: var(--color-gray-500);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius);
     padding: 0.15rem 0.6rem;
     white-space: nowrap;
   }

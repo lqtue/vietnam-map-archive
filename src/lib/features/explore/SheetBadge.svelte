@@ -150,7 +150,7 @@
     background: var(--sb-card-bg);
     color: var(--sb-text);
     border: var(--border-hair);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .badge button {

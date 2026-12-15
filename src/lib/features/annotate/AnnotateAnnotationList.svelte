@@ -289,7 +289,7 @@
     height: 22px;
     border-radius: 50%;
     font-size: 0.6rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     color: var(--color-white);
     border: var(--sb-border);
     flex-shrink: 0;

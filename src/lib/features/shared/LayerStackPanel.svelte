@@ -418,7 +418,7 @@
     padding: 0.5rem;
     background: var(--sb-bg);
     border: var(--border-hair);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
   }
   /* A hidden layer keeps its name, slider and % — the row is still the
      control, so it dims rather than disappearing. */

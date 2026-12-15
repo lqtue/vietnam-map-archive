@@ -168,7 +168,6 @@
     background: var(--sb-card-bg);
     border: var(--sb-border);
     border-radius: var(--sb-radius);
-    box-shadow: var(--shadow-solid-sm);
     z-index: 100;
     pointer-events: auto;
     color: var(--sb-text);
@@ -200,7 +199,7 @@
     margin: 0;
     font-family: var(--sb-font-display);
     font-size: 0.85rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     color: var(--sb-text);
     white-space: nowrap;
     overflow: hidden;
@@ -255,7 +254,7 @@
     border-radius: 50%;
     font-family: var(--sb-font-display);
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
   }
   .pb-num.is-done {
     background: var(--sb-success);
@@ -264,7 +263,7 @@
     margin: 0;
     font-family: var(--sb-font-display);
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     color: var(--sb-text);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -297,7 +296,7 @@
   .pb-challenge-label {
     font-family: var(--sb-font-display);
     font-size: 0.62rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sb-accent);
@@ -342,7 +341,7 @@
     margin: 0;
     font-family: var(--sb-font-display);
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     color: var(--sb-text);
   }
   .pb-body p {

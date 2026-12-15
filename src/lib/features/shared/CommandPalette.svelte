@@ -440,8 +440,7 @@
     flex-direction: column;
     background: var(--color-white);
     border: var(--border-hair);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius);
     overflow: hidden;
   }
 
@@ -507,7 +506,7 @@
     align-items: center;
     gap: 0.65rem;
     padding: 0.45rem 0.55rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     color: inherit;
     text-decoration: none;
     min-width: 0;
@@ -525,7 +524,7 @@
     width: 3px;
     align-self: stretch;
     min-height: 1.9rem;
-    border-radius: 2px;
+    border-radius: var(--radius);
     flex-shrink: 0;
   }
   .cp-kind-page {
@@ -584,7 +583,7 @@
     display: flex;
     gap: 1rem;
     padding: 0.5rem 0.9rem;
-    border-top: var(--border-thin);
+    border-top: var(--border-hair);
     background: var(--color-bg);
     font-size: 0.7rem;
     opacity: 0.7;
@@ -602,7 +601,7 @@
     font-weight: var(--font-bold);
     padding: 0.1rem 0.3rem;
     border: var(--border-hair);
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: var(--color-white);
     line-height: 1.4;
   }

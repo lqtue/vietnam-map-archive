@@ -126,7 +126,6 @@ export function layerDrag(node: HTMLElement, initial: LayerDragOptions | null) {
         background: 'var(--sb-card-bg)',
         border: '2px solid var(--sb-accent)',
         borderRadius: 'var(--sb-radius)',
-        boxShadow: 'var(--shadow-solid-sm)',
       });
       marker = document.createElement('div');
       marker.setAttribute('aria-hidden', 'true');
