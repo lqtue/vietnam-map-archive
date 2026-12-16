@@ -11,7 +11,7 @@
   import FeaturedSheet from '$lib/features/catalog/FeaturedSheet.svelte';
   import HowItWorks from '$lib/features/explore/HowItWorks.svelte';
   import PaletteSearchField from '$lib/ui/PaletteSearchField.svelte';
-  import { openPaletteWith, pageOwnsSearch } from '$lib/core/utils/commandPalette';
+  import { pageOwnsSearch } from '$lib/core/utils/commandPalette';
   import { tweenValue } from '$lib/core/utils/tween';
   import '$styles/layouts/home.css';
 
@@ -187,22 +187,6 @@
   }
 
   /**
-   * The three things to type into an empty search box. Every one of them
-   * currently returns something — seven sheets for Hanoi, two OCR'd labels for
-   * Khánh Hội, several sheets for the year — which is the whole point: a
-   * suggestion that returns nothing is worse than none. Re-check them when the
-   * corpus changes.
-   *
-   * The spellings are load-bearing, and not consistently: map search runs on
-   * the `simple` tsvector config, so `Hanoi` hits the seven French and
-   * American sheets whose titles romanise it while `Hà Nội` finds only the one
-   * that does not — but `Ha Noi` spaced hits nothing at all. Labels do fold,
-   * so `Khánh Hội` and `Khanh Hoi` are equivalent; the accented form is here
-   * because it is what the sheet prints.
-   */
-  const HERO_TRIES = ['Hanoi', 'Khánh Hội', '1882'];
-
-  /**
    * The key that opens the palette. Set in `onMount` rather than at init: the
    * page server-renders, and hydration reuses a text node without re-reading
    * it — so the correction has to happen after, as a normal update.
@@ -218,7 +202,6 @@
   /** 1,350 in English, 1.350 in Vietnamese. */
   $: num = new Intl.NumberFormat($locale === 'vi' ? 'vi-VN' : 'en-US').format;
   $: mapCount = num(stats.published);
-  $: yearRange = { A: stats.yearFrom ?? '', B: stats.yearTo ?? '' };
 
   /**
    * One sentence, three places: the meta description, the OG card and the
@@ -434,30 +417,16 @@
         Vietnam<br />Map Archive
       </h1>
       <p class="hero-subtitle">
-        {$t('{N} sheets of Vietnam, {A} to {B}, placed on the map of today.', {
-          N: mapCount,
-          ...yearRange,
-        })}
+        {$t('{N} historical maps of Vietnam, and more.', { N: mapCount })}
       </p>
       <!-- The field is a paper plate sitting on the masthead's dark ground, so
            `on-light-plate` inside the component keeps it off the paper ink. -->
       <div class="hero-search-slot" bind:this={heroSearch}>
-        <PaletteSearchField kbd={paletteKey} />
+        <PaletteSearchField
+          kbd={paletteKey}
+          placeholder={$t('Search by year, map or place name')}
+        />
       </div>
-
-      <!-- One sentence, not three pills. Their job is to say what the field
-           takes — a place, a name off a sheet, a year — and three pill-shaped
-           targets said it with the weight of three more controls, next to a
-           field that is already the largest thing in the column. Still three
-           buttons for a screen reader and for the keyboard; they just stopped
-           looking like the page's main event. -->
-      <p class="hero-tries">
-        Try {#each HERO_TRIES as term, i (term)}<button
-            type="button"
-            class="hero-try"
-            on:click={() => openPaletteWith(term)}>{term}</button
-          >{i < HERO_TRIES.length - 2 ? ', ' : i === HERO_TRIES.length - 2 ? ' or ' : ''}{/each}
-      </p>
 
       <!-- The archive's whole gesture in one control: drag from today back to
            1882. It is in the column, not on a plate over the map, so it shares
@@ -467,12 +436,6 @@
       <!-- The pointer is the control now; the range stays for the keyboard
            (hidden until it has focus) and says what the picture does. -->
       <label class="hero-fade">
-        <span class="hero-hint is-pointer"
-          >{$t('Move across the picture: today on the left, 1882 on the right')}</span
-        >
-        <span class="hero-hint is-touch"
-          >{$t('Drag across the picture: today on the left, 1882 on the right')}</span
-        >
         <input
           class="hero-fade-input"
           type="range"

@@ -109,8 +109,8 @@ export const vi: Record<string, string> = {
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
     "Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập.",
   "What's actually done": 'Tiến độ thực tế',
-  '{N} sheets of Vietnam, {A} to {B}, placed on the map of today.':
-    '{N} mảnh bản đồ Việt Nam ({A}–{B}), đặt lên bản đồ ngày nay.',
+  '{N} historical maps of Vietnam, and more.': '{N} bản đồ lịch sử Việt Nam, và hơn thế nữa.',
+  'Search by year, map or place name': 'Tìm theo năm, bản đồ hoặc tên địa danh',
   'What changed': 'Những gì đã thay đổi',
   'Browse the surveys': 'Xem các bộ bản đồ',
   'How this works': 'Cách thức hoạt động',
@@ -534,10 +534,6 @@ export const vi: Record<string, string> = {
   'Open in Studio': 'Mở trong Studio',
   'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is':
     'Bản đồ địa chính Sài Gòn 1882 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
-  'Move across the picture: today on the left, 1882 on the right':
-    'Di chuột qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
-  'Drag across the picture: today on the left, 1882 on the right':
-    'Kéo ngang qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
   Catalogue: 'Danh mục',
   Make: 'Tạo',
   'Help the archive': 'Góp sức cho kho',

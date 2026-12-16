@@ -228,42 +228,6 @@
   color: color-mix(in srgb, var(--color-text) 60%, var(--color-white));
 }
 
-/* An empty field is the hardest thing to fill. Four terms that currently
-   return something turn the blank box into a demonstration. */
-/* A list, so a screen reader counts the suggestions. Flex already lays them in
-   a row; the reset is only there because it is a `<ul>` now. */
-/* One line, not a row of pills. Their job is to say what the field takes — a
-   place, a name off a sheet, a year — and three bordered targets said it with
-   the weight of three more controls, beside a field that is already the
-   largest thing in the column. The words are still buttons: same click, same
-   keyboard, same palette. */
-.home-page .hero-tries {
-  pointer-events: auto;
-  margin: 0.7rem 0 0;
-  font-family: var(--font-family-base);
-  font-size: 0.85rem;
-  color: color-mix(in srgb, var(--color-text) 65%, transparent);
-}
-
-.home-page .hero-try {
-  padding: 0;
-  background: none;
-  border: 0;
-  font: inherit;
-  font-weight: 700;
-  color: var(--color-text);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--color-text) 35%, transparent);
-  transition: text-decoration-color 0.15s ease;
-}
-
-.home-page .hero-try:hover {
-  text-decoration-color: currentColor;
-}
-
 /* The opacity slider. No plate: it lives in the masthead column, on the same
    left edge as the title and the field, over the darkened image — so it takes
    the column's paper ink (`.on-ink-plate`) rather than carrying a white box of
@@ -272,8 +236,7 @@
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.1rem;
+  margin-top: 0;
   font-family: var(--font-family-display);
   font-size: 0.72rem;
   font-weight: 700;
@@ -295,19 +258,6 @@
   height: auto;
   clip-path: none;
 }
-/* One hint per kind of pointer. */
-.home-page .hero-hint.is-touch {
-  display: none;
-}
-@media (hover: none) {
-  .home-page .hero-hint.is-touch {
-    display: inline;
-  }
-  .home-page .hero-hint.is-pointer {
-    display: none;
-  }
-}
-
 /* The imagery credit. Bottom right of the frame, out of the masthead column's
    way, small but not hidden — Esri's tiles are on screen whenever the slider
    is off the 1882 end. Pinned to the light faces like the rest of the header
