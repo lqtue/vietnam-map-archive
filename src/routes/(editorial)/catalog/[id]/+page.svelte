@@ -72,9 +72,17 @@
      blank line. The <p> below rendered the whole thing as one run-on, and the
      meta description carried all of it — search results cut at ~155 characters,
      so the intro is what belongs there. */
+  /* No written description: say what the record holds, so the snippet is not
+     the same sentence on every sheet. */
+  $: dated = map.year_label ?? map.year;
+  $: plainBlurb = `${map.name}${dated ? `, ${dated}` : ''} — a historical map of Vietnam${
+    map.creator ? ` by ${map.creator}` : ''
+  }${map.holding_institution ? `, held by ${map.holding_institution}` : ''}. View the scan, date and source in the Vietnam Map Archive.`;
+  /* The year goes in the title because people search "place + year". */
+  $: pageTitle = `${map.name}${dated && !String(map.name).includes(String(dated)) ? `, ${dated}` : ''} — Vietnam Map Archive`;
   $: paragraphs = (
     map.dc_description ??
-    `${map.name} — a historical map in the Vietnam Map Archive. View the scan, date and source institution.`
+    plainBlurb
   )
     .split(/\n\s*\n/)
     .map((t) => t.trim())
@@ -205,7 +213,7 @@
 </script>
 
 <svelte:head>
-  <title>{map.name} — Vietnam Map Archive</title>
+  <title>{pageTitle}</title>
   {#if !published}
     <!-- A draft is reachable so contributors can look at the scan, not so a
          crawler can index a record the archive has not stood behind yet. -->
