@@ -101,6 +101,7 @@ export const vi: Record<string, string> = {
   Today: 'Hôm nay',
   'All sheets in this survey': 'Tất cả bản đồ trong bộ này',
   '⌘ / Ctrl + scroll to zoom · drag to move': '⌘ / Ctrl + lăn chuột để phóng to · kéo để di chuyển',
+  'How much of the 1882 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1882',
   'How much of the 1898 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1898',
   'Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF':
     'Ngày nay: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF',
