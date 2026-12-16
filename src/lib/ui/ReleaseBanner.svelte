@@ -44,7 +44,7 @@
 
 {#if show}
   <div class="release-banner" role="status">
-    <span class="release-text"><strong>{version}</strong> · {headline}</span>
+    <span class="release-text"><strong>VMA v{version}</strong> · {headline}</span>
     <a {href} class="release-link" on:click={dismiss}>{$t('See what changed')}</a>
     <button type="button" class="release-close" aria-label={$t('Dismiss')} on:click={dismiss}
       >×</button
