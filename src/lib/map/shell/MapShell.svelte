@@ -130,18 +130,26 @@
     basemapLayers = createBasemapLayers();
 
     // 2. Build controls
+    // A phone does not rotate the map: the twist gesture fights pinch-to-zoom, and a
+    // compass with nothing to reset is clutter. Rotation is a desktop tool.
+    const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
     const controls = defaultControls({
       attribution: false,
       rotate: false,
       zoom: false,
     }).extend([
       new Attribution({ collapsible: false }),
-      new Rotate({
-        autoHide: false,
-        // The shortcut has no other sign. Cmd on a Mac, Ctrl elsewhere (see the
-        // DragRotate condition below, which takes either).
-        tipLabel: `${/mac/i.test(navigator.platform ?? '') ? '⌘' : 'Ctrl'} + drag to rotate · click to reset north`,
-      }),
+      ...(touchOnly
+        ? []
+        : [
+            new Rotate({
+              autoHide: false,
+              // The shortcut has no other sign. Cmd on a Mac, Ctrl elsewhere (see the
+              // DragRotate condition below, which takes either).
+              tipLabel: `${/mac/i.test(navigator.platform ?? '') ? '⌘' : 'Ctrl'} + drag to rotate · click to reset north`,
+            }),
+          ]),
       new Zoom(),
       new ScaleLine(),
     ]);
@@ -177,7 +185,7 @@
           condition: (event) => event.originalEvent.ctrlKey || event.originalEvent.metaKey,
         })
       );
-      olMap.addInteraction(new PinchRotate());
+      if (!touchOnly) olMap.addInteraction(new PinchRotate());
     }
 
     // 5. Expose via context writable
