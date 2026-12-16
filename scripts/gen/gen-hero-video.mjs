@@ -27,7 +27,7 @@
  *
  * The poster is **frame 0 of the clip**, not `hero-1882.webp`. The header's
  * stills are a pinned close-up kept on purpose while this section frames the
- * whole sheet (see `HERO_1882` on the home page), so borrowing one put an
+ * whole sheet (see `HERO_SHEET` on the home page), so borrowing one put an
  * enlarged sheet behind the live map. Taking the poster off the clip makes the
  * two agree by construction, and leaves the header alone.
  *
