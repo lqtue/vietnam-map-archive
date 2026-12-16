@@ -35,6 +35,11 @@
 </script>
 
 <NavBar session={$liveSession} {role} />
-<ReleaseBanner version={latest.version} headline={latest.headline} date={latest.date} />
+<ReleaseBanner
+  version={latest.version}
+  headline={latest.headline}
+  date={latest.date}
+  href={latest.post ? `/blog/${latest.post}` : '/changelog'}
+/>
 <slot />
 <EditorialFooter />
