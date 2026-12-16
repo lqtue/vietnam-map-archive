@@ -46,24 +46,16 @@
 
   /**
    * The header used to be the live map itself, which put OpenLayers,
-   * ol-pmtiles and Allmaps in the front page's first chunk — 179 kB of
-   * JavaScript with ~390 kB of basemap behind it — before the masthead had
-   * painted. It is two stills now, cross-faded by the slider in the column.
-   * The two come out of one shoot, which is why the ends of the slider line up
-   * to the pixel.
-   *
-   * They are a **pinned close-up, kept on purpose**: centre 106.706116, 10.772994, zoom 16.75,
-   * rotation 2.4014, on a 1122×631 stage (the frame `HeroDemo` opened on in Sept 2026), shot at
-   * 3200 px and cut to 1600 / 1200 / 800. Reshot Dec 2026 with the sheet's current placement, the
-   * traced plots and no label layer (the labels repeated the printed names in a modern face).
-   * `scripts/gen/gen-hero-still.mjs` shoots `HeroDemo`'s stage, which the front page no longer
-   * renders, so a reshoot mounts `HeroSequence` (`play={false}`, so no labels; set `overlayOpacity`
-   * again once the sheet has loaded, or it stays at 0) and
-   * `FootprintsLayer` on a throwaway page at that camera. Each reshoot gets new file names: the
-   * images are cached for a week under one address.
+   * ol-pmtiles and Allmaps in the front page's first chunk before the masthead
+   * had painted. It is two stills now, cross-faded as the pointer moves. They
+   * are one frame in two states, the same 1372×870 view of the Saigon river
+   * bend: today's imagery, and the 1882 sheet with nothing traced over it.
+   * Captured by hand in Dec 2026, so there is no script to re-run: a new pair
+   * must share one frame to the pixel, or the split tears. Each new pair gets
+   * new file names, because the images are cached for a week under one address.
    */
-  const HERO_NOW = '/images/header-now.webp';
-  const HERO_1882 = '/images/header-1882.webp';
+  const HERO_NOW = '/images/header-now-v3.webp';
+  const HERO_1882 = '/images/header-1882-v3.webp';
 
   /**
    * The same frames as AVIF (about a third smaller than the WebP at the same look) and a 1200
@@ -72,7 +64,7 @@
    */
   const cuts = (src: string, ext: 'avif' | 'webp') => {
     const stem = src.replace('.webp', '');
-    return `${stem}-800.${ext} 800w, ${stem}-1200.${ext} 1200w, ${stem}.${ext} 1600w`;
+    return `${stem}-800.${ext} 800w, ${stem}.${ext} 1372w`;
   };
 
   /**
@@ -324,8 +316,8 @@
   <meta property="og:title" content="Vietnam Map Archive" />
   <meta property="og:description" content={metaDescription} />
   <meta property="og:image" content={shareImage} />
-  <meta property="og:image:width" content="1600" />
-  <meta property="og:image:height" content="900" />
+  <meta property="og:image:width" content="1372" />
+  <meta property="og:image:height" content="870" />
   <meta
     property="og:image:alt"
     content="The 1882 cadastral survey of Saigon laid over the modern city"
@@ -377,8 +369,8 @@
             srcset={cuts(HERO_NOW, 'webp')}
             sizes="100vw"
             alt=""
-            width="1600"
-            height="900"
+            width="1372"
+            height="870"
             decoding="async"
             on:load={nowArrived}
           />
@@ -392,8 +384,8 @@
           srcset={cuts(HERO_1882, 'webp')}
           sizes="100vw"
           alt=""
-          width="1600"
-          height="900"
+          width="1372"
+          height="870"
           fetchpriority="high"
           style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
         />
