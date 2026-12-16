@@ -48,7 +48,7 @@
    * The header used to be the live map itself, which put OpenLayers,
    * ol-pmtiles and Allmaps in the front page's first chunk before the masthead
    * had painted. It is two stills now, cross-faded as the pointer moves. They
-   * are one frame in two states, the same 1372×870 view of the Saigon river
+   * are one frame in two states, the same 1050×870 view of the Saigon river
    * bend: today's imagery, and the 1882 sheet with nothing traced over it.
    * Captured by hand in Dec 2026, so there is no script to re-run: a new pair
    * must share one frame to the pixel, or the split tears. Each new pair gets
@@ -64,7 +64,7 @@
    */
   const cuts = (src: string, ext: 'avif' | 'webp') => {
     const stem = src.replace('.webp', '');
-    return `${stem}-800.${ext} 800w, ${stem}.${ext} 1372w`;
+    return `${stem}-800.${ext} 800w, ${stem}.${ext} 1050w`;
   };
 
   /**
@@ -316,7 +316,7 @@
   <meta property="og:title" content="Vietnam Map Archive" />
   <meta property="og:description" content={metaDescription} />
   <meta property="og:image" content={shareImage} />
-  <meta property="og:image:width" content="1372" />
+  <meta property="og:image:width" content="1050" />
   <meta property="og:image:height" content="870" />
   <meta
     property="og:image:alt"
@@ -369,7 +369,7 @@
             srcset={cuts(HERO_NOW, 'webp')}
             sizes="100vw"
             alt=""
-            width="1372"
+            width="1050"
             height="870"
             decoding="async"
             on:load={nowArrived}
@@ -384,7 +384,7 @@
           srcset={cuts(HERO_1882, 'webp')}
           sizes="100vw"
           alt=""
-          width="1372"
+          width="1050"
           height="870"
           fetchpriority="high"
           style:clip-path="inset(0 0 0 {(1 - heroSheet) * 100}%)"
