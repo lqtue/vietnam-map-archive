@@ -101,9 +101,9 @@ export const vi: Record<string, string> = {
   Today: 'Hôm nay',
   'All sheets in this survey': 'Tất cả bản đồ trong bộ này',
   '⌘ / Ctrl + scroll to zoom · drag to move': '⌘ / Ctrl + lăn chuột để phóng to · kéo để di chuyển',
-  'How much of the 1882 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1882',
-  'Imagery © Esri, Maxar, Earthstar Geographics · Sheet: Plan Cadastral de Saïgon, 1882':
-    'Hình ảnh © Esri, Maxar, Earthstar Geographics · Bản đồ: Plan Cadastral de Saïgon, 1882',
+  'How much of the 1898 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1898',
+  'Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF':
+    'Ngày nay: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF',
   'Trace buildings': 'Số hóa công trình',
   'Where things stand': 'Trạng thái hiện tại',
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
@@ -532,8 +532,8 @@ export const vi: Record<string, string> = {
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
   'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
   'Open in Studio': 'Mở trong Studio',
-  'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is':
-    'Bản đồ địa chính Sài Gòn 1882 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
+  'The 1898 plan of Saigon beside the modern city, split where the pointer is':
+    'Bản đồ Sài Gòn năm 1898 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
   Catalogue: 'Danh mục',
   Make: 'Tạo',
   'Help the archive': 'Góp sức cho kho',

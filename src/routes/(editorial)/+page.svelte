@@ -38,8 +38,8 @@
   $: seeAllHref = place?.area ? `/catalog?area=${encodeURIComponent(place.area)}` : '/catalog';
 
   /**
-   * The 1882 cadastral survey: the sheet the header stills show and the first
-   * step of "How this works" opens. Only its address is needed now that the
+   * The 1882 cadastral survey: the sheet the first step of "How this works"
+   * opens (the header stills show the 1898 plan instead). Only its address is needed now that the
    * section is screenshots; a stale slug still 301s to the current one.
    */
   const HERO_SLUG = 'plan-cadastral-de-la-ville-de-saigon-cochinchine-francaise';
@@ -49,13 +49,13 @@
    * ol-pmtiles and Allmaps in the front page's first chunk before the masthead
    * had painted. It is two stills now, cross-faded as the pointer moves. They
    * are one frame in two states, the same 1050×870 view of the Saigon river
-   * bend: today's imagery, and the 1882 sheet with nothing traced over it.
+   * bend: today's imagery, and the 1898 plan of Saigon (BnF) with nothing traced over it.
    * Captured by hand in Dec 2026, so there is no script to re-run: a new pair
    * must share one frame to the pixel, or the split tears. Each new pair gets
    * new file names, because the images are cached for a week under one address.
    */
   const HERO_NOW = '/images/header-now-v3.webp';
-  const HERO_1882 = '/images/header-1882-v3.webp';
+  const HERO_SHEET = '/images/header-1898-v3.webp';
 
   /**
    * The same frames as AVIF (about a third smaller than the WebP at the same look) and a 1200
@@ -68,7 +68,7 @@
   };
 
   /**
-   * How much of the 1882 sheet the header shows: 1 is the sheet, 0 is the
+   * How much of the sheet the header shows: 1 is the sheet, 0 is the
    * satellite image under it. It starts on the sheet — that is the archive,
    * and the city underneath is what the reader already knows.
    */
@@ -92,7 +92,7 @@
    * The header shows what it does, and keeps showing it until someone takes
    * the control. A slider that nobody drags is a slider nobody knows is there,
    * and this one carries the whole idea of the archive, so shortly after the
-   * page settles it starts crossing between the 1882 sheet and the imagery and
+   * page settles it starts crossing between the 1898 sheet and the imagery and
    * goes on doing that until the reader's first touch.
    *
    * Two earlier versions, both wrong in the same direction: it ran once a tab
@@ -127,7 +127,7 @@
 
   /**
    * The split follows the pointer (owner, 13 Dec: "rather than slider, track using
-   * cursor position"): today's city left of it, the 1882 sheet right of it. A mouse
+   * cursor position"): today's city left of it, the 1898 sheet right of it. A mouse
    * moves it by hovering; a finger by dragging across (the header is `pan-y`, so a
    * vertical swipe still scrolls). The first move ends the demo sweep for good.
    */
@@ -211,7 +211,7 @@
    * built once, and while it is being built the request's origin is a stand-in
    * (`http://sveltekit-prerender`), not an address.
    */
-  const shareImage = SITE_ORIGIN + HERO_1882;
+  const shareImage = SITE_ORIGIN + HERO_SHEET;
   /* `og:url` only — the canonical tag itself is the root layout's, which emits
      one for every page. Two canonicals on a page is the same as none. The
      pathname is `/` or `/vi`, and both are addresses a crawler should keep. */
@@ -318,17 +318,14 @@
   <meta property="og:image" content={shareImage} />
   <meta property="og:image:width" content="1050" />
   <meta property="og:image:height" content="870" />
-  <meta
-    property="og:image:alt"
-    content="The 1882 cadastral survey of Saigon laid over the modern city"
-  />
+  <meta property="og:image:alt" content="The 1898 plan of Saigon laid over the modern city" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- The sheet is the first thing on screen: ask for it before the page's scripts. -->
   <link
     rel="preload"
     as="image"
     type="image/avif"
-    imagesrcset={cuts(HERO_1882, 'avif')}
+    imagesrcset={cuts(HERO_SHEET, 'avif')}
     imagesizes="100vw"
     fetchpriority="high"
   />
@@ -351,14 +348,12 @@
 
          One name for the pair, on the wrapper: it is a single picture in two
          states, and either one can be the visible one. Describing only the
-         1882 layer left a reader who had dragged the slider to Today looking
+         sheet layer left a reader who had dragged the slider to Today looking
          at an image with no description at all. -->
     <div
       class="hero-stills"
       role="img"
-      aria-label={$t(
-        'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is'
-      )}
+      aria-label={$t('The 1898 plan of Saigon beside the modern city, split where the pointer is')}
     >
       {#if loadNow}
         <picture>
@@ -377,11 +372,11 @@
         </picture>
       {/if}
       <picture>
-        <source type="image/avif" srcset={cuts(HERO_1882, 'avif')} sizes="100vw" />
+        <source type="image/avif" srcset={cuts(HERO_SHEET, 'avif')} sizes="100vw" />
         <img
           class="hero-still"
-          src={HERO_1882}
-          srcset={cuts(HERO_1882, 'webp')}
+          src={HERO_SHEET}
+          srcset={cuts(HERO_SHEET, 'webp')}
           sizes="100vw"
           alt=""
           width="1050"
@@ -398,11 +393,11 @@
       ></div>
     </div>
     <div class="hero-still-scrim" aria-hidden="true"></div>
-    <!-- The imagery is on screen whenever the slider is off 1882, so its
+    <!-- The imagery is on screen whenever the slider is off the sheet, so its
          credit has to be too. The live map below gets OL's own attribution
          control; a still image has no such thing. -->
     <p class="hero-credit">
-      {$t('Imagery © Esri, Maxar, Earthstar Geographics · Sheet: Plan Cadastral de Saïgon, 1882')}
+      {$t('Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF')}
     </p>
     <div class="hero-content on-ink-plate">
       <h1 class="hero-title">
@@ -421,7 +416,7 @@
       </div>
 
       <!-- The archive's whole gesture in one control: drag from today back to
-           1882. It is in the column, not on a plate over the map, so it shares
+           1898. It is in the column, not on a plate over the map, so it shares
            the left edge with the title and the field by layout rather than by
            a matching `clamp()`. Two images and an opacity — no map, no
            JavaScript beyond the bind. -->
@@ -437,7 +432,7 @@
           bind:value={heroSheet}
           on:pointerdown={() => (heroTouched = true)}
           on:keydown={() => (heroTouched = true)}
-          aria-label={$t('How much of the 1882 sheet to show')}
+          aria-label={$t('How much of the 1898 sheet to show')}
         />
       </label>
     </div>

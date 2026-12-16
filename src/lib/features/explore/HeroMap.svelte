@@ -152,7 +152,7 @@
    * fetched and painted, not merely "the map exists".
    *
    * `HeroDemo` retires its poster on this. The poster is a **close-up**, kept
-   * deliberately for the header (see `HERO_1882` on the home page), while this
+   * deliberately for the header (see `HERO_SHEET` on the home page), while this
    * section was refitted to frame the whole sheet. So while it is up the reader
    * is looking at the same survey at roughly twice the size, behind a live map
    * that has not covered it yet — satellite in the patches whose tiles have
