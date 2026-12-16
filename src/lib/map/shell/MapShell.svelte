@@ -136,7 +136,12 @@
       zoom: false,
     }).extend([
       new Attribution({ collapsible: false }),
-      new Rotate({ autoHide: false }),
+      new Rotate({
+        autoHide: false,
+        // The shortcut has no other sign. Cmd on a Mac, Ctrl elsewhere (see the
+        // DragRotate condition below, which takes either).
+        tipLabel: `${/mac/i.test(navigator.platform ?? '') ? '⌘' : 'Ctrl'} + drag to rotate · click to reset north`,
+      }),
       new Zoom(),
       new ScaleLine(),
     ]);
