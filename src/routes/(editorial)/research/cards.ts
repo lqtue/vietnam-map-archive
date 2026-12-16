@@ -11,8 +11,6 @@
  * Card text stays in English, as blog posts do; the page chrome is translated.
  */
 
-import { SITE_ORIGIN } from '$lib/core/site';
-
 export type TopicKey = 'sources' | 'extraction' | 'linking' | 'change';
 export type Status = 'done' | 'partial' | 'waiting' | 'stopped';
 
@@ -106,7 +104,7 @@ export const projects: Project[] = [
     key: 'fabric',
     title: 'Temporal Fabric, Saigon',
     aim: 'Seven Saigon sheets from 1882 to 1968, each placed on its own, stacked in 3D by year so one place can be followed from map to map. A prototype.',
-    href: `${SITE_ORIGIN}/projects/fabric/`,
+    href: 'https://temporal-fabric-saigon.pages.dev/',
   },
 ];
 
