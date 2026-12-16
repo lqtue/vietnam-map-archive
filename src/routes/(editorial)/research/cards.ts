@@ -108,6 +108,55 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * What the research is for: things a reader can do with the archive, or will be
+ * able to once a test passes. `live` items link to the page where it works;
+ * `testing` items carry no number here, because the card below holds it.
+ */
+export interface Application {
+  key: string;
+  title: string;
+  line: string;
+  state: 'live' | 'testing';
+  href?: string;
+}
+
+export const applications: Application[] = [
+  {
+    key: 'find-place',
+    title: 'Find one place across many maps',
+    line: 'Search a place by any of its names and see every sheet that shows it, with the year and the holder.',
+    state: 'live',
+    href: '/catalog',
+  },
+  {
+    key: 'cite-box',
+    title: 'Cite one piece of a sheet',
+    line: 'Draw a box on a scan and get a link to exactly that piece, with a citation line.',
+    state: 'live',
+    href: '/explore',
+  },
+  {
+    key: 'place-sheet',
+    title: 'Place a new sheet from its printed coordinates',
+    line: 'Read the numbers on a sheet’s margin and put the sheet on the map, counting every wrong placement.',
+    state: 'testing',
+  },
+  {
+    key: 'follow-unit',
+    title: 'Follow a district through its reforms',
+    line: 'Trace one Saigon area from today back to an 1882 plan, each step a link to its source.',
+    state: 'testing',
+    href: '/blog/khanh-hoi-three-of-seven-2026-12',
+  },
+  {
+    key: 'date-blocks',
+    title: 'Date a city’s blocks from its maps',
+    line: 'A built-by date for each block in Ho Chi Minh City, with the sheets it rests on.',
+    state: 'testing',
+  },
+];
+
 export const cards: Card[] = [
   // ── Source Discovery and Criticism ────────────────────────────────────────
   {
