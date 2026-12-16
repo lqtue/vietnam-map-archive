@@ -80,10 +80,7 @@
   }${map.holding_institution ? `, held by ${map.holding_institution}` : ''}. View the scan, date and source in the Vietnam Map Archive.`;
   /* The year goes in the title because people search "place + year". */
   $: pageTitle = `${map.name}${dated && !String(map.name).includes(String(dated)) ? `, ${dated}` : ''} — Vietnam Map Archive`;
-  $: paragraphs = (
-    map.dc_description ??
-    plainBlurb
-  )
+  $: paragraphs = (map.dc_description ?? plainBlurb)
     .split(/\n\s*\n/)
     .map((t) => t.trim())
     .filter(Boolean);
