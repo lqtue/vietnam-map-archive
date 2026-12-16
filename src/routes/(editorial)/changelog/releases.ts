@@ -17,6 +17,8 @@ export interface Release {
   /** Plain-language changes. Three to six is the useful length. */
   changes: string[];
   current?: boolean;
+  /** Slug of the blog post that tells this version's story; the site banner links to it. */
+  post?: string;
   /**
    * ROADMAP item names this rests on (`docs/ROADMAP.md`), so the public page and
    * the tracker cannot drift apart. `tests/work-items.spec.ts` fails on a name
@@ -52,6 +54,7 @@ export const releases: Release[] = [
       'A tab left open picks up a new version of the site the next time you follow a link.',
     ],
     current: true,
+    post: 'faster-on-phones-citable-2026-12',
   },
   {
     version: '7.6',
