@@ -102,15 +102,16 @@ export const vi: Record<string, string> = {
   'All sheets in this survey': 'Tất cả bản đồ trong bộ này',
   '⌘ / Ctrl + scroll to zoom · drag to move': '⌘ / Ctrl + lăn chuột để phóng to · kéo để di chuyển',
   'How much of the 1882 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1882',
-  'Imagery © Esri, Maxar, Earthstar Geographics · Sheet: Plan Cadastral de Saïgon, 1882':
-    'Hình ảnh © Esri, Maxar, Earthstar Geographics · Bản đồ: Plan Cadastral de Saïgon, 1882',
+  'How much of the 1898 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1898',
+  'Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF':
+    'Ngày nay: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF',
   'Trace buildings': 'Số hóa công trình',
   'Where things stand': 'Trạng thái hiện tại',
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
     "Dữ liệu cấp phép mở (CC-BY / ODbL) và mã nguồn mở. Các bản scan ghi nhận bản quyền từ các thư viện gốc như Bibliothèque nationale de France, Đại học Côte d'Azur, UT Austin, Thư viện Quốc hội Hoa Kỳ và các đơn vị khác. Bất kỳ kho lưu trữ nào cũng có thể sao chép và triển khai độc lập.",
   "What's actually done": 'Tiến độ thực tế',
-  '{N} sheets of Vietnam, {A} to {B}, placed on the map of today.':
-    '{N} mảnh bản đồ Việt Nam ({A}–{B}), đặt lên bản đồ ngày nay.',
+  '{N} historical maps of Vietnam, and more.': '{N} bản đồ lịch sử Việt Nam, và hơn thế nữa.',
+  'Search by year, map or place name': 'Tìm theo năm, bản đồ hoặc tên địa danh',
   'What changed': 'Những gì đã thay đổi',
   'Browse the surveys': 'Xem các bộ bản đồ',
   'How this works': 'Cách thức hoạt động',
@@ -532,12 +533,8 @@ export const vi: Record<string, string> = {
   'Could not load your saved maps.': 'Không thể tải các bản đồ đã lưu của bạn.',
   'Could not load the maps of this place.': 'Không thể tải các bản đồ của nơi này.',
   'Open in Studio': 'Mở trong Studio',
-  'The 1882 cadastral survey of Saigon beside the modern city, split where the pointer is':
-    'Bản đồ địa chính Sài Gòn 1882 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
-  'Move across the picture: today on the left, 1882 on the right':
-    'Di chuột qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
-  'Drag across the picture: today on the left, 1882 on the right':
-    'Kéo ngang qua ảnh: bên trái là ngày nay, bên phải là năm 1882',
+  'The 1898 plan of Saigon beside the modern city, split where the pointer is':
+    'Bản đồ Sài Gòn năm 1898 đặt cạnh thành phố ngày nay, chia đôi tại vị trí con trỏ',
   Catalogue: 'Danh mục',
   Make: 'Tạo',
   'Help the archive': 'Góp sức cho kho',
@@ -564,6 +561,14 @@ export const vi: Record<string, string> = {
     'Chưa có bản đồ nào cho nơi này. Mở một tờ bản đồ hoặc di chuyển bản đồ.',
   '{N} series': '{N} bộ bản đồ',
   'Analytics choices': 'Tuỳ chọn phân tích',
+  'Report a problem': 'Báo lỗi',
+  'What you can do with it': 'Có thể làm gì với kho bản đồ',
+  'What the research is for. Items still in testing say so.':
+    'Nghiên cứu này dùng để làm gì. Mục nào còn đang thử đều ghi rõ.',
+  'Available now': 'Dùng được ngay',
+  'In testing': 'Đang thử nghiệm',
+  'See what changed': 'Xem thay đổi',
+  Dismiss: 'Đóng',
   'This spot': 'Điểm này',
   Info: 'Thông tin',
   'Copy lat, lon': 'Chép vĩ độ, kinh độ',
