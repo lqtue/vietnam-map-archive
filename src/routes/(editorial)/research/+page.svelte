@@ -3,13 +3,19 @@
   import PageHero from '$lib/ui/PageHero.svelte';
   import ResearchCard from '$lib/features/research/ResearchCard.svelte';
   import { posts } from '../blog/posts';
-  import { topics, cards, projects } from './cards';
+  import { topics, cards, projects, applications } from './cards';
 
   const postTitle = new Map(posts.map((p) => [p.slug, p.title]));
   const projectTitle = new Map(projects.map((p) => [p.key, p.title]));
 
   /** Cards in each topic, in the order `cards.ts` lists them. */
-  const byTopic = new Map(topics.map((tp) => [tp.key, cards.filter((c) => c.topic === tp.key)]));
+  const rank = { done: 0, partial: 1, waiting: 2, stopped: 3 };
+  const byTopic = new Map(
+    topics.map((tp) => [
+      tp.key,
+      cards.filter((c) => c.topic === tp.key).sort((a, b) => rank[a.status] - rank[b.status]),
+    ])
+  );
 </script>
 
 <svelte:head>
@@ -28,6 +34,7 @@
     />
     <nav class="spread-rail" aria-label={$t('Research')}>
       <ul class="rail-list">
+        <li><a href="#applications">{$t('What you can do with it')}</a></li>
         {#each topics as tp (tp.key)}
           <li><a href="#{tp.key}">{tp.title}</a></li>
         {/each}
@@ -35,16 +42,34 @@
       </ul>
     </nav>
     <div class="spread-body">
+      <section class="topic" id="applications">
+        <header class="topic-head">
+          <h2 class="topic-title">{$t('What you can do with it')}</h2>
+          <p class="topic-line">
+            {$t('What the research is for. Items still in testing say so.')}
+          </p>
+        </header>
+        <ul class="apps">
+          {#each applications as a (a.key)}
+            <li class="app">
+              <span class="app-state" class:is-live={a.state === 'live'}>
+                {a.state === 'live' ? $t('Available now') : $t('In testing')}
+              </span>
+              <h3 class="app-title">
+                {#if a.href}<a href={a.href}>{a.title}</a>{:else}{a.title}{/if}
+              </h3>
+              <p class="app-line">{a.line}</p>
+            </li>
+          {/each}
+        </ul>
+      </section>
+
       {#each topics as tp (tp.key)}
         <section class="topic" id={tp.key}>
           <header class="topic-head">
             <div>
               <h2 class="topic-title">{tp.title}</h2>
               <p class="topic-line">{tp.line}</p>
-              <details class="topic-more">
-                <summary>{$t('More')}</summary>
-                <p class="topic-about">{tp.about}</p>
-              </details>
             </div>
           </header>
           <div class="topic-cards">
@@ -103,17 +128,42 @@
     color: var(--color-gray-500);
   }
 
-  .topic-about {
-    margin: 0.6rem 0 0;
-    line-height: 1.6;
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 1.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app {
+    padding-top: 0.75rem;
+    border-top: var(--border-hair);
+  }
+
+  .app-state {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--color-gray-500);
   }
 
-  .topic-more summary {
-    margin-top: 0.5rem;
-    cursor: pointer;
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
+  .app-state.is-live {
+    font-weight: var(--font-bold);
+    color: var(--color-text);
+  }
+
+  .app-title {
+    margin: 0.35rem 0 0.4rem;
+    font-size: var(--text-lg);
+    line-height: 1.25;
+  }
+
+  .app-line {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--color-gray-500);
   }
 
   .topic-cards {

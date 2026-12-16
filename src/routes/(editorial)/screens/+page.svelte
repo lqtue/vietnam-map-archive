@@ -423,6 +423,18 @@
 
         <div class="sc-item">
           <div class="sc-item-head">
+            <code class="sc-code">ReleaseBanner</code>
+            <span class="sc-role"
+              >One line under the nav saying the site has a new version: version, headline, a link
+              to the story. Closing it is remembered per version, and it stops showing 30 days after
+              the release. Mounted once in the editorial layout and drawn only in the browser after
+              load, so it is not rendered here.</span
+            >
+          </div>
+        </div>
+
+        <div class="sc-item">
+          <div class="sc-item-head">
             <code class="sc-code">NavProgress</code>
             <span class="sc-role"
               >The hairline across the top while a page change is under way, drawn only after 150 ms
