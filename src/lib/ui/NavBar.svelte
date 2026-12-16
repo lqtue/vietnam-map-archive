@@ -338,7 +338,8 @@
 
       <div class="drawer-foot">
         <a href="/directory" class="drawer-quiet" on:click={closeDrawer}>{$t('All pages')}</a>
-        <a href={reportHref} class="drawer-quiet" on:click={closeDrawer}>{$t('Report a problem')}</a>
+        <a href={reportHref} class="drawer-quiet" on:click={closeDrawer}>{$t('Report a problem')}</a
+        >
         {#if $measurementOffered}
           <button
             type="button"
