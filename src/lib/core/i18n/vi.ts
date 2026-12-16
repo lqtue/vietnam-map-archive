@@ -567,7 +567,6 @@ export const vi: Record<string, string> = {
     'Nghiên cứu này dùng để làm gì. Mục nào còn đang thử đều ghi rõ.',
   'Available now': 'Dùng được ngay',
   'In testing': 'Đang thử nghiệm',
-  'See what changed': 'Xem thay đổi',
   Dismiss: 'Đóng',
   'This spot': 'Điểm này',
   Info: 'Thông tin',

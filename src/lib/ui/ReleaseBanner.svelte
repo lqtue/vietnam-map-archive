@@ -44,8 +44,9 @@
 
 {#if show}
   <div class="release-banner" role="status">
-    <span class="release-text"><strong>VMA v{version}</strong> · {headline}</span>
-    <a {href} class="release-link" on:click={dismiss}>{$t('See what changed')}</a>
+    <a {href} class="release-link" on:click={dismiss}
+      ><strong>VMA v{version}</strong> · {headline}</a
+    >
     <button type="button" class="release-close" aria-label={$t('Dismiss')} on:click={dismiss}
       >×</button
     >
@@ -64,16 +65,22 @@
     background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
     border-bottom: var(--border-hair);
   }
-  .release-text {
+  /* The whole line is the link, so a phone gives the headline all the room. */
+  .release-link {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .release-link {
-    white-space: nowrap;
+    color: inherit;
     text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-text) 35%, transparent);
+  }
+  .release-link:hover {
+    text-decoration-color: currentColor;
   }
   .release-close {
+    flex: none;
     background: none;
     border: 0;
     font-size: 1.2rem;
