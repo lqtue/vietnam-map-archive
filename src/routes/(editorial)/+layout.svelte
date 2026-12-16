@@ -2,9 +2,13 @@
   import { onMount } from 'svelte';
 
   import NavBar from '$lib/ui/NavBar.svelte';
+  import ReleaseBanner from '$lib/ui/ReleaseBanner.svelte';
+  import { releases } from './changelog/releases';
   import EditorialFooter from '$lib/ui/EditorialFooter.svelte';
   import { getSupabaseContext } from '$lib/data/supabase/context';
   import { fetchUserRole } from '$lib/data/supabase/role';
+
+  const latest = releases[0];
 
   const { supabase, liveSession } = getSupabaseContext();
 
@@ -31,5 +35,6 @@
 </script>
 
 <NavBar session={$liveSession} {role} />
+<ReleaseBanner version={latest.version} headline={latest.headline} date={latest.date} />
 <slot />
 <EditorialFooter />

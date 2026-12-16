@@ -106,6 +106,12 @@
     inToolMode ||
     ['/scan', '/contribute', '/admin', '/screens', '/directory'].some((p) => path.startsWith(p));
 
+  /* One link, in the menus only: a mail to the project address with the page the
+     reader was on, so a report says where it came from. */
+  $: reportHref = `mailto:vietnamma.project@gmail.com?subject=${encodeURIComponent(
+    'Problem on maparchive.vn'
+  )}&body=${encodeURIComponent(`Page: ${$page.url.href}\n\nWhat went wrong:\n`)}`;
+
   $: isStaff = role === 'admin' || role === 'mod';
 
   $: avatarUrl = session?.user?.user_metadata?.avatar_url as string | undefined;
@@ -164,6 +170,7 @@
 
       <span class="dropdown-rule" role="separator"></span>
       <a href="/directory" class="dropdown-item is-quiet" on:click={closeDrawer}>All pages</a>
+      <a href={reportHref} class="dropdown-item is-quiet">{$t('Report a problem')}</a>
       {#if $measurementOffered}
         <button type="button" class="dropdown-item is-quiet" on:click={reopenMeasurementChoices}
           >{$t('Analytics choices')}</button
@@ -331,6 +338,7 @@
 
       <div class="drawer-foot">
         <a href="/directory" class="drawer-quiet" on:click={closeDrawer}>{$t('All pages')}</a>
+        <a href={reportHref} class="drawer-quiet" on:click={closeDrawer}>{$t('Report a problem')}</a>
         {#if $measurementOffered}
           <button
             type="button"
