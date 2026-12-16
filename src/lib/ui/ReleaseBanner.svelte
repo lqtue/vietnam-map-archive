@@ -60,8 +60,9 @@
     gap: 0.75rem;
     padding: 0.4rem 1rem;
     font-size: 0.85rem;
-    background: var(--surface-2, #f3efe7);
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
+    border-bottom: var(--border-hair);
   }
   .release-text {
     overflow: hidden;
