@@ -16,8 +16,10 @@
   export let below = false;
   /** The words: "Find maps here", "Zoom in to find maps", "Zoom in to see the sheets". */
   export let label: string;
+  /** A second action beside the first; null draws none. */
+  export let extra: string | null = null;
 
-  const dispatch = createEventDispatcher<{ open: void; dismiss: void }>();
+  const dispatch = createEventDispatcher<{ open: void; extra: void; dismiss: void }>();
 </script>
 
 <div class="hint-row" class:below>
@@ -26,6 +28,9 @@
       {label}
       <span class="go" aria-hidden="true">›</span>
     </button>
+    {#if extra}
+      <button type="button" class="open extra" on:click={() => dispatch('extra')}>{extra}</button>
+    {/if}
     <button
       type="button"
       class="x"
@@ -76,6 +81,10 @@
     font-weight: var(--font-semibold);
     white-space: nowrap;
     cursor: pointer;
+  }
+  .extra {
+    padding: 0 0.6rem;
+    border-left: var(--border-hair);
   }
   .go {
     color: var(--sb-text-muted);

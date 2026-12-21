@@ -31,6 +31,8 @@ export interface SeriesRenderSettings {
   zIndex: number;
   clip: ViewModeClip;
   lensRadius: number;
+  /** Draw every sheet in view, past the budget and the size limit. */
+  full?: boolean;
 }
 export interface SeriesRenderStatus {
   mode: 'overview' | 'detail' | 'hidden';
@@ -207,7 +209,8 @@ export function createSeriesRenderer(
         sheets,
         next.view,
         next.allocation,
-        mode === 'overview' ? 'overview' : undefined
+        mode === 'overview' ? 'overview' : undefined,
+        next.full
       );
       if (choice.mode === 'overview') {
         if (mode !== 'overview') releaseWarped();

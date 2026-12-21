@@ -47,7 +47,9 @@ export function chooseSeriesRendering(
   sheets: readonly SeriesSheetSource[],
   view: Extent | null,
   allocation: number,
-  previousMode?: SeriesRenderingMode
+  previousMode?: SeriesRenderingMode,
+  /** Staff check of a whole series: every sheet in view is drawn, whatever its size or number. */
+  full = false
 ): SeriesRenderingChoice {
   if (!validExtent(view))
     return { mode: 'overview', sources: [], visibleCount: 0, unknownCount: 0 };
@@ -97,14 +99,14 @@ export function chooseSeriesRendering(
   const median = widths[Math.floor(widths.length / 2)];
   const minShare = previousMode === 'overview' ? MIN_SHEET_VIEW_SHARE * 1.25 : MIN_SHEET_VIEW_SHARE;
   const tooSmall = median !== undefined && median < minShare * width;
-  if (!limit || required.length > resumeLimit || tooSmall)
+  if (!limit || (!full && (required.length > resumeLimit || tooSmall)))
     return { mode: 'overview', sources: [], visibleCount, unknownCount };
   const nearby = values
     .filter((candidate) => candidate.priority === 2)
     .sort((a, b) => a.distance - b.distance || a.sheet.source.localeCompare(b.sheet.source));
   return {
     mode: 'detail',
-    sources: [...required, ...nearby.slice(0, limit - required.length)].map(
+    sources: [...required, ...nearby.slice(0, Math.max(0, limit - required.length))].map(
       (candidate) => candidate.sheet
     ),
     visibleCount,

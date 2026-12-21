@@ -12,7 +12,7 @@
   reading from layerStore.viewMode.
 -->
 <script lang="ts">
-  import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
+  import { seriesOverviewIds, seriesFull } from '$lib/map/stores/seriesOverview';
   import { onMount, onDestroy } from 'svelte';
   import { get } from 'svelte/store';
   import type { WarpedMapLayer } from '@allmaps/openlayers';
@@ -340,6 +340,7 @@
         zIndex: 11 + 2 * (overlays.length - 1 - i),
         clip: ls.viewMode,
         lensRadius: ls.lensRadius,
+        full: get(seriesFull),
       });
     }
   }
@@ -367,6 +368,8 @@
           })
         );
 
+        unsubs.push(seriesFull.subscribe(topUpSeries));
+
         mapEvents = [
           $map.on('moveend', refreshClips),
           $map.on('moveend', topUpSeries),
@@ -383,6 +386,7 @@
     destroyed = true;
     pending = null;
     seriesOverviewIds.set([]);
+    seriesFull.set(false);
     unByKey(mapEvents);
     mapEvents = [];
     unsubs.forEach((u) => u());
