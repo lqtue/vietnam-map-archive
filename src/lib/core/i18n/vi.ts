@@ -553,6 +553,7 @@ export const vi: Record<string, string> = {
   'Find maps here': 'Tìm bản đồ ở đây',
   'Zoom in to find maps': 'Phóng to để tìm bản đồ',
   'Zoom in to see the sheets': 'Phóng to để xem các tờ bản đồ',
+  'Load all sheets': 'Tải tất cả các tờ',
   'Series on the map': 'Bộ bản đồ đang mở',
   'Details of this series': 'Thông tin bộ bản đồ',
   'Put on top': 'Đưa lên trên cùng',

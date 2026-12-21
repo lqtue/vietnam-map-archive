@@ -118,3 +118,14 @@ test('duplicate annotation sources count once and retain their visible represent
   expect(result.sources).toHaveLength(1);
   expect(result.sources[0].bbox).toEqual([0, 0, 1, 1]);
 });
+
+test('a full check draws every sheet in view and nothing beyond it', () => {
+  const sheets = Array.from({ length: 566 }, (_, i) => sheet(i));
+  const all = chooseSeriesRendering(sheets, [0, 0, 1200, 1], 64, 'overview', true);
+  expect(all.mode).toBe('detail');
+  expect(all.sources).toHaveLength(566);
+  // Past the budget no neighbour is prefetched.
+  const part = chooseSeriesRendering(sheets, [0, 0, 199.5, 1], 64, 'overview', true);
+  expect(part.sources).toHaveLength(100);
+  expect(chooseSeriesRendering(sheets, null, 64, undefined, true).sources).toEqual([]);
+});

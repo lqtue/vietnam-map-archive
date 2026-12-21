@@ -65,7 +65,7 @@
   import ExploreMapButton from '$lib/features/explore/ExploreMapButton.svelte';
   import PlaceMapsHint from '$lib/features/explore/PlaceMapsHint.svelte';
   import LinkCopiedPill from '$lib/features/explore/LinkCopiedPill.svelte';
-  import { seriesOverviewIds } from '$lib/map/stores/seriesOverview';
+  import { seriesFull, seriesOverviewIds } from '$lib/map/stores/seriesOverview';
   import { buildQuickGroups, type BrowseTarget } from '$lib/features/explore/exploreQuickActions';
   import ExploreSheet from '$lib/features/explore/ExploreSheet.svelte';
   import SheetBadge from '$lib/features/explore/SheetBadge.svelte';
@@ -1554,7 +1554,9 @@
         <PlaceMapsHint
           below={barShown && isMobile}
           label={$t('Zoom in to see the sheets')}
+          extra={role === 'admin' ? $t('Load all sheets') : null}
           on:open={zoomIntoSeries}
+          on:extra={() => seriesFull.set(true)}
           on:dismiss={() => (seriesHintHidden = true)}
         />
       {:else if showHint && !topSeries}
