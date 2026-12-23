@@ -86,12 +86,19 @@ export const posts: BlogPost[] = [
 
 <h2 lang="vi">Tiếng Việt</h2>
 <div lang="vi">
-<p>Một tờ bản đồ cũ có thể khớp lưới hoàn toàn mà vẫn nằm sai chỗ. Preprint mới của chúng tôi cho thấy điều đó trên cả một bộ: bản đồ Đông Dương 1:100.000 của Pháp, in hai lần trong khoảng 1900–1959. Bài đã gửi lên EarthArXiv và <strong>chưa qua bình duyệt</strong>.</p>
-<p><strong>Đặt một tờ vào vị trí (địa tham chiếu, <em>georeferencing</em>) thế nào.</strong> Máy tìm bốn góc khung và đọc các con số in quanh khung. Máy chỉ nhận một ô lưới khi hai nguồn khác nhau cùng khớp, chẳng hạn mục lục và số in trên tờ. Nếu không, máy hỏi người. Trong 579 tờ, 533 tờ (92%) không cần ai giúp. Mục lục cũng có thể sai: 17 tờ bị ghi nhầm ô, phần lớn cách chỗ đúng từ 37,5 đến 78 km.</p>
-<p><strong>Lệch bao xa.</strong> Khớp khung chưa nói gì về thực địa. Vì vậy máy còn so sông và núi vẽ trên tờ với dữ liệu ngày nay, và làm được trên 472 tờ. Cả bộ nằm lệch khoảng <strong>505 m về phía tây</strong>. Chính cơ quan đo đạc đã ghi nhận một phần độ lệch này năm 1931. Sau khi dời mọi tờ cùng một đoạn, một nửa số tờ đo được lệch không quá khoảng 112 m, chừng một milimét trên bản in.</p>
-<p><strong>Chỗ nào còn sai.</strong> Còn 31 tờ lệch trên 600 m. Trong đó 26 tờ nằm ở Campuchia và Nam Lào, và cả 26 tờ đều được vẽ ít nhất một phần từ không ảnh 1945–1950. Chúng tôi chưa phân biệt được nguyên nhân là không ảnh hay vùng đất.</p>
-<p><strong>Cần lưu ý.</strong> Máy không đo được 107 tờ. Các điểm dò bằng tay cho sai số lớn hơn: 175 m so với 113 m, trên 311 tờ đo bằng cả hai cách. Mọi việc làm tay đều do một người, là tác giả. Trợ lý AI Claude viết mã theo chỉ dẫn của tác giả.</p>
-<p>Đọc <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">preprint (PDF, tiếng Anh)</a>, tải <a href="https://doi.org/10.5281/zenodo.25566719">dữ liệu và mã trên Zenodo</a>, hoặc mở cả bộ trên bản đồ: <a href="/explore?series=indochine-1-100-000-1st-edition-sgi-1900-1947&amp;solo=1#@16.6440,105.5695,5.33z,0r">ấn bản thứ nhất</a>, <a href="/explore?series=indochine-1-100-000-2nd-edition-sgi-1947-1959&amp;solo=1#@16.8625,105.5550,5.38z,0r">ấn bản thứ hai</a>. Bấm “Tải tất cả các tờ” để xem trọn một ấn bản.</p>
+<p><strong>Địa tham chiếu và đo sai số vị trí tự động cho 579 tờ bản đồ Đông Dương 1:100.000 (1900–1959)</strong></p>
+<p>Nghiên cứu này trình bày một phương pháp tự động nhằm đặt từng tờ của một bộ bản đồ cũ vào đúng vị trí, rồi đo xem tờ đó lệch thực địa bao xa. Đối tượng là bản đồ Đông Dương 1:100.000 của Pháp, gồm hai ấn bản in trong khoảng 1900–1959. Luận điểm chính là: một tờ bản đồ có thể khớp lưới tọa độ hoàn toàn mà nét vẽ trên tờ vẫn nằm sai chỗ. Do đó, việc khớp khung và việc đo sai số phải được tách riêng. Bài đã gửi lên EarthArXiv và <strong>chưa qua bình duyệt</strong>.</p>
+<h3>Địa tham chiếu từng tờ</h3>
+<p>Địa tham chiếu (<em>georeferencing</em>) là gán cho tờ bản đồ vị trí của nó trên mặt đất. Máy tìm bốn góc khung, đọc các tọa độ in quanh khung, và chỉ nhận một ô lưới khi hai nguồn khác nhau cùng khớp, chẳng hạn mục lục và số in trên tờ. Khi điều kiện này không đạt, tờ được chuyển cho người xử lý. Trong 579 tờ, 533 tờ (92%) được đặt hoàn toàn tự động.</p>
+<p>Yêu cầu hai nguồn là cần thiết vì bản thân mục lục cũng có sai sót: 17 tờ bị ghi nhầm ô, phần lớn cách vị trí đúng từ 37,5 đến 78 km.</p>
+<h3>Đo sai số vị trí</h3>
+<p>Để đo sai số, máy so sông và địa hình vẽ trên tờ với dữ liệu ngày nay. Phép đo tự động cho kết quả trên 472 tờ (82%). Cả bộ lệch khoảng <strong>505 m về phía tây</strong>, một phần đã được chính cơ quan đo đạc ghi nhận năm 1931. Sau khi dời mọi tờ cùng một đoạn, một nửa số tờ đo được lệch không quá khoảng 112 m, tức chừng một milimét trên bản in.</p>
+<h3>Những tờ còn lệch nhiều</h3>
+<p>Sau khi dời, 31 tờ vẫn lệch trên 600 m. Trong số đó, 26 tờ nằm ở Campuchia và Nam Lào, và cả 26 tờ đều được vẽ ít nhất một phần từ không ảnh 1945–1950. Dữ liệu hiện có chưa cho phép xác định nguyên nhân là không ảnh hay đặc điểm của vùng.</p>
+<h3>Giới hạn</h3>
+<p>Nghiên cứu có ba giới hạn chính. Thứ nhất, máy không đo được 107 tờ. Thứ hai, các điểm kiểm tra xác định bằng tay cho sai số lớn hơn: 175 m so với 113 m, trên 311 tờ được đo bằng cả hai cách. Thứ ba, toàn bộ phần việc thủ công do một người, là tác giả, thực hiện. Mã nguồn do trợ lý AI Claude viết theo chỉ dẫn của tác giả.</p>
+<h3>Bài viết và dữ liệu</h3>
+<p>Có thể đọc <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">toàn văn preprint (PDF, tiếng Anh)</a>, tải <a href="https://doi.org/10.5281/zenodo.25566719">dữ liệu và mã trên Zenodo</a>, hoặc mở cả bộ trên bản đồ: <a href="/explore?series=indochine-1-100-000-1st-edition-sgi-1900-1947&amp;solo=1#@16.6440,105.5695,5.33z,0r">ấn bản thứ nhất</a>, <a href="/explore?series=indochine-1-100-000-2nd-edition-sgi-1947-1959&amp;solo=1#@16.8625,105.5550,5.38z,0r">ấn bản thứ hai</a>. Bấm “Tải tất cả các tờ” để xem trọn một ấn bản.</p>
 </div>
 		`,
   },
