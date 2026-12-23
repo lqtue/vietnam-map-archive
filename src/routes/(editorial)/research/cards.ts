@@ -273,7 +273,7 @@ export const cards: Card[] = [
     status: 'partial',
     headline: '269 of 437 US Army sheets sat 455 m off and passed their check.',
     result:
-      "In the US Army's 1:50,000 survey, 269 of 437 sheets sat 395–528 m from where they belong (median 455 m), and each passed its own check. In the Indochine 1:100,000, 328 sheets pass and 23 are held back. The Tonkin atlas of 1950 was placed from its printed grid alone: 11 sheets, no point clicked by hand.",
+      "In the US Army's 1:50,000 survey, 269 of 437 sheets sat 395–528 m from where they belong (median 455 m), and each passed its own check. In the Indochine 1:100,000, 533 of 579 sheets were placed with no person; the series lay about 505 m west of the ground, and after one shift the typical error is 112 m on the 472 sheets measured (preprint, not peer reviewed). The Tonkin atlas of 1950 was placed from its printed grid alone: 11 sheets, no point clicked by hand.",
     studies: [
       {
         key: 'l7014-datum',
@@ -301,6 +301,7 @@ export const cards: Card[] = [
       },
     ],
     posts: [
+      'precise-but-not-accurate-2026-12',
       'how-the-georef-pipeline-works',
       'two-map-series-2026-09',
       'what-we-are-doing-now-2026-09',

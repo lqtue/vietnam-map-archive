@@ -48,7 +48,7 @@ export function chooseSeriesRendering(
   view: Extent | null,
   allocation: number,
   previousMode?: SeriesRenderingMode,
-  /** Staff check of a whole series: every sheet in view is drawn, whatever its size or number. */
+  /** The reader asked for the whole series: every sheet in view is drawn, whatever its size or number. */
   full = false
 ): SeriesRenderingChoice {
   if (!validExtent(view))

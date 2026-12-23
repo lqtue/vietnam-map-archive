@@ -202,8 +202,10 @@ for (const [seriesCount, mobile] of [
     await page.waitForTimeout(500);
     await camera(4);
     // Explore draws its own prompt (the pill) in place of LayerRenderer's box.
-    const notice = page.locator('.hint .open');
+    const notice = page.locator('.hint .open:not(.extra)');
     await expect(notice).toContainText('Zoom in to see the sheets');
+    // Every reader may load the whole series, but only by asking: nothing is fetched before.
+    await expect(page.locator('.hint .extra')).toHaveText('Load all sheets');
     expect(annotationRequests).toHaveLength(0);
     await expect(page.locator('.allmaps-warped-map-layer canvas')).toHaveCount(0);
 
