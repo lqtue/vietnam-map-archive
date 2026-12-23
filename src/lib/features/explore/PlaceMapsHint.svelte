@@ -102,6 +102,24 @@
     line-height: 1;
     cursor: pointer;
   }
+  /* Two actions do not fit side by side on a phone: the second takes a line of its own. */
+  @media (max-width: 480px) {
+    .hint {
+      flex-wrap: wrap;
+      height: auto;
+    }
+    .open {
+      flex: 1;
+      height: 36px;
+    }
+    .extra {
+      order: 1;
+      flex: 1 0 100%;
+      justify-content: center;
+      border-left: none;
+      border-top: var(--border-hair);
+    }
+  }
   .open:focus-visible,
   .x:focus-visible {
     outline: 2px solid var(--sb-accent);

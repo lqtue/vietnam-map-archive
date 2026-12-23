@@ -1554,7 +1554,7 @@
         <PlaceMapsHint
           below={barShown && isMobile}
           label={$t('Zoom in to see the sheets')}
-          extra={role === 'admin' ? $t('Load all sheets') : null}
+          extra={$t('Load all sheets')}
           on:open={zoomIntoSeries}
           on:extra={() => seriesFull.set(true)}
           on:dismiss={() => (seriesHintHidden = true)}

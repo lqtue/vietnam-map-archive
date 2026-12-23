@@ -345,6 +345,18 @@
     }
   }
 
+  /** "Load all sheets" answers for the series on screen when it was clicked, not for the next one. */
+  let shownSeries: string | null = null;
+  function dropFullOnNewSeries(overlays: OverlayLayer[]) {
+    const shown = overlays
+      .filter((o) => o.visible && o.ref.kind === 'series')
+      .map((o) => o.id)
+      .sort()
+      .join();
+    if (shownSeries !== null && shown !== shownSeries) seriesFull.set(false);
+    shownSeries = shown;
+  }
+
   // ── Lifecycle ────────────────────────────────────────────────────
   onMount(() => {
     unsubs.push(
@@ -355,6 +367,7 @@
 
         unsubs.push(
           layersStore.subscribe(($l) => {
+            dropFullOnNewSeries($l.overlays);
             queueSync($l.base, $l.overlays);
           })
         );

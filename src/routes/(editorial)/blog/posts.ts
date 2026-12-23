@@ -40,8 +40,8 @@ export const posts: BlogPost[] = [
       'A new preprint on the French 1:100,000 map of Indochina. A machine placed 533 of 579 sheets with no person, then found the whole series lying about 505 m west of the ground. The data and code are public. Có bản tiếng Việt ở cuối bài.',
     content: `
 <figure>
-<a href="/images/blog/indochine-100k-preprint.webp"><img src="/images/blog/indochine-100k-preprint.webp" alt="A map of the sheets coloured by error, three numbers (92% placed with no person, 505 m west of the ground, 112 m typical error left), and one detail of Hải Phòng before and after the shift" loading="lazy" width="1600" height="900" /></a>
-<figcaption><strong>The series in one picture.</strong> The error is the machine’s own measure, against today’s rivers and relief.</figcaption>
+<a href="/images/blog/indochine-100k-series.webp"><img src="/images/blog/indochine-100k-series.webp" alt="Two maps of Indochina built from the scanned sheets, first edition and second edition; orange outlines mark sheets placed with a person’s help" loading="lazy" width="2000" height="1671" /></a>
+<figcaption><strong>The series as placed, by edition.</strong> Orange outlines: placed with a person’s help. Figure 7 of the preprint. Scans: IGN, CC BY 4.0. Borders: Natural Earth.</figcaption>
 </figure>
 
 <p>An old map can fit its grid exactly and still be in the wrong place. Our new preprint shows this on a whole series: the French 1:100,000 map of Indochina, printed in two editions between 1900 and 1959. It has been sent to EarthArXiv and has <strong>not been peer reviewed</strong>.</p>
@@ -49,13 +49,25 @@ export const posts: BlogPost[] = [
 <h2>How a sheet is placed</h2>
 <p>The machine finds the four corners of the frame and reads the numbers printed around it. It accepts a place on the grid only when two different sources agree, such as the catalogue and the print. Otherwise it asks a person. Of 579 sheets, 533 (92%) needed no one.</p>
 <p>The rule matters because the catalogue can be wrong. Seventeen records were filed in the wrong cell, most of them 37.5 to 78 km from where they belong.</p>
+<figure>
+<a href="/images/blog/indochine-100k-khong.webp"><img src="/images/blog/indochine-100k-khong.webp" alt="The sheet Khong (W): its corner, three printed longitudes as read, the two cells claimed for it, and what each source says" loading="lazy" width="2000" height="1654" /></a>
+<figcaption><strong>One misfiled sheet, Khong (W).</strong> The catalogue puts it 75 km from the cell its own margins name. Figure 4 of the preprint. Scans: IGN, CC BY 4.0.</figcaption>
+</figure>
 
 <h2>How far off it is</h2>
 <p>A good fit to the frame says nothing about the ground. So the machine also matches the rivers and hills drawn on each sheet to modern data. It could do this for 472 sheets.</p>
 <p>The whole series lies about <strong>505 m west</strong> of the ground. The survey itself recorded part of this offset in 1931. We moved every sheet by the same amount. After that, half of the measured sheets lie within about 112 m, roughly a millimetre on the printed map.</p>
+<figure>
+<a href="/images/blog/indochine-100k-three-errors.webp"><img src="/images/blog/indochine-100k-three-errors.webp" alt="Three kinds of error with examples: a wrong cell, a shifted series, and a drawing out of place, above a chart of all measured sheets" loading="lazy" width="1980" height="2565" /></a>
+<figcaption><strong>Three errors a good fit does not show.</strong> Magenta: water today, © OpenStreetMap contributors. Figure 1 of the preprint. Scans: IGN, CC BY 4.0.</figcaption>
+</figure>
 
 <h2>Where it is still wrong</h2>
 <p>Thirty-one sheets are still more than 600 m off. Of these, 26 lie in Cambodia and southern Laos, and all 26 were drawn at least partly from air photographs of 1945–1950. We cannot yet tell whether the photographs or the region is the cause.</p>
+<figure>
+<a href="/images/blog/indochine-100k-error-map.webp"><img src="/images/blog/indochine-100k-error-map.webp" alt="Two maps of the sheets coloured by error; most sheets over 600 m, in red, lie in Cambodia and southern Laos" loading="lazy" width="1980" height="1680" /></a>
+<figcaption><strong>The error of each sheet after the shift.</strong> Red: over 600 m. Arrows: the direction of the error. It also shows sheets measured by hand, so it holds two more red sheets than the 31 above. Figure 8 of the preprint. Borders: Natural Earth.</figcaption>
+</figure>
 
 <h2>What to keep in mind</h2>
 <ul>
@@ -68,21 +80,18 @@ export const posts: BlogPost[] = [
 <ul>
 <li><a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">The preprint, with its supplement (PDF)</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.25566719">Data and code on Zenodo</a>: the position of every sheet, its measured error, and what is needed to rebuild the numbers</li>
-<li>The sheets in the archive: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">first edition, 1900–1947</a> and <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">second edition, 1947–1959</a>, shown with the shift applied</li>
+<li>On the map: <a href="/explore?series=indochine-1-100-000-1st-edition-sgi-1900-1947&amp;solo=1#@16.6440,105.5695,5.33z,0r">first edition, 1900–1947</a> and <a href="/explore?series=indochine-1-100-000-2nd-edition-sgi-1947-1959&amp;solo=1#@16.8625,105.5550,5.38z,0r">second edition, 1947–1959</a>, with the shift applied. Press “Load all sheets” to see a whole edition at once; it takes a moment.</li>
+<li>Sheet by sheet: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">first edition</a> and <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">second edition</a> in the catalogue</li>
 </ul>
 
 <h2 lang="vi">Tiếng Việt</h2>
-<figure>
-<a href="/images/blog/indochine-100k-preprint-vi.webp"><img src="/images/blog/indochine-100k-preprint-vi.webp" alt="Bản đồ các tờ tô màu theo sai số, ba con số (92% tự đặt không cần người, lệch 505 m về phía tây, sai số điển hình còn lại 112 m) và một góc tờ Hải Phòng trước và sau khi dời" loading="lazy" width="1600" height="900" /></a>
-<figcaption lang="vi"><strong>Cả bộ bản đồ trong một hình.</strong> Sai số do máy tự đo, so với sông và địa hình ngày nay.</figcaption>
-</figure>
 <div lang="vi">
 <p>Một tờ bản đồ cũ có thể khớp lưới hoàn toàn mà vẫn nằm sai chỗ. Preprint mới của chúng tôi cho thấy điều đó trên cả một bộ: bản đồ Đông Dương 1:100.000 của Pháp, in hai lần trong khoảng 1900–1959. Bài đã gửi lên EarthArXiv và <strong>chưa qua bình duyệt</strong>.</p>
 <p><strong>Đặt một tờ vào vị trí (địa tham chiếu, <em>georeferencing</em>) thế nào.</strong> Máy tìm bốn góc khung và đọc các con số in quanh khung. Máy chỉ nhận một ô lưới khi hai nguồn khác nhau cùng khớp, chẳng hạn mục lục và số in trên tờ. Nếu không, máy hỏi người. Trong 579 tờ, 533 tờ (92%) không cần ai giúp. Mục lục cũng có thể sai: 17 tờ bị ghi nhầm ô, phần lớn cách chỗ đúng từ 37,5 đến 78 km.</p>
 <p><strong>Lệch bao xa.</strong> Khớp khung chưa nói gì về thực địa. Vì vậy máy còn so sông và núi vẽ trên tờ với dữ liệu ngày nay, và làm được trên 472 tờ. Cả bộ nằm lệch khoảng <strong>505 m về phía tây</strong>. Chính cơ quan đo đạc đã ghi nhận một phần độ lệch này năm 1931. Sau khi dời mọi tờ cùng một đoạn, một nửa số tờ đo được lệch không quá khoảng 112 m, chừng một milimét trên bản in.</p>
 <p><strong>Chỗ nào còn sai.</strong> Còn 31 tờ lệch trên 600 m. Trong đó 26 tờ nằm ở Campuchia và Nam Lào, và cả 26 tờ đều được vẽ ít nhất một phần từ không ảnh 1945–1950. Chúng tôi chưa phân biệt được nguyên nhân là không ảnh hay vùng đất.</p>
 <p><strong>Cần lưu ý.</strong> Máy không đo được 107 tờ. Các điểm dò bằng tay cho sai số lớn hơn: 175 m so với 113 m, trên 311 tờ đo bằng cả hai cách. Mọi việc làm tay đều do một người, là tác giả. Trợ lý AI Claude viết mã theo chỉ dẫn của tác giả.</p>
-<p>Đọc <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">preprint (PDF, tiếng Anh)</a>, tải <a href="https://doi.org/10.5281/zenodo.25566719">dữ liệu và mã trên Zenodo</a>, hoặc xem các tờ trong kho: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">ấn bản thứ nhất</a>, <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">ấn bản thứ hai</a>.</p>
+<p>Đọc <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">preprint (PDF, tiếng Anh)</a>, tải <a href="https://doi.org/10.5281/zenodo.25566719">dữ liệu và mã trên Zenodo</a>, hoặc mở cả bộ trên bản đồ: <a href="/explore?series=indochine-1-100-000-1st-edition-sgi-1900-1947&amp;solo=1#@16.6440,105.5695,5.33z,0r">ấn bản thứ nhất</a>, <a href="/explore?series=indochine-1-100-000-2nd-edition-sgi-1947-1959&amp;solo=1#@16.8625,105.5550,5.38z,0r">ấn bản thứ hai</a>. Bấm “Tải tất cả các tờ” để xem trọn một ấn bản.</p>
 </div>
 		`,
   },

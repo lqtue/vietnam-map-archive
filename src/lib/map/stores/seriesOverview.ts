@@ -8,7 +8,8 @@ import { writable } from 'svelte/store';
 export const seriesOverviewIds = writable<string[]>([]);
 
 /**
- * True while an admin has asked for every sheet of the shown series, at any zoom.
- * Explore sets it from its prompt; LayerRenderer reads it. Off again on leaving the page.
+ * True while the reader has asked for every sheet of the shown series, at any zoom. Never
+ * on by itself: one click can cost hundreds of requests. Explore sets it from its prompt;
+ * LayerRenderer reads it, and turns it off when the series shown change or the page closes.
  */
 export const seriesFull = writable(false);
