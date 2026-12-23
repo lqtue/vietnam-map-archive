@@ -31,6 +31,62 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'precise-but-not-accurate-2026-12',
+    title: 'Precise but Not Accurate: 579 Sheets of Indochina, Placed and Measured',
+    date: '2026-12-23',
+    topic: 'extraction',
+    category: 'research',
+    excerpt:
+      'A new preprint on the French 1:100,000 map of Indochina. A machine placed 533 of 579 sheets with no person, then found the whole series lying about 505 m west of the ground. The data and code are public. Có bản tiếng Việt ở cuối bài.',
+    content: `
+<figure>
+<a href="/images/blog/indochine-100k-preprint.webp"><img src="/images/blog/indochine-100k-preprint.webp" alt="A map of the sheets coloured by error, three numbers (92% placed with no person, 505 m west of the ground, 112 m typical error left), and one detail of Hải Phòng before and after the shift" loading="lazy" width="1600" height="900" /></a>
+<figcaption><strong>The series in one picture.</strong> The error is the machine’s own measure, against today’s rivers and relief.</figcaption>
+</figure>
+
+<p>An old map can fit its grid exactly and still be in the wrong place. Our new preprint shows this on a whole series: the French 1:100,000 map of Indochina, printed in two editions between 1900 and 1959. It has been sent to EarthArXiv and has <strong>not been peer reviewed</strong>.</p>
+
+<h2>How a sheet is placed</h2>
+<p>The machine finds the four corners of the frame and reads the numbers printed around it. It accepts a place on the grid only when two different sources agree, such as the catalogue and the print. Otherwise it asks a person. Of 579 sheets, 533 (92%) needed no one.</p>
+<p>The rule matters because the catalogue can be wrong. Seventeen records were filed in the wrong cell, most of them 37.5 to 78 km from where they belong.</p>
+
+<h2>How far off it is</h2>
+<p>A good fit to the frame says nothing about the ground. So the machine also matches the rivers and hills drawn on each sheet to modern data. It could do this for 472 sheets.</p>
+<p>The whole series lies about <strong>505 m west</strong> of the ground. The survey itself recorded part of this offset in 1931. We moved every sheet by the same amount. After that, half of the measured sheets lie within about 112 m, roughly a millimetre on the printed map.</p>
+
+<h2>Where it is still wrong</h2>
+<p>Thirty-one sheets are still more than 600 m off. Of these, 26 lie in Cambodia and southern Laos, and all 26 were drawn at least partly from air photographs of 1945–1950. We cannot yet tell whether the photographs or the region is the cause.</p>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li>107 sheets could not be measured by the machine.</li>
+<li>Points located by hand give a larger error: 175 m, against 113 m, on the 311 sheets measured both ways.</li>
+<li>One person, the author, did all the work by hand. An AI assistant, Claude, wrote the code under the author’s direction.</li>
+</ul>
+
+<h2>Read it, use it</h2>
+<ul>
+<li><a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">The preprint, with its supplement (PDF)</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25566719">Data and code on Zenodo</a>: the position of every sheet, its measured error, and what is needed to rebuild the numbers</li>
+<li>The sheets in the archive: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">first edition, 1900–1947</a> and <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">second edition, 1947–1959</a>, shown with the shift applied</li>
+</ul>
+
+<h2 lang="vi">Tiếng Việt</h2>
+<figure>
+<a href="/images/blog/indochine-100k-preprint-vi.webp"><img src="/images/blog/indochine-100k-preprint-vi.webp" alt="Bản đồ các tờ tô màu theo sai số, ba con số (92% tự đặt không cần người, lệch 505 m về phía tây, sai số điển hình còn lại 112 m) và một góc tờ Hải Phòng trước và sau khi dời" loading="lazy" width="1600" height="900" /></a>
+<figcaption lang="vi"><strong>Cả bộ bản đồ trong một hình.</strong> Sai số do máy tự đo, so với sông và địa hình ngày nay.</figcaption>
+</figure>
+<div lang="vi">
+<p>Một tờ bản đồ cũ có thể khớp lưới hoàn toàn mà vẫn nằm sai chỗ. Preprint mới của chúng tôi cho thấy điều đó trên cả một bộ: bản đồ Đông Dương 1:100.000 của Pháp, in hai lần trong khoảng 1900–1959. Bài đã gửi lên EarthArXiv và <strong>chưa qua bình duyệt</strong>.</p>
+<p><strong>Đặt một tờ thế nào.</strong> Máy tìm bốn góc khung và đọc các con số in quanh khung. Máy chỉ nhận một ô lưới khi hai nguồn khác nhau cùng khớp, chẳng hạn mục lục và số in trên tờ. Nếu không, máy hỏi người. Trong 579 tờ, 533 tờ (92%) không cần ai giúp. Mục lục cũng có thể sai: 17 tờ bị ghi nhầm ô, phần lớn cách chỗ đúng từ 37,5 đến 78 km.</p>
+<p><strong>Lệch bao xa.</strong> Khớp khung chưa nói gì về thực địa. Vì vậy máy còn so sông và núi vẽ trên tờ với dữ liệu ngày nay, và làm được trên 472 tờ. Cả bộ nằm lệch khoảng <strong>505 m về phía tây</strong>. Chính cơ quan đo đạc đã ghi nhận một phần độ lệch này năm 1931. Sau khi dời mọi tờ cùng một đoạn, một nửa số tờ đo được lệch không quá khoảng 112 m, chừng một milimét trên bản in.</p>
+<p><strong>Chỗ nào còn sai.</strong> Còn 31 tờ lệch trên 600 m. Trong đó 26 tờ nằm ở Campuchia và Nam Lào, và cả 26 tờ đều được vẽ ít nhất một phần từ không ảnh 1945–1950. Chúng tôi chưa phân biệt được nguyên nhân là không ảnh hay vùng đất.</p>
+<p><strong>Cần lưu ý.</strong> Máy không đo được 107 tờ. Các điểm dò bằng tay cho sai số lớn hơn: 175 m so với 113 m, trên 311 tờ đo bằng cả hai cách. Mọi việc làm tay đều do một người, là tác giả. Trợ lý AI Claude viết mã theo chỉ dẫn của tác giả.</p>
+<p>Đọc <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">preprint (PDF, tiếng Anh)</a>, tải <a href="https://doi.org/10.5281/zenodo.25566719">dữ liệu và mã trên Zenodo</a>, hoặc xem các tờ trong kho: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">ấn bản thứ nhất</a>, <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">ấn bản thứ hai</a>.</p>
+</div>
+		`,
+  },
+  {
     slug: 'faster-on-phones-citable-2026-12',
     title: 'December: Faster on Phones, and Every Detail Can Be Cited',
     date: '2026-12-14',
