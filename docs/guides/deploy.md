@@ -84,7 +84,7 @@ different failure.
 
 Static (built at deploy, served from the edge, **no Worker runs**), English and under `/vi`:
 `/`, `/about`, `/changelog`, `/research`, `/blog`, every `/blog/<slug>`, `/contribute`,
-`/contribute/georef`, `/directory`. Each route exports `prerender = true`; `kit.prerender.entries` in
+`/contribute/georef`, `/contribute/read`, `/directory`. Each route exports `prerender = true`; `kit.prerender.entries` in
 `svelte.config.js` names every address (`staticPaths`; the blog slugs are read off `blog/posts.ts`) and turns
 link-following off. The build writes `<name>.html`, and `_routes.json` excludes them. Not static, on purpose:
 `/catalog` and its sheet, area and place pages, `/login`, `/profile`, `/admin`, `/screens` (per reader or

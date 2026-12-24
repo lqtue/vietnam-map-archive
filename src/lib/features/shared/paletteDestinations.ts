@@ -93,6 +93,14 @@ export const DESTINATIONS: Destination[] = [
     keywords: 'help volunteer join tasks',
   },
   {
+    href: '/contribute/read',
+    label: 'Read a map',
+    hint: 'Type the words in three small pictures; no account needed',
+    group: 'Contribute',
+    role: 'anyone',
+    keywords: 'transcribe type words names volunteer',
+  },
+  {
     href: '/contribute/georef',
     label: 'Georeference a map',
     hint: 'Pin a scan to the world',

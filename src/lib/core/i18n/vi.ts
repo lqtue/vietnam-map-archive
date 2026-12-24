@@ -636,4 +636,26 @@ export const vi: Record<string, string> = {
   'Citation style': 'Kiểu trích dẫn',
   'Plain text': 'Văn bản thường',
   'Link to this map': 'Liên kết đến bản đồ này',
+  'Read a map': 'Đọc bản đồ',
+  'Start reading': 'Bắt đầu đọc',
+  'Type the words you see in three small pictures of an old map. No account needed, and it works on a phone.':
+    'Gõ lại chữ bạn thấy trong ba mảnh nhỏ của một bản đồ cũ. Không cần tài khoản, dùng được trên điện thoại.',
+  'Type the large words in the middle, as printed. Leave out accents if you cannot type them, and please do not look anything up.':
+    'Gõ dòng chữ lớn ở giữa ảnh, đúng như in. Không gõ được dấu cũng không sao. Xin đừng tra cứu.',
+  'No account, no name: this browser keeps a random number so that you do not get the same word twice. What you type is released as open data (CC0) once checked.':
+    'Không cần tài khoản, không hỏi tên: trình duyệt này giữ một mã số ngẫu nhiên để bạn không gặp lại chữ đã đọc. Những gì bạn gõ, sau khi kiểm tra, sẽ thành dữ liệu mở (CC0).',
+  'The words could not be loaded. Please try again.': 'Chưa tải được chữ. Xin thử lại.',
+  'What is printed here?': 'Chữ gì được in ở đây?',
+  'Can’t read it': 'Không đọc được',
+  'Your words were not saved yet.': 'Chưa lưu được chữ bạn gõ.',
+  'Saving your words…': 'Đang lưu chữ bạn gõ…',
+  'Thank you. You have read {N} words today.': 'Cảm ơn bạn. Hôm nay bạn đã đọc {N} mảnh chữ.',
+  'When someone else reads the same word the same way, it goes to the archive to check.':
+    'Khi một người khác cũng đọc giống bạn, chữ đó được chuyển cho người phụ trách kiểm tra.',
+  'Read three more': 'Đọc thêm ba mảnh',
+  'See the maps': 'Xem bản đồ',
+  'There are no words left for you to read just now. Thank you.':
+    'Hiện không còn chữ nào để bạn đọc. Cảm ơn bạn.',
+  Back: 'Quay lại',
+  'Try again': 'Thử lại',
 };

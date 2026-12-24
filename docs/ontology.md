@@ -117,6 +117,7 @@ without any sign, so fix the lowest broken layer first. Two more groups sit outs
 | **review task** | One kind of review question, with the seed and blind share that decide who sees a proposal | `review_tasks` (mig 122) |
 | **review item** | What a reviewer judges: what both arms see, the machine's proposal, a hash of exactly what is judged | `review_items` (mig 122) |
 | **review event** | One verdict or undo: who, when shown, when decided, whether the proposal was shown. Insert-only. | `review_events` (mig 122) |
+| **word round** | Three crops a visitor without an account reads on `/contribute/read`: two unread, one with a known answer. It counts when the known word is right. | `review_events.round`, `.visitor` (mig 130) |
 
 Studies cite figures from journals and the paper's number ledger (`paper/CLAUDE.md`).
 

@@ -46,6 +46,20 @@
 
   <main class="editorial-main">
     <section class="contribute-grid">
+      <a href="/contribute/read" class="section-card is-sm is-link card-link">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-title-sm">{$t('Read a map')}</h2>
+            <p class="section-desc">
+              {$t(
+                'Type the words you see in three small pictures of an old map. No account needed, and it works on a phone.'
+              )}
+            </p>
+          </div>
+        </div>
+        <span class="card-cta">{$t('Start reading')}</span>
+      </a>
+
       <a href="/scan?mode=prepare" class="section-card is-sm is-link card-link">
         <div class="section-card-header">
           <div>

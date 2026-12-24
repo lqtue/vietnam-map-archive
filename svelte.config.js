@@ -36,6 +36,7 @@ const staticPaths = [
   '/blog',
   '/contribute',
   '/contribute/georef',
+  '/contribute/read',
   '/directory',
   ...blogSlugs.map((slug) => /** @type {`/${string}`} */ (`/blog/${slug}`)),
 ];
@@ -105,7 +106,10 @@ const config = {
           themeScriptHash,
           'https://www.googletagmanager.com',
           'https://static.cloudflareinsights.com',
+          // The bot check on /contribute/read (Turnstile): its script, and the frame it draws.
+          'https://challenges.cloudflare.com',
         ],
+        'frame-src': ['https://challenges.cloudflare.com'],
         'style-src': ['self', 'unsafe-inline'],
         'img-src': ['self', 'data:', 'blob:', 'https:'],
         'connect-src': ['self', 'https:'],

@@ -123,6 +123,7 @@ export const LOCALIZED_PATHS = [
   '/changelog',
   '/contribute',
   '/contribute/georef',
+  '/contribute/read',
   '/directory',
 ];
 

@@ -1159,9 +1159,11 @@ export type Database = {
           readings: Json
           received_at: string
           reviewer: string | null
+          round: string | null
           shown_at: string
           task: string
           verdicts: Json
+          visitor: string | null
         }
         Insert: {
           bound: string
@@ -1176,9 +1178,11 @@ export type Database = {
           readings?: Json
           received_at?: string
           reviewer?: string | null
+          round?: string | null
           shown_at: string
           task: string
           verdicts?: Json
+          visitor?: string | null
         }
         Update: {
           bound?: string
@@ -1193,9 +1197,11 @@ export type Database = {
           readings?: Json
           received_at?: string
           reviewer?: string | null
+          round?: string | null
           shown_at?: string
           task?: string
           verdicts?: Json
+          visitor?: string | null
         }
         Relationships: [
           {
@@ -2397,6 +2403,20 @@ export type Database = {
         Returns: string
       }
       record_map_view: { Args: { p_map_id: string }; Returns: boolean }
+      review_round: {
+        Args: {
+          p_known: number
+          p_task: string
+          p_unread: number
+          p_visitor: string
+        }
+        Returns: {
+          bound: string
+          item_id: string
+          known: boolean
+          payload: Json
+        }[]
+      }
       revert_recent_validations: {
         Args: { p_map_id: string; p_user: string; p_window_mins?: number }
         Returns: number

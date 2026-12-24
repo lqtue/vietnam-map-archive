@@ -73,6 +73,7 @@ RUN = {
     "work/review-kit/review_page.py": SC,
     "work/review-kit/review_record.py": [],
     "work/review-kit/review_sync.py": SC,
+    "work/review-kit/word_readings.py": SC,
     "work/worker/vma_worker.py": SC,
 }
 RUN["work/ocr/scripts/ocr.py"] = ["self-check"]
