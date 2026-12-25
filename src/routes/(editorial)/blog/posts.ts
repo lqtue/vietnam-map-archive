@@ -108,7 +108,7 @@ export const posts: BlogPost[] = [
     date: '2026-12-14',
     category: 'update',
     excerpt:
-      'The map viewer and the catalogue were rebuilt for phones, any box on a sheet can now be cited with its own link, two sheets sit side by side, and pages load with less code. Có bản tiếng Việt ở cuối bài.',
+      'The map viewer and the catalogue were rebuilt for phones, any box on a sheet can now be cited with its own link, two sheets sit side by side, and pages load with less code. Added on 25 December: help read a map without an account, and our first preprint. Có bản tiếng Việt ở cuối bài.',
     content: `
 <figure>
 <a href="/images/blog/december-2026.webp"><img src="/images/blog/december-2026.webp" alt="Three phone screens (map viewer, quick actions, catalogue) beside a cited box on a sheet and two sheets side by side" loading="lazy" width="1600" height="900" /></a>
@@ -126,6 +126,13 @@ export const posts: BlogPost[] = [
 
 <h2>Faster</h2>
 <p>The home page and the text pages are now built ahead of time. Sheet pages are cached for five minutes. Explore loads about a fifth less code before it shows the first old map. That is a measure of code, not of seconds: we will judge speed by what real visitors see over the coming weeks.</p>
+
+<h2>Added on 25 December</h2>
+<p><strong>Help read a map.</strong> At <a href="/contribute/read">Read a map</a> you type the words in three small pictures. There is no account. When two people type the same thing, staff check it before it enters the archive. The first set is 100 names around Saigon, from maps of 1912 and 1922.</p>
+<p><strong>Our first preprint.</strong> <a href="https://doi.org/10.31223/X54N9M">“Precise but not accurate”</a> places the French 1:100,000 map of Indochina and measures how far off it is. It has not been peer reviewed. <a href="/blog/precise-but-not-accurate-2026-12">A shorter account</a> is on this blog. The corrected positions are on the map, and “Load all sheets” draws a whole series at once.</p>
+<p><strong>Search.</strong> A place is found under its old, English and unaccented names, and a result opens the map in the right place.</p>
+<p><strong>Catalogue.</strong> You can pick Laos, Cambodia and southern China. On the map, a sheet known or thought to sit far out of place carries a warning.</p>
+<p><strong>Share and Cite</strong> are one screen, with citations in Chicago, APA, MLA, Harvard, BibTeX or RIS.</p>
 <p>The full list is in the <a href="/changelog">changelog</a>.</p>
 
 <h2 lang="vi">Tiếng Việt</h2>
@@ -138,6 +145,12 @@ export const posts: BlogPost[] = [
 <p><strong>Trích dẫn một khung.</strong> Kéo một khung trên bất kỳ tờ nào đã đặt lên bản đồ. Bạn nhận được liên kết đến vùng cắt, một dòng trích dẫn (tác giả, tên, năm, khung, nơi lưu giữ, trang của tờ) và liên kết quay lại đúng chỗ đó. Địa chỉ vùng cắt theo chuẩn IIIF Image API mức 1.</p>
 <p><strong>Hai tờ cạnh nhau.</strong> Chế độ chia đôi giữ hai tờ, mỗi tờ có thanh năm riêng.</p>
 <p><strong>Nhanh hơn.</strong> Trang chủ và các trang chữ được dựng sẵn. Trang Khám phá tải ít hơn khoảng một phần năm mã trước khi hiện bản đồ cũ đầu tiên. Đó là số đo về mã, chưa phải số giây: chúng tôi sẽ đánh giá tốc độ qua trải nghiệm thật của người dùng trong vài tuần tới.</p>
+<h3>Bổ sung ngày 25/12</h3>
+<p><strong>Cùng đọc bản đồ.</strong> Ở trang <a href="/contribute/read">Đọc bản đồ</a>, bạn gõ lại chữ in trong ba ảnh nhỏ, không cần tài khoản. Khi hai người gõ giống nhau, ban quản trị kiểm tra lại rồi mới đưa vào kho lưu trữ. Đợt đầu gồm 100 tên quanh Sài Gòn, lấy từ bản đồ năm 1912 và 1922.</p>
+<p><strong>Preprint đầu tiên.</strong> <a href="https://doi.org/10.31223/X54N9M">“Precise but not accurate”</a> đặt bộ bản đồ Đông Dương 1:100.000 của Pháp vào vị trí và đo xem bộ này lệch bao xa. Bài chưa qua bình duyệt. Có <a href="/blog/precise-but-not-accurate-2026-12">bản tóm tắt tiếng Việt</a> trên blog. Các vị trí đã chỉnh có trên bản đồ, và nút “Tải tất cả các tờ” hiện cả bộ cùng lúc.</p>
+<p><strong>Tìm kiếm.</strong> Có thể tìm một địa danh bằng tên cũ, tên tiếng Anh hoặc tên không dấu. Kết quả mở bản đồ đúng chỗ.</p>
+<p><strong>Danh mục.</strong> Có thể chọn Lào, Campuchia và miền nam Trung Quốc. Trên bản đồ, tờ nào đã biết hoặc bị ngờ là lệch xa sẽ có dấu cảnh báo.</p>
+<p><strong>Chia sẻ và trích dẫn</strong> nằm chung một màn hình, với các kiểu Chicago, APA, MLA, Harvard, BibTeX và RIS.</p>
 </div>
 		`,
   },

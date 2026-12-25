@@ -59,6 +59,7 @@ export const releases: Release[] = [
       'Share and Cite are one screen, with citations in Chicago, APA, MLA, Harvard, BibTeX or RIS, and every page now has one plain look.',
     ],
     current: true,
+    post: 'faster-on-phones-citable-2026-12',
   },
   {
     version: '7.6',
