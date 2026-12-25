@@ -50,7 +50,7 @@ export const posts: BlogPost[] = [
 <ul>
 <li><a href="/catalog/1865-projet-de-ville-500000-ames-saigon"><strong>A city for 500,000 people.</strong></a> Signed Coffyn. The sheet is headed 1863, and this copy is dated Paris, 11 October 1865. It is a project: it shows what was planned, not what was built.</li>
 <li><a href="/catalog/1874-plan-de-cholon"><strong>Chợ Lớn, 1874.</strong></a> By V. Roger, a surveyor of the land registry, with a line in Chinese beside the title.</li>
-<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Drawn by Carmouze for the land registry. We have the first sheet only.</li>
+<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Drawn by Carmouze for the land registry at 1:5,000 and printed in two halves. The scan shows both, with a gap between them that is not on the ground.</li>
 <li><a href="/catalog/1927-plan-de-saigon-bureau-du-tourisme"><strong>Saigon for visitors, 1927.</strong></a> The tourist office’s plan, with an index of streets, hotels and banks.</li>
 <li><a href="/catalog/1945-town-plan-of-saigon-cholon"><strong>Saigon and Chợ Lớn, 1945.</strong></a> A town plan marked “Restricted”.</li>
 <li><a href="/catalog/1975-saigon-facilities-map"><strong>April 1975.</strong></a> The “Saigon Facilities Map”, with numbered assembly points.</li>
@@ -79,7 +79,7 @@ export const posts: BlogPost[] = [
 <ul>
 <li><a href="/catalog/1865-projet-de-ville-500000-ames-saigon"><strong>Thành phố cho 500.000 dân.</strong></a> Người ký là Coffyn. Đầu bản vẽ ghi năm 1863, còn bản sao này đề Paris, ngày 11/10/1865. Đây là đồ án: bản vẽ cho thấy điều được dự kiến, không phải điều đã xây.</li>
 <li><a href="/catalog/1874-plan-de-cholon"><strong>Chợ Lớn, 1874.</strong></a> Do V. Roger, nhân viên đo đạc địa chính, lập; cạnh tên bản đồ có một dòng chữ Hán.</li>
-<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Do Carmouze lập cho sở địa chính. Hiện chỉ có tờ thứ nhất.</li>
+<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Do Carmouze lập cho sở địa chính, tỷ lệ 1:5.000, in thành hai nửa. Bản quét có đủ cả hai; khoảng trống ở giữa không có trên thực địa.</li>
 <li><a href="/catalog/1927-plan-de-saigon-bureau-du-tourisme"><strong>Sài Gòn cho du khách, 1927.</strong></a> Bản đồ của phòng du lịch, kèm bảng tra đường phố, khách sạn và ngân hàng.</li>
 <li><a href="/catalog/1945-town-plan-of-saigon-cholon"><strong>Sài Gòn và Chợ Lớn, 1945.</strong></a> Bản đồ thành phố có đóng dấu “Restricted” (hạn chế lưu hành).</li>
 <li><a href="/catalog/1975-saigon-facilities-map"><strong>Tháng 4/1975.</strong></a> “Saigon Facilities Map”, có đánh số các điểm tập kết.</li>
