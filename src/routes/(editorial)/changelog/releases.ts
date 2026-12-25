@@ -44,7 +44,7 @@ export const releases: Release[] = [
   {
     version: '7.7',
     date: '2026-12-25',
-    headline: 'Faster, citable, and open to every reader’s help',
+    headline: 'Faster, citable, open to all',
     changes: [
       'Pages open sooner: the front page and the text pages are ready-made files, sheet pages fetch in parallel, and the map loads less code before the first old map appears.',
       'Draw a box on a sheet to cite it: you get a link to exactly that piece of the scan and a citation line with maker, title, date, holder and the day you looked.',
