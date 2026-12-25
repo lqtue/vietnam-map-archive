@@ -203,7 +203,8 @@ serving costs storage only (~$0.15/mo at 20 maps × ~500 MB; ~$1.50/mo at 200).
   `info.json` at `tiles/{mapId}/info.json`. A re-tile adds a sibling prefix `tiles/{mapId}/v{N}/…`
   served at `/iiif/{mapId}/v{N}` — the original keys are never touched (*Re-tiling a mirrored map*
   above).
-- Production route `iiif.maparchive.vn/iiif/*` on zone `maparchive.vn`. (Older notes say
+- Production routes `iiif.maparchive.vn/iiif/*` and `/basemap/*` on zone `maparchive.vn`; most tiles
+  never reach them (*Tiles without the Worker* below). (Older notes say
   `iiif.vmaproject.org` — that host was never live; a stale comment survives at
   `scripts/tile_map.sh:11`.)
 - Tiles are served `Cache-Control: immutable`; `info.json` is served `max-age=0` because the worker
@@ -212,6 +213,29 @@ serving costs storage only (~$0.15/mo at 20 maps × ~500 MB; ~$1.50/mo at 200).
   will not load the overlay without it.
 - Source scans stay in Supabase Storage as the re-tiling input; they are never served directly
   (egress).
+
+### Tiles without the Worker (live 2026-12-25)
+
+The free Workers plan allows 100,000 requests a day, shared with the site. So most image requests
+skip the Worker. The parts live in the Cloudflare dashboard, not in this repo:
+
+- `iiif.maparchive.vn` is a custom domain of the bucket `vma-tiles`, no longer of the Worker.
+- URL Rewrite Rule `iiif tiles to storage`: paths ending `/256,256/0/default.jpg`,
+  `/512,512/0/default.jpg` or `/full/{200,400,800},/0/default.jpg` go from `/iiif/…` to `/tiles/…`.
+  Rewrites run before Worker routes, so these never start the Worker. Everything else matches the route.
+- Cache Rule `iiif-test cache` (the name is historical) covers this host. Its Edge TTL must be "cache
+  request with Cloudflare's default TTL … if not": stored tiles carry no cache-control header, so
+  "bypass cache if not" turns caching off.
+
+**Way back:** turn the rewrite rule off, and the Worker answers everything again.
+
+What changes for you:
+
+- **A square tile or a 200/400/800 preview missing from R2 is a 404.** There is no fallback to the
+  source library for those. Upload tiles before a map points at them.
+- A crop asked for at exactly 256×256 or 512×512 is taken for a tile and 404s unless it is one.
+- A deploy of the Worker replaces its routes with those in `worker/wrangler.toml`. A route added by
+  hand in the dashboard is lost.
 
 ### Prerequisites and gotchas
 

@@ -276,6 +276,7 @@ export const vi: Record<string, string> = {
   Projects: 'Dự án',
   'files kept private': 'tệp không công khai',
   'Running now': 'Đang hoạt động',
+  Infrastructure: 'Hạ tầng',
   'Only two versions here carry a screenshot. The ones between them were never deployed anywhere they could be photographed, and their code no longer runs against the archive as it is now — a reconstruction would be a picture of something that never shipped.':
     'Chỉ có hai phiên bản có ảnh chụp màn hình do các phiên bản trung gian chưa từng được triển khai công khai.',
   'Before the rewrite': 'Trước khi viết lại mã nguồn',

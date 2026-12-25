@@ -31,6 +31,73 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'sixty-seven-maps-of-saigon-2026-12',
+    title: 'Sixty-Seven More Maps of Saigon, from a Citadel Plan to April 1975',
+    date: '2026-12-25',
+    topic: 'sources',
+    category: 'announcement',
+    excerpt:
+      'We added 67 maps of Saigon, Chợ Lớn and the country around them, from thirteen collections. They include a plan for a city of 500,000 people, a tourist map of 1927 and the assembly points of April 1975. Có bản tiếng Việt ở cuối bài.',
+    content: `
+<figure>
+<a href="/images/blog/saigon-67-maps.webp"><img src="/images/blog/saigon-67-maps.webp" alt="Six of the new maps, dated 1865, 1874, 1890, 1927, 1945 and 1975" loading="lazy" width="1600" height="818" /></a>
+<figcaption><strong>Six of the 67.</strong> Cropped here; each sheet page has the whole scan. 1865, 1890 and 1927: FR ANOM, Aix-en-Provence. 1874: Université Côte d’Azur, Humazur. 1945: Cornell University Library. 1975: U.S. National Archives.</figcaption>
+</figure>
+
+<p>Today we added 67 maps of Saigon, Chợ Lớn and the country around them. Most date from 1859 to 1985, and one is from the 18th century. The archive now holds <strong>1,416 public maps</strong>. Each can be opened and zoomed, and each has a page saying who holds it.</p>
+
+<h2>Six to start with</h2>
+<ul>
+<li><a href="/catalog/1865-projet-de-ville-500000-ames-saigon"><strong>A city for 500,000 people.</strong></a> Signed Coffyn. The sheet is headed 1863, and this copy is dated Paris, 11 October 1865. It is a project: it shows what was planned, not what was built.</li>
+<li><a href="/catalog/1874-plan-de-cholon"><strong>Chợ Lớn, 1874.</strong></a> By V. Roger, a surveyor of the land registry, with a line in Chinese beside the title.</li>
+<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Drawn by Carmouze for the land registry. We have the first sheet only.</li>
+<li><a href="/catalog/1927-plan-de-saigon-bureau-du-tourisme"><strong>Saigon for visitors, 1927.</strong></a> The tourist office’s plan, with an index of streets, hotels and banks.</li>
+<li><a href="/catalog/1945-town-plan-of-saigon-cholon"><strong>Saigon and Chợ Lớn, 1945.</strong></a> A town plan marked “Restricted”.</li>
+<li><a href="/catalog/1975-saigon-facilities-map"><strong>April 1975.</strong></a> The “Saigon Facilities Map”, with numbered assembly points.</li>
+</ul>
+
+<h2>Where they come from</h2>
+<p>The largest group, 23 maps, is from the French overseas archives (Archives nationales d’outre-mer, ANOM) in Aix-en-Provence, which allow free reuse with credit. <strong>Tim Doling</strong> shared those scans with us, and we thank him. The others are from the Bibliothèque nationale de France (15), Université Côte d’Azur (12), Cornell (4), the U.S. National Archives (4) and eight more collections.</p>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li>These maps are <strong>not yet placed</strong> on the modern map. You can read them on their own pages; laying them over today’s streets comes next.</li>
+<li>Some dates come from the holder’s catalogue, which can give the date of a whole file and not of one sheet. If you see a date that is wrong, use “Report a problem” on the page.</li>
+<li>We left out maps whose rights are not clear.</li>
+</ul>
+
+<p><a href="/catalog?area=Saigon-HCMC">See all our maps of Saigon</a>.</p>
+
+<h2>Also today: the site runs lighter</h2>
+<p>Map images now come straight from storage. Before, each one passed through a small program with a daily limit, and on 4 December that limit ran out and took the site down. In our test visits about nine in ten image requests now skip it. Nothing changes in how you use the maps, and every address stays the same.</p>
+
+<h2 lang="vi">Tiếng Việt</h2>
+<div lang="vi">
+<p><strong>Thêm 67 bản đồ Sài Gòn, từ bản vẽ thành Sài Gòn đến tháng 4/1975</strong></p>
+<p>Hôm nay kho lưu trữ có thêm 67 bản đồ Sài Gòn, Chợ Lớn và vùng lân cận. Phần lớn có niên đại từ 1859 đến 1985, riêng một tờ thuộc thế kỷ 18. Tổng số bản đồ công khai hiện là <strong>1.416</strong>. Tờ nào cũng có thể mở và phóng to, và có trang riêng ghi rõ nơi lưu giữ.</p>
+<h3>Sáu tờ nên xem trước</h3>
+<ul>
+<li><a href="/catalog/1865-projet-de-ville-500000-ames-saigon"><strong>Thành phố cho 500.000 dân.</strong></a> Người ký là Coffyn. Đầu bản vẽ ghi năm 1863, còn bản sao này đề Paris, ngày 11/10/1865. Đây là đồ án: bản vẽ cho thấy điều được dự kiến, không phải điều đã xây.</li>
+<li><a href="/catalog/1874-plan-de-cholon"><strong>Chợ Lớn, 1874.</strong></a> Do V. Roger, nhân viên đo đạc địa chính, lập; cạnh tên bản đồ có một dòng chữ Hán.</li>
+<li><a href="/catalog/1890-plan-de-cholon-feuille-1"><strong>Chợ Lớn, 1890.</strong></a> Do Carmouze lập cho sở địa chính. Hiện chỉ có tờ thứ nhất.</li>
+<li><a href="/catalog/1927-plan-de-saigon-bureau-du-tourisme"><strong>Sài Gòn cho du khách, 1927.</strong></a> Bản đồ của phòng du lịch, kèm bảng tra đường phố, khách sạn và ngân hàng.</li>
+<li><a href="/catalog/1945-town-plan-of-saigon-cholon"><strong>Sài Gòn và Chợ Lớn, 1945.</strong></a> Bản đồ thành phố có đóng dấu “Restricted” (hạn chế lưu hành).</li>
+<li><a href="/catalog/1975-saigon-facilities-map"><strong>Tháng 4/1975.</strong></a> “Saigon Facilities Map”, có đánh số các điểm tập kết.</li>
+</ul>
+<h3>Nguồn</h3>
+<p>Nhóm lớn nhất, 23 tờ, thuộc Lưu trữ Hải ngoại Pháp (ANOM) ở Aix-en-Provence, nơi cho phép sử dụng lại miễn phí khi ghi nguồn. Các bản quét này do <strong>Tim Doling</strong> chia sẻ, chúng tôi xin cảm ơn. Số còn lại đến từ Thư viện Quốc gia Pháp (15), Đại học Côte d’Azur (12), Đại học Cornell (4), Lưu trữ Quốc gia Hoa Kỳ (4) và tám nơi khác.</p>
+<h3>Lưu ý</h3>
+<ul>
+<li>Các tờ này <strong>chưa được đặt</strong> lên bản đồ ngày nay. Hiện có thể xem từng tờ ở trang riêng; việc chồng lên đường phố hôm nay là bước tiếp theo.</li>
+<li>Một số niên đại lấy từ mục lục của nơi lưu giữ, có khi là năm của cả tập hồ sơ chứ không phải của riêng tờ đó. Nếu thấy năm sai, xin báo bằng nút “Báo lỗi” trên trang.</li>
+<li>Chúng tôi chưa đưa lên những tờ chưa rõ bản quyền.</li>
+</ul>
+<p><a href="/catalog?area=Saigon-HCMC">Xem toàn bộ bản đồ Sài Gòn</a>.</p>
+<p><strong>Trang web nhẹ hơn.</strong> Ảnh bản đồ nay được lấy thẳng từ kho lưu trữ. Trước đây mỗi ảnh phải đi qua một chương trình có giới hạn lượt dùng mỗi ngày; ngày 4/12, giới hạn này hết và trang web ngừng hoạt động. Trong các lượt thử của chúng tôi, khoảng chín phần mười yêu cầu ảnh nay không còn đi qua đó. Cách dùng và mọi địa chỉ vẫn như cũ.</p>
+</div>
+		`,
+  },
+  {
     slug: 'precise-but-not-accurate-2026-12',
     title: 'Precise but Not Accurate: 579 Sheets of Indochina, Placed and Measured',
     date: '2026-12-23',
