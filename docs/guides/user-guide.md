@@ -25,6 +25,7 @@ the work goes deepest. This guide is organised by role.
 | `/about`, `/blog` | Project background and dev log |
 | `/login`, `/profile` | Account and role badges |
 | `/contribute` | Contribution hub — where the volunteer tools start |
+| `/contribute/read` | Type the words in three small pictures of a map (no account) |
 | `/contribute/georef` | Georeference via the Allmaps editor |
 | `/scan?mode=prepare` | Crop the sheet and queue the reading |
 | `/scan?mode=text` | Check what was read: Names · Index · Numbers · Other |

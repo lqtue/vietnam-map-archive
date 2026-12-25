@@ -72,6 +72,7 @@ The group in parentheses is the SvelteKit layout group, not part of the URL. Bot
 | `/directory` | All pages, one list (the palette destinations) | `src/routes/(editorial)/directory/` |
 | `/screens` | Every design-system component on one page; for whoever builds the UI | `src/routes/(editorial)/screens/` |
 | `/login`, `/profile` | Sign in; the signed-in reader's own page (303 to `/login` without a session) | `src/routes/(editorial)/{login,profile}/` |
+| `/contribute/read` | Type the words in three crops of a map; no account | `src/lib/features/contribute/words/`, `src/routes/(editorial)/contribute/read/` |
 | `/contribute/georef` | Georeference via Allmaps Editor | `src/routes/(editorial)/contribute/georef/` |
 | `/admin?tab=` | Bulk upload · Scout · Status · Stories | `src/lib/features/admin/` |
 

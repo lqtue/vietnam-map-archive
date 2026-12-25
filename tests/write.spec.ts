@@ -2430,3 +2430,133 @@ test('GET /api/pipeline/review-events pages by id and freezes the task once even
   expect(same.ok(), await same.text()).toBe(true);
   await asWorker.dispose();
 });
+
+// ── reading words without an account (mig 130, /contribute/read) ─────────────
+
+test('a visitor reads a round: known words stay hidden, a resend stores nothing twice', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  // Events cannot be deleted, so each run has its own task; close it at the end so the next run's
+  // is the one that is open.
+  const task = `words-smoke-${Date.now()}`;
+  await admin.from('review_tasks').update({ status: 'closed' }).eq('audience', 'anyone');
+  const { error: taskErr } = await admin.from('review_tasks').insert({
+    key: task,
+    title: 'Words smoke',
+    question: 'What is printed here?',
+    method: 'smoke',
+    seed: 1,
+    audience: 'anyone',
+    status: 'open',
+  });
+  expect(taskErr).toBeNull();
+  const img = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  await admin.from('review_items').insert(
+    Array.from({ length: 13 }, (_, i) => ({
+      task,
+      item_id: i < 5 ? `known-${i}` : `unread-${i}`,
+      bound: 'b1',
+      payload: { img },
+      proposal: { machine: 'secret' },
+      gold: i < 5 ? { accept: ['Mairie'] } : null,
+    }))
+  );
+  const events = async () =>
+    (await admin.from('review_events').select('*').eq('task', task).order('id')).data!;
+
+  try {
+    // The page, start to finish, as a signed-out reader.
+    await page.goto('/contribute/read');
+    const input = page.getByLabel('What is printed here?');
+    let sent: { data: Record<string, unknown> } | null = null;
+    page.on('request', (r) => {
+      if (r.method() === 'POST' && r.url().endsWith('/api/contribute/words'))
+        sent = { data: r.postDataJSON() };
+    });
+    for (let i = 1; i <= 3; i++) {
+      await expect(page.getByText(`${i} / 3`, { exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Can’t read it' })).toBeEnabled();
+      await input.fill('MAIRIE');
+      await input.press('Enter');
+    }
+    await expect(page.getByText('You have read 3 words today')).toBeVisible({ timeout: 20_000 });
+
+    const first = await events();
+    expect(first).toHaveLength(3);
+    expect(first.filter((e) => e.item_id.startsWith('known'))).toHaveLength(1);
+    expect(first.every((e) => e.reviewer === null && e.visitor && e.verdicts.counts)).toBe(true);
+    expect(first[0].verdicts.key).toBe('mairie');
+
+    // The same round again: accepted, nothing stored twice.
+    const again = await page.request.post('/api/contribute/words', sent!);
+    expect(again.ok(), await again.text()).toBe(true);
+    expect(await events()).toHaveLength(3);
+
+    // A second visitor is given the half-read words first, and is told nothing about the known ones.
+    const visitor = crypto.randomUUID();
+    const got = await (await page.request.get(`/api/contribute/words?visitor=${visitor}`)).json();
+    expect(JSON.stringify(got)).not.toMatch(/secret|accept|known":|gold/);
+    const half = new Set(first.map((e) => e.item_id).filter((id) => id.startsWith('unread')));
+    const offered = got.items.map((i: { item_id: string }) => i.item_id);
+    expect(offered.filter((id: string) => half.has(id))).toHaveLength(half.size);
+
+    // Wrong on the known words: stored, but the round does not count.
+    const now = Date.now();
+    const post = await page.request.post('/api/contribute/words', {
+      data: {
+        visitor,
+        round: crypto.randomUUID(),
+        token: 'XXXX.DUMMY.TOKEN.XXXX',
+        answers: got.items.map((i: { item_id: string; bound: string }) => ({
+          item_id: i.item_id,
+          bound: i.bound,
+          text: 'spam',
+          shown_at: now - 1000,
+          decided_at: now,
+        })),
+      },
+    });
+    expect(post.ok(), await post.text()).toBe(true);
+    const spam = (await events()).filter((e) => e.visitor === visitor);
+    expect(spam).toHaveLength(3);
+    expect(spam.every((e) => e.verdicts.counts === false)).toBe(true);
+
+    // Two counted readings that agree take a word out of the pool; the spam did not.
+    const third = crypto.randomUUID();
+    const settled = first.find((e) => e.item_id.startsWith('unread'))!;
+    await admin.from('review_events').insert({
+      task,
+      item_id: settled.item_id,
+      bound: 'b1',
+      visitor: third,
+      round: crypto.randomUUID(),
+      order_idx: 0,
+      shown_at: new Date(now - 1000).toISOString(),
+      decided_at: new Date(now).toISOString(),
+      proposal_shown: false,
+      verdicts: { text: 'Mairie', key: 'mairie', counts: true },
+    });
+    const { data: pool } = await admin.rpc('review_round', {
+      p_task: task,
+      p_visitor: crypto.randomUUID(),
+      p_unread: 50,
+      p_known: 0,
+    });
+    const ids = pool!.map((p: { item_id: string }) => p.item_id);
+    expect(ids).not.toContain(settled.item_id);
+    expect(ids).toHaveLength(7);
+
+    // The picker says which words are known, so no client role may call it.
+    const anon = createClient(SUPABASE_URL, ANON_KEY, { auth: { persistSession: false } });
+    const { error: denied } = await anon.rpc('review_round', {
+      p_task: task,
+      p_visitor: third,
+      p_unread: 7,
+      p_known: 3,
+    });
+    expect(denied).not.toBeNull();
+  } finally {
+    await admin.from('review_tasks').update({ status: 'closed' }).eq('key', task);
+  }
+});

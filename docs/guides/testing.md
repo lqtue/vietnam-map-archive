@@ -305,6 +305,10 @@ with events cannot be deleted; a reviewer reads only their own events and no cli
 pages by id and freezes the task's seed once events exist. Events cannot be deleted, so each run uses
 its own task key and leaves them behind (`npm run db:test:reset` clears them). The pure spec pins the
 shape checks (`blind_frac: 20` would show nobody a proposal and nothing else would notice).
+`tests/word-round.spec.ts` and one write check pin `/contribute/read`: which readings match, that a
+round leaving out its known word does not count, that the reply never says which word is known, and
+that a resent round is stored once. The write check calls Cloudflare's published Turnstile test pair, so
+it needs the network. `work/review-kit/word_readings.py --self-check` pins the list staff approve.
 `work/review-kit/review_sync.py --self-check` pins the export: events formatted as `review_record`
 lines are byte-identical to the originals and give the same `load()`, `sittings()` and `wilson()`.
 

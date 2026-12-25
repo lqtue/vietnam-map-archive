@@ -18,7 +18,7 @@ export const MAX_ITEM_BYTES = 262_144;
 export const MAX_BODY_BYTES = 8_000_000;
 
 export const TASK_KEY_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const AUDIENCES = ['staff', 'signed_in'] as const;
+const AUDIENCES = ['staff', 'signed_in', 'anyone'] as const;
 const STATUSES = ['draft', 'open', 'closed'] as const;
 const INT4 = 2_147_483_647;
 
@@ -97,7 +97,7 @@ export function parseTask(raw: unknown): ReviewTaskInput {
     throw error(400, 'task.blind_frac must be a number from 0 to 1');
   const audience = raw.audience ?? 'staff';
   if (!AUDIENCES.includes(audience as never))
-    throw error(400, 'task.audience must be staff or signed_in');
+    throw error(400, 'task.audience must be staff, signed_in or anyone');
   const status = raw.status ?? 'draft';
   if (!STATUSES.includes(status as never))
     throw error(400, 'task.status must be draft, open or closed');

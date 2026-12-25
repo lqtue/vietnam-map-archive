@@ -44,7 +44,7 @@ export const posts: BlogPost[] = [
 <figcaption><strong>The series as placed, by edition.</strong> Orange outlines: placed with a person’s help. Figure 7 of the preprint. Scans: IGN, CC BY 4.0. Borders: Natural Earth.</figcaption>
 </figure>
 
-<p>An old map can fit its grid exactly and still be in the wrong place. Our new preprint shows this on a whole series: the French 1:100,000 map of Indochina, printed in two editions between 1900 and 1959. It has been sent to EarthArXiv and has <strong>not been peer reviewed</strong>.</p>
+<p>An old map can fit its grid exactly and still be in the wrong place. Our new preprint shows this on a whole series: the French 1:100,000 map of Indochina, printed in two editions between 1900 and 1959. It is on <a href="https://doi.org/10.31223/X54N9M">EarthArXiv</a> and has <strong>not been peer reviewed</strong>.</p>
 
 <h2>How a sheet is placed</h2>
 <p>The machine finds the four corners of the frame and reads the numbers printed around it. It accepts a place on the grid only when two different sources agree, such as the catalogue and the print. Otherwise it asks a person. Of 579 sheets, 533 (92%) needed no one.</p>
@@ -78,7 +78,7 @@ export const posts: BlogPost[] = [
 
 <h2>Read it, use it</h2>
 <ul>
-<li><a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">The preprint, with its supplement (PDF)</a></li>
+<li><a href="https://doi.org/10.31223/X54N9M">The preprint on EarthArXiv</a> (doi:10.31223/X54N9M), or <a href="https://github.com/lqtue/indochina-100k/blob/main/paper/preprint.pdf">as a PDF with its supplement</a></li>
 <li><a href="https://doi.org/10.5281/zenodo.25566719">Data and code on Zenodo</a>: the position of every sheet, its measured error, and what is needed to rebuild the numbers</li>
 <li>On the map: <a href="/explore?series=indochine-1-100-000-1st-edition-sgi-1900-1947&amp;solo=1#@16.6440,105.5695,5.33z,0r">first edition, 1900–1947</a> and <a href="/explore?series=indochine-1-100-000-2nd-edition-sgi-1947-1959&amp;solo=1#@16.8625,105.5550,5.38z,0r">second edition, 1947–1959</a>, with the shift applied. Press “Load all sheets” to see a whole edition at once; it takes a moment.</li>
 <li>Sheet by sheet: <a href="/catalog/series/indochine-1-100-000-1st-edition-sgi-1900-1947">first edition</a> and <a href="/catalog/series/indochine-1-100-000-2nd-edition-sgi-1947-1959">second edition</a> in the catalogue</li>
@@ -87,7 +87,7 @@ export const posts: BlogPost[] = [
 <h2 lang="vi">Tiếng Việt</h2>
 <div lang="vi">
 <p><strong>Địa tham chiếu và đo sai số vị trí tự động cho 579 tờ bản đồ Đông Dương 1:100.000 (1900–1959)</strong></p>
-<p>Nghiên cứu này trình bày một phương pháp tự động nhằm đặt từng tờ của một bộ bản đồ cũ vào đúng vị trí, rồi đo xem tờ đó lệch thực địa bao xa. Đối tượng là bản đồ Đông Dương 1:100.000 của Pháp, gồm hai ấn bản in trong khoảng 1900–1959. Luận điểm chính là: một tờ bản đồ có thể khớp lưới tọa độ hoàn toàn mà nét vẽ trên tờ vẫn nằm sai chỗ. Do đó, việc khớp khung và việc đo sai số phải được tách riêng. Bài đã gửi lên EarthArXiv và <strong>chưa qua bình duyệt</strong>.</p>
+<p>Nghiên cứu này trình bày một phương pháp tự động nhằm đặt từng tờ của một bộ bản đồ cũ vào đúng vị trí, rồi đo xem tờ đó lệch thực địa bao xa. Đối tượng là bản đồ Đông Dương 1:100.000 của Pháp, gồm hai ấn bản in trong khoảng 1900–1959. Luận điểm chính là: một tờ bản đồ có thể khớp lưới tọa độ hoàn toàn mà nét vẽ trên tờ vẫn nằm sai chỗ. Do đó, việc khớp khung và việc đo sai số phải được tách riêng. Bài đã đăng trên <a href="https://doi.org/10.31223/X54N9M">EarthArXiv</a> và <strong>chưa qua bình duyệt</strong>.</p>
 <h3>Địa tham chiếu từng tờ</h3>
 <p>Địa tham chiếu (<em>georeferencing</em>) là gán cho tờ bản đồ vị trí của nó trên mặt đất. Máy tìm bốn góc khung, đọc các tọa độ in quanh khung, và chỉ nhận một ô lưới khi hai nguồn khác nhau cùng khớp, chẳng hạn mục lục và số in trên tờ. Khi điều kiện này không đạt, tờ được chuyển cho người xử lý. Trong 579 tờ, 533 tờ (92%) được đặt hoàn toàn tự động.</p>
 <p>Yêu cầu hai nguồn là cần thiết vì bản thân mục lục cũng có sai sót: 17 tờ bị ghi nhầm ô, phần lớn cách vị trí đúng từ 37,5 đến 78 km.</p>
@@ -108,7 +108,7 @@ export const posts: BlogPost[] = [
     date: '2026-12-14',
     category: 'update',
     excerpt:
-      'The map viewer and the catalogue were rebuilt for phones, any box on a sheet can now be cited with its own link, two sheets sit side by side, and pages load with less code. Có bản tiếng Việt ở cuối bài.',
+      'The map viewer and the catalogue were rebuilt for phones, any box on a sheet can now be cited with its own link, two sheets sit side by side, and pages load with less code. Added on 25 December: help read a map without an account, and our first preprint. Có bản tiếng Việt ở cuối bài.',
     content: `
 <figure>
 <a href="/images/blog/december-2026.webp"><img src="/images/blog/december-2026.webp" alt="Three phone screens (map viewer, quick actions, catalogue) beside a cited box on a sheet and two sheets side by side" loading="lazy" width="1600" height="900" /></a>
@@ -126,6 +126,13 @@ export const posts: BlogPost[] = [
 
 <h2>Faster</h2>
 <p>The home page and the text pages are now built ahead of time. Sheet pages are cached for five minutes. Explore loads about a fifth less code before it shows the first old map. That is a measure of code, not of seconds: we will judge speed by what real visitors see over the coming weeks.</p>
+
+<h2>Added on 25 December</h2>
+<p><strong>Help read a map.</strong> At <a href="/contribute/read">Read a map</a> you type the words in three small pictures. There is no account. When two people type the same thing, staff check it before it enters the archive. The first set is 100 names around Saigon, from maps of 1912 and 1922.</p>
+<p><strong>Our first preprint.</strong> <a href="https://doi.org/10.31223/X54N9M">“Precise but not accurate”</a> places the French 1:100,000 map of Indochina and measures how far off it is. It has not been peer reviewed. <a href="/blog/precise-but-not-accurate-2026-12">A shorter account</a> is on this blog. The corrected positions are on the map, and “Load all sheets” draws a whole series at once.</p>
+<p><strong>Search.</strong> A place is found under its old, English and unaccented names, and a result opens the map in the right place.</p>
+<p><strong>Catalogue.</strong> You can pick Laos, Cambodia and southern China. On the map, a sheet known or thought to sit far out of place carries a warning.</p>
+<p><strong>Share and Cite</strong> are one screen, with citations in Chicago, APA, MLA, Harvard, BibTeX or RIS.</p>
 <p>The full list is in the <a href="/changelog">changelog</a>.</p>
 
 <h2 lang="vi">Tiếng Việt</h2>
@@ -138,6 +145,12 @@ export const posts: BlogPost[] = [
 <p><strong>Trích dẫn một khung.</strong> Kéo một khung trên bất kỳ tờ nào đã đặt lên bản đồ. Bạn nhận được liên kết đến vùng cắt, một dòng trích dẫn (tác giả, tên, năm, khung, nơi lưu giữ, trang của tờ) và liên kết quay lại đúng chỗ đó. Địa chỉ vùng cắt theo chuẩn IIIF Image API mức 1.</p>
 <p><strong>Hai tờ cạnh nhau.</strong> Chế độ chia đôi giữ hai tờ, mỗi tờ có thanh năm riêng.</p>
 <p><strong>Nhanh hơn.</strong> Trang chủ và các trang chữ được dựng sẵn. Trang Khám phá tải ít hơn khoảng một phần năm mã trước khi hiện bản đồ cũ đầu tiên. Đó là số đo về mã, chưa phải số giây: chúng tôi sẽ đánh giá tốc độ qua trải nghiệm thật của người dùng trong vài tuần tới.</p>
+<h3>Bổ sung ngày 25/12</h3>
+<p><strong>Cùng đọc bản đồ.</strong> Ở trang <a href="/contribute/read">Đọc bản đồ</a>, bạn gõ lại chữ in trong ba ảnh nhỏ, không cần tài khoản. Khi hai người gõ giống nhau, ban quản trị kiểm tra lại rồi mới đưa vào kho lưu trữ. Đợt đầu gồm 100 tên quanh Sài Gòn, lấy từ bản đồ năm 1912 và 1922.</p>
+<p><strong>Preprint đầu tiên.</strong> <a href="https://doi.org/10.31223/X54N9M">“Precise but not accurate”</a> đặt bộ bản đồ Đông Dương 1:100.000 của Pháp vào vị trí và đo xem bộ này lệch bao xa. Bài chưa qua bình duyệt. Có <a href="/blog/precise-but-not-accurate-2026-12">bản tóm tắt tiếng Việt</a> trên blog. Các vị trí đã chỉnh có trên bản đồ, và nút “Tải tất cả các tờ” hiện cả bộ cùng lúc.</p>
+<p><strong>Tìm kiếm.</strong> Có thể tìm một địa danh bằng tên cũ, tên tiếng Anh hoặc tên không dấu. Kết quả mở bản đồ đúng chỗ.</p>
+<p><strong>Danh mục.</strong> Có thể chọn Lào, Campuchia và miền nam Trung Quốc. Trên bản đồ, tờ nào đã biết hoặc bị ngờ là lệch xa sẽ có dấu cảnh báo.</p>
+<p><strong>Chia sẻ và trích dẫn</strong> nằm chung một màn hình, với các kiểu Chicago, APA, MLA, Harvard, BibTeX và RIS.</p>
 </div>
 		`,
   },

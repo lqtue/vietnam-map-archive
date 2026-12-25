@@ -47,7 +47,7 @@ export const GET: RequestHandler = async ({ request, url }) => {
   const { data: events, error: err } = await supabase
     .from('review_events')
     .select(
-      'id, task, item_id, bound, reviewer, order_idx, shown_at, decided_at, received_at, proposal_shown, verdicts, readings, note, client_id'
+      'id, task, item_id, bound, reviewer, visitor, round, order_idx, shown_at, decided_at, received_at, proposal_shown, verdicts, readings, note, client_id'
     )
     .eq('task', task)
     .gt('id', after)

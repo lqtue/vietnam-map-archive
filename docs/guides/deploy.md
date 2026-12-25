@@ -55,7 +55,9 @@ Secrets are read through `$env/static/private`, which resolves them at **build**
 undefined in Pages Functions (`Error: supabaseKey is required.` on every route using
 `adminClient()`), both with and without a Wrangler config. Consequence: every environment
 that builds needs all three names present, Preview included, or the build fails on the first
-import. Preview's values are deliberately nonfunctional; CI has no dashboard, so
+import. The two `TURNSTILE_*` keys
+are the exception: `src/lib/server/turnstile.ts` lets them be missing, and `/contribute/read` is then
+closed. Changing either needs a new deployment. Preview's values are deliberately nonfunctional; CI has no dashboard, so
 `.github/workflows` does `cp .env.test .env` before `check` and `build` — which is why CI
 stayed green through all ten build failures.
 
@@ -84,7 +86,7 @@ different failure.
 
 Static (built at deploy, served from the edge, **no Worker runs**), English and under `/vi`:
 `/`, `/about`, `/changelog`, `/research`, `/blog`, every `/blog/<slug>`, `/contribute`,
-`/contribute/georef`, `/directory`. Each route exports `prerender = true`; `kit.prerender.entries` in
+`/contribute/georef`, `/contribute/read`, `/directory`. Each route exports `prerender = true`; `kit.prerender.entries` in
 `svelte.config.js` names every address (`staticPaths`; the blog slugs are read off `blog/posts.ts`) and turns
 link-following off. The build writes `<name>.html`, and `_routes.json` excludes them. Not static, on purpose:
 `/catalog` and its sheet, area and place pages, `/login`, `/profile`, `/admin`, `/screens` (per reader or

@@ -43,8 +43,8 @@ export interface Release {
 export const releases: Release[] = [
   {
     version: '7.7',
-    date: '2026-12-14',
-    headline: 'Faster, and every detail citable',
+    date: '2026-12-25',
+    headline: 'Faster, citable, and open to every reader’s help',
     changes: [
       'Pages open sooner: the front page and the text pages are ready-made files, sheet pages fetch in parallel, and the map loads less code before the first old map appears.',
       'Draw a box on a sheet to cite it: you get a link to exactly that piece of the scan and a citation line with maker, title, date, holder and the day you looked.',
@@ -52,6 +52,11 @@ export const releases: Release[] = [
       'Side by side shows exactly two maps, each with its own year arrows. The opacity button changes the map you are looking at and says which.',
       'On a phone the catalogue lists maps the way the map does: a picture, the year, a short name. Collections sit behind four tabs.',
       'A tab left open picks up a new version of the site the next time you follow a link.',
+      'Anyone can help read a map, with no account: type the words in three small pictures at maparchive.vn/contribute/read. Two people must type the same thing, and staff check it, before a word enters the archive.',
+      'Our first preprint is out: how 579 sheet records of the French 1:100,000 map of Indochina were placed and how far off they are. It is not yet peer reviewed (doi.org/10.31223/X54N9M). The corrected positions are on the map, and one click loads a whole series.',
+      'Search finds a place under its old, English and unaccented names, puts the best match first, and opens the map in the right place.',
+      'Laos, Cambodia and southern China can be picked as places in the catalogue. A sheet known or thought to sit far out of place carries a warning on the map.',
+      'Share and Cite are one screen, with citations in Chicago, APA, MLA, Harvard, BibTeX or RIS, and every page now has one plain look.',
     ],
     current: true,
     post: 'faster-on-phones-citable-2026-12',

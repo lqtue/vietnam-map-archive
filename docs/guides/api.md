@@ -70,6 +70,11 @@ Pipeline:
 - `/api/contribute/footprints/` — POST a hand-traced polygon. Any signed-in user; `user_id` comes
   from the session, never the body, and `assertUnderRateLimit` caps it at 300/hour.
   `data/supabase/footprints.ts:createFootprint` posts here rather than inserting directly.
+- `/api/contribute/words/` — the one write endpoint open **without an account** (`/contribute/read`,
+  mig 130). GET `?visitor=<uuid>` → three crops, one of them with a known answer; the reply never says
+  which. POST a whole round with a Turnstile token; a resent round stores nothing twice. A reading is
+  only a claim: `work/review-kit/word_readings.py` lists what two visitors agree on for staff to check.
+  Needs `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (read at request time) and answers 503 without.
 
 Worker-authenticated (`Authorization: Bearer <worker_keys token>`, **not** a user session — see
 `$lib/server/workerAuth.ts`):
