@@ -14,6 +14,7 @@
   import { yearLine } from './catalogFilters';
   import { mapTypeShortLabel } from '$lib/core/mapTaxonomy';
   import { mapRef } from '$lib/core/utils/mapSlug';
+  import { localizePositionNote } from '$lib/core/utils/positionNote';
 
   const dispatch = createEventDispatcher<{ toggleVectors: { mapId: string } }>();
 
@@ -84,7 +85,9 @@
     {/if}
   </dl>
   {#if map.dc_description}
-    <p class="if-desc" class:is-phone={phone}>{map.dc_description}</p>
+    <p class="if-desc" class:is-phone={phone}>
+      {localizePositionNote(map.dc_description, $locale)}
+    </p>
   {/if}
   <SheetEditions {mapId} />
 {/if}
