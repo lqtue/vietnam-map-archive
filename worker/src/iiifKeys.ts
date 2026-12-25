@@ -259,6 +259,34 @@ export function fullSizeOf(
 }
 
 /**
+ * The sizes that are safe to advertise next to a tile pyramid.
+ *
+ * OpenSeadragon (Mirador, Universal Viewer) counts `sizes`. When there are as
+ * many entries as zoom levels, or one fewer, it takes them for the zoom levels
+ * without comparing widths. Ours are thumbnails, so the 1864 port plan (4 sizes,
+ * 5 levels) drew its tiles stretched and in the wrong place. The smallest
+ * entries go until the count cannot be misread; the widest is kept longest
+ * because `BulkUploadPage` reads the last one. A list that really is the
+ * pyramid is left alone.
+ */
+export function sizesNotMistakenForLevels<T extends { width: number }>(
+  sizes: T[],
+  imageWidth: number,
+  scaleFactors: number[]
+): T[] {
+  if (!scaleFactors.length) return sizes;
+  const maxLevel = Math.round(Math.log2(Math.max(...scaleFactors)));
+  const misread = (list: T[]) => {
+    if (list.length !== maxLevel && list.length !== maxLevel + 1) return false;
+    const widths = list.map((s) => s.width).sort((a, b) => a - b);
+    return widths.some((w, i) => w !== Math.ceil(imageWidth / 2 ** (maxLevel - i)));
+  };
+  const kept = [...sizes].sort((a, b) => a.width - b.width);
+  while (kept.length && misread(kept)) kept.shift();
+  return kept;
+}
+
+/**
  * The same `full/` derivative, spelled width-only.
  *
  * The mirror image of `widthOnlySizeToExplicit`, and needed for the same
