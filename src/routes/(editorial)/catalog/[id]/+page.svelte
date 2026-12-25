@@ -7,7 +7,8 @@
 <script lang="ts">
   import { trackMeasurement } from '$lib/data/measurement';
   import { mapTypeLabel, MAP_SUBJECTS } from '$lib/core/mapTaxonomy';
-  import { t } from '$lib/core/i18n';
+  import { t, locale } from '$lib/core/i18n';
+  import { localizePositionNote } from '$lib/core/utils/positionNote';
   import { institutionHref } from '$lib/data/maps/institutionRegistry';
   import { coverageAreas } from '$lib/core/catalogAreas';
   import { CATALOG_REGIONS, geographicRegions, isAbroad } from '$lib/core/catalogRegions';
@@ -268,7 +269,7 @@
     <SheetZoom iiifImage={map.iiif_image} preview={shareImage} title={map.name} />
 
     {#each paragraphs as para, i (i)}
-      <p class="share-blurb">{para}</p>
+      <p class="share-blurb">{localizePositionNote(para, $locale)}</p>
     {/each}
 
     <div class="share-actions">

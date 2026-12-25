@@ -6,7 +6,8 @@
 <script lang="ts">
   import { trackMeasurement } from '$lib/data/measurement';
   import { mapTypeLabel, MAP_SUBJECTS } from '$lib/core/mapTaxonomy';
-  import { t } from '$lib/core/i18n';
+  import { t, locale } from '$lib/core/i18n';
+  import { localizePositionNote } from '$lib/core/utils/positionNote';
   import { institutionHref } from '$lib/data/maps/institutionRegistry';
   import { CATALOG_REGIONS, geographicRegions, isAbroad } from '$lib/core/catalogRegions';
   import { mapHref, exploreHref, mapRef } from '$lib/core/utils/mapSlug';
@@ -137,7 +138,7 @@
     {/if}
 
     {#if shown?.dc_description}
-      <p class="description">{shown.dc_description}</p>
+      <p class="description">{localizePositionNote(shown.dc_description, $locale)}</p>
     {/if}
 
     <dl class="meta">
