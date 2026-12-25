@@ -16,10 +16,9 @@ component size and teardown. `skills-lock.json` still carries the upstream hash,
 would revert the fork.
 
 **If the Svelte MCP server is connected** (plugin `svelte`, from `sveltejs/ai-tools`):
-`list-sections` first, then `get-documentation`, then `svelte-autofixer` on any code before showing
-it (re-run until clean); `playground-link` only for standalone components. If the
-`svelte-file-editor` agent is listed, delegate more-than-small `.svelte` / `.svelte.ts` work to it.
-Without them, the skill above and `npm run check` are the verification.
+run `svelte-autofixer` on the Svelte code you change, and look up its docs when an API is in doubt;
+`playground-link` only for standalone components. Without it, the skill above and `npm run check`
+are the verification.
 
 **Caveat:** the autofixer and the Svelte skills assume runes, and their "avoid legacy features" list
 is exactly this repo's house style — `$:`, `export let`, `on:click`, `<slot>`/`<svelte:fragment>`,
@@ -96,7 +95,7 @@ export async function fetchPublicStories(supabase: Client): Promise<Story[]> {
 ```
 
 Known helpers that still return `[]` on error (fix each when its page is next touched):
-`fetchPublicStories` (`data/supabase/stories.ts`), `fetchMapFootprints` and the label-maps read
+`fetchPublicStories` (`data/supabase/stories.ts`), the label-maps read
 (`data/supabase/footprints.ts`), several in `data/maps/service.ts`. (`fetchFavorites` and
 `fetchMapsByIds` now throw; `favoritesStore` keeps a `favoritesFailed` flag.)
 
