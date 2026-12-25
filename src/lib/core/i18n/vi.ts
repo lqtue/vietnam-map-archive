@@ -103,8 +103,8 @@ export const vi: Record<string, string> = {
   '⌘ / Ctrl + scroll to zoom · drag to move': '⌘ / Ctrl + lăn chuột để phóng to · kéo để di chuyển',
   'How much of the 1882 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1882',
   'How much of the 1898 sheet to show': 'Tỷ lệ hiển thị bản đồ năm 1898',
-  'Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF':
-    'Ngày nay: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF',
+  'Today: Esri, Maxar, Earthstar Geographics · 1898: Plan cadastral de la ville de Saïgon, BnF':
+    'Ngày nay: Esri, Maxar, Earthstar Geographics · 1898: Plan cadastral de la ville de Saïgon, BnF',
   'Trace buildings': 'Số hóa công trình',
   'Where things stand': 'Trạng thái hiện tại',
   "Data is openly licensed (CC-BY / ODbL) and the code is public. Every sheet credits the institution holding the scan — the Bibliothèque nationale de France, Université Côte d'Azur, UT Austin, the Library of Congress and others — and links back to their record. None of that is a formal partnership. Any city with a map archive can fork the whole thing and run it locally; that is the point of building it this way.":
