@@ -5,6 +5,7 @@ import {
   fullSizeOf,
   iiifR2Key,
   parseFullSizeDirs,
+  sizesNotMistakenForLevels,
   splitIiifPath,
   wholeRegionToFull,
   widthOnlySizeToExplicit,
@@ -409,4 +410,46 @@ test('nothing but full/max is rewritten to a size', () => {
   expect(fullMaxToSize('/full/800,/0/default.jpg', '800,')).toBeNull();
   expect(fullMaxToSize('/0,0,512,512/max/0/default.jpg', '800,')).toBeNull();
   expect(fullMaxToSize('/info.json', '800,')).toBeNull();
+});
+
+/**
+ * `sizes` read as zoom levels. OpenSeadragon does this on the count alone, so a
+ * thumbnail list of the wrong length draws a map in stretched, misplaced tiles.
+ */
+const openSeadragonLevels = (sizes: { width: number }[], width: number, factors: number[]) => {
+  const max = Math.round(Math.log2(Math.max(...factors)));
+  const right = factors.map((_, i) => Math.ceil(width / 2 ** (max - i)));
+  if (sizes.length !== max && sizes.length !== max + 1) return { used: right, right };
+  const used = sizes.map((s) => s.width).sort((a, b) => a - b);
+  if (sizes.length === max) used.push(width);
+  return { used, right };
+};
+
+test('the thumbnail list is never the length of the zoom levels', () => {
+  const thumbs = [145, 200, 400, 800].map((width) => ({ width, height: width }));
+  // The 1864 port plan, as served live on 2026-12-25: wrong before the fix.
+  const live = openSeadragonLevels(thumbs, 4632, [1, 2, 4, 8, 16]);
+  expect(live.used).not.toEqual(live.right);
+
+  for (let levels = 1; levels <= 9; levels++) {
+    const factors = Array.from({ length: levels }, (_, i) => 2 ** i);
+    for (let n = 0; n <= thumbs.length; n++) {
+      const kept = sizesNotMistakenForLevels(thumbs.slice(0, n), 4632, factors);
+      const osd = openSeadragonLevels(kept, 4632, factors);
+      expect(osd.used, `${n} sizes, ${levels} levels`).toEqual(osd.right);
+    }
+  }
+});
+
+test('the widest thumbnail survives, and a true pyramid list is untouched', () => {
+  const thumbs = [145, 200, 400, 800].map((width) => ({ width, height: width }));
+  const widths = (factors: number[]) =>
+    sizesNotMistakenForLevels(thumbs, 4632, factors).map((s) => s.width);
+  expect(widths([1, 2, 4, 8, 16])).toEqual([200, 400, 800]);
+  expect(widths([1, 2, 4, 8])).toEqual([400, 800]);
+  expect(widths([1, 2, 4, 8, 16, 32])).toEqual([145, 200, 400, 800]);
+  const pyramid = [580, 1158, 2316].map((width) => ({ width, height: width }));
+  expect(sizesNotMistakenForLevels(pyramid, 4632, [1, 2, 4, 8])).toHaveLength(2);
+  pyramid[0].width = 579;
+  expect(sizesNotMistakenForLevels(pyramid, 4632, [1, 2, 4, 8])).toEqual(pyramid);
 });

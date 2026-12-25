@@ -26,6 +26,7 @@ import {
   fullSizeOf,
   iiifR2Key,
   parseFullSizeDirs,
+  sizesNotMistakenForLevels,
   splitIiifPath,
   wholeRegionToFull,
   widthOnlySizeToExplicit,
@@ -432,7 +433,13 @@ export default {
             .map((d) => fullSizeOf(d, info.width, info.height))
             .filter((size): size is { width: number; height: number } => size !== null);
           if (sizes.length) {
-            info.sizes = sizes;
+            const listed = sizesNotMistakenForLevels(
+              sizes,
+              info.width,
+              info.tiles?.[0]?.scaleFactors ?? []
+            );
+            if (listed.length) info.sizes = listed;
+            else delete info.sizes;
             // `maxWidth` is what makes `full/max` well defined for a service
             // that holds no full-resolution derivative — 3.0 lets a service cap
             // what `max` means. It is declared only when it is at least as wide
