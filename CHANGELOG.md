@@ -24,7 +24,7 @@ Raw history: `git log --reverse --format='%ad %s' --date=short`.
 
 | Version | Date | In one line |
 |---|---|---|
-| [7.7](#77--december-2026) | Dec 2026 | A faster site: static pages, less start-up code, IIIF level 1 crops, cite a box, the catalogue on phones |
+| [7.7](#77--december-2026) | Dec 2026 | A faster site: static pages, less start-up code, IIIF level 1 crops, cite a box, the catalogue on phones; then reading words without an account, the 1:100,000 preprint, one search rule, one look |
 | [7.6](#76--december-2026) | Dec 2026 | Explore rebuilt for phones (quick actions, year steps, Find maps here), share links carry the stack, short names and year slugs, a shorter home page |
 | [7.5](#75--october-2026) | Oct 2026 | Map genre, subjects, depicted state and scan role are independent |
 | [7.4](#74--september-2026) | Sept 2026 | A sheet is addressed by its name: `/catalog/plan-de-la-ville-de-saigon-1799`, with every uuid link still landing |
@@ -84,6 +84,37 @@ link loads the page whole.
 
 Checks at merge: `npm run check` 0/0, 562 pure tests, 60 browser tests against the built site, CI
 green; live checks after each deploy.
+
+### Added to 7.7 by 2026-12-25 (PRs #161 to #184)
+
+One migration: 130, additive, applied before the deploy.
+
+**Reading words without an account (#183).** `/contribute/read`: three crops a round, one with a known
+answer; two visitors must agree and staff approve. Turnstile per round, no name or IP address stored.
+The keys are read through `$env/static/private`: the dynamic kind comes back empty on Pages.
+
+**The 1:100,000 preprint (#182).** "Precise but not accurate", EarthArXiv,
+[doi:10.31223/X54N9M](https://doi.org/10.31223/X54N9M), not peer reviewed; data and code at
+[doi:10.5281/zenodo.25566719](https://doi.org/10.5281/zenodo.25566719). Blog post in English and
+Vietnamese. "Load all sheets" draws a whole series at any zoom, for any reader (#181, #182).
+
+**Search (#167, #172).** One query rule for the three map searches: accents fold, a place matches
+under its old and English names, best match first, stricter map-text matches. Results open at the
+right place, and searches and clicks are counted.
+
+**Explore.** The opacity button fades a series too (#171); a mark on sheets with a position warning
+(#173); a rotation hint on desktop and no rotation on phones (#178).
+
+**Catalogue (#174, #175).** Laos, Cambodia and southern China as places, with their provinces; sheet
+page titles carry the year.
+
+**One look (#164).** One line weight, square corners, one text-page layout; Share and Cite on one
+screen with seven citation formats. Report a problem and the release banner (#176, #180), home hero
+(#169, #177, #179), About as tiles (#162, #163), December post (#161).
+
+**Fixes.** The tile-caching service worker is retired (#165); an unused heading font is no longer
+preloaded (#166); the story map stays drawn past stop 1 (#168); an OCR re-run no longer stores a word
+twice (#170). Instructions refreshed (#184).
 
 ## 7.6 — December 2026
 
