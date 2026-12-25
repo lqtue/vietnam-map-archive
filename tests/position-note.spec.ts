@@ -16,17 +16,17 @@ const NOTES: [string, string, string[]][] = [
   ],
   [
     'Position not settled: points located by hand on this sheet disagree by more than 600 m, so its error is not known.',
-    'Vị trí chưa kết luận được:',
+    'Vị trí chưa chắc chắn:',
     ['600 m'],
   ],
   [
     'Position: two measures disagree on this sheet. Modern rivers and relief give a typical error of about 100 m; points located by hand give about 4.4 km. Which is nearer the truth is not settled.',
     'Vị trí:',
-    ['ngày nay, sai số điển hình khoảng 100 m', 'bằng tay, khoảng 4,4 km'],
+    ['khoảng 100 m theo sông ngòi', 'khoảng 4,4 km theo điểm đo bằng tay'],
   ],
   [
     'Position not measured: the error of this sheet could not be measured.',
-    'Vị trí chưa đo được:',
+    'Chưa đo được sai số vị trí.',
     [],
   ],
 ];

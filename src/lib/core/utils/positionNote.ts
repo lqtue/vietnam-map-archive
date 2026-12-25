@@ -18,32 +18,31 @@ const NOTES: [RegExp, (...parts: string[]) => string][] = [
       `Position warning: features on this sheet lie about ${D} from their true place \\(typical error, measured against modern rivers and relief\\)\\.${see}`
     ),
     (d, url) =>
-      `Cảnh báo vị trí: các đối tượng trên bản đồ này nằm cách vị trí thật khoảng ${d} (sai số điển hình, đo theo sông ngòi và địa hình ngày nay). Xem ${url}.`,
+      `Cảnh báo vị trí: thường lệch khoảng ${d} so với thực tế (đo theo sông ngòi, địa hình). Xem ${url}.`,
   ],
   [
     new RegExp(
       `Position warning: features on this sheet lie about ${D} from their true place \\(typical error, measured at points located by hand\\)\\.${see}`
     ),
     (d, url) =>
-      `Cảnh báo vị trí: các đối tượng trên bản đồ này nằm cách vị trí thật khoảng ${d} (sai số điển hình, đo tại các điểm định vị bằng tay). Xem ${url}.`,
+      `Cảnh báo vị trí: thường lệch khoảng ${d} so với thực tế (đo bằng tay). Xem ${url}.`,
   ],
   [
     new RegExp(
       `Position not settled: points located by hand on this sheet disagree by more than ${D}, so its error is not known\\.${see}`
     ),
-    (d, url) =>
-      `Vị trí chưa kết luận được: các điểm định vị bằng tay trên bản đồ này lệch nhau hơn ${d}, nên chưa biết sai số của bản đồ. Xem ${url}.`,
+    (d, url) => `Vị trí chưa chắc chắn: các điểm đo bằng tay lệch nhau hơn ${d}. Xem ${url}.`,
   ],
   [
     new RegExp(
       `Position: two measures disagree on this sheet\\. Modern rivers and relief give a typical error of about ${D}; points located by hand give about ${D}\\. Which is nearer the truth is not settled\\.${see}`
     ),
     (auto, hand, url) =>
-      `Vị trí: hai cách đo trên bản đồ này không khớp nhau. Đo theo sông ngòi và địa hình ngày nay, sai số điển hình khoảng ${auto}; đo tại các điểm định vị bằng tay, khoảng ${hand}. Chưa kết luận được cách nào gần đúng hơn. Xem ${url}.`,
+      `Vị trí: hai cách đo không khớp, lệch khoảng ${auto} theo sông ngòi, địa hình; khoảng ${hand} theo điểm đo bằng tay. Xem ${url}.`,
   ],
   [
     new RegExp(`Position not measured: the error of this sheet could not be measured\\.${see}`),
-    (url) => `Vị trí chưa đo được: không đo được sai số của bản đồ này. Xem ${url}.`,
+    (url) => `Chưa đo được sai số vị trí. Xem ${url}.`,
   ],
 ];
 
