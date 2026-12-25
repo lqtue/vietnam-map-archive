@@ -62,9 +62,6 @@ hold the seam together, and the second is the one that is easy to drop:
 - **`/api/*` stays on uuids.** The slug is an address, not an identity — it can be re-minted, and
   `maps.id` cannot.
 
-`/api/admin/upload-image` and `/api/admin/labels/*` were deleted (Aug 2026) — do not reintroduce
-references.
-
 ## Series on /catalog
 
 `/catalog` has a `+page.server.ts` for one reason: the surveys. The catalogue itself stays a
