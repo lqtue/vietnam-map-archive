@@ -55,7 +55,9 @@ Secrets are read through `$env/static/private`, which resolves them at **build**
 undefined in Pages Functions (`Error: supabaseKey is required.` on every route using
 `adminClient()`), both with and without a Wrangler config. Consequence: every environment
 that builds needs all three names present, Preview included, or the build fails on the first
-import. Preview's values are deliberately nonfunctional; CI has no dashboard, so
+import. The two `TURNSTILE_*` keys
+are the exception: `src/lib/server/turnstile.ts` lets them be missing, and `/contribute/read` is then
+closed. Changing either needs a new deployment. Preview's values are deliberately nonfunctional; CI has no dashboard, so
 `.github/workflows` does `cp .env.test .env` before `check` and `build` — which is why CI
 stayed green through all ten build failures.
 
