@@ -63,6 +63,14 @@
                   <li>{change}</li>
                 {/each}
               </ul>
+              {#if release.infrastructure}
+                <h3>{$t('Infrastructure')}</h3>
+                <ul>
+                  {#each release.infrastructure as change (change)}
+                    <li>{change}</li>
+                  {/each}
+                </ul>
+              {/if}
               {#if release.image}
                 <figure class="release-shot">
                   <img

@@ -84,6 +84,12 @@
   gap: 0.6rem;
 }
 
+/* A second list inside one release (Infrastructure) */
+.changelog-page .release-body ul + h3 {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
 .changelog-page .release-body li {
   color: var(--color-text);
   line-height: 1.6;

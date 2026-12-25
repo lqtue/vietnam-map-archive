@@ -397,7 +397,9 @@
          credit has to be too. The live map below gets OL's own attribution
          control; a still image has no such thing. -->
     <p class="hero-credit">
-      {$t('Today: Esri, Maxar, Earthstar Geographics · 1898: Saigon Plan, BnF')}
+      {$t(
+        'Today: Esri, Maxar, Earthstar Geographics · 1898: Plan cadastral de la ville de Saïgon, BnF'
+      )}
     </p>
     <div class="hero-content on-ink-plate">
       <h1 class="hero-title">

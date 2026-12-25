@@ -97,7 +97,9 @@ test.describe('split view rules, desktop', () => {
     await open(page);
     await page.getByRole('tab', { name: 'All' }).click();
     await page.getByRole('searchbox', { name: /Search maps/ }).fill('Saigon Plan 1898');
-    const add = page.getByRole('button', { name: 'Add Saigon Plan to the map' }).first();
+    const add = page
+      .getByRole('button', { name: 'Add Plan cadastral de la ville de Saïgon to the map' })
+      .first();
     await expect(add).toBeVisible({ timeout: 20_000 });
     await add.click();
     await expect

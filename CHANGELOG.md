@@ -85,7 +85,7 @@ link loads the page whole.
 Checks at merge: `npm run check` 0/0, 562 pure tests, 60 browser tests against the built site, CI
 green; live checks after each deploy.
 
-### Added to 7.7 by 2026-12-25 (PRs #161 to #184)
+### Added to 7.7 by 2026-12-25 (PRs #161 to #186)
 
 One migration: 130, additive, applied before the deploy.
 
@@ -115,6 +115,21 @@ screen with seven citation formats. Report a problem and the release banner (#17
 **Fixes.** The tile-caching service worker is retired (#165); an unused heading font is no longer
 preloaded (#166); the story map stays drawn past stop 1 (#168); an OCR re-run no longer stores a word
 twice (#170). Instructions refreshed (#184).
+
+**Maps.** 67 maps of Saigon and Chợ Lớn published (collection "Saigon maps"): 1,416 public of 1,661 in
+the catalogue. Not georeferenced yet. Blog post `sixty-seven-maps-of-saigon-2026-12`.
+
+**Infrastructure (2026-12-25).** Tiles are served from R2 without the Worker. `iiif.maparchive.vn` is
+now a custom domain of the `vma-tiles` bucket, and a URL Rewrite Rule sends full square tiles and the
+200, 400 and 800 px previews to `/tiles/…`; `info.json`, edge tiles, crops and odd sizes stay on the
+Worker through its routes. Addresses do not change. In scripted visits 273 of 309 image requests
+skipped the Worker; 480 requests on 60 random public maps all answered. The aim is the free plan's
+100,000 requests a day, which ran out on 2026-12-04. Way back: turn the rule off. Rules and traps:
+`docs/guides/admin-tooling.md`, *Tiles without the Worker*.
+
+`info.json` no longer lists thumbnails in a number OpenSeadragon takes for zoom levels, which drew
+some maps stretched or misplaced there (10 of 60 sampled; #186, Worker version 3424df05, rollback
+fdcadaa0). VMA's own viewer was not affected.
 
 ## 7.6 — December 2026
 

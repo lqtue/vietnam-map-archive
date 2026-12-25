@@ -16,6 +16,8 @@ export interface Release {
   headline: string;
   /** Plain-language changes. Three to six is the useful length. */
   changes: string[];
+  /** How the site runs, when that changed. Its own short list under the changes. */
+  infrastructure?: string[];
   current?: boolean;
   /** Slug of the blog post that tells this version's story; the site banner links to it. */
   post?: string;
@@ -57,6 +59,12 @@ export const releases: Release[] = [
       'Search finds a place under its old, English and unaccented names, puts the best match first, and opens the map in the right place.',
       'Laos, Cambodia and southern China can be picked as places in the catalogue. A sheet known or thought to sit far out of place carries a warning on the map.',
       'Share and Cite are one screen, with citations in Chicago, APA, MLA, Harvard, BibTeX or RIS, and every page now has one plain look.',
+      'Sixty-seven more maps of Saigon and Chợ Lớn, from thirteen collections. The archive now has 1,416 public maps. The new ones can be read on their own pages and are not yet placed on the map.',
+    ],
+    infrastructure: [
+      'Map images now come straight from storage. Before, each one passed through a small program with a daily limit, and on 4 December that limit ran out and took the site down. In our test visits about nine in ten image requests now skip it, so a busy day is much less likely to do that again.',
+      'Every map keeps its address, so links, citations and other tools work as before.',
+      'Some maps drew blurred or out of place in other IIIF viewers, such as those built on OpenSeadragon. They now draw correctly there.',
     ],
     current: true,
     post: 'faster-on-phones-citable-2026-12',
