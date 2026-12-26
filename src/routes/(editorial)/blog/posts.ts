@@ -62,7 +62,7 @@ export const posts: BlogPost[] = [
 
 <h2>What to keep in mind</h2>
 <ul>
-<li>These maps are <strong>not yet placed</strong> on the modern map. You can read them on their own pages; laying them over today’s streets comes next.</li>
+<li><strong>Update, 26 December 2026:</strong> 39 of the 66 maps can now be laid over today’s streets. On the street plans we could check, the typical error is about 8 metres, though some spots are off by 25 metres or more. The other 27 can still be read on their own pages.</li>
 <li>Some dates come from the holder’s catalogue, which can give the date of a whole file and not of one sheet. If you see a date that is wrong, use “Report a problem” on the page.</li>
 <li>We left out maps whose rights are not clear.</li>
 </ul>
@@ -89,7 +89,7 @@ export const posts: BlogPost[] = [
 <p>Nhóm lớn nhất, 23 tờ, thuộc Lưu trữ Hải ngoại Pháp (ANOM) ở Aix-en-Provence, nơi cho phép sử dụng lại miễn phí khi ghi nguồn. Các bản quét này do <strong>Tim Doling</strong> chia sẻ, chúng tôi xin cảm ơn. Số còn lại đến từ Thư viện Quốc gia Pháp (15), Đại học Côte d’Azur (12), Đại học Cornell (4), Lưu trữ Quốc gia Hoa Kỳ (4) và tám nơi khác.</p>
 <h3>Lưu ý</h3>
 <ul>
-<li>Các tờ này <strong>chưa được đặt</strong> lên bản đồ ngày nay. Hiện có thể xem từng tờ ở trang riêng; việc chồng lên đường phố hôm nay là bước tiếp theo.</li>
+<li><strong>Cập nhật ngày 26/12/2026:</strong> 39 trong 66 tờ nay đã chồng được lên đường phố hôm nay. Ở những bản đồ đường phố kiểm tra được, sai số thường gặp khoảng 8 mét, nhưng có chỗ lệch từ 25 mét trở lên. 27 tờ còn lại vẫn xem được ở trang riêng.</li>
 <li>Một số niên đại lấy từ mục lục của nơi lưu giữ, có khi là năm của cả tập hồ sơ chứ không phải của riêng tờ đó. Nếu thấy năm sai, xin báo bằng nút “Báo lỗi” trên trang.</li>
 <li>Chúng tôi chưa đưa lên những tờ chưa rõ bản quyền.</li>
 </ul>
