@@ -31,7 +31,7 @@ Layer `sources`. Providers, surveys, cells, printings, holders, rights and perio
 | `work/research/press` *(local)* | Period newspaper searches | [work/research/README.md](../work/research/README.md) |
 | `work/research/legend` *(local)* | Period-text timeline artifacts | [work/research/README.md](../work/research/README.md) |
 | [docs/research/allmaps-series-note.md](research/allmaps-series-note.md) | Dated survey georeferencing note | this file |
-| [work/usgs](../work/usgs/) | USGS and NGA Vietnam product list | [work/README.md](../work/README.md) |
+| [work/l909/usgs-vietnam-products.json](../work/l909/usgs-vietnam-products.json) | USGS and NGA Vietnam product list | [work/l909/README.md](../work/l909/README.md) |
 
 ## 1. Holdings
 
@@ -172,7 +172,3 @@ These symlinks keep old scripts and citations working. Use the new path.
 | --- | --- |
 | `work/ocr/outputs` | [work/image-processing/results](../work/image-processing/results/) |
 | `work/ocr/logs` | [work/image-processing/logs](../work/image-processing/logs/) |
-| `work/analysis/1882` | [work/image-processing/experiments/river-1882](../work/image-processing/experiments/river-1882/) |
-| `work/analysis/river_pair` | [work/image-processing/experiments/river-1882-1898](../work/image-processing/experiments/river-1882-1898/) |
-| `work/analysis/seg-260919` | [work/image-processing/experiments/segmentation-20260919](../work/image-processing/experiments/segmentation-20260919/) |
-| `work/vectorize` | `work/archive/vectorize` |

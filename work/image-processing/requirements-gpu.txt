@@ -8,7 +8,7 @@
 #
 #   !git clone --depth 1 https://github.com/lqtue/vietnam-map-archive.git /content/vma
 #   !git clone --depth 1 https://github.com/Xue-Xia/MapSAM2.git /content/MapSAM2
-#   !pip install -q -r /content/vma/work/seg-requirements-gpu.txt
+#   !pip install -q -r /content/vma/work/image-processing/requirements-gpu.txt
 #
 # Needs from this repo: work/core (vma_core), work/ocr/scripts shims
 # (iiif_tiles), work/MapSAM2, work/worker. Not the OCR packages (no Gemini).

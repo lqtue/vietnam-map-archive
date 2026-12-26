@@ -30,10 +30,10 @@
           "availability": "repository"
         },
         {
-          "path": "work/usgs",
+          "path": "work/l909/usgs-vietnam-products.json",
           "purpose": "USGS and NGA Vietnam product list",
           "availability": "repository",
-          "read": "work/README.md"
+          "read": "work/l909/README.md"
         }
       ]
     },
@@ -548,10 +548,6 @@
   ],
   "compatibility": {
     "work/ocr/outputs": "work/image-processing/results",
-    "work/ocr/logs": "work/image-processing/logs",
-    "work/analysis/1882": "work/image-processing/experiments/river-1882",
-    "work/analysis/river_pair": "work/image-processing/experiments/river-1882-1898",
-    "work/analysis/seg-260919": "work/image-processing/experiments/segmentation-20260919",
-    "work/vectorize": "work/archive/vectorize"
+    "work/ocr/logs": "work/image-processing/logs"
   }
 }

@@ -16,7 +16,7 @@
 # alerts for these two predate the bump in #72.
 #
 # Segmentation and analysis scripts need more (opencv, the geo stack): see
-# work/seg-requirements-cpu.txt, which includes this file.
+# work/image-processing/requirements-cpu.txt, which includes this file.
 #
 # Not pip packages: `vips` and `rclone` (needed on PATH before the worker will
 # claim `tile_to_r2`) and the `tesseract` binary behind pytesseract.

@@ -9,7 +9,7 @@ pixel, scale it from the served image to the GeoPDF raster (some /v2 images are 
 through the GeoPDF's geotransform and the same Indian 1960 Helmert as `l909_georef.py`, and
 report the worst distance to the stored lon/lat. 0.05-0.08 m on all 14 on 2026-10-07 -- the
 GCPs ARE the GeoPDF's, so `method=geopdf` and `derived_from=<pdf url>` are true.
-PDF URLs come from work/usgs/vietnam-products.json; PDFs are cached in the directory given.
+PDF URLs come from work/l909/usgs-vietnam-products.json; PDFs are cached in the directory given.
 """
 import json, os, re, subprocess, sys, urllib.request
 
@@ -58,7 +58,7 @@ def check(cache, slug, scans, prods):
 if __name__ == "__main__":
     cache, slugs = sys.argv[1], sys.argv[2:] or list(CODES)
     scans = {s["slug"]: s for s in json.load(open("work/l909/ingested-scans.json"))["scans"] if s["side"] == "recto"}
-    prods = {p["code"]: p for p in json.load(open("work/usgs/vietnam-products.json"))["products"]}
+    prods = {p["code"]: p for p in json.load(open("work/l909/usgs-vietnam-products.json"))["products"]}
     bad = 0
     for slug in slugs:
         zone, n, k, worst = check(cache, slug, scans, prods)

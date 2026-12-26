@@ -1,6 +1,6 @@
 """Run every offline Python self-check in the repo, and fail if one is not listed.
 
-    python3 -m pip install -r work/seg-requirements-cpu.txt
+    python3 -m pip install -r work/image-processing/requirements-cpu.txt
     python3 scripts/run_selfchecks.py
 
 Each check is an assert-based script that needs no network, no secrets, no GPU and no
