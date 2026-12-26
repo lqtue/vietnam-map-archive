@@ -38,6 +38,7 @@ export const posts: BlogPost[] = [
     category: 'announcement',
     excerpt:
       'We added 67 maps of Saigon, Chợ Lớn and the country around them, from thirteen collections. They include a plan for a city of 500,000 people, a tourist map of 1927 and the assembly points of April 1975. Có bản tiếng Việt ở cuối bài.',
+    note: '26 December 2026 — one of the 67 maps was not of Saigon. A scan filed as an 1862 sketch of the Saigon shipyard shows Ouidah, in West Africa. We have taken it down, which leaves 66 maps, 22 of them from ANOM, and 1,415 public maps in all. <span lang="vi">Đính chính ngày 26/12/2026: một trong 67 tờ không phải bản đồ Sài Gòn. Bản quét được ghi là phác thảo xưởng đóng tàu Sài Gòn năm 1862 thật ra vẽ Ouidah, ở Tây Phi. Chúng tôi đã gỡ tờ này; còn lại 66 tờ, trong đó 22 tờ của ANOM, và tổng cộng 1.415 bản đồ công khai.</span>',
     content: `
 <figure>
 <a href="/images/blog/saigon-67-maps.webp"><img src="/images/blog/saigon-67-maps.webp" alt="Six of the new maps, dated 1865, 1874, 1890, 1927, 1945 and 1975" loading="lazy" width="1600" height="818" /></a>
