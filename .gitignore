@@ -81,6 +81,29 @@ work/indochine-100k/gemini_cache/
 work/indochine-100k/full-place*.log
 work/indochine-100k/sample-*.jpg
 work/indochine-100k/__pycache__/
+# click pages, tile crops, elevation and tick-reader runs: read by the placement code at these paths, local only
+work/indochine-100k/approve-cache/
+work/indochine-100k/corner-clicks-561/
+work/indochine-100k/corner-clicks-561-r2/
+work/indochine-100k/corner-clicks-561-r3/
+work/indochine-100k/corner-clicks-561-r4/
+work/indochine-100k/corner-refine-561/
+work/indochine-100k/dem-glo30/
+work/indochine-100k/diagrams-561/
+work/indochine-100k/osm-check-561/
+work/indochine-100k/terrain-561/
+work/indochine-100k/tick-325-blind/
+work/indochine-100k/tick-325-lon-v2/
+work/indochine-100k/tick-325-rest/
+work/indochine-100k/tick-325-sheet/
+work/indochine-100k/tick-325-sheet2/
+work/indochine-100k/tick-325-train/
+work/indochine-100k/tick-325b/
+work/indochine-100k/tick-gemini-train/
+work/indochine-100k/tick-harvest/
+work/indochine-100k/tick-harvest-all/
+work/indochine-100k/tick-nn3/
+work/indochine-100k/tick-v3-all/
 
 # Local image processing catalog and folder shortcuts (regenerate from existing outputs)
 work/image-processing/.browse/
