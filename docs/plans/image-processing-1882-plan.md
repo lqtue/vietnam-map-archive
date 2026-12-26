@@ -141,7 +141,7 @@ The checkout details below record the plan’s starting point, rather than the c
    - `experiments/segmentation-20260919/_superseded` (174 MB)
    - superseded `river/road-*.png`/`water-*.png`, keeping `water-1006337f`, `road-a3b0458f`, the 1898 `water-b7ff0618` and `road-fadb75b3`
    - `work/tmp/`
-6. **Remove the compatibility symlinks** (`ocr/outputs`, `ocr/logs`, `analysis/*`, `work/vectorize`) once grep finds no live reference. Then remove the worktree.
+6. **Remove the compatibility symlinks** (`ocr/outputs`, `ocr/logs`) once grep finds no live reference; `analysis/*` and `work/vectorize` went on 2026-12-26. Then remove the worktree.
 7. **Fix the docs** (text, not only paths):
    - **`docs/guides/pipelines.md`:** its Files table (around lines 566-582) lists only `modern_prior` of the image scripts. Add `colour_blocks`, `sheet_features`, `river_pass`, `road_pass` and `mask_to_footprints` at their new paths.
    - **`docs/ponytail-debt.md`:** the headings around lines 368-453 point at `work/ocr/scripts/{name_masks,colour_blocks,seg_eval,modern_prior}.py`.

@@ -32,10 +32,11 @@ Image commands live in [image-processing/scripts](image-processing/scripts/READM
 OCR commands stay in `ocr/scripts/`. The shared IIIF, georeference and database helpers now live
 in [core/](core/README.md) (`vma_core`); `ocr/scripts/{iiif_tiles,scale,supabase_client}.py` are
 thin shims over it. The Python environment remains at `ocr/.venv`; the segmentation scripts'
-extra packages are listed in `seg-requirements-cpu.txt` and `seg-requirements-gpu.txt`. SAM2 retains its own code in `MapSAM2/`.
-The older river-pilot and segmentation-review paths, `ocr/outputs`, `ocr/logs` and `vectorize`
-remain temporary compatibility symlinks. Use physical paths for new commands. Remove the
-remaining links only after the reference audit in the [1882 plan](../docs/plans/image-processing-1882-plan.md).
+extra packages are listed in `image-processing/requirements-cpu.txt` and `image-processing/requirements-gpu.txt`. SAM2 retains its own code in `MapSAM2/`.
+`ocr/outputs` and `ocr/logs` are still symlinks into `image-processing/`, because scripts in `ocr/`,
+`proto/` and `scripts/queue/` write through them. Use physical paths for new commands. The river-pilot,
+segmentation-review and `vectorize` links were removed on 2026-12-26, when nothing read them.
+Nothing loose goes at the top of `work/`: a file belongs in the folder of the work that uses it.
 
 ## Keep evidence and outputs distinct
 

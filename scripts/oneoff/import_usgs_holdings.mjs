@@ -2,7 +2,7 @@
 /**
  * Index the USGS Store's Vietnam NGA sheets as USGS source items.
  * node --env-file=.env scripts/oneoff/import_usgs_holdings.mjs [--apply]
- * Reads work/usgs/vietnam-products.json (checked 2026-10-06). Only L7014 and L909, the two series
+ * Reads work/l909/usgs-vietnam-products.json (checked 2026-10-06). Only L7014 and L909, the two series
  * VMA indexes, become `cell_printings`; the rest (JOG 1501, L7015/L7016, odd sheets) are listed on
  * the institution page from that snapshot. Existing rows are never overwritten: the 18 L909 items
  * from ingest_l909_usgs.mjs carry XMP-read editions that the store listing does not have.
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { serviceClient, upsertChunked, duplicateKeys } from '../lib/db.mjs';
 import { willApply, dryNotice } from '../lib/cli.mjs';
 
-const snapshot = JSON.parse(fs.readFileSync('work/usgs/vietnam-products.json', 'utf8'));
+const snapshot = JSON.parse(fs.readFileSync('work/l909/usgs-vietnam-products.json', 'utf8'));
 const L7014 = 'series-l7014-vietnam-1-50-000';
 const L909 = 'ams-l909-viet-nam-city-maps-1-12-500';
 // The two L909 store items not ingested by ingest_l909_usgs.mjs; the rest map to their own cells.

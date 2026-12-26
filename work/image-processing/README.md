@@ -34,10 +34,8 @@ its model code and GPU environment. Study-level work remains in
 [analysis](../analysis/README.md). Retired vectorize previews live in `../archive/vectorize/`.
 The [Atlas](../../docs/ATLAS.md) gives the layer of each area.
 
-The older river-pilot and segmentation-review paths in `work/analysis`, `work/ocr/outputs`,
-`work/ocr/logs`, and `work/vectorize` remain temporary compatibility symlinks until the
-reference audit in the 1882 plan is complete. River reference tools
-and modern overlays now use their physical experiment paths; their old links were removed. New references should
+`work/ocr/outputs` and `work/ocr/logs` are still symlinks to `results/` and `logs/`, because scripts
+write through them. The other old links were removed (last ones 2026-12-26). New references should
 use the physical paths. Preserve individual runs: methods, source images, coordinate frames and
 configurations can differ even on the same sheet.
 
