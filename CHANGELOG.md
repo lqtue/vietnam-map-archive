@@ -117,7 +117,8 @@ preloaded (#166); the story map stays drawn past stop 1 (#168); an OCR re-run no
 twice (#170). Instructions refreshed (#184).
 
 **Maps.** 67 maps of Saigon and Chợ Lớn published (collection "Saigon maps"): 1,416 public of 1,661 in
-the catalogue. Not georeferenced yet. Blog post `sixty-seven-maps-of-saigon-2026-12`.
+the catalogue. Not georeferenced yet. Blog post `sixty-seven-maps-of-saigon-2026-12`. Corrected 26 Dec: one
+scan showed Ouidah, not Saigon, and is a draft again, so 66 and 1,415.
 
 **Infrastructure (2026-12-25).** Tiles are served from R2 without the Worker. `iiif.maparchive.vn` is
 now a custom domain of the `vma-tiles` bucket, and a URL Rewrite Rule sends full square tiles and the
