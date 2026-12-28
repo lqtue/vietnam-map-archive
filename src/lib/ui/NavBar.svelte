@@ -139,6 +139,9 @@
       <a href="/catalog/institutions" class="dropdown-item" on:click={closeDrawer}
         >{$t('Institutions')}</a
       >
+      <a href="/projects/nguyen-hue-canal/" class="dropdown-item" on:click={closeDrawer}
+        >{$t('Saigon in 3D')}</a
+      >
     </NavDropdown>
     <a href="/research" class="nav-link" class:active={activeResearch}>{$t('Research')}</a>
 
@@ -304,6 +307,9 @@
       <a href="/catalog" class="drawer-link" on:click={closeDrawer}>{$t('Catalogue')}</a>
       <a href="/catalog/institutions" class="drawer-link" on:click={closeDrawer}
         >{$t('Institutions')}</a
+      >
+      <a href="/projects/nguyen-hue-canal/" class="drawer-link" on:click={closeDrawer}
+        >{$t('Saigon in 3D')}</a
       >
 
       <p class="drawer-section-label">{$t('Read')}</p>

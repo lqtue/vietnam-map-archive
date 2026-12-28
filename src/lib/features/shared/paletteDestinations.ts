@@ -64,6 +64,14 @@ export const DESTINATIONS: Destination[] = [
     keywords:
       'institutions libraries archives sources cartomundi nakala bnf gallica pcl ign rights maps',
   },
+  {
+    href: '/projects/nguyen-hue-canal/',
+    label: 'Saigon in 3D',
+    hint: 'Draft model of 1882 and 1898, with photographs',
+    group: 'Browse',
+    role: 'anyone',
+    keywords: '3d viewer model nguyen hue canal charner photographs people walk',
+  },
 
   // Make
   {

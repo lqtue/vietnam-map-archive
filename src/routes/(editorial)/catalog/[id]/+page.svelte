@@ -25,6 +25,7 @@
   import { SITE_ORIGIN } from '$lib/core/site';
   import { jsonLd } from '$lib/core/utils/jsonLd';
 
+  import SheetIn3D from '$lib/features/catalog/SheetIn3D.svelte';
   import SheetZoom from '$lib/features/catalog/SheetZoom.svelte';
   import SupersededSheet from '$lib/features/catalog/SupersededSheet.svelte';
   import FavoriteButton from '$lib/features/shared/FavoriteButton.svelte';
@@ -274,12 +275,11 @@
 
     <div class="share-actions">
       <!-- Only /explore: it lays the warped sheet on the world, which is the one
-         thing this page cannot do. There is no "open the scan" button because
-         the scan is on this page — the button existed for a week, pointing at
-         /scan?map=, and that address now redirects back here. -->
+         thing this page cannot do. No "open the scan" button: the scan is here. -->
       {#if map.georef_done}
         <a class="btn is-primary" href={exploreHref(map)}>{$t('Open on the map')}</a>
       {/if}
+      <SheetIn3D slug={map.slug} />
       <a class="btn" href="/catalog">{$t('Browse the archive')}</a>
       {#if published}<FavoriteButton mapId={map.id} signInLink />{/if}
       {#if map.source_url}
