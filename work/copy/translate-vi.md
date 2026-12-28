@@ -117,6 +117,7 @@ keyed on its own rather than as part of a sentence.
 | Close menu | Đóng menu |
 | Navigation | Điều hướng |
 | Research | Nghiên cứu |
+| Saigon in 3D | Sài Gòn 3D |
 
 ## 5 · Footer
 
@@ -181,6 +182,10 @@ keyed on its own rather than as part of a sentence.
 | What changed | Những gì đã thay đổi |
 | Browse the surveys | Xem các bộ bản đồ |
 | Search a street, a district or a year. {N} sheets, {A} to {B}. | Tìm một con phố, một quận hoặc một năm. {N} bản đồ, từ năm {A} đến {B}. |
+| Saigon in 3D, 1882 and 1898 | Sài Gòn 3D, năm 1882 và 1898 |
+| Walk along the old canal, now Nguyễn Huệ boulevard. The houses are traced from two old plans, with photographs and names from the time. It is a draft: most heights are a guess. | Đi dọc con kênh xưa, nay là đường Nguyễn Huệ. Nhà cửa được vẽ lại theo hai bản đồ cũ, kèm ảnh và tên người thời đó. Đây là bản nháp: phần lớn chiều cao là phỏng đoán. Trang này hiện chỉ có tiếng Anh. |
+| Draft 3D model of the canal and market in Saigon, drawn on the plan of 1882 | Mô hình 3D nháp của con kênh và khu chợ ở Sài Gòn, dựng trên bản đồ năm 1882 |
+| Open the 3D view | Mở mô hình 3D |
 
 ## 8 · Home — How this works
 
@@ -356,6 +361,7 @@ the catalogue.
 | Open in OpenHistoricalMap | Mở trong OpenHistoricalMap |
 | Places named on this sheet | Địa danh được ghi trên bản đồ này |
 | Read by optical character recognition from the sheet itself, then corrected by hand where a reviewer has reached it. | Trích xuất tự động qua nhận dạng ký tự quang học (OCR) và được kiểm duyệt thủ công. |
+| See it in 3D | Xem dạng 3D |
 
 ## 14 · Place page
 

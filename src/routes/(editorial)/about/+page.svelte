@@ -400,6 +400,10 @@
           Saigon sheets, 1882 to 1968, by year.
         </li>
         <li>
+          <a href="/projects/nguyen-hue-canal/">Saigon in 3D, 1882 and 1898</a>: a draft model of
+          the old canal and the streets around it, with photographs and names from the time.
+        </li>
+        <li>
           <a href="https://lqtue.github.io/HACW/">HACW</a>: a map, check-in and passport app for Hội
           An Creative Week. Related work, not part of VMA.
         </li>

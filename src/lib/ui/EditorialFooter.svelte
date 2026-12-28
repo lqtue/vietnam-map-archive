@@ -14,6 +14,7 @@
       <a href="/catalog">{$t('Catalogue')}</a>
       <a href="/catalog/institutions">{$t('Institutions')}</a>
       <a href="/explore">{$t('Open the map')}</a>
+      <a href="/projects/nguyen-hue-canal/">{$t('Saigon in 3D')}</a>
       <a href="/contribute">{$t('Contribute')}</a>
       <a href="/research">{$t('Research')}</a>
       <a href="/about">{$t('About')}</a>

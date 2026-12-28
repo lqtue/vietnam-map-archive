@@ -659,4 +659,12 @@ export const vi: Record<string, string> = {
     'Hiện không còn chữ nào để bạn đọc. Cảm ơn bạn.',
   Back: 'Quay lại',
   'Try again': 'Thử lại',
+  'Saigon in 3D': 'Sài Gòn 3D',
+  'Saigon in 3D, 1882 and 1898': 'Sài Gòn 3D, năm 1882 và 1898',
+  'Walk along the old canal, now Nguyễn Huệ boulevard. The houses are traced from two old plans, with photographs and names from the time. It is a draft: most heights are a guess.':
+    'Đi dọc con kênh xưa, nay là đường Nguyễn Huệ. Nhà cửa được vẽ lại theo hai bản đồ cũ, kèm ảnh và tên người thời đó. Đây là bản nháp: phần lớn chiều cao là phỏng đoán. Trang này hiện chỉ có tiếng Anh.',
+  'Draft 3D model of the canal and market in Saigon, drawn on the plan of 1882':
+    'Mô hình 3D nháp của con kênh và khu chợ ở Sài Gòn, dựng trên bản đồ năm 1882',
+  'Open the 3D view': 'Mở mô hình 3D',
+  'See it in 3D': 'Xem dạng 3D',
 };

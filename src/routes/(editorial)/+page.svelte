@@ -494,6 +494,31 @@
       </p>
     </section>
 
+    <section class="home-section" id="saigon-3d">
+      <div class="section-head">
+        <div class="section-head-text">
+          <h2 class="feature-title">{$t('Saigon in 3D, 1882 and 1898')}</h2>
+          <p class="feature-description">
+            {$t(
+              'Walk along the old canal, now Nguyễn Huệ boulevard. The houses are traced from two old plans, with photographs and names from the time. It is a draft: most heights are a guess.'
+            )}
+          </p>
+        </div>
+      </div>
+      <a class="view-3d" href="/projects/nguyen-hue-canal/">
+        <img
+          src="/images/saigon-1882-3d.webp"
+          alt={$t('Draft 3D model of the canal and market in Saigon, drawn on the plan of 1882')}
+          width="1600"
+          height="760"
+          loading="lazy"
+        />
+      </a>
+      <p class="view-3d-action">
+        <a class="btn is-primary" href="/projects/nguyen-hue-canal/">{$t('Open the 3D view')}</a>
+      </p>
+    </section>
+
     <HowItWorks
       slug={HERO_SLUG}
       published={stats.published}
