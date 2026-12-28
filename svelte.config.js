@@ -62,6 +62,7 @@ const workerSkips = [
   '/fonts/*',
   '/video/*',
   '/projects/fabric/*',
+  '/projects/nguyen-hue-canal/*',
   '/favicon*',
   '/icon-*',
   '/manifest.json',
