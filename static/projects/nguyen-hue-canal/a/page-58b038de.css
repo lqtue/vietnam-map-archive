@@ -170,6 +170,9 @@ dialog{border:0;border-radius:4px;padding:0;width:min(42rem,calc(100vw - 2rem));
 #places[open]{height:min(80vh,46rem)}.walk:not(.about) .say{display:none}
 /* Still loading: say so, but only if it takes a moment */
 #load{position:fixed;z-index:2;left:50%;top:50%;translate:-50% -50%;margin:0;padding:.5rem .9rem;font-size:.875rem;font-weight:500;background:#1f2d33e6;color:#fff;border-radius:3px;pointer-events:none;visibility:hidden}body:not(.ready) #load,.wait #load{animation:late 0s .5s forwards}#fail:not([hidden])~#load{display:none}@keyframes late{to{visibility:visible}}
+/* pictures run to the card's edges, whole, with no bars */
+#card:has(.pics){width:min(28rem,40vw);max-height:min(40rem,calc(100vh - 11rem))}#cb .pics{margin-inline:-1.15rem}#cb .pics :is(figcaption,.pn){padding-inline:1.15rem}#cb .pics img{height:auto;max-height:22rem;background:none;object-position:center;border-radius:0}#cb .pics .big{border-radius:0}
+@media (max-width:700px){#card:has(.pics){width:auto;max-height:56vh}#cb .pics img{max-height:32vh}}
 @media (prefers-reduced-motion:no-preference){#card:not([hidden]),dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
 @media (pointer:coarse){#cx,#cb button,.bb button,#pl button{min-height:2.75rem}#ci,#cb .pn button,.bb #bnav button{width:2.75rem;min-height:2.75rem}}
 @media (max-width:700px){:is(.used,.card):not(.about) .say{display:none}#yr{top:max(.9rem,env(safe-area-inset-top))}#big{width:100vw;height:100dvh;border-radius:0}.dh{padding:.75rem 1rem}.bf{flex-direction:column;align-items:stretch;padding:.75rem 1rem max(.75rem,env(safe-area-inset-bottom))}.bb{justify-content:space-between}
